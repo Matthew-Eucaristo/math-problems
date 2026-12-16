@@ -1,0 +1,250 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\UNIP}{\mathrm{UNIP}}
+\newcommand{\coUNIP}{\mathrm{coUNIP}}
+\newcommand{\eq}{\mathrm{eq}}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\PP}{\mathsf{P}}
+
+\title{Complexity and Chromatic Bounds for Unipolar and Co-Unipolar Graph Covers}
+\author{Matthew Eucaristo}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve the complexity questions and improve the chromatic bounds raised in Questions~2 and~3 of K\"oller and Marits (\textit{Cover numbers by generalized split graphs and their subclasses}, arXiv:2611.35722, November 2026). First, we prove that deciding $c_{\UNIP}(G) \le 2$ is $\NP$-complete via a short reduction from $3$-vs-$5$ graph coloring, completing the exact complexity dichotomy for $c_{\UNIP}(G) \le t$ ($t = 1$ in $\PP$, $t \ge 2$ $\NP$-complete); in sharp contrast, we show that $c_{\UNIP}(G) \le 2$ is decidable in polynomial time on any class of bounded clique number (in particular, triangle-free graphs). Second, we prove that computing $c_{\UNIP}(G)$ on bipartite graphs is $\NP$-complete via a reduction from Set Cover. Third, we improve Proposition~4.5 of K\"oller--Marits from $\chi(G) \le t(2\omega(G)-1)+1$ to $\chi(G) \le 2\omega(G)$ for $t = 2$ and $\chi(G) \le \lceil t/2 \rceil \omega(G) + t(\omega(G)-1)$ for all $t \ge 2$ and $\omega(G) \ge 2$. Finally, for $g(w,t) = \max\{\chi(G) : \omega(G) \le w,\; c_{\coUNIP}(G) \le t\}$, we construct graphs achieving $g(w,t) \ge w \cdot 2^{t-1} - w/2 + 1$ for all even $w \ge 2$ and $t \ge 2$ (and $(w-1)2^{t-1} - (w-1)/2 + 2$ for odd $w \ge 3$), improving the previous lower bound $w \cdot 2^{t-2}$ to within an additive $w/2 - 1$ of the upper bound $w \cdot 2^{t-1}$.
+\end{abstract}
+
+\section{Preliminaries}
+
+All graphs are finite and simple. For a graph $G$, we write $\chi(G)$, $\omega(G)$, $\Delta(G)$, $\chi'(G)$, $\nu(G)$, and $\theta(G) = \chi(\overline{G})$ for its chromatic number, clique number, maximum degree, chromatic index, matching number, and clique cover number, respectively. An \emph{equivalence graph} is a vertex-disjoint union of complete graphs, and the \emph{equivalence covering number} $\eq(G)$ is the minimum number of equivalence subgraphs of $G$ whose edge sets cover $E(G)$.
+
+A graph $H$ is \emph{unipolar} if $V(H)$ can be partitioned into a clique $A$ and a set $B$ such that $H[B]$ is an equivalence graph. A graph $H$ is \emph{co-unipolar} if $\overline{H}$ is unipolar. For a graph class $\mathcal{P}$, the cover number $c_{\mathcal{P}}(G)$ is the minimum number of subgraphs of $G$ belonging to $\mathcal{P}$ whose edge sets cover $E(G)$.
+
+We use the exact characterizations established by K\"oller and Marits~\cite{KM2026}:
+\begin{itemize}
+  \item \textbf{Theorem 4.1 of~\cite{KM2026}:} For every graph $G$,
+  \begin{equation}\label{eq:unip}
+    c_{\UNIP}(G) = \min_{S \subseteq V(G)} \max\bigl\{\theta(G[S]),\; \eq(G - S)\bigr\}.
+  \end{equation}
+  \item \textbf{Corollary 4.2(2) of~\cite{KM2026}:} For every bipartite graph $G$,
+  \begin{equation}\label{eq:bip}
+    c_{\UNIP}(G) = \min\bigl\{t \ge 0 : \exists S \subseteq V(G)\text{ with } |S| - \nu(G[S]) \le t \text{ and } \Delta(G - S) \le t\bigr\}.
+  \end{equation}
+  \item \textbf{Admissible partition characterization (Eq.~(4) of~\cite{KM2026}):} A partition $\pi = \{A, P_1, \dots, P_p\}$ of $V(G)$ (with $A$ possibly empty and each $P_j$ nonempty) is \emph{admissible} if every vertex in $P_j$ is adjacent in $G$ to every vertex in $P_k$ whenever $j \ne k$. Let $H_\pi$ be the spanning subgraph of $G$ containing all edges of $G$ joining distinct cells of $\pi$. Then $c_{\coUNIP}(G) \le t$ if and only if $E(G) = \bigcup_{\ell=1}^t E(H_{\pi_\ell})$ for some admissible partitions $\pi_1, \dots, \pi_t$.
+\end{itemize}
+
+\section{Complexity of Deciding $c_{\UNIP}(G) \le 2$}
+
+\begin{theorem}[Question 3, Part 1]\label{thm:c2}
+Deciding whether $c_{\UNIP}(G) \le 2$ is $\NP$-complete.
+\end{theorem}
+
+\begin{proof}
+\textbf{Membership in $\NP$.} By~\eqref{eq:unip}, $c_{\UNIP}(G) \le 2$ if and only if there exist two cliques $A_1, A_2 \subseteq V(G)$ and two equivalence subgraphs $E_1, E_2$ of $G - (A_1 \cup A_2)$ (specified by two families of pairwise disjoint cliques) covering all edges of $G - (A_1 \cup A_2)$. This certificate can be verified in polynomial time.
+
+\textbf{$\NP$-hardness.} By the theorem of Khanna, Linial, and Safra~\cite{KLS2000} (see also Guruswami--Khanna~\cite{GK2004}), it is $\NP$-hard to distinguish graphs $H$ with $\chi(H) \le 3$ from graphs $H$ with $\chi(H) \ge 5$. Given a graph $H$, construct in $O(|V(H)|^2)$ time the graph
+\[
+  G := \overline{H} \vee \overline{K_3},
+\]
+the join of $\overline{H}$ with an independent set $W = \{w_1, w_2, w_3\}$ of size $3$.
+
+\emph{Completeness ($\chi(H) \le 3 \implies c_{\UNIP}(G) \le 2$).}
+Let $V(H) = I_1 \cup I_2 \cup I_3$ be a partition into three independent sets of $H$ (possibly empty). Then $I_1, I_2, I_3$ are cliques in $\overline{H}$. Set $A_1 := I_1 \cup \{w_1\}$ and $A_2 := I_2 \cup \{w_2\}$. Because each $w_i$ is adjacent in $G$ to every vertex of $\overline{H}$, both $A_1$ and $A_2$ are cliques of $G$, so $S := A_1 \cup A_2$ satisfies $\theta(G[S]) \le 2$. The remaining subgraph $G - S = G[I_3 \cup \{w_3\}]$ is a single clique, hence an equivalence graph with $\eq(G - S) \le 1 \le 2$. By~\eqref{eq:unip}, $c_{\UNIP}(G) \le 2$.
+
+\emph{Soundness ($c_{\UNIP}(G) \le 2 \implies \chi(H) \le 4$).}
+Suppose $c_{\UNIP}(G) \le 2$. By~\eqref{eq:unip}, there exist cliques $A_1, A_2$ of $G$ such that $R := G - (A_1 \cup A_2)$ admits a cover $E(R) = E(E_1) \cup E(E_2)$ by two equivalence subgraphs $E_1, E_2$. Since $W = \{w_1, w_2, w_3\}$ is an independent set of size $3$ in $G$, each clique $A_i$ contains at most one vertex of $W$. Hence $|(A_1 \cup A_2) \cap W| \le 2$, so there exists $w^* \in W \cap V(R)$.
+
+For each $i \in \{1, 2\}$, let $C_i \subseteq V(R)$ be the vertex set of the connected component of $E_i$ containing $w^*$ (or $C_i := \emptyset$ if $w^* \notin V(E_i)$). Since every connected component of an equivalence graph is a clique, both $C_1$ and $C_2$ are cliques of $R$, and hence cliques of $G$. For every $v \in V(H) \setminus (A_1 \cup A_2)$, the edge $w^* v$ lies in $E(R) = E(E_1) \cup E(E_2)$, so $v \in C_1 \cup C_2$. Consequently,
+\[
+  V(H) = (A_1 \cap V(H)) \cup (A_2 \cap V(H)) \cup (C_1 \cap V(H)) \cup (C_2 \cap V(H)).
+\]
+Each of the four sets on the right-hand side is a clique in $\overline{H}$, hence an independent set in $H$. Therefore $\chi(H) \le 4$.
+
+Thus any polynomial-time algorithm deciding $c_{\UNIP}(G) \le 2$ would distinguish $\chi(H) \le 3$ from $\chi(H) \ge 5$ in polynomial time, proving $\NP$-completeness.
+\end{proof}
+
+Combined with Theorem~4.7 of~\cite{KM2026}, Theorem~\ref{thm:c2} completes the complexity dichotomy for every fixed $t \ge 1$: deciding $c_{\UNIP}(G) \le t$ is in $\PP$ for $t = 1$ and $\NP$-complete for every $t \ge 2$. We next show why the proof of Theorem~\ref{thm:c2} necessarily uses unbounded clique number.
+
+\begin{lemma}\label{lem:eq2}
+A graph $H$ satisfies $\eq(H) \le 2$ if and only if $H$ is the line graph of a bipartite multigraph. In particular, $\eq(H) \le 2$ is decidable in polynomial time, and every graph $H$ with $\eq(H) \le 2$ is perfect (so $\chi(H) = \omega(H)$).
+\end{lemma}
+
+\begin{proof}
+Suppose $E(H) = E(E_1) \cup E(E_2)$ where $E_1, E_2$ are equivalence subgraphs of $H$. Let $\mathcal{C}_1$ (resp.\ $\mathcal{C}_2$) be the partition of $V(H)$ into the vertex sets of the connected components of $E_1$ (resp.\ $E_2$), including singleton cliques for vertices not incident to any edge of $E_1$ (resp.\ $E_2$). Form a bipartite multigraph $B$ with bipartition $(\mathcal{C}_1, \mathcal{C}_2)$ by adding, for each $v \in V(H)$, an edge $e_v$ between the unique $C \in \mathcal{C}_1$ containing $v$ and the unique $D \in \mathcal{C}_2$ containing $v$. Two distinct vertices $u, v \in V(H)$ are adjacent in $H$ iff they lie in the same clique of $\mathcal{C}_1$ or $\mathcal{C}_2$, iff $e_u$ and $e_v$ share an endpoint in $B$. Hence $H \cong L(B)$. Conversely, if $H \cong L(B)$ for a bipartite multigraph $B$ with bipartition $(X, Y)$, the stars centered at vertices of $X$ induce an equivalence subgraph $E_1$ of $H$ and the stars centered at vertices of $Y$ induce an equivalence subgraph $E_2$ covering $E(H)$, so $\eq(H) \le 2$.
+
+For recognition: if two vertices $u, v$ are true twins in $H$ (i.e., $N_H[u] = N_H[v]$), then $\eq(H) \le 2 \iff \eq(H - v) \le 2$ (adding $v$ to the same cliques of $E_1$ and $E_2$ as $u$ yields a valid cover). Conversely, in any representation $H \cong L(B)$, parallel edges $e_u, e_v$ of $B$ correspond to true twins $u, v$ in $H$. Collapsing each true-twin equivalence class to a single vertex produces a twin-free graph $H'$ in $O(|V(H)|^2)$ time such that $\eq(H) \le 2$ iff $H'$ is the line graph of a \emph{simple} bipartite graph. By Lehot's linear-time line-graph recognition algorithm~\cite{Lehot1974} (or Roussopoulos~\cite{Roussopoulos1973}), one can decide whether $H' \cong L(B')$ for a simple graph $B'$ and reconstruct $B'$ (which is unique up to isomorphism on each component other than $K_3 \cong L(K_{1,3}) \cong L(K_3)$, where $K_{1,3}$ is bipartite) and test whether $B'$ is bipartite in polynomial time.
+
+Finally, by K\"onig's line-coloring theorem~\cite{Diestel}, every bipartite multigraph $B$ satisfies $\chi'(B) = \Delta(B)$. Since every vertex of $B$ of degree $d$ corresponds to a clique of size $d$ in $L(B)$, we have $\chi(L(B)) = \chi'(B) = \Delta(B) \le \omega(L(B)) \le \chi(L(B))$. As the class of line graphs of bipartite multigraphs is hereditary, every graph with $\eq(H) \le 2$ is perfect.
+\end{proof}
+
+\begin{proposition}\label{prop:bounded-omega}
+For every fixed integer $\omega_0 \ge 1$, deciding $c_{\UNIP}(G) \le 2$ on graphs with $\omega(G) \le \omega_0$ (in particular, triangle-free graphs) is in $\PP$.
+\end{proposition}
+
+\begin{proof}
+If $\omega(G) \le \omega_0$, then any set $S = A_1 \cup A_2$ formed by two cliques of $G$ has size $|S| \le 2\omega_0$. There are at most $\sum_{k=0}^{2\omega_0} \binom{n}{k} = O(n^{2\omega_0})$ candidate sets $S$. For each candidate $S$, checking whether $\theta(G[S]) \le 2$ (equivalently, whether $\overline{G[S]}$ is bipartite) takes $O(\omega_0^2)$ time, and checking whether $\eq(G - S) \le 2$ takes polynomial time by Lemma~\ref{lem:eq2}.
+\end{proof}
+
+\section{Complexity of $c_{\UNIP}$ on Bipartite Graphs}
+
+\begin{theorem}[Question 3, Part 2]\label{thm:bip}
+Given a bipartite graph $G$ and an integer $t \ge 1$, deciding whether $c_{\UNIP}(G) \le t$ is $\NP$-complete.
+\end{theorem}
+
+\begin{proof}
+\textbf{Membership in $\NP$.} By~\eqref{eq:bip}, a certificate is a subset $S \subseteq V(G)$ together with a matching $M$ in $G[S]$ satisfying $|S| - |M| \le t$ and $\Delta(G - S) \le t$, verifiable in polynomial time.
+
+\textbf{$\NP$-hardness.} We reduce from \textsc{Set Cover}. An instance consists of a finite universe $U$ ($|U| = m \ge 1$), a family $\mathcal{F} = \{F_1, \dots, F_r\}$ of nonempty subsets of $U$ whose union is $U$, and an integer $k$ with $1 \le k \le r$. Let $d_B(u) := |\{i \in \{1, \dots, r\} : u \in F_i\}| \ge 1$ for each $u \in U$, and set
+\[
+  t := \max\Bigl\{k,\; \max_{1 \le i \le r} |F_i|,\; \max_{u \in U} d_B(u)\Bigr\}.
+\]
+Note that $1 \le t \le \max(k, m, r)$ is polynomial in the input size. Construct a bipartite graph $G$ as the vertex-disjoint union of a graph $G_0$ and $t - k \ge 0$ copies of the star $K_{1, t+1}$:
+\begin{itemize}
+  \item $G_0$ has bipartition $(X, Y)$ where $Y = U$ and $X = \mathcal{F} \cup L$.
+  \item Between $\mathcal{F}$ and $U$, put an edge $F_i u$ iff $u \in F_i$.
+  \item For each $u \in U$, attach $t + 1 - d_B(u) \ge 1$ private pendant leaves in $L$, each adjacent only to $u$.
+\end{itemize}
+In $G_0$, every $u \in U$ has $\deg_{G_0}(u) = t + 1$, every $F_i \in \mathcal{F}$ has $\deg_{G_0}(F_i) = |F_i| \le t$, and every $l \in L$ has $\deg_{G_0}(l) = 1 \le t$. The total number of vertices of $G$ is $r + m + \sum_{u \in U}(t + 1 - d_B(u)) + (t - k)(t + 2) = O((m + r + k)^2)$, so $G$ is bipartite and constructed in polynomial time.
+
+We claim that $c_{\UNIP}(G) \le t$ if and only if $(U, \mathcal{F})$ admits a set cover of size at most $k$.
+
+\emph{($\Leftarrow$)} Suppose $\mathcal{C} \subseteq \mathcal{F}$ covers $U$ with $|\mathcal{C}| \le k$. Let $S \subseteq V(G)$ consist of $\mathcal{C}$ together with the centers of the $t - k$ padding stars $K_{1, t+1}$. Then $|S| - \nu(G[S]) \le |S| = |\mathcal{C}| + (t - k) \le t$. In $G - S$, every padding star becomes edgeless; every $u \in U$ loses at least one neighbor in $\mathcal{C}$ and thus has degree at most $t$; and all remaining vertices of $\mathcal{F} \cup L$ already had degree at most $t$. Hence $\Delta(G - S) \le t$, so $c_{\UNIP}(G) \le t$ by~\eqref{eq:bip}.
+
+\emph{($\Rightarrow$)} Suppose $c_{\UNIP}(G) \le t$. By~\eqref{eq:bip}, there exists $S \subseteq V(G)$ with $|S| - \nu(G[S]) \le t$ and $\Delta(G - S) \le t$. Since $|S| - \nu(G[S])$ sums additively over connected components of $G$, and each padding star $K_{1, t+1}$ has a vertex of degree $t + 1$, $S$ must intersect every padding star in at least one vertex, contributing at least $1$ per star to $|S| - \nu(G[S])$. Thus $S_0 := S \cap V(G_0)$ satisfies
+\[
+  |S_0| - \nu(G_0[S_0]) \le t - (t - k) = k \qquad\text{and}\qquad \Delta(G_0 - S_0) \le t.
+\]
+Let $M$ be a maximum matching of $G_0[S_0]$, and let $W := S_0 \setminus V(M)$ be the set of $M$-unmatched vertices of $S_0$. Consider the family $\mathcal{P} := M \cup \{\{w\} : w \in W\}$ of edges and singletons partitioning $S_0$. Then $|\mathcal{P}| = |M| + (|S_0| - 2|M|) = |S_0| - \nu(G_0[S_0]) \le k$.
+
+Assign to each piece $P \in \mathcal{P}$ a single set $F_P \in \mathcal{F}$ as follows:
+\begin{enumerate}
+  \item If $P = \{F_i\}$ with $F_i \in \mathcal{F}$, set $F_P := F_i$.
+  \item If $P = \{F_i, u\} \in M$ with $F_i \in \mathcal{F}$ and $u \in U$, set $F_P := F_i$ (note that $F_i u \in E(G_0)$ implies $u \in F_i$).
+  \item If $P = \{u\}$ with $u \in U$, or $P = \{l\}$ with $l \in L$ attached to $u \in U$, or $P = \{l, u\} \in M$ with $l \in L$ attached to $u \in U$, choose any $F_P \in \mathcal{F}$ containing $u$ (which exists since $\bigcup \mathcal{F} = U$).
+\end{enumerate}
+Let $\mathcal{C} := \{F_P : P \in \mathcal{P}\} \subseteq \mathcal{F}$; then $|\mathcal{C}| \le |\mathcal{P}| \le k$. To verify that $\mathcal{C}$ covers $U$, take any $u \in U$. Since $\deg_{G_0}(u) = t + 1$ and $\Delta(G_0 - S_0) \le t$, either $u \in S_0$ or $u$ has a neighbor $x \in S_0 \cap (\mathcal{F} \cup L)$.
+\begin{itemize}
+  \item If $u \in S_0$, then $u \in P$ for some $P \in \mathcal{P}$ (case~2 or~3), and in every case $u \in F_P \in \mathcal{C}$.
+  \item If $x \in S_0 \cap \mathcal{F}$ is adjacent to $u$, then $x \in P$ for some $P \in \mathcal{P}$ (case~1 or~2), so $F_P = x \in \mathcal{C}$ and $u \in x = F_P$.
+  \item If $x \in S_0 \cap L$ is a pendant leaf of $u$, then $x \in P$ for some $P \in \mathcal{P}$ (case~3), and $u \in F_P \in \mathcal{C}$.
+\end{itemize}
+Hence $\mathcal{C}$ is a set cover of $U$ of size at most $k$.
+\end{proof}
+
+\section{Improved Chromatic Bounds for Unipolar Covers}
+
+Proposition~4.5 of~\cite{KM2026} proved $\chi(G) \le t(2\omega(G) - 1) + 1$ whenever $c_{\UNIP}(G) \le t$. The following theorem improves both the $t = 2$ bound (by a factor of $2$) and the general coefficient of $t\omega(G)$ (from $2$ to $3/2$).
+
+\begin{theorem}[Question 3, Part 3]\label{thm:prop45}
+Let $G$ be a graph with $c_{\UNIP}(G) \le t$ and $\omega(G) = \omega \ge 2$.
+\begin{enumerate}
+  \item If $t = 2$, then $\chi(G) \le 2\omega$.
+  \item For every $t \ge 2$, $\chi(G) \le \lceil t/2 \rceil \omega + t(\omega - 1)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By~\eqref{eq:unip}, there exists $S \subseteq V(G)$ such that $\theta(G[S]) \le t$ and $\eq(G - S) \le t$. Let $A_1, \dots, A_t$ be cliques covering $S$. Pairing them as $A_1 \cup A_2$, $A_3 \cup A_4$, \dots\ covers $S$ by $\lceil t/2 \rceil$ induced subgraphs, each of which is co-bipartite (the complement of a bipartite graph) and hence perfect. Thus each pair has chromatic number at most $\omega(G) = \omega$, giving
+\[
+  \chi(G[S]) \le \left\lceil \frac{t}{2} \right\rceil \omega.
+\]
+For $t = 2$, this gives $\chi(G[S]) \le \omega$, and Lemma~\ref{lem:eq2} gives $\chi(G - S) = \omega(G - S) \le \omega$. Coloring $G[S]$ and $G - S$ with disjoint palettes yields $\chi(G) \le 2\omega$, proving~(1).
+
+For~(2), when $t = 2$ and $\omega = 2$ we have $\lceil 2/2 \rceil \cdot 2 + 2(2 - 1) = 4 = 2\omega$, which already holds by~(1). Assume now that $D := t(\omega - 1) \ge 3$. Since $\eq(G - S) \le t$, every vertex of $G - S$ belongs to at most one clique of size at most $\omega$ in each of the $t$ equivalence subgraphs, so $\Delta(G - S) \le t(\omega - 1) = D$.
+\begin{itemize}
+  \item If $\Delta(G - S) < D$, then greedy coloring gives $\chi(G - S) \le \Delta(G - S) + 1 \le D$.
+  \item If $\Delta(G - S) = D \ge 3$, then no connected component of $G - S$ is an odd cycle of maximum degree $D \ge 3$, and no connected component is $K_{D + 1}$ because $D + 1 = t(\omega - 1) + 1 > \omega \ge \omega(G - S)$ (as $(t - 1)(\omega - 1) \ge 1$). Hence Brooks' theorem gives $\chi(G - S) \le D = t(\omega - 1)$.
+\end{itemize}
+Combining with $\chi(G[S]) \le \lceil t/2 \rceil \omega$ gives $\chi(G) \le \lceil t/2 \rceil \omega + t(\omega - 1)$.
+\end{proof}
+
+\section{Asymptotically Tight Lower Bound for $g(w, t)$}
+
+Recall from Question~2 of~\cite{KM2026} that
+\[
+  g(w, t) := \max\bigl\{\chi(G) : \omega(G) \le w,\; c_{\coUNIP}(G) \le t\bigr\}.
+\]
+Theorem~3.2 and Proposition~3.3 of~\cite{KM2026} showed $w \cdot 2^{t-2} \le g(w, t) \le w \cdot 2^{t-1}$ for even $w$ and $t \ge 2$. We close this factor-of-$2$ gap to an additive gap of $w/2 - 1$.
+
+\begin{theorem}[Question 2]\label{thm:gwt}
+For every integer $t \ge 2$:
+\begin{enumerate}
+  \item For every even $w = 2r \ge 2$,
+  \[
+    w \cdot 2^{t-1} - \frac{w}{2} + 1 \;\le\; g(w, t) \;\le\; w \cdot 2^{t-1}.
+  \]
+  \item For every odd $w = 2r + 1 \ge 3$,
+  \[
+    (w - 1) \cdot 2^{t-1} - \frac{w - 1}{2} + 2 \;\le\; g(w, t) \;\le\; w \cdot 2^{t-1}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The upper bound $g(w, t) \le w \cdot 2^{t-1}$ is Theorem~3.2 of~\cite{KM2026}.
+
+For~(1), let $Z_1, \dots, Z_r$ be vertex-disjoint triangle-free graphs with $\chi(Z_i) = 2^t$ (for example, Mycielski graphs). For each $i \in \{1, \dots, r\}$, fix a proper coloring $\varphi_i : V(Z_i) \to \{0, 1\}^t$, and let
+\[
+  I_i := \bigl\{v \in V(Z_i) : \varphi_i(v) = (0, 0, \dots, 0)\bigr\}
+\]
+be the all-zero color class of $Z_i$. Define $G_{r, t}$ from the complete join $Z_1 \vee \dots \vee Z_r$ by deleting all edges between $I_i$ and $I_j$ for all $1 \le i < j \le r$.
+
+\emph{Clique number.} Since $G_{r, t} \subseteq Z_1 \vee \dots \vee Z_r$ and each $Z_i$ is triangle-free, $\omega(G_{r, t}) \le \sum_{i=1}^r \omega(Z_i) = 2r = w$.
+
+\emph{Co-unipolar cover number.} For each coordinate $\ell \in \{1, \dots, t\}$, define
+\[
+  P_{\ell, i} := \bigl\{v \in V(Z_i) : \varphi_i(v)_\ell = 1\bigr\} \quad (1 \le i \le r),
+  \qquad
+  A_\ell := \bigcup_{i=1}^r \bigl\{v \in V(Z_i) : \varphi_i(v)_\ell = 0\bigr\},
+\]
+and set $\pi_\ell := \{A_\ell, P_{\ell, 1}, \dots, P_{\ell, r}\}$. Since $\chi(Z_i) = 2^t$, each color class of $\varphi_i$ is nonempty, so every $P_{\ell, i}$ is nonempty. Moreover, if $u \in P_{\ell, i}$ and $v \in P_{\ell, j}$ with $i \ne j$, then $\varphi_i(u)_\ell = 1$ and $\varphi_j(v)_\ell = 1$, so $u \notin I_i$ and $v \notin I_j$, and hence $uv \in E(G_{r, t})$. Thus every $\pi_\ell$ is an admissible partition of $G_{r, t}$.
+
+We verify that $E(G_{r, t}) = \bigcup_{\ell=1}^t E(H_{\pi_\ell})$:
+\begin{itemize}
+  \item If $uv \in E(Z_i)$, then $\varphi_i(u) \ne \varphi_i(v)$, so $\varphi_i(u)_\ell \ne \varphi_i(v)_\ell$ for some $\ell \in \{1, \dots, t\}$. Then one of $u, v$ lies in $A_\ell$ and the other lies in $P_{\ell, i}$, so $uv \in E(H_{\pi_\ell})$.
+  \item If $uv \in E(G_{r, t})$ joins $Z_i$ to $Z_j$ ($i \ne j$), then by construction we cannot have both $u \in I_i$ and $v \in I_j$. Hence at least one of $\varphi_i(u), \varphi_j(v)$ has a $1$ in some coordinate $\ell \in \{1, \dots, t\}$. If both have a $1$ in coordinate $\ell$, then $u \in P_{\ell, i}$ and $v \in P_{\ell, j}$; if exactly one has a $1$ in coordinate $\ell$, then one lies in $P_{\ell, \cdot}$ and the other in $A_\ell$. In either case $uv \in E(H_{\pi_\ell})$.
+\end{itemize}
+Therefore $c_{\coUNIP}(G_{r, t}) \le t$.
+
+\emph{Chromatic number.} Consider any proper coloring $c$ of $G_{r, t}$. For each $i$, every vertex in $Z_i \setminus I_i$ is adjacent to every vertex of $Z_j$ for all $j \ne i$. Consequently, no color used on $Z_i \setminus I_i$ can appear in $Z_j$ for any $j \ne i$. Let $S_{\mathrm{shared}}$ be the set of colors appearing in at least two distinct copies $Z_i, Z_j$. Every vertex with a color in $S_{\mathrm{shared}}$ must lie in $\bigcup_{i=1}^r I_i$. For each $i$, since $I_i$ is an independent set, $\chi(Z_i - I_i) \ge \chi(Z_i) - 1 = 2^t - 1$, so $Z_i \setminus I_i$ uses at least $2^t - 1$ colors exclusive to $Z_i$.
+\begin{itemize}
+  \item If $S_{\mathrm{shared}} \ne \emptyset$, then $c$ uses at least $|S_{\mathrm{shared}}| + \sum_{i=1}^r (2^t - 1) \ge 1 + r(2^t - 1)$ colors.
+  \item If $S_{\mathrm{shared}} = \emptyset$, then the color palettes on $Z_1, \dots, Z_r$ are pairwise disjoint, so $c$ uses at least $\sum_{i=1}^r \chi(Z_i) = r \cdot 2^t \ge 1 + r(2^t - 1)$ colors.
+\end{itemize}
+Thus $\chi(G_{r, t}) \ge r(2^t - 1) + 1 = w \cdot 2^{t-1} - w/2 + 1$ (and equality holds by assigning one shared color to $\bigcup_{i=1}^r I_i$ and $2^t - 1$ exclusive colors to each $Z_i - I_i$).
+
+For~(2), when $w = 2r + 1 \ge 3$, consider $G'_{r, t} := G_{r, t} \vee \{u\}$ (adding one universal vertex $u$). Then $\omega(G'_{r, t}) = \omega(G_{r, t}) + 1 = 2r + 1 = w$ and $\chi(G'_{r, t}) = \chi(G_{r, t}) + 1 = r(2^t - 1) + 2 = (w - 1)2^{t-1} - (w - 1)/2 + 2$. To verify $c_{\coUNIP}(G'_{r, t}) \le t$, add $\{u\}$ as an extra singleton part to $\pi_1$ (admissible since $u$ is universal, and $H_{\pi_1}$ then covers all edges incident to $u$), and add $u$ to $A_\ell$ for $\ell = 2, \dots, t$.
+\end{proof}
+
+\section{Remaining Open Directions}
+
+The following questions from~\cite{KM2026} remain open:
+\begin{enumerate}
+  \item Question~1 of~\cite{KM2026}: whether there exists a constant $C$ such that every graph covered by $t$ perfect graphs satisfies $\chi(G) \le C^t \omega(G)$.
+  \item Determining the exact additive value of $g(w, t)$ within $[w \cdot 2^{t-1} - w/2 + 1,\; w \cdot 2^{t-1}]$ for $w \ge 3$ and $t \ge 2$.
+  \item Determining the exact sharp maximum of $\chi(G)$ over all graphs with $c_{\UNIP}(G) \le t$ and $\omega(G) \le \omega$ for $t \ge 3$ and $\omega \ge 3$.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{Diestel} R.~Diestel, \emph{Graph Theory}, 5th ed., Springer, 2017.
+\bibitem{GK2004} V.~Guruswami and S.~Khanna, \emph{On the hardness of 4-coloring a 3-colorable graph}, SIAM J.\ Discrete Math.\ \textbf{18} (2004), 30--40.
+\bibitem{KLS2000} S.~Khanna, N.~Linial, and S.~Safra, \emph{On the hardness of approximating the chromatic number}, Combinatorica \textbf{20} (2000), 393--415.
+\bibitem{KM2026} D.~\'A.~K\"oller and M.~Marits, \emph{Cover numbers by generalized split graphs and their subclasses}, arXiv:2611.35722, November 2026.
+\bibitem{Lehot1974} P.~G.~H.~Lehot, \emph{An optimal algorithm to detect a line graph and output its root graph}, J.\ ACM \textbf{21} (1974), 569--575.
+\bibitem{Roussopoulos1973} N.~D.~Roussopoulos, \emph{A $\max\{m, n\}$ algorithm for determining the graph $H$ from its line graph $G$}, Inform.\ Process.\ Lett.\ \textbf{2} (1973), 108--112.
+\end{thebibliography}
+
+\end{document}

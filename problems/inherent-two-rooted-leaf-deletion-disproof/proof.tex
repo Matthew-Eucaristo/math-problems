@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+
+\title{Disproof of the Leaf-Root Edge Deletion Conjecture for Non-Induced Inherent Graphs (arXiv:2611.06636)}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We disprove the second conjecture in Section~5 of Gurvich, Krnc, Milani\v{c}, and Vyalyi (\emph{Non-induced inherent graphs}, arXiv:2611.06636), which asserted that deleting the unique edge incident with a degree-one root $s \neq t$ of an inherent two-rooted graph $(H,s,t)$ always preserves inherence. For every integer $m \ge 2$, the inherent two-rooted path $(P_{2m+2}, v_0, v_{m+1})$ becomes non-inherent after deleting the edge $v_0 v_1$, being confined by the connected $(4m+1)$-vertex windmill graph $W_4(K_{m+1})$ of four $(m+1)$-cliques sharing a center vertex. The smallest instance ($m=2$) is $(P_6, v_0, v_3)$ confined by the $9$-vertex friendship graph $F_4$.
+\end{abstract}
+
+\section{Preliminaries}
+
+We follow the exact definitions of~\cite{GKMV2026} (arXiv:2611.06636) in the not-necessarily-induced (NNI) setting. A \emph{two-rooted graph} $(H,s,t)$ is a graph $H$ with two specified vertices $s,t \in V(H)$. A \emph{copy} $(\widetilde{H}, \tilde{s}, \tilde{t})$ of $(H,s,t)$ in a graph $G$ is a subgraph $\widetilde{H} \subseteq G$ with an isomorphism $\phi\colon H \to \widetilde{H}$ mapping $s \mapsto \tilde{s}$ and $t \mapsto \tilde{t}$. An \emph{extension} of $(\widetilde{H}, \tilde{s}, \tilde{t})$ in $G$ is obtained by choosing two distinct vertices $s', t' \in V(G) \setminus V(\widetilde{H})$ with $\tilde{s} s', \tilde{t} t' \in E(G)$. Such an extension is \emph{closable} if there exists an $s', t'$-path in $G - V(\widetilde{H})$. The copy $(\widetilde{H}, \tilde{s}, \tilde{t})$ is \emph{avoidable} in $G$ if every extension of it in $G$ is closable. Finally, $(H,s,t)$ is \emph{inherent} if every graph $G$ containing a copy of $H$ contains an avoidable copy of $(H,s,t)$; a graph $G$ containing $H$ with no avoidable copy of $(H,s,t)$ is said to \emph{confine} $(H,s,t)$.
+
+Section~5 of~\cite{GKMV2026} states the following conjecture:
+\begin{quote}
+\emph{Let $(H,s,t)$ be a two-rooted inherent graph such that $s \neq t$, $d_H(s) = 1$, and let $H'$ be obtained from $H$ by deleting the unique edge incident with $s$. Then $(H', s, t)$ is inherent.}
+\end{quote}
+
+\section{Infinite Family of Counterexamples}
+
+For any integer $m \ge 2$, let $H_m := P_{2m+2}$ be the path with vertices $v_0, v_1, \dots, v_{2m+1}$ and edges $v_i v_{i+1}$ ($0 \le i \le 2m$), with roots $s := v_0$ and $t := v_{m+1}$. Deleting the unique edge $v_0 v_1$ incident with $s$ produces $H'_m = P_{2m+1} + K_1$, whose components are the $(2m+1)$-vertex path $v_1 - v_2 - \dots - v_{2m+1}$ (with $t = v_{m+1}$ as its exact middle vertex) and the isolated vertex $s = v_0$.
+
+Let $W_4(K_{m+1})$ be the connected $(4m+1)$-vertex windmill graph formed by four cliques $C_1, C_2, C_3, C_4$ of order $m+1$ intersecting pairwise in a single common center vertex $0$; thus $W_4(K_{m+1}) - \{0\} = A_1 \sqcup A_2 \sqcup A_3 \sqcup A_4$ is the disjoint union of four $m$-cliques $A_j := C_j \setminus \{0\}$.
+
+\begin{theorem}\label{thm:disproof}
+For every integer $m \ge 2$:
+\begin{enumerate}
+  \item $(H_m, s, t)$ is inherent, with $s \neq t$ and $d_{H_m}(s) = 1$.
+  \item $(H'_m, s, t)$ is confined by $W_4(K_{m+1})$, and is therefore not inherent.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Since $H_m$ is a path and $s = v_0$ is an endpoint ($d_{H_m}(s) = 1$, $d_{H_m}(t) = 2$, $s \neq t$), the two-rooted path $(H_m, s, t)$ satisfies the NCI property, and is therefore inherent by the characterization of inherent two-rooted paths in~\cite{GKMV2026} (Theorem~\texttt{thm:ll'}).
+
+\medskip
+(2) First, $W_4(K_{m+1})$ contains a copy of $H'_m = P_{2m+1} + K_1$: traverse all $m$ vertices of $A_1$, step to $0$, traverse all $m$ vertices of $A_2$ (forming a copy of $P_{2m+1}$ with middle vertex $0$), and place $s$ at any vertex of $A_3$.
+
+Now let $(\widetilde{H}'_m, \tilde{s}, \tilde{t})$ be \emph{any} copy of $(H'_m, s, t)$ in $G := W_4(K_{m+1})$, and let $\widetilde{P} \subseteq \widetilde{H}'_m$ be its $P_{2m+1}$-component.
+Because $G - \{0\} = A_1 \sqcup A_2 \sqcup A_3 \sqcup A_4$ has every connected component of order $m < 2m+1$, the path $\widetilde{P}$ must contain the cut-vertex $0$. Removing $0$ splits $\widetilde{P}$ into at most two subpaths, each contained in a single component $A_j$ and therefore having at most $m$ vertices. Since $|V(\widetilde{P}) \setminus \{0\}| = 2m$, there must be exactly two subpaths, each of order $m$, exhausting two distinct components $A_i, A_j$ ($i \neq j$). In particular:
+\begin{itemize}
+  \item $0$ is the unique middle vertex of $\widetilde{P}$, so $\tilde{t} = 0$;
+  \item $V(\widetilde{P}) = \{0\} \cup A_i \cup A_j$.
+\end{itemize}
+Let $A_p, A_q$ be the two remaining $m$-cliques of $G - \{0\}$ ($\{i, j, p, q\} = \{1, 2, 3, 4\}$). Since $\tilde{s} \in V(G) \setminus V(\widetilde{P}) = A_p \sqcup A_q$, assume without loss of generality that $\tilde{s} \in A_p$. Because $|A_p| = m \ge 2$ and $A_p$ is a clique, there exists a vertex $s' \in A_p \setminus \{\tilde{s}\}$ adjacent to $\tilde{s}$. Likewise, pick any vertex $t' \in A_q$; then $t'$ is adjacent to $0 = \tilde{t}$ and $t' \neq s'$ (since $A_p \cap A_q = \varnothing$). Moreover, $s', t' \notin V(\widetilde{H}'_m) = \{0\} \cup A_i \cup A_j \cup \{\tilde{s}\}$.
+
+Hence adding the pendant edges $\tilde{s} s'$ and $\tilde{t} t'$ produces a valid extension of $(\widetilde{H}'_m, \tilde{s}, \tilde{t})$ in $G$. However, $0 \in V(\widetilde{H}'_m)$, so $G - V(\widetilde{H}'_m)$ is a subgraph of $G - \{0\} = \bigsqcup_{r=1}^4 A_r$, in which $s' \in A_p$ and $t' \in A_q$ lie in different connected components. Therefore no $s', t'$-path exists in $G - V(\widetilde{H}'_m)$, so this extension is not closable and $(\widetilde{H}'_m, \tilde{s}, \tilde{t})$ is not avoidable. Since the copy was arbitrary, $W_4(K_{m+1})$ confines $(H'_m, s, t)$.
+\end{proof}
+
+\begin{corollary}
+Taking $m = 2$ gives a $6$-vertex inherent two-rooted path $(P_6, v_0, v_3)$ whose leaf-root edge deletion $(P_5 + K_1, v_0, v_3)$ is confined by the $9$-vertex friendship graph $F_4 = W_4(K_3)$.
+\end{corollary}
+
+\begin{thebibliography}{1}
+\bibitem{GKMV2026}
+V.~Gurvich, M.~Krnc, M.~Milani\v{c}, and M.~Vyalyi,
+\emph{Non-induced inherent graphs}, arXiv:2611.06636, 2026.
+\end{thebibliography}
+
+\end{document}

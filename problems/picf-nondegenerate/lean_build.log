@@ -1,0 +1,9 @@
+ℹ [8706/8709] Built PICF.Basic (5.1s)
+info: PICF/Basic.lean:327:0: 'PICF.lengthen_by_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PICF/Basic.lean:328:0: 'PICF.shorten' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PICF/Basic.lean:329:0: 'PICF.exists_nonDeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8707/8709] Built PICF.Certificates (4.9s)
+info: PICF/Certificates.lean:279:0: 'PICF.table4_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PICF/Certificates.lean:280:0: 'PICF.table5_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8708/8709] Built PICF (4.0s)
+Build completed successfully (8709 jobs).

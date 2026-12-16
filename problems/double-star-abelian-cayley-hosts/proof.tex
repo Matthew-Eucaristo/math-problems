@@ -1,0 +1,117 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+
+\title{Exact Abelian Cayley Hosts of Double Stars:\\Resolution of Problem~1 of arXiv:2611.38607}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fokam Souop and Bitjoka (arXiv:2611.38607) introduced two arithmetic functions $L_*(a,b)$ and $U(a,b)$ sandwiching the minimum abelian Cayley host order $\eta(D_{a,b})$ of the double star $D_{a,b}$, verified $L_*(a,b)=U(a,b)$ computationally for $1\le b\le a\le 150$, and asked in Problem~1 whether equality holds for all positive integers $a,b$. We give a short elementary proof that $L_*(a,b)=\eta(D_{a,b})=U(a,b)$ for all $a,b\ge 1$. We also deduce an $O(\sqrt{a+b})$-time exact evaluation algorithm and prove that the unrounded upper bound $f(a,b)$ exceeds $\eta(D_{a,b})$ by arbitrarily large amounts.
+\end{abstract}
+
+\section{Setup and Main Theorem}
+
+For integers $a,b\ge 1$, let $D_{a,b}$ be the double star obtained from an edge $xy$ by attaching $a$ leaves to $x$ and $b$ leaves to $y$, and let $\eta(G)$ be the least order of a finite abelian group $\Gamma$ having a Cayley graph $\mathrm{Cay}(\Gamma,S)$ that contains $G$ as an induced subgraph. Following~\cite{FokamBitjoka2026}, define
+\[
+  f(a,b) := \min\bigl(3(a+b)-\gcd(a,b),\; 5\max(a,b)\bigr),
+\]
+its monotone upper envelope
+\[
+  U(a,b) := \min\bigl\{f(A,B) : A\ge a,\; B\ge b\bigr\},
+\]
+and the rounded Kneser lower bound
+\[
+  L_*(a,b) := \min_{1\le h\le a+b-1} F_h(a,b),
+  \qquad
+  F_h(a,b) := h\left(2\left\lceil\frac{a+b}{h}\right\rceil - 1 + \left\lceil\frac{a}{h}\right\rceil + \left\lceil\frac{b}{h}\right\rceil\right).
+\]
+Theorems~4.1 and~4.5 of~\cite{FokamBitjoka2026} establish $L_*(a,b)\le \eta(D_{a,b})\le U(a,b)$ for all $a,b\ge 1$.
+
+\begin{theorem}\label{thm:main}
+For all positive integers $a,b\ge 1$,
+\[
+  L_*(a,b) = \eta(D_{a,b}) = U(a,b).
+\]
+Moreover, every minimizer $h\in\{1,\dots,a+b-1\}$ of $F_h(a,b)$ satisfies
+\[
+  \left\lceil\frac{a+b}{h}\right\rceil = \left\lceil\frac{a}{h}\right\rceil + \left\lceil\frac{b}{h}\right\rceil.
+\]
+\end{theorem}
+
+\begin{proof}
+Because $L_*(a,b)\le \eta(D_{a,b})\le U(a,b)$ is already proved in~\cite{FokamBitjoka2026} (and $L_*(a,b)\le U(a,b)$ also follows directly by evaluating $F_h(A,B)$ at $h=\gcd(A,B)$ and $h=\max(A,B)$ for any $A\ge a, B\ge b$), it suffices to show that $U(a,b)\le F_h(a,b)$ for every integer $h\in\{1,\dots,a+b-1\}$, with strict inequality whenever $\lceil(a+b)/h\rceil < \lceil a/h\rceil + \lceil b/h\rceil$.
+
+Fix $h\in\{1,\dots,a+b-1\}$, and set
+\[
+  p := \left\lceil\frac{a}{h}\right\rceil \ge 1, \qquad
+  q := \left\lceil\frac{b}{h}\right\rceil \ge 1, \qquad
+  r := \left\lceil\frac{a+b}{h}\right\rceil.
+\]
+By definition of the ceiling function, $(p-1)h < a \le ph$ and $(q-1)h < b \le qh$. Adding these inequalities gives
+\[
+  (p+q-2)h < a+b \le (p+q)h,
+\]
+so $r\in\{p+q-1,\, p+q\}$.
+
+\medskip\noindent\textbf{Case 1: $r = p+q$.}
+Set $A := ph \ge a$ and $B := qh \ge b$. Then $h\mid \gcd(A,B)$, so $\gcd(A,B)\ge h$, and therefore
+\[
+  U(a,b) \le f(A,B) \le 3(A+B) - \gcd(A,B) \le 3(p+q)h - h = h(2r-1+p+q) = F_h(a,b).
+\]
+
+\medskip\noindent\textbf{Case 2: $r = p+q-1$.}
+Then $a+b \le (p+q-1)h$. Set $A := (p+q-1)h - b$ and $B := b$. Clearly $A\ge a$, $B\ge b$, and $A+B = (p+q-1)h$. Since $\gcd(A,B)\ge 1$,
+\[
+  U(a,b) \le f(A,B) \le 3(A+B) - \gcd(A,B) \le 3(p+q-1)h - 1 < 3(p+q-1)h = h(2r-1+p+q) = F_h(a,b).
+\]
+
+Thus $U(a,b)\le F_h(a,b)$ for every $h\in\{1,\dots,a+b-1\}$, proving $U(a,b)\le L_*(a,b)$ and hence $L_*(a,b)=\eta(D_{a,b})=U(a,b)$. Because Case~2 always yields a strict inequality $U(a,b) < F_h(a,b)$, any minimizer $h$ of $F_h(a,b)$ must fall into Case~1.
+\end{proof}
+
+\section{Fast Evaluation and Unbounded Envelope Gap}
+
+\begin{theorem}\label{thm:sqrt}
+For any positive integers $a,b\ge 1$, the exact value $\eta(D_{a,b})=L_*(a,b)$ can be computed in $O(\sqrt{a+b})$ arithmetic operations.
+\end{theorem}
+
+\begin{proof}
+For any positive integer $n$, the function $h\mapsto \lceil n/h\rceil$ takes at most $2\sqrt{n}$ distinct values on $\{1,\dots,n\}$: at most $\sqrt{n}$ for $h\le \sqrt{n}$, and at most $\sqrt{n}$ for $h>\sqrt{n}$ since $\lceil n/h\rceil \le \sqrt{n}+1$. Partition $\{1,\dots,a+b-1\}$ into maximal contiguous intervals $I=[h_{\min}, h_{\max}]$ on which $\lceil a/h\rceil$, $\lceil b/h\rceil$, and $\lceil(a+b)/h\rceil$ are all constant. There are at most $2(\sqrt{a}+\sqrt{b}+\sqrt{a+b}) = O(\sqrt{a+b})$ such intervals. On each interval $I$, the coefficient $2\lceil(a+b)/h\rceil - 1 + \lceil a/h\rceil + \lceil b/h\rceil$ is a positive constant, so $F_h(a,b)$ is strictly increasing in $h$ on $I$ and attains its minimum on $I$ at the left endpoint $h_{\min}$. Evaluating $F_{h_{\min}}(a,b)$ over all intervals computes $L_*(a,b)$ in $O(\sqrt{a+b})$ operations.
+\end{proof}
+
+\begin{theorem}\label{thm:gap}
+For every integer $h\ge 4$, let $a = 3h - 1$ and $b = 2h - 1$. Then
+\[
+  f(a,b) = 15h - 7, \qquad \eta(D_{a,b}) \le 14h,
+\]
+and hence $f(a,b) - \eta(D_{a,b}) \ge h - 7 \to \infty$ as $h\to\infty$.
+\end{theorem}
+
+\begin{proof}
+Since $2a - 3b = 2(3h-1) - 3(2h-1) = 1$, we have $\gcd(a,b) = 1$. Moreover,
+\[
+  3(a+b) - \gcd(a,b) = 3(5h-2) - 1 = 15h - 7 < 15h - 5 = 5a = 5\max(a,b),
+\]
+so $f(a,b) = 15h - 7$. On the other hand, setting $A = 3h = a+1 \ge a$ and $B = 2h = b+1 \ge b$ gives $\gcd(A,B) = h$, and therefore
+\[
+  \eta(D_{a,b}) = U(a,b) \le f(A,B) \le 3(A+B) - \gcd(A,B) = 15h - h = 14h.
+\]
+Hence $f(a,b) - \eta(D_{a,b}) \ge (15h - 7) - 14h = h - 7 \to \infty$.
+\end{proof}
+
+\begin{thebibliography}{1}
+\bibitem{FokamBitjoka2026}
+R.~Fokam Souop and L.~Bitjoka,
+\emph{Minimum abelian Cayley hosts: complete multipartite graphs, double stars, and a lower bound for the tree problem of Babai and S\'os},
+arXiv:2611.38607, 2026.
+\end{thebibliography}
+
+\end{document}

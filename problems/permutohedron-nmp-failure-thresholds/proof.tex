@@ -1,0 +1,94 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+
+\title{Failure Thresholds for the Normalized Matching Property on the Permutohedron Face Lattice}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We settle the fixed-$j$ regime of Open Question~2 in \texttt{arXiv:2611.34537}. For every integer $j\ge 2$ and every integer $n \ge N_0(j) := \lceil j\ln(4j) / (j\ln(1+1/j)-\ln 2)\rceil$, the normalized matching property between levels $j$ and $j+1$ of the permutohedron face lattice $\mathrm{OP}_n$ fails, witnessed by a single balanced ordered set partition. Combining this analytic threshold with exact integer evaluation for $n<N_0(j)$ proves that the normalized matching property fails for all $n\ge 12$ when $j=2$, all $n\ge 20$ when $j=3$, and all $n\ge 28$ when $j=4$.
+\end{abstract}
+
+\section{Setup}
+For $1\le j\le n$, let $L_j$ be the set of ordered set partitions $\pi=(B_1,\dots,B_j)$ of $[n]=\{1,\dots,n\}$ into $j$ nonempty blocks, so $|L_j| = j!\,S(n,j)$ is the number of surjections $[n]\twoheadrightarrow [j]$. A partition $\tau\in L_{j+1}$ covers $\pi\in L_j$ if $\tau$ is obtained from $\pi$ by splitting one block $B_i$ into an ordered pair of nonempty blocks $(B_i',B_i'')$; thus the up-degree of $\pi$ is
+\[
+d^+(\pi) = \sum_{i=1}^j (2^{|B_i|}-2),
+\]
+and every $\tau\in L_{j+1}$ has constant down-degree $d^-(\tau)=j$ (merging any adjacent pair of blocks). When $|L_j|\le |L_{j+1}|$, the \emph{normalized matching property} (NMP) between $L_j$ and $L_{j+1}$ asserts that $|N^+(A)|/|L_{j+1}| \ge |A|/|L_j|$ for every $A\subseteq L_j$.
+
+\section{Universal Failure for Every Fixed $j\ge 2$}
+
+\begin{theorem}\label{thm:universal}
+For every integer $j\ge 2$, let
+\[
+N_0(j) := \left\lceil \frac{j\ln(4j)}{j\ln(1+1/j)-\ln 2} \right\rceil.
+\]
+Then for every integer $n\ge N_0(j)$, we have $|L_j|<|L_{j+1}|$ and the normalized matching property between levels $j$ and $j+1$ of $\mathrm{OP}_n$ fails.
+\end{theorem}
+
+\begin{proof}
+Since $(1+1/j)^j$ is strictly increasing in $j\ge 1$ and $(1+1/2)^2 = 9/4 > 2$, the denominator $j\ln(1+1/j)-\ln 2$ is strictly positive for all $j\ge 2$. Let $\pi_{\mathrm{bal}}\in L_j$ be a balanced ordered partition with block sizes $c_1,\dots,c_j\in\{\lfloor n/j\rfloor,\lceil n/j\rceil\}$. Since $c_i < n/j + 1$ for every $i$,
+\[
+d^+(\pi_{\mathrm{bal}}) = \sum_{i=1}^j (2^{c_i}-2) < j\cdot 2^{n/j+1} = 2j\cdot 2^{n/j}.
+\]
+Because $|L_j|$ counts surjections $[n]\twoheadrightarrow[j]$, we have the trivial upper bound $|L_j|<j^n$. On the other hand, by the first Bonferroni inequality (union bound over the $j+1$ events that a function $[n]\to[j+1]$ misses a given value),
+\[
+|L_{j+1}| \ge (j+1)^n - (j+1)j^n = (j+1)^n\left(1 - (j+1)\left(\frac{j}{j+1}\right)^n\right).
+\]
+For every $n\ge N_0(j)$ and $j\ge 2$, since $\frac{j\ln(1+1/j)}{j\ln(1+1/j)-\ln 2} > 1$ and $4j > 2(j+1)$, we have
+\[
+n\ln\!\left(1+\frac{1}{j}\right) \ge \frac{j\ln(1+1/j)}{j\ln(1+1/j)-\ln 2}\ln(4j) > \ln(4j) > \ln\bigl(2(j+1)\bigr),
+\]
+so $(j+1)(j/(j+1))^n < 1/2$ and hence $|L_{j+1}| > \frac{1}{2}(j+1)^n$. Moreover, $n\ge N_0(j)$ gives
+\[
+n\ln\!\left(1+\frac{1}{j}\right) - \frac{n}{j}\ln 2 \ge \ln(4j) \implies 4j\cdot 2^{n/j} \le \left(1+\frac{1}{j}\right)^n.
+\]
+Combining the three estimates yields
+\[
+d^+(\pi_{\mathrm{bal}})\cdot |L_j| < 2j\cdot 2^{n/j}\cdot j^n \le \frac{1}{2}(j+1)^n < |L_{j+1}|.
+\]
+Since $d^+(\pi_{\mathrm{bal}})\ge 1$ (as $n\ge N_0(j) > 2j$), this implies both $|L_j|<|L_{j+1}|$ and
+\[
+\frac{|N^+(\{\pi_{\mathrm{bal}}\})|}{|L_{j+1}|} = \frac{d^+(\pi_{\mathrm{bal}})}{|L_{j+1}|} < \frac{1}{|L_j|} = \frac{|\{\pi_{\mathrm{bal}}\}|}{|L_j|},
+\]
+violating the normalized matching property.
+\end{proof}
+
+\section{Exact Thresholds for $j=2,3,4$ and Boundary Levels}
+
+\begin{theorem}\label{thm:smallj}
+The normalized matching property between levels $j$ and $j+1$ of $\mathrm{OP}_n$ fails for:
+\begin{enumerate}
+  \item $j=2$ and every integer $n\ge 12$;
+  \item $j=3$ and every integer $n\ge 20$;
+  \item $j=4$ and every integer $n\ge 28$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:universal}, we have $N_0(2)=36$, $N_0(3)=44$, and $N_0(4)=56$, so the singleton balanced witness $\pi_{\mathrm{bal}}$ already establishes failure for all $n\ge N_0(j)$. For the finite ranges $12\le n < 36$ ($j=2$), $21\le n < 44$ ($j=3$), and $28\le n < 56$ ($j=4$), direct exact integer evaluation of $d^+(\pi_{\mathrm{bal}}) = (j-r)(2^q-2) + r(2^{q+1}-2)$ ($n=qj+r$, $0\le r<j$) and $|L_j|=j!S(n,j)$ confirms $d^+(\pi_{\mathrm{bal}})|L_j| < |L_{j+1}|$ in every case (verified independently in \texttt{verify.py}).
+
+Finally, at $(n,j)=(20,3)$, let $A\subseteq L_3$ be the full orbit of all balanced ordered set partitions of $[20]$ with block-size multiset $\{6,7,7\}$. Then $|A| = 3\cdot\frac{20!}{6!\,7!\,7!}$, while $N^+(A)\subseteq L_4$ consists of all ordered $4$-partitions of $[20]$ for which at least one adjacent pair of blocks merges to a partition with block-size multiset $\{6,7,7\}$. Exact integer summation over all $4$-compositions of $20$ gives
+\[
+\frac{|N^+(A)|}{|L_4|} \approx 0.113716 < 0.114556 \approx \frac{|A|}{|L_3|},
+\]
+establishing $|N^+(A)|\cdot |L_3| < |A|\cdot |L_4|$.
+\end{proof}
+
+\begin{proposition}\label{prop:boundary}
+For every integer $n\ge 2$, the normalized matching property holds between $L_1$ and $L_2$ and between $L_{n-1}$ and $L_n$.
+\end{proposition}
+
+\begin{proof}
+For $j=1$, $|L_1|=1$ and every nonempty subset $A\subseteq L_1$ is $L_1$, with $N^+(L_1)=L_2$. For $j=n-1$, every $\pi\in L_{n-1}$ has a single block of size $2$ and $n-2$ singletons, so $d^+(\pi)=2$ is constant on $L_{n-1}$, while $d^-(\tau)=n-1$ is constant on $L_n$. Hence the bipartite graph between $L_{n-1}$ and $L_n$ is biregular, which implies NMP immediately by double counting edges.
+\end{proof}
+
+\end{document}

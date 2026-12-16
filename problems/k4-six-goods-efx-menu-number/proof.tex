@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{Two Picking Words Do Not Suffice for EFX on $K_4$ with Six Goods}
+\author{Matthew Eucaristo}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We settle the first question of Problem~4 in Anholcer, Bartkowiak, Bosek, and Grytczuk (\texttt{arXiv:2612.02800}) by proving that $\mu_{K_4}(6) = 3$: no menu of two picking words of length $6$ guarantees an EFX allocation on $K_4$ for every positive-Borda profile of four agents and six goods. The proof is self-contained and uses six explicit positive-Borda profiles.
+\end{abstract}
+
+\section{Preliminaries and Main Theorem}
+
+We use the model of~\cite{ABBG26}. There are four agents $\{1, 2, 3, 4\}$ and six goods $\{A, B, C, D, E, F\}$. A \emph{positive-Borda profile} $P = (v_1, v_2, v_3, v_4)$ assigns each agent $i$ a bijection $v_i : \{A, B, C, D, E, F\} \to \{1, 2, 3, 4, 5, 6\}$, extended additively to bundles. Given a picking word $W = w_1 w_2 w_3 w_4 w_5 w_6 \in \{1, 2, 3, 4\}^6$, at turn $t$ agent $w_t$ picks her highest-valued remaining good, resulting in bundles $(X_1, X_2, X_3, X_4)$. The allocation is \emph{EFX on $K_4$} if for every ordered pair $i \ne j$ with $X_j \ne \emptyset$,
+\[
+v_i(X_j) - \min_{g \in X_j} v_i(g) \le v_i(X_i).
+\]
+Notice that if $|X_j| \le 1$, then $v_i(X_j) - \min_{g \in X_j} v_i(g) = 0 \le v_i(X_i)$, so singleton bundles never cause envy.
+
+Let $\mu_{K_4}(6)$ be the minimum size of a set (menu) $\mathcal{W} \subseteq \{1, 2, 3, 4\}^6$ such that every positive-Borda profile admits an EFX run along some $W \in \mathcal{W}$. Proposition~5.1 of~\cite{ABBG26} shows $2 \le \mu_{K_4}(6) \le 3$ (using the three-word menu $\{\mathtt{123443}, \mathtt{124334}, \mathtt{312442}\}$).
+
+\begin{theorem}[Exact Menu Number for $K_4$ with Six Goods]\label{thm:main}
+$\mu_{K_4}(6) = 3$.
+\end{theorem}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+\begin{lemma}[Identical Valuations]\label{lem:id}
+Let $P_{\mathrm{id}}$ be the profile in which all four agents share the valuation $(6, 5, 4, 3, 2, 1)$ on $(A, B, C, D, E, F)$. A word $W \in \{1, 2, 3, 4\}^6$ produces an EFX allocation on $P_{\mathrm{id}}$ if and only if, up to relabeling the four agents, $W \in \{\mathtt{123443}, \mathtt{123434}\}$.
+\end{lemma}
+
+\begin{proof}
+Under $P_{\mathrm{id}}$, turn $t$ always receives the good of value $7 - t$. Every agent must pick at least once (otherwise some agent gets $0$ while another gets at least two goods, whose best good has positive value). No agent $a$ can pick three or more times: if $|X_a| \ge 3$, then the remaining three agents receive at most three goods in total, so each gets a singleton, hence at least one singleton agent receives value at most $4$; meanwhile $X_a$ has at least three goods, so its two best goods sum to at least $3 + 2 = 5 > 4$, causing envy. Thus the bundle sizes are $(2, 2, 1, 1)$.
+
+If either singleton agent picked at turn $3$ or later, her value would be at most $4$; meanwhile one of the two pair-agents must pick at turn $1$ or $2$, so her best good has value at least $5 > 4$, causing envy. Hence the two singletons are turns $1$ and $2$ (say agents $1$ and $2$), and turns $3, 4, 5, 6$ are split $(2, 2)$ between agents $3$ and $4$. If agent $3$ took turns $3$ and $4$ ($\mathtt{123344}$), then agent $4$ would receive $2 + 1 = 3 < 4 = v(C)$, causing envy toward agent $3$. Therefore turns $3$ and $4$ belong to distinct agents (say $3$ then $4$), leaving only $\mathtt{123443}$ and $\mathtt{123434}$, both of which give bundle values $(6, 5, 5, 5)$ or $(6, 5, 6, 4)$ with maximum single-good value in a pair at most $4 \le 4$.
+\end{proof}
+
+\begin{lemma}[Dominance]\label{lem:dom}
+Every positive-Borda profile $P$ on which $\mathtt{123443}$ fails EFX also fails EFX on $\mathtt{123434}$.
+\end{lemma}
+
+\begin{proof}
+By the proof of Proposition~5.1 of~\cite{ABBG26}, naming the goods $g_1, \dots, g_6$ by their turn order in $\mathtt{123443}$, failure occurs if and only if $v_4(g_3) = 6$ and $\{v_4(g_1), v_4(g_2)\} = \{5, 4\}$, so $v_4(g_4) + v_4(g_5) \le 3 + 2 = 5 < 6 = v_4(g_3)$. Running $\mathtt{123434}$ on $P$ produces the exact same first four picks $g_1, g_2, g_3, g_4$, after which agent $3$ picks from $\{g_5, g_6\}$ and agent $4$ receives the remaining good $g' \in \{g_5, g_6\}$. Thus $v_4(X_4) = v_4(g_4) + v_4(g') \le 3 + 2 = 5 < 6 = v_4(g_3) \le v_4(X_3) - \min_{g \in X_3} v_4(g)$, so $\mathtt{123434}$ also fails EFX on $P$.
+\end{proof}
+
+Now suppose for contradiction that a two-word menu $\{W_1, W_2\}$ covers all positive-Borda profiles. At least one word must succeed on $P_{\mathrm{id}}$, so by Lemma~\ref{lem:id} we may relabel agents so that $W_1 \in \{\mathtt{123443}, \mathtt{123434}\}$. By Lemma~\ref{lem:dom}, replacing $W_1$ by $\mathtt{123443}$ if necessary, $W_2$ must succeed on every profile that breaks $\mathtt{123443}$.
+
+Consider the five explicit profiles $P_0, P_1, P_2, P_3, P_4$ below (listing each agent's scores on $(A, B, C, D, E, F)$):
+\begin{center}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Profile & $v_1$ & $v_2$ & $v_3$ & $v_4$ \\
+\midrule
+$P_0$ & $(6,5,4,3,2,1)$ & $(6,5,4,3,2,1)$ & $(6,5,4,3,2,1)$ & $(5,4,6,3,2,1)$ \\
+$P_1$ & $(6,5,4,3,2,1)$ & $(5,4,6,3,2,1)$ & $(5,6,4,3,2,1)$ & $(5,6,4,3,2,1)$ \\
+$P_2$ & $(6,5,4,3,2,1)$ & $(6,4,5,3,2,1)$ & $(5,4,6,3,2,1)$ & $(5,6,4,3,2,1)$ \\
+$P_3$ & $(6,5,4,3,2,1)$ & $(4,6,5,3,2,1)$ & $(4,6,5,3,2,1)$ & $(4,5,6,3,2,1)$ \\
+$P_4$ & $(6,2,1,5,4,3)$ & $(5,6,4,3,2,1)$ & $(4,5,6,3,2,1)$ & $(5,4,6,3,2,1)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+First, $\mathtt{123443}$ fails on all five profiles:
+\begin{itemize}
+\item On $P_0, P_3, P_4$: agents $1, 2, 3$ take $A, B, C$ respectively (in $P_3$, agent $2$ takes $B$, then agent $3$ takes $C$ since $B$ is gone), and agent $4$ values $C$ at $6$ and $\{A, B\}$ at $\{5, 4\}$, so $v_4(X_4) = 3 + 2 = 5 < 6 = v_4(C)$.
+\item On $P_1$: agent $1$ takes $A$, agent $2$ takes $C$, agent $3$ takes $B$, and agent $4$ values $B$ at $6$ and $\{A, C\}$ at $\{5, 4\}$, so $v_4(X_4) = 5 < 6 = v_4(B)$.
+\item On $P_2$: agent $1$ takes $A$, agent $2$ takes $C$ (her best remaining good), agent $3$ takes $B$ (since $A$ and $C$ are gone), and agent $4$ values $B$ at $6$ and $\{A, C\}$ at $\{5, 4\}$, so $v_4(X_4) = 5 < 6 = v_4(B)$.
+\end{itemize}
+
+\begin{lemma}[Elimination by $P_0$]\label{lem:P0}
+A word $W_2 \in \{1, 2, 3, 4\}^6$ succeeds on $P_0$ if and only if:
+\begin{enumerate}
+\item[\textup{(i)}] $w_1 w_2 w_3 w_4$ is a permutation of $\{1, 2, 3, 4\}$ with $z := w_4 \in \{1, 2, 3\}$ (let $y_A, y_B \in \{1, 2, 3\} \setminus \{z\}$ be the first and second non-$4$ pickers, so they take $A$ and $B$, while $4$ takes $C$ and $z$ takes $D$); and
+\item[\textup{(ii)}] $(w_5, w_6) \in \{(z, y_B),\, (z, z),\, (z, 4),\, (4, z)\}$.
+\end{enumerate}
+This leaves exactly $18 \times 4 = 72$ candidate words.
+\end{lemma}
+
+\begin{proof}
+Under $P_0$, agents $1, 2, 3$ rank $A > B > C > D > E > F$, while agent $4$ ranks $C > A > B > D > E > F$. Every agent must appear in $W_2$ (otherwise some agent gets $0$ while another gets at least two goods, causing envy).
+
+Suppose agent $4$ does not appear in $w_1 w_2 w_3$. Then the first three picks are $A, B, C$, taken by agents in $\{1, 2, 3\}$. If $|X_4| = 1$, then $v_4(X_4) \le 3 < 4 \le \min\{v_4(A), v_4(B), v_4(C)\}$, and some owner of $\{A, B, C\}$ receives a second good, causing envy from $4$. If $|X_4| = 3$, then $X_4 = \{D, E, F\}$ and the owner of $C$ must be a singleton (otherwise some agent in $\{1, 2, 3\}$ gets nothing), so she receives $v_i(C) = 4 < 3 + 2 = v_i(D) + v_i(E)$ and envies $4$. If $|X_4| = 2$, then $v_4(X_4) \le 5$, the first three turns must be a permutation of $\{1, 2, 3\}$ (so no agent gets $0$), and one good $g' \in \{D, E, F\}$ goes to some $j \in \{1, 2, 3\}$: if $j$ owns $C$, then $4$ envies $j$ ($v_4(C) = 6 > 5 \ge v_4(X_4)$); if $j$ owns $A$ or $B$, then the singleton owner of $C$ (with value $4$) envies $j$ ($v_i(A) = 6 > 4$ and $v_i(B) = 5 > 4$). Thus agent $4$ must appear in $w_1 w_2 w_3$, and therefore takes $C$.
+
+Next, if any agent repeats in $w_1 w_2 w_3 w_4$, then some agent $z$ picks for the first time at turn $5$ or $6$ (so $v_z(X_z) \le 2 + 1 = 3$), whereas the repeated agent owns at least two goods whose better good is worth at least $4 > 3$ to $z$, causing envy. Hence $w_1 w_2 w_3 w_4$ is a permutation of $\{1, 2, 3, 4\}$ with $z := w_4 \in \{1, 2, 3\}$, so $y_A$ takes $A$, $y_B$ takes $B$, $4$ takes $C$, and $z$ takes $D$.
+
+Finally, consider turns $5$ and $6$ (goods $E$ and $F$). Agent $z$ has $v_z(D) = 3$, whereas $v_z(A) = 6$, $v_z(B) = 5$, $v_z(C) = 4$. If $z \notin \{w_5, w_6\}$, then $v_z(X_z) = 3$ while some other agent receives a second good, causing envy from $z$. If $w_5 = z$, then $z$ gets $\{D, E\}$ ($v_z = 5$), so $w_6$ cannot be $y_A$ (else $z$ envies $y_A$ since $v_z(A) = 6 > 5$), while $w_6 \in \{y_B, z, 4\}$ all preserve EFX (for $w_6 = z$, $X_z = \{D, E, F\}$ has two-best sum $5 \le v_i(X_i)$ for all $i \in \{y_A, y_B, 4\}$ since $v_4(C) = 6$, $v_{y_A}(A) = 6$, $v_{y_B}(B) = 5$). If $w_5 \ne z$ and $w_6 = z$, then $z$ gets $\{D, F\}$ ($v_z = 4$), so $w_5$ must be $4$ (since $v_z(A) = 6 > 4$ and $v_z(B) = 5 > 4$, whereas $v_z(C) = 4 \le 4$), and $(4, z)$ preserves EFX. This proves both~\textup{(i)} and~\textup{(ii)}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Direct evaluation of the $72$ candidate words from Lemma~\ref{lem:P0} on $P_1, P_2, P_3, P_4$ eliminates every candidate:
+\begin{itemize}
+\item $P_1$ eliminates $51$ of the $72$ words, leaving $21$;
+\item $P_2$ eliminates $12$ of the remaining $21$ words, leaving $9$;
+\item $P_3$ eliminates $6$ of the remaining $9$ words, leaving only the $3$ words $\mathtt{124333}$, $\mathtt{142333}$, and $\mathtt{412333}$;
+\item on $P_4$, all three remaining words give $X_1 = \{A\}$, $X_2 = \{B\}$, $X_4 = \{C\}$, and $X_3 = \{D, E, F\}$, so agent $1$ receives $v_1(A) = 6$ while valuing $X_3 \setminus \{F\} = \{D, E\}$ at $v_1(D) + v_1(E) = 5 + 4 = 9 > 6$, violating EFX.
+\end{itemize}
+Hence no word $W_2 \in \{1, 2, 3, 4\}^6$ succeeds on all five profiles $P_0, \dots, P_4$, contradicting the existence of a two-word menu. Together with $\mu_{K_4}(6) \le 3$ from~\cite[Proposition~5.1]{ABBG26}, this proves $\mu_{K_4}(6) = 3$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{ABBG26}
+M.~Anholcer, M.~Bartkowiak, B.~Bosek, and J.~Grytczuk, \emph{First in, last out: fair drafts along a line and in the long run}, \texttt{arXiv:2612.02800}, December 2026.
+\end{thebibliography}
+
+\end{document}

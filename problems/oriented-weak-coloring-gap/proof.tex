@@ -1,0 +1,76 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+
+\title{Unbounded Gap for Oriented Weak Coloring Numbers and Complete $k=1$ Resolution:\\Results on Problems~1 and~2 of arXiv:2611.33681}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve the weak-coloring halves of Problems~\texttt{CON--dd-+-} and~\texttt{half2} of arXiv:2611.33681 in the negative, and resolve both problems completely in the affirmative at $k=1$. Specifically, every forest $F$ satisfies $\overrightarrow{\mathrm{wcol}}^+_k(F)=1$ for all $k\ge 1$, whereas the directed path $\vec{P}_{2^m}$ satisfies $\overrightarrow{\mathrm{wcol}}_{2^m-1}(\vec{P}_{2^m})=m+1\to\infty$; thus no function $g$ can bound $\overrightarrow{\mathrm{wcol}}_k(G)\le g(\overrightarrow{\mathrm{wcol}}^+_k(G))$ uniformly over all $G$ and $k\ge 1$. Already on $P_4$ at $k=2$, $\overrightarrow{\mathrm{wcol}}_2(P_4)=3 > 2 = 2\overrightarrow{\mathrm{wcol}}^+_2(P_4)$ and $\lceil \overrightarrow{\mathrm{wcol}}_2(P_4)/2\rceil = 2 > 1 = \overrightarrow{\mathrm{wcol}}^+_2(P_4)$. Conversely, at $k=1$, every graph $G$ satisfies $\overrightarrow{\mathrm{col}}_1(G)\le 2\overrightarrow{\mathrm{col}}^+_1(G)$ and admits an orientation $\vec{G}$ with $\overrightarrow{\mathrm{col}}^+_1(\vec{G})=\overrightarrow{\mathrm{wcol}}^+_1(\vec{G})=\lceil \overrightarrow{\mathrm{col}}_1(G)/2\rceil$.
+\end{abstract}
+
+\section{Strong Refutation for Weak Coloring Numbers}
+
+Following arXiv:2611.33681, for a digraph $\vec{G}=(V,A)$, total order $\sigma$ on $V$, and $y\in V$, $W^{k,+}_{\vec{G},\sigma}(y)$ is the set of vertices $x\le_\sigma y$ reachable from $y$ by a directed path of length $\le k$ whose vertices $z$ all satisfy $x\le_\sigma z$, and $W^{k,-}_{\vec{G},\sigma}(y)$ is defined symmetrically using directed paths from $x$ to $y$. We set $W^k_{\vec{G},\sigma}(y)=W^{k,+}_{\vec{G},\sigma}(y)\cup W^{k,-}_{\vec{G},\sigma}(y)$, $\overrightarrow{\mathrm{wcol}}^+_k(\vec{G})=\min_\sigma\max_y |W^{k,+}_{\vec{G},\sigma}(y)|$, and $\overrightarrow{\mathrm{wcol}}_k(\vec{G})=\min_\sigma\max_y |W^k_{\vec{G},\sigma}(y)|$, taking the maximum over all orientations $\vec{G}\in\mathcal{O}(G)$ to define $\overrightarrow{\mathrm{wcol}}^+_k(G)$ and $\overrightarrow{\mathrm{wcol}}_k(G)$.
+
+\begin{theorem}\label{thm:wcol-gap}
+\begin{enumerate}
+  \item For every finite forest $F$, every orientation $\vec{F}\in\mathcal{O}(F)$, and every $k\ge 1$,
+  \[
+    \overrightarrow{\mathrm{wcol}}^+_k(\vec{F}) = \overrightarrow{\mathrm{col}}^+_k(\vec{F}) = 1.
+  \]
+  \item For every $m\ge 1$ and every $k\ge 2^m - 1$, the directed path $\vec{P}_{2^m}$ on $2^m$ vertices satisfies
+  \[
+    \overrightarrow{\mathrm{wcol}}_k(P_{2^m}) \ge \overrightarrow{\mathrm{wcol}}_k(\vec{P}_{2^m}) = m + 1.
+  \]
+  \item For every $k\ge 2$, $\overrightarrow{\mathrm{wcol}}_k(P_4)=3$ while $\overrightarrow{\mathrm{wcol}}^+_k(P_4)=1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Since $F$ is acyclic, every orientation $\vec{F}$ is a directed acyclic graph and therefore admits a topological ordering $\sigma$ in which every arc $(u,v)$ satisfies $u <_\sigma v$. Along any directed path starting at $y$, vertices strictly increase in $\sigma$, so no $x <_\sigma y$ can be reached from $y$ by a directed path of any length. Hence $W^{k,+}_{\vec{F},\sigma}(y) = S^{k,+}_{\vec{F},\sigma}(y) = \{y\}$ for all $y\in V(F)$ and all $k\ge 1$, giving $\overrightarrow{\mathrm{wcol}}^+_k(\vec{F})=\overrightarrow{\mathrm{col}}^+_k(\vec{F})=1$.
+
+(2) Let $\vec{P}_n$ be the directed path $v_1\to v_2\to\dots\to v_n$. For any $x=v_i$ and $y=v_j$, the unique path in $P_n$ between $x$ and $y$ is a directed path from $x$ to $y$ if $i < j$ (giving $x\in W^{k,-}_{\vec{P}_n,\sigma}(y)$ whenever $k\ge j-i$ and every vertex between $v_i$ and $v_j$ is $\ge_\sigma x$), and a directed path from $y$ to $x$ if $i > j$ (giving $x\in W^{k,+}_{\vec{P}_n,\sigma}(y)$ under the same condition). Thus $W^k_{\vec{P}_n,\sigma}(y)$ coincides with the undirected weak $k$-reachable set $W^k_{P_n,\sigma}(y)$ for every ordering $\sigma$.
+
+We prove by induction on $m\ge 0$ that for any total order $\sigma$ on $V(\vec{P}_{2^m})$, there exists $y\in V(\vec{P}_{2^m})$ with $|W^{2^m-1}_{\vec{P}_{2^m},\sigma}(y)|\ge m+1$. For $m=0$, $|W^0(v_1)|=1$. For $m\ge 1$, let $x=v_i$ be the $\sigma$-minimum vertex of $\vec{P}_{2^m}$. Deleting $x$ leaves two directed subpaths of lengths $i-1$ and $2^m-i$; since $(i-1)+(2^m-i)=2^m-1$, at least one subpath $Q$ has at least $2^{m-1}$ vertices. By induction applied to the first $2^{m-1}$ vertices of $Q$ (with the induced ordering $\sigma|_Q$), there is a vertex $y\in V(Q)$ that weakly $(2^{m-1}-1)$-reaches at least $m$ vertices inside $Q$. Since $x$ is the $\sigma$-minimum of the entire path $\vec{P}_{2^m}$, every vertex on the unique directed path between $y$ and $x$ (of length at most $2^m-1$) is $\ge_\sigma x$, so $x\in W^{2^m-1}_{\vec{P}_{2^m},\sigma}(y)$ as well. Thus $|W^{2^m-1}_{\vec{P}_{2^m},\sigma}(y)|\ge m+1$. The upper bound $\le m+1$ holds by placing the midpoint of each subpath first recursively.
+
+(3) For $P_4 = (v_1,v_2,v_3,v_4)$ with $k=2$: let $x$ be the $\sigma$-minimum vertex of $\vec{P}_4$. If $x\in\{v_2,v_3\}$, say $x=v_2$, then $x$ is adjacent to $v_3$ and at distance $2$ from $v_4$; letting $y$ be the later of $\{v_3,v_4\}$ in $\sigma$, $y$ weakly $2$-reaches $x$, the earlier of $\{v_3,v_4\}$, and itself (size $3$). If $x\in\{v_1,v_4\}$, say $x=v_1$, then $v_2,v_3$ are both within distance $2$ of $x$, so the later of $\{v_2,v_3\}$ weakly $2$-reaches $x$, the earlier of $\{v_2,v_3\}$, and itself (size $3$). Putting $(v_2,v_3,v_1,v_4)$ attains $3$.
+\end{proof}
+
+\begin{corollary}
+No function $g:\mathbb{N}\to\mathbb{N}$ satisfies $\overrightarrow{\mathrm{wcol}}_k(G)\le g(\overrightarrow{\mathrm{wcol}}^+_k(G))$ for all graphs $G$ and all $k\ge 1$. Moreover, for every $k\ge 2$, $P_4$ violates both $\overrightarrow{\mathrm{wcol}}_k(G)\le 2\overrightarrow{\mathrm{wcol}}^+_k(G)$ (Problem~\texttt{CON--dd-+-}) and the existence of an orientation $\vec{G}$ with $\overrightarrow{\mathrm{wcol}}^+_k(\vec{G})=\lceil \overrightarrow{\mathrm{wcol}}_k(G)/2\rceil$ (Problem~\texttt{half2}).
+\end{corollary}
+
+\section{Complete Positive Resolution at $k=1$}
+
+\begin{theorem}\label{thm:k1}
+For every finite graph $G$,
+\[
+  \overrightarrow{\mathrm{col}}_1(G) = \overrightarrow{\mathrm{wcol}}_1(G) = \mathrm{degen}(G) + 1 \le 2\overrightarrow{\mathrm{col}}^+_1(G),
+\]
+and there exists an orientation $\vec{G}\in\mathcal{O}(G)$ such that
+\[
+  \overrightarrow{\mathrm{col}}^+_1(\vec{G}) = \overrightarrow{\mathrm{wcol}}^+_1(\vec{G}) = \left\lceil \frac{\overrightarrow{\mathrm{col}}_1(G)}{2} \right\rceil.
+\]
+\end{theorem}
+
+\begin{proof}
+At $k=1$, strong and weak reachability coincide, and $\overrightarrow{\mathrm{col}}_1(G)=\mathrm{col}(G)=\mathrm{degen}(G)+1$. Let $d=\mathrm{degen}(G)$, and let $H\subseteq G$ be a nonempty subgraph with minimum degree $\delta(H)\ge d$. Add a dummy vertex $z$ adjacent to all odd-degree vertices of $H$ to form an Eulerian graph $H^*$, orient each connected component of $H^*$ along an Eulerian circuit, delete $z$, and orient all edges of $E(G)\setminus E(H)$ arbitrarily to obtain $\vec{G}_1\in\mathcal{O}(G)$. Every vertex $v\in V(H)$ satisfies $d^+_{\vec{H}}(v)\ge \lfloor d_H(v)/2\rfloor \ge \lfloor d/2\rfloor$. In any total order $\sigma$ of $V(G)$, let $y^*$ be the $\sigma$-maximum vertex of $V(H)$; every out-neighbor of $y^*$ in $\vec{H}$ precedes $y^*$ in $\sigma$, so
+\[
+  |S^{1,+}_{\vec{G}_1,\sigma}(y^*)| \ge 1 + d^+_{\vec{H}}(y^*) \ge \lfloor d/2\rfloor + 1 = \left\lceil \frac{d+1}{2} \right\rceil = \left\lceil \frac{\overrightarrow{\mathrm{col}}_1(G)}{2} \right\rceil.
+\]
+Hence $\overrightarrow{\mathrm{col}}^+_1(G) \ge \overrightarrow{\mathrm{col}}^+_1(\vec{G}_1) \ge \lceil \overrightarrow{\mathrm{col}}_1(G)/2\rceil$, giving $\overrightarrow{\mathrm{col}}_1(G)\le 2\overrightarrow{\mathrm{col}}^+_1(G)$.
+
+Finally, let $\vec{G}_0\in\mathcal{O}(G)$ be any acyclic orientation of $G$, so $\overrightarrow{\mathrm{col}}^+_1(\vec{G}_0)=1 \le \lceil \overrightarrow{\mathrm{col}}_1(G)/2\rceil \le \overrightarrow{\mathrm{col}}^+_1(\vec{G}_1)$. Reversing a single arc $(u,v)$ in a digraph changes $|S^{1,+}_{\vec{G},\sigma}(y)|$ by at most $1$ for every $y$ and every $\sigma$, and therefore changes $\overrightarrow{\mathrm{col}}^+_1(\vec{G})$ by at most $1$. Walking from $\vec{G}_0$ to $\vec{G}_1$ by reversing one differing arc at a time, the discrete intermediate value property guarantees an intermediate orientation $\vec{G}\in\mathcal{O}(G)$ with $\overrightarrow{\mathrm{col}}^+_1(\vec{G}) = \lceil \overrightarrow{\mathrm{col}}_1(G)/2\rceil$.
+\end{proof}
+
+\end{document}

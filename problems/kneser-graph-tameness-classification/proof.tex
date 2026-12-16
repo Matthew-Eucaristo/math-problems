@@ -1,0 +1,181 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newcommand{\kLLY}{\kappa_{\mathrm{LLY}}}
+\newcommand{\Stab}{\operatorname{Stab}}
+
+\title{Complete Classification of Tame and Strongly Tame Kneser Graphs in the Intermediate Range}
+\author{Matthew Eucaristo}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve Question~8.1 (\texttt{q:kneser}) of Mijailovic and Petrache (\texttt{arXiv:2612.06772}) completely across the entire intermediate range $2k + 1 \le n \le 3k - 2$ ($k \ge 3$). We prove that $K(n, k)$ is tame if and only if it is strongly tame, if and only if either $n = 2k + 1$ (all odd graphs $O_{k+1}$) or $n = 2k + 2$ with $k \not\equiv 3 \pmod 4$. For every odd graph $O_{k+1} = K(2k + 1, k)$ ($k \ge 2$), we also derive the exact closed-form Lin--Lu--Yau curvature at every distance $1 \le d \le k$, showing that curvature alternates in sign between odd distances $d \le k - 2$ and even distances $2 \le d \le k - 1$ for all $k \ge 2$.
+\end{abstract}
+
+\section{Preliminaries and Main Theorems}
+
+For integers $n > 2k \ge 2$, the Kneser graph $K(n, k)$ has vertex set $\binom{[n]}{k}$, with $x \sim y$ iff $x \cap y = \emptyset$. Write $r := n - 2k \ge 1$. By Valencia-Pabon and Vera~\cite{VV05}, the graph distance between $x, y \in \binom{[n]}{k}$ with $|x \cap y| = s$ ($0 \le s \le k - 1$) is
+\begin{equation}\label{eq:kdist}
+d_{n,k}(s) := \begin{cases}
+1 & \text{if } s = 0, \\
+\min\!\Bigl(2\Bigl\lceil \dfrac{k - s}{r} \Bigr\rceil,\; 2\Bigl\lceil \dfrac{s}{r} \Bigr\rceil + 1\Bigr) & \text{if } 1 \le s \le k - 1.
+\end{cases}
+\end{equation}
+
+We use the layer decomposition and tameness definitions of Mijailovic and Petrache~\cite{MP26}. Fix distinct vertices $x, y$ at distance $d := d(x, y)$. Partition $\Gamma(x)$ into $\Gamma^g_y(x)$ (distance $d - 1$ to $y$), $\Gamma^*_y(x)$ (distance $d$ to $y$), and $\Gamma^+_y(x)$ (distance $d + 1$ to $y$), and similarly $\Gamma(y)$. Further refine $\Gamma^* = \Gamma^{-1} \sqcup \Gamma^R$ (where $u \in \Gamma^{-1}_y(x)$ iff there is $w \in \Gamma^*_x(y)$ with $d(u, w) = d - 1$) and $\Gamma^+ = \Gamma^0 \sqcup \Gamma^1 \sqcup \Gamma^h$ (where $u \in \Gamma^0_y(x)$ iff there is $w \in \Gamma^+_x(y)$ with $d(u, w) = d$, and $u \in \Gamma^1_y(x)$ iff $u \notin \Gamma^0_y(x)$ and there is $w \in \Gamma^+_x(y) \setminus \Gamma^0_x(y)$ with $d(u, w) = d + 1$). Let $B^i(x, y)$ ($i \in \{-1, 0, 1\}$) be the bipartite witness graph between $\Gamma^i_y(x)$ and $\Gamma^i_x(y)$. By Lemma~4.2 of~\cite{MP26}, a regular graph is \emph{tame} at $(x, y)$ iff each $B^i(x, y)$ ($i \in \{-1, 0, 1\}$) admits a perfect matching. It is \emph{strongly tame} at $(x, y)$ iff in addition there exist minimum vertex covers $C^{\pm 1}$ of $B^{\pm 1}(x, y)$ covering every mixed pair $(u, w)$ (distance $d$ between $\Gamma^*$ and $\Gamma^+$) having no endpoint in $\Gamma^0$.
+
+\begin{theorem}[Complete Classification for $2k + 1 \le n \le 3k - 2$]\label{thm:class}
+For all integers $k \ge 3$ and $2k + 1 \le n \le 3k - 2$, the following are equivalent:
+\begin{enumerate}
+\item[\textup{(1)}] $K(n, k)$ is tame at every pair of distinct vertices;
+\item[\textup{(2)}] $K(n, k)$ is strongly tame at every pair of distinct vertices;
+\item[\textup{(3)}] either $n = 2k + 1$, or $n = 2k + 2$ with $k \not\equiv 3 \pmod 4$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact Curvature of All Odd Graphs]\label{thm:odd}
+For every $k \ge 2$ and every pair of vertices $x, y$ of the odd graph $O_{k+1} = K(2k + 1, k)$ at distance $d = d(x, y) \in \{1, \dots, k\}$,
+\[
+\kLLY(x, y) = \begin{cases}
+\dfrac{2(d - k)}{(k + 1)d} & \text{if } d \text{ is odd and } 1 \le d \le k - 2, \\[8pt]
+\dfrac{k - 2}{2(k + 1)(k - 1)} & \text{if } k \text{ is even and } d = k - 1, \\[8pt]
+\dfrac{3}{2k} & \text{if } k \text{ is odd and } d = k, \\[8pt]
+\dfrac{3k + 2}{2k(k + 1)} & \text{if } k \text{ is even and } d = k, \\[8pt]
+\dfrac{1}{k + 1} & \text{if } d \text{ is even and } 2 \le d \le k - 1.
+\end{cases}
+\]
+\end{theorem}
+
+\section{Orbit Decomposition of Neighbourhoods in $K(n, k)$}
+
+Fix $x, y \in \binom{[n]}{k}$ with $|x \cap y| = s$ ($0 \le s \le k - 1$), and partition $[n]$ into $A := x \cap y$ ($|A| = s$), $B := x \setminus y$ ($|B| = k - s$), $C := y \setminus x$ ($|C| = k - s$), and $D := [n] \setminus (x \cup y)$ ($|D| = s + r$). Every $u \in \Gamma(x)$ is a $k$-subset of $C \cup D$, and every $w \in \Gamma(y)$ is a $k$-subset of $B \cup D$. Under $\Stab(x, y) \cong S_A \times S_B \times S_C \times S_D$, $\Gamma(x)$ decomposes into orbits
+\[
+O_a := \{u \in \Gamma(x) : |u \cap C| = a\}, \qquad |O_a| = \binom{k - s}{a}\binom{s + r}{k - a},
+\]
+and $\Gamma(y)$ decomposes symmetrically into twin orbits $O'_b := \{w \in \Gamma(y) : |w \cap B| = b\}$ of size $|O'_b| = |O_b|$, where $\max(0, k - s - r) \le a, b \le k - s$. For $u \in O_a$ and $w \in O'_b$:
+\begin{enumerate}
+\item $d(u, y) = d_{n,k}(a)$ and $d(x, w) = d_{n,k}(b)$ depend only on $a$ and $b$, so each layer is a union of orbits;
+\item $u \cap w = (u \cap D) \cap (w \cap D)$, whose size $t = |u \cap w|$ ranges over the full interval
+\begin{equation}\label{eq:trange}
+[\,t_{\min}(a, b),\; t_{\max}(a, b)\,] := \bigl[\,\max(0,\, (k - a) + (k - b) - (s + r)),\; \min(k - a,\, k - b)\,\bigr].
+\end{equation}
+\end{enumerate}
+
+\begin{lemma}[Orbit Self-Matching and Covering]\label{lem:orbit}
+Fix $(x, y)$ in $K(n, k)$.
+\begin{enumerate}
+\item[\textup{(a)}] If for every $i \in \{-1, 0, 1\}$ and every orbit $O_a \subseteq \Gamma^i_y(x)$ there exists an edge of $B^i(x, y)$ between $O_a$ and its twin orbit $O'_a$, then $K(n, k)$ is tame at $(x, y)$.
+\item[\textup{(b)}] If $K(n, k)$ is tame at $(x, y)$ and no mixed pair has an endpoint in $\Gamma^R_y(x) \cup \Gamma^R_x(y) \cup \Gamma^h_y(x) \cup \Gamma^h_x(y)$, then $K(n, k)$ is strongly tame at $(x, y)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(a)} The induced bipartite subgraph of $B^i(x, y)$ on $(O_a, O'_a)$ is vertex-transitive under $\Stab(x, y)$ on each side (with $|O_a| = |O'_a|$), hence regular; if nonempty, it has a perfect matching by Hall's Marriage Theorem. Combining these matchings across all orbits in $\Gamma^i_y(x)$ yields a perfect matching of $B^i(x, y)$.
+\textup{(b)} Taking $C^{-1} := \Gamma^{-1}_y(x)$ and $C^1 := \Gamma^1_y(x)$ gives minimum vertex covers of $B^{\pm 1}(x, y)$ (by K\"onig's theorem), and every mixed pair $(u, w)$ without an endpoint in $\Gamma^0 \cup \Gamma^R \cup \Gamma^h$ has $u \in \Gamma^{-1}_y(x) \cup \Gamma^1_y(x) = C^{-1} \cup C^1$.
+\end{proof}
+
+\section{Non-Tame Families (Obstructions)}
+
+\begin{proposition}[Non-Tameness for $2k + 3 \le n \le 3k - 2$]\label{prop:r3}
+If $k \ge 5$ and $3 \le r \le k - 2$ (equivalently $2k + 3 \le n \le 3k - 2$), then $K(n, k)$ is not tame at any adjacent pair $(x, y)$.
+\end{proposition}
+
+\begin{proof}
+Let $x \sim y$ ($s = 0$, $d = 1$). Then $|C| = |B| = k$ and $|D| = r$. For $u \in O_a$ ($k - r \le a \le k$): $a = k$ gives $u = y \in \Gamma^g_y(x)$, while $a \le k - 1$ gives $1 \le a \le k - 1$ (since $k - r \ge 2$), so $d(u, y) = 2 = d + 1$ and $u \in \Gamma^+_y(x)$. Two vertices $u \in O_a$ and $w \in O'_b$ ($a, b \le k - 1$) satisfy $d(u, w) = 1 = d$ iff $(u \cap D) \cap (w \cap D) = \emptyset$, i.e., iff $(k - a) + (k - b) \le r$.
+
+Consider the orbit $O_{k - r + 1} \subseteq \Gamma^+_y(x)$ (where $|u \cap D| = r - 1$). Every $w \in O'_b \subseteq \Gamma^+_x(y)$ satisfies $|w \cap D| = k - b \ge 1$, so $(r - 1) + (k - b) \le r$ forces $k - b = 1$, i.e., $b = k - 1$. Since $(r - 1) + 1 = r$ is achievable, $O_{k - r + 1} \subseteq \Gamma^0_y(x)$ and its entire neighbourhood in $B^0(x, y)$ is contained in $O'_{k - 1}$. However, since $2 \le r - 1 \le k - 3$ and $k \ge 5$,
+\[
+|O_{k - r + 1}| = \binom{k}{k - r + 1}\binom{r}{r - 1} = r\binom{k}{r - 1} \ge r\binom{k}{2} = \frac{rk(k - 1)}{2} > rk = \binom{k}{k - 1}\binom{r}{1} = |O'_{k - 1}|,
+\]
+violating Hall's Marriage Condition in $B^0(x, y)$.
+\end{proof}
+
+\begin{proposition}[Non-Tameness for $n = 2k + 2$ and $k \equiv 3 \pmod 4$]\label{prop:r2fail}
+If $n = 2k + 2$ ($r = 2$) and $k = 4m + 3$ with $m \ge 1$, then $K(n, k)$ is not tame at pairs with intersection size $s = 2m + 1$.
+\end{proposition}
+
+\begin{proof}
+At $s = 2m + 1$, we have $k - s = 2m + 2$, $|D| = s + 2 = 2m + 3$, and by~\eqref{eq:kdist}, $d = \min(2\lceil(2m+2)/2\rceil, 2\lceil(2m+1)/2\rceil + 1) = \min(2m + 2, 2m + 3) = 2m + 2$. The three orbits $O_a$ ($a \in \{2m, 2m+1, 2m+2\}$) have distances to $y$:
+\begin{itemize}
+\item $a = 2m$: $d_{n,k}(2m) = \min(2m + 4, 2m + 1) = 2m + 1 = d - 1 \implies O_{2m} \subseteq \Gamma^g_y(x)$;
+\item $a = 2m + 1$: $d_{n,k}(2m + 1) = \min(2m + 2, 2m + 3) = 2m + 2 = d \implies O_{2m+1} \subseteq \Gamma^*_y(x)$;
+\item $a = 2m + 2$: $d_{n,k}(2m + 2) = \min(2m + 2, 2m + 3) = 2m + 2 = d \implies O_{2m+2} \subseteq \Gamma^*_y(x)$.
+\end{itemize}
+For $u \in O_a$ and $w \in O'_b$ with $a, b \in \{2m + 1, 2m + 2\}$, achieving $d(u, w) = d - 1 = 2m + 1$ (odd) requires $2\lceil t/2 \rceil + 1 = 2m + 1$, i.e., $t \le 2m$. By~\eqref{eq:trange}, for $a = 2m + 1$:
+\begin{itemize}
+\item if $b = 2m + 1$, then $t_{\min}(2m+1, 2m+1) = (2m + 2) + (2m + 2) - (2m + 3) = 2m + 1 > 2m$, so there is no edge between $O_{2m+1}$ and $O'_{2m+1}$ in $B^{-1}(x, y)$;
+\item if $b = 2m + 2$, then $t_{\min}(2m+1, 2m+2) = (2m + 2) + (2m + 1) - (2m + 3) = 2m$, which achieves $d_{n,k}(2m) = 2m + 1 = d - 1$.
+\end{itemize}
+Thus $O_{2m+1} \subseteq \Gamma^{-1}_y(x)$ has its entire $B^{-1}$-neighbourhood inside $O'_{2m+2}$. However,
+\[
+|O_{2m+1}| = \binom{2m + 2}{2m + 1}\binom{2m + 3}{2m + 2} = 2(m + 1)(2m + 3) > (m + 1)(2m + 3) = \binom{2m + 2}{2m + 2}\binom{2m + 3}{2m + 1} = |O'_{2m+2}|,
+\]
+violating Hall's Marriage Condition in $B^{-1}(x, y)$.
+\end{proof}
+
+\section{Strong Tameness of $O_{k+1}$ and $K(2k + 2, k)$ ($k \not\equiv 3 \pmod 4$)}
+
+\begin{proof}[Proof of Theorem~\ref{thm:odd} and the $n = 2k + 1$ case of Theorem~\ref{thm:class}]
+For $r = 1$ ($n = 2k + 1$, $k \ge 2$), $d_{2k+1,k}(s) = \min(2(k - s), 2s + 1)$, and $\Gamma(x)$ has degree $k + 1$ with exactly two orbits: $O_{k - s - 1}$ (size $k - s$, missing one element of $C$) and $O_{k - s}$ (size $s + 1$, missing one element of $D$). By~\eqref{eq:trange}:
+\begin{itemize}
+\item On $(O_{k-s-1}, O'_{k-s-1})$, $t = s + 1$ identically;
+\item On $(O_{k-s}, O'_{k-s})$, $t \in \{\max(0, s - 1), s\}$.
+\end{itemize}
+We evaluate the layers directly in every case:
+\begin{enumerate}
+\item \emph{$d$ odd ($s \le (k - 1)/2$, $d = 2s + 1$).} Here $d_{2k+1,k}(k - s) = 2s = d - 1$, so $O_{k-s} = \Gamma^g_y(x)$ (size $s + 1$). For $O_{k-s-1}$ (size $k - s$), $d_{2k+1,k}(k - s - 1) = \min(2s + 2, 2k - 2s - 1)$:
+\begin{itemize}
+\item If $d \le k - 2$ ($2s + 2 < 2k - 2s - 1$): $O_{k-s-1} = \Gamma^+_y(x)$, and $t = s + 1$ gives $d_{2k+1,k}(s + 1) = 2s + 3 = d + 2$, so $O_{k-s-1} = \Gamma^h_y(x)$ and $\Gamma^{-1} = \Gamma^0 = \Gamma^1 = \Gamma^* = \emptyset$. Strongly tame with $\kLLY = \frac{2(s+1) - 2(k-s)}{(k+1)(2s+1)} = \frac{2(d - k)}{(k+1)d}$.
+\item If $k$ is even and $d = k - 1$ ($s = (k - 2)/2$): $O_{k-s-1} = \Gamma^+_y(x)$, and $t = s + 1 = k/2$ gives $d_{2k+1,k}(k/2) = k = d + 1$, so $O_{k-s-1} = \Gamma^1_y(x)$ (self-matched) and $\Gamma^* = \Gamma^h = \emptyset$. Strongly tame with $\kLLY = \frac{2(k/2) - (k/2 + 1)}{(k+1)(k-1)} = \frac{k - 2}{2(k+1)(k-1)}$.
+\item If $k$ is odd and $d = k$ ($s = (k - 1)/2$): $d_{2k+1,k}(k - s - 1) = k = d$, so $O_{k-s-1} = \Gamma^*_y(x)$ (size $(k+1)/2$), and $t = s + 1 = (k+1)/2$ gives $d_{2k+1,k}((k+1)/2) = k - 1 = d - 1$, so $O_{k-s-1} = \Gamma^{-1}_y(x)$ (self-matched) and $\Gamma^+ = \Gamma^R = \emptyset$. Strongly tame with $\kLLY = \frac{2\frac{k+1}{2} + \frac{k+1}{2}}{(k+1)k} = \frac{3}{2k}$.
+\end{itemize}
+\item \emph{$d$ even ($s \ge k/2$, $d = 2(k - s)$).} Here $d_{2k+1,k}(k - s - 1) = 2(k - s) - 1 = d - 1$, so $O_{k-s-1} = \Gamma^g_y(x)$ (size $k - s$). For $O_{k-s}$ (size $s + 1$), $d_{2k+1,k}(k - s) = \min(2s, 2(k - s) + 1)$:
+\begin{itemize}
+\item If $k$ is even and $d = k$ ($s = k/2$): $d_{2k+1,k}(k/2) = k = d$, so $O_{k-s} = \Gamma^*_y(x)$ (size $k/2 + 1$). Since $s \ge 1$, $t = s - 1 = k/2 - 1$ is attained on $(O_{k-s}, O'_{k-s})$ and gives $d_{2k+1,k}(k/2 - 1) = k - 1 = d - 1$, so $O_{k-s} = \Gamma^{-1}_y(x)$ (self-matched) and $\Gamma^+ = \Gamma^R = \emptyset$. Strongly tame with $\kLLY = \frac{2(k/2) + (k/2 + 1)}{(k+1)k} = \frac{3k + 2}{2k(k+1)}$.
+\item If $d \le k - 1$ ($s > k/2$): $d_{2k+1,k}(k - s) = d + 1$, so $O_{k-s} = \Gamma^+_y(x)$. Taking $t = s$ on $(O_{k-s}, O'_{k-s})$ gives $d_{2k+1,k}(s) = d$, so $O_{k-s} = \Gamma^0_y(x)$ (self-matched) and $\Gamma^* = \Gamma^1 = \Gamma^h = \emptyset$. Strongly tame with $\kLLY = \frac{2(k - s)}{(k+1)\cdot 2(k - s)} = \frac{1}{k + 1}$.
+\end{itemize}
+\end{enumerate}
+In every case, Lemma~\ref{lem:orbit} establishes strong tameness and Corollary~4.5 of~\cite{MP26} yields the exact curvature formulas of Theorem~\ref{thm:odd}.
+\end{proof}
+
+\begin{proposition}[Strong Tameness of $K(2k + 2, k)$ for $k \not\equiv 3 \pmod 4$]\label{prop:r2pass}
+For every integer $k \ge 4$ with $k \equiv 0, 1, 2 \pmod 4$, the Kneser graph $K(2k + 2, k)$ is strongly tame at every pair of distinct vertices.
+\end{proposition}
+
+\begin{proof}
+Write $r = 2$, $n = 2k + 2$, and fix $s \in \{0, \dots, k - 1\}$ with $d = d_{n,k}(s)$. Every orbit in $\Gamma(x)$ has the form $O_{k - s - \delta}$ with $\delta \in \{0, 1, 2\}$ (and $k - s - \delta \ge 0$). By~\eqref{eq:trange}, for $u \in O_{k-s-\delta}$ and $w \in O'_{k-s-\delta'}$, the intersection size $t = |u \cap w|$ ranges over $[\max(0, s + \delta + \delta' - 2),\, \min(s + \delta, s + \delta')]$; in particular, for the self-orbit pair $\delta = \delta'$:
+\[
+\delta = 0:\ t \in [\max(0, s - 2),\, s]; \qquad \delta = 1:\ t \in [s,\, s + 1]; \qquad \delta = 2:\ t \in \{s + 2\}.
+\]
+We verify the two hypotheses of Lemma~\ref{lem:orbit}:
+
+\emph{1. Layers $\Gamma^0$ and $\Gamma^1$.} For $\delta \in \{0, 1\}$, $t = s$ lies in the self-orbit range and yields $d_{n,k}(s) = d$; hence any orbit $\delta \in \{0, 1\}$ contained in $\Gamma^+$ automatically belongs to $\Gamma^0$ and self-matches in $B^0$. We claim $\delta = 2$ never lies in $\Gamma^0$. Indeed, for $\delta = 2$ we have $a = k - s - 2$ and $t = s + \delta' \in \{s, s + 1, s + 2\}$. If $d$ is even ($d = 2\lceil(k-s)/2\rceil \le 2\lceil s/2 \rceil$), then $2\lceil(k - s - 2)/2\rceil + 1 = d - 1$, so $\delta = 2$ lies in $\Gamma^g$, not $\Gamma^+$. If $d$ is odd ($d = 2\lceil s/2 \rceil + 1 \le 2\lceil(k-s)/2\rceil$), then $\delta = 0$ has $d_{n,k}(k - s) = 2\lceil s/2 \rceil = d - 1$ ($\delta = 0 \in \Gamma^g$, not $\Gamma^+$); $\delta = 1$ lies in $\Gamma^+$ only when $s$ is even (so $d = s + 1$ and $2\lceil(s+1)/2\rceil = s + 2 = d + 1$), in which case $t = s + 1$ gives $d_{n,k}(s + 1) = \min(2\lceil(k-s-1)/2\rceil, s + 3)$, which cannot equal the odd number $d = s + 1$; and $t = s + 2$ gives $d_{n,k}(s + 2) = \min(2\lceil(k-s-2)/2\rceil, 2\lceil s/2 \rceil + 3)$, which cannot equal the odd number $d = 2\lceil s/2 \rceil + 1$. Thus $\delta = 2 \notin \Gamma^0$. Consequently, every orbit in $\Gamma^0$ has $\delta \in \{0, 1\}$ (self-matched), and $\Gamma^1 \cup \Gamma^h$ contains at most the single orbit $\delta = 2$ (which, if in $\Gamma^1$, must self-match).
+
+\emph{2. Layer $\Gamma^*$ (showing $\Gamma^R = \emptyset$ and self-matching in $B^{-1}$).} Suppose $\delta \in \{0, 1, 2\}$ lies in $\Gamma^*$, i.e., $d_{n,k}(k - s - \delta) = \min(2\lceil(s+\delta)/2\rceil,\, 2\lceil(k-s-\delta)/2\rceil + 1) = d$.
+\begin{itemize}
+\item If $d$ is odd ($d = 2\lceil s/2 \rceil + 1$), equality requires $2\lceil(k-s-\delta)/2\rceil + 1 = d$, so $k - s - \delta \le 2\lceil s/2 \rceil = d - 1$, i.e., $k - (s + \delta) \le d - 1$. Taking $t = s + \delta$ (always in the self-orbit range) gives $2\lceil(k - t)/2\rceil \le d - 1$; since $d_{n,k}(t) \ge d - 1$ by the triangle inequality, $d_{n,k}(s + \delta) = d - 1$. Thus every $\delta \in \Gamma^*$ lies in $\Gamma^{-1}$ and self-matches (and $\Gamma^R = \emptyset$).
+\item If $d$ is even ($d = 2\lceil(k - s)/2\rceil \le 2\lceil s/2 \rceil$), equality requires $2\lceil(s + \delta)/2\rceil = d$. Since $2\lceil(s + 2)/2\rceil = 2\lceil s/2 \rceil + 2 > d$, we cannot have $\delta = 2$. Achieving $d_{n,k}(t) = d - 1$ (odd) requires $2\lceil t/2 \rceil + 1 = d - 1$, i.e., $t \le d - 2$. For $\delta = 0$, $t_{\min} = \max(0, s - 2) \le 2\lceil s/2 \rceil - 2 = d - 2$ (as $2\lceil s/2 \rceil = d$), so $t = t_{\min}$ achieves $d - 1$ (self-matched). For $\delta = 1$, $2\lceil(s+1)/2\rceil = d$ holds together with $t_{\min} = s \le d - 2$ whenever $s$ is even (then $d = s + 2$, so $t_{\min} = s = d - 2$, self-matched). The sole remaining case is $\delta = 1$ with $s = 2m + 1$ odd: then $d = 2\lceil(s + 1)/2\rceil = 2m + 2$, so $2\lceil(k - s)/2\rceil = 2m + 2$ forces $k - (2m + 1) \in \{2m + 1, 2m + 2\}$, i.e., $k \in \{4m + 2, 4m + 3\}$. If $k = 4m + 2$, then $2\lceil(k - s - 1)/2\rceil + 1 = 2m + 1 < 2m + 2 = d$, so $\delta = 1 \in \Gamma^g$, not $\Gamma^*$. The only case where $\delta = 1 \in \Gamma^*$ with $s$ odd is $k = 4m + 3 \equiv 3 \pmod 4$, excluded by hypothesis. Hence $\Gamma^R = \emptyset$ and every orbit in $\Gamma^{-1}$ self-matches.
+\end{itemize}
+
+\emph{3. Absence of mixed pairs touching $\Gamma^R \cup \Gamma^h$.} We already proved $\Gamma^R = \emptyset$. Suppose $\Gamma^h \ne \emptyset$; then $\Gamma^h = O_{k - s - 2}$ ($\delta = 2$) lies in $\Gamma^+$, which as shown in Step~1 requires $d$ odd with $s$ even ($d = s + 1$) and $d_{n,k}(k - s - 2) = s + 2$, hence $2\lceil(k - s - 2)/2\rceil + 1 \ge s + 2$, i.e., $k - s - 2 \ge s + 1$, so $k - s \ge s + 3$. Then for $\delta' \in \{0, 1\}$, we have $2\lceil(k - s - \delta')/2\rceil + 1 \ge 2\lceil(s + 2)/2\rceil + 1 = s + 3 > s + 1 = d$, while $2\lceil(s + \delta')/2\rceil$ is even ($\ne d$), so neither $\delta' = 0$ nor $\delta' = 1$ can lie in $\Gamma^*$. Thus $\Gamma^* = \emptyset$ whenever $\Gamma^h \ne \emptyset$. By Lemma~\ref{lem:orbit}(a)--(b), $K(2k + 2, k)$ is strongly tame at $(x, y)$.
+\end{proof}
+
+Combining Propositions~\ref{prop:r3}, \ref{prop:r2fail}, and~\ref{prop:r2pass} with the $n = 2k + 1$ case proves Theorem~\ref{thm:class}.
+
+\begin{thebibliography}{9}
+\bibitem{MP26}
+V.~Mijailovic and M.~Petrache, \emph{Lin--Lu--Yau Curvature by Counting: Closed Formulas at Pairs of Vertices}, \texttt{arXiv:2612.06772}, December 2026.
+\bibitem{VV05}
+M.~Valencia-Pabon and J.-C.~Vera, \emph{On the diameter of Kneser graphs}, Discrete Mathematics \textbf{305} (2005), 383--385.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,386 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Cay}{\operatorname{Cay}}
+
+\title{Cyclic Hamilton Cycle Decompositions of Carousel Tournaments:\\
+Prime-Power Obstruction and Complete Semiprime Classification}
+\author{Matthew Eucaristo}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For an odd integer $n \ge 3$, the carousel tournament is the Cayley tournament
+$T_n = \Cay(\Z_n, \{1, 2, \dots, (n-1)/2\})$.
+Liao, Peng, Li, and Ma (\href{https://arxiv.org/abs/2610.07102}{arXiv:2610.07102},
+October 2026, Problem~1.2) asked for which odd integers $n$ the tournament $T_n$ admits
+a cyclic (translation-invariant) Hamilton cycle decomposition, proving existence for
+$n = pq$ with primes $7 \le p < q$ and leaving open $p \in \{3, 5\}$ and all other odd
+composite orders. We resolve the prime-power and semiprime cases completely:
+\begin{enumerate}
+\item For every odd prime $p \ge 3$ and every integer $k \ge 2$, $T_{p^k}$ admits
+\emph{no} cyclic Hamilton cycle decomposition.
+\item Neither $T_{15}$ nor $T_{21}$ admits a cyclic Hamilton cycle decomposition.
+\item For every prime $q \ge 11$, $T_{3q}$ admits a cyclic Hamilton cycle decomposition;
+and for every prime $q \ge 7$, $T_{5q}$ admits a cyclic Hamilton cycle decomposition.
+\end{enumerate}
+Our existence proof introduces an elementary, primitive-root-free two-half zigzag
+Hamiltonian difference sequence on $\Z_q$ (valid for every odd $q \ge 5$). Combined with
+Liao--Peng--Li--Ma's theorem for $7 \le p < q$, this yields the exact classification for
+all odd semiprimes $n = pq$ ($3 \le p \le q$ prime): $T_{pq}$ admits a cyclic Hamilton
+cycle decomposition if and only if $p < q$ and $pq \notin \{15, 21\}$.
+\end{abstract}
+
+\section{Preliminaries and Orbit-Step Characterization}
+
+For an odd integer $n \ge 3$, let $S_n := \{1, 2, \dots, (n-1)/2\} \subset \Z_n$.
+The \emph{carousel tournament} $T_n = \Cay(\Z_n, S_n)$ has vertex set $\Z_n$ and an arc
+$x \to y$ whenever $y - x \in S_n$. A Hamilton cycle of $T_n$ is identified with its
+successor permutation $\sigma \in \operatorname{Sym}(\Z_n)$: a single $n$-cycle such that
+$\sigma(x) - x \in S_n$ for all $x \in \Z_n$.
+
+Let $t \in \operatorname{Sym}(\Z_n)$ be the translation $t(x) = x + 1$. A Hamilton cycle
+decomposition $\mathcal{F}$ of $T_n$ is \emph{cyclic} if $t \sigma t^{-1} \in \mathcal{F}$
+for every $\sigma \in \mathcal{F}$. Since each vertex has out-degree $(n-1)/2$ and each
+Hamilton cycle uses one outgoing arc per vertex, $|\mathcal{F}| = (n-1)/2$.
+
+\begin{lemma}[Orbit-Step Characterization]\label{lem:orbit-step}
+Let $n \ge 3$ be odd and let $\mathcal{F}$ be a cyclic Hamilton cycle decomposition of $T_n$.
+Consider the conjugation action of $\langle t \rangle \cong \Z_n$ on $\mathcal{F}$.
+\begin{enumerate}
+\item Every orbit $\mathcal{O} \subseteq \mathcal{F}$ has size $d \mid n$ with
+$1 \le d \le (n-1)/2 < n$.
+\item If $\sigma \in \mathcal{O}$ belongs to an orbit of size $d$, then
+$\sigma(x + d) = \sigma(x) + d$ for all $x \in \Z_n$. Hence the outgoing step
+$s(x) := \sigma(x) - x \in S_n$ depends only on $x \bmod d$, defining a $d$-tuple
+$(s_0, \dots, s_{d-1}) \in S_n^d$ of pairwise distinct elements.
+\item The subsets $D(\mathcal{O}) := \{s_0, \dots, s_{d-1}\}$ over all orbits $\mathcal{O}$
+form a partition of $S_n$.
+\item A tuple $(s_0, \dots, s_{d-1}) \in S_n^d$ defines a single $n$-cycle
+$\sigma(x) = x + s_{x \bmod d}$ on $\Z_n$ if and only if:
+\begin{enumerate}
+\item[(a)] the induced map $\bar{\sigma} \colon \Z_d \to \Z_d$,
+$\bar{\sigma}(r) = r + s_r \pmod d$, is a single $d$-cycle on $\Z_d$; and
+\item[(b)] $\gcd\!\left(\sum_{r=0}^{d-1} s_r,\, n\right) = d$.
+\end{enumerate}
+In particular, if $d = 1$ then $\gcd(s_0, n) = 1$, and if $d > 1$ then
+$d \nmid s_r$ for every $r \in \Z_d$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) By the orbit-stabilizer theorem, $d = |\mathcal{O}|$ divides $|\langle t \rangle| = n$,
+and $d \le |\mathcal{F}| = (n-1)/2 < n$.
+
+(2)--(3) The stabilizer of $\sigma$ in $\langle t \rangle$ has index $d$, so it is
+$\langle t^d \rangle$. Thus $t^d \sigma t^{-d} = \sigma$, i.e., $\sigma(x + d) = \sigma(x) + d$,
+which gives $s(x + d) = s(x)$. For $0 \le k < d$, the translated cycle
+$\sigma_k := t^k \sigma t^{-k}$ satisfies $\sigma_k(x) - x = s(x - k) = s_{(x-k)\bmod d}$.
+Evaluating at $x = 0$, the $d$ distinct cycles $\sigma_0, \dots, \sigma_{d-1} \in \mathcal{O}$
+use outgoing steps $s_0, s_{d-1}, \dots, s_1$ at vertex $0$. Because $\mathcal{F}$ partitions
+all arcs out of $0$, the steps $s_0, \dots, s_{d-1}$ are pairwise distinct and the sets
+$D(\mathcal{O})$ partition $S_n$.
+
+(4) Since $\sigma(x + d) = \sigma(x) + d$, $\sigma$ projects to $\bar{\sigma}$ on $\Z_d$.
+If $\bar{\sigma}$ had a cycle of length $k < d$, then $\sigma$ would preserve the union of
+the corresponding $k$ cosets of $d\Z_n$, a proper subset of size $k(n/d) < n$, impossible.
+Conversely, when $\bar{\sigma}$ is a $d$-cycle, starting from $0$ and applying $\sigma$
+$d$ times visits each residue class mod $d$ exactly once, so
+$\sigma^d(0) = \sum_{r=0}^{d-1} s_r \pmod n$.
+Note that $\sum_{r=0}^{d-1} s_r \equiv \sum_{r=0}^{d-1}(\bar{\sigma}(r) - r) \equiv 0 \pmod d$,
+so $\sigma^d(0) \in d\Z_n$. Hence $\sigma$ is a single $n$-cycle if and only if
+$\sum_{r=0}^{d-1} s_r$ generates $d\Z_n \cong \Z_{n/d}$, which is equivalent to
+$\gcd(\sum_{r=0}^{d-1} s_r, n) = d$. Finally, if $d > 1$ and $d \mid s_r$, then
+$\bar{\sigma}(r) = r$ is a fixed point, contradicting that $\bar{\sigma}$ is a $d$-cycle.
+\end{proof}
+
+\section{Non-Existence for Prime Powers, $T_{15}$, and $T_{21}$}
+
+\begin{theorem}[Prime-Power Obstruction]\label{thm:prime-power}
+For every odd prime $p \ge 3$ and every integer $k \ge 2$, the carousel tournament
+$T_{p^k}$ admits no cyclic Hamilton cycle decomposition.
+\end{theorem}
+
+\begin{proof}
+Suppose $\mathcal{F}$ is a cyclic Hamilton cycle decomposition of $T_{p^k}$.
+Since $p \ge 3$ and $k \ge 2$, we have
+\[
+2p^{k-1} \le (p - 1)p^{k-1} = p^k - p^{k-1} < p^k,
+\]
+so $p^{k-1} \in S_{p^k} = \{1, \dots, (p^k - 1)/2\}$.
+Let $\sigma \in \mathcal{F}$ be the unique cycle containing the arc $0 \to p^{k-1}$, and let
+$d$ be the size of its $\langle t \rangle$-orbit. By Lemma~\ref{lem:orbit-step}(1),
+$d \mid p^k$ and $d < p^k$, so $d \in \{1, p, p^2, \dots, p^{k-1}\}$. In particular,
+$d \mid p^{k-1}$.
+
+By Lemma~\ref{lem:orbit-step}(2), $\sigma(x + d) = \sigma(x) + d$ for all $x \in \Z_{p^k}$.
+Since $d \mid p^{k-1}$, iterating this identity $p^{k-1}/d$ times gives
+$\sigma(x + p^{k-1}) = \sigma(x) + p^{k-1}$ for all $x \in \Z_{p^k}$. Starting from
+$\sigma(0) = p^{k-1}$, induction on $j \ge 0$ yields
+$\sigma(j p^{k-1}) = (j + 1) p^{k-1}$ in $\Z_{p^k}$.
+Thus $\sigma$ maps the subgroup $p^{k-1}\Z_{p^k}$ (of size $p < p^k$) into itself,
+contradicting that $\sigma$ is a single $p^k$-cycle.
+\end{proof}
+
+\begin{theorem}[Impossibility for $T_{15}$ and $T_{21}$]\label{thm:15-21}
+Neither $T_{15}$ nor $T_{21}$ admits a cyclic Hamilton cycle decomposition.
+\end{theorem}
+
+\begin{proof}
+\emph{Case $n = 15$:} Here $|S_{15}| = 7$, and every orbit size $d \mid 15$ with $d \le 7$
+belongs to $\{1, 3, 5\}$. By Lemma~\ref{lem:orbit-step}(4), step $5 \in S_{15}$ cannot lie
+in an orbit of size $1$ ($\gcd(5, 15) = 5$) or size $5$ ($5 \mid 5$), so it must lie in an
+orbit of size $3$. Likewise, step $3 \in S_{15}$ cannot lie in an orbit of size $1$ or $3$,
+so it must lie in an orbit of size $5$. These two distinct orbits require at least
+$3 + 5 = 8 > 7 = |S_{15}|$ steps, a contradiction.
+
+\emph{Case $n = 21$:} Here $S_{21} = \{1, 2, \dots, 10\}$ with $\sum_{x \in S_{21}} x = 55$,
+and every orbit size $d \mid 21$ with $d \le 10$ lies in $\{1, 3, 7\}$. By
+Lemma~\ref{lem:orbit-step}(4), step $7$ must belong to a size-$3$ orbit with step set $D_3$,
+and step $3$ must belong to a size-$7$ orbit with step set $D_7$. Since $3 + 7 = 10 = |S_{21}|$,
+we have $S_{21} = D_3 \sqcup D_7$.
+
+In the size-$3$ orbit, the induced map $\bar{\sigma}$ on $\Z_3$ is a $3$-cycle; the only
+$3$-cycles on $\Z_3$ are $r \mapsto r + 1$ and $r \mapsto r + 2$, so all three elements of
+$D_3$ are congruent modulo $3$. Since $7 \in D_3$ and $7 \equiv 1 \pmod 3$, the remaining
+two elements of $D_3$ must be chosen from $\{x \in S_{21} \setminus \{7\} : x \equiv 1 \pmod 3\}
+= \{1, 4, 10\}$. Checking all $\binom{3}{2} = 3$ possibilities:
+\begin{itemize}
+\item $D_3 = \{7, 4, 10\}$: $\sum D_3 = 21$, so $\gcd(\sum D_3, 21) = 21 \ne 3$, violating
+Lemma~\ref{lem:orbit-step}(4b).
+\item $D_3 = \{7, 1, 4\}$: $\sum D_7 = 55 - 12 = 43 \not\equiv 0 \pmod 7$, violating
+Lemma~\ref{lem:orbit-step}(4b) for $D_7$.
+\item $D_3 = \{7, 1, 10\}$: $\sum D_7 = 55 - 18 = 37 \not\equiv 0 \pmod 7$, violating
+Lemma~\ref{lem:orbit-step}(4b) for $D_7$.
+\end{itemize}
+Hence no cyclic Hamilton cycle decomposition of $T_{21}$ exists.
+\end{proof}
+
+\section{An Elementary Universal Zigzag Hamiltonian Difference Sequence}
+
+A \emph{Hamiltonian difference sequence} on $\Z_q$ is a sequence
+$\boldsymbol{\rho} = (\rho_0, \dots, \rho_{q-1}) \in (\Z_q^*)^q$ whose partial sums
+$w_k = \sum_{j=0}^{k-1} \rho_j \pmod q$ ($0 \le k \le q - 1$) visit all $q$ elements of $\Z_q$
+and satisfy $\sum_{j=0}^{q-1} \rho_j \equiv 0 \pmod q$. Setting $s_{w_k} := \rho_k$ then
+defines a single $q$-cycle $r \mapsto r + s_r$ on $\Z_q$.
+
+\begin{lemma}[Universal Zigzag Sequence]\label{lem:zigzag}
+For every odd integer $q = 2m + 1 \ge 5$, there exists an explicit Hamiltonian difference
+sequence $\boldsymbol{\rho}_q^{\mathrm{zz}}$ on $\Z_q$ whose multiset of entries consists of:
+\begin{itemize}
+\item $m + 1 \pmod q$ with multiplicity $0$;
+\item $1 \pmod q$ and $m \pmod q$ each with multiplicity $2$;
+\item every other residue in $\Z_q^* \setminus \{1, m, m + 1\}$ with multiplicity $1$.
+\end{itemize}
+Moreover, for any $c \in \Z_q^*$, the scaled sequence $c \cdot \boldsymbol{\rho}_q^{\mathrm{zz}}$
+is a Hamiltonian difference sequence on $\Z_q$ with missing residue $c(m+1) \bmod q$,
+doubled residues $\{c \bmod q,\, cm \bmod q\}$, and multiplicity $1$ on all remaining nonzero
+residues.
+\end{lemma}
+
+\begin{proof}
+Construct a cyclic ordering $v_0, v_1, \dots, v_{2m}$ of $\Z_q$ in two halves:
+\begin{enumerate}
+\item \emph{First half ($0 \le j \le m$):} set $v_0 = 0$, $v_{2i-1} = i \pmod q$ for
+$1 \le i \le \lceil m/2 \rceil$, and $v_{2i} = -i \pmod q$ for
+$1 \le i \le \lfloor m/2 \rfloor$. For $1 \le j \le m$, the step $v_j - v_{j-1}$ equals
+$+j$ if $j$ is odd and $-j \equiv q - j \pmod q$ if $j$ is even. Since $q$ is odd, these $m$
+steps are precisely the $m$ odd residues $\{1, 3, 5, \dots, 2m - 1\}$ in $\Z_q^*$.
+The $m + 1$ visited vertices are $\{-\lfloor m/2 \rfloor, \dots, \lceil m/2 \rceil\} \bmod q$,
+so the $m$ unvisited vertices form the contiguous integer interval
+$[L, R] = [\lceil m/2 \rceil + 1,\, \lceil m/2 \rceil + m] \subset \{1, \dots, q - 1\}$.
+
+\item \emph{Second half ($m + 1 \le j \le 2m$):} traverse $[L, R]$ by a zigzag of integer
+magnitudes $t = m - 1, m - 2, \dots, 1$, taking step $+t$ when $t$ is even and $-t$ when
+$t$ is odd. Starting from $v_{m+1} = L$ if $m - 1$ is even ($m$ odd) and $v_{m+1} = R$ if
+$m - 1$ is odd ($m$ even), the alternating steps stay strictly inside $[L, R]$ and visit
+every element of $[L, R]$ exactly once. Each step $+t$ ($t$ even) or $-t \equiv q - t \pmod q$
+($t$ odd) is an even residue in $\{2, 4, \dots, 2m\}$, and the $m - 1$ steps are pairwise
+distinct, omitting only the single even residue of magnitude $m$: namely $-m \equiv m + 1$
+if $m$ is odd, and $+m$ if $m$ is even.
+\end{enumerate}
+
+We compute the two bridge steps $b_1 = v_{m+1} - v_m$ and $b_2 = v_0 - v_{2m}$ modulo $q$:
+\begin{itemize}
+\item \emph{$m = 2r + 1$ odd:} $v_m = r + 1$, $v_{m+1} = L = r + 2$, and
+$v_{2m} = L + r = 2r + 2 = m + 1$. Thus $b_1 = 1$, $b_2 = -(m + 1) \equiv m \pmod q$,
+the missing residue is $m + 1$, and the doubled residues are $\{1, m\}$ (both odd, hence
+already used once in the first half).
+\item \emph{$m = 2r$ even:} $v_m = -r \equiv q - r$, $v_{m+1} = R = q - 1 - r$, and
+$v_{2m} = R - r = 2m - 2r = m$. Thus $b_1 = -1$, $b_2 = -m$, the missing residue is $m$,
+and the doubled residues are $\{-1, -m\}$. Replacing $v_j$ by $-v_j \pmod q$ negates all
+differences, giving missing residue $-m \equiv m + 1$ and doubled residues $\{1, m\}$.
+\end{itemize}
+Finally, scaling all vertices by $c \in \Z_q^*$ multiplies every difference by $c$ while
+preserving bijectivity on $\Z_q$.
+\end{proof}
+
+\section{Complete Resolution of $T_{3q}$ and $T_{5q}$}
+
+For odd primes $p < q$, set $n = pq$, $m = (q - 1)/2$, $S = \{1, \dots, (pq - 1)/2\}$,
+$I = \{1, \dots, m\} \subset \Z_q^*$, and $U = \{m + 1, \dots, q - 1\} = -I \subset \Z_q^*$.
+Let $M_p = \{pj : 1 \le j \le m\} \subset S$ be the multiples of $p$ in $S$, and let
+$A_q = \{pj \bmod q : 1 \le j \le m\} = pI \subset \Z_q^*$.
+Note that $-A_q = \Z_q^* \setminus A_q$. For each $b \in \Z_q^*$, let
+$\Lambda_b^{(q)} := \{x \in S : x \equiv b \pmod q\}$. Then
+$|\Lambda_b^{(q)}| = (p + 1)/2$ for $b \in I$ and $|\Lambda_b^{(q)}| = (p - 1)/2$ for
+$b \in U$, and $\Lambda_b^{(q)}$ contains a unique element of $M_p$ when $b \in A_q$ and none
+when $b \notin A_q$.
+
+\begin{theorem}[Exact Resolution for $p = 3$]\label{thm:3q}
+For every prime $q \ge 11$, the carousel tournament $T_{3q}$ admits a cyclic Hamilton cycle
+decomposition.
+\end{theorem}
+
+\begin{proof}
+We construct disjoint step sets $D_3$ (size $3$) and $D_q$ (size $q$) in $S$ satisfying
+Lemma~\ref{lem:orbit-step}(4) with $q \in D_3$ and $M_3 \subseteq D_q$; every remaining
+element of $S \setminus (D_3 \cup D_q)$ is coprime to $3q$ and forms a size-$1$ orbit.
+
+\textbf{Step 1: Construction of $D_3$.}
+Set
+\[
+D_3 := \begin{cases}
+\{q, 1, 4\} & \text{if } q \equiv 1 \pmod 3,\\
+\{q, 2, 5\} & \text{if } q \equiv 2 \pmod 3.
+\end{cases}
+\]
+Since $q \ge 11$, all three elements lie in $S$, are pairwise distinct, are congruent to
+$q \pmod 3$, and avoid $M_3$. Thus $r \mapsto r + s_r \equiv r + q \pmod 3$ is a $3$-cycle
+on $\Z_3$. Moreover, $\sum D_3 = q + 5$ (when $q \equiv 1 \pmod 3$, $q \ge 13$) or
+$q + 7$ (when $q \equiv 2 \pmod 3$, $q \ge 11$), so $q \nmid \sum D_3$ and
+$\gcd(\sum D_3, 3q) = 3$.
+
+\textbf{Step 2: Construction of $D_q$.}
+Apply Lemma~\ref{lem:zigzag} with $c = 3$ to obtain $\boldsymbol{\rho}_q = 3 \cdot
+\boldsymbol{\rho}_q^{\mathrm{zz}}$ on $\Z_q$. Its missing residue is
+\[
+x_q = 3(m + 1) \equiv -3m \pmod q \in -3I = -A_q = \Z_q^* \setminus A_q,
+\]
+so $x_q \notin A_q$. Its two doubled residues are $y_q = 3 \in I$ and
+$z_q = 3m \bmod q = \frac{3q - 3}{2} - q = m - 1 \in I$.
+Note that $y_q \ne z_q$ (since $q \ge 11 \implies m - 1 \ge 4 > 3$), and the two unit
+residues $D_3 \setminus \{q\} \bmod q$ are disjoint from $\{3, m - 1\}$ for every prime
+$q \ge 11$:
+\begin{itemize}
+\item $q = 11$: $D_3 \setminus \{11\} = \{2, 5\}$ and $\{3, m - 1\} = \{3, 4\}$.
+\item $q = 13$: $D_3 \setminus \{13\} = \{1, 4\}$ and $\{3, m - 1\} = \{3, 5\}$.
+\item $q \ge 17$: $m - 1 \ge 7 > 5$, while $D_3 \setminus \{q\} \subset \{1, 2, 4, 5\}$.
+\end{itemize}
+Since $D_3 \setminus \{q\} \subset I$, every residue $b \in U \setminus \{x_q\}$ retains its
+unique lift $b \in S \setminus D_3$; every $b \in \{3, m - 1\}$ retains both lifts
+$\{b, b + q\} \subset S \setminus D_3$; and every $b \in I \setminus \{3, m - 1\}$ retains at
+least one lift in $S \setminus D_3$ (including its element of $M_3$ whenever $b \in A_q$,
+because $D_3 \cap M_3 = \emptyset$). Thus we can lift $\boldsymbol{\rho}_q$ to a set
+$D_q \subset S \setminus D_3$ of size $q$ containing all of $M_3$.
+
+\textbf{Step 3: Enforcing $\sum D_q \not\equiv 0 \pmod 3$.}
+Suppose $q \ge 19$. Define $b^* := 7$ if $q \equiv 1 \pmod 3$ ($q \ge 19 \implies m \ge 9$,
+$m - 1 \ge 8 > 7$) and $b^* := 8$ if $q \equiv 2 \pmod 3$ ($q \ge 23 \implies m \ge 11$,
+$m - 1 \ge 10 > 8$). In both cases $b^* \in I \setminus (\{3, m - 1\} \cup (D_3 \setminus \{q\}))$
+and $b^* \equiv q \pmod 3$. Therefore neither $b^*$ nor $b^* + q \equiv 2q \pmod 3$ belongs
+to $M_3$ or $D_3$, so $b^* \notin A_q$ and $\Lambda_{b^*}^{(q)} = \{b^*, b^* + q\}$ supplies
+two free lifts of $b^*$ with distinct residues modulo $3$. Choosing between $b^*$ and
+$b^* + q$ ensures $\sum D_q \not\equiv 0 \pmod 3$, hence $\gcd(\sum D_q, 3q) = q$.
+
+For the three remaining primes $q \in \{11, 13, 17\}$, the same construction with
+$D_3 = \{11, 2, 5\}$ ($q = 11$), $\{13, 1, 4\}$ ($q = 13$), $\{17, 2, 5\}$ ($q = 17$)
+directly yields $\sum D_q \not\equiv 0 \pmod 3$ (explicitly: for $q = 17$, $b^* = 8 \in I$
+already satisfies $8 \equiv 2 \equiv q \pmod 3$ and $8 \notin \{2, 5, 3, 7\}$, giving two free
+lifts $\{8, 25\}$; for $q = 11$ and $q = 13$, taking the unique lift in $M_3$ for $b \in A_q$
+and the minimal lift in $S \setminus D_3$ otherwise gives $\sum D_{11} = 110 \equiv 2 \pmod 3$
+and $\sum D_{13} = 143 \equiv 2 \pmod 3$, as checked explicitly in \texttt{verify.py}).
+\end{proof}
+
+\begin{theorem}[Exact Resolution for $p = 5$]\label{thm:5q}
+For every prime $q \ge 7$, the carousel tournament $T_{5q}$ admits a cyclic Hamilton cycle
+decomposition.
+\end{theorem}
+
+\begin{proof}
+For the seven small primes $q \in \{7, 11, 13, 17, 19, 23, 29\}$, explicit cyclic Hamilton
+cycle decompositions of $T_{5q}$ (constructed by the exact algorithm below) are verified
+directly in \texttt{verify.py}. Assume now that $q \ge 31$, so $m = (q - 1)/2 \ge 15$.
+
+\textbf{Step 1: Choice of $\boldsymbol{\rho}_q$ and $\boldsymbol{\rho}_5$.}
+Apply Lemma~\ref{lem:zigzag} with $c = 5$ on $\Z_q$ to get
+$\boldsymbol{\rho}_q = 5 \cdot \boldsymbol{\rho}_q^{\mathrm{zz}}$, whose missing residue
+$x_q = 5(m + 1) \equiv -5m \pmod q \in -5I = -A_q = \Z_q^* \setminus A_q$ satisfies
+$x_q \notin A_q$, and whose doubled residues are $\{y_q, z_q\} = \{5 \bmod q,\, 5m \bmod q\}$.
+Similarly, apply Lemma~\ref{lem:zigzag} with $c = q \bmod 5$ on $\Z_5$ to get
+$\boldsymbol{\rho}_5 = q \cdot \boldsymbol{\rho}_5^{\mathrm{zz}}$, whose missing residue is
+$3q \bmod 5$, doubled residues are $\{q \bmod 5,\, 2q \bmod 5\}$, and singleton residue is
+$4q \bmod 5$.
+
+\textbf{Step 2: Construction of $D_5$.}
+Include both elements of $M_q = \{q, 2q\}$ in $D_5$, filling one copy each of $q \bmod 5$
+and $2q \bmod 5$. We still need three unit steps $u_1, u_2, u_3 \in S \setminus (M_5 \cup M_q)$
+in the residue classes $q, 2q, 4q \pmod 5$, respectively. For each $a \in \Z_5^*$,
+the set $\{x \in S : x \equiv a \pmod 5\}$ has at least $(q - 1)/2$ elements, at most one
+of which lies in $M_q$, leaving at least $(q - 3)/2 \ge 14$ units in class $a \pmod 5$;
+moreover, any two elements in the same class mod $5$ have distinct residues mod $q$
+(since $S \subset [1, 5q/2)$). Hence we can greedily choose:
+\begin{itemize}
+\item $u_1 \equiv q \pmod 5$ with $u_1 \bmod q \notin \{y_q, z_q\}$ ($\ge 14 - 2 = 12$ choices);
+\item $u_2 \equiv 2q \pmod 5$ with $u_2 \bmod q \notin \{y_q, z_q, u_1 \bmod q\}$ ($\ge 11$ choices);
+\item $u_3 \equiv 4q \pmod 5$ with $u_3 \bmod q \notin \{y_q, z_q, u_1 \bmod q, u_2 \bmod q,
+-(u_1 + u_2) \bmod q\}$ ($\ge 14 - 5 = 9$ choices).
+\end{itemize}
+Then $D_5 = \{q, 2q, u_1, u_2, u_3\}$ realizes $\boldsymbol{\rho}_5$, avoids $M_5$, has
+$u_1 + u_2 + u_3 \not\equiv 0 \pmod q$ (so $\gcd(\sum D_5, 5q) = 5$), removes no element from
+$\Lambda_{y_q}^{(q)} \cup \Lambda_{z_q}^{(q)}$, and removes at most one element from every
+other class $\Lambda_b^{(q)}$.
+
+\textbf{Step 3: Construction of $D_q$ and enforcing $\sum D_q \not\equiv 0 \pmod 5$.}
+In $S \setminus D_5$, every class $b \in \{y_q, z_q\}$ retains all $|\Lambda_b^{(q)}| \ge 2$
+lifts, and every $b \in \Z_q^* \setminus \{x_q, y_q, z_q\}$ retains at least
+$|\Lambda_b^{(q)}| - 1 \ge 2 - 1 = 1$ lift (with all of $M_5$ intact since $D_5 \cap M_5 = \emptyset$).
+Thus $\boldsymbol{\rho}_q$ lifts to a set $D_q \subset S \setminus D_5$ of size $q$
+containing $M_5$.
+
+To guarantee $\sum D_q \not\equiv 0 \pmod 5$, observe that for each $b \in I$, the three
+elements $\{b, b + q, b + 2q\} = \Lambda_b^{(q)}$ occupy three distinct residue classes
+modulo $5$ (as $\gcd(q, 5) = 1$). Consequently, for two of the five residue classes
+$b \bmod 5$, none of $b, b + q, b + 2q$ is divisible by $5$, i.e., $b \in I \setminus A_q$.
+Hence $|I \setminus A_q| \ge 2 \lfloor m / 5 \rfloor \ge 6$ (since $m \ge 15$).
+At most $5$ classes in $I$ belong to $\{y_q, z_q\} \cup \{u_1, u_2, u_3\} \bmod q$, so there
+exists $b^* \in (I \setminus A_q) \setminus (\{y_q, z_q\} \cup \{u_1, u_2, u_3\} \bmod q)$.
+Its three lifts $\{b^*, b^* + q, b^* + 2q\} \subset S \setminus (D_5 \cup M_5)$ are all
+available and have three distinct residues modulo $5$, allowing us to choose a lift for $b^*$
+such that $\sum D_q \not\equiv 0 \pmod 5$, i.e., $\gcd(\sum D_q, 5q) = q$.
+\end{proof}
+
+\begin{corollary}[Complete Classification of Odd Semiprimes]\label{cor:semiprime}
+Let $3 \le p \le q$ be odd primes. The carousel tournament $T_{pq}$ admits a cyclic Hamilton
+cycle decomposition if and only if $p < q$ and $pq \notin \{15, 21\}$.
+\end{corollary}
+
+\begin{proof}
+If $p = q$, $T_{p^2}$ has no cyclic Hamilton cycle decomposition by Theorem~\ref{thm:prime-power}.
+If $pq \in \{15, 21\}$, non-existence is Theorem~\ref{thm:15-21}.
+If $p = 3$ and $q \ge 11$, existence is Theorem~\ref{thm:3q}.
+If $p = 5$ and $q \ge 7$, existence is Theorem~\ref{thm:5q}.
+If $7 \le p < q$, existence is Theorem~1.3 of Liao, Peng, Li, and Ma
+(\href{https://arxiv.org/abs/2610.07102}{arXiv:2610.07102}).
+\end{proof}
+
+\section{Remaining Open Directions}
+
+Problem~1.2 of \href{https://arxiv.org/abs/2610.07102}{arXiv:2610.07102} remains open for
+general odd composite orders $n$ that are neither prime powers nor semiprimes, such as
+$n = p^2 q$ (e.g., $n = 45, 63, 75$) and products of three or more distinct odd primes
+(e.g., $n = 105 = 3 \cdot 5 \cdot 7$).
+
+\end{document}

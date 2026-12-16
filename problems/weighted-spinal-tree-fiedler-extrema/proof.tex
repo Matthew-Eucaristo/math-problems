@@ -1,0 +1,109 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+
+\title{Failure of Diametral Fiedler Extrema on Weighted Spinal Trees}
+\author{Matthew Eucaristo}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We answer Question~7.1 (\texttt{q:weights}) of Pineda Montoya, Gallego Gonz\'alez, Porras Barrera, and R\'ua Mu\~noz (\texttt{arXiv:2612.02764}) in the negative, both for arbitrary positive edge weights and for weights that are constant along each pendant path. On the caterpillar $T_k = S(k, k, 1, 1)$ of diameter $2k$ ($k \ge 2$) with unit spine weights and pendant weight $w > 0$, we prove via a four-line Rayleigh-quotient bound that whenever $0 < w < \bigl(2 - 2\cos\frac{\pi}{2k+1}\bigr)/(2k+2)$, the algebraic connectivity $\lambda_2(L_w) = w$ is simple and the unique global extrema of the Fiedler vector lie at graph distance $2$ (edge-weight distance $2w$) while $\diam(T_k) = 2k$. Even with a single pendant edge on the $6$-vertex spider $S(2, 2, 1)$, diametrality fails with simple $\lambda_2$ for every $0 < w < (3 - \sqrt{5})/2$ and holds for every $w > (3 - \sqrt{5})/2$.
+\end{abstract}
+
+\section{Setup}
+
+For a finite tree $T = (V, E)$ with positive edge weights $w : E \to (0, \infty)$, the weighted combinatorial Laplacian $L_w$ acts on $u \in \mathbb{R}^V$ by
+\[
+(L_w u)(x) = \sum_{y \sim x} w(xy)\bigl(u(x) - u(y)\bigr), \qquad u^\top L_w u = \sum_{xy \in E} w(xy)\bigl(u(x) - u(y)\bigr)^2.
+\]
+Its eigenvalues are $0 = \lambda_1(L_w) < \lambda_2(L_w) \le \dots \le \lambda_{|V|}(L_w)$, and a \emph{Fiedler vector} is any eigenvector for $\lambda_2(L_w)$. Recall from~\cite{PGPR26} that a tree $T$ is \emph{spinal} if some diametral path $P = (v_0, \dots, v_D)$ contains every vertex of degree at least $3$, so every component of $T - E(P)$ attached to $v_k$ is a pendant path of length $\ell \le \min\{k, D - k\}$. Theorem~A of~\cite{PGPR26} proves that for unit weights every global maximum $x$ and global minimum $y$ of every Fiedler vector satisfy $\dist_T(x, y) = \diam(T)$, and Question~7.1 asks whether this persists for arbitrary positive edge weights, or at least for weights constant along each pendant path.
+
+\section{Main Theorems}
+
+\begin{theorem}[Arbitrarily Small Extrema Distance on Weighted Caterpillars]\label{thm:caterpillar}
+For every integer $k \ge 2$, let $T_k = S(k, k, 1, 1)$ be the spinal tree of diameter $2k$ consisting of the spine $P = (v_0, v_1, \dots, v_{2k})$ with unit edge weights $w(v_i v_{i+1}) = 1$ ($0 \le i \le 2k - 1$) and two pendant edges $v_k a_1, v_k a_2$ of weight $w > 0$ attached at the midpoint $v_k$. Let $\mu_k := \lambda_2(P_{2k+1}) = 2 - 2\cos\frac{\pi}{2k+1}$. Then for every
+\[
+0 < w < \frac{\mu_k}{2k + 2},
+\]
+the eigenvalue $\lambda_2(L_w) = w$ is simple, its unique (up to nonzero scaling) Fiedler vector is $u_* := e_{a_1} - e_{a_2}$, and its unique global maximum $a_1$ and unique global minimum $a_2$ satisfy
+\[
+\dist_{T_k}(a_1, a_2) = 2 < 2k = \diam(T_k), \qquad \frac{\dist_{T_k}(a_1, a_2)}{\diam(T_k)} = \frac{1}{k} \to 0.
+\]
+Moreover, the edge-weight distance between $a_1$ and $a_2$ is $2w$, whereas the edge-weight diameter of $T_k$ is $2k$.
+\end{theorem}
+
+\begin{proof}
+Direct evaluation gives $(L_w u_*)(a_1) = w$, $(L_w u_*)(a_2) = -w$, $(L_w u_*)(v_k) = w(-1) + w(1) = 0$, and $(L_w u_*)(v_i) = 0$ for all $i \ne k$; hence $L_w u_* = w u_*$.
+
+To prove that $\lambda_2(L_w) = w$ is simple, it suffices to show $v^\top L_w v > w v^\top v$ for every nonzero $v \in \mathbb{R}^{V(T_k)}$ orthogonal to both $\mathbf{1}$ and $u_*$. Orthogonality to $u_*$ gives $v(a_1) = v(a_2) =: c$. Let $\bar{v} := \frac{1}{2k+1}\sum_{i=0}^{2k} v(v_i)$, $\delta := v(v_k) - \bar{v}$, and $S := \sum_{i=0}^{2k} (v(v_i) - \bar{v})^2 \ge \delta^2$. Orthogonality to $\mathbf{1}$ yields $2c + (2k + 1)\bar{v} = 0$, so $c = -\frac{2k+1}{2}\bar{v}$, $c - v(v_k) = -\frac{2k+3}{2}\bar{v} - \delta$, and
+\[
+v^\top v = 2c^2 + (2k + 1)\bar{v}^2 + S = \frac{(2k + 1)(2k + 3)}{2}\,\bar{v}^2 + S.
+\]
+By the variational characterization of $\mu_k = \lambda_2(P_{2k+1})$ on the spine,
+\[
+v^\top L_w v = \sum_{i=0}^{2k-1}\bigl(v(v_{i+1}) - v(v_i)\bigr)^2 + 2w\bigl(c - v(v_k)\bigr)^2 \ge \mu_k S + 2w\Bigl(\frac{2k + 3}{2}\,\bar{v} + \delta\Bigr)^2.
+\]
+Subtracting $w v^\top v$ gives
+\[
+v^\top L_w v - w v^\top v \ge (\mu_k - w)(S - \delta^2) + Q(\bar{v}, \delta),
+\]
+where
+\begin{align*}
+Q(\bar{v}, \delta) &:= (\mu_k - w)\delta^2 + 2w\Bigl(\frac{2k + 3}{2}\,\bar{v} + \delta\Bigr)^2 - w\,\frac{(2k + 1)(2k + 3)}{2}\,\bar{v}^2 \\
+&= (\mu_k + w)\delta^2 + 2w(2k + 3)\bar{v}\delta + w(2k + 3)\bar{v}^2.
+\end{align*}
+Since $0 < w < \mu_k/(2k + 2) < \mu_k$, we have $\mu_k - w > 0$, $\mu_k + w > 0$, and the determinant of the $2 \times 2$ quadratic form $Q$ is
+\[
+(\mu_k + w)\,w(2k + 3) - w^2(2k + 3)^2 = w(2k + 3)\bigl(\mu_k - (2k + 2)w\bigr) > 0.
+\]
+Thus $Q$ is strictly positive definite. Since $S - \delta^2 \ge 0$, we obtain $v^\top L_w v - w v^\top v \ge 0$, with equality only if $\bar{v} = \delta = 0$ and $S = \delta^2 = 0$, i.e., $v = 0$. Therefore $\lambda_2(L_w) = w < \lambda_3(L_w)$, so $\lambda_2(L_w)$ is simple with unique Fiedler line $\operatorname{span}\{u_*\}$, whose extrema are $a_1$ and $a_2$ at distance $2$.
+\end{proof}
+
+\begin{theorem}[Sharp Threshold for a Single Pendant Edge]\label{thm:spider}
+Let $T = S(2, 2, 1)$ be the $6$-vertex spinal tree with spine $v_0 - v_1 - v_2 - v_3 - v_4$ of unit edge weights and a single pendant edge $v_2 a$ of weight $w > 0$, and set $w_* := \frac{3 - \sqrt{5}}{2}$. Then:
+\begin{enumerate}
+\item[\textup{(a)}] For every $0 < w < w_*$, $\lambda_2(L_w)$ is simple, its Fiedler vector has unique global maximum at $a$ and global minima at $\{v_0, v_4\}$ (up to sign), and $\dist_T(a, v_0) = \dist_T(a, v_4) = 3 < 4 = \diam(T)$.
+\item[\textup{(b)}] For every $w > w_*$, $\lambda_2(L_w) = w_*$ is simple, its Fiedler vector is antisymmetric with unique global extrema at $v_0$ and $v_4$, and $\dist_T(v_0, v_4) = 4 = \diam(T)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The involution swapping $(v_0, v_1)$ with $(v_4, v_3)$ splits $\mathbb{R}^{V(T)}$ into an antisymmetric subspace (dimension $2$) and a symmetric subspace (dimension $4$). On the antisymmetric subspace, $u(v_2) = u(a) = 0$ and $L_w$ restricts to $\bigl(\begin{smallmatrix} 1 & -1 \\ -1 & 2 \end{smallmatrix}\bigr)$, whose eigenvalues are $w_* = \frac{3 - \sqrt{5}}{2}$ and $\frac{3 + \sqrt{5}}{2}$, independent of $w$; its $w_*$-eigenvector satisfies $u(v_0) = -u(v_4) \ne 0$ and $|u(v_1)| = (1 - w_*)|u(v_0)| < |u(v_0)|$.
+
+On the symmetric subspace, write $u(v_0) = u(v_4) = x_0$, $u(v_1) = u(v_3) = x_1$, $u(v_2) = x_2$, $u(a) = x_a$. For any nonzero eigenvalue $\lambda$, the equations at $v_0$ and $v_1$ give $x_1 = (1 - \lambda)x_0$ and $x_2 = (\lambda^2 - 3\lambda + 1)x_0$; orthogonality to $\mathbf{1}$ gives $x_a = -(2x_0 + 2x_1 + x_2) = -(\lambda^2 - 5\lambda + 5)x_0$. Substituting into the equation $(w - \lambda)x_a = w x_2$ at $a$ yields the cubic
+\[
+f_w(\lambda) := (\lambda - w)(\lambda^2 - 5\lambda + 5) + w(\lambda^2 - 3\lambda + 1) = \lambda^3 - 5\lambda^2 + (5 + 2w)\lambda - 4w = 0.
+\]
+We evaluate $f_w$ at $0$, $w_*$ (where $w_*^2 - 3w_* + 1 = 0$ and $w_*^2 - 5w_* + 5 = 1 + \sqrt{5} > 0$), and $2$:
+\[
+f_w(0) = -4w < 0, \qquad f_w(w_*) = (w_* - w)(1 + \sqrt{5}), \qquad f_w(2) = -2 < 0, \qquad \lim_{\lambda \to +\infty} f_w(\lambda) = +\infty.
+\]
+If $0 < w < w_*$, then $f_w(w_*) > 0$, so $f_w$ has one root $\lambda_{\mathrm{sym}} \in (0, w_*)$, one in $(w_*, 2)$, and one in $(2, \infty)$. Hence $\lambda_2(L_w) = \lambda_{\mathrm{sym}} < w_*$ is simple. Normalizing $x_0 = -1$, we have $0 < \lambda_2^2 - 3\lambda_2 + 1 < 1 - \lambda_2 < 1$ on $(0, w_*)$, so $x_0 = -1 < x_1 < x_2 < 0 < \lambda_2^2 - 5\lambda_2 + 5 = x_a$, proving~\textup{(a)}.
+
+If $w > w_*$, then $f_w(w_*) < 0$; moreover $f_w'(\lambda) = 3\lambda^2 - 10\lambda + 5 + 2w$ has its smaller root at $\frac{5 - \sqrt{10 - 6w}}{3}$ (or no real roots for $w > 5/3$). Since $f_w(\lambda) = (\lambda - w)(\lambda^2 - 5\lambda + 5) + w(\lambda^2 - 3\lambda + 1)$ and on $[0, w_*]$ we have $\lambda - w < 0$, $\lambda^2 - 5\lambda + 5 > 0$, and $\lambda^2 - 3\lambda + 1 \ge 0$, we check directly that for $\lambda \in [0, w_*]$,
+\[
+f_w(\lambda) = \lambda(\lambda^2 - 5\lambda + 5) - w(4 - 2\lambda) < w_*(w_*^2 - 5w_* + 5) - w_*(4 - 2w_*) = w_*(w_*^2 - 3w_* + 1) = 0,
+\]
+using $4 - 2\lambda > 0$, $w > w_*$, and the monotonicity of $\lambda \mapsto \lambda(\lambda^2 - 5\lambda + 5) - w_*(4 - 2\lambda)$ on $[0, w_*]$ (its derivative is $3\lambda^2 - 10\lambda + 5 + 2w_* > 3w_*^2 - 10w_* + 5 + 2w_* = 3w_*^2 - 8w_* + 5 > 0$ since $w_* < 1/2$). Hence $f_w$ has no root in $(0, w_*]$, so $\lambda_2(L_w) = w_*$ is simple and realized by the antisymmetric eigenvector, proving~\textup{(b)}.
+\end{proof}
+
+\begin{remark}[Relation to metric trees]
+In both counterexamples, the light pendant edge(s) have large effective resistance $1/w$. Thus $(a_1, a_2)$ in Theorem~\ref{thm:caterpillar} and $(a, v_0)$ in Theorem~\ref{thm:spider} \emph{do} attain the resistance diameter $\max_{x, y} \sum_{e \in P_{xy}} 1/w(e)$, clarifying why Question~7.1 fails for combinatorial and edge-weight distance while the metric-tree question (Question~7.2 of~\cite{PGPR26}) remains genuinely distinct.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{PGPR26}
+S.~Pineda Montoya, E.~Gallego Gonz\'alez, J.~Porras Barrera, and J.~H.~R\'ua Mu\~noz, \emph{When the branches fit inside the diameter: extremal entries of Fiedler vectors on trees}, \texttt{arXiv:2612.02764}, December 2026.
+\end{thebibliography}
+
+\end{document}

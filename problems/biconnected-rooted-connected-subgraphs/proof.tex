@@ -1,0 +1,112 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\title{Proof of the Lower Bound on Rooted Connected Induced Subgraphs in 2-Connected Graphs}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Conjecture~8.1 of \texttt{arXiv:2612.00029}: for every $2$-connected graph $B$ of order $k\ge 3$ and every subset $S\subseteq V(B)$ of size $|S|=\ell\ge 1$, the number $N(B)_S$ of connected induced subgraphs of $B$ containing $S$ satisfies $N(B)_S \ge 1 + \mu_\ell(k-\ell)$, where $\mu_\ell(m)=\min\{\sum_{i=1}^\ell \binom{g_i+1}{2} : g_i\ge 0,\ \sum g_i=m\}$.
+\end{abstract}
+
+\section{Preliminaries}
+Write $T(x)=\binom{x+1}{2}=\frac{x(x+1)}{2}$ for $x\in\mathbb{Z}_{\ge 0}$. Note the exact identity
+\begin{equation}\label{eq:Tmerge}
+T(a+b) = T(a) + T(b) + ab \qquad (a,b\in\mathbb{Z}_{\ge 0}).
+\end{equation}
+For $\ell\ge 1$ and $m\ge 0$, writing $m=q\ell+\rho$ with $0\le\rho<\ell$, the balanced sum $\mu_\ell(m)=(\ell-\rho)T(q)+\rho T(q+1)$ minimizes $\sum_{i=1}^\ell T(g_i)$ over all $g_1,\dots,g_\ell\ge 0$ with $\sum g_i=m$. In particular, $\mu_\ell(m)\ge m$ for all $\ell\ge 1, m\ge 0$, and $\mu_\ell(m+1)-\mu_\ell(m)=\lfloor m/\ell\rfloor+1$.
+
+\section{An All-Separating Set Lemma}
+
+\begin{lemma}\label{lem:allsep}
+Let $B$ be a $2$-connected graph and let $R\subseteq V(B)$ satisfy $|R|=r\ge 3$. If $B-\{u,v\}$ is disconnected for every pair of distinct vertices $u,v\in R$, then $B-R$ has at least $r$ connected components.
+\end{lemma}
+
+\begin{proof}
+We induct on $r\ge 3$.
+
+\emph{Base case $r=3$.} Write $R=\{u,v,w\}$. Since $B-\{u,v\}$ is disconnected, let $C_1$ be its component containing $w$ and $C_2$ be another component; then $C_2\cap R=\varnothing$, so $C_2$ is a component of $B-R$. Since $B$ is $2$-connected, $C_2$ has neighbors of both $u$ and $v$. Next, let $D$ be a component of $B-\{u,w\}$ not containing $v$; since $C_2$ is adjacent to $v$, $D\cap C_2=\varnothing$, so $D\subseteq C_1\setminus\{w\}$ is a second component of $B-R$, and by $2$-connectedness $D$ has a neighbor of $u$. Finally, let $E$ be a component of $B-\{v,w\}$ not containing $u$; since both $C_2$ and $D$ have neighbors of $u$, $E$ is disjoint from $C_2\cup D$ and gives a third component of $B-R$.
+
+\emph{Inductive step ($r\ge 4$).} Choose a pair $\{u,v\}\subseteq R$ minimizing the order of a smallest component $K$ of $B-\{u,v\}$. We claim $K\cap R=\varnothing$. Indeed, if $w\in K\cap R$, then $B-\{u,w\}$ is disconnected, and its component $C$ not containing $v$ cannot exit $K$ without passing through $v$, so $C\subsetneq K$, contradicting minimality of $|K|$. Thus $K$ is a component of $B-R$, and $N_B(K)\subseteq\{u,v\}$ (with edges to both $u$ and $v$).
+
+Form $B_1 := (B-K) + uv$ and $R_1 := R\setminus\{u\}$ ($|R_1|=r-1\ge 3$). Replacing $K$ by the edge $uv$ preserves $2$-connectedness of $B_1$, and for every pair $\{x,y\}\subseteq R_1$, the graph $B_1-\{x,y\}$ remains disconnected (if $v\notin\{x,y\}$, $u$ and $v$ were already joined through $K$ in $B-\{x,y\}$; if $v\in\{x,y\}$, the added edge $uv$ is deleted). By the induction hypothesis, $B_1-R_1$ has at least $r-1$ connected components.
+
+We claim $\{u\}$ is not an isolated component of $B_1-R_1$. Suppose for contradiction that $N_B(u)\setminus K\subseteq R_1$. Let $H := B-(K\cup\{u\})$. Since $N_B(K)\subseteq\{u,v\}$ and $B$ is $2$-connected, $H$ is connected (otherwise $u$ would separate a component of $H$ not containing $v$ from $K\cup\{v\}$ in $B$). For every $w\in R_1\setminus\{v\}$, $K$ remains attached to $v\in V(H-w)$, so $B-\{u,w\}$ being disconnected implies $H-w$ is disconnected; thus every $w\in R_1\setminus\{v\}$ is a cut vertex of $H$. Since $|R_1\setminus\{v\}|=r-2\ge 2$, $H$ has at least two leaf blocks, so there is a leaf block $L$ of $H$ whose unique cut vertex $w_0$ separates $L\setminus\{w_0\}$ from $v$. By $2$-connectedness of $B$, $L\setminus\{w_0\}$ must contain a neighbor $w_1$ of $u$. Since $N_B(u)\setminus K\subseteq R_1$, we have $w_1\in R_1\setminus\{v\}$, contradicting that every vertex of $L\setminus\{w_0\}$ is a non-cut vertex of $H$.
+
+Therefore $u$ lies in a component $C_u$ of $B_1-R_1$ with $C_u\setminus\{u\}\ne\varnothing$. Deleting $u$ from $B_1-R_1$ therefore leaves at least $r-1$ connected components in $B-K-R$, and together with $K$ we obtain at least $r$ components in $B-R$.
+\end{proof}
+
+\section{Proof of Conjecture 8.1}
+
+\begin{theorem}\label{thm:main}
+For every $2$-connected graph $B$ of order $k\ge 3$ and every nonempty subset $S\subseteq V(B)$ of size $|S|=\ell\ge 1$,
+\[
+N(B)_S \ge 1 + \mu_\ell(k-\ell).
+\]
+\end{theorem}
+
+\begin{proof}
+We induct on $k\ge 3$. Write $m := k-\ell$.
+\begin{itemize}
+  \item If $m\le\ell$, then $1+\mu_\ell(m)=m+1$, which holds since $V(B)$ and $B-v$ ($v\in V(B)\setminus S$) are $m+1$ connected induced subgraphs containing $S$.
+  \item If $\ell\le 2$, then $S$ lies on a common cycle of $B$ and the bound holds by \texttt{arXiv:2612.00029}, Lemma~8.2(b).
+  \item If $m=\ell+1$ and $\ell\ge 2$, then $1+\mu_\ell(\ell+1)=\ell+3=m+2$. Setting $R=V(B)\setminus S$ ($|R|=\ell+1\ge 3$), since $|V(B)\setminus R|=\ell < |R|$, Lemma~\ref{lem:allsep} yields a pair $\{u,v\}\subseteq R$ such that $B-\{u,v\}$ is connected. Together with $V(B)$ and $B-w$ ($w\in R$), we obtain $N(B)_S \ge m+2 = 1+\mu_\ell(m)$.
+  \item If $B$ is a cycle $C_k$, then $N(C_k)_S \ge 1+\mu_\ell(k-\ell)$ (\texttt{arXiv:2612.00029}, Lemma~2.5).
+\end{itemize}
+
+Assume now that $\ell\ge 3$, $m\ge\ell+2$, and $B$ is not a cycle. Deleting edges can only decrease $N(B)_S$, so we may assume $B$ is minimally $2$-connected. Take an ear decomposition ending with an ear $P = x - u_1 - \dots - u_t - y$ ($t\ge 1$ internal vertices) such that $B' := B-\{u_1,\dots,u_t\}$ is $2$-connected of order $k'=k-t\ge 3$. Let $S_P := S\cap\{u_1,\dots,u_t\}$ ($|S_P|=r$), $S' := S\setminus S_P$ ($|S'|=\ell'=\ell-r$), $m' := k'-\ell'$, and $g := t-r = m-m'$.
+
+If $r=0$, the induction hypothesis on $(B',S)$ together with the ear-step calculation of \texttt{arXiv:2612.00029}, Lemma~8.2(b) gives $N(B)_S \ge 1+\mu_\ell(m)$. If $\ell'=0$, then $S$ lies on a cycle formed by $P$ and an $x$--$y$ path in $B'$, again settled by Lemma~8.2(b).
+
+Hence assume $r\ge 1$ and $\ell'\ge 1$. The $r$ vertices of $S_P$ divide the $g$ non-$S$ internal vertices of $P$ into $r+1$ segments of sizes $g_0, g_1, \dots, g_r\ge 0$ ($\sum_{i=0}^r g_i = g$), with $g_0$ adjacent to $x$ and $g_r$ adjacent to $y$. Partition the connected induced subgraphs of $B'$ containing $S'$ into those containing both $x,y$ (count $a_{xy}$), $x$ only ($a_x$), $y$ only ($a_y$), and neither ($a_0$). Every $H'$ counted by $a_{xy}$ extends to $1+\sum_{i=0}^r T(g_i)$ connected subgraphs of $B$ containing $S$ (taking all of $P$, or deleting a nonempty contiguous subblock of a single segment); every $H'$ counted by $a_x$ (resp.\ $a_y$) extends in $g_r+1$ (resp.\ $g_0+1$) ways. Thus
+\begin{equation}\label{eq:ear}
+N(B)_S \ge a_{xy}\Bigl(1+\sum_{i=0}^r T(g_i)\Bigr) + a_x(g_r+1) + a_y(g_0+1).
+\end{equation}
+Let $d := |\{x,y\}\setminus S'|\in\{0,1,2\}$.
+
+\medskip\noindent\textbf{Case $d=0$ ($x,y\in S'$, $\ell'\ge 2$).}
+By induction on $(B',S')$, $a_{xy}=N(B')_{S'}\ge 1+\mu_{\ell'}(m')$. Let $a_1\le\dots\le a_{\ell'}$ be the balanced composition of $m'$ into $\ell'$ parts. Merging $a_1$ with $g_0$ forms $\ell'+r=\ell$ parts summing to $m'+g=m$, so by~\eqref{eq:Tmerge},
+\[
+\mu_\ell(m) \le \mu_{\ell'}(m') + \sum_{i=0}^r T(g_i) + a_1 g_0.
+\]
+Since $a_1\le T(a_1)\le \mu_{\ell'}(m')$ and $g_0\le T(g_0)\le \sum_{i=0}^r T(g_i)$, we have $a_1 g_0 \le \mu_{\ell'}(m')\sum_{i=0}^r T(g_i)$, whence $1+\mu_\ell(m) \le (1+\mu_{\ell'}(m'))(1+\sum_{i=0}^r T(g_i)) \le N(B)_S$.
+
+\medskip\noindent\textbf{Case $d=1$ (say $y\in S', x\notin S'$).}
+By induction on $(B',S')$ and $(B',S'\cup\{x\})$, $a_{xy}+a_y = N(B')_{S'} \ge 1+\mu_{\ell'}(m')$ and $a_{xy} = N(B')_{S'\cup\{x\}} \ge 1+\mu_{\ell'+1}(m'-1)$. By~\eqref{eq:ear},
+\[
+N(B)_S \ge (a_{xy}+a_y) + a_{xy}\sum_{i=0}^r T(g_i) + a_y g_0
+\ge 1+\mu_{\ell'}(m') + \sum_{i=0}^r T(g_i) + \mu_{\ell'+1}(m'-1)\sum_{i=0}^r T(g_i) + a_y g_0.
+\]
+As in Case $d=0$, $\mu_\ell(m)\le \mu_{\ell'}(m')+\sum_{i=0}^r T(g_i)+a_1 g_0$ where $a_1=\lfloor m'/\ell'\rfloor$. It suffices to check $\mu_{\ell'+1}(m'-1)\sum_{i=0}^r T(g_i)+a_y g_0 \ge a_1 g_0$. This is trivial if $a_1=0$ or $g_0=0$. If $a_1,g_0\ge 1$, then $\sum_{i=0}^r T(g_i)\ge T(g_0)\ge g_0$ and $\mu_{\ell'+1}(m'-1)\ge m'-1$. If $\ell'\ge 2$, then $m'-1\ge 2a_1-1\ge a_1$; if $\ell'=1$, then $k'=1+m'\ge 3$ gives $m'\ge 2$, $a_1=m'$, and $a_y\ge T(m')-\mu_2(m'-1)\ge 1$, so $(m'-1)g_0 + a_y g_0 \ge m'g_0 = a_1 g_0$.
+
+\medskip\noindent\textbf{Case $d=2$ ($x,y\notin S'$, $m'\ge 2$).}
+By induction on $(B', S'\cup\{x,y\})$, $(B', S'\cup\{x\})$, and $(B', S'\cup\{y\})$, we have $a_{xy} \ge 1+\mu_{\ell'+2}(m'-2)$ and $a_{xy}+a_x,\, a_{xy}+a_y \ge 1+\mu_{\ell'+1}(m'-1)$. Let $b_1\le b_2\le\dots\le b_{\ell'+1}$ be the balanced composition of $m'-1$ into $\ell'+1$ parts (so $b_1=\lfloor(m'-1)/(\ell'+1)\rfloor$ and $b_2\le b_1+1$). Forming $\ell'+r=\ell$ parts summing to $m'+g=m$ by replacing $(b_1, g_0)$ with $b_1+1+g_0$ and $(b_2, g_r)$ with $b_2+g_r$ yields, by~\eqref{eq:Tmerge},
+\[
+\mu_\ell(m) \le \mu_{\ell'+1}(m'-1) + \sum_{i=0}^r T(g_i) + (b_1+1)(g_0+1) + b_2 g_r.
+\]
+Comparing with~\eqref{eq:ear} rewritten as
+\[
+N(B)_S \ge (a_{xy}+a_y) + \sum_{i=0}^r T(g_i) + \mu_{\ell'+2}(m'-2)\sum_{i=0}^r T(g_i) + a_x(g_r+1) + a_y g_0,
+\]
+it suffices to show
+\begin{equation}\label{eq:d2}
+\mu_{\ell'+2}(m'-2)\sum_{i=0}^r T(g_i) + a_x(g_r+1) + a_y g_0 \ge (b_1+1)(g_0+1) + b_2 g_r.
+\end{equation}
+Let $\Delta := \mu_{\ell'+1}(m'-1) - \mu_{\ell'+2}(m'-2)$, so $a_x, a_y \ge \Delta$.
+\begin{itemize}
+  \item If $m'-1 \not\equiv 0\pmod{\ell'+1}$, then $\Delta \ge \mu_{\ell'+1}(m'-1)-\mu_{\ell'+1}(m'-2) = \lfloor(m'-2)/(\ell'+1)\rfloor+1 = b_1+1$. Hence $a_x(g_r+1)+a_y g_0 \ge (b_1+1)(g_0+g_r+1) \ge (b_1+1)(g_0+1)+b_2 g_r$ (since $b_2\le b_1+1$), proving~\eqref{eq:d2}.
+  \item If $m'-1 = q(\ell'+1)$ with $q\ge 2$, then $b_1=b_2=q$. Putting $L=\ell'+1\ge 2$, the $(L+1)$-part composition $(q,\dots,q,q-2,1)$ (for $q\ge 3$) or $(2,\dots,2,1,1,1)$ (for $q=2$) sums to $qL-1=m'-2$, showing $\mu_{L+1}(qL-1)\le L T(q)-(q+1) = \mu_L(qL)-(q+1)$. Thus $\Delta\ge q+1=b_1+1$, and again $a_x(g_r+1)+a_y g_0 \ge (b_1+1)(g_0+g_r+1)$ proves~\eqref{eq:d2}.
+  \item If $m'-1 = \ell'+1$ ($q=1$, so $m'=\ell'+2$ and $b_1=b_2=1$), then $\Delta \ge 1$ and $\mu_{\ell'+2}(\ell')=\ell'$. Since $a_x,a_y\ge 1$,~\eqref{eq:d2} reduces to $\ell'\sum_{i=0}^r T(g_i) \ge g_0+1$. Because $m=m'+g=\ell'+2+g \ge \ell+2=\ell'+r+2$, we have $g\ge r\ge 1$. If $g_0=0$, then $\ell'\sum T(g_i)\ge 1=g_0+1$. If $g_0\ge 2$, then $\ell' T(g_0)\ge T(g_0)\ge g_0+1$. If $g_0=1$ and $\ell'\ge 2$, then $\ell' T(1)=\ell'\ge 2=g_0+1$. Finally, if $g_0=1$ and $\ell'=1$, then $\ell=\ell'+r\ge 3$ forces $r\ge 2$, hence $g\ge 2$, so $\sum_{i=1}^r T(g_i)\ge 1$ and $\sum_{i=0}^r T(g_i)\ge 2=g_0+1$.
+\end{itemize}
+In all cases $N(B)_S \ge 1+\mu_\ell(m)$, completing the induction.
+\end{proof}
+
+\end{document}

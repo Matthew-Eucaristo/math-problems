@@ -1,0 +1,6 @@
+.lake/
+__pycache__/
+.pytest_cache/
+search/spec
+search/out_*
+search/err_*

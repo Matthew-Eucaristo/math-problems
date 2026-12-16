@@ -1,0 +1,105 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+
+\title{Closed Formula for the Connected Intersection Density of $(C_{p^u}\times C_{p^v})\times C_{q^a}$:\\Resolution of the Open Problem of arXiv:2611.26732}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve the Open Problem of arXiv:2611.26732 by proving an explicit closed-form formula for the connected intersection density $\rho_{\mathrm{gen}}\bigl((C_{p^u}\times C_{p^v})\times C_{q^a}\bigr)$ for all distinct primes $p,q$ and all integers $1\le u\le v$ and $a\ge 1$.
+\end{abstract}
+
+\section{Exact Local Counts on $P = C_{p^u}\times C_{p^v}$}
+
+For a finite group $G$ and $s\in G\setminus\{e\}$, let $\Omega_s(G):=\{g\in G : \langle g\rangle\subseteq\langle sg\rangle \text{ or } \langle sg\rangle\subseteq\langle g\rangle\}$ and $c_G(s):=|\Omega_s(G)|$.
+
+\begin{theorem}\label{thm:cP}
+Let $P = C_{p^u}\times C_{p^v}$ ($1\le u\le v$). For any nonidentity element $t\in P$ of order $p^r$ ($1\le r\le v$) and $p$-height $h := \max\{k\ge 0 : t\in p^k P\}$ ($0\le h\le v-r$),
+\[
+  c_P(t) = p^r + (p-1)p^{r-1}\sum_{k=1}^{h} p^{\min(k,u)+k}.
+\]
+In particular, $c_P(t) = \mathrm{ord}(t)$ for every primitive element $t\in P\setminus pP$ ($h=0$). Furthermore, the number of elements of $P$ of order $p^r$ and height $h$ is
+\[
+  N(r,h) = M(r,h) - M(r-1,h) - M(r,h+1) + M(r-1,h+1),
+\]
+where $M(r,h) := p^{\min(r,\max(0,u-h))+\min(r,\max(0,v-h))}$ for $r\ge 0$ and $M(-1,h):=0$.
+\end{theorem}
+
+\begin{proof}
+For any $g\in P$, $g$ and $g+t$ are power-adjacent if and only if $t=(g+t)-g$ lies in $\langle g\rangle$ or in $\langle g+t\rangle$. Set $U(t):=\{g\in P : t\in\langle g\rangle\}$. Note that if $g\in U(t)$ has $\mathrm{ord}(g) > \mathrm{ord}(t)$, then $t\in p\langle g\rangle$, so $\langle g+t\rangle = \langle g\rangle$ and hence $g+t\in U(t)$ as well. If $g\in U(t)$ has $\mathrm{ord}(g)=\mathrm{ord}(t)$, then $\langle g\rangle = \langle t\rangle$, and $U(t)\cup(U(t)-t)$ restricted to $\langle t\rangle$ is all of $\langle t\rangle$ (since every $x\in\langle t\rangle$ satisfies $\langle x\rangle\subseteq\langle t\rangle$, and either $x$ or $x+t$ generates $\langle t\rangle$, except possibly when $p=2, \mathrm{ord}(t)=2$ where $\{0,t\}$ still gives all of $\langle t\rangle$). Therefore
+\[
+  \Omega_t(P) = \langle t\rangle \;\sqcup\; \{g\in P : t\in p\langle g\rangle\}.
+\]
+An element $g\in P$ satisfies $t\in p\langle g\rangle$ if and only if there is a unique $k\ge 1$ such that $\mathrm{ord}(g)=p^{r+k}$ and $p^k g = c t$ for a unique unit $c\in(\mathbb{Z}/p^r\mathbb{Z})^\times$. For fixed $k\ge 1$ and $c\in(\mathbb{Z}/p^r\mathbb{Z})^\times$, the equation $p^k g = c t$ has solutions in $P$ iff $t\in p^k P$ (i.e., $k\le h$), in which case the number of solutions equals $|\ker(\cdot p^k : P\to P)| = p^{\min(k,u)+\min(k,v)} = p^{\min(k,u)+k}$ (since $k\le h\le v-r < v$). Summing over $k=1,\dots,h$ and the $\phi(p^r)=(p-1)p^{r-1}$ units $c$ yields the stated formula for $c_P(t)$.
+
+For the count $N(r,h)$, observe that $p^h P \cong C_{p^{\max(0,u-h)}}\times C_{p^{\max(0,v-h)}}$, so the number of $p^r$-torsion elements in $p^h P$ is $M(r,h)$. Inclusion--exclusion over $\{t\in p^h P : p^r t=0\}$ gives $N(r,h)$.
+\end{proof}
+
+\section{Exact Reduction and Closed Formula for $G = P\times Q$}
+
+Let $Q = C_{q^a}$ ($q\neq p$ prime, $a\ge 1$) and $G = P\times Q$.
+
+\begin{theorem}[Reduction to $P$]\label{thm:red}
+For every $s=(s_P,s_Q)\in G\setminus\{0\}$:
+\begin{enumerate}
+  \item If $s_P=0$ and $s_Q\neq 0$, then $c_G(0,s_Q)=|G|=p^{u+v}q^a$.
+  \item If $s_P\neq 0$ and $s_Q=0$, then $c_G(s_P,0)=c_P(s_P)q^a < |G|$.
+  \item If $s_P\neq 0$ and $s_Q\neq 0$, then $c_G(s_P,s_Q) < c_G(s_P,0)$.
+\end{enumerate}
+Consequently, every optimal generating inverse-closed connection set $S$ of $G$ has the form
+\[
+  S = \bigl(\{0\}\times(Q\setminus\{0\})\bigr) \;\sqcup\; \bigl(T\times\{0\}\bigr)
+\]
+for an inverse-closed generating set $T=-T\subseteq P\setminus\{0\}$ of $P$, with density
+\[
+  D(T) = \frac{(q^a-1)p^{u+v} + \sum_{t\in T} c_P(t)}{p^{u+v}\bigl((q^a-1)+|T|\bigr)}.
+\]
+\end{theorem}
+
+\begin{proof}
+Because $\gcd(|P|,|Q|)=1$, elements $(g_P,g_Q)$ and $(g_P+s_P,g_Q+s_Q)$ are power-adjacent in $P\times Q$ iff either $(\langle g_P\rangle\subseteq\langle g_P+s_P\rangle \text{ and } \langle g_Q\rangle\subseteq\langle g_Q+s_Q\rangle)$ or $(\langle g_P+s_P\rangle\subseteq\langle g_P\rangle \text{ and } \langle g_Q+s_Q\rangle\subseteq\langle g_Q\rangle)$. In the cyclic $q$-group $Q=C_{q^a}$, every two elements are power-adjacent. Thus if $s_P=0$, every $g\in G$ contributes, giving $c_G(0,s_Q)=|G|$. If $s_P\neq 0$ and $s_Q=0$, every $g_Q\in Q$ has $\langle g_Q\rangle=\langle g_Q\rangle$, giving $c_G(s_P,0)=c_P(s_P)q^a < |G|$ (since $P$ is noncyclic, $c_P(s_P) < |P|$). If $s_P\neq 0$ and $s_Q\neq 0$, let $n_{\mathrm{eq}}(s_P), n_{\mathrm{lt}}(s_P)$ be the numbers of $g_P\in P$ with $\langle g_P\rangle=\langle g_P+s_P\rangle$ and $\langle g_P\rangle\subsetneq\langle g_P+s_P\rangle$ respectively; by $g_P\mapsto -g_P-s_P$, $n_{\mathrm{gt}}(s_P)=n_{\mathrm{lt}}(s_P)$, and $0\in P$ witnesses $n_{\mathrm{lt}}(s_P)\ge 1$. Similarly $n_{\mathrm{eq}}(s_Q) < q^a$ since $s_Q\neq 0$ (e.g.\ $0\in Q$). Hence
+\[
+  c_G(s_P,s_Q) = n_{\mathrm{eq}}(s_P)q^a + n_{\mathrm{lt}}(s_P)(q^a + n_{\mathrm{eq}}(s_Q)) = c_P(s_P)q^a - n_{\mathrm{lt}}(s_P)(q^a - n_{\mathrm{eq}}(s_Q)) < c_G(s_P,0).
+\]
+Now let $S$ be any generating inverse-closed connection set of $G$. Since $S$ must contain some element with $s_P\neq 0$ (weight $<|G|$), the average weight of $S$ is strictly less than $|G|$. Adjoining all missing elements of $\{0\}\times(Q\setminus\{0\})$ (each of weight $|G|$) strictly increases the average. Once $\{0\}\times(Q\setminus\{0\})\subseteq S$, replacing every mixed element $(s_P,s_Q)\in S$ ($s_P\neq 0, s_Q\neq 0$) by $(s_P,0)$ (or deleting it if $(s_P,0)$ is already present) preserves $\langle S\rangle=G$ and strictly increases the average weight.
+\end{proof}
+
+\begin{theorem}[Closed Formula]\label{thm:closed}
+Let $w_1 > w_2 > \dots > w_L$ be the distinct values of $c_P(t)$ on $pP\setminus\{0\}$ (given by Theorem~\ref{thm:cP} for $1\le h\le v-1$, $1\le r\le v-h$) with multiplicities $m_i = \sum_{c_P(r,h)=w_i} N(r,h)$. Define the minimal base candidate set
+\[
+  \mathcal{B} :=
+  \begin{cases}
+    \{(2, 4)\}, & p=2,\ u=v=1,\\
+    \{(3,\, 2+2^{v+1}),\; (4,\, 2^{v+2})\}, & p=2,\ u=1,\ v\ge 2,\\
+    \{(4,\, 4p^v)\}, & \text{otherwise ($p$ odd or $u\ge 2$).}
+  \end{cases}
+\]
+Then
+\[
+  \rho_{\mathrm{gen}}\bigl((C_{p^u}\times C_{p^v})\times C_{q^a}\bigr)
+  = \max_{(s_0,W_0)\in\mathcal{B}}\;\max_{0\le j\le L}
+    \frac{(q^a-1)p^{u+v} + W_0 + \sum_{i=1}^{j} m_i w_i}{p^{u+v}\bigl((q^a-1) + s_0 + \sum_{i=1}^{j} m_i\bigr)}.
+\]
+In particular, $\rho_{\mathrm{gen}}(C_2^2\times C_{q^a}) = \frac{q^a}{q^a+1}$ and $\rho_{\mathrm{gen}}(C_p^2\times C_{q^a}) = \frac{p(q^a-1)+4}{p(q^a+3)}$ for every odd prime $p$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:red}, we maximize $D(T)$ over inverse-closed generating sets $T$ of $P$. By Burnside's Basis Theorem, $T$ generates $P$ iff $T\cap(P\setminus pP)$ generates $P/pP\cong\mathbb{F}_p^2$, which requires at least two inverse orbits in $P\setminus pP$ whose images in $\mathbb{F}_p^2$ are linearly independent. By Theorem~\ref{thm:cP}, every $t\in P\setminus pP$ has $c_P(t)=\mathrm{ord}(t)\le p^v$.
+
+If $p$ is odd or $u\ge 2$, every element of $P\setminus pP$ has order $\ge 3$, so every inverse orbit in $P\setminus pP$ has size $2$, and the best two linearly independent orbits have weight $p^v$ each (e.g.\ $\pm(0,1)$ and $\pm(1,1)$), giving $(s_0,W_0)=(4,4p^v)$. Because $D(T_0) > p^v/p^{u+v}$ (as $p^{u+v} > p^v$ and $q^a-1\ge 1$), adding any further element of $P\setminus pP$ (weight $\le p^v$) strictly lowers the average.
+
+If $p=2, u=1, v=1$, $pP=\{0\}$ and every nonidentity element is an involution of weight $2$, so $(s_0,W_0)=(2,4)$ is uniquely optimal. If $p=2, u=1, v\ge 2$, an inverse orbit in $P\setminus 2P$ is either an involution of size $1$ and weight $2$ (e.g.\ $(1,0)$) or a pair of size $2$ and weight $2^v$ (e.g.\ $\pm(0,1), \pm(1,1)$); two involutions in $P\setminus 2P$ are congruent mod $2P$ (both have first coordinate $1$ and second coordinate even), so they cannot generate $P/2P$. Hence the only minimal base options are one involution + one pair ($(3, 2+2^{v+1})$) or two pairs ($(4, 2^{v+2})$), and any further element of $P\setminus 2P$ either lowers the average or is dominated by $(4, 2^{v+2})$.
+
+Finally, elements of $pP\setminus\{0\}$ do not affect generation, so by greedy level-set thresholding (adding weights in strictly decreasing order $w_1 > \dots > w_L$), the maximum over all subsets of $pP\setminus\{0\}$ is attained at some prefix $0\le j\le L$.
+\end{proof}
+
+\end{document}

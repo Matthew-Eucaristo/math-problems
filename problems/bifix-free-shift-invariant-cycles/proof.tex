@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\title{Cycle Structure Invariance for Bifix-Free Shift-Invariant Maps on $\mathbb{F}_2^n$}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the conjecture of \texttt{arXiv:2611.41513}: for every $m\ge 2$, every bifix-free binary string $a=a_1\ldots a_m\in\{0,1\}^m$, and every $n\ge 1$ with $m\nmid n$, the shift-invariant map $f_a=\mathrm{id}+*a_1\ldots a_m$ on $\mathbb{F}_2^n$ has the exact same cycle structure as $\chi^{(m)}$.
+\end{abstract}
+
+\section{Preliminaries}
+Let $m\ge 2$ and let $a=a_1\ldots a_m\in\{0,1\}^m$ be \emph{bifix-free}, meaning that no nonempty proper prefix of $a$ equals a suffix of $a$:
+\[
+a_1\ldots a_\ell \ne a_{m-\ell+1}\ldots a_m \qquad \text{for all } 1\le \ell\le m-1.
+\]
+For $n\ge 1$, the shift-invariant map $f_a = \mathrm{id} + *a_1\ldots a_m : \mathbb{F}_2^n \to \mathbb{F}_2^n$ acts on cyclic words $x=(x_0,\dots,x_{n-1})\in\mathbb{F}_2^n$ by
+\[
+(f_a(x))_i = x_i \oplus \mathbf{1}\bigl[(x_{i+1}, x_{i+2}, \dots, x_{i+m}) = (a_1, a_2, \dots, a_m)\bigr] \qquad (i\in\mathbb{Z}_n).
+\]
+In particular, $\chi^{(m)} = f_{0^{m-1}1}$ (where $0^{m-1}1$ is bifix-free).
+
+Because $a$ is bifix-free, no two occurrences of $a$ can overlap in any word, so the landscape $c=*a_1\ldots a_m$ is quasi-conserved with special index $q=m$ (\texttt{arXiv:2611.41513}, Remark on right-sided bifix-free landscapes). By the polynomial composition property (\texttt{arXiv:2611.41513}, Theorem on quasi-conserved landscapes) and the identity $(1+X)^{2^r} = 1+X^{2^r}$ in $\mathbb{F}_2[X]$, the $2^r$-th iterate of $f_a$ on $\mathbb{F}_2^n$ satisfies
+\begin{equation}\label{eq:iter}
+f_a^{2^r} = \mathrm{id} + \gamma_{2^r}^{(a)} \qquad \text{for every } r\ge 0,
+\end{equation}
+where $\gamma_j^{(a)}$ ($j\ge 1$) is the indicator of the length-$jm$ pattern (with wildcards $*$)
+\[
+P_j(a) := \underbrace{(a_1\ldots a_{m-1}\,*) \cdots (a_1\ldots a_{m-1}\,*)}_{j-1\text{ blocks}}\, a_1\ldots a_{m-1} a_m.
+\]
+Explicitly, indexing $P_j(a)$ by $t=qm+i$ ($0\le q\le j-1$, $0\le i\le m-1$), position $t$ carries the fixed bit $a_{i+1}$ if $i<m-1$ or $(q,i)=(j-1,m-1)$, and carries the wildcard $*$ if $i=m-1$ and $q<j-1$. Let $\mathrm{Fix}(P_j)\subseteq\{0,\dots,jm-1\}$ denote this set of fixed positions (which depends only on $m$ and $j$, not on $a$).
+
+\section{Bifix-Free Overlap Rigidity and Proof of the Conjecture}
+
+\begin{lemma}\label{lem:overlap}
+Let $m\ge 2$, let $a=a_1\ldots a_m\in\{0,1\}^m$ be bifix-free, and let $n\ge 1$ with $m\nmid n$.
+\begin{enumerate}
+  \item If $jm > n$, then no cyclic word $x\in\mathbb{F}_2^n$ matches $P_j(a)$ at any position.
+  \item If $jm \le n$ and two copies of $P_j(a)$ placed at distinct positions $p_1,p_2\in\mathbb{Z}_n$ have a common cyclic word $x\in\mathbb{F}_2^n$ matching both, then every pair of overlapping positions $(t_1,t_2)\in\{0,\dots,jm-1\}^2$ with $p_1+t_1\equiv p_2+t_2\pmod n$ satisfies $t_1\equiv t_2\pmod m$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Suppose $x\in\mathbb{F}_2^n$ matches $P_j(a)$ starting at $0$, with $jm > n$ and $m\nmid n$.
+If $n < m$, then positions $n, n+1, \dots, m-1$ of the last block $(j-1)m + \{0,\dots,m-1\}$ satisfy $x_{(j-1)m+i} = x_{(j-1)m+i-n}$, forcing $a_{n+1}\ldots a_m = a_1\ldots a_{m-n}$, a nonempty proper bifix of $a$, impossible.
+If $n > m$, write $n = qm + r$ with $1\le q\le j-1$ and $1\le r\le m-1$. For each $i\in\{r,r+1,\dots,m-1\}$, position $t=(j-1)m+i$ lies in the last block of $P_j(a)$ (carrying fixed bit $a_{i+1}$), while $t-n = (j-1-q)m + (i-r)$ lies in $\{0,\dots,jm-1\}$ with residue $i-r \le m-1-r \le m-2$ mod $m$ (carrying fixed bit $a_{i-r+1}$). Since $t\equiv t-n\pmod n$, we obtain $a_{r+1}\ldots a_m = a_1\ldots a_{m-r}$, contradicting bifix-freeness of $a$.
+
+(2) Suppose $jm\le n$ and $x\in\mathbb{F}_2^n$ matches $P_j(a)$ at both $p_1$ and $p_2$ ($p_1\ne p_2$), and suppose some overlap occurs. Without loss of generality, let $d := (p_2 - p_1)\bmod n \in \{1,\dots,jm-1\}$ (swapping $p_1,p_2$ if $n-d < jm$). Note that since $jm\le n$, the two copies can overlap only via $t_1 - t_2 = d$ (and/or $t_2 - t_1 = n - d$ if $n-d < jm$); the argument below applies identically to any shift $s\in\{1,\dots,jm-1\}$ between two copies.
+
+Write $s = qm + r$ with $0\le q\le j-1$ and $0\le r\le m-1$. Suppose for contradiction that $1\le r\le m-1$. For every $i\in\{r,r+1,\dots,m-1\}$, position $t_1=(j-1)m+i$ in the first copy carries the fixed bit $a_{i+1}$, and aligns with position $t_2 = t_1 - s = (j-1-q)m + (i-r)$ in the second copy. Since $0\le j-1-q\le j-1$ and $0\le i-r\le m-r-1\le m-2$, position $t_2$ is fixed in the second copy and carries $a_{i-r+1}$. Matching $x$ forces $a_{r+1}\ldots a_m = a_1\ldots a_{m-r}$, again contradicting bifix-freeness of $a$. Thus $r=0$, i.e.\ $t_1\equiv t_2\pmod m$ at every overlapping position.
+\end{proof}
+
+\begin{theorem}\label{thm:main}
+For every $m\ge 2$, every bifix-free string $a=a_1\ldots a_m\in\{0,1\}^m$, and every $n\ge 1$ with $m\nmid n$, the map $f_a=\mathrm{id}+*a_1\ldots a_m$ is a permutation of $\mathbb{F}_2^n$ whose cycle structure is identical to that of $\chi^{(m)}$ on $\mathbb{F}_2^n$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:overlap}(1) and~\eqref{eq:iter}, choosing $R\ge 0$ with $2^R m > n$ gives $\gamma_{2^R}^{(a)}\equiv 0$ on $\mathbb{F}_2^n$, hence $f_a^{2^R} = \mathrm{id}$. Thus $f_a$ is a permutation of $\mathbb{F}_2^n$ whose cycle lengths all divide $2^R$ (i.e.\ are powers of $2$).
+
+For any $j\ge 1$, let $z^{(a)}(j,n)$ be the number of $x\in\mathbb{F}_2^n$ avoiding $P_j(a)$ cyclically. By~\eqref{eq:iter}, $|\mathrm{Fix}(f_a^{2^r})| = z^{(a)}(2^r, n)$ for every $r\ge 0$. By inclusion--exclusion over all subsets $S\subseteq\mathbb{Z}_n$ of starting positions of occurrences of $P_j(a)$,
+\[
+z^{(a)}(j,n) = \sum_{S\subseteq\mathbb{Z}_n} (-1)^{|S|} N_a(S),
+\]
+where $N_a(S)$ is the number of $x\in\mathbb{F}_2^n$ matching $P_j(a)$ at every $p\in S$.
+
+If $jm > n$, then $N_a(S)=0$ for all $S\ne\varnothing$ by Lemma~\ref{lem:overlap}(1), so $z^{(a)}(j,n)=2^n$ independently of $a$.
+If $jm \le n$, fix any $S\subseteq\mathbb{Z}_n$:
+\begin{itemize}
+  \item If $S$ contains two distinct positions $p_1,p_2$ with $(p_2-p_1)\bmod n \in \{1,\dots,jm-1\}$ and $(p_2-p_1)\bmod n \not\equiv 0\pmod m$, then $N_a(S)=0$ by Lemma~\ref{lem:overlap}(2).
+  \item Otherwise, every overlapping pair of positions $(t_1,t_2)$ between any two copies $p_1,p_2\in S$ satisfies $t_1\equiv t_2\pmod m$. Whenever both $t_1,t_2\in\mathrm{Fix}(P_j)$, they impose the exact same bit $a_{(t_1\bmod m)+1} = a_{(t_2\bmod m)+1}$ (and if one is a wildcard, there is no conflict). Hence there are no bit conflicts anywhere in $\mathbb{Z}_n$, and
+  \[
+  N_a(S) = 2^{\,n - \left|\bigcup_{p\in S} (p + \mathrm{Fix}(P_j)) \bmod n\right|}.
+  \]
+\end{itemize}
+In both cases, $N_a(S)$ depends only on $(S, m, j, n)$ and not on the bifix-free string $a$. Therefore $z^{(a)}(j,n) = z^{(\chi^{(m)})}(j,n)$ for all $j\ge 1$ and $m\nmid n$. Finally, the number of cycles of length $2^r$ of $f_a$ on $\mathbb{F}_2^n$ is $z^{(a)}(1,n)$ for $r=0$ and $(z^{(a)}(2^r,n)-z^{(a)}(2^{r-1},n))/2^r$ for $r\ge 1$, so $f_a$ and $\chi^{(m)}$ have the exact same cycle structure on $\mathbb{F}_2^n$.
+\end{proof}
+
+\end{document}

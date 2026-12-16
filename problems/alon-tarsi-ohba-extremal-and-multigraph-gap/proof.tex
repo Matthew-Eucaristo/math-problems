@@ -1,0 +1,210 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+
+\DeclareMathOperator{\AT}{AT}
+
+\title{Exact Extremal Function and Unbounded Multigraph Gap\\for the Alon--Tarsi Ohba Number}
+\author{}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve Questions~9.2 and~9.3 of W.~Sikora, \emph{An Alon--Tarsi Analogue of Ohba's Theorem} (\href{https://arxiv.org/abs/2611.37757}{arXiv:2611.37757}, November~2026). First, we prove that for every $n \ge 2$, the extremal function $F(n) = \max\{f(G) : |V(G)| = n\}$ equals $f(K_{\lceil n/2 \rceil, \lfloor n/2 \rfloor}) = \lfloor (\lceil n/2 \rceil - 1)(\lfloor n/2 \rfloor - 1)/2 \rfloor$, and we classify all extremal graphs for $n \ge 5$: $K_{m+1,m}$ is unique for $n = 2m+1$, $K_{m,m}$ is unique for $n = 2m$ with $m$ odd, and $\{K_{m,m},\, K_{m,m}-e,\, K_{m+1,m-1}\}$ are the exact three extremal graphs for $n = 2m$ with $m \ge 4$ even. Second, we disprove Question~9.2 by showing that $|f(G) - \max_{\pi}(\AT(M_{\pi}) - \chi(G))|$ is unbounded for $\chi = 2$ (via $t \cdot K_{2,3}$) and for $(\chi-2)$-connected graphs of every chromatic number $\chi \ge 3$ (via $(t \cdot K_{2,3}) \vee K_{\chi-2}$).
+\end{abstract}
+
+\section{Preliminaries}
+
+All graphs are finite and simple unless stated to be multigraphs. Following Sikora~\cite{Sikora2026}, for a graph $G$ with chromatic number $\chi = \chi(G)$, let
+\[
+  f(G) := \min\{k \ge 0 : \AT(G \vee K_k) = \chi(G) + k\}, \qquad
+  F(n) := \max\{f(G) : |V(G)| = n\}.
+\]
+For a proper $\chi$-colouring $\pi = (V_1,\dots,V_\chi)$ of $G$ with $m_i = |V_i| \ge 1$, let $M_\pi$ denote the multigraph on $\{1,\dots,\chi\}$ in which $i$ and $j$ are joined by
+\[
+  \mu_{ij}(\pi) := \max\{1,\; e(V_i, V_j) - m_i - m_j + 2\}
+\]
+parallel edges. When $G$ is uniquely $\chi$-colourable, $e(V_i, V_j) - m_i - m_j + 2 \ge 1$ automatically, and we write $M_G = M_\pi$; for the complete multipartite graph $K_{m_1,\dots,m_\chi}$, we write $M^+(m_1,\dots,m_\chi)$ for this multigraph, whose multiplicities are $\mu_{ij} = (m_i - 1)(m_j - 1) + 1$.
+
+We invoke the following results proved in~\cite{Sikora2026}:
+\begin{itemize}
+  \item \textbf{Lemma~3.1:} If $G \subseteq H$ and $\chi(G) = \chi(H)$, then $f(G) \le f(H)$.
+  \item \textbf{Theorem~1.3:} If $G$ is uniquely $\chi$-colourable, then $f(G) = \max\{0, \AT(M_G) - \chi\}$.
+  \item \textbf{Theorem~1.4:} For every bipartite graph $G$ with at least one edge,
+  \[
+    f(G) = \sum_{C} \left\lfloor \frac{\beta(C)}{2} \right\rfloor,
+  \]
+  where $C$ ranges over the connected components of $G$ and $\beta(C) = e(C) - |V(C)| + 1$ is the circuit rank of $C$.
+  \item \textbf{Lemma~5.3:} For any multigraph $M$ on $\{1,\dots,r\}$ with multiplicities $\mu_{ij}$,
+  \[
+    \AT(M) \le \max_{1 \le i \le r} \sum_{j \ne i} \left\lceil \frac{\mu_{ij}}{2} \right\rceil + 1.
+  \]
+\end{itemize}
+
+\section{Exact Extremal Function (Question~9.3)}
+
+\begin{theorem}[Exact value of $F(n)$]\label{thm:Fn}
+For every integer $n \ge 2$,
+\[
+  F(n) = f(K_{\lceil n/2 \rceil, \lfloor n/2 \rfloor})
+       = \left\lfloor \frac{(\lceil n/2 \rceil - 1)(\lfloor n/2 \rfloor - 1)}{2} \right\rfloor.
+\]
+Moreover, for every $n \ge 5$ and every graph $G$ on $n$ vertices with $\chi(G) \ne 2$, we have the strict inequality $f(G) < F(n)$.
+\end{theorem}
+
+\begin{proof}
+Since $K_{\lceil n/2 \rceil, \lfloor n/2 \rfloor}$ is connected bipartite with $\beta = \lceil n/2 \rceil \lfloor n/2 \rfloor - n + 1 = (\lceil n/2 \rceil - 1)(\lfloor n/2 \rfloor - 1)$, Theorem~1.4 gives
+\[
+  B(n) := f(K_{\lceil n/2 \rceil, \lfloor n/2 \rfloor})
+       = \left\lfloor \frac{(\lceil n/2 \rceil - 1)(\lfloor n/2 \rfloor - 1)}{2} \right\rfloor,
+\]
+so $F(n) \ge B(n)$. Note that $B(2) = B(3) = B(4) = 0$ and $B(5) = 1$.
+
+Now let $G$ be any graph on $n \ge 2$ vertices with $\chi = \chi(G)$.
+\begin{enumerate}
+  \item \emph{Case $\chi = 1$.} Then $G$ is edgeless, so $f(G) = 0 \le B(n)$, with strict inequality for $n \ge 5$.
+  \item \emph{Case $\chi = 2$.} Let $(V_1, V_2)$ be a proper $2$-colouring of $G$ with $m_i = |V_i| \ge 1$ and $m_1 + m_2 = n$. Then $G \subseteq K_{m_1, m_2}$ and $\chi(G) = \chi(K_{m_1, m_2}) = 2$. By Lemma~3.1 and Theorem~1.4,
+  \[
+    f(G) \le f(K_{m_1, m_2}) = \left\lfloor \frac{(m_1 - 1)(m_2 - 1)}{2} \right\rfloor.
+  \]
+  Because $(m_1 - 1) + (m_2 - 1) = n - 2$ is fixed, the product $(m_1 - 1)(m_2 - 1)$ is maximized when $\{m_1, m_2\} = \{\lceil n/2 \rceil, \lfloor n/2 \rfloor\}$, yielding $f(G) \le B(n)$.
+  \item \emph{Case $\chi \ge 3$.} Let $(V_1,\dots,V_\chi)$ be a proper $\chi$-colouring of $G$ with $m_i = |V_i| \ge 1$ and $\sum_{i=1}^\chi m_i = n$, and set $a_i := m_i - 1 \ge 0$, so that $\sum_{i=1}^\chi a_i = n - \chi$. Since $G \subseteq K_{m_1,\dots,m_\chi}$ and $\chi(G) = \chi(K_{m_1,\dots,m_\chi}) = \chi$, Lemma~3.1 and Theorem~1.3 give
+  \[
+    f(G) \le f(K_{m_1,\dots,m_\chi}) = \max\{0,\; \AT(M^+(m_1,\dots,m_\chi)) - \chi\}.
+  \]
+  Applying Lemma~5.3 to $M^+(m_1,\dots,m_\chi)$, where $\mu_{ij} = a_i a_j + 1$, we obtain
+  \[
+    \AT(M^+(m_1,\dots,m_\chi)) - \chi
+    \le \max_{1 \le i \le \chi} \left( \sum_{j \ne i} \left\lceil \frac{a_i a_j + 1}{2} \right\rceil + 1 - \chi \right).
+  \]
+  For every integer $x \ge 0$, $\lceil (x + 1)/2 \rceil \le (x + 2)/2 = x/2 + 1$. Summing over the $\chi - 1$ indices $j \ne i$ yields
+  \[
+    \sum_{j \ne i} \left\lceil \frac{a_i a_j + 1}{2} \right\rceil + 1 - \chi
+    \le \sum_{j \ne i} \left( \frac{a_i a_j}{2} + 1 \right) + 1 - \chi
+    = \frac{a_i}{2} \sum_{j \ne i} a_j
+    = \frac{a_i (n - \chi - a_i)}{2}.
+  \]
+  Since the left-hand side is an integer and $a_i(n - \chi - a_i) \le (n - \chi)^2 / 4 \le (n - 3)^2 / 4$ (using $\chi \ge 3$), it follows that
+  \begin{equation}\label{eq:chi3bound}
+    f(G) \le \left\lfloor \frac{(n - 3)^2}{8} \right\rfloor.
+  \end{equation}
+  We compare~\eqref{eq:chi3bound} with $B(n)$:
+  \begin{itemize}
+    \item For $n = 3, 4$: $\lfloor (n-3)^2/8 \rfloor = 0 = B(n)$.
+    \item For $n = 2m + 1 \ge 5$ ($m \ge 2$): $B(n) = m(m-1)/2$, while $\lfloor (n-3)^2/8 \rfloor = \lfloor (m-1)^2/2 \rfloor$. For $m = 2$, $\lfloor 1/2 \rfloor = 0 < 1 = B(5)$; for $m \ge 3$, $m(m-1) - (m-1)^2 = m - 1 \ge 2$, so $\lfloor (m-1)^2/2 \rfloor \le m(m-1)/2 - 1 < B(n)$.
+    \item For $n = 2m \ge 6$ ($m \ge 3$): $B(n) = \lfloor (m-1)^2/2 \rfloor$, while $(n-3)^2 = 4m^2 - 12m + 9$, so $\lfloor (n-3)^2/8 \rfloor = \lfloor (m^2 - 3m + 2)/2 \rfloor = \lfloor ((m-1)^2 - (m-1))/2 \rfloor \le \lfloor ((m-1)^2 - 2)/2 \rfloor = B(n) - 1 < B(n)$.
+  \end{itemize}
+\end{enumerate}
+This proves $F(n) = B(n)$ for all $n \ge 2$ and $f(G) < F(n)$ whenever $n \ge 5$ and $\chi(G) \ne 2$.
+\end{proof}
+
+\begin{theorem}[Classification of all extremal graphs for $n \ge 5$]\label{thm:extremal}
+Let $n \ge 5$ and let $G$ be a graph on $n$ vertices. Then $f(G) = F(n)$ if and only if:
+\begin{enumerate}
+  \item $n = 2m + 1$ ($m \ge 2$) and $G \cong K_{m+1, m}$;
+  \item $n = 2m$ with $m \ge 3$ odd ($n \equiv 2 \pmod 4$) and $G \cong K_{m, m}$;
+  \item $n = 2m$ with $m \ge 4$ even ($n \equiv 0 \pmod 4$) and $G \in \{K_{m,m},\; K_{m,m} - e,\; K_{m+1, m-1}\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:Fn}, any extremal graph $G$ on $n \ge 5$ vertices must satisfy $\chi(G) = 2$. Let $C_1,\dots,C_r$ be the connected components of $G$, with $n_i = |V(C_i)| \ge 1$ and $\sum_{i=1}^r n_i = n$. For each component $C_i$ with $n_i \ge 2$, $\beta(C_i) \le \lfloor (n_i - 2)^2 / 4 \rfloor$, while $\beta(C_i) = 0$ if $n_i = 1$.
+
+Suppose first that $r \ge 2$, and set $I := \{i : n_i \ge 3\}$.
+\begin{itemize}
+  \item If $I = \emptyset$, then $\beta(C_i) = 0$ for all $i$, so $f(G) = 0 < 1 \le F(n)$.
+  \item If $|I| = 1$, say $I = \{1\}$, then $n_1 \le n - 1$, so $f(G) = \lfloor \beta(C_1)/2 \rfloor \le \lfloor (n - 3)^2 / 8 \rfloor < F(n)$ by the inequality proved at the end of Theorem~\ref{thm:Fn}.
+  \item If $|I| \ge 2$, set $s_i := n_i - 2 \ge 1$ for $i \in I$ and $S := \sum_{i \in I} s_i \le n - 2|I| \le n - 4$. Then $\sum_{i \in I} s_i^2 < S^2 \le (n - 4)^2 < (n - 3)^2$, so by Theorem~1.4,
+  \[
+    f(G) = \sum_{i \in I} \left\lfloor \frac{\beta(C_i)}{2} \right\rfloor
+    \le \left\lfloor \frac{1}{2} \sum_{i \in I} \frac{s_i^2}{4} \right\rfloor
+    \le \left\lfloor \frac{(n - 3)^2}{8} \right\rfloor < F(n).
+  \]
+\end{itemize}
+Hence every extremal graph $G$ on $n \ge 5$ vertices is connected bipartite.
+
+Let $(A, B)$ be the bipartition of $G$ with $a = |A| \ge b = |B| \ge 1$, $a + b = n$, and let $d := ab - e(G) \ge 0$ be the number of missing edges from $K_{a,b}$. Then $\beta(G) = e(G) - n + 1 = (a - 1)(b - 1) - d$, and $f(G) = \lfloor \beta(G)/2 \rfloor$.
+\begin{enumerate}
+  \item If $n = 2m + 1$ ($m \ge 2$), then $F(n) = m(m-1)/2$ and $m(m-1)$ is even. Thus $f(G) = F(n)$ holds iff $\beta(G) = m(m-1)$, which forces $(a, b) = (m+1, m)$ and $d = 0$, i.e., $G \cong K_{m+1,m}$.
+  \item If $n = 2m$ with $m \ge 3$ odd, then $F(n) = (m-1)^2/2$ and $(m-1)^2$ is even. Thus $f(G) = F(n)$ holds iff $\beta(G) = (m-1)^2$, which forces $a = b = m$ and $d = 0$, i.e., $G \cong K_{m,m}$.
+  \item If $n = 2m$ with $m \ge 4$ even, then $F(n) = ((m-1)^2 - 1)/2$ and $(m-1)^2$ is odd. Writing $a = m + t$, $b = m - t$ ($t \ge 0$), we have $\beta(G) = (m-1)^2 - t^2 - d$. Hence $f(G) = F(n)$ iff $t^2 + d \le 1$, whose exact solutions are $(t, d) \in \{(0,0),\, (0,1),\, (1,0)\}$, giving $G \cong K_{m,m}$, $G \cong K_{m,m} - e$ (connected since $m \ge 4$, and unique up to isomorphism), and $G \cong K_{m+1,m-1}$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\section{Unbounded Multigraph Gap (Disproof of Question~9.2)}
+
+\begin{theorem}[Disproof of Question~9.2]\label{thm:Q92}
+For every graph $G$, let
+\[
+  \Delta(G) := \left| f(G) - \max_{\pi} \bigl(\AT(M_\pi) - \chi(G)\bigr) \right|,
+\]
+where $\pi$ ranges over all proper $\chi(G)$-colour partitions of $G$. Then:
+\begin{enumerate}
+  \item For $\chi = 2$ and every integer $t \ge 1$, the bipartite graph $G_t = t \cdot K_{2,3}$ (disjoint union of $t$ copies of $K_{2,3}$) satisfies
+  \[
+    f(G_t) = t, \qquad \max_{\pi}\bigl(\AT(M_\pi) - 2\bigr) = \left\lceil \frac{t}{2} \right\rceil, \qquad \Delta(G_t) = \left\lfloor \frac{t}{2} \right\rfloor.
+  \]
+  \item For every integer $\chi \ge 3$ and every integer $t \ge \chi - 2$, the $(\chi - 2)$-connected $\chi$-chromatic graph $H_{t,\chi} = (t \cdot K_{2,3}) \vee K_{\chi - 2}$ satisfies
+  \[
+    f(H_{t,\chi}) = t - (\chi - 2), \qquad \max_{\pi}\bigl(\AT(M_\pi) - \chi\bigr) \le \left\lceil \frac{t}{2} \right\rceil, \qquad \Delta(H_{t,\chi}) \ge \left\lfloor \frac{t}{2} \right\rfloor - (\chi - 2).
+  \]
+\end{enumerate}
+In particular, $\Delta(G)$ is not bounded by any function of $\chi(G)$, even when restricted to connected (indeed, $(\chi-2)$-connected) graphs for every $\chi \ge 3$.
+\end{theorem}
+
+\begin{proof}
+\emph{Part 1.} The graph $G_t = t \cdot K_{2,3}$ has $\chi(G_t) = 2$, $n = 5t$ vertices, $e = 6t$ edges, and $t$ connected components each with $\beta(K_{2,3}) = 6 - 5 + 1 = 2$. By Theorem~1.4,
+\[
+  f(G_t) = \sum_{j=1}^t \left\lfloor \frac{2}{2} \right\rfloor = t.
+\]
+For any proper $2$-colouring $\pi = (V_1, V_2)$ of $G_t$, every edge joins $V_1$ to $V_2$, so $e(V_1, V_2) = 6t$ and $|V_1| + |V_2| = 5t$. Hence
+\[
+  \mu_{12}(\pi) = \max\{1,\; 6t - 5t + 2\} = t + 2.
+\]
+The graph polynomial of the $2$-vertex multigraph $M_\pi$ is $P_{M_\pi}(u_1, u_2) = (u_1 - u_2)^{t+2} = \sum_{r=0}^{t+2} (-1)^{t+2-r} \binom{t+2}{r} u_1^r u_2^{t+2-r}$. Every binomial coefficient $\binom{t+2}{r}$ ($0 \le r \le t+2$) is nonzero, so the minimum of $\max(r, t+2-r)$ is $\lceil (t+2)/2 \rceil = \lceil t/2 \rceil + 1$. Therefore $\AT(M_\pi) = \lceil t/2 \rceil + 2$, whence $\AT(M_\pi) - 2 = \lceil t/2 \rceil$ for every $\pi$, and $\Delta(G_t) = t - \lceil t/2 \rceil = \lfloor t/2 \rfloor$.
+
+\emph{Part 2.} Fix $\chi \ge 3$ and $t \ge \chi - 2$, and set $H_{t,\chi} := (t \cdot K_{2,3}) \vee K_{\chi - 2}$. Since $K_{\chi - 2}$ consists of $\chi - 2$ universal vertices, $H_{t,\chi}$ is $(\chi - 2)$-connected and $\chi(H_{t,\chi}) = 2 + (\chi - 2) = \chi$. For every $k \ge 0$, $H_{t,\chi} \vee K_k = (t \cdot K_{2,3}) \vee K_{k + \chi - 2}$, so by definition of $f$,
+\[
+  \AT(H_{t,\chi} \vee K_k) = \chi + k
+  \iff \AT\bigl((t \cdot K_{2,3}) \vee K_{k + \chi - 2}\bigr) = 2 + (k + \chi - 2)
+  \iff k + \chi - 2 \ge f(t \cdot K_{2,3}) = t.
+\]
+Thus $f(H_{t,\chi}) = t - (\chi - 2)$.
+
+Now let $\pi = (V_1,\dots,V_\chi)$ be any proper $\chi$-colouring of $H_{t,\chi}$. Each of the $\chi - 2$ universal vertices must form a singleton colour class; relabelling if necessary, $V_3,\dots,V_\chi$ are these singletons and $(V_1, V_2)$ is a proper $2$-colouring of $t \cdot K_{2,3}$. Computing the multiplicities of $M_\pi$:
+\begin{itemize}
+  \item $\mu_{12}(\pi) = e(V_1, V_2) - |V_1| - |V_2| + 2 = 6t - 5t + 2 = t + 2$;
+  \item for every $j \in \{3,\dots,\chi\}$ and $i \in \{1, 2\}$, $e(V_i, V_j) = |V_i|$ and $|V_j| = 1$, so $\mu_{ij}(\pi) = |V_i| - |V_i| - 1 + 2 = 1$;
+  \item for distinct $j, j' \in \{3,\dots,\chi\}$, $e(V_j, V_{j'}) = 1$ and $|V_j| = |V_{j'}| = 1$, so $\mu_{jj'}(\pi) = 1 - 1 - 1 + 2 = 1$.
+\end{itemize}
+Applying Lemma~5.3 to $M_\pi$ yields
+\[
+  \AT(M_\pi) \le \max\left\{ \left\lceil \frac{t + 2}{2} \right\rceil + (\chi - 2),\; \chi - 1 \right\} + 1
+             = \left\lceil \frac{t}{2} \right\rceil + \chi,
+\]
+since $t \ge 1$. Hence $\max_\pi(\AT(M_\pi) - \chi) \le \lceil t/2 \rceil$, and therefore
+\[
+  \Delta(H_{t,\chi}) \ge f(H_{t,\chi}) - \max_\pi(\AT(M_\pi) - \chi)
+                     \ge (t - \chi + 2) - \left\lceil \frac{t}{2} \right\rceil
+                     = \left\lfloor \frac{t}{2} \right\rfloor - (\chi - 2). \qedhere
+\]
+\end{proof}
+
+\begin{remark}
+For $\chi = 2$, disconnectedness is essential in Theorem~\ref{thm:Q92}(1): every connected bipartite graph is uniquely $2$-colourable, so $\Delta(G) = 0$ by Theorem~1.3. For $\chi = 3$, one can verify directly from $P_{M_\pi}(u_1,u_2,u_3) = (u_1 - u_2)^{t+2}(u_1 - u_3)(u_2 - u_3)$ that $\AT(M_\pi) = \lceil t/2 \rceil + 2$ exactly, giving $\Delta((t \cdot K_{2,3}) \vee K_1) = \lfloor t/2 \rfloor$ with equality.
+\end{remark}
+
+\begin{thebibliography}{1}
+\bibitem{Sikora2026}
+W.~Sikora, \emph{An Alon--Tarsi Analogue of Ohba's Theorem}, arXiv:2611.37757, November~2026.
+\end{thebibliography}
+
+\end{document}

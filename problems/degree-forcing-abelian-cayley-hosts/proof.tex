@@ -1,0 +1,85 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+
+\title{Nontrivially and Strongly Degree-Forcing Graphs for Abelian Cayley Hosts:\\Resolution of Problem~3 of arXiv:2611.38617}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve both parts of Problem~3 of Fokam Souop and Bitjoka (arXiv:2611.38617). First, for every $d\ge 3$, the graph $K_{d+1}-e$ has maximum degree $d$ and admits no $d$-regular vertex-transitive supergraph, hence is nontrivially degree-forcing at level $d$. Second, by the commuting-square obstruction, every $k$-regular $C_4$-free graph ($k\ge 5$) is nontrivially degree-forcing at levels up to $2k-2$ (odd $k$) or $2k-3$ (even $k$), achieving arbitrarily large gaps $d-\Delta(F)\to\infty$ above $\Delta(F)+2$. Third, under the stronger requirement that $F$ itself admits a finite $d$-regular abelian Cayley host, we construct for every $d\ge 4$ an explicit $(d+1)$-vertex graph $F_d$ whose unique connected $d$-regular vertex-transitive supergraph is a finite abelian Cayley graph ($K_{d+2}-M$ for even $d\ge 4$ and $\overline{C_{d+3}}$ for all $d\ge 5$).
+\end{abstract}
+
+\section{Definitions}
+
+Following~\cite{FokamBitjoka2026b}, let $r_{\mathrm{ab}}(F)$ be the minimum degree of an abelian Cayley graph containing $F$ as an induced subgraph. A graph $F$ is \emph{nontrivially degree-forcing at level $d$} if $\Delta(F)\le d$ and there exists $N$ such that no connected graph $G$ with $|V(G)|\ge N$ containing an induced copy of $F$ has an abelian Cayley host of degree $d$. We call $F$ \emph{strongly degree-forcing at level $d$} if in addition $r_{\mathrm{ab}}(F)\le d$.
+
+\section{Nontrivial Degree-Forcing for Every $d\ge 3$ and Unbounded Gap}
+
+\begin{theorem}\label{thm:Kdp1me}
+For every integer $d\ge 3$, the graph $F = K_{d+1}-e$ satisfies $\Delta(F)=d$ and embeds as an induced subgraph in no $d$-regular vertex-transitive graph. In particular, $K_{d+1}-e$ is nontrivially degree-forcing at level $d$.
+\end{theorem}
+
+\begin{proof}
+Let $V(F)=\{u,v\}\cup X$ with $|X|=d-1$, where $e=uv$ is the unique missing edge. Suppose $F$ is an induced subgraph of a $d$-regular vertex-transitive graph $H$. Every vertex $x\in X$ already has degree $d$ inside $F$, so $N_H(x)=V(F)\setminus\{x\}$ and $H[N_H(x)]\cong K_d - uv$, which has $\binom{d}{2}-1$ edges. On the other hand, $u$ has $d-1$ neighbors inside $F$ (namely $X$) and therefore has a unique neighbor $u'\in V(H)\setminus V(F)$. Since no vertex of $X$ has any neighbor outside $V(F)$, the vertex $u'$ has no edges to $X$ in $H$, so $H[N_H(u)]\cong K_{d-1}\sqcup K_1$, which has $\binom{d-1}{2}$ edges. For $d\ge 3$,
+\[
+  \binom{d}{2} - 1 - \binom{d-1}{2} = d - 2 \ge 1,
+\]
+contradicting vertex-transitivity of $H$. Since every abelian Cayley graph is vertex-transitive, no graph containing an induced $K_{d+1}-e$ has an abelian Cayley host of degree $d$.
+\end{proof}
+
+\begin{theorem}\label{thm:gap}
+Every graph $F$ with $r_{\mathrm{ab}}(F) > d \ge \Delta(F)$ is nontrivially degree-forcing at level $d$. In particular, for every integer $k\ge 5$, every $k$-regular $C_4$-free graph $F$ (which exists for all $k\ge 3$ by the Erd\H{o}s--Sachs theorem, and explicitly via incidence graphs of projective planes $\mathrm{PG}(2,q)$ for $k=q+1$) is nontrivially degree-forcing at level
+\[
+  d = \begin{cases} 2k - 2 & \text{if } k \text{ is odd,}\\ 2k - 3 & \text{if } k \text{ is even,} \end{cases}
+\]
+achieving $d - \Delta(F) = k - 2$ (odd $k$) and $k - 3$ (even $k$), which exceeds $\Delta(F)+2$ for all $k\ge 5$ (odd) and $k\ge 6$ (even) and grows without bound as $k\to\infty$.
+\end{theorem}
+
+\begin{proof}
+If $r_{\mathrm{ab}}(F) > d$ and $G$ contains an induced copy of $F$, then any abelian Cayley host of $G$ is also an abelian Cayley host of $F$, hence has degree at least $r_{\mathrm{ab}}(F) > d$. By Corollary~\texttt{cor:C4free} of~\cite{FokamBitjoka2026b}, every $k$-regular $C_4$-free graph $F$ satisfies $r_{\mathrm{ab}}(F)\ge 2k-1$ for odd $k$ and $r_{\mathrm{ab}}(F)\ge 2k-2$ for even $k$. The stated levels $d$ satisfy $\Delta(F)=k\le d < r_{\mathrm{ab}}(F)$, and $d - \Delta(F) \ge k - 3 \to \infty$.
+\end{proof}
+
+\section{Strong Degree-Forcing for Every $d\ge 4$}
+
+\begin{theorem}\label{thm:strong}
+For every integer $d\ge 4$, there exists a connected $(d+1)$-vertex graph $F$ with $\Delta(F)=d$ that is strongly degree-forcing at level $d$:
+\begin{enumerate}
+  \item For every even $d=2m\ge 4$, let $F_d := K_1 + (K_d - M)$ where $M$ is a perfect matching of $K_d$. Then $F_d$ is an induced subgraph of $K_{d+2}-M \cong \mathrm{Cay}(\mathbb{Z}_{d+2}, \mathbb{Z}_{d+2}\setminus\{0,m+1\})$, and $K_{d+2}-M$ is the unique connected $d$-regular vertex-transitive graph containing an induced copy of $F_d$.
+  \item For every $d\ge 5$, let $F'_d := K_1 + \overline{P_d}$. Then $F'_d$ is an induced subgraph of $\overline{C_{d+3}} \cong \mathrm{Cay}(\mathbb{Z}_{d+3}, \mathbb{Z}_{d+3}\setminus\{0,\pm 1\})$, and $\overline{C_{d+3}}$ is the unique connected $d$-regular vertex-transitive graph containing an induced copy of $F'_d$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Clearly $F_d$ is the induced subgraph on $N[0]$ in $K_{d+2}-M$, which is a $d$-regular abelian Cayley graph. Suppose $H$ is any connected $d$-regular vertex-transitive graph containing an induced copy of $F_d$ with hub $v$ and $S = N_H(v)$ ($H[S]\cong K_d - M$). By vertex-transitivity, $H[N_H(u)]\cong K_d - M$ for every $u\in V(H)$. Each $u\in S$ has degree $d-1$ in $F_d$, hence has a unique neighbor $u'\in V(H)\setminus V(F_d)$. In $N_H(u) = \{v\}\cup (S\setminus\{u,\bar u\})\cup\{u'\}$, where $\bar u$ is the unique non-neighbor of $u$ in $S$, the vertex $u'$ is non-adjacent to $v$ (since $u'\notin S$); because every vertex in $H[N_H(u)]\cong K_d - M$ has a unique non-neighbor in $N_H(u)$, $u'$ must be adjacent to all $d-2$ vertices of $S\setminus\{u,\bar u\}$. For every $w\in S\setminus\{u,\bar u\}$, since $w$ has a unique neighbor outside $V(F_d)$, we get $w' = u'$. Since $d\ge 4$, $S\setminus\{u,\bar u\}\neq\varnothing$; repeating from any $w\in S\setminus\{u,\bar u\}$ also yields $(\bar u)' = u'$. Thus every vertex of $S$ has the same outside neighbor $u'$, which already has degree $d$ in $V(F_d)\cup\{u'\}$. By connectivity, $V(H)=V(F_d)\cup\{u'\}$ and $H\cong K_{d+2}-M$.
+
+(2) Clearly $F'_d$ is the induced subgraph on $N[0]$ in $\overline{C_{d+3}}$, which is a $d$-regular abelian Cayley graph. Suppose $H$ is any connected $d$-regular vertex-transitive graph containing an induced copy of $F'_d$ with hub $v$ and $S=N_H(v)=\{2,3,\dots,d+1\}$, where the non-edges inside $S$ form the path $2-3-\dots-(d+1)$. By vertex-transitivity, $\overline{H[N_H(u)]}\cong P_d$ for every $u\in V(H)$.
+
+Vertex $2$ has degree $d-1$ in $F'_d$, so it has a unique neighbor $x\in V(H)\setminus V(F'_d)$. Consider $N_H(2) = \{v,4,5,\dots,d+1,x\}$. The non-edges among $\{v,4,\dots,d+1\}$ form the path $4-5-\dots-(d+1)$ together with the isolated vertex $v$, and $xv\notin E(H)$. To extend this to a single path $P_d$, the vertex $x$ must be non-adjacent to exactly one endpoint of $4-\dots-(d+1)$ (either $4$ or $d+1$) and adjacent to all other vertices of $\{4,\dots,d+1\}$.
+
+\emph{Eliminating $x4\notin E(H)$:} Suppose $x4\notin E(H)$ and $x$ is adjacent to $5,\dots,d+1$. Since $d+1$ has degree $d-1$ in $F'_d$ and is adjacent to $x$, $x$ is the unique neighbor of $d+1$ outside $V(F'_d)$, so $N_H(d+1)=\{v,2,3,\dots,d-1,x\}$. If $d\ge 6$, then $4$ already has degree $2$ in the complement path $2-3-4-\dots-(d-1)$ and also has non-edge $x4$, giving degree $3$ in $\overline{H[N_H(d+1)]}\cong P_d$, a contradiction. If $d=5$, then in $N_H(6)=\{v,2,3,4,x\}$, $x$ has non-edges $xv$ and $x4$, so $x$ must be adjacent to $3$ (else $x$ has degree $3$ in $\overline{H[N_H(6)]}$); hence $x$ is adjacent to $2,3,5,6$ and has a unique fifth neighbor $y\notin V(F'_5)\cup\{x\}$. Vertex $5$ is adjacent to $v,2,3,x$ and has a unique fifth neighbor $z\notin V(F'_5)\cup\{x\}$. In $N_H(5)=\{v,2,3,x,z\}$, the non-edges on $\{v,2,3,x\}$ are $2-3$ and $v-x$, and $zv\notin E(H)$; to form $P_5$ in the complement, $z$ must be adjacent to $x$, forcing $z=y$. Moreover, $2$ is already saturated (neighbors $v,4,5,6,x$), so $y2\notin E(H)$ and therefore $y3\in E(H)$, saturating $3$ (neighbors $v,5,6,x,y$). Now consider $N_H(y)$: it contains the triangle $\{3,5,x\}$ (zero non-edges among $\{3,5,x\}$) plus two other vertices $a,b$. Every vertex of $\{3,5,x\}$ already has degree $5$ inside $V(F'_5)\cup\{x,y\}$ (and none is adjacent to $4$), so neither $a$ nor $b$ has any edge to $\{3,5,x\}$. Hence $a$ has degree at least $3$ in $\overline{H[N_H(y)]}$, contradicting $\overline{H[N_H(y)]}\cong P_5$.
+
+Hence $x(d+1)\notin E(H)$ and $x$ is adjacent to $4,5,\dots,d$. By symmetry, the unique outside neighbor $y$ of $d+1$ satisfies $y\neq x$, $y2\notin E(H)$, and $y$ is adjacent to $3,4,\dots,d-1$.
+
+Now for every $k\in\{4,\dots,d-1\}$ (nonempty for $d\ge 5$), $k$ already has $d-2$ neighbors in $F'_d$ plus $x$ and $y$, so $N_H(k) = (V(F'_d)\setminus\{k-1,k,k+1\})\cup\{x,y\}$ is completely determined. In $N_H(4)$, the known non-edges $2-y-v-x-(d+1)-\dots-6$ already form a path $P_d$ on all $d$ vertices of $N_H(4)$, so no other non-edges can exist in $N_H(4)$; in particular $xy\in E(H)$.
+
+Now consider $N_H(x)$: $x$ is adjacent to $2,4,\dots,d,y$ ($d-1$ vertices) and has one remaining neighbor $z$. In $\{2,4,\dots,d,y\}$, the non-edges are $y-2$ and $4-5-\dots-d$, so $z$ must be non-adjacent to one endpoint of $y-2$ and one endpoint of $4-\dots-d$, and adjacent to all other vertices of $\{2,4,\dots,d,y\}$. Since $2$ and $4$ are already saturated, $z$ is non-adjacent to $2$ and $4$ and adjacent to $y$ and $5,\dots,d$. For $d\ge 6$, vertex $5$ is already saturated inside $V(F'_d)\cup\{x,y\}$, so $z\in N_H(5)$ forces $z=3$. For $d=5$, suppose $z\notin V(F'_5)$; then $N_H(5)=\{v,2,3,x,z\}$, where $zv,z2\notin E(H)$ forces $z3\in E(H)$ (giving complement path $3-2-z-v-x$), so $N_H(3)=\{v,5,6,y,z\}$; since $5$ and $6$ are saturated, $y5\notin E(H)$ and $z6\notin E(H)$, creating the $5$-cycle $6-5-y-v-z-6$ in $\overline{H[N_H(3)]}$, a contradiction. Thus $z=3$ for all $d\ge 5$.
+
+Hence $x$ is adjacent to $3$, and symmetrically $y$ is adjacent to $d$. Every vertex of $V(F'_d)\cup\{x,y\}$ now has degree $d$ inside $V(F'_d)\cup\{x,y\}$, so by connectivity $V(H)=V(F'_d)\cup\{x,y\}$ and $H\cong \overline{C_{d+3}}$.
+\end{proof}
+
+\begin{thebibliography}{1}
+\bibitem{FokamBitjoka2026b}
+R.~Fokam Souop and L.~Bitjoka,
+\emph{Degree deficiency, rigidity and a spectral obstruction for induced embeddings into abelian Cayley graphs},
+arXiv:2611.38617, 2026.
+\end{thebibliography}
+
+\end{document}

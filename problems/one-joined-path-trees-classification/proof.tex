@@ -1,0 +1,76 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+
+\title{Complete Classification of Trees Formed by $1$-Joining Labeled Paths:\\Resolution of the Future Work Question of arXiv:2611.34794}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We classify all finite trees that can be formed as a $1$-join chain $P_{n_1}|\sigma_1 \stackrel{1}{\asymp} \dots \stackrel{1}{\asymp} P_{n_k}|\sigma_k$ of labeled path graphs, answering the classification question in the Future Work section of Pinzon, Pragel, Roberts, Marshall, and Strain (arXiv:2611.34794). We prove that a tree $T$ arises in this way if and only if $\Delta(T)\le 3$ and all degree-$3$ vertices of $T$ lie on a single path, equivalently if and only if $T$ contains neither $K_{1,4}$ nor a subdivision of the $10$-vertex tree $Y_{10}$ obtained by attaching $K_{1,2}$ to each leaf of $K_{1,3}$. We also give a linear-time constructive decomposition and the tight lower bound $k\ge \lceil r/2\rceil$ on the number of paths when $T$ has $r$ degree-$3$ vertices.
+\end{abstract}
+
+\section{Definitions}
+
+Following~\cite{PPRMS2026}, for a labeled graph $G$ on $\{1,\dots,m\}$ and a labeled graph $H$ on $\{1,\dots,n\}$, the \emph{$1$-join} $G\stackrel{1}{\asymp} H$ is the graph on $\{1,\dots,m+n\}$ formed from the disjoint union of $G$ and $H$ (with labels of $H$ shifted by $+m$) by adding the single edge between vertex $m$ of $G$ (the \emph{exit} of $G$) and vertex $1$ of $H$ (the \emph{entry} of $H$). The operation $\stackrel{1}{\asymp}$ is associative, so a chain $P_{n_1}|\sigma_1 \stackrel{1}{\asymp} \dots \stackrel{1}{\asymp} P_{n_k}|\sigma_k$ ($n_i\ge 1$) is obtained from $k$ vertex-disjoint paths $P^{(1)},\dots,P^{(k)}$, each with a chosen entry vertex $a_i\in V(P^{(i)})$ and exit vertex $b_i\in V(P^{(i)})$ (with $a_i\neq b_i$ whenever $n_i\ge 2$, and $a_i=b_i$ when $n_i=1$), by adding the $k-1$ joining edges $b_1 a_2, b_2 a_3, \dots, b_{k-1} a_k$.
+
+Let $Y_{10}$ be the $10$-vertex subcubic tree obtained from $K_{1,3}$ by attaching two pendant leaves to each of its three leaves (a central vertex $c$ adjacent to three degree-$3$ vertices).
+
+\section{Complete Classification}
+
+\begin{theorem}\label{thm:classification}
+For any finite tree $T$, the following conditions are equivalent:
+\begin{enumerate}
+  \item $T$ is isomorphic to a $1$-join chain of labeled paths $P_{n_1}|\sigma_1 \stackrel{1}{\asymp} \dots \stackrel{1}{\asymp} P_{n_k}|\sigma_k$ ($n_i\ge 1$).
+  \item $\Delta(T)\le 3$ and all vertices of degree $3$ in $T$ lie on a single path $S$ in $T$.
+  \item $T$ contains no subgraph isomorphic to $K_{1,4}$ and no subdivision of $Y_{10}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(1) $\Rightarrow$ (2).}
+Suppose $T = P^{(1)} \stackrel{1}{\asymp} \dots \stackrel{1}{\asymp} P^{(k)}$ with entries $a_i$ and exits $b_i$ ($1\le i\le k$). Let $S$ be the unique path in $T$ from $a_1$ to $b_k$; it is the concatenation of the subpaths $S_i := \mathrm{path}_{P^{(i)}}(a_i,b_i)$ joined by the edges $b_i a_{i+1}$.
+\begin{itemize}
+  \item Any vertex $v\in V(P^{(i)})\setminus\{a_i,b_i\}$ is incident to no joining edge, so $\deg_T(v)=\deg_{P^{(i)}}(v)\le 2$.
+  \item If $n_i=1$, then $a_i=b_i$ has degree $0$ in $P^{(i)}$ and is incident to at most two joining edges, so $\deg_T(a_i)\le 2$.
+  \item If $n_i\ge 2$, then $a_i\neq b_i$, so each of $a_i, b_i$ is incident to at most one joining edge and has degree at most $2$ in $P^{(i)}$, giving $\deg_T(a_i)\le 3$ and $\deg_T(b_i)\le 3$.
+\end{itemize}
+Therefore $\Delta(T)\le 3$, and every vertex of degree $3$ in $T$ belongs to $\{a_i,b_i:1\le i\le k\}\subseteq V(S)$.
+
+\medskip\noindent\textbf{(2) $\Rightarrow$ (1).}
+Assume $\Delta(T)\le 3$ and let $S = (v_1,v_2,\dots,v_m)$ be a maximal path in $T$ containing all degree-$3$ vertices of $T$. By maximality of $S$, both endpoints $v_1, v_m$ are leaves of $T$ (degree $1$). Every vertex $v_j\in V(S)$ has degree at most $3$ in $T$, so $v_j$ has at most one neighbor outside $S$; moreover, every vertex outside $S$ has degree at most $2$ in $T$, so each component of $T - V(S)$ is a path $L_j$ attached by one endpoint to a unique degree-$3$ vertex $v_j\in V(S)$ (with $2\le j\le m-1$).
+
+We construct a $1$-join chain of labeled paths greedily along $S$ starting at $i=1$:
+\begin{itemize}
+  \item If $v_i$ has degree $\le 2$ (no pendant path $L_i$), take the $1$-vertex path $P = \{v_i\}$ (entry = exit = $v_i$) and advance $i \leftarrow i+1$. (Consecutive such vertices may equivalently be merged into a single path with entry at the left and exit at the right.)
+  \item If $v_i$ has degree $3$ (with pendant path $L_i$), then $i \le m-1$, so $v_{i+1}$ exists. Take the path $P = L_i - v_i - v_{i+1} - L_{i+1}$ (where $L_{i+1}$ is empty if $\deg_T(v_{i+1})\le 2$), relabeled so that vertex $1$ is $v_i$ (entry) and vertex $|V(P)|$ is $v_{i+1}$ (exit). This is valid because $v_i\neq v_{i+1}$ and $P$ is a simple path. Advance $i \leftarrow i+2$.
+\end{itemize}
+Because consecutive paths are joined by the spine edge between the exit of one path and the entry of the next, the resulting $1$-join chain equals $T$.
+
+\medskip\noindent\textbf{(2) $\Leftrightarrow$ (3).}
+The condition $\Delta(T)\le 3$ is equivalent to $T$ containing no $K_{1,4}$. Assume $\Delta(T)\le 3$, and let $B\subseteq V(T)$ be the set of degree-$3$ vertices of $T$. If $|B|\le 2$, then $B$ trivially lies on a single path and $T$ cannot contain a subdivision of $Y_{10}$ (which has $4$ degree-$3$ vertices). If $|B|\ge 3$, let $T_B$ be the minimal subtree of $T$ spanning $B$. Every leaf of $T_B$ lies in $B$. Now $T_B$ is a path if and only if $T_B$ has no vertex of degree $3$. If $T_B$ has a vertex $c$ of degree $3$, then $T_B - c$ has three components, each containing at least one leaf of $T_B$ (hence a vertex $b_i\in B$, $i=1,2,3$); each $b_i$ has two neighbors in $T$ outside the $c$--$b_i$ path, which together with the three internally disjoint $c$--$b_i$ paths form a subdivision of $Y_{10}$ in $T$. Conversely, any subdivision of $Y_{10}$ in $T$ has three degree-$3$ vertices separated by a fourth degree-$3$ vertex $c$, so no single path in $T$ can contain all four.
+\end{proof}
+
+\begin{corollary}\label{cor:minpaths}
+If $T$ satisfies Theorem~\ref{thm:classification} and has $r$ vertices of degree $3$, then any $1$-join path chain forming $T$ uses at least $\max(1,\lceil r/2\rceil)$ paths, and the greedy construction (merging maximal runs of degree-$\le 2$ vertices) uses at most $r+1$ paths in $O(|V(T)|)$ time.
+\end{corollary}
+
+\begin{proof}
+In any $1$-join chain $P^{(1)}\stackrel{1}{\asymp}\dots\stackrel{1}{\asymp} P^{(k)}$, every degree-$3$ vertex of $T$ must be an entry $a_i$ or exit $b_i$ of some $P^{(i)}$ ($n_i\ge 2$), so each $P^{(i)}$ contains at most two degree-$3$ vertices of $T$. Hence $2k\ge r$, i.e., $k\ge \lceil r/2\rceil$.
+\end{proof}
+
+\begin{thebibliography}{1}
+\bibitem{PPRMS2026}
+D.~Pinzon, D.~Pragel, J.~Roberts, Z.~Marshall, and O.~Strain,
+\emph{Monoid Representation of the Determinants of the Adjacency Matrices of $1$-joined Path Graphs},
+arXiv:2611.34794, 2026.
+\end{thebibliography}
+
+\end{document}

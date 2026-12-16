@@ -1,0 +1,5 @@
+name = "blackspectrum"
+defaultTargets = ["Dodecahedron"]
+
+[[lean_lib]]
+name = "Dodecahedron"

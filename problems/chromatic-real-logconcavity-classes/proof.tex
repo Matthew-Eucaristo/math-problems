@@ -1,0 +1,110 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+
+\title{Non-Chordal Graph Classes Satisfying Real Chromatic Log-Concavity from $\omega(G)$:\\Results on Problem~1 of arXiv:2611.32465}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Addressing Problem~1 of arXiv:2611.32465, we prove an exact dichotomy for cycles: every odd cycle $C_{2m+1}$ ($m\ge 1$) and $C_4$ satisfy $P_G(x)^2\ge P_G(x-1)P_G(x+1)$ for all real $x\ge \omega(G)$, whereas every even cycle $C_{2m}$ with $m\ge 3$ fails at $x=7/3$. We then establish a closure theorem for the nonnegative reduced-polynomial class $\mathcal{Q}_+$, showing that all chordal graphs, $C_4$, and every graph built from them by $1$-sums, disjoint unions, and joins with $K_r$ satisfy Problem~1. Finally, we uncover a sharp sign-parity phenomenon for odd cycles: attaching a single odd cycle to any graph in $\mathcal{Q}_+$ (including all odd-cycle unicyclic graphs and odd wheels $W_{2m+1}$) preserves Problem~1, whereas combining two odd cycles $C_{2m_1+1}$ and $C_{2m_2+1}$ ($m_1,m_2\ge 2$) by $1$-sum or disjoint union violates it near $x=2^+$.
+\end{abstract}
+
+\section{Exact Cycle Dichotomy}
+
+Recall that $P_{C_n}(x)=(x-1)^n+(-1)^n(x-1)$, and let $Q_G(x):=P_G(x)/x$ be the reduced chromatic polynomial of a graph $G$.
+
+\begin{theorem}[Exact Cycle Dichotomy]\label{thm:cycles}
+Let $n\ge 3$.
+\begin{enumerate}
+  \item If $n$ is odd or $n=4$, then for every real $x\ge 2=\omega(C_n)$,
+  \[
+    Q_{C_n}(x)^2 \ge Q_{C_n}(x-1)Q_{C_n}(x+1) \qquad\text{and}\qquad P_{C_n}(x)^2 \ge P_{C_n}(x-1)P_{C_n}(x+1).
+  \]
+  \item If $n=2m\ge 6$ is even, then $P_{C_n}(7/3)^2 < P_{C_n}(4/3)P_{C_n}(10/3)$, so Problem~1 fails for $C_{2m}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For any real $x\ge 2$, $x^2 > (x-1)(x+1) > 0$, so $Q_G(x)^2\ge Q_G(x-1)Q_G(x+1)$ implies $P_G(x)^2 = x^2 Q_G(x)^2 \ge (x-1)(x+1)Q_G(x-1)Q_G(x+1) = P_G(x-1)P_G(x+1)$.
+
+\medskip\noindent\textbf{(1a) Odd $n=2m+1\ge 3$.}
+Write $Q_{C_n}(x) = \frac{x-1}{x}\bigl((x-1)^{2m}-1\bigr)$.
+For $x\in[2,3]$, we have $x-2\in[0,1]$ and $x\ge 2$, so $(x-2)^{2m}-1\le 0 < x^{2m}-1$, whence $Q_{C_n}(x-1)\le 0 < Q_{C_n}(x+1)$ and $Q_{C_n}(x-1)Q_{C_n}(x+1)\le 0\le Q_{C_n}(x)^2$.
+
+For $x > 3$, all three points $x-1, x, x+1$ lie in $(2,\infty)$, where both $\frac{t-1}{t}$ and $(t-1)^{2m}-1$ are strictly positive. Differentiating twice on $(2,\infty)$ gives
+\[
+  \frac{d^2}{dt^2}\log\left(\frac{t-1}{t}\right) = -\frac{1}{(t-1)^2} + \frac{1}{t^2} < 0,
+\]
+and (setting $y=t-1>1$ and $k=2m\ge 2$)
+\[
+  \frac{d^2}{dy^2}\log(y^k-1) = -\frac{k y^{k-2}(y^k + k - 1)}{(y^k-1)^2} < 0.
+\]
+Thus $\log Q_{C_n}(t)$ is strictly concave on $(2,\infty)$, so Jensen's inequality gives $Q_{C_n}(x)^2 > Q_{C_n}(x-1)Q_{C_n}(x+1)$.
+
+\medskip\noindent\textbf{(1b) $n=4$.}
+For $C_4$, $Q_{C_4}(x) = (x-1)(x^2 - 3x + 3)$. Note that $x^2-3x+3 = (x-\tfrac{3}{2})^2+\tfrac{3}{4}>0$ for all real $x$, so $Q_{C_4}(x-1)\ge 0$ for all $x\ge 2$. Setting $x = t + 2$ with $t\ge 0$, direct expansion yields
+\[
+  Q_{C_4}(t+2)^2 - Q_{C_4}(t+1)Q_{C_4}(t+3) = 3t^4 + 8t^3 + 5t^2 - 2t + 1 = 3t^4 + 8t^3 + 4t^2 + (t-1)^2 > 0
+\]
+for every real $t\ge 0$.
+
+\medskip\noindent\textbf{(2) Even $n=2m\ge 6$.}
+At $x = 7/3 > 2$, we have $P_{C_n}(7/3) = (4/3)^n + 4/3$, $P_{C_n}(4/3) = (1/3)^n + 1/3 > 1/3$, and $P_{C_n}(10/3) = (7/3)^n + 7/3 > (7/3)^n$. Since $n\ge 6$, $(4/3)^n \ge (4/3)^6 = 4096/729$, so
+\[
+  P_{C_n}(7/3) = \left(\frac{4}{3}\right)^n\left(1 + \frac{4/3}{(4/3)^n}\right) \le \left(\frac{4}{3}\right)^n\left(1 + \frac{243}{1024}\right) < \frac{5}{4}\left(\frac{4}{3}\right)^n.
+\]
+Hence $P_{C_n}(7/3)^2 < \frac{25}{16}\left(\frac{16}{9}\right)^n$, whereas $P_{C_n}(4/3)P_{C_n}(10/3) > \frac{1}{3}\left(\frac{7}{3}\right)^n$. Because $\left(\frac{21}{16}\right)^n \ge \left(\frac{21}{16}\right)^6 = \frac{85766121}{16777216} > 5.1 > \frac{75}{16} = 4.6875$, we have $P_{C_n}(7/3)^2 < P_{C_n}(4/3)P_{C_n}(10/3)$ for every even $n\ge 6$.
+\end{proof}
+
+\section{Nonnegative Closure and Odd-Cycle Sign-Parity}
+
+\begin{theorem}[Nonnegative Closure]\label{thm:closure}
+Let $\mathcal{Q}_+$ be the class of graphs $G$ with $E(G)\neq\varnothing$ such that for every real $x\ge \omega(G)$,
+\[
+  Q_G(x-1)\ge 0, \qquad Q_G(x+1)\ge 0, \qquad\text{and}\qquad Q_G(x)^2 \ge Q_G(x-1)Q_G(x+1).
+\]
+Then:
+\begin{enumerate}
+  \item Every chordal graph with at least one edge and $C_4$ belong to $\mathcal{Q}_+$.
+  \item $\mathcal{Q}_+$ is closed under $1$-sums ($G_1\oplus_1 G_2$), disjoint unions ($G_1\sqcup G_2$), and joins with $K_r$ ($G\vee K_r$, $r\ge 1$).
+  \item Every $G\in\mathcal{Q}_+$ satisfies $P_G(x)^2\ge P_G(x-1)P_G(x+1)$ for all real $x\ge \omega(G)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) For $C_4$, this was proved in Theorem~\ref{thm:cycles}(1b). For a chordal graph $G$ with $E(G)\neq\varnothing$, $Q_G(x)=\prod_{i=2}^n(x-d_i)$ with $0\le d_i\le \omega(G)-1$, so for $x\ge\omega(G)$ every factor satisfies $x-1-d_i\ge 0$ and $(x-d_i)^2 > (x-1-d_i)(x+1-d_i)\ge 0$; multiplying over $i=2,\dots,n$ gives $G\in\mathcal{Q}_+$.
+
+(2) For $G=G_1\oplus_1 G_2$, $\omega(G)=\max(\omega(G_1),\omega(G_2))$ and $Q_G(x)=Q_{G_1}(x)Q_{G_2}(x)$. For $x\ge\omega(G)$, both $Q_{G_i}(x-1)Q_{G_i}(x+1)\ge 0$, so multiplying the two inequalities preserves both nonnegativity and log-concavity. For $G=G_1\sqcup G_2$, $Q_G(x)=x\,Q_{G_1}(x)Q_{G_2}(x)$, and $x^2 > (x-1)(x+1) > 0$ for $x\ge 2$. For $G\vee K_1$, $\omega(G\vee K_1)=\omega(G)+1$ and $Q_{G\vee K_1}(x) = P_G(x-1) = (x-1)Q_G(x-1)$; for $x\ge \omega(G)+1$, we have $x-1\ge \omega(G)\ge 2$, $(x-2)\ge 0$, and $(x-1)^2 > (x-2)x\ge 0$, so $G\vee K_1\in\mathcal{Q}_+$. Induction on $r$ gives $G\vee K_r\in\mathcal{Q}_+$.
+
+(3) Multiply $Q_G(x)^2\ge Q_G(x-1)Q_G(x+1)\ge 0$ by $x^2 > (x-1)(x+1) > 0$.
+\end{proof}
+
+\begin{theorem}[Odd-Cycle Sign-Parity Phenomenon]\label{thm:oddparity}
+Let $m, m_1, m_2 \ge 2$.
+\begin{enumerate}
+  \item For any $G\in\mathcal{Q}_+$ and any $r\ge 0$, the graphs $(G\oplus_1 C_{2m+1})\vee K_r$ and $(G\sqcup C_{2m+1})\vee K_r$ satisfy $P_H(x)^2\ge P_H(x-1)P_H(x+1)$ for all real $x\ge\omega(H)$. In particular, every odd-cycle unicyclic graph and every odd wheel $W_{2m+1}$ satisfies Problem~1.
+  \item Conversely, for $H = C_{2m_1+1}\oplus_1 C_{2m_2+1}$ or $H = C_{2m_1+1}\sqcup C_{2m_2+1}$, we have $\omega(H)=2$, yet $P_H(x)^2 < P_H(x-1)P_H(x+1)$ for all $x>2$ sufficiently close to $2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Let $F = G\oplus_1 C_{2m+1}$ (or $G\sqcup C_{2m+1}$), so $\omega(F)=\max(\omega(G),2)$ and $Q_F(x)=Q_G(x)Q_{C_{2m+1}}(x)$ (resp.\ $x Q_G(x)Q_{C_{2m+1}}(x)$). For $x\ge\omega(F)$: if $x\in[2,3]$, then $Q_G(x-1)\ge 0$, $Q_G(x+1)\ge 0$, and $Q_{C_{2m+1}}(x-1)\le 0 < Q_{C_{2m+1}}(x+1)$, so $Q_F(x-1)Q_F(x+1)\le 0 \le Q_F(x)^2$; if $x>3$, then all factors are positive and multiplying the inequalities for $G$ and $C_{2m+1}$ yields $Q_F(x)^2\ge Q_F(x-1)Q_F(x+1)$. Passing to $F\vee K_r$ multiplies $P_F(x-r)$ by $x(x-1)\cdots(x-r+1)$, which satisfies $\bigl(\prod_{j=0}^{r-1}(x-j)\bigr)^2 > \prod_{j=0}^{r-1}(x-j-1)(x-j+1) > 0$ for all $x\ge \omega(F)+r$.
+
+(2) For $H = C_{2m_1+1}\oplus_1 C_{2m_2+1}$ (and similarly $C_{2m_1+1}\sqcup C_{2m_2+1}$), $P_H(2)=0$ because $P_{C_{2m_i+1}}(2)=0$, so $P_H(2)^2 = 0$. On the other hand, as $x\to 2^+$, $P_{C_{2m_i+1}}(x-1) \to P_{C_{2m_i+1}}(1)=0$ with derivative $P'_{C_{2m_i+1}}(1) = -1$ (so $P_{C_{2m_i+1}}(2+\varepsilon-1) = -\varepsilon + O(\varepsilon^2) < 0$), whereas $P_{C_{2m_i+1}}(2+\varepsilon) = (2m_i)\varepsilon + O(\varepsilon^2)$ and $P_{C_{2m_i+1}}(3) = 2^{2m_i+1}-2 \ge 30$. Thus as $\varepsilon\to 0^+$:
+\[
+  P_H(2+\varepsilon)^2 = O(\varepsilon^4),
+  \qquad
+  P_H(1+\varepsilon)P_H(3+\varepsilon) = \frac{1}{2}\bigl((-\varepsilon)^2 + O(\varepsilon^3)\bigr)\cdot P_H(3) = \Theta(\varepsilon^2) > 0,
+\]
+so $P_H(2+\varepsilon)^2 < P_H(1+\varepsilon)P_H(3+\varepsilon)$ for all sufficiently small $\varepsilon > 0$.
+\end{proof}
+
+\end{document}

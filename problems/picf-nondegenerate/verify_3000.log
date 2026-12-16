@@ -1,0 +1,23 @@
+[S2] constructive certificates, 2 <= m <= 3000, 1 <= l <= 10
+  l= 1:    54 values of m in M_(1,l); all have a verified non-degenerate expansion
+  l= 2:   556 values of m in M_(1,l); all have a verified non-degenerate expansion
+  l= 3:    83 values of m in M_(1,l); all have a verified non-degenerate expansion
+  l= 4:   838 values of m in M_(1,l); all have a verified non-degenerate expansion
+  l= 5:   148 values of m in M_(1,l); all have a verified non-degenerate expansion
+  l= 6:  1187 values of m in M_(1,l); all have a verified non-degenerate expansion
+  l= 7:   187 values of m in M_(1,l); all have a verified non-degenerate expansion
+  l= 8:  1491 values of m in M_(1,l); all have a verified non-degenerate expansion
+  l= 9:   215 values of m in M_(1,l); all have a verified non-degenerate expansion
+  l=10:  1734 values of m in M_(1,l); all have a verified non-degenerate expansion
+  wrote certificates.json (6493 certificates)
+[S1] definitional box search vs [S2]
+  l=1, R=0: S1 finds 54, S2 finds 54; S1-only 0, S2-only 0; S1 members without a non-degenerate hit inside the box: 0
+  l=2, R=200: S1 finds 556, S2 finds 556; S1-only 0, S2-only 0; S1 members without a non-degenerate hit inside the box: 0
+  l=3, R=200: S1 finds 83, S2 finds 83; S1-only 0, S2-only 0; S1 members without a non-degenerate hit inside the box: 0
+  l=4, R=110: S1 finds 838, S2 finds 838; S1-only 0, S2-only 0; S1 members without a non-degenerate hit inside the box: 0
+  l=5, R=150: S1 finds 148, S2 finds 148; S1-only 0, S2-only 0; S1 members without a non-degenerate hit inside the box: 0
+done in 161.2s: OK
+
+real	2m41.746s
+user	2m40.921s
+sys	0m0.810s

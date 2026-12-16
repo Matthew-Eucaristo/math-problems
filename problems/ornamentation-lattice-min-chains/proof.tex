@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\title{Unique Minimizers of Maximum-Length Chains in Ornamentation Lattices:\\Resolution of the Minimum Part of Question~3 of arXiv:2611.39188}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a finite rooted tree $T$ on $n$ vertices, let $\mathrm{ML}(T)$ be the number of chains of maximum length in the ornamentation lattice $\mathcal{O}(T)$, which equals the number of linear extensions of the ancestor--descendant poset $\mathcal{X}(T)$. Answering the minimization half of Question~\texttt{q:extremal-ML} of arXiv:2611.39188, we prove that for every $n\ge 7$ the star $S_n$ is the unique rooted tree on $n$ vertices minimizing $\mathrm{ML}(T)$, with $\mathrm{ML}(S_n)=(n-1)!$. For $1\le n\le 5$ the unique minimizer is the rooted path $P_n$ (values $1,1,1,2,12$), and for $n=6$ it is the tree obtained by attaching two leaves and a $3$-edge path to the root (value $112 < 120 = 5!$).
+\end{abstract}
+
+\section{Preliminaries and the Planted-Tree Growth Lemma}
+
+Let $T$ be a finite rooted tree with root $r$ and vertex set $V(T)$. Write $u\prec_T v$ if $u$ is a proper ancestor of $v$. The poset $\mathcal{X}(T)$ has ground set $\{(u,v)\in V(T)^2 : u\prec_T v\}$ and partial order $(u_1,v_1)\le (u_2,v_2)$ iff $u_1\preceq_T u_2$ and $v_1\preceq_T v_2$. Its size is $H(T)=\sum_{v\in V(T)}\mathrm{dep}_T(v)$, and $\mathrm{ML}(T)=e(\mathcal{X}(T))$.
+
+For a rooted tree $T_c$ with root $c$, let $T^+$ denote the \emph{planted tree} obtained by adding a new root $r$ whose unique child is $c$.
+
+\begin{lemma}[Planted-Tree Growth Lemma]\label{lem:growth}
+For every rooted tree $T_c$ on $s\ge 4$ vertices,
+\[
+  \mathrm{ML}(T^+) \ge \frac{(s-2)(s+1)}{2}\,\mathrm{ML}(T_c) > s\,\mathrm{ML}(T_c).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\mathcal{X}(T^+) = R \sqcup \mathcal{X}(T_c)$, where $R = \{(r,v): v\in V(T_c)\}$ is a lower set of $\mathcal{X}(T^+)$ of size $s$ and $\mathcal{X}(T_c)$ is an upper set of size $H_c = |\mathcal{X}(T_c)| \ge s - 1$.
+
+Fix any linear extension $L = (e_1,\dots,e_{H_c})$ of $\mathcal{X}(T_c)$. For each $v\in V(T_c)\setminus\{c\}$, let $t_L(v)\in\{1,\dots,H_c\}$ be the smallest index $t$ such that the second coordinate of $e_t$ equals $v$. Since every $v\neq c$ has $c\prec_{T_c} v$, the index $t_L(v)$ is well-defined, and the $s-1$ indices $\{t_L(v): v\in V(T_c)\setminus\{c\}\}$ are pairwise distinct. Moreover, if $u\prec_{T_c} v$ with $u\neq c$, then $(c,u) < (w,v)$ in $\mathcal{X}(T_c)$ for every $w\prec_{T_c} v$, so $(c,u)$ precedes every pair with second coordinate $v$ in $L$; hence $t_L(u) < t_L(v)$.
+
+Order $V(T_c)\setminus\{c\}$ as $v_1,\dots,v_{s-1}$ with $t_L(v_1) < t_L(v_2) < \dots < t_L(v_{s-1})$. Because $t_L$ is strictly order-preserving on $(V(T_c)\setminus\{c\}, \prec_{T_c})$ and consists of distinct positive integers, we have $t_L(v_{s-2}) \ge s - 2$ and $t_L(v_{s-1}) \ge s - 1$. Furthermore, $v_{s-1}$ is a leaf of $T_c$, and $v_{s-2}$ is a leaf of $T_c - v_{s-1}$.
+
+We construct linear extensions of $\mathcal{X}(T^+)$ whose restriction to $\mathcal{X}(T_c)$ is $L$:
+\begin{enumerate}
+  \item Place $(r,c), (r,v_1), \dots, (r,v_{s-3})$ at the front (before $e_1$). Since $u\prec_{T_c} v \implies t_L(u) < t_L(v)$, this respects all relations inside $R\setminus\{(r,v_{s-2}),(r,v_{s-1})\}$.
+  \item Choose integers $a,b$ with $0 \le a \le s - 3$ and $a \le b \le s - 2$. Insert $(r,v_{s-2})$ immediately before $e_{a+1}$ and $(r,v_{s-1})$ immediately before $e_{b+1}$ (if $a=b$, place $(r,v_{s-2})$ immediately before $(r,v_{s-1})$).
+\end{enumerate}
+Because $a \le s - 3 \le t_L(v_{s-2}) - 1$, $(r,v_{s-2})$ appears before every pair in $L$ with second coordinate $v_{s-2}$ (and has no other elements above it in $\mathcal{X}(T^+)$ except possibly $(r,v_{s-1})$ and pairs with second coordinate $v_{s-1}$, all of which appear after it). Because $b \le s - 2 \le t_L(v_{s-1}) - 1$, $(r,v_{s-1})$ appears before every pair in $L$ with second coordinate $v_{s-1}$ (and has no other elements above it in $\mathcal{X}(T^+)$). Thus every such choice $(a,b)$ produces a valid linear extension of $\mathcal{X}(T^+)$.
+
+Distinct pairs $(L,(a,b))$ produce distinct linear extensions of $\mathcal{X}(T^+)$ (restricting to $\mathcal{X}(T_c)$ recovers $L$, and the positions of $(r,v_{s-2}),(r,v_{s-1})$ relative to $L$ recover $a,b$). The number of valid pairs $(a,b)$ is
+\[
+  \sum_{a=0}^{s-3}\bigl((s-1)-a\bigr) = \frac{(s-2)(s+1)}{2},
+\]
+and for all $s\ge 4$, $(s-2)(s+1) - 2s = s^2 - 3s - 2 > 0$.
+\end{proof}
+
+\section{Complete Classification of Minimizers}
+
+\begin{theorem}\label{thm:min}
+Let $T$ be a rooted tree on $n\ge 1$ vertices.
+\begin{enumerate}
+  \item For $n\in\{1,2,3,4,5\}$, $\mathrm{ML}(T)$ is uniquely minimized by the rooted path $P_n$ (with values $1,1,1,2,12$).
+  \item For $n=6$, $\mathrm{ML}(T)$ is uniquely minimized by the tree $S_2 + P_4$ (root with two leaves and one $3$-edge path), with $\mathrm{ML}(S_2+P_4)=112 < 120 = 5! = \mathrm{ML}(S_6)$.
+  \item For every $n\ge 7$, $\mathrm{ML}(T)\ge (n-1)!$, with equality if and only if $T$ is the star $S_n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Parts (1) and (2) hold by direct evaluation over all rooted trees of order $n\le 6$ (there are $1,1,2,4,9,20$ rooted trees for $n=1,\dots,6$; verified in \texttt{verify.py}). In particular, $\min_{|V(T)|=6}\mathrm{ML}(T) = 112$.
+
+We prove part (3) by induction on $n\ge 7$. Let $T$ be a rooted tree on $n\ge 7$ vertices with $T\neq S_n$.
+
+\medskip\noindent\textbf{Case 1: $T$ is planted ($\deg_T(r)=1$).}
+Write $T = T_c^+$ where $T_c$ has $s = n - 1 \ge 6$ vertices.
+\begin{itemize}
+  \item If $n=7$ ($s=6$), then $\mathrm{ML}(T_c)\ge 112$ by part (2), so Lemma~\ref{lem:growth} gives
+  \[
+    \mathrm{ML}(T) \ge \frac{4\cdot 7}{2}\cdot 112 = 1568 > 720 = 6!.
+  \]
+  \item If $n\ge 8$ ($s=n-1\ge 7$), then by the induction hypothesis $\mathrm{ML}(T_c)\ge (s-1)! = (n-2)!$, so Lemma~\ref{lem:growth} gives
+  \[
+    \mathrm{ML}(T) > s\,(n-2)! = (n-1)!.
+  \]
+\end{itemize}
+
+\medskip\noindent\textbf{Case 2: $\deg_T(r)=m\ge 2$.}
+Let the planted branches at the root $r$ be $T_1^+,\dots,T_m^+$ with $|V(T_i^+)|=s_i+1$ ($\sum_{i=1}^m s_i = n - 1$) and $H_i = |\mathcal{X}(T_i^+)|$. Since pairs in distinct branches are incomparable in $\mathcal{X}(T)$,
+\[
+  \mathrm{ML}(T) = \frac{\bigl(\sum_{j=1}^m H_j\bigr)!}{\prod_{j=1}^m H_j!}\prod_{j=1}^m \mathrm{ML}(T_j^+).
+\]
+Because $T\neq S_n$, some branch $T_i^+$ has $s_i \ge 2$. Let $T'$ be obtained from $T$ by replacing $T_i^+$ with $s_i$ leaves attached to $r$, and set $A := \sum_{j\neq i} H_j \ge (n-1) - s_i$. Since $H_i = s_i + |\mathcal{X}(T_{c_i})| \ge 2s_i - 1 > s_i$, the ratio is
+\[
+  \frac{\mathrm{ML}(T)}{\mathrm{ML}(T')}
+  = \frac{(A + H_i)!}{(A + s_i)!}\,\frac{\mathrm{ML}(T_i^+)}{H_i!}
+  \ge \frac{(n - 1 - s_i + H_i)!}{(n-1)!}\,\frac{\mathrm{ML}(T_i^+)}{H_i!}.
+\]
+Because $H_i > s_i$, the right-hand side is strictly increasing in $n$.
+\begin{itemize}
+  \item If $s_i \in \{2,3,4,5\}$, evaluating at $n=7$ over all $1,2,4,9$ planted trees of sizes $3,4,5,6$ gives minimum ratios $\frac{7}{6}, \frac{7}{5}, \frac{11}{5}, \frac{286}{45}$ respectively, all strictly greater than $1$.
+  \item If $s_i \ge 6$, then $n \ge s_i + 1 \ge 7$, so evaluating at $n = s_i + 1$ gives
+  \[
+    \frac{\mathrm{ML}(T)}{\mathrm{ML}(T')} \ge \frac{H_i!}{s_i!}\,\frac{\mathrm{ML}(T_i^+)}{H_i!} = \frac{\mathrm{ML}(T_i^+)}{s_i!} > 1,
+  \]
+  by Case~1 applied to the planted tree $T_i^+$ on $s_i + 1 \ge 7$ vertices.
+\end{itemize}
+Thus replacing each non-leaf branch by leaves strictly decreases $\mathrm{ML}$, terminating at $S_n$ with $\mathrm{ML}(S_n)=(n-1)!$. Hence $\mathrm{ML}(T) > (n-1)!$ for every $T\neq S_n$.
+\end{proof}
+
+\end{document}

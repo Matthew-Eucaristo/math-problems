@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\title{Polynomial-Time Algorithm for Externally Supported Independence on Interval Graphs:\\Resolution of the Open Question of arXiv:2611.28073}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We answer the open question of Bo\v{z}ovi\'c, Dravec, and Kelenc (arXiv:2611.28073) in the affirmative by presenting an exact $O(n^4)$-time, $O(n^3)$-space dynamic programming algorithm for the maximum (and maximum-weight) Externally Supported Independent Set (\textsc{ESI Set}) problem on arbitrary interval graphs.
+\end{abstract}
+
+\section{Gap Decomposition and Sufficiency Lemmas}
+
+Let $G=(V,E)$ be an interval graph on $n$ vertices with an interval representation $\{I_v = [a_v, b_v] : v\in V\}$ whose $2n$ endpoints are pairwise distinct (computable in $O(n+m)$ time). Recall that an independent set $B\subseteq V$ is an \emph{externally supported independent set (ESI-set)} if every $w\in N(B)$ has a neighbor in $S(B) := V\setminus N[B]$.
+
+Any nonempty independent set $B=\{v_1,\dots,v_k\}$ is uniquely ordered left-to-right so that $a_{v_1}<b_{v_1}<a_{v_2}<b_{v_2}<\dots<a_{v_k}<b_{v_k}$. Define the $k+1$ open gaps
+\[
+  G_0 = (-\infty, a_{v_1}), \qquad G_i = (b_{v_i}, a_{v_{i+1}}) \;\; (1\le i\le k-1), \qquad G_k = (b_{v_k}, +\infty),
+\]
+and let $S_i := \{u\in V : I_u \subset G_i\}$. Since each $I_u$ is connected, $I_u$ is disjoint from $\bigcup_{j=1}^k I_{v_j}$ if and only if $I_u \subset G_i$ for a unique $i\in\{0,\dots,k\}$. Hence
+\[
+  S(B) = V\setminus N[B] = \bigsqcup_{i=0}^{k} S_i.
+\]
+For any open interval $G=(\ell, r)$, define $L(G) := \min\{a_u : I_u\subset G\}$ ($+\infty$ if none) and $R(G) := \max\{b_u : I_u\subset G\}$ ($-\infty$ if none).
+
+\begin{lemma}[Past-Support Sufficiency]\label{lem:past}
+For any $i\in\{1,\dots,k\}$ and any $w\in N(v_i)$, $w$ has a neighbor in $\bigcup_{j=0}^{i-1} S_j$ if and only if
+\[
+  a_w < \max_{0\le j\le i-1} R(G_j).
+\]
+\end{lemma}
+
+\begin{proof}
+Every $u\in \bigcup_{j=0}^{i-1} S_j$ satisfies $a_u < b_u < a_{v_i}$. Since $w\in N(v_i)$, we have $b_w > a_{v_i} > b_u > a_u$. Thus $I_w$ intersects $I_u$ if and only if $a_w < b_u$. Taking the existence of such a $u$ is therefore equivalent to $a_w < \max\{b_u : u\in \bigcup_{j=0}^{i-1} S_j\} = \max_{0\le j\le i-1} R(G_j)$.
+\end{proof}
+
+\begin{lemma}[Future-Support Sufficiency]\label{lem:future}
+Let $U_i \subseteq N(\{v_1,\dots,v_i\})$ be the set of vertices not dominated by $\bigcup_{j=0}^{i-1} S_j$, and set $r_i := \min\{b_w : w\in U_i\}$ ($+\infty$ if $U_i=\varnothing$). Then:
+\begin{enumerate}
+  \item Every $w\in U_i$ is dominated by $S_i$ if and only if $r_i > L(G_i)$.
+  \item If $r_i \le L(G_i)$, then no vertex of $U_i$ achieving $b_w = r_i$ is dominated by $S_i$; moreover, every vertex of $U_i$ is dominated by $\bigcup_{j=i}^{k} S_j$ if and only if $r_i > \min_{i\le j\le k} L(G_j)$ (which in particular requires $r_i > a_{v_{i+1}}$ whenever $i < k$ and $r_i \le L(G_i)$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Every $w\in U_i$ intersects some $v_t$ with $t\le i$, so $a_w < b_{v_t} \le b_{v_i}$. Every $u\in \bigcup_{j=i}^{k} S_j$ satisfies $b_u > a_u > b_{v_i} > a_w$. Hence $I_w$ intersects $I_u$ if and only if $b_w > a_u$. Therefore $w\in U_i$ is dominated by $S_i$ iff $b_w > L(G_i)$, and is dominated by $\bigcup_{j=i}^k S_j$ iff $b_w > \min_{i\le j\le k} L(G_j)$. Since the condition $b_w > C$ holds for all $w\in U_i$ iff it holds for $r_i = \min_{w\in U_i} b_w$, both claims follow. Finally, if $i<k$ and $r_i \le L(G_i)$ and $r_i \le a_{v_{i+1}}$, then for every $j\ge i+1$ we have $L(G_j) > b_{v_{i+1}} > a_{v_{i+1}} \ge r_i$, so $\min_{i\le j\le k} L(G_j) \ge r_i$ and the vertex achieving $r_i$ can never be dominated.
+\end{proof}
+
+\section{The $O(n^4)$ Dynamic Programming Algorithm}
+
+\begin{theorem}\label{thm:dp}
+Given an interval graph $G$ on $n$ vertices (with arbitrary vertex weights), a maximum-cardinality (or maximum-weight) ESI-set of $G$ can be computed in $O(n^4)$ time and $O(n^3)$ space.
+\end{theorem}
+
+\begin{proof}
+Let $\mathcal{R} := \{b_w : w\in V\}\cup\{+\infty\}$ and $\mathcal{P} := \{b_u : u\in V\}\cup\{-\infty\}$, each of size $n+1$. Order $V$ by increasing left endpoint $a_v$.
+
+\medskip\noindent\textbf{Preprocessing ($O(n^3)$ time).}
+Compute $L(b_v, a_{v'})$ and $R(b_v, a_{v'})$ for all pairs $(v,v')$ with $b_v < a_{v'}$, together with $R(-\infty, a_v)$ and $L(b_v, +\infty)$ for all $v\in V$, in $O(n^3)$ time. Also compute, for every $v\in V$ and every $p\in\mathcal{P}$,
+\[
+  \mathrm{minUndom}(v, p) := \min\bigl(\{b_w : w\in N(v),\; a_w \ge p\} \cup \{+\infty\}\bigr)
+\]
+in $O(n^3)$ total time.
+
+\medskip\noindent\textbf{DP table ($O(n^3)$ states) and exact invariant.}
+For any prefix independent set $B_i = \{v_1,\dots,v_i\}$ ($i \ge 1$) with $a_{v_1} < b_{v_1} < \dots < a_{v_i} < b_{v_i}$, let $U_i := N(B_i) \setminus N\!\left(\bigcup_{j=0}^{i-1} S_j\right)$, $p_i := \max_{0\le j\le i-1} R(G_j)$, and $r_i := \min(\{b_w : w\in U_i\}\cup\{+\infty\})$. Call $B_i$ \emph{viable} if for every $1 \le t \le i - 1$ we have either $r_t > L(G_t)$ or $r_t > a_{v_{t+1}}$.
+
+\emph{Key Dichotomy:} Suppose $B_i$ is viable and we extend it to $B_{i+1} = B_i \cup \{v_{i+1}\}$ ($a_{v_{i+1}} > b_{v_i}$). Let $L_g = L(G_i)$.
+\begin{itemize}
+  \item If $r_i = +\infty$ or $r_i > L_g$, then by Lemma~\ref{lem:future}(1) every $w \in U_i$ is dominated by $S_i$, so $U_i \setminus N(S_i) = \varnothing$ and $\min(\{b_w : w \in U_i \setminus N(S_i)\} \cup \{+\infty\}) = +\infty =: r_{\mathrm{carry}}$.
+  \item If $r_i \le L_g$ and $r_i \le a_{v_{i+1}}$, then $B_{i+1}$ is not viable; by Lemma~\ref{lem:future}(2) no extension of $B_{i+1}$ to a larger independent set $B$ can ever dominate a vertex $w \in U_i$ with $b_w = r_i$, so $B_{i+1}$ cannot be a prefix of any ESI-set.
+  \item If $r_i \le L_g$ and $r_i > a_{v_{i+1}}$, then necessarily $S_i = \varnothing$ (and $L_g = +\infty$), because any interval $I_u \subset G_i = (b_{v_i}, a_{v_{i+1}})$ would satisfy $a_u < a_{v_{i+1}}$, forcing $L_g < a_{v_{i+1}} < r_i$, a contradiction. Since $S_i = \varnothing$, we have $U_i \setminus N(S_i) = U_i$, so $\min(\{b_w : w \in U_i \setminus N(S_i)\} \cup \{+\infty\}) = r_i =: r_{\mathrm{carry}}$ \emph{exactly}.
+\end{itemize}
+Because $U_{i+1} = \bigl(U_i \setminus N(S_i)\bigr) \cup \bigl(N(v_{i+1}) \setminus N(\bigcup_{j=0}^{i} S_j)\bigr)$ and Lemma~\ref{lem:past} characterizes $N(v_{i+1}) \setminus N(\bigcup_{j=0}^{i} S_j)$ as $\{w \in N(v_{i+1}) : a_w \ge p_{i+1}\}$, it follows that for every viable $B_{i+1}$,
+\[
+  p_{i+1} = \max\bigl(p_i,\, R(G_i)\bigr) \qquad\text{and}\qquad r_{i+1} = \min\bigl(r_{\mathrm{carry}},\, \mathrm{minUndom}(v_{i+1}, p_{i+1})\bigr).
+\]
+
+Accordingly, for $v\in V$, $r\in\mathcal{R}$, and $p\in\mathcal{P}$, define $\mathrm{DP}[v,r,p]$ to be the maximum cardinality (or weight) of a viable prefix $B_i = \{v_1,\dots,v_i\}$ with $v_i = v$, $r_i = r$, and $p_i = p$ ($-\infty$ if none exists):
+\begin{itemize}
+  \item \emph{Base cases ($i=1$):} Every singleton $\{v\}$ is vacuously viable with $p_1 = R(-\infty, a_v)$ and $r_1 = \mathrm{minUndom}(v, p_1)$; initialize $\mathrm{DP}[v, r_1, p_1] \leftarrow 1$.
+  \item \emph{Transitions ($v \to v'$ with $a_{v'} > b_v$):} From any reachable state $(v,r,p)$, let $L_g = L(b_v, a_{v'})$, $R_g = R(b_v, a_{v'})$, and $p' = \max(p, R_g)$. If $r = +\infty$ or $r > L_g$, set $r_{\mathrm{carry}} = +\infty$; else if $r \le a_{v'}$, discard the transition; else set $r_{\mathrm{carry}} = r$. Set $r' = \min(r_{\mathrm{carry}},\, \mathrm{minUndom}(v', p'))$ and update $\mathrm{DP}[v', r', p'] \leftarrow \max(\mathrm{DP}[v', r', p'],\, \mathrm{DP}[v, r, p] + 1)$.
+  \item \emph{Termination:} Return the maximum of $0$ (for $B=\varnothing$) and all $\mathrm{DP}[v, r, p]$ satisfying $r = +\infty$ or $r > L(b_v, +\infty)$.
+\end{itemize}
+
+\medskip\noindent\textbf{Correctness.}
+By induction on $i = |B_i|$ using the Key Dichotomy above, $\mathrm{DP}[v, r, p]$ equals the exact maximum cardinality of a viable prefix $B_i$ ending at $v_i = v$ with parameters $(r_i, p_i) = (r, p)$. Every valid ESI-set $B = \{v_1, \dots, v_k\}$ is viable (by Lemma~\ref{lem:future}(2)) and satisfies $r_k = +\infty$ or $r_k > L(b_{v_k}, +\infty)$ (by Lemma~\ref{lem:future}(1) applied to $G_k$). Conversely, if a viable prefix $B_k$ satisfies $r_k = +\infty$ or $r_k > L(b_{v_k}, +\infty)$, then every $w \in U_k$ is dominated by $S_k$, while every $w \in N(B_k) \setminus U_k$ is already dominated by $\bigcup_{j=0}^{k-1} S_j$; hence every $w \in N(B_k)$ has a neighbor in $\bigcup_{j=0}^k S_j = V \setminus N[B_k]$, so $B_k$ is a valid ESI-set.
+
+\medskip\noindent\textbf{Complexity.}
+There are $O(n^3)$ states $(v,r,p)$ and at most $n$ transitions $v\to v'$ per state, each taking $O(1)$ time using the precomputed tables. Total running time is $O(n^4)$ and space is $O(n^3)$.
+\end{proof}
+
+\end{document}

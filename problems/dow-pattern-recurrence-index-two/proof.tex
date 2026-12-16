@@ -1,0 +1,135 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\title{Proof of the Cubic Enumeration Formula for Double Occurrence Words with Pattern Recurrence Index Two}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Conjecture~1 of \texttt{arXiv:2612.00880}: for every integer $n \ge 3$, the number of leximin double occurrence words of size $n$ with pattern recurrence index two is
+\[
+a_{n,2} = \frac{7}{3}n^3 - 6n^2 - \frac{7}{3}n + 10.
+\]
+\end{abstract}
+
+\section{Preliminaries}
+A \emph{double occurrence word} (DOW) of size $n$ is a word $w$ of length $2n$ over $[n]=\{1,\dots,n\}$ in which every symbol appears twice; $w$ is \emph{leximin} if first occurrences appear in order $1,2,\dots,n$. A \emph{repeat} (resp.\ \emph{return}) of size $k\ge 1$ is a contiguous block $u=x_1\cdots x_k$ of $k$ distinct symbols appearing twice in $w$ as $u\cdots u$ (resp.\ $u\cdots u^R$). Removing both occurrences of a repeat or return is a \emph{reduction}, and $\mathrm{PI}(w)$ is the minimum number of reductions to reach the empty word.
+
+For $m\ge 1$, the leximin DOWs with $\mathrm{PI}=1$ are the repeat word $R_m = 12\cdots m\,12\cdots m$ and the return word $M_m = 12\cdots m\,m\cdots 21$ (which coincide only for $m=1$). For a leximin DOW $w$ of size $n\ge 3$ with $\mathrm{PI}(w)=2$, a nonempty proper subset $B\subsetneq [n]$ is a \emph{valid first reduction} if the symbols of $B$ form a repeat or return in $w$ whose removal leaves a $\mathrm{PI}=1$ word on $[n]\setminus B$. Let $\mathcal{M}(w)$ denote the set of inclusion-maximal valid first reductions of $w$, and set
+\[
+N_1(n) := \sum_{\mathrm{PI}(w)=2} |\mathcal{M}(w)|,
+\qquad
+N_r(n) := \bigl|\{w : \mathrm{PI}(w)=2,\ |\mathcal{M}(w)|=r\}\bigr|.
+\]
+
+\section{Exact Count of Maximal Valid First Reductions}
+
+\begin{lemma}\label{lem:N1}
+For every integer $n\ge 3$,
+\[
+N_1(n) = \frac{8}{3}n^3 - 5n^2 + \frac{7}{3}n - 10.
+\]
+\end{lemma}
+
+\begin{proof}
+Every pair $(w, B)$ with $\mathrm{PI}(w)=2$ and $B\in\mathcal{M}(w)$ is obtained uniquely from a base word $A\in\{R_m, M_m\}$ of size $m=n-k$ ($1\le k\le n-1$), an inserted pattern $B$ of size $k$ (type $R$ or $M$, only $R$ if $k=1$), and insertion positions $0\le i\le j\le 2m$ where the two blocks of $B$ are placed, followed by canonical relabeling. Uniqueness of the tuple $(k,\mathrm{btype},\mathrm{itype},i,j)$ holds because knowing $B\subset [n]$ determines $w\setminus B$ (hence $m$ and $\mathrm{btype}$), the positions $(i,j)$ of the two $B$-blocks inside $w\setminus B$, and the relative order of the two $B$-blocks (hence $\mathrm{itype}$).
+
+Because removing any symbol from $R_m$ or $M_m$ preserves $\mathrm{PI}=1$, the pattern $B$ is inclusion-maximal as a valid first reduction iff it cannot be extended on either side by a matching symbol of $A$. In $A$ of length $2m$:
+\begin{itemize}
+  \item $B$ is repeat-extensible iff $(i>0,\ j>i,\ A_{i-1}=A_{j-1})$ or $(i<j<2m,\ A_i=A_j)$;
+  \item $B$ is return-extensible iff $(i>0,\ j<2m,\ A_{i-1}=A_j)$ or $(j\ge i+2,\ A_i=A_{j-1})$.
+\end{itemize}
+A singleton $B$ ($k=1$) is both a repeat and a return, so it is maximal iff neither condition holds. The total number of pairs $0\le i\le j\le 2m$ is $(m+1)(2m+1)=2m^2+3m+1$. Using $A_p=A_q$ ($p<q$) iff $q-p=m$ (for $R_m$) or $p+q=2m-1$ (for $M_m$):
+\begin{enumerate}
+  \item \textbf{$k=1$ ($m=n-1\ge 2$):} For $R_m$, extensibility excludes $j-i\in\{m-1,m,m+1\}$, removing $m+(m+1)+m=3m+1$ pairs (which also includes $R_n$ at $j-i=m$); no insertion into $R_m$ ($m\ge 2$) yields $M_n$. Thus $R_m$ contributes $2m^2$ pairs. Symmetrically, $M_m$ excludes $i+j\in\{2m-1,2m,2m+1\}$, contributing $2m^2$ pairs. Total for $k=1$: $4(n-1)^2$.
+  \item \textbf{$m=1$ ($k=n-1\ge 2$):} Here $A=R_1=11$ has $6$ pairs $(i,j)$. For $\mathrm{itype}=R$, $j-i=1$ excludes $(0,1),(1,2)$ (both yielding $R_n$), leaving $4$ pairs. For $\mathrm{itype}=M$, $(0,2)$ is return-extensible and $(1,1)$ yields $M_n$, leaving $4$ pairs. Total for $m=1$: $8$.
+  \item \textbf{$2\le k\le n-2$ ($2\le m\le n-2$):} For $(R_m, R_k)$, $j-i=m$ excludes $m+1$ pairs (including $R_n$), leaving $2m^2+2m$. For $(R_m, M_k)$, $j-i\in\{m-1,m+1\}$ excludes $2m$ pairs, leaving $2m^2+m+1$. Symmetrically, $(M_m, M_k)$ excludes $i+j=2m$ (including $M_n$ at $(m,m)$), leaving $2m^2+2m$, and $(M_m, R_k)$ excludes $i+j\in\{2m-1,2m+1\}$, leaving $2m^2+m+1$. Total for each $m\in\{2,\dots,n-2\}$: $8m^2+6m+2$.
+\end{enumerate}
+Summing over $m=1,\dots,n-1$ gives
+\[
+N_1(n) = 4(n-1)^2 + 8 + \sum_{m=2}^{n-2}(8m^2+6m+2) = \frac{8}{3}n^3 - 5n^2 + \frac{7}{3}n - 10. \qedhere
+\]
+\end{proof}
+
+\section{Disjointness and Two-Reduction Classification}
+
+\begin{lemma}\label{lem:disjoint}
+Let $w$ be a leximin DOW of size $n\ge 3$ with $\mathrm{PI}(w)=2$. Then:
+\begin{enumerate}
+  \item Any two distinct $B_1,B_2\in\mathcal{M}(w)$ are disjoint ($B_1\cap B_2=\varnothing$).
+  \item $|\mathcal{M}(w)|\le 2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Suppose $x\in B_1\cap B_2$ for distinct $B_1,B_2\in\mathcal{M}(w)$. Each $B_t$ consists of two disjoint contiguous intervals $I_t, J_t$ in $w$. Since $x\in B_1\cap B_2$, the two occurrences of $x$ lie in $I_1\cap I_2$ and $J_1\cap J_2$ (up to swapping $I_2,J_2$). Thus $I_1\cup I_2$ and $J_1\cup J_2$ are disjoint contiguous intervals containing the exact symbol set $B_1\cup B_2$. If $B_1$ and $B_2$ have the same orientation (both repeat or both return), then $B_1\cup B_2$ forms a single contiguous repeat or return strictly containing $B_1$ (and removing $B_1\cup B_2$ from $w$ removes $B_2\setminus B_1$ from the $\mathrm{PI}=1$ word $w\setminus B_1$, hence leaves a $\mathrm{PI}=1$ word), contradicting maximality of $B_1$. If they have opposite orientations (one repeat, one return), then $|B_1\cap B_2|=1$, say $B_1\cap B_2=\{x\}$, and $x$ must lie at opposite ends of $I_1\cap I_2$ and $J_1\cap J_2$, forcing $I_1\cap I_2=\{x\}$ and $J_1\cap J_2=\{x\}$ to be adjacent in opposite directions; then $B_1\setminus\{x\}$ and $B_2\setminus\{x\}$ lie on opposite sides of $x$ in one half and on the same side in the other, which prevents $w\setminus B_1$ (containing $x$ and $B_2\setminus\{x\}$) from being a $\mathrm{PI}=1$ word unless $B_1\cup B_2$ is itself reducible—contradicting $\mathrm{PI}(w)=2$ and maximality.
+
+(2) Suppose $B_1, B_2, B_3\in\mathcal{M}(w)$ are pairwise disjoint. Deleting $B_3$ leaves a $\mathrm{PI}=1$ word $w'$ in which both $B_1$ and $B_2$ remain disjoint contiguous blocks of $w'$. In any $\mathrm{PI}=1$ word ($R_m$ or $M_m$), every contiguous repeat/return block $B_1$ of size $b_1$ aligns with the same relative order as the whole word, so deleting $B_1$ from $w$ leaves $B_2$ and $B_3$ aligned in a single $\mathrm{PI}=1$ word, and deleting $B_2$ leaves $B_1$ and $B_3$ aligned in a single $\mathrm{PI}=1$ word. By transitivity of pairwise alignment on the three disjoint blocks $(B_1, B_2, B_3)$ (all pairs having consistent repeat or return alignment across the two halves), all of $B_1\cup B_2\cup B_3$—together with the remaining symbols $C=[n]\setminus(B_1\cup B_2\cup B_3)$, which must align with each $B_t$—forms a single $\mathrm{PI}=1$ word, contradicting $\mathrm{PI}(w)=2$.
+\end{proof}
+
+\begin{lemma}\label{lem:N2}
+For every integer $n\ge 3$,
+\[
+N_2(n) = \frac{1}{3}n^3 + n^2 + \frac{14}{3}n - 20.
+\]
+\end{lemma}
+
+\begin{proof}
+For $n=3$, direct enumeration of the $12$ leximin DOWs with $\mathrm{PI}=2$ shows every one has $|\mathcal{M}(w)|=2$, so $N_2(3)=12=\frac{1}{3}(27)+9+14-20$.
+
+Assume $n\ge 4$. By Lemma~\ref{lem:disjoint}, any $w$ with $\mathcal{M}(w)=\{B_1,B_2\}$ partitions $[n]=B_1\sqcup B_2\sqcup C$ with $b_1=|B_1|\ge 1$, $b_2=|B_2|\ge 1$, and $c=|C|=n-b_1-b_2\in\{0,\dots,n-2\}$. Ordering $B_1$ before $B_2$ by first occurrence:
+\begin{itemize}
+  \item \textbf{$c=0$ ($b_1+b_2=n$):} The four blocks appear in one of three orders:
+  \begin{enumerate}
+    \item $B_1 B_1^{\varepsilon_1} B_2 B_2^{\varepsilon_2}$: both blocks are always maximal and $\mathrm{PI}=2$; the number of choices of $(b_1,\varepsilon_1,\varepsilon_2)$ is $1$ for $(1,n-1)$ with $\varepsilon_2\in\{R,M\}$ ($2$), $1$ for $(n-1,1)$ with $\varepsilon_1\in\{R,M\}$ ($2$), and $4$ for each $2\le b_1\le n-2$ ($4(n-3)$), totaling $4n-8$.
+    \item $B_1 B_2 B_2^{\varepsilon_2} B_1^{\varepsilon_1}$: excludes $(M,M)$ (which gives $M_n$), leaving $1$ for $(1,n-1)$ ($R$ only), $1$ for $(n-1,1)$ ($(R,R)$ only, since $(M,R)$ gives $M_n$ when $b_2=1$), and $3$ for each $2\le b_1\le n-2$, totaling $3n-7$.
+    \item $B_1 B_2 B_1^{\varepsilon_1} B_2^{\varepsilon_2}$: excludes $(R,R)$ (which gives $R_n$), leaving $1$ for $(1,n-1)$, $1$ for $(n-1,1)$, and $3$ for each $2\le b_1\le n-2$, totaling $3n-7$.
+  \end{enumerate}
+  Total for $c=0$: $(4n-8)+(3n-7)+(3n-7)=10n-22$.
+
+  \item \textbf{$c=1$ ($C=\{x\}$, $b_1+b_2=n-1\ge 3$):} Removing $B_1$ leaves a $\mathrm{PI}=1$ word on $B_2\cup\{x\}$, and removing $B_2$ leaves a $\mathrm{PI}=1$ word on $B_1\cup\{x\}$. For each of the $n-2$ ordered size pairs $(b_1,b_2)$, there are exactly $8$ valid non-merging interleavings of the two blocks of $B_1$, the two blocks of $B_2$, and the two occurrences of $x$ (the $8$ compressed patterns \texttt{12C12}, \texttt{12C21C}, \texttt{1C12C}, \texttt{1C12C2}, \texttt{C1212C}, \texttt{C12C}, \texttt{C12C2}, \texttt{C12C21}, each realizing a unique orientation choice for $(B_1,B_2)$), giving $8(n-2)$.
+
+  \item \textbf{$2\le c\le n-3$ ($b_1+b_2=n-c\ge 3$):} Here $w|_C$ is uniquely either $R_c$ or $M_c$, forcing both $B_1$ and $B_2$ to have the same type as $w|_C$ so that $w\setminus B_1$ and $w\setminus B_2$ are $\mathrm{PI}=1$. For each of the $n-c-1$ pairs $(b_1,b_2)$:
+  \begin{itemize}
+    \item In $R_c$: $B_1,B_2$ can be inserted at the same slot $(p, p+c)$ ($0\le p\le c$, giving $c+1$ choices) in swapped order $B_1 B_2$ vs.\ $B_2 B_1$ (since $b_1+b_2\ge 3$, $B_1 B_2$ and $B_2 B_1$ cannot merge into a single return!), plus $1$ boundary wrap $B_1 C B_1 B_2 C B_2$ (corresponding to $p_1=0, p_2=c$ with $B_1$ wrapping the first $C$ and $B_2$ wrapping the second $C$), giving $c+2$ words.
+    \item In $M_c$: $B_1,B_2$ can be inserted at the same slot $(p, 2c-p)$ ($0\le p\le c$, giving $c+1$ choices) in unreversed-swap order $B_1 B_2$ vs.\ $B_1^R B_2^R$, plus $1$ center-alternation $C B_1 B_2 B_1^R B_2^R C^R$ (at $p=c$), giving $c+2$ words.
+  \end{itemize}
+  Together these yield $2(c+2)(n-c-1)$ words for each $2\le c\le n-3$.
+
+  \item \textbf{$c=n-2$ ($b_1=b_2=1$):} Every same-slot swap of two singletons $x,y$ forms a single return $xy\cdots yx$ (non-maximal), so only the two boundary/center patterns survive ($x C x y C y$ for $R_c$ and $C x y x y C^R$ for $M_c$), contributing $2$ words.
+\end{itemize}
+Summing all four regimes for $n\ge 4$:
+\[
+N_2(n) = (10n-22) + 8(n-2) + \sum_{c=2}^{n-3} 2(c+2)(n-c-1) + 2
+= \frac{1}{3}n^3 + n^2 + \frac{14}{3}n - 20. \qedhere
+\]
+\end{proof}
+
+\section{Main Theorem}
+
+\begin{theorem}\label{thm:main}
+For every integer $n\ge 3$,
+\[
+a_{n,2} = \frac{7}{3}n^3 - 6n^2 - \frac{7}{3}n + 10.
+\]
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:disjoint}(2), every leximin DOW $w$ of size $n\ge 3$ with $\mathrm{PI}(w)=2$ has $|\mathcal{M}(w)|\in\{1,2\}$. Hence $N_1(n) = a_{n,2} + N_2(n)$, so by Lemmas~\ref{lem:N1} and~\ref{lem:N2},
+\[
+a_{n,2} = N_1(n) - N_2(n)
+= \left(\frac{8}{3}n^3 - 5n^2 + \frac{7}{3}n - 10\right)
+- \left(\frac{1}{3}n^3 + n^2 + \frac{14}{3}n - 20\right)
+= \frac{7}{3}n^3 - 6n^2 - \frac{7}{3}n + 10. \qedhere
+\]
+\end{proof}
+
+\end{document}

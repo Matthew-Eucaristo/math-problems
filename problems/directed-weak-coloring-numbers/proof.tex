@@ -1,0 +1,151 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\col}{col}
+\DeclareMathOperator{\wcol}{wcol}
+\DeclareMathOperator{\degen}{degen}
+
+\newcommand{\dcol}{\overrightarrow{\col}}
+\newcommand{\dwcol}{\overrightarrow{\wcol}}
+
+\title{Disproof of the Weak Directed Coloring Number Problems and Resolution of the $k=1$ Case in Li--Ne\v{s}et\v{r}il--Yang}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve the weak directed coloring number parts of Problems~3.5 and~3.6 posed by Li, Ne\v{s}et\v{r}il, and Yang (\emph{Generalized oriented chromatic numbers and directed generalized coloring numbers of graphs}, \href{https://arxiv.org/abs/2611.33681}{arXiv:2611.33681}, 2026) in the negative, and we resolve both problems in full for $k=1$ in the affirmative. Specifically, for every integer $n \ge 1$ and every $k \ge 1$, the path $P_n$ satisfies $\dwcol^+_k(P_n)=1$ while $\dwcol_k(P_n)=\wcol_k(P_n)$. In particular, $\dwcol_2(P_4)=3 > 2 = 2\,\dwcol^+_2(P_4)$ disproves $\dwcol_k(G) \le 2\,\dwcol^+_k(G)$ and the weak part of Problem~3.6 already at $k=2$, and $\dwcol_k(P_n)=\lfloor\log_2 n\rfloor+1$ for $k \ge n-1$ rules out any function $g$ independent of $k$ satisfying $\dwcol_k(G) \le g(\dwcol^+_k(G))$. For $k=1$, we show that every finite graph $G$ satisfies $\dcol_1(G)=\dwcol_1(G)\le 2\,\dcol^+_1(G)=2\,\dwcol^+_1(G)$ and admits an orientation $\vec{G}$ with $\dcol^+_1(\vec{G})=\dwcol^+_1(\vec{G})=\lceil \dcol_1(G)/2\rceil$.
+\end{abstract}
+
+\section{Definitions and Problems}
+
+Let $G=(V,E)$ be a finite simple undirected graph, let $\Pi(V)$ be the set of total orderings of $V$, and let $\mathcal{O}(G)$ be the set of all orientations of $G$. Following Li, Ne\v{s}et\v{r}il, and Yang~\cite{LNY26}, for an orientation $\vec{G}\in\mathcal{O}(G)$, an ordering $\sigma\in\Pi(V)$, an integer $k\ge 1$, and vertices $x,y\in V$:
+\begin{itemize}
+\item $x$ is \emph{weakly $(k,+)$-reachable} from $y$ in $(\vec{G},\sigma)$ if $x \le_\sigma y$ and there is a directed path $\vec{P}$ from $y$ to $x$ of length at most $k$ such that every vertex $z$ of $\vec{P}$ satisfies $x \le_\sigma z$. If, in addition, every internal vertex $z$ of $\vec{P}$ satisfies $y <_\sigma z$, then $x$ is \emph{$(k,+)$-reachable} from $y$.
+\item Analogously, $x$ is \emph{weakly $(k,-)$-reachable} (resp.\ \emph{$(k,-)$-reachable}) from $y$ if $x \le_\sigma y$ and there is a directed path $\vec{P}$ from $x$ to $y$ of length at most $k$ with the same ordering condition.
+\end{itemize}
+Let $W^{k,+}_{\vec{G},\sigma}(y)$, $W^{k,-}_{\vec{G},\sigma}(y)$, $S^{k,+}_{\vec{G},\sigma}(y)$, and $S^{k,-}_{\vec{G},\sigma}(y)$ denote the corresponding reachable sets (each containing $y$ via the length-$0$ path), and set
+\[
+W^k_{\vec{G},\sigma}(y) := W^{k,+}_{\vec{G},\sigma}(y) \cup W^{k,-}_{\vec{G},\sigma}(y), \qquad
+S^k_{\vec{G},\sigma}(y) := S^{k,+}_{\vec{G},\sigma}(y) \cup S^{k,-}_{\vec{G},\sigma}(y).
+\]
+For an orientation $\vec{G}\in\mathcal{O}(G)$, define
+\[
+\dwcol^+_k(\vec{G}) := \min_{\sigma\in\Pi(V)} \max_{y\in V} |W^{k,+}_{\vec{G},\sigma}(y)|, \qquad
+\dwcol_k(\vec{G}) := \min_{\sigma\in\Pi(V)} \max_{y\in V} |W^k_{\vec{G},\sigma}(y)|,
+\]
+and analogously $\dcol^+_k(\vec{G})$ and $\dcol_k(\vec{G})$ using $S^{k,+}$ and $S^k$. For an undirected graph $G$, define
+\[
+\dwcol^+_k(G) := \max_{\vec{G}\in\mathcal{O}(G)} \dwcol^+_k(\vec{G}), \qquad
+\dwcol_k(G) := \max_{\vec{G}\in\mathcal{O}(G)} \dwcol_k(\vec{G}),
+\]
+and analogously $\dcol^+_k(G)$ and $\dcol_k(G)$. We write $\wcol_k(G)$ for the standard undirected weak $k$-coloring number of $G$.
+
+In~\cite[Section~3.2]{LNY26}, Li, Ne\v{s}et\v{r}il, and Yang posed the following two problems:
+\begin{itemize}
+\item \textbf{Problem~3.5:} For any graph $G$, are there linear functions $f,g$ such that for any $k\ge 1$, $\dcol_k(G)\le f(\dcol^+_k(G))$ and $\dwcol_k(G)\le g(\dwcol^+_k(G))$? In particular, do $\dcol_k(G)\le 2\,\dcol^+_k(G)$ and $\dwcol_k(G)\le 2\,\dwcol^+_k(G)$ hold?
+\item \textbf{Problem~3.6:} For any graph $G$ and any $k\ge 1$, is there an orientation $\vec{G}$ of $G$ such that
+\[
+\dcol^+_k(\vec{G}) = \left\lceil \frac{\dcol_k(G)}{2} \right\rceil, \qquad
+\dwcol^+_k(\vec{G}) = \left\lceil \frac{\dwcol_k(G)}{2} \right\rceil?
+\]
+\end{itemize}
+
+\section{Disproof of the Weak Coloring Number Parts}
+
+\begin{lemma}\label{lem:forest}
+For every finite forest $F$, every orientation $\vec{F}\in\mathcal{O}(F)$, and every integer $k\ge 1$,
+\[
+\dcol^+_k(\vec{F}) = \dwcol^+_k(\vec{F}) = 1.
+\]
+Consequently, $\dcol^+_k(F) = \dwcol^+_k(F) = 1$.
+\end{lemma}
+
+\begin{proof}
+Since $F$ is a forest, every orientation $\vec{F}$ of $F$ is acyclic. Let $\sigma\in\Pi(V(F))$ be a topological ordering of $\vec{F}$ such that every arc $u\to v$ satisfies $u <_\sigma v$. Along any directed path $y = z_0 \to z_1 \to \dots \to z_\ell = x$ of length $\ell \ge 1$, we have $y = z_0 <_\sigma z_1 <_\sigma \dots <_\sigma z_\ell = x$, so $x \not\le_\sigma y$. Hence $S^{k,+}_{\vec{F},\sigma}(y) = W^{k,+}_{\vec{F},\sigma}(y) = \{y\}$ for every $y\in V(F)$, which gives $1 \le \dcol^+_k(\vec{F}) \le \dwcol^+_k(\vec{F}) \le 1$.
+\end{proof}
+
+\begin{lemma}\label{lem:path}
+For every integer $n\ge 1$ and every integer $k\ge 1$, the path $P_n$ on $n$ vertices satisfies
+\[
+\dwcol_k(P_n) = \wcol_k(P_n).
+\]
+Moreover, $\wcol_2(P_4)=3$, and $\wcol_k(P_n)=\lfloor \log_2 n\rfloor + 1$ whenever $k \ge n-1$.
+\end{lemma}
+
+\begin{proof}
+Every directed path in an orientation of $P_n$ is an undirected path in $P_n$, so $\dwcol_k(P_n) \le \wcol_k(P_n)$. Conversely, let $\vec{P}_n$ be the directed path $v_1 \to v_2 \to \dots \to v_n$. For any two distinct vertices $v_i, v_j$ of $P_n$, the unique undirected path between them in $P_n$ is a directed path in $\vec{P}_n$ (from $v_i$ to $v_j$ if $i<j$, and from $v_j$ to $v_i$ if $j<i$). Therefore, for every ordering $\sigma\in\Pi(V(P_n))$ and every $y\in V(P_n)$, the set $W^k_{\vec{P}_n,\sigma}(y) = W^{k,+}_{\vec{P}_n,\sigma}(y)\cup W^{k,-}_{\vec{P}_n,\sigma}(y)$ coincides with the undirected weakly $k$-reachable set $W^{\mathrm{undir},k}_{P_n,\sigma}(y)$. Taking the minimum over $\sigma$ gives $\dwcol_k(P_n) \ge \dwcol_k(\vec{P}_n) = \wcol_k(P_n)$, so equality holds.
+
+For $(n,k)=(4,2)$, let $\sigma$ be any ordering of $P_4=(v_1,v_2,v_3,v_4)$ and let $x$ be its $\sigma$-first vertex.
+\begin{itemize}
+\item If $x=v_1$ (the case $x=v_4$ is symmetric): if $v_2 <_\sigma v_3$, then the path $v_1 v_2 v_3$ shows $v_1,v_2 \in W^2_{P_4,\sigma}(v_3)$, so $|W^2_{P_4,\sigma}(v_3)|\ge 3$; if $v_3 <_\sigma v_2$, then the edges $v_1 v_2$ and $v_2 v_3$ show $v_1,v_3 \in W^2_{P_4,\sigma}(v_2)$, so $|W^2_{P_4,\sigma}(v_2)|\ge 3$.
+\item If $x=v_2$ (the case $x=v_3$ is symmetric): if $v_3 <_\sigma v_4$, then the path $v_2 v_3 v_4$ shows $v_2,v_3 \in W^2_{P_4,\sigma}(v_4)$, so $|W^2_{P_4,\sigma}(v_4)|\ge 3$; if $v_4 <_\sigma v_3$, then the edges $v_2 v_3$ and $v_3 v_4$ show $v_2,v_4 \in W^2_{P_4,\sigma}(v_3)$, so $|W^2_{P_4,\sigma}(v_3)|\ge 3$.
+\end{itemize}
+Thus $\wcol_2(P_4)\ge 3$. The ordering $\sigma=(v_2,v_3,v_1,v_4)$ has $W^2(v_2)=\{v_2\}$, $W^2(v_3)=\{v_2,v_3\}$, $W^2(v_1)=\{v_2,v_1\}$, and $W^2(v_4)=\{v_2,v_3,v_4\}$, so $\wcol_2(P_4)=3$.
+
+Finally, we prove $\wcol_k(P_n)=\lfloor\log_2 n\rfloor+1$ for all $n\ge 1$ and $k\ge n-1$ by induction on $n$. The base case $n=1$ is immediate. For $n\ge 2$, let $\sigma\in\Pi(V(P_n))$ and let $x^*$ be its $\sigma$-minimum vertex. Deleting $x^*$ splits $P_n$ into at most two subpaths, at least one of which, say $P'$, has $n' \ge \lceil (n-1)/2\rceil = \lfloor n/2\rfloor$ vertices. For every $y\in V(P')$, the unique path in $P_n$ between $x^*$ and $y$ has length at most $n-1\le k$ and all its vertices are $\ge_\sigma x^*$, so $x^*\in W^k_{P_n,\sigma}(y)$. Moreover, every vertex of $W^{n'-1}_{P',\sigma|_{P'}}(y)$ belongs to $W^k_{P_n,\sigma}(y)\setminus\{x^*\}$. Taking the maximum over $y\in V(P')$ and applying the induction hypothesis yields
+\[
+\max_{y\in V(P_n)} |W^k_{P_n,\sigma}(y)| \;\ge\; 1 + \wcol_{n'-1}(P') \;\ge\; 1 + \lfloor\log_2 \lfloor n/2\rfloor\rfloor + 1 \;=\; \lfloor\log_2 n\rfloor + 1.
+\]
+For the upper bound, placing $v_{\lceil n/2\rceil}$ first in $\sigma$ followed by optimal orderings of the two remaining subpaths (each on at most $\lfloor n/2\rfloor$ vertices) gives $\wcol_k(P_n) \le 1 + \lfloor\log_2 \lfloor n/2\rfloor\rfloor + 1 = \lfloor\log_2 n\rfloor + 1$.
+\end{proof}
+
+\begin{theorem}\label{thm:wcol-disproof}
+Both the weak coloring number inequality in Problem~3.5 and the weak coloring number equality in Problem~3.6 of~\cite{LNY26} are false:
+\begin{enumerate}
+\item For $k=2$, the $4$-vertex path $P_4$ satisfies $\dwcol^+_2(P_4)=1$ and $\dwcol_2(P_4)=3 > 2\,\dwcol^+_2(P_4)$.
+\item There is no function $g:\mathbb{N}\to\mathbb{N}$ independent of $k$ such that $\dwcol_k(G) \le g(\dwcol^+_k(G))$ holds for all graphs $G$ and all $k\ge 1$: for every $m\ge 1$, the path $P_{2^m}$ and $k=2^m-1$ satisfy $\dwcol^+_k(P_{2^m})=1$ while $\dwcol_k(P_{2^m}) = m+1$.
+\item For every $n\ge 4$ and $k\ge 2$, we have $\lceil \dwcol_k(P_n)/2\rceil \ge 2$, whereas every orientation $\vec{P}_n\in\mathcal{O}(P_n)$ satisfies $\dwcol^+_k(\vec{P}_n)=1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Immediate from Lemmas~\ref{lem:forest} and~\ref{lem:path} (noting that $\wcol_k(P_n) \ge \wcol_2(P_4) = 3$ for all $n\ge 4$ and $k\ge 2$).
+\end{proof}
+
+\section{Complete Affirmative Resolution for $k=1$}
+
+\begin{theorem}\label{thm:k1}
+For every finite graph $G$,
+\[
+\dcol_1(G) = \dwcol_1(G) \;\le\; 2\,\dcol^+_1(G) = 2\,\dwcol^+_1(G).
+\]
+Moreover, there exists an orientation $\vec{G}\in\mathcal{O}(G)$ such that
+\[
+\dcol^+_1(\vec{G}) = \dwcol^+_1(\vec{G}) = \left\lceil \frac{\dcol_1(G)}{2} \right\rceil.
+\]
+\end{theorem}
+
+\begin{proof}
+At radius $k=1$, paths of length at most $1$ have no internal vertices, so $S^{1,+}_{\vec{G},\sigma}(y)=W^{1,+}_{\vec{G},\sigma}(y)$ and $S^1_{\vec{G},\sigma}(y)=W^1_{\vec{G},\sigma}(y)$ for all $\vec{G},\sigma,y$. Hence $\dcol^+_1(\vec{G})=\dwcol^+_1(\vec{G})$ and $\dcol_1(G)=\dwcol_1(G)=\degen(G)+1$.
+
+Let $d:=\degen(G)$, so $\dcol_1(G)=d+1$, and choose a nonempty subgraph $H\subseteq G$ with minimum degree $\delta(H)\ge d$. Since the number of odd-degree vertices of $H$ is even, we may add a matching $M$ of auxiliary edges pairing all odd-degree vertices of $H$ to form an Eulerian multigraph $H'=H+M$. Orienting each connected component of $H'$ along an Eulerian tour and deleting $M$ yields an orientation $\vec{H}$ of $H$ in which $|d^+_{\vec{H}}(v)-d^-_{\vec{H}}(v)|\le 1$, and therefore $d^+_{\vec{H}}(v)\ge \lfloor d_H(v)/2\rfloor \ge \lfloor d/2\rfloor$, for every $v\in V(H)$. Extend $\vec{H}$ arbitrarily to an orientation $\vec{G}_1\in\mathcal{O}(G)$. For any ordering $\sigma\in\Pi(V(G))$, let $y$ be the $\sigma$-last vertex of $V(H)$. Every out-neighbor of $y$ in $\vec{H}$ precedes $y$ in $\sigma$, so
+\[
+|S^{1,+}_{\vec{G}_1,\sigma}(y)| \;\ge\; 1 + d^+_{\vec{H}}(y) \;\ge\; 1 + \left\lfloor \frac{d}{2}\right\rfloor = \left\lceil \frac{d+1}{2}\right\rceil = \left\lceil \frac{\dcol_1(G)}{2}\right\rceil.
+\]
+Thus $\dcol^+_1(G) \ge \dcol^+_1(\vec{G}_1) \ge \lceil \dcol_1(G)/2\rceil$, which implies $\dcol_1(G) \le 2\,\dcol^+_1(G)$.
+
+For the second assertion, let $\vec{G}_0\in\mathcal{O}(G)$ be any acyclic orientation; by the topological ordering argument of Lemma~\ref{lem:forest}, $\dcol^+_1(\vec{G}_0)=1 \le \lceil \dcol_1(G)/2\rceil$. Transform $\vec{G}_0$ into $\vec{G}_1$ by reversing one arc at a time. Suppose $\vec{D}'$ is obtained from $\vec{D}$ by reversing a single arc $(u\to v)$ to $(v\to u)$, and let $\sigma$ be an optimal ordering for $\vec{D}$. Then $S^{1,+}_{\vec{D}',\sigma}(y)=S^{1,+}_{\vec{D},\sigma}(y)$ for $y\notin\{u,v\}$, $S^{1,+}_{\vec{D}',\sigma}(u)\subseteq S^{1,+}_{\vec{D},\sigma}(u)$, and $S^{1,+}_{\vec{D}',\sigma}(v)\subseteq S^{1,+}_{\vec{D},\sigma}(v)\cup\{u\}$. Hence $\dcol^+_1(\vec{D}') \le \dcol^+_1(\vec{D})+1$, and by symmetry $|\dcol^+_1(\vec{D}')-\dcol^+_1(\vec{D})|\le 1$. Since $\dcol^+_1(\vec{G}_0)=1 \le \lceil \dcol_1(G)/2\rceil \le \dcol^+_1(\vec{G}_1)$, some intermediate orientation $\vec{G}$ satisfies $\dcol^+_1(\vec{G})=\lceil \dcol_1(G)/2\rceil$.
+\end{proof}
+
+\begin{remark}
+The strong directed coloring number parts of Problems~3.5 and~3.6 for $k\ge 2$ remain open: namely, whether $\dcol_k(G)\le 2\,\dcol^+_k(G)$ (or $\dcol_k(G)\le f(\dcol^+_k(G))$) holds for all graphs $G$ and all $k\ge 2$, and whether every graph admits an orientation $\vec{G}$ with $\dcol^+_k(\vec{G})=\lceil \dcol_k(G)/2\rceil$ for $k\ge 2$.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{LNY26}
+W.~Li, J.~Ne\v{s}et\v{r}il, and D.~Yang,
+\emph{Generalized oriented chromatic numbers and directed generalized coloring numbers of graphs},
+arXiv:2611.33681, 2026.
+\end{thebibliography}
+
+\end{document}

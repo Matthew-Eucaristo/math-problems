@@ -1,0 +1,192 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\title{A counterexample to a conjecture of Chung on\\ $\gcd B_1(n)$ for odd $n$}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Chung (arXiv:2612.11603, Conjecture~5.2) conjectured that $\gcd B_1(n)=np$ for every odd
+integer $n>2$ that is not a prime power. We show that $n=3^{14}+6=4782975$ is a
+counterexample: $9\mid\gcd B_1(n)$ while $9\nmid np$. The key step is machine-checked in
+Lean~4 with Mathlib; a computation further gives $\gcd B_1(n)=3np$, and a search finds no
+other counterexample among odd $n\le3\cdot10^{7}$ (beyond $n=20000$ this search relies on two
+results of the paper).
+\end{abstract}
+
+\section{Setting}
+We use the notation of \cite{Chung}. For an integer $n\ge2$ let $p^e$ be the largest prime
+power not exceeding $n$ and $b(n)=n-p^e$. (In \cite{Chung}, $b(n)$ is defined following
+Soul\'e as the least $b\ge0$ such that the $\binom nk$ with $b<k<n-b$ have a nontrivial common
+divisor; the formula $b(n)=n-p^e$ is a theorem of Granville, quoted in \cite{Chung} and used
+there throughout.) Put
+\[
+B_1(n)=\Bigl\{\tbinom nk : b(n)<k<n-b(n),\ \gcd(n,k)=1\Bigr\}.
+\]
+For a prime $q$, write $x\preceq_q y$ if every base-$q$ digit of $x$ is at most the
+corresponding digit of $y$.
+
+\medskip\noindent\textbf{Conjecture} (\cite[Conjecture~5.2]{Chung}).
+\emph{For every odd integer $n>2$ that is not a prime power, $\gcd B_1(n)=np$.}
+
+\section{The counterexample}
+\begin{theorem}\label{main}
+Let $n=3^{14}+6=4782975$. Then $n$ is odd and not a prime power, $p=4782971$, $e=1$,
+$b(n)=4$, and
+\[
+9\mid\gcd B_1(n),\qquad 9\nmid np .
+\]
+In particular $\gcd B_1(n)\ne np$.
+\end{theorem}
+
+\begin{lemma}\label{data}
+$n=3\cdot5^2\cdot63773$; the number $4782971$ is prime; and none of
+$4782972=2^2\cdot3\cdot398581$, $4782973=13\cdot97\cdot3793$, $4782974=2\cdot7\cdot341641$,
+$4782975$ is a prime power. Hence $p^e=4782971$, $e=1$ and $b(n)=4$.
+\end{lemma}
+\begin{proof}
+The factorizations are checked by multiplication. Primality of $4782971$ follows from
+trial division by the primes up to $\lfloor\sqrt{4782971}\rfloor=2187$. Each of the four
+integers in $(p,n]$ has two distinct prime divisors.
+\end{proof}
+
+\begin{lemma}\label{crit}
+Let $q$ be a prime with $q\,\|\,n$ and let $1\le k\le n-1$ with $\gcd(n,k)=1$. Then
+$\nu_q\binom nk=1+\nu_q\binom{n-1}{k-1}$, and $\nu_q\binom nk=1$ if and only if
+$k-1\preceq_q n-1$.
+\end{lemma}
+\begin{proof}
+From $k\binom nk=n\binom{n-1}{k-1}$ and $q\nmid k$ we get
+$\nu_q\binom nk=\nu_q(n)+\nu_q\binom{n-1}{k-1}$. By Lucas' theorem,
+$q\nmid\binom{n-1}{k-1}$ if and only if $k-1\preceq_q n-1$.
+(This is \cite[Lemma~3.1]{Chung} for $\nu_q(n)=1$.)
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By Lemma~\ref{data} the central band is $4<k<n-4$. We have
+\[
+n-1=3^{14}+5=(1,0,0,0,0,0,0,0,0,0,0,0,0,1,2)_3 ,
+\]
+so $x\preceq_3 n-1$ holds exactly for $x=c+d\cdot3^{14}$ with $c\in\{0,\dots,5\}$ and
+$d\in\{0,1\}$ (the digits of $c$ are $(c_1,c_0)$ with $c_1\le1$, $c_0\le2$). The
+corresponding twelve values of $k=x+1$ are:
+\begin{center}
+\begin{tabular}{r|c|c||r|c|c}
+$k$ & $4<k<n-4$? & $\gcd(n,k)$ & $k$ & $4<k<n-4$? & $\gcd(n,k)$\\\hline
+1 & no & 1 & $4782970=n-5$ & yes & 5\\
+2 & no & 1 & $4782971=n-4$ & no & 1\\
+3 & no & 3 & $4782972=n-3$ & no & 3\\
+4 & no & 1 & $4782973=n-2$ & no & 1\\
+5 & yes & 5 & $4782974=n-1$ & no & 1\\
+6 & yes & 3 & $4782975=n$ & no & $n$
+\end{tabular}
+\end{center}
+Only $k=5$, $6$ and $n-5$ lie in the band, and none of them is coprime to $n$ (recall
+$15\mid n$, and $\gcd(n,n-5)=\gcd(n,5)$). Hence no $k$ with $\binom nk\in B_1(n)$ satisfies
+$k-1\preceq_3 n-1$, and by Lemma~\ref{crit} with $q=3$ every element of $B_1(n)$ has
+$3$-adic valuation at least $2$. The set $B_1(n)$ is nonempty (e.g.\ $k=7$), so
+$9\mid\gcd B_1(n)$. On the other hand $\nu_3(n)=1$ and $p\ne3$, so $\nu_3(np)=1$.
+\end{proof}
+
+\begin{remark}
+The mechanism is that $n-1=3^{14}+5$ has very few nonzero ternary digits, and the few
+$k$ with $k-1\preceq_3 n-1$ are all blocked: by the factors $3$ and $5$ of $n$ (the latter
+through $k=5$ and $k=n-5$), or by lying within distance $b(n)=4$ of the ends.
+\end{remark}
+
+\section{Computational complements}
+The following statements are verified by the exact integer computations in
+\texttt{verify.py} and \texttt{scan.py}; they are not formalized in Lean.
+
+\begin{proposition}[computation]
+$\min\{\nu_3\binom nk:\binom nk\in B_1(n)\}=2$, attained e.g.\ at $k=1594324=3^{13}+1$.
+Moreover $\min\nu_5=2$, $\min\nu_{63773}=1$, $\min\nu_p=1$ over $B_1(n)$, and every prime
+$q\le n$ with $q\nmid np$ fails to divide some element of $B_1(n)$ (primes $q>n$ divide no
+$\binom nk$). Consequently
+\[
+\gcd B_1(n)=3np=68630492156175 ,
+\]
+i.e.\ $\delta_3(n)=1$ and $\delta_5(n)=\delta_{63773}(n)=0$ in the notation of
+\cite[Theorem~4.3]{Chung}.
+\end{proposition}
+
+\subsection*{The search over odd $n$}
+\texttt{scan.py} decides, for each odd non-prime-power $n$ in a range, the following two
+conditions, with $p=p(n)$ and $b=b(n)=n-p^e$ computed by a sieve.
+\begin{itemize}
+\item[(S1)] For every prime $q\mid n$, $q\ne p$: there is $k$ with $b<k<n-b$,
+$\gcd(n,k)=1$ and $k-1\preceq_q n-1$. The script enumerates all $x\preceq_q n-1$ in
+increasing order and stops at the first admissible $k=x+1$, or when $k\ge n-b$.
+\item[(S2)] If $p\mid n$: $\min\{\nu_p\binom nk: b<k<n-b,\ \gcd(n,k)=1\}=\nu_p(n)+1$,
+computed by Kummer carry counts over the whole band.
+\end{itemize}
+\begin{proposition}\label{scan-sound}
+If \textup{(S1)} or \textup{(S2)} fails for $n$, then $\gcd B_1(n)\ne np$.
+\end{proposition}
+\begin{proof}
+If (S1) fails for $q$, then by $k\binom nk=n\binom{n-1}{k-1}$ and Lucas' theorem every element
+of $B_1(n)$ has $\nu_q\ge\nu_q(n)+1>\nu_q(np)$. If (S2) fails, then
+$\nu_p(\gcd B_1(n))\ne\nu_p(n)+1=\nu_p(np)$. (If $B_1(n)$ is empty the gcd is $0\neq np$.)
+\end{proof}
+\begin{proposition}\label{scan-complete}
+Assume \cite[Lemma~3.3]{Chung} (for odd $n$, a prime $q\ne p$ with $q\nmid n$ does not divide
+$\gcd B_1(n)$) and \cite[Proposition~4.2(ii)]{Chung} (for odd $n$ with $p\nmid n$,
+$\nu_p(\gcd B_1(n))=1$). If \textup{(S1)} and \textup{(S2)} hold for an odd non-prime-power
+$n$, then $\gcd B_1(n)=np$.
+\end{proposition}
+\begin{proof}
+Compare $\nu_q$ of both sides for each prime $q$. For $q\nmid np$ and for $q=p\nmid n$ use
+the two cited results. For $q\mid n$, $q\ne p$, (S1) and Lemma~\ref{crit} (in the general form
+$\nu_q\binom nk=\nu_q(n)+\nu_q\binom{n-1}{k-1}$) give $\nu_q(\gcd B_1(n))=\nu_q(n)$. For
+$q=p\mid n$ this is (S2).
+\end{proof}
+\begin{proposition}[computation]
+\textup{(a)} Among odd non-prime-power $n\le 3\cdot10^{7}$, conditions \textup{(S1)},
+\textup{(S2)} fail only for $n=4782975$ (where \textup{(S1)} fails for $q=3$).
+\textup{(b)} For odd non-prime-power $n\le 20000$, \texttt{scan.py --full} computes
+$\nu_q(\gcd B_1(n))$ for every prime $q\le n$ directly from Kummer's theorem over the whole
+band, using no result of \cite{Chung}; it finds $\gcd B_1(n)=np$ in every case, in agreement
+with \textup{(S1)}, \textup{(S2)}.
+\end{proposition}
+\noindent Thus Proposition~\ref{scan-sound} makes every reported counterexample unconditional,
+while the statement that $4782975$ is the \emph{least} counterexample (and the only one up to
+$3\cdot10^7$) is unconditional only up to $20000$ and otherwise conditional on the two
+cited results of \cite{Chung}, whose proofs we have read but not formalized.
+(Chung reports the conjecture for odd $n\le20000$.)
+
+\section{Formalization}
+The file \texttt{lean/ConjOdd/Counterexample.lean} (Lean~4, Mathlib) contains a proof of
+\[
+\texttt{ConjOdd.not\_conjectureOdd}:\ \neg\,\texttt{ConjectureOdd},
+\]
+where \texttt{ConjectureOdd} states: for all $n,p,e$ with $n$ odd, $n>2$, $n$ not a prime
+power, $p$ prime, $e>0$, and $p^e$ the largest prime power $\le n$, the gcd of
+$\binom nk$ over $n-p^e<k<n-(n-p^e)$ with $\gcd(n,k)=1$ equals $np$. The proof follows the
+argument above: Lemma~\ref{data} by \texttt{norm\_num}; the digit analysis from two
+applications of Lucas' congruence
+$\binom nk\equiv\binom{n\bmod 3}{k\bmod 3}\binom{\lfloor n/3\rfloor}{\lfloor k/3\rfloor}\pmod 3$
+together with $3\mid\binom{3^{12}}{j}$ for $0<j<3^{12}$; and the identity
+$k\binom nk=n\binom{n-1}{k-1}$. It uses no \texttt{sorry}, no \texttt{native\_decide}, and
+only the standard axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}.
+The formal statement takes $b(n)=n-p^e$ as the definition; Granville's theorem identifying
+this with Soul\'e's $b(n)$ is not formalized in general. For this $n$, however,
+\texttt{lean/ConjOdd/Soule.lean} proves directly that Soul\'e's $b(n)$ equals $4$
+(\texttt{souleB\_n0}): $p$ divides $\binom nk$ for all $4<k<n-4$ by Lucas' theorem, while
+$\binom n4=3\cdot5^2\cdot7\cdot13\cdot97\cdot3793\cdot63773\cdot341641\cdot398581$ and each
+of these primes $q$ fails to divide $\binom nk$ for some $3<k<n-3$ (namely $k=6$ for $q=3$,
+$k=25$ for $q=5$, and $k=q$ otherwise). The theorem \texttt{not\_conjectureOddSoule} is the
+negation of the conjecture with $b(n)$ quantified through Soul\'e's definition.
+
+\begin{thebibliography}{9}
+\bibitem{Chung} C.-L. Chung, \emph{On the greatest common divisor of central binomial
+coefficients with coprime lower and upper indices}, arXiv:2612.11603.
+\end{thebibliography}
+\end{document}

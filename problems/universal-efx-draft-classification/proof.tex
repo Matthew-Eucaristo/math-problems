@@ -1,0 +1,102 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\title{Complete Classification of Universal EFX Drafts of Lengths $2n$ and $2n-1$ on $K_n$:\\Proof of Conjecture~1 (Problem~2) of arXiv:2611.41596}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Conjecture~\texttt{conj:2n} (Problem~2) of Anholcer, Bartkowiak, Bosek, and Grytczuk (arXiv:2611.41596): for every $n\ge 3$, the universal EFX picking words of length $2n$ for $K_n$ under positive-Borda valuations are precisely the $n!\,2^{n-1}$ relabellings of the Proposition~\texttt{prop:many} drafts, and the universal words of length $2n-1$ for $K_n$ are precisely the $n!$ relabellings of $n\,1\,2\cdots(n-1)\,(n-1)\cdots 2\,1$.
+\end{abstract}
+
+\section{Preliminaries}
+
+Let $W = w_1 w_2 \cdots w_m \in [n]^m$ be a word of length $m$ on $n\ge 3$ agents. For each agent $i\in[n]$, let $b_i$ be the number of occurrences of $i$ in $W$, and write $p_i(1) < p_i(2) < \dots < p_i(b_i)$ for the turns at which agent $i$ picks. For $K_n$, every ordered pair $(i,j)$ with $i\neq j$ is an arc of the envy graph.
+
+We recall two consequences of the top-block witness (Corollary~\texttt{cor:tests} of~\cite{ABBG2026}):
+\begin{enumerate}
+  \item[(A)] \emph{Count gap.} If $i\neq j$, $b_i = p$, and $b_j \ge p+2$, then universality requires $m \le p(p+2)$.
+  \item[(B)] \emph{Late-pick witness ($r=1$).} If $i\neq j$, $b_j \ge 2$, and $p_j(1) < p_i(1)$, then:
+  \begin{itemize}
+    \item if $b_i = 1$, then $p_i(1) \le 1$ (impossible since $p_i(1) > p_j(1) \ge 1$);
+    \item if $b_i = 2$, then $p_i(1) + p_i(2) \le m + 2$.
+  \end{itemize}
+\end{enumerate}
+Also, whenever $m > n$, every universal word for $K_n$ has $b_i \ge 1$ for all $i\in[n]$ (an empty bundle would envy any bundle of size $\ge 2$).
+
+\section{Proof of Conjecture~\texttt{conj:2n}}
+
+\begin{theorem}\label{thm:main}
+Let $n\ge 3$.
+\begin{enumerate}
+  \item A word $W\in[n]^{2n}$ is universal for $K_n$ if and only if, after relabelling agents so that the second half of $W$ is $n\,(n-1)\cdots 1$, the first half is a permutation of $[n]$ in which every agent $a\in[n]$ occupies a position $p_a(1)\le a+1$. There are exactly $n!\,2^{n-1}$ such words.
+  \item A word $W\in[n]^{2n-1}$ is universal for $K_n$ if and only if $W$ is one of the $n!$ agent relabellings of $n\,1\,2\cdots(n-1)\,(n-1)\cdots 2\,1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Sufficiency for both parts is already established in~\cite{ABBG2026} (Proposition~\texttt{prop:many} for length $2n$, and Proposition~\texttt{prop:snake} / direct chronological floor verification for $n\,1\,2\cdots(n-1)\,(n-1)\cdots 2\,1$ at length $2n-1$). We prove necessity for both parts.
+
+\medskip\noindent\textbf{Part 1: Length $m = 2n$.}
+Since $m = 2n > n$, every agent satisfies $b_i \ge 1$. Suppose some agent $i$ has $b_i = 1$. Since $\sum_{j=1}^n b_j = 2n$, some other agent $j$ has $b_j \ge 3 = b_i + 2$. By~(A) with $p=1$, this forces $2n = m \le 1(1+2) = 3$, contradicting $n\ge 3$. Hence $b_i \ge 2$ for every $i\in[n]$, and since $\sum_{i=1}^n b_i = 2n$, we must have $b_i = 2$ for all $i\in[n]$.
+
+Let $i_0\in[n]$ be the unique agent with $p_{i_0}(1) = 1$. For every $i\in[n]\setminus\{i_0\}$, we have $b_{i_0}=2$ and $p_{i_0}(1) = 1 < p_i(1)$, so~(B) gives
+\[
+  p_i(1) + p_i(2) \le 2n + 2.
+\]
+For $i = i_0$, we also have $p_{i_0}(1) + p_{i_0}(2) = 1 + p_{i_0}(2) \le 1 + 2n < 2n + 2$. Thus
+\begin{equation}\label{eq:sum2n}
+  p_i(1) + p_i(2) \le 2n + 2 \qquad \text{for every } i\in[n].
+\end{equation}
+If any agent $i$ satisfied $p_i(1) \ge n+1$, then $p_i(2) \ge p_i(1) + 1 \ge n+2$, yielding $p_i(1) + p_i(2) \ge 2n + 3$, contradicting~\eqref{eq:sum2n}. Therefore $p_i(1) \le n$ for all $i\in[n]$. Since there are $n$ agents and $n$ positions in $\{1,\dots,n\}$, the first half of $W$ contains exactly the $n$ first picks (a permutation of $[n]$), and the second half $\{n+1,\dots,2n\}$ contains exactly the $n$ second picks (a permutation of $[n]$).
+
+Relabel the agents so that the second half of $W$ is $n\,(n-1)\cdots 1$. Then $p_a(2) = 2n + 1 - a$ for each $a\in[n]$, and substituting into~\eqref{eq:sum2n} gives
+\[
+  p_a(1) \le (2n + 2) - (2n + 1 - a) = a + 1 \qquad \text{for every } a\in[n].
+\]
+This is precisely the class of $n!\,2^{n-1}$ words of Proposition~\texttt{prop:many} of~\cite{ABBG2026}.
+
+\medskip\noindent\textbf{Part 2: Length $m = 2n - 1$.}
+Since $m = 2n - 1 > n$ (as $n\ge 3$), every agent has $b_i \ge 1$. Because $\sum_{i=1}^n b_i = 2n - 1 < 2n$, at least one agent $i$ has $b_i = 1$. If any agent $j$ had $b_j \ge 3$, then~(A) with $p=1$ would give $2n - 1 = m \le 3$, contradicting $n\ge 3$. Thus $b_j \in \{1, 2\}$ for all $j\in[n]$, which forces exactly one singleton owner (relabel this agent as $n$) and $n - 1$ pair owners $1, \dots, n - 1$.
+
+If any pair owner $j\in\{1,\dots,n-1\}$ satisfied $p_j(1) < p_n(1)$, then~(B) applied to $n\to j$ would give a contradiction. Hence $p_n(1) = 1$, and the $n - 1$ pair owners occupy the remaining $2n - 2$ turns $\{2, 3, \dots, 2n - 1\}$.
+
+Let $i_0\in\{1,\dots,n-1\}$ be the unique pair owner with $p_{i_0}(1) = 2$. For every $i\in\{1,\dots,n-1\}\setminus\{i_0\}$, we have $b_{i_0} = 2$ and $p_{i_0}(1) = 2 < p_i(1)$, so~(B) gives
+\[
+  p_i(1) + p_i(2) \le m + 2 = (2n - 1) + 2 = 2n + 1.
+\]
+For $i = i_0$, we also have $p_{i_0}(1) + p_{i_0}(2) = 2 + p_{i_0}(2) \le 2 + (2n - 1) = 2n + 1$. Thus
+\begin{equation}\label{eq:sum2nm1}
+  p_i(1) + p_i(2) \le 2n + 1 \qquad \text{for every } i\in\{1,\dots,n-1\}.
+\end{equation}
+Summing~\eqref{eq:sum2nm1} over all $n - 1$ pair owners yields
+\[
+  (n - 1)(2n + 1) = \sum_{t=2}^{2n-1} t = \sum_{i=1}^{n-1}\bigl(p_i(1) + p_i(2)\bigr) \le (n - 1)(2n + 1).
+\]
+Consequently, equality holds in~\eqref{eq:sum2nm1} for every $i\in\{1,\dots,n-1\}$:
+\[
+  p_i(1) + p_i(2) = 2n + 1 \qquad \text{for all } i\in\{1,\dots,n-1\}.
+\]
+The unique partition of $\{2, 3, \dots, 2n - 1\}$ into $n - 1$ pairs summing to $2n + 1$ is
+\[
+  \{2, 2n - 1\},\; \{3, 2n - 2\},\; \dots,\; \{n, n + 1\}.
+\]
+Relabelling the pair owner of $\{a + 1, 2n - a\}$ as $a$ for each $a\in\{1,\dots,n-1\}$ produces the unique word $n\,1\,2\cdots(n-1)\,(n-1)\cdots 2\,1$. Thus there are exactly $n!$ universal words of length $2n - 1$ for $K_n$.
+\end{proof}
+
+\begin{thebibliography}{1}
+\bibitem{ABBG2026}
+M.~Anholcer, M.~Bartkowiak, B.~Bosek, and J.~Grytczuk,
+\emph{How long can a draft be fair? Picking orders that guarantee EFX for every Borda profile},
+arXiv:2611.41596, 2026.
+\end{thebibliography}
+
+\end{document}

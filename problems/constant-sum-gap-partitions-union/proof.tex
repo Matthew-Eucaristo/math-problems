@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+
+\title{Bivariate, Union, and Relaxed-Center Generating Functions for Constant-Sum Gap Partitions:\\Resolution of the Open Questions of arXiv:2611.06417}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve the generating-function summation and odd--even asymmetry questions posed in the Conclusion of arXiv:2611.06417 for constant-sum gap partitions $\mathcal{P}_C$. We derive exact closed-form bivariate generating functions $\sum_{C\ge 0} x^C \sum_{\lambda\in\mathcal{P}_C} q^{|\lambda|}$ and the exact generating function of the union $\mathcal{P}_{\mathrm{all}} = \bigcup_{C\ge 0}\mathcal{P}_C$ (resolving the $1$-part overlap), establish an explicit unbounded-multiplicity bijection for $\mathcal{P}_{\mathrm{all}}$, and isolate the exact structural source of the odd--even parity asymmetry via the relaxed-center even family $\widetilde{\mathcal{P}}_C^{\mathrm{even}}$.
+\end{abstract}
+
+\section{Preliminaries}
+
+Let $\lambda = (\lambda_1 \le \lambda_2 \le \dots \le \lambda_k)$ be a nonempty partition into $k \ge 1$ positive parts, with gap sequence $d_i = \lambda_{i+1} - \lambda_i \ge 0$ for $1 \le i \le k - 1$. For a nonnegative integer $C \ge 0$, $\lambda \in \mathcal{P}_C$ if and only if $d_i + d_{k-i} = C$ for all $1 \le i \le k - 1$. By Theorem~1 of arXiv:2611.06417,
+\begin{align}
+  F_C^{\mathrm{odd}}(q) &:= \sum_{\lambda \in \mathcal{P}_C^{\mathrm{odd}}} q^{|\lambda|}
+    = \sum_{m \ge 0} \frac{q^{2m+1 + C\binom{m+1}{2}}}{(q; q^2)_{m+1}} \prod_{j=1}^{m} \bigl(1 - q^{(C+1)(2j-1)}\bigr), \label{eq:odd-C} \\
+  F_{2D}^{\mathrm{even}}(q) &:= \sum_{\lambda \in \mathcal{P}_{2D}^{\mathrm{even}}} q^{|\lambda|}
+    = \sum_{m \ge 1} \frac{q^{2m + D m^2}}{(q^2; q^2)_m} \prod_{j=1}^{m-1} \bigl(1 - q^{2(2D+1)j}\bigr), \label{eq:even-C}
+\end{align}
+while $F_C^{\mathrm{even}}(q) = 0$ for every odd $C$.
+
+\section{Main Theorems}
+
+\begin{theorem}[Bivariate and Union Generating Functions]\label{thm:union}
+Let $\mathcal{P}_{\mathrm{all}} := \bigcup_{C \ge 0} \mathcal{P}_C$.
+\begin{enumerate}
+  \item For $C \ne C'$, $\mathcal{P}_C \cap \mathcal{P}_{C'} = \mathcal{P}(1)$ (all $1$-part partitions), while for every $k \ge 2$ the families $\mathcal{P}_C(k)$ ($C \ge 0$) are pairwise disjoint.
+  \item The bivariate generating functions $F^{\mathrm{odd}}(q,x) := \sum_{C\ge 0} x^C F_C^{\mathrm{odd}}(q)$ and $F^{\mathrm{even}}(q,x) := \sum_{D\ge 0} x^{2D} F_{2D}^{\mathrm{even}}(q)$ are given in $\mathbb{Z}[[q, x]]$ by
+  \begin{align}
+    F^{\mathrm{odd}}(q,x) &= \frac{1}{1-x}\frac{q}{1-q} + \sum_{m\ge 1} \frac{q^{2m+1}}{(q; q^2)_{m+1}} \sum_{S \subseteq \{1,\dots,m\}} (-1)^{|S|} \frac{q^{\sum_{j\in S}(2j-1)}}{1 - x\, q^{\binom{m+1}{2} + \sum_{j\in S}(2j-1)}}, \label{eq:biv-odd} \\
+    F^{\mathrm{even}}(q,x) &= \sum_{m\ge 1} \frac{q^{2m}}{(q^2; q^2)_m} \sum_{S \subseteq \{1,\dots,m-1\}} (-1)^{|S|} \frac{q^{2\sum_{j\in S} j}}{1 - x^2\, q^{m^2 + 4\sum_{j\in S} j}}. \label{eq:biv-even}
+  \end{align}
+  \item The exact generating function of the union $\mathcal{P}_{\mathrm{all}}$ is
+  \[
+    \sum_{\lambda \in \mathcal{P}_{\mathrm{all}}} q^{|\lambda|}
+    = \frac{q}{1-q}
+    + \sum_{m\ge 1} \frac{q^{2m+1}}{(q; q^2)_{m+1}} \sum_{S \subseteq \{1,\dots,m\}} (-1)^{|S|} \frac{q^{\sum_{j\in S}(2j-1)}}{1 - q^{\binom{m+1}{2} + \sum_{j\in S}(2j-1)}}
+    + \sum_{m\ge 1} \frac{q^{2m}}{(q^2; q^2)_m} \sum_{S \subseteq \{1,\dots,m-1\}} (-1)^{|S|} \frac{q^{2\sum_{j\in S} j}}{1 - q^{m^2 + 4\sum_{j\in S} j}}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) For $k=1$, the gap sequence is empty, so every $1$-part partition belongs to $\mathcal{P}_C$ for all $C \ge 0$. For $k \ge 2$, the gap sum $C = d_1 + d_{k-1} = (\lambda_2 - \lambda_1) + (\lambda_k - \lambda_{k-1})$ is uniquely determined by $\lambda$, so $\mathcal{P}_C(k) \cap \mathcal{P}_{C'}(k) = \varnothing$ for $C \ne C'$.
+
+(2) In \eqref{eq:odd-C}, the $m=0$ term is $q/(1-q)$ for every $C \ge 0$, summing over $C\ge 0$ to $\frac{1}{1-x}\frac{q}{1-q}$. For each $m \ge 1$, expanding the finite product gives
+\[
+  \prod_{j=1}^{m} \bigl(1 - q^{(C+1)(2j-1)}\bigr) = \sum_{S \subseteq \{1,\dots,m\}} (-1)^{|S|} q^{(C+1)\sigma(S)}, \qquad \sigma(S) := \sum_{j\in S}(2j-1).
+\]
+Multiplying by $x^C q^{C\binom{m+1}{2}}$ and summing the geometric series over $C \ge 0$ (which converges in $\mathbb{Z}[[q,x]]$ since $\binom{m+1}{2} \ge 1$) yields
+\[
+  \sum_{C=0}^{\infty} x^C q^{C\binom{m+1}{2} + (C+1)\sigma(S)} = \frac{q^{\sigma(S)}}{1 - x\, q^{\binom{m+1}{2} + \sigma(S)}},
+\]
+proving \eqref{eq:biv-odd}. For \eqref{eq:even-C}, for each $m \ge 1$ we expand
+\[
+  \prod_{j=1}^{m-1} \bigl(1 - q^{2(2D+1)j}\bigr) = \sum_{S \subseteq \{1,\dots,m-1\}} (-1)^{|S|} q^{(2D+1)\tau(S)}, \qquad \tau(S) := 2\sum_{j\in S} j,
+\]
+and sum the geometric series over $D \ge 0$ (noting $(2D+1)\tau(S) = \tau(S) + 2D\tau(S)$ and $2\tau(S) = 4\sum_{j\in S} j$):
+\[
+  \sum_{D=0}^{\infty} x^{2D} q^{D m^2 + (2D+1)\tau(S)} = \frac{q^{\tau(S)}}{1 - x^2 q^{m^2 + 4\sum_{j\in S} j}},
+\]
+proving \eqref{eq:biv-even}.
+
+(3) By (1), $\mathcal{P}_{\mathrm{all}} = \mathcal{P}(1) \sqcup \bigsqcup_{C\ge 0} (\mathcal{P}_C \setminus \mathcal{P}(1))$, so setting $x=1$ in the $m\ge 1$ sums of (2) and adding $\frac{q}{1-q}$ once gives the exact generating function of $\mathcal{P}_{\mathrm{all}}$.
+\end{proof}
+
+\begin{theorem}[Unbounded-Multiplicity Bijection for $\mathcal{P}_{\mathrm{all}}$]\label{thm:bijection}
+For every $m \ge 1$:
+\begin{enumerate}
+  \item Let $\mathcal{U}_m^{\mathrm{odd}}$ be the set of partitions into odd parts $\le 2m+1$ in which $2m+1$ occurs at least once (with no upper bound on multiplicities of smaller parts). For $\mu \in \mathcal{U}_m^{\mathrm{odd}}$, let $M(\mu) := \max_{1\le j\le m} \mathrm{mult}_{2j-1}(\mu)$. There is an explicit bijection $\Psi_m^{\mathrm{odd}} : \mathcal{P}_{\mathrm{all}}^{\mathrm{odd}}(2m+1) \to \mathcal{U}_m^{\mathrm{odd}} \times \mathbb{Z}_{\ge 0}$ sending $\lambda \mapsto (\mu, s)$ with $C(\lambda) = M(\mu) + s$ and
+  \[
+    |\lambda| = |\mu| + \bigl(M(\mu) + s\bigr)\binom{m+1}{2}.
+  \]
+  \item Let $\mathcal{U}_m^{\mathrm{even}}$ be the set of partitions into even parts $\le 2m$ in which $2m$ occurs at least once, and $M(\mu) := \max_{1\le j\le m-1} \mathrm{mult}_{2j}(\mu)$ (with $M(\mu)=0$ for $m=1$). There is an explicit bijection $\Psi_m^{\mathrm{even}} : \mathcal{P}_{\mathrm{all}}^{\mathrm{even}}(2m) \to \mathcal{U}_m^{\mathrm{even}} \times \mathbb{Z}_{\ge 0}$ sending $\lambda \mapsto (\mu, s)$ with $D(\lambda) = \lceil M(\mu)/2 \rceil + s$ (so $C(\lambda) = 2D(\lambda)$) and
+  \[
+    |\lambda| = |\mu| + \bigl(\lceil M(\mu)/2 \rceil + s\bigr) m^2.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) A partition $\lambda \in \mathcal{P}_{\mathrm{all}}^{\mathrm{odd}}(2m+1)$ is uniquely determined by $\lambda_1 \ge 1$, the first $m$ gaps $d_1, \dots, d_m \ge 0$, and $C \ge \max(d_1,\dots,d_m)$ (with $d_{2m+1-i} = C - d_i$). Setting $\mathrm{mult}_{2m+1}(\mu) = \lambda_1 \ge 1$ and $\mathrm{mult}_{2j-1}(\mu) = d_{m+1-j}$ for $1 \le j \le m$ gives a unique $\mu \in \mathcal{U}_m^{\mathrm{odd}}$ with $M(\mu) = \max(d_1,\dots,d_m)$, and $s := C - M(\mu) \ge 0$ is an arbitrary nonnegative integer. Summing $\lambda_r = \lambda_1 + \sum_{i=1}^{r-1} d_i$ over $r=1,\dots,2m+1$ gives
+\[
+  |\lambda| = (2m+1)\lambda_1 + \sum_{j=1}^{m} (2j-1)d_{m+1-j} + C\binom{m+1}{2} = |\mu| + (M(\mu)+s)\binom{m+1}{2}.
+\]
+(2) Similarly, $\lambda \in \mathcal{P}_{\mathrm{all}}^{\mathrm{even}}(2m)$ is uniquely determined by $\lambda_1 \ge 1$, $d_1,\dots,d_{m-1} \ge 0$, and $D \ge 0$ with $2D \ge \max(d_1,\dots,d_{m-1})$ (setting $d_m = D$ and $d_{2m-i} = 2D - d_i$). Setting $\mathrm{mult}_{2m}(\mu) = \lambda_1 \ge 1$ and $\mathrm{mult}_{2j}(\mu) = d_{m-j}$ ($1\le j\le m-1$) yields $\mu \in \mathcal{U}_m^{\mathrm{even}}$ with $D \ge \lceil M(\mu)/2 \rceil$, so $s := D - \lceil M(\mu)/2 \rceil \ge 0$ is free and $|\lambda| = |\mu| + D m^2$.
+\end{proof}
+
+\begin{theorem}[Relaxed-Center Even Family and Parity Decomposition]\label{thm:relaxed}
+For any integer $C \ge 0$ and $m \ge 1$, let $\widetilde{\mathcal{P}}_C^{\mathrm{even}}(2m)$ be the set of partitions $\lambda = (\lambda_1 \le \dots \le \lambda_{2m})$ satisfying $d_i + d_{2m-i} = C$ for all $1 \le i \le m - 1$ (with the central gap $d_m \ge 0$ unrestricted). Then $\widetilde{\mathcal{P}}_C^{\mathrm{even}}(2m)$ is nonempty for every $C \ge 0$, and
+\[
+  \sum_{\lambda \in \widetilde{\mathcal{P}}_C^{\mathrm{even}}(2m)} q^{|\lambda|}
+  = \frac{q^{2m + C\binom{m}{2}}}{(1 - q^m)(q^2; q^2)_m} \prod_{j=1}^{m-1} \bigl(1 - q^{2(C+1)j}\bigr).
+\]
+Restricting to $2d_m = C$ extracts the coefficient of $q^{m d_m}$ at $d_m = C/2$ (multiplying by $(1-q^m)q^{Cm/2}$ and changing $C\binom{m}{2}$ to $Cm^2/2$) when $C$ is even, and vanishes identically when $C$ is odd.
+\end{theorem}
+
+\begin{proof}
+For $\lambda \in \widetilde{\mathcal{P}}_C^{\mathrm{even}}(2m)$, summing $\lambda_r = \lambda_1 + \sum_{i=1}^{r-1} d_i$ gives
+\[
+  |\lambda| = 2m\lambda_1 + m d_m + \sum_{i=1}^{m-1} \bigl((2m-i)d_i + i(C - d_i)\bigr)
+  = 2m\lambda_1 + m d_m + C\binom{m}{2} + \sum_{j=1}^{m-1} 2j\, d_{m-j},
+\]
+where $\lambda_1 \ge 1$, $d_m \ge 0$, and each $d_{m-j} \in \{0, 1, \dots, C\}$ vary independently. Summing $q^{|\lambda|}$ yields
+\[
+  \frac{q^{2m}}{1-q^{2m}} \cdot \frac{1}{1-q^m} \cdot q^{C\binom{m}{2}} \prod_{j=1}^{m-1} \frac{1 - q^{2(C+1)j}}{1 - q^{2j}}
+  = \frac{q^{2m + C\binom{m}{2}}}{(1 - q^m)(q^2; q^2)_m} \prod_{j=1}^{m-1} \bigl(1 - q^{2(C+1)j}\bigr). \qedhere
+\]
+\end{proof}
+
+\end{document}

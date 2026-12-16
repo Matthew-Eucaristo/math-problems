@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Disproof of the Minimum Subtraction-Set Conjecture and an Exact Characterization via Essential Moves}
+\author{Matthew Eucaristo}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We disprove Conjecture~1 (and its three conditional consequences: Theorem~5.2, Corollary~5.4, and Corollary~5.5) of Takuto Maki (\texttt{arXiv:2612.03786}) on minimum subtraction sets with a prescribed $\mathcal{P}$-position set $W$. Using the paper's own Example~5.3, $W = 5\mathbb{N}_0 + \{0, 1\}$, we prove that $\mathscr{S}(W)$ has the unique minimum element $S = \{2, 3\}$ even though $(S - M) \cap W = \{0, 1\} \neq \{0\}$ and $W \setminus \{0\}$ is not reflexive. We generalize this to an infinite family $W_k = (3k + 2)\mathbb{N}_0 + \{0, 1, \dots, k\}$ ($k \ge 1$) for which $|(\min\mathscr{S}(W_k) - M_k) \cap W_k| = k + 1$ is arbitrarily large, and we establish the exact three-line necessary and sufficient criterion for $\mathscr{S}(W)$ to possess a minimum element in terms of essential moves.
+\end{abstract}
+
+\section{Setup and Notation}
+
+Fix $n \in \mathbb{N}$ and let $\mathcal{X} = (\mathbb{N}_0)^n$. For $U, V \subseteq \mathcal{X}$ and $u \in \mathcal{X}$, following Maki~\cite{Maki26} we write
+\[
+U + V := \{u + v : u \in U,\, v \in V\}, \qquad U - V := \{x \in \mathcal{X} : \exists\, u \in U,\, v \in V,\ x = u - v\},
+\]
+and similarly $u - V := \{x \in \mathcal{X} : \exists\, v \in V,\ x = u - v\}$. For a subtraction set $S \subseteq \mathcal{X} \setminus \{\vec{0}\}$, let $\mathcal{P}(S)$ denote the $\mathcal{P}$-position set of the normal-play subtraction game $G(S)$ (characterized uniquely by $\mathcal{X} = \mathcal{P}(S) \sqcup (\mathcal{P}(S) + S)$). For $W \subseteq \mathcal{X}$, define
+\[
+\mathscr{S}(W) := \{S \subseteq \mathcal{X} \setminus \{\vec{0}\} : \mathcal{P}(S) = W\}, \qquad M := (W - W)^c := \mathcal{X} \setminus (W - W).
+\]
+By~\cite{Maki26}, whenever $\mathscr{S}(W) \ne \emptyset$, we have $\vec{0} \in W$, $M \subseteq \mathcal{X} \setminus \{\vec{0}\}$, and $M$ is the maximum element of $\mathscr{S}(W)$ under inclusion; moreover, $S \in \mathscr{S}(W)$ if and only if $S \subseteq M$ and $W + S = W^c := \mathcal{X} \setminus W$.
+
+Recall also that the dual of $S \subseteq \mathcal{X} \setminus \{\vec{0}\}$ is $S^* := \mathcal{P}(S) \setminus \{\vec{0}\}$, and $S$ is \emph{reflexive} if $(S^*)^* = S$. Maki~\cite{Maki26} proved that $(S - M) \cap W = \{\vec{0}\}$ is sufficient for $S \in \mathscr{S}(W)$ to be the minimum element of $\mathscr{S}(W)$, and conjectured the converse:
+\begin{quote}
+\textbf{Conjecture~1 of~\cite{Maki26}.} \emph{If $S$ is minimum in $\mathscr{S}(W)$, then $(S - M) \cap W = \{\vec{0}\}$.}
+\end{quote}
+
+\section{Exact Characterization via Essential Moves}
+
+For $W \subseteq \mathcal{X}$ with $M = (W - W)^c$, define the set of \emph{essential moves}
+\begin{equation}\label{eq:essential}
+E(W) := \bigl\{ m \in M : \exists\, x \in W^c \text{ such that } (x - W) \cap M = \{m\} \bigr\}.
+\end{equation}
+
+\begin{theorem}[Exact Criterion for $\min \mathscr{S}(W)$]\label{thm:char}
+Assume $\mathscr{S}(W) \ne \emptyset$. Then:
+\begin{enumerate}
+\item[\textup{(a)}] $\bigcap \mathscr{S}(W) = E(W)$.
+\item[\textup{(b)}] $\mathscr{S}(W)$ has a minimum element if and only if $E(W) \in \mathscr{S}(W)$ (equivalently, $W + E(W) = W^c$, or $\mathcal{P}(E(W)) = W$), and in that case $\min \mathscr{S}(W) = E(W)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For every $x \in W^c$, a set $S \subseteq M$ satisfies $x \in W + S$ if and only if $(x - W) \cap S \ne \emptyset$. Since $M \in \mathscr{S}(W)$, we have $(x - W) \cap M \ne \emptyset$ for every $x \in W^c$.
+
+\emph{Proof of \textup{(a)}.} If $m \in E(W)$, pick $x \in W^c$ with $(x - W) \cap M = \{m\}$. Every $S \in \mathscr{S}(W)$ satisfies $S \subseteq M$ and $(x - W) \cap S \ne \emptyset$, hence $m \in S$; thus $E(W) \subseteq \bigcap \mathscr{S}(W)$. Conversely, if $m \in M \setminus E(W)$, then no $x \in W^c$ has $(x - W) \cap M = \{m\}$. Because $(x - W) \cap M \ne \emptyset$ for all $x \in W^c$, it follows that $(x - W) \cap (M \setminus \{m\}) \ne \emptyset$ for all $x \in W^c$. Thus $W + (M \setminus \{m\}) = W^c$ while $M \setminus \{m\} \subseteq M$, so $M \setminus \{m\} \in \mathscr{S}(W)$. Therefore $m \notin \bigcap \mathscr{S}(W)$.
+
+\emph{Proof of \textup{(b)}.} A poset $(\mathscr{S}(W), \subseteq)$ has a minimum element if and only if $\bigcap \mathscr{S}(W) \in \mathscr{S}(W)$, in which case $\min \mathscr{S}(W) = \bigcap \mathscr{S}(W)$. By~\textup{(a)}, this holds if and only if $E(W) \in \mathscr{S}(W)$. Since $E(W) \subseteq M$, we always have $(W + E(W)) \cap W = \emptyset$, so $E(W) \in \mathscr{S}(W) \iff W + E(W) = W^c \iff \mathcal{P}(E(W)) = W$.
+\end{proof}
+
+\begin{remark}[Why Maki's condition is strictly stronger]\label{rem:gap}
+For $s \in M$, we have $(s - W) \cap M = \{s\}$ if and only if there is no $m \in M \setminus \{s\}$ and $w \in W$ with $s - w = m$, i.e., $(s - M) \cap W = \{\vec{0}\}$. Thus Maki's condition $(S - M) \cap W = \{\vec{0}\}$ requires every $s \in S$ to be witnessed as essential \emph{specifically at $x = s$}, whereas Theorem~\ref{thm:char} allows $s$ to be witnessed at \emph{any} shifted position $x = s + w \in W^c$ with $w \in W$.
+\end{remark}
+
+\section{Disproof of Conjecture~1 and an Infinite Family of Counterexamples}
+
+\begin{theorem}[Infinite Counterexample Family]\label{thm:counter}
+Let $n = 1$ ($\mathcal{X} = \mathbb{N}_0$). For every integer $k \ge 1$, set
+\[
+W_k := (3k + 2)\mathbb{N}_0 + \{0, 1, \dots, k\}.
+\]
+Then:
+\begin{enumerate}
+\item[\textup{(a)}] $M_k := (W_k - W_k)^c = (3k + 2)\mathbb{N}_0 + \{k + 1, k + 2, \dots, 2k + 1\}$.
+\item[\textup{(b)}] $\mathscr{S}(W_k)$ has the unique minimum element $S_k := \{k + 1, 2k + 1\} = E(W_k)$.
+\item[\textup{(c)}] $(S_k - M_k) \cap W_k = \{0, 1, \dots, k\} \neq \{0\}$ (of cardinality $k + 1 \ge 2$).
+\item[\textup{(d)}] $W_k \setminus \{0\}$ is not reflexive, and $(W_k \setminus \{0\})^* \notin \mathscr{S}(W_k)$.
+\end{enumerate}
+In particular, the case $k = 1$ ($W_1 = 5\mathbb{N}_0 + \{0, 1\}$, Example~5.3 of~\cite{Maki26}) disproves Conjecture~1, Theorem~5.2, Corollary~5.4, and Corollary~5.5 of~\cite{Maki26}.
+\end{theorem}
+
+\begin{proof}
+Write $P := 3k + 2$.
+
+\emph{Part~\textup{(a)}.} Two elements $w_1 = q_1 P + r_1$ and $w_2 = q_2 P + r_2$ ($r_1, r_2 \in \{0, \dots, k\}$) with $w_2 \ge w_1$ have difference $w_2 - w_1 \equiv r_2 - r_1 \pmod P$, whose residue lies in $\{0, 1, \dots, k\} \cup \{2k + 2, \dots, 3k + 1\}$. Conversely, every $d \in \mathbb{N}_0$ with residue $r \in \{0, \dots, k\}$ equals $(q P + r) - 0 \in W_k - W_k$, and every $d = q P + (P - r)$ with $r \in \{1, \dots, k\}$ equals $((q + 1)P + 0) - r \in W_k - W_k$. Hence $M_k = (W_k - W_k)^c = P\mathbb{N}_0 + \{k + 1, \dots, 2k + 1\}$.
+
+\emph{Part~\textup{(b)}.} Let $S_k := \{k + 1, 2k + 1\} \subseteq M_k$. For every $x \in W_k^c = P\mathbb{N}_0 + \{k + 1, \dots, 3k + 1\}$, write $x = q P + r$ with $k + 1 \le r \le 3k + 1$:
+\begin{itemize}
+\item if $k + 1 \le r \le 2k + 1$, then $x - (k + 1) = q P + (r - k - 1) \in W_k$;
+\item if $2k + 1 \le r \le 3k + 1$, then $x - (2k + 1) = q P + (r - 2k - 1) \in W_k$.
+\end{itemize}
+Since $S_k \subseteq M_k$, we have $(W_k + S_k) \cap W_k = \emptyset$ and $W_k + S_k = W_k^c$, so $S_k \in \mathscr{S}(W_k)$ (hence $\mathscr{S}(W_k) \ne \emptyset$). Next we check that both elements of $S_k$ are essential:
+\begin{itemize}
+\item At $x = k + 1 \in W_k^c$: $x - W_k = \{1, 2, \dots, k + 1\}$, whose intersection with $M_k$ is $\{k + 1\}$ (since $\min M_k = k + 1$). Thus $k + 1 \in E(W_k)$.
+\item At $x = 3k + 1 \in W_k^c$: $x - W_k = \{2k + 1, 2k + 2, \dots, 3k + 1\}$, whose intersection with $M_k$ is $\{2k + 1\}$ (since $M_k \cap [2k + 1, 3k + 1] = \{2k + 1\}$). Thus $2k + 1 \in E(W_k)$.
+\end{itemize}
+Hence $S_k \subseteq E(W_k)$. Since $S_k \in \mathscr{S}(W_k)$ and $E(W_k) = \bigcap \mathscr{S}(W_k) \subseteq S_k$ by Theorem~\ref{thm:char}(a), we obtain $E(W_k) = S_k = \min \mathscr{S}(W_k)$.
+
+\emph{Part~\textup{(c)}.} Since $2k + 1 \in S_k$ and $\{k + 1, \dots, 2k + 1\} \subseteq M_k$, for every $j \in \{0, 1, \dots, k\}$ we have $(2k + 1) - (2k + 1 - j) = j \in (S_k - M_k) \cap W_k$. Conversely, every element of $S_k - M_k$ is at most $\max S_k - \min M_k = (2k + 1) - (k + 1) = k$, so $(S_k - M_k) \cap W_k = \{0, 1, \dots, k\}$.
+
+\emph{Part~\textup{(d)}.} Consider the subtraction game with move set $T_k := W_k \setminus \{0\}$, whose elements below $P = 3k + 2$ are precisely $1, 2, \dots, k$. We compute the smallest elements of $T_k^* = \mathcal{P}(T_k) \setminus \{0\}$ directly:
+\begin{itemize}
+\item $0 \in \mathcal{P}(T_k)$, and $1, \dots, k \in T_k \subseteq \mathcal{N}(T_k)$, so $k + 1 \in \mathcal{P}(T_k)$ (every move from $k + 1$ lands in $\{1, \dots, k\} \subseteq \mathcal{N}(T_k)$).
+\item $k + 2, \dots, 2k + 1$ all move to $k + 1$ via $\{1, \dots, k\} \subseteq T_k$, so they lie in $\mathcal{N}(T_k)$.
+\item $2k + 2 \in \mathcal{P}(T_k)$: from $2k + 2$, subtracting $1, \dots, k$ lands in $\{k + 2, \dots, 2k + 1\} \subseteq \mathcal{N}(T_k)$, and all other elements of $T_k$ are at least $P = 3k + 2 > 2k + 2$.
+\end{itemize}
+Thus $2k + 2 \in T_k^* = (W_k \setminus \{0\})^*$. However, $2k + 2 \notin M_k = P\mathbb{N}_0 + \{k + 1, \dots, 2k + 1\}$ (since $2k + 2 = P - k \in W_k - W_k$), so $(W_k \setminus \{0\})^* \not\subseteq M_k$ and hence $(W_k \setminus \{0\})^* \notin \mathscr{S}(W_k)$. In particular, $((W_k \setminus \{0\})^*)^* \neq W_k \setminus \{0\}$, so $W_k \setminus \{0\}$ is not reflexive.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Maki26}
+T.~Maki, \emph{Extremal elements of the family of subtraction sets with common $\mathcal{P}$-positions in subtraction games}, \texttt{arXiv:2612.03786}, December 2026.
+\end{thebibliography}
+
+\end{document}
