@@ -523,7 +523,7 @@ def leading (x : Two n) : Prop :=
 
 def canonical (x : Two n) := ¬ leading (exchange n x)
 
-lemma canonical_iff (x : Two n) : canonical x ↔ x.a = x.b ∨ leading x := by
+theorem canonical_iff (x : Two n) : canonical x ↔ x.a = x.b ∨ leading x := by
   constructor
   · intro h
     by_cases eq : x.a = x.b
@@ -609,7 +609,7 @@ def evenMex (n : ℕ) : First n 0 ⊕ V n 0 ≃ Unequal n ⊕ V n 1 :=
       ((shuffle (V n 1) (V n 1) (V n 0)).trans
         (Equiv.sumCongr ((Equiv.sumComm _ _).trans (separate n leading).symm) (Equiv.refl _)))
 
-lemma singles (x : Two n) :
+theorem singles (x : Two n) :
     parity x = ((x.a \ x.b).card + (x.b \ x.a).card) % 2 := by
   have a := card_sdiff_add_card_inter x.a x.b
   have b := card_sdiff_add_card_inter x.b x.a
