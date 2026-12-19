@@ -211,17 +211,28 @@
   {
     "slug": "hexagon-three-pieces",
     "name": "The three-piece hexagon defect",
-    "section": "Conjecture 6.3 and §10 (2)",
-    "question": "Which cuts minimize the three-piece area defect? Can four noncongruent pieces have defect one?",
-    "answer": "For three pieces, compare the two nearest chord lengths and their parallel pair. Four pieces never have defect one. The note gives a lower bound for four pieces and leaves the complete defect-two classification open.",
-    "kind": "Partial",
+    "section": "Conjecture 6.3 · three pieces",
+    "question": "How small can the gap between the largest and smallest areas be when a lattice hexagon is divided into three pairwise noncongruent convex polyiamonds?",
+    "answer": "For side n ≥ 4, take x = ⌊√(3n²)⌋. Compare T-cuts at lengths x and x + 1 with a pair of parallel cuts at those lengths. The least of the three defects is optimal. For sides 2 and 3 a single T-cut candidate gives 6 and 8.",
+    "kind": "Proof",
     "files": [
+      "Attain.lean",
+      "Cells.lean",
+      "Chord.lean",
+      "Costs.lean",
+      "Cuts.lean",
       "Defect.lean",
       "Four.lean",
+      "Geometry.lean",
+      "Partition.lean",
+      "Pieces.lean",
       "README.md",
+      "Sectors.lean",
+      "Three.lean",
+      "check.sh",
       "verify.py"
     ],
-    "check": "Hexagon.all_sizes proves the reduced numerical minimum for all n ≥ 2. Four.even_area excludes defect one for even n from the total area. The geometry linking partitions to Bound and the odd case of NearChord remain written arguments. This entry is excluded from the verified answers.",
+    "check": "Lean proves existence and minimality for every n ≥ 2 over all admissible partitions in the paper’s integer lattice model. It counts the cells and checks disjointness, coverage and congruence. The note explains how this model represents plane polygons. The four-piece questions have separate status below.",
     "id": "2612.12915",
     "title": "The Sophie Taeuber-Arp Problem: Partitioning Hexagons into Non-Congruent Convex Polyiamonds",
     "authors": [
@@ -231,25 +242,28 @@
     "date": "2026-12-08",
     "topics": [
       [
-        "6.3 · Which three cuts need comparison?",
-        "For n ≥ 4 set x = floor(√3 n). Compare T partitions at x and x + 1 with their parallel pair. The minimum is at most 2x + 1. At n = 2, 3 the values are 6, 8."
+        "How is the second T-cut chosen?",
+        "Subtract n from the first chord length to get m. Place the second cut at the integer nearest to m/4, breaking a tie downward. Hive.minimum_II proves this is optimal even before imposing noncongruence."
       ],
       [
         "§10 (2) · Can four pieces have defect one?",
-        "No. At even side length the sum forbids it. At odd side length a near-optimal partition would force twice a square to be one or minus one modulo five."
+        "The note gives a negative answer. Lean verifies the even-side case and the final arithmetic obstruction. The geometric reduction for odd sides is still a written argument."
       ],
       [
         "§10 (2) · Is there a four-piece lower bound?",
-        "Yes. Let e be the smallest distance of 5n² from twice a square of an integer strictly between n and 2n. The defect is at least the smaller of ⌈n/2⌉ and ⌈2e/3⌉."
+        "The written bound is the smaller of ⌈n/2⌉ and ⌈2e/3⌉, where e is the smallest distance of 5n² from twice a square with integer root strictly between n and 2n."
       ],
       [
         "§10 (2) · Is the known defect-two family exhaustive?",
-        "Unresolved here. The inequality gives a necessary condition, not a classification."
+        "Open here. The four-piece inequality gives a necessary condition for small defects."
       ]
     ],
-    "revision": "2df809840be7d79607c1ac71ec29612ccb41ca13",
-    "version": "4.37.1",
-    "source": "Defect.lean"
+    "revision": "9cad76166fc21dd4eed8307d444e496428a98bc6",
+    "version": "4.33.1",
+    "source": "Three.lean",
+    "upgraded": true,
+    "theorem": "Hive.conjecture_6_3",
+    "paperVersion": 1
   },
   {
     "slug": "f3-forest-edge-indifference",

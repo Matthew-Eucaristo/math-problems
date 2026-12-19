@@ -101,6 +101,93 @@ function details(text) {
   d.append(node("summary",text));
   return d;
 }
+function hexagonView() {
+  const panel=node("section",null,"chart tiling");
+  panel.append(node("h3","Explore the minimum"));
+  const row=node("div",null,"tiling-row");
+  const picture=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  picture.setAttribute("viewBox","0 0 360 316");
+  picture.setAttribute("role","img");
+  const controls=node("div");
+  const title=node("label");
+  title.htmlFor="side-length";
+  const range=node("input");
+  Object.assign(range,{id:"side-length",type:"range",min:"2",max:"100",value:"11"});
+  const comparison=node("div"), report=node("output"), caption=node("p");
+  controls.append(title,range,comparison,report,caption);
+  row.append(picture,controls);
+  panel.append(row);
+  function add(type,attrs) {
+    const obj=document.createElementNS(picture.namespaceURI,type);
+    for(const [key,value] of Object.entries(attrs)) obj.setAttribute(key,value);
+    picture.append(obj);
+    return obj;
+  }
+  function render() {
+    const n=range.valueAsNumber, x=Math.floor(Math.sqrt(3*n*n));
+    title.textContent="Side length  "+n;
+    comparison.replaceChildren();
+    const vertices=[[n,0],[0,n],[-n,n],[-n,0],[0,-n],[n,-n]];
+    const point=([u,v])=>[180+170*(v+u/2)/n,158-85*Math.sqrt(3)*u/n];
+    function clip(poly,axis,mark,sign) {
+      const out=[];
+      poly.forEach((p,i)=>{
+        const q=poly[(i+1)%poly.length];
+        const a=sign*(p[axis]-mark), b=sign*(q[axis]-mark);
+        if(a>=0) out.push(p);
+        if(a*b<0) out.push(p.map((z,k)=>z+(q[k]-z)*a/(a-b)));
+      });
+      return out;
+    }
+    function candidate(y,parallel) {
+      const u=2*n-y, w=Math.floor((y-n+1)/4), mark=parallel ? y+1-2*n : w;
+      const above=clip(vertices,0,u,1), rest=clip(vertices,0,u,-1);
+      const parts=[above,clip(rest,parallel?0:1,mark,1),clip(rest,parallel?0:1,mark,-1)];
+      const area=y*y-n*n, remaining=6*n*n-area;
+      const last=parallel ? (y+1)**2-n*n : (remaining-(n+u)*(y-n-4*w))/2;
+      const sizes=[area,remaining-last,last];
+      const diff=Math.max(...sizes)-Math.min(...sizes);
+      return {label:parallel?"Parallel cuts":"T-cut at length "+y,parts,sizes,diff};
+    }
+    const options=[candidate(x,false)];
+    if(n>=4) options.push(candidate(x+1,false),candidate(x,true));
+    const best=Math.min(...options.map(p=>p.diff));
+    options.forEach(({label,parts,sizes,diff})=>{
+      const choice=node("button");
+      choice.append(label,node("b","Δ "+diff));
+      choice.onclick=()=>{
+        for(const b of comparison.children) b.setAttribute("aria-pressed",String(b===choice));
+        picture.replaceChildren();
+        picture.setAttribute("aria-label",label+", piece areas "+sizes.join(", "));
+        const colors=["#93d3bc","#ffb296","#afc9ee"];
+        const transform="matrix("+[85/n,-85*Math.sqrt(3)/n,170/n,0,180,158].join(" ")+")";
+        parts.forEach((poly,i)=>add("polygon",{points:poly.join(" "),transform,fill:colors[i],
+          stroke:"#13243a","stroke-width":1.7,"vector-effect":"non-scaling-stroke"}));
+        if(n<=24) {
+          for(let i=1-n;i<n;i++) {
+            const l=Math.max(-n,-n-i), r=Math.min(n,n-i);
+            for(const ends of [[[i,l],[i,r]],[[l,i],[r,i]],[[l,-i-l],[r,-i-r]]]) {
+              const [[x1,y1],[x2,y2]]=ends.map(point);
+              add("line",{x1,y1,x2,y2,stroke:"#13243a","stroke-opacity":0.19,"stroke-width":0.7});
+            }
+          }
+        }
+        parts.forEach((poly,i)=>{
+          const [x,y]=[0,1].map(k=>poly.reduce((sum,p)=>sum+point(p)[k],0)/poly.length);
+          add("text",{x,y,"text-anchor":"middle","dominant-baseline":"central",stroke:colors[i],
+            "stroke-width":5,"paint-order":"stroke",fill:"#13243a"}).textContent=sizes[i];
+        });
+        report.textContent="Minimum defect  "+best;
+        caption.textContent=diff===best?"This cut attains the minimum. Areas count unit triangles.":"This cut is "+(diff-best)+" above the minimum.";
+      };
+      comparison.append(choice);
+    });
+    comparison.children[options.findIndex(p=>p.diff===best)].click();
+  }
+  range.oninput=render;
+  render();
+  return panel;
+}
 function leadChart() {
   const points=[];
   let states=new Map([[0,1n]]);
@@ -156,6 +243,7 @@ function showRecord(article,r) {
   const meta=node("div",r.section,"meta");
   meta.append(...label(r).children);
   article.append(meta,node("h2",r.name),node("h3","Question"),node("p",r.question,"question"),node("h3","Answer"),node("p",r.answer));
+  if (r.slug==="hexagon-three-pieces") article.append(hexagonView());
   if (r.slug==="litt-two-reversals") article.append(leadChart());
   if (r.theorem) {
     const proof=node("div",null,"proof");
