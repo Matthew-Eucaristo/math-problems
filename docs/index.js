@@ -96,7 +96,8 @@ function details(text) {
 }
 function showRecord(article,r) {
   const path="/problems/"+r.slug+"/";
-  const source=repo+"/blob/main"+path;
+  const revision=r.revision || "main";
+  const source=repo+"/blob/"+revision+path;
   const meta=node("div",r.section,"meta");
   meta.append(...label(r).children);
   article.append(meta,node("h2",r.name),node("h3","Question"),node("p",r.question,"question"),node("h3","Answer"),node("p",r.answer));
@@ -109,13 +110,18 @@ function showRecord(article,r) {
     }
   }
   const links=node("div",null,"links");
-  links.append(link("Read full note ↗",repo+"/tree/main"+path));
+  links.append(link("Read full note ↗",repo+"/tree/"+revision+path));
   for (const f of ["proof.pdf","proof.tex","PROOF.md","verify.py"])
     if (r.files.includes(f)) links.append(link(f+" ↗",source+f));
   article.append(links,node("h3","Verification"));
   article.append(node("p",r.check || (lean(r).length ?
     "Lean files are archived here. They have not been rechecked for this edition. The full note distinguishes formal results from computational evidence." :
     "No Lean verification is recorded for this note. See the full argument for assumptions, checks and remaining questions.")));
+  if (r.revision) {
+    const record=node("p",null,"number");
+    record.append(link("Checked revision "+revision.slice(0,7)+" ↗",repo+"/commit/"+revision));
+    article.append(record);
+  }
   for (const file of lean(r)) {
     const d=details(file);
     d.append(link("Open on GitHub ↗",source+file));
@@ -124,7 +130,7 @@ function showRecord(article,r) {
       const pre=node("pre","Loading source…");
       d.append(pre);
       try {
-        const res=await fetch("https://raw.githubusercontent.com/Matthew-Eucaristo/math-problems/main"+path+file);
+        const res=await fetch("https://raw.githubusercontent.com/Matthew-Eucaristo/math-problems/"+revision+path+file);
         if(!res.ok) throw new Error(res.status);
         pre.textContent=await res.text();
       } catch (err) { pre.textContent="Source unavailable here. Open on GitHub. ("+err.message+")"; }

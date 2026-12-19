@@ -105,7 +105,8 @@
         "§10 (2) · Is the known defect-two family exhaustive?",
         "Unresolved here. The inequality gives a necessary condition, not a classification."
       ]
-    ]
+    ],
+    "revision": "c50e2eddae0b2585545ee1ac069430548539d267"
   },
   {
     "slug": "f3-forest-edge-indifference",
@@ -186,7 +187,8 @@
       "Edita Máčajová"
     ],
     "abstract": "A $2$-quasi-bisection of a graph is a vertex $2$-colouring in which the colour classes differ in size by at most two and every monochromatic component has at most two vertices. We prove that every subcubic graph admits a $2$-quasi-bisection, thereby establishing a conjecture of Ban and Linial for cubic graphs.",
-    "date": "2026-12-06"
+    "date": "2026-12-06",
+    "revision": "6157947fedee0ac16f77093566e05145d7786dec"
   },
   {
     "slug": "picf-nondegenerate",
@@ -441,7 +443,8 @@
         "§6 (3) · What about other host classes?",
         "The classification for other classes, including 123-avoiders, is not settled here."
       ]
-    ]
+    ],
+    "revision": "c50e2eddae0b2585545ee1ac069430548539d267"
   },
   {
     "slug": "dow-pattern-recurrence-index-two",
@@ -509,7 +512,8 @@
         "10.5 · Is bounded multiset pointing sufficient?",
         "Yes. With k inserted smallest letters, compress the allowed prefix counts. The number of roots is the smaller of k and m + ℓ − 1."
       ]
-    ]
+    ],
+    "revision": "97cfe7fa7bfa647b594996f5348e604f79ad4946"
   },
   {
     "slug": "universal-efx-draft-classification",
