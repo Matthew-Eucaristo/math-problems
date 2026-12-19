@@ -543,6 +543,100 @@ function symmetryView() {
   reset();
   return panel;
 }
+function markedPartitions(n) {
+  const entries=[];
+  function collect(left,parts) {
+    if (left===0) {
+      let missing=1;
+      while (parts.includes(missing)) missing++;
+      entries.push({parts,missing,pairs:[]});
+    }
+    for (let i=parts.at(-1)??1;i<=left;i++) collect(left-i,[...parts,i]);
+  }
+  collect(n,[]);
+  function staircase(parts,d) {
+    const rest=parts.slice();
+    for (let i=1;i<=d;i++) rest.splice(rest.indexOf(i),1);
+    const pad=n+d+1-rest.length;
+    const beads=new Set(Array.from({length:n+d+1},(_,j)=>j+(j<pad?0:rest[j-pad])));
+    const a=[...beads].filter(x=>x>n).map(x=>x-n), b=[];
+    for (let j=1;j<=n;j++) if (!beads.has(n-j)) b.push(j);
+    return [a,b];
+  }
+  const key=([a,b])=>a.join(",")+"|"+b.join(",");
+  let previous=new Map();
+  for (let d=n;d>=0;d--) {
+    const current=new Map();
+    for (const entry of entries) {
+      if (entry.missing<=d || (entry.missing-d)%2===0) continue;
+      let pair=staircase(entry.parts,d);
+      while (pair[0].length-pair[1].length>d) pair=staircase(previous.get(key(pair)),d);
+      current.set(key(pair),entry.parts);
+      entry.pairs[d]=pair;
+    }
+    previous=current;
+  }
+  return entries;
+}
+function mexView() {
+  const panel=node("section",null,"chart mex"), tools=node("div",null,"pickers");
+  const size=picker(tools,"Sum n",Array.from({length:15},(_,i)=>i),6);
+  const part=picker(tools,"Partition",[],0);
+  const help=node("p"), marks=node("div",null,"cells"), result=node("div",null,"witness");
+  marks.setAttribute("role","group");
+  marks.setAttribute("aria-label","Choose a mark j");
+  result.setAttribute("aria-live","polite");
+  panel.append(node("h3","Turn a marked partition into two colors"),tools,help,marks,result);
+  function choose({missing,pairs}) {
+    help.textContent="The first missing positive part is "+missing+". "+
+      (missing===1?"Only mark 0 is possible.":"Choose a mark j to change the length difference.");
+    function render(j) {
+      for (const button of marks.children) button.setAttribute("aria-pressed",String(Number(button.textContent)===j));
+      const gap=2*j+1-missing, pair=pairs[Math.abs(gap)];
+      const [a,b]=gap<0?[pair[1],pair[0]]:pair;
+      result.replaceChildren();
+      for (const [title,parts] of [["A",a],["B",b]]) {
+        const row=node("div",null,"cells color-"+title);
+        row.append(node("b",title));
+        if (!parts.length) row.append(node("em","Empty"));
+        for (const x of parts) row.append(node("span",x));
+        result.append(row);
+      }
+      const singles=[...a,...b].filter(x=>a.includes(x)!==b.includes(x));
+      const first=Math.min(...singles);
+      result.append(node("output","|A| − |B| = "+a.length+" − "+b.length+" = "+gap),
+        node("p",singles.length===0?"Equal colors give a diagonal pair with no signed correction.":
+          "The smallest unpaired part is "+first+". "+(a.includes(first)?"Keep this order":"Swap A and B")+
+          " to count the pair once. Its sign is "+(singles.length%2?"−1":"+1")+
+          " because "+singles.length+(singles.length===1?" size appears":" sizes appear")+" in just one color."));
+    }
+    marks.replaceChildren();
+    for (let j=0;j<missing;j++) {
+      const mark=node("button",j);
+      mark.type="button";
+      mark.onclick=()=>render(j);
+      marks.append(mark);
+    }
+    render(0);
+  }
+  function reset() {
+    const n=Number(size.value), entries=markedPartitions(n);
+    part.replaceChildren();
+    for (const {parts} of entries) {
+      const label=[...new Set(parts)].map(x=>{
+        const count=parts.filter(y=>x===y).length;
+        return count>2?count+" × "+x:Array(count).fill(x).join(" + ");
+      });
+      part.append(node("option",label.join(" + ")||"Empty"));
+    }
+    part.selectedIndex=n===6?entries.findIndex(e=>e.parts.join()==="1,1,2,2"):0;
+    part.onchange=()=>choose(entries[part.selectedIndex]);
+    choose(entries[part.selectedIndex]);
+  }
+  size.onchange=reset;
+  reset();
+  return panel;
+}
 function showRecord(article,r) {
   const path="/problems/"+r.slug+"/";
   const revision=r.revision || "main";
@@ -555,6 +649,7 @@ function showRecord(article,r) {
   if (r.slug==="two-degree-reversal") article.append(reversalView());
   if (r.slug==="cry-index") article.append(cryView());
   if (r.slug==="almost-symmetric-symmetrization-image") article.append(symmetryView());
+  if (r.slug==="mex-color-bijection") article.append(mexView());
   if (r.theorem) {
     const proof=node("div",null,"proof");
     proof.append(node("h3","Final theorem · Lean "+r.version),
