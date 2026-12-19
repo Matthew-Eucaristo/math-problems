@@ -190,7 +190,7 @@ theorem small (n : Nat) (hn : n = 2 ∨ n = 3) :
     Bound n (formula n) ∧ ∀ d, Bound n d → formula n ≤ d := by
   constructor
   · unfold formula
-    rw [ite_eq_left (by omega)]
+    rw [if_pos (by omega)]
     exact Bound.tee _ (Nat.le_refl _)
   · intro d hd
     have a : formula 2 = 6 := by decide +kernel
@@ -224,7 +224,7 @@ theorem all_sizes (n : Nat) (hn : 2 ≤ n) :
   · exact small n (by omega)
   have b := brackets n (by omega)
   unfold formula
-  rw [ite_eq_right h]
+  rw [if_neg h]
   exact exact_minimum n _ (by omega) b.2.2.1 b.2.2.2 b.1 b.2.1
 
 #print axioms all_sizes

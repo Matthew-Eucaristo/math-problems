@@ -12,19 +12,39 @@ $$
 
 Here $II(y)=\max(g,(3|y^2-3n^2|+g)/2)$ with $g=(3n-y)\operatorname{dist}(y-n,4\mathbb Z)$. At $n=2,3$ only $II(x)$ is needed, giving 6 and 8.
 
-**Attainment.** Proposition 5.3 constructs the two parallel chords. For either eligible $n<y<2n$, use the T-cut in Lemma 6.4 with $m=y-n$, $\alpha=n-m$ and $w=\lfloor(m+1)/4\rfloor$. This rounds $m/4$ to a nearest integer, breaking ties down, with $0\le w<m$. The lemma gives exactly $II(y)$ before checking congruence.
+## Three pieces in Lean
 
-In cube coordinates the first piece is the trapezoid above $z_2=\alpha$, with parallel sides $n,y$. Below it cut on $z_1=w$. For $w>0$ the boundary lists of the two pentagons, obtained by following the lines in Proposition 6.1 with this new cut, have lengths
+The statement in §6 asks for the least possible defect, including the cases where the optimal second cut could conceivably give congruent pieces. Theorem `Hive.conjecture_6_3` is an `IsLeast` statement. It quantifies over all admissible triples and proves both existence and minimality. Here is the discrete proof.
+
+### Representing the pieces
+
+Use the paper's cube coordinates $x+y+z=0$. The three floors of the coordinates of an interior point of a unit triangle sum to $-1$ or $-2$. Each such triple indexes exactly one triangle. A lattice polygon whose sides follow the three line directions is convex precisely when it is the intersection of its supporting half-planes. Thus the six coordinate bounds in `Box` represent the convex polyiamonds of §§2.1 and 4.1. The lower bounds $l_i$ and upper bounds $h_i$ are integers, with $l_i<h_i$. Tightness requires $h_i+l_j+l_k\le0$ and $l_i+h_j+h_k\ge0$ for each coordinate. These inequalities say that all six values are attained. A cell belongs to a piece when its floors lie in the three half-open intervals $[l_i,h_i)$. A tiling requires disjoint cell sets covering the whole hexagon.
+
+The geometric interpretation uses the usual correspondence between lattice polygons and their cells. As in §2.1, a plane isometry between two such polygons maps corners and edge directions to corners and edge directions. In cube coordinates this means an axis permutation, an optional simultaneous sign change and a lattice translation. Lean uses these discrete transformations directly. It does not develop the ambient Euclidean plane.
+
+Write $L=-\sum l_i$, $H=\sum h_i$ and $w_i=h_i-l_i$. The region with only lower bounds is a triangle of area $L^2$. The three upper bounds remove disjoint corner triangles of areas $(L-w_i)^2$. Subtracting gives $2LH-\sum w_i^2$. The proof counts the cells of the first triangle by putting the two orientations in bijection with complementary halves of an $L$ by $L$ square. Lean also proves that congruence is equivalent to having the same unordered widths and the same unordered pair $\{L,H\}$.
+
+### Why the short list suffices
+
+Suppose a tiling beat the formula. Its defect would be below $4n$. For any three areas with mean $2n^2$, an absolute deviation $M$ forces defect at least $3M/2$.
+
+Two disjoint pieces must have disjoint coordinate intervals on at least one axis. Otherwise the coordinatewise intersection has room for a cell. For instance, at least two of its lower bounds come from one piece. Tightness for that piece and overlap on the remaining axis force the sum of the three lower bounds to be negative. The same argument makes the upper sum positive. The lemma `fill_ranges` constructs the cell.
+
+Choose one separating cut for each pair, oriented cyclically from the second piece toward the first. No cell can be on the positive side of all three, or on the negative side of all three. If no piece occupies a whole side of any cut, all six other sign patterns occur. Indeed, each oriented side must contain some cell outside the piece assigned to it, and the other two cuts then have forced signs.
+
+All six patterns force the three cuts onto different axes. After permuting axes and possibly reversing all signs, they must be $x\ge u$, $y\ge v$, $z\ge w$. A mixed orientation would give a cell strictly larger in all three coordinates than another cell, impossible for sums $-1,-2$. The absence of the two constant sign patterns forces $u+v+w=0$. The pieces are then three sectors, for example $x\ge u$, $z<w$. If two thresholds have opposite strict signs, a sector has area at most $2(n-1)^2$ or at least $2n^2+4n$ by inclusion. Either contradicts the defect bound. At zero thresholds the sectors are congruent.
+
+A whole cut side therefore occurs. A cap containing at least half the hexagon has area at least $3n^2$. For the remaining caps, a chord of length $y$ cuts off $y^2-n^2$ cells. Except at the two neighboring lengths in the formula the absolute deviation is at least $2x$. If there are two full caps, equal lengths would give congruent pieces. The only surviving pair has deviations $-a,b,a-b$. Two parallel cuts on opposite sides realize it.
+
+### The second cut
+
+With a short cap $x_1\ge u$, take $m=n-u$, $y=n+m$ and cut the rest at $x_2=w$. For $0\le w<m$ the signed difference of the other two areas is $(n+u)(m-4w)$. Negative $w$ only increases the difference from its value at zero. Thus $w=\lfloor(m+1)/4\rfloor$ minimizes the absolute difference and gives $II(y)$. At this cut the three width triples are
 
 $$
-(n-w,n,\alpha,m-w,n+\alpha),\qquad(n+\alpha,w,n,\alpha,n+w).
+(m,y,y),\qquad(n+u,n-w,2n-w),\qquad(n+u,n+w,n+u+w).
 $$
 
-One has only one side longer than $n$ and the other has two. For $w=0$ the first remains a pentagon. The second becomes a trapezoid with parallel sides $\alpha,n+\alpha$ and cannot match the first chord piece since $\alpha<n$. Thus ignoring congruence in this minimization was harmless.
-
-**Upper bound.** For $n\ge4$, $3n\le2x$ and $x+1<2n$ by squaring (for the first inequality use $\lceil3n/2\rceil^2\le3n^2$). Both T candidates have $g\le2x$. If $3\min(a,b)\le S$, the T candidate at the smaller error costs at most $S$. Otherwise $2a-b$ and $2b-a$ are both at most $S$, so use the two parallel chords.
-
-**Exclusion.** Three deviations sum to zero, hence a single absolute deviation $M$ costs at least $3M/2$. Theorem 1 and Proposition 4.6 exclude admissible Y-partitions at defect at most $S$. A chord piece of at least $n$ strips has absolute deviation at least $n^2$ by Lemma 2.2, also too large. A shorter one has deviation $y^2-3n^2$. Outside the two neighboring lengths its absolute value is at least $2x$ by comparison with $(x-1)^2,(x+2)^2$. Thus every optimal T-partition costs at least the corresponding $II$. With two full chords the two outer caps cannot have the same length because that would make them congruent. Their deviations must therefore be $-a,b$, and the remaining deviation is $a-b$. This gives the third candidate. At $n=2,3$ the same exclusions apply against 6 and 8 respectively (no admissible Y at 2 by Lemma 4.5). At 2 the large-cap lower bound is exactly 6, hence cannot improve the result. Only one short length survives at each size and its T-cut attains the claimed minimum.
+They are pairwise distinct up to permutation, even at $w=0$. Theorem `Hive.minimum_II` proves the minimum over transverse cuts without imposing noncongruence. Theorem `Hive.attained` constructs an admissible tiling for the winning candidate, including sides two and three.
 
 ## Four pieces, §10 item (2)
 
@@ -45,6 +65,8 @@ To prove the bound suppose $d<n/2$. Each area is within $3d/4$ of $3n^2/2$, henc
 
 Thus some area is $y^2-n^2$, proving $2e\le3d$. This leaves the full classification of defect two unresolved. Questions 10.1–10.3 on arbitrary numbers of pieces also remain outside these results.
 
-## Verification scope
+## Reproduce
 
-Run `lean -DwarningAsError=true Defect.lean`, `lean -DwarningAsError=true Four.lean` and `python3 verify.py`. Lean 4.37.1 proves the minimum over the reduced possibilities (`Bound`) for every $n\ge2$ in `Hexagon.all_sizes`. This includes the two small cases and the strict square-root brackets. For four ordered areas, `Four.even_area` excludes defect one directly from the total for even side lengths. `Four.exclude_one` still requires the geometric implication `NearChord` for odd side lengths. The geometric reduction, realizability, congruence arguments and the source paper's lemmas are **not** formalized. The independent script compares against all short chord pairs and all second cut positions, checks the pinwheel separation numerically, and uses no floating point.
+From the repository root, run `problems/hexagon-three-pieces/check.sh`. It uses the existing Lean 4.33.1 Mathlib environment in `problems/f3-forest-edge-indifference`. The modules compile with warnings as errors. The final statement for three pieces is `Hive.conjecture_6_3` in `Three.lean`. There is no assumed structural lemma about tilings. For four pieces, `Four.even_area` uses the area sum and `Four.exclude_one` still requires `NearChord` for odd side lengths. The four-piece geometric argument above is separate from the three-piece theorem.
+
+The independent Python check compares the formula to the cut minima through side 100 and tests the pinwheel inequality through side 20. For sides two through six it enumerates triples of actual cell sets with areas close enough to tie or improve the candidate. Congruence is tested directly on triangle centers under all twelve symmetries and translations. The respective minimum defects are 6, 8, 5, 9 and 12.
