@@ -57,7 +57,8 @@ const clean = text => text.normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase()
 function label(r) {
   const tags = node("div",null,"tags");
   tags.append(node("span",r.kind,"tag "+r.kind));
-  if (r.check) tags.append(node("span",r.slug==="black-spectrum-counterexample"?"✓ Lean checked":"✓ Lean lemmas","tag Checked"));
+  if (r.theorem) tags.append(node("span","✓ Lean verified","tag Verified"));
+  else if (r.check) tags.append(node("span","Lean lemmas","tag Checked"));
   else if (lean(r).length) tags.append(node("span","Lean files","tag"));
   return tags;
 }
@@ -67,9 +68,11 @@ function update() {
     v ? url.searchParams.set(k,v) : url.searchParams.delete(k);
   history.replaceState(history.state,"",url);
   options.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.filter===filter)));
+  el("#scope").hidden=filter!=="Verified";
   const words = clean(search.value).split(" ");
   const selected = records.filter(r=>
-    (filter==="All" || filter===r.kind || (filter==="Lean" && lean(r).length) || (filter==="Checked" && r.check)) &&
+    (filter==="All" || filter===r.kind || (filter==="Verified" && r.theorem) ||
+      (filter==="Lean" && lean(r).length) || (filter==="Checked" && r.check)) &&
     words.every(w=>r.text.includes(w)));
   if(sort.value==="alpha") selected.sort((a,b)=>a.name.localeCompare(b.name));
   if(sort.value==="asc") selected.reverse();
@@ -82,6 +85,7 @@ function update() {
     const info=node("div",r.id,"number");
     info.append(node("span",displayDate(r.date)));
     const title=node("div",r.name,"name");
+    if (r.theorem) title.append(node("span",r.section,"target"));
     title.append(node("span",r.authors.join(", "),"byline"));
     a.append(info,title,label(r),node("span","↗","arrow"));
     return a;
@@ -101,6 +105,12 @@ function showRecord(article,r) {
   const meta=node("div",r.section,"meta");
   meta.append(...label(r).children);
   article.append(meta,node("h2",r.name),node("h3","Question"),node("p",r.question,"question"),node("h3","Answer"),node("p",r.answer));
+  if (r.theorem) {
+    const proof=node("div",null,"proof");
+    proof.append(node("h3","Final theorem · Lean "+r.version),
+      node("code",r.theorem),node("p",r.check),link("Read "+r.source+" ↗",source+r.source));
+    article.append(proof);
+  }
   if (r.topics) {
     article.append(node("h3","By question"));
     for(const [title,answer] of r.topics) {
@@ -113,16 +123,16 @@ function showRecord(article,r) {
   links.append(link("Read full note ↗",repo+"/tree/"+revision+path));
   for (const f of ["proof.pdf","proof.tex","PROOF.md","verify.py"])
     if (r.files.includes(f)) links.append(link(f+" ↗",source+f));
-  article.append(links,node("h3","Verification"));
-  article.append(node("p",r.check || (lean(r).length ?
+  article.append(links,node("h3",r.theorem?"Lean source":"Verification"));
+  if (!r.theorem) article.append(node("p",r.check || (lean(r).length ?
     "Lean files are archived here. They have not been rechecked for this edition. The full note distinguishes formal results from computational evidence." :
     "No Lean verification is recorded for this note. See the full argument for assumptions, checks and remaining questions.")));
   if (r.revision) {
     const record=node("p",null,"number");
-    record.append(link("Checked revision "+revision.slice(0,7)+" ↗",repo+"/commit/"+revision));
+    record.append("Lean "+r.version+" · ",link("Checked revision "+revision.slice(0,7)+" ↗",repo+"/commit/"+revision));
     article.append(record);
   }
-  for (const file of lean(r)) {
+  for (const file of lean(r).sort((a,b)=>Number(b===r.source)-Number(a===r.source))) {
     const d=details(file);
     d.append(link("Open on GitHub ↗",source+file));
     d.addEventListener("toggle",async()=>{
@@ -160,7 +170,8 @@ function route() {
       node("p","I’m Matthew Eucaristo. I collect my work on questions in mathematics here, alongside formalizations of existing results. The names under each note identify the source paper’s authors. Dates refer to the first arXiv submission."),
       node("h3","Reading the labels"),
       node("p","Proof and counterexample describe the argument in the linked note. Partial means that some of the source question remains. Conditional marks a result that relies on specified assumptions. Formalization revisits a known theorem."),
-      node("p","Lean checked and Lean lemmas apply only to the statements named in the verification section, checked with Lean 4.37.1. Lean files alone indicates available source. A kernel check cannot establish priority or that a formal statement perfectly captures a paper’s question. This archive makes no claim of peer review."),
+      node("p","Lean verified identifies one complete answer per paper. Each entry names the target, final theorem, Lean version and source revision. The audit allows only the standard axioms of propositional extensionality, classical choice and quotient soundness. Related claims in the same note may have a different scope."),
+      node("p","Lean lemmas marks intermediate results. All Lean checks includes both categories. Lean files indicates that source is available. Kernel verification applies to the formal statement. It does not establish priority, peer review or the correspondence with a paper’s wording."),
       node("p","Search includes the authors, title, abstract, DOI, arXiv ID, date, question, answer and file names. The DOI is the preprint DOI."),
       link("arXiv descriptive metadata · CC0 ↗","https://info.arxiv.org/help/api/tou.html"));
   } else article.append(node("h2","Note not found"),node("p","Return to the index to search all notes."));
@@ -199,6 +210,7 @@ window.addEventListener("hashchange",route);
 el("form").onsubmit=e=>e.preventDefault();
 function setup(data) {
   records=data;
+  el("#verified-count").textContent=records.filter(r=>r.theorem).length;
   for(const r of data) r.text=clean([...Object.values(r),doi(r)].join(" "));
   search.oninput=sort.onchange=update;
   options.forEach(b=>b.onclick=()=>{filter=b.dataset.filter;update();});

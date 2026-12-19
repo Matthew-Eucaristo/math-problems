@@ -30,6 +30,9 @@ input{padding:0;flex:1;min-width:0;font-size:18px;border:none;background:none;ou
 input::placeholder{color:#69727c}
 kbd{border:1px solid var(--line);color:var(--muted);border-radius:5px;padding:3px 9px;background:var(--paper)}
 .tools{margin:27px 0 36px;flex-wrap:wrap}
+#scope{max-width:690px;font-size:15px;line-height:1.55;margin:-12px 0 26px;color:var(--muted)}
+#verified-count{display:inline-block;border-radius:5px;padding:0 5px;font:12px/1.5 var(--mono);margin-left:3px}
+#verified-count:empty{display:none}
 #filters{display:flex;flex-wrap:wrap;gap:7px}
 #filters button,select{border:1px solid #d6d8d7;padding:8px 15px;border-radius:24px;font-size:14px;font-weight:500}
 #filters button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:white}
@@ -46,7 +49,8 @@ select{border:none;border-radius:0;padding-right:0}
 .tag{font-size:12px;font-weight:550;white-space:nowrap;background:#e8edf2;color:#30496b;padding:4px 9px;border-radius:5px}
 .Counterexample{color:#983924;background:#fbe7df}
 .Partial,.Conditional{background:#f4ebd7;color:#805212}
-.Checked{background:#d9efe7;color:#116247}
+.Verified,#verified-count{background:#d9efe7;color:#116247}
+.target{display:block;margin-top:9px;font:12px/1.35 var(--mono);color:#116247;letter-spacing:0}
 .arrow{font-size:21px;text-align:right;transition:transform .2s}
 footer{padding:45px 0;color:var(--muted);font-size:13px;flex-wrap:wrap}
 dialog{color:inherit;background:var(--paper);border:0;padding:0;width:min(810px,95vw);max-height:91dvh;border-radius:14px;overscroll-behavior:contain}
@@ -59,6 +63,11 @@ h2{font-size:clamp(32px,4.2vw,49px);letter-spacing:-.042em;margin:20px 0 14px}
 h3{margin:26px 0 8px;color:var(--red);font-weight:650}
 article p{margin:6px 0 14px}
 .question{font:23px/1.36 Georgia,serif}
+.proof{padding:18px 20px;margin-top:22px;background:#e8f3ee;border-left:3px solid #218263;border-radius:0 8px 8px 0}
+.proof h3{color:#125d45;margin:0 0 6px}
+.proof code{font:600 15px/1.5 var(--mono)}
+.proof p{margin:8px 0;font-size:15px}
+.proof a{font-size:14px;text-decoration:underline;text-underline-offset:3px}
 .links{justify-content:flex-start;flex-wrap:wrap;margin-top:18px;gap:9px}
 .links a{padding:9px 15px;border:1px solid var(--line);border-radius:7px;font-size:14px}
 .links a:first-child{background:var(--navy);color:white}
@@ -80,6 +89,7 @@ nav{height:62px}.brand{font-size:14px;gap:6px}.brand img{width:24px}nav div{gap:
 h1{font-size:clamp(49px,13vw,68px);margin:10px 0 14px}#diagram{position:absolute;width:45%;right:-4vw;top:18px;z-index:-1;opacity:.57;overflow:hidden}#diagram svg{width:127%}
 form{height:58px;margin-top:-29px;padding:0 14px;gap:10px}form svg{width:18px}input{font-size:16px}
 .tools{margin:21px 0 14px}#filters button,select{font-size:13px;padding:7px 11px}select{padding-left:0}
+#scope{margin:0 0 16px;font-size:14px}
 .entry{grid-template-columns:1fr auto;gap:12px;padding:21px 0}.number{grid-column:1/-1;display:flex;gap:10px;align-items:center}.number span{font-size:12px;margin:0}.tags{grid-column:1;flex-direction:row;flex-wrap:wrap}.arrow{display:block;grid-column:2;grid-row:2}.byline{font-size:13px}.tag{font-size:11px}
 dialog{width:100vw;max-width:100vw;max-height:100dvh;border-radius:0}article{padding-top:22px}.meta{gap:8px}.question{font-size:21px}
 }

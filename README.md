@@ -18,7 +18,7 @@ problems/
     lean/ or wvc/   # formal artifacts, when present
 ```
 
-[Search the Proof Index](https://matthew-eucaristo.github.io/math-problems/) by DOI, arXiv ID, question or author. Verification labels apply to the specified statements only.
+[Search the Proof Index](https://matthew-eucaristo.github.io/math-problems/) by DOI, arXiv ID, question or author. [Browse the ten verified answers](https://matthew-eucaristo.github.io/math-problems/?filter=Verified). Each record identifies one question, the theorem checked by Lean and its source revision. Other results in the same notes have their own verification scope.
 
 ## Index
 

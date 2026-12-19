@@ -28,9 +28,17 @@
 <kbd>/</kbd>
 </form>
 <div class="tools">
-<div id="filters"><button data-filter="All" aria-pressed="true">All notes</button><button data-filter="Counterexample">Counterexamples</button><button data-filter="Partial">Partial results</button><button data-filter="Lean">Lean files</button><button data-filter="Checked">Lean checks</button></div>
+<div id="filters">
+<button data-filter="All" aria-pressed="true">All notes</button>
+<button data-filter="Verified">Lean verified <span id="verified-count"></span></button>
+<button data-filter="Counterexample">Counterexamples</button>
+<button data-filter="Partial">Partial results</button>
+<button data-filter="Lean">Lean files</button>
+<button data-filter="Checked">All Lean checks</button>
+</div>
 <select id="sort" aria-label="Sort papers"><option value="desc">Newest papers</option><option value="asc">Oldest papers</option><option value="alpha">Note A–Z</option></select>
 </div>
+<p id="scope" hidden>Each entry answers the question shown in full. Open a result to see the final theorem, the exact source revision and any related questions still open.</p>
 <div class="bar"><strong id="count" role="status">Loading archive…</strong><button id="clear" hidden>Reset filters ×</button></div>
 <div id="results"></div>
 <noscript>Enable JavaScript to search or use the <a href="https://github.com/Matthew-Eucaristo/math-problems">repository index</a>.</noscript>

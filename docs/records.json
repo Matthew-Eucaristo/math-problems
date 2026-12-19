@@ -40,9 +40,9 @@
   {
     "slug": "vincular-13-24-24-13",
     "name": "Vincular patterns 13-24 and 24-13",
-    "section": "§6.2, part 2",
+    "section": "Conjecture 6.1 (2)",
     "question": "Do the two vincular patterns have equally many avoiding permutations at every length?",
-    "answer": "Yes. A correspondence on increasing runs gives the equality for all n including zero. No priority claim is made.",
+    "answer": "Yes, including the empty permutation. Decompose each permutation into increasing runs, then use the signed sums over possible cuts. Reversal matches the sums for the two avoidance classes.",
     "kind": "Proof",
     "files": [
       "PROOF.md",
@@ -54,10 +54,13 @@
       "lean/Vincular/Runs.lean",
       "lean/Vincular/Spec.lean",
       "lean/Vincular/Splits.lean",
+      "lean/lake-manifest.json",
+      "lean/lakefile.toml",
+      "lean/lean-toolchain",
       "test_verify.py",
       "verify.py"
     ],
-    "check": null,
+    "check": "The specification identifies both adjacency patterns and the permutation universe. The final theorem proves equality of the two counts for every n. The remaining parts of Conjecture 6.1 are separate.",
     "id": "2612.16039",
     "title": "23-1-4 avoiding permutations and the powered Catalan numbers",
     "authors": [
@@ -65,7 +68,11 @@
       "Nathan Britt"
     ],
     "abstract": "It has been conjectured by several authors over the last decade that permutations avoiding the vincular pattern 23-1-4 are counted by the powered Catalan numbers (OEIS A113227). We prove this fact by means of a bijection with a class of labelled ordered trees which were defined by Callan in 2010. In doing so we also establish that a 5-tuple of statistics on 23-1-4 avoiding permutations has the same distribution as a set of statistics on Callan's labelled trees, and another set of statistics on inversion sequences avoiding the pattern 110. This partially settles a conjecture by Lin and Fu from 2021.",
-    "date": "2026-12-10"
+    "date": "2026-12-10",
+    "theorem": "Vincular.card_avoids1324_eq_card_avoids2413",
+    "revision": "6157947fedee0ac16f77093566e05145d7786dec",
+    "version": "4.33.1",
+    "source": "lean/Vincular/Main.lean"
   },
   {
     "slug": "hexagon-three-pieces",
@@ -73,14 +80,14 @@
     "section": "Conjecture 6.3 and §10 (2)",
     "question": "Which cuts minimize the three-piece area defect? Can four noncongruent pieces have defect one?",
     "answer": "For three pieces, compare the two nearest chord lengths and their parallel pair. Four pieces never have defect one. The note gives a lower bound for four pieces and leaves the complete defect-two classification open.",
-    "kind": "Proof",
+    "kind": "Partial",
     "files": [
       "Defect.lean",
       "Four.lean",
       "README.md",
       "verify.py"
     ],
-    "check": "Lean 4.37.1 checked Hexagon.exact_minimum, the arithmetic cut bounds, Four.four_bound and Four.no_one. Geometry and the reduction to these inequalities are written proofs, not formalized.",
+    "check": "Hexagon.all_sizes proves the reduced numerical minimum for all n ≥ 2. Four.even_area excludes defect one for even n from the total area. The geometry linking partitions to Bound and the odd case of NearChord remain written arguments. This entry is excluded from the verified answers.",
     "id": "2612.12915",
     "title": "The Sophie Taeuber-Arp Problem: Partitioning Hexagons into Non-Congruent Convex Polyiamonds",
     "authors": [
@@ -106,24 +113,29 @@
         "Unresolved here. The inequality gives a necessary condition, not a classification."
       ]
     ],
-    "revision": "c50e2eddae0b2585545ee1ac069430548539d267"
+    "revision": "2df809840be7d79607c1ac71ec29612ccb41ca13",
+    "version": "4.37.1",
+    "source": "Defect.lean"
   },
   {
     "slug": "f3-forest-edge-indifference",
     "name": "Edge indifference of forests over F₃",
     "section": "Question 1",
     "question": "Can changing nonzero edge weights over F₃ affect pressing behavior on forests?",
-    "answer": "Every finite forest is edge indifferent. Diagonal sign changes eliminate the differences between the edge weights.",
+    "answer": "No. Choose signs recursively along each tree so that switching by those signs carries one edge weighting to the other. The switch commutes with pressing. Both weightings therefore have exactly the same successful sequences.",
     "kind": "Proof",
     "files": [
       "F3ForestEdgeIndifference.lean",
       "F3ForestEdgeIndifference/Basic.lean",
       "PROOF.md",
       "README.md",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "lean-toolchain",
       "test_verify.py",
       "verify.py"
     ],
-    "check": null,
+    "check": "The quantified statement ranges over all finite forests, both symmetric weight matrices on that support with identical diagonals, and every vertex sequence.",
     "id": "2612.12450",
     "title": "Algebraic Positive Definiteness and Pressing Sequences",
     "authors": [
@@ -132,13 +144,17 @@
       "Hays Whitlatch"
     ],
     "abstract": "We generalize the pressing operation on bicolored graphs over $\\mathbb{F}_2$ to graphs whose vertex and edge colors are drawn from an arbitrary field $\\mathbb{F}$ and ask: Which field-colored graphs possess successful pressing sequences, and how much do they depend on the assigned colors? This framework allows a purely algebraic way of studying positive definiteness, since we show that the adjacency matrices of these ``$\\mathbb{F}$-graphs'' can be characterized via Cholesky factorization, $LDL$ decomposition, and Sylvester's criterion. We introduce a family of universal graphs from which all successfully pressable $\\mathbb{F}_q$-graphs can be constructed and enumerate colorings that admit a prescribed successful pressing sequence, subject to restrictions on the permitted edge colors. We then introduce the notion of \\emph{edge indifference} to describe when the set of successful pressing sequences is independent of the nonzero edge colors. While every simple graph is edge indifferent over $\\mathbb{F}_2$, no nonempty simple graph is edge indifferent over $\\mathbb{F}_q$ for $q>3$. Over $\\mathbb{F}_3$, we show that paths and stars are edge indifferent, whereas graphs containing cycles are not. We also establish a sufficient condition for individual successful pressing sequences to be edge indifferent over $\\mathbb{F}_3$.",
-    "date": "2026-12-08"
+    "date": "2026-12-08",
+    "theorem": "EdgeIndifference.forest_edge_indifferent_F3",
+    "revision": "6157947fedee0ac16f77093566e05145d7786dec",
+    "version": "4.33.1",
+    "source": "F3ForestEdgeIndifference/Basic.lean"
   },
   {
     "slug": "chung-conj-odd-counterexample",
     "name": "A binomial gcd counterexample",
     "section": "Conjecture 5.2",
-    "question": "Does the proposed gcd formula hold for every admissible odd integer?",
+    "question": "For every odd n > 2 that is not a prime power, is gcd B₁(n) equal to n times the prime p in the largest prime power at most n?",
     "answer": "No. At n = 4,782,975 the gcd is divisible by 9, while the proposed product of n and 4,782,971 is not.",
     "kind": "Counterexample",
     "files": [
@@ -147,38 +163,48 @@
       "lean/ConjOdd.lean",
       "lean/ConjOdd/Counterexample.lean",
       "lean/ConjOdd/Soule.lean",
+      "lean/lake-manifest.json",
+      "lean/lakefile.toml",
+      "lean/lean-toolchain",
       "proof.pdf",
       "proof.tex",
       "scan.py",
       "test_verify.py",
       "verify.py"
     ],
-    "check": null,
+    "check": "The calculation includes the original Soulé threshold at the witness. The proof establishes the divisibility obstruction. It makes no assertion about the smallest counterexample.",
     "id": "2612.11603",
     "title": "On the greatest common divisor of central binomial coefficients with coprime lower and upper indices",
     "authors": [
       "Chan-Liang Chung"
     ],
     "abstract": "This paper studies the greatest common divisor of the binomial coefficients in the central band determined by the Soul\\'{e} threshold, with emphasis on the lower indices that are coprime to the upper index. A new proof of the known formula for the full central band is given by Kummer's theorem. For the coprime family, the prime divisors are determined for every odd upper index and for every sufficiently large upper index. They are the prime of the largest prime power not exceeding the upper index, together with the prime divisors of the upper index. This common divisor is a multiple of the product of the upper index and this prime whenever the upper index is not a prime power. The exact exponent of this distinguished prime is found in a wide range of cases, and the whole problem is reduced to the exponents of finitely many primes. An infinite family built from powers of two shows that the natural formula can fail by an extra power of two. Several conjectures are proposed with numerical evidence, and their links with gaps between prime powers and with the ternary digits of powers of two are discussed.",
-    "date": "2026-12-07"
+    "date": "2026-12-07",
+    "theorem": "ConjOdd.not_conjectureOddSoule",
+    "revision": "6157947fedee0ac16f77093566e05145d7786dec",
+    "version": "4.33.1",
+    "source": "lean/ConjOdd/Soule.lean"
   },
   {
     "slug": "black-spectrum-counterexample",
     "name": "The dodecahedron’s black spectrum",
-    "section": "Conjecture 4.1",
+    "section": "Conjecture 4.1 · interval assertion",
     "question": "Must valid black counts in a connected cubic graph form an interval, possibly missing only half the order?",
-    "answer": "No. The dodecahedron allows exactly 8, 10 and 12 black vertices. Both intervening odd counts are impossible.",
+    "answer": "No. On the dodecahedron the possible black counts are exactly 8, 10 and 12. Both 9 and 11 are missing, although the midpoint 10 is present.",
     "kind": "Counterexample",
     "files": [
       "PROOF.md",
       "README.md",
       "lean/Dodecahedron.lean",
+      "lean/lake-manifest.json",
+      "lean/lakefile.toml",
+      "lean/lean-toolchain",
       "search/run.sh",
       "search/spec.cpp",
       "test_verify.py",
       "verify.py"
     ],
-    "check": "Lean 4.37.1 checked BlackSpectrum.black_spectrum_components and counterexample_components for the explicit dodecahedron. This excludes the other graphs and minimality search.",
+    "check": "The proof checks cubicity, connectivity from vertex zero and the spectrum under the component definition. The separate implication about a missing midpoint is not needed.",
     "id": "2612.10042",
     "title": "2-quasi-bisections of subcubic graphs",
     "authors": [
@@ -188,7 +214,10 @@
     ],
     "abstract": "A $2$-quasi-bisection of a graph is a vertex $2$-colouring in which the colour classes differ in size by at most two and every monochromatic component has at most two vertices. We prove that every subcubic graph admits a $2$-quasi-bisection, thereby establishing a conjecture of Ban and Linial for cubic graphs.",
     "date": "2026-12-06",
-    "revision": "6157947fedee0ac16f77093566e05145d7786dec"
+    "revision": "2df809840be7d79607c1ac71ec29612ccb41ca13",
+    "theorem": "BlackSpectrum.refutation",
+    "version": "4.37.1",
+    "source": "lean/Dodecahedron.lean"
   },
   {
     "slug": "picf-nondegenerate",
@@ -313,24 +342,29 @@
   {
     "slug": "subtraction-game-minimum-set-disproof",
     "name": "Minimum moves in subtraction games",
-    "section": "Conjecture 1",
-    "question": "Is the proposed condition necessary for a minimum subtraction set?",
-    "answer": "No. A minimum exists exactly when the essential moves alone realize the prescribed losing positions. The paper’s condition is stronger.",
+    "section": "Conjecture 4.2",
+    "question": "If S is the least subtraction set with losing positions W, must (S − M) ∩ W contain only zero, where M is the complement of W − W?",
+    "answer": "No. Take the nonnegative integers congruent to 0 or 1 modulo 5 as W. Moves 2 and 3 realize W. Positions 2 and 4 force those moves in every realization, so {2, 3} is least. Yet 3 − 2 = 1 belongs to W and 2 belongs to M.",
     "kind": "Counterexample",
     "files": [
+      "Minimum.lean",
       "README.md",
       "proof.tex",
       "test_verify.py",
       "verify.py"
     ],
-    "check": null,
+    "check": "The proof starts from recursive losing positions, proves inclusion minimality against every competing move set, and exhibits the nonzero difference. The broader characterization in the note is a written proof.",
     "id": "2612.03786",
     "title": "Extremal elements of the family of subtraction sets with common $\\mathcal{P}$-positions in subtraction games",
     "authors": [
       "Takuto Maki"
     ],
     "abstract": "We consider the family of subtraction sets sharing $\\mathcal{P}$-positions in subtraction games, and discuss its extremal elements. For a set of positions $W$, we denote by $\\mathscr{S}(W)$ the family of subtraction sets whose $\\mathcal{P}$-position set coincides with $W$. We give the following results on $\\mathscr{S}(W)$: (1) the existence of the maximum element and its description; (2) a criterion for $\\mathscr{S}(W)$ to be non-empty; (3) a sufficient condition for a set to be minimum in $\\mathscr{S}(W)$; (4) the convexity of $\\mathscr{S}(W)$. Using these results, we can also describe $\\mathscr{S}(W)$, whenever it has a minimum element.",
-    "date": "2026-12-02"
+    "date": "2026-12-02",
+    "theorem": "Subtraction.counterexample",
+    "revision": "2df809840be7d79607c1ac71ec29612ccb41ca13",
+    "version": "4.37.1",
+    "source": "Minimum.lean"
   },
   {
     "slug": "k4-six-goods-efx-menu-number",
@@ -408,16 +442,16 @@
   {
     "slug": "mesh-pattern-fibers",
     "name": "Mesh patterns on 132-avoiding permutations",
-    "section": "§6, Questions 1–2",
-    "question": "Can one give explicit bivariate series and occurrence-preserving bijections for the distribution classes?",
-    "answer": "Nested integer thresholds give a nonrecursive multisum for every length-two mesh pattern. Matching equal ranks within each occurrence count gives a bijection using the paper’s equidistribution theorem. This leaves the classification on other host classes open.",
-    "kind": "Partial",
+    "section": "§6 · Question 1",
+    "question": "What explicit bivariate generating function counts occurrences of each length-two mesh pattern in 132-avoiding permutations?",
+    "answer": "For each length n, enumerate nested thresholds cⱼ between 0 and j. Position i before j is lower exactly when cⱼ ≤ i. Count the matching pairs with no point in a shaded cell. A tuple with t such pairs contributes xⁿqᵗ. This nonrecursive multisum works for every pattern and still has Catalan-many terms at length n.",
+    "kind": "Proof",
     "files": [
       "Mesh.lean",
       "README.md",
       "verify.py"
     ],
-    "check": "Lean 4.37.1 checked the comparison-table correspondence, coefficient extraction for a complete code list and occurrence_bijection under equal distributions. The generating-series interpretation is a written argument.",
+    "check": "Lean generates all nested tuples, constructs a bijection with actual 132-avoiding permutations, and equates the counts at every exponent. The rank bijection in Question 2 uses the paper’s equal-distribution hypothesis. Question 3 is open here.",
     "id": "2612.02532",
     "title": "Distributions of mesh patterns of short lengths on 132-avoiding permutations",
     "authors": [
@@ -444,7 +478,10 @@
         "The classification for other classes, including 123-avoiders, is not settled here."
       ]
     ],
-    "revision": "c50e2eddae0b2585545ee1ac069430548539d267"
+    "revision": "2df809840be7d79607c1ac71ec29612ccb41ca13",
+    "theorem": "Mesh.series_exact",
+    "version": "4.37.1",
+    "source": "Mesh.lean"
   },
   {
     "slug": "dow-pattern-recurrence-index-two",
@@ -473,17 +510,17 @@
   {
     "slug": "cayley-avoidance",
     "name": "Cayley permutations and insertion gaps",
-    "section": "§10, Questions 10.1–10.5",
-    "question": "How can we count Cayley avoiders with a specified maximum, and which insertion gaps are legal for a single larger letter?",
-    "answer": "A finite transfer computes every coefficient for a fixed alphabet, including the primitive counts. A gap bijection handles the whole one-larger-letter family. The single-larger-letter family has an explicit refined series. General equivalence testing remains open.",
-    "kind": "Partial",
+    "section": "Problem 10.2",
+    "question": "How many Cayley words of each length avoid 1122, 1221 or 1212 as an ordered subsequence?",
+    "answer": "For each alphabet size from zero to n, track unused letters and the unmatched suffixes of every realization of the pattern. Reading a letter advances all matching suffixes. A completed pattern rejects the word. Sum the accepting counts over alphabet sizes. This determines every coefficient. At length six the counts are 4,340, 4,338 and 4,337 respectively.",
+    "kind": "Proof",
     "files": [
       "Gaps.lean",
       "README.md",
       "Transfer.lean",
       "verify.py"
     ],
-    "check": "Lean 4.37.1 checked word_mem, word_unique, cayley_count, runs1212 and gap_rule. These cover the coefficient recurrence, the run transform and the bijection on gap multiplicities. The generating-series interpretation is written separately.",
+    "check": "Lean checks the complete duplicate-free counts over all alphabet sizes. The Pascal transform for 1212 and the word-to-gap correspondence are also checked. The uniform equivalence test in Question 10.1 is unresolved here.",
     "id": "2612.04388",
     "title": "Length-four pattern avoidance in Cayley permutations via combinatorial species",
     "authors": [
@@ -513,7 +550,10 @@
         "Yes. With k inserted smallest letters, compress the allowed prefix counts. The number of roots is the smaller of k and m + ℓ − 1."
       ]
     ],
-    "revision": "97cfe7fa7bfa647b594996f5348e604f79ad4946"
+    "revision": "2df809840be7d79607c1ac71ec29612ccb41ca13",
+    "theorem": "Cayley.series_exact",
+    "version": "4.37.1",
+    "source": "Transfer.lean"
   },
   {
     "slug": "universal-efx-draft-classification",
@@ -796,17 +836,18 @@
   {
     "slug": "directed-weak-coloring-numbers",
     "name": "Directed weak coloring numbers on paths",
-    "section": "Problems 3.5–3.6",
-    "question": "Can one control the two-sided weak coloring number using the outgoing one?",
-    "answer": "No. Every orientation of a path has outgoing value one. Orienting the whole path consistently recovers the undirected weak coloring number.",
+    "section": "Problem 3.6 · weak parameter",
+    "question": "Does every graph admit an orientation whose outgoing weak coloring number equals half its two-sided graph value, rounded up, at each given radius?",
+    "answer": "No. At radius two on the four-vertex path the two-sided graph value is three. Each orientation has a ranking with outgoing scores at most one. The required value would be two.",
     "kind": "Counterexample",
     "files": [
+      "Path.lean",
       "README.md",
       "proof.tex",
       "test_verify.py",
       "verify.py"
     ],
-    "check": null,
+    "check": "All orientations of the path are represented. Lean verifies the ranking bounds and the failure of the required equality. The general growth argument for Problem 3.5 is separate.",
     "id": "2611.33681",
     "title": "Generalized oriented chromatic numbers and oriented generalized coloring numbers of graphs",
     "authors": [
@@ -815,7 +856,11 @@
       "Daqing Yang"
     ],
     "abstract": "For a graph $G$ and a positive integer $q$, we bound the $q$-transitive oriented chromatic number $\\chi_o^q(G)$ in terms of the oriented weak coloring number $\\overrightarrow{wcol}_{2q}(G)$. For orientations with no directed cycle of length at most $2q$, we compare $q$-transitive oriented colorings with $\\vec P_{2q}$-preserving oriented colorings. We also show that the oriented strong $(2k-1)$-coloring number bounds the strong $k$-coloring number of $G$. These results characterize bounded expansion in terms of oriented generalized coloring numbers, generalized oriented chromatic number and homomorphisms of acyclic orientations.",
-    "date": "2026-11-25"
+    "date": "2026-11-25",
+    "theorem": "PathFour.counterexample",
+    "revision": "2df809840be7d79607c1ac71ec29612ccb41ca13",
+    "version": "4.37.1",
+    "source": "Path.lean"
   },
   {
     "slug": "oriented-weak-coloring-gap",
@@ -1175,11 +1220,12 @@
   {
     "slug": "bipartite-even-q-kernels",
     "name": "Even q-kernels in bipartite digraphs",
-    "section": "Question 1.4",
-    "question": "Does the odd-q bound extend to even q under strong connectivity?",
-    "answer": "No. The family on q(q+2)s + 2 vertices has minimum kernel size (q+1)s. The excess over n/(q+1) grows linearly.",
+    "section": "Bipartite variant of Question 1.4",
+    "question": "For every even q ≥ 4, is there a constant C depending only on q such that each strongly connected bipartite digraph on n vertices has a q-kernel of size at most n/(q+1) + C?",
+    "answer": "No. Already at q = 4 there are examples on 24s + 2 vertices in which every kernel has at least 5s vertices. Taking s = 5C + 3 defeats any proposed nonnegative integer constant C, and rounding up covers real constants.",
     "kind": "Counterexample",
     "files": [
+      "Four.lean",
       "README.md",
       "lean_disproof.lean",
       "lean_statement.lean",
@@ -1187,7 +1233,7 @@
       "test_verify.py",
       "verify.py"
     ],
-    "check": null,
+    "check": "The question starts at q ≥ 3. The proof at q = 4 verifies strong connectivity, bipartiteness and the lower bound. The separate q = 2 file and the written all-even minimum are outside this claim.",
     "id": "2608.00825",
     "title": "Small $q$-kernels in digraphs",
     "authors": [
@@ -1196,7 +1242,11 @@
       "Ana Trujillo-Negrete"
     ],
     "abstract": "We address three questions of Spiro [Europ. J. Combin., 133:Paper No. 104307, 2026] on smallest $q$-kernels in digraphs. All three questions are on the existence of small $q$-kernels in digraphs, where 'smallness' is measured in different ways. We answer one of these questions in the affirmative, and the other two in the negative. We further study the latter two questions in the context of bipartite digraphs. In particular, we show that in the bipartite setting, the answer to one of the two questions is affirmative if and only if $q$ is odd. For the other question, we show that the answer is positive when the digraph is bipartite and $q$ is odd (the case when the digraph is bipartite and $q$ is even remains open).",
-    "date": "2026-08-01"
+    "date": "2026-08-01",
+    "theorem": "BipartiteFour.counterexample",
+    "revision": "2df809840be7d79607c1ac71ec29612ccb41ca13",
+    "version": "4.33.1",
+    "source": "Four.lean"
   },
   {
     "slug": "flow-reconfiguration-zk-to-k",
@@ -1228,17 +1278,18 @@
   {
     "slug": "strong-2kernel-split-digraphs",
     "name": "Strong 2-kernels of split digraphs",
-    "section": "§2",
+    "section": "§2 · remark after Theorem 2.1",
     "question": "Must a source-free split digraph have a strong 2-kernel on at most half its vertices?",
-    "answer": "No. A 43-vertex example needs 22 vertices in a strong 2-kernel but only two in an ordinary one.",
+    "answer": "No. In the 43-vertex example the stability and coverage requirements force at least 22 vertices into any strong 2-kernel. This exceeds half the graph, even if the split may be chosen freely.",
     "kind": "Counterexample",
     "files": [
       "README.md",
+      "Split.lean",
       "proof.tex",
       "test_verify.py",
       "verify.py"
     ],
-    "check": null,
+    "check": "The theorem verifies the orientation, absence of sources, unique split and lower bound for every strong 2-kernel. The exact minimum and ordinary kernel are additional results in the note.",
     "id": "2409.05039",
     "title": "Distant digraph domination",
     "authors": [
@@ -1247,6 +1298,10 @@
       "Paul Seymour"
     ],
     "abstract": "A {\\em $k$-kernel} in a digraph $G$ is a stable set $X$ of vertices such that every vertex of $G$ can be joined from $X$ by a directed path of length at most $k$. We prove three results about $k$-kernels. First, it was conjectured by Erd\\H{o}s and Sz\\'ekely in 1976 that every digraph $G$ with no source has a 2-kernel $|K|$ with $|K|\\le |G|/2$. We prove this conjecture when $G$ is a ``split digraph'' (that is, its vertex set can be partitioned into a tournament and a stable set), improving a result of Langlois et al., who proved that every split digraph $G$ with no source has a 2-kernel of size at most $2|G|/3$. Second, the Erd\\H{o}s-Sz\\'ekely conjecture implies that in every digraph $G$ there is a 2-kernel $K$ such that the union of $K$ and its out-neighbours has size at least $|G|/2$. We prove that this is true if $V(G)$ can be partitioned into a tournament and an acyclic set. Third, in a recent paper, Spiro asked whether, for all $k\\ge 3$, every strongly-connected digraph $G$ has a $k$-kernel of size at most about $|G|/(k+1)$. This remains open, but we prove that there is one of size at most about $|G|/(k-1)$.",
-    "date": "2024-09-08"
+    "date": "2024-09-08",
+    "theorem": "Split.counterexample",
+    "revision": "2df809840be7d79607c1ac71ec29612ccb41ca13",
+    "version": "4.37.1",
+    "source": "Split.lean"
   }
 ]
