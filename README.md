@@ -18,6 +18,8 @@ problems/
     lean/ or wvc/   # formal artifacts, when present
 ```
 
+[Search the Proof Index](https://matthew-eucaristo.github.io/math-problems/) by DOI, arXiv ID, question or author. Verification labels apply to the specified statements only.
+
 ## Index
 
 | Problem | Title | Original repository |
@@ -31,6 +33,7 @@ problems/
 | [`black-spectrum-counterexample`](problems/black-spectrum-counterexample/) | The dodecahedron refutes the black-spectrum conjecture for cubic graphs | [`Matthew-Eucaristo/black-spectrum-counterexample`](https://github.com/Matthew-Eucaristo/black-spectrum-counterexample) |
 | [`bruhat-intervals-polytopal-lean4`](problems/bruhat-intervals-polytopal-lean4/) | Lattice Bruhat Intervals are Polytopal (Lean 4 Formalization) | [`Matthew-Eucaristo/bruhat-intervals-polytopal-lean4`](https://github.com/Matthew-Eucaristo/bruhat-intervals-polytopal-lean4) |
 | [`carousel-tournament-cyclic-hamilton`](problems/carousel-tournament-cyclic-hamilton/) | Cyclic Hamilton Cycle Decompositions of Carousel Tournaments | [`Matthew-Eucaristo/carousel-tournament-cyclic-hamilton`](https://github.com/Matthew-Eucaristo/carousel-tournament-cyclic-hamilton) |
+| [`cayley-avoidance`](problems/cayley-avoidance/) | Cayley avoidance transfers and bounded pointing ([arXiv:2612.04388](https://arxiv.org/abs/2612.04388)) | — |
 | [`chromatic-real-logconcavity-classes`](problems/chromatic-real-logconcavity-classes/) | Real Log-Concavity of Chromatic Polynomials Beyond Chordal Graphs (`arXiv:2611.32465`) | [`Matthew-Eucaristo/chromatic-real-logconcavity-classes`](https://github.com/Matthew-Eucaristo/chromatic-real-logconcavity-classes) |
 | [`chung-conj-odd-counterexample`](problems/chung-conj-odd-counterexample/) | A counterexample to Conjecture 5.2 of arXiv:2612.11603 | [`Matthew-Eucaristo/chung-conj-odd-counterexample`](https://github.com/Matthew-Eucaristo/chung-conj-odd-counterexample) |
 | [`connected-cayley-density-abelian`](problems/connected-cayley-density-abelian/) | Closed Formula for Connected Intersection Density of $(C_{p^u} \times C_{p^v}) \times C_{q^a}$ (`arXiv:2611.26732`) | [`Matthew-Eucaristo/connected-cayley-density-abelian`](https://github.com/Matthew-Eucaristo/connected-cayley-density-abelian) |
@@ -45,10 +48,12 @@ problems/
 | [`f3-forest-edge-indifference`](problems/f3-forest-edge-indifference/) | Forests are edge indifferent over F_3 | [`Matthew-Eucaristo/f3-forest-edge-indifference`](https://github.com/Matthew-Eucaristo/f3-forest-edge-indifference) |
 | [`flow-reconfiguration-zk-to-k`](problems/flow-reconfiguration-zk-to-k/) | Group-to-Integer Flow Reconfiguration Connectivity for $k \le 5$ and Sharpness of Single-Step Edge Lifting at $k \ge 6$ | [`Matthew-Eucaristo/flow-reconfiguration-zk-to-k`](https://github.com/Matthew-Eucaristo/flow-reconfiguration-zk-to-k) |
 | [`good-vertex-edge-ideal-regularity`](problems/good-vertex-edge-ideal-regularity/) | Good-Vertex Regularity Bounds and Higher-Degree Obstruction (`arXiv:2611.40114`) | [`Matthew-Eucaristo/good-vertex-edge-ideal-regularity`](https://github.com/Matthew-Eucaristo/good-vertex-edge-ideal-regularity) |
+| [`hexagon-three-pieces`](problems/hexagon-three-pieces/) | The three-piece hexagon defect and a four-piece obstruction ([arXiv:2612.12915](https://arxiv.org/abs/2612.12915)) | — |
 | [`inherent-two-rooted-leaf-deletion-disproof`](problems/inherent-two-rooted-leaf-deletion-disproof/) | Disproof of the Leaf-Root Edge Deletion Conjecture for Non-Induced Inherent Graphs | [`Matthew-Eucaristo/inherent-two-rooted-leaf-deletion-disproof`](https://github.com/Matthew-Eucaristo/inherent-two-rooted-leaf-deletion-disproof) |
 | [`k4-six-goods-efx-menu-number`](problems/k4-six-goods-efx-menu-number/) | Exact EFX Menu Number for Four Agents and Six Goods | [`Matthew-Eucaristo/k4-six-goods-efx-menu-number`](https://github.com/Matthew-Eucaristo/k4-six-goods-efx-menu-number) |
 | [`kneser-graph-tameness-classification`](problems/kneser-graph-tameness-classification/) | Complete Classification of Tame and Strongly Tame Kneser Graphs ($2k + 1 \le n \le 3k - 2$) | [`Matthew-Eucaristo/kneser-graph-tameness-classification`](https://github.com/Matthew-Eucaristo/kneser-graph-tameness-classification) |
 | [`line-graph-randic-two-ninths-bound`](problems/line-graph-randic-two-ninths-bound/) | Simple-Graph Counterexamples and a $2/9$ Upper Bound for the Claw-Free Randic Problem (`arXiv:2612.04870`) | [`Matthew-Eucaristo/line-graph-randic-two-ninths-bound`](https://github.com/Matthew-Eucaristo/line-graph-randic-two-ninths-bound) |
+| [`mesh-pattern-fibers`](problems/mesh-pattern-fibers/) | Threshold series and occurrence-preserving bijections ([arXiv:2612.02532](https://arxiv.org/abs/2612.02532)) | — |
 | [`non-overlapping-unidomination-thresholds`](problems/non-overlapping-unidomination-thresholds/) | Sharp Complexity Thresholds for Non-Overlapping Uni-Domination | [`Matthew-Eucaristo/non-overlapping-unidomination-thresholds`](https://github.com/Matthew-Eucaristo/non-overlapping-unidomination-thresholds) |
 | [`one-joined-path-trees-classification`](problems/one-joined-path-trees-classification/) | Complete Classification of Trees Formed by $1$-Joining Labeled Paths (`arXiv:2611.34794`) | [`Matthew-Eucaristo/one-joined-path-trees-classification`](https://github.com/Matthew-Eucaristo/one-joined-path-trees-classification) |
 | [`oriented-weak-coloring-gap`](problems/oriented-weak-coloring-gap/) | Unbounded Gap Between Oriented Weak Coloring Numbers and Complete $k=1$ Resolution (`arXiv:2611.33681`) | [`Matthew-Eucaristo/oriented-weak-coloring-gap`](https://github.com/Matthew-Eucaristo/oriented-weak-coloring-gap) |

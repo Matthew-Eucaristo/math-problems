@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proof Index — Matthew Eucaristo</title>
+<meta name="description" content="Search Matthew Eucaristo’s mathematics notes by arXiv ID, DOI, author or question. Read the arguments and inspect the Lean sources.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="index.js"></script>
+</head>
+<body>
+<header>
+<nav><a class="brand" href="./"><img src="mark.svg" alt="" width="32" height="32">Matthew Eucaristo</a>
+<div><button id="about">About</button><a class="external" href="https://github.com/Matthew-Eucaristo/math-problems">GitHub ↗</a></div></nav>
+<div class="hero">
+<div><div class="eyebrow">Mathematics archive</div>
+<h1>Proof Index<span>.</span></h1>
+<p>Open questions from arXiv, with my answers,<br> proofs and verification code.</p></div>
+<a id="diagram" href="#black-spectrum-counterexample" aria-label="Read the dodecahedron counterexample"><svg viewBox="0 0 420 200" role="img" aria-label="Planar view of the dodecahedral graph"></svg>
+<small>Fig. 01 &nbsp; / &nbsp; Dodecahedron ↗</small></a>
+</div>
+</header>
+<main>
+<form role="search">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>
+<input id="search" aria-label="Search by DOI, arXiv ID, paper title, author, abstract or question" type="search" autocomplete="off" placeholder="Search DOI, arXiv ID, author, title or question…">
+<kbd>/</kbd>
+</form>
+<div class="tools">
+<div id="filters"><button data-filter="All" aria-pressed="true">All notes</button><button data-filter="Counterexample">Counterexamples</button><button data-filter="Partial">Partial results</button><button data-filter="Lean">Lean files</button><button data-filter="Checked">Lean checks</button></div>
+<select id="sort" aria-label="Sort papers"><option value="desc">Newest papers</option><option value="asc">Oldest papers</option><option value="alpha">Note A–Z</option></select>
+</div>
+<div class="bar"><strong id="count" role="status">Loading archive…</strong><button id="clear" hidden>Reset filters ×</button></div>
+<div id="results"></div>
+<noscript>Enable JavaScript to search or use the <a href="https://github.com/Matthew-Eucaristo/math-problems">repository index</a>.</noscript>
+</main>
+<footer><span>Matthew Eucaristo &nbsp; / &nbsp; <a href="https://github.com/Matthew-Eucaristo/math-problems">Source archive ↗</a></span><a href="https://info.arxiv.org/help/api/tou.html">Paper metadata from arXiv ↗</a></footer>
+<dialog aria-labelledby="heading"><div class="top"><button id="close">← Back to index</button><button id="copy">Copy link</button></div><article></article></dialog>
+</body></html>

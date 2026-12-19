@@ -1,0 +1,210 @@
+"use strict";
+const el = selector => document.querySelector(selector);
+const repo = "https://github.com/Matthew-Eucaristo/math-problems";
+const search = el("#search"), sort = el("#sort"), modal = el("dialog");
+const params = new URLSearchParams(location.search);
+let records = [], filter = params.get("filter") || "All";
+const options = [...document.querySelectorAll("#filters button")];
+if (!options.some(b => b.dataset.filter === filter)) filter = "All";
+search.value = params.get("q") || "";
+if (["alpha","asc"].includes(params.get("sort"))) sort.value = params.get("sort");
+
+function drawGraph() {
+  const svg = el("#diagram svg");
+  const point = (i,n,r) => [210+r*Math.sin(2*Math.PI*i/n),101-r*Math.cos(2*Math.PI*i/n)];
+  const outer = Array.from({length:5},(_,i)=>point(i,5,95));
+  const ring = Array.from({length:10},(_,i)=>point(i,10,58));
+  const inner = outer.map((_,i)=>point(i+.5,5,29));
+  function add(type,attrs) {
+    const obj = document.createElementNS(svg.namespaceURI,type);
+    for (const [key,value] of Object.entries(attrs)) obj.setAttribute(key,value);
+    svg.append(obj);
+  }
+  function edge([x1,y1],[x2,y2]) {
+    add("line",{x1,y1,x2,y2,stroke:"#b5cadf","stroke-width":1.25});
+  }
+  for (const nodes of [outer,ring,inner]) nodes.forEach((p,i)=>edge(p,nodes[(i+1)%nodes.length]));
+  outer.forEach((p,i)=>{edge(p,ring[i*2]);edge(inner[i],ring[i*2+1]);});
+  for (const nodes of [outer,ring,inner]) nodes.forEach(([cx,cy],i)=>
+    add("circle",{cx,cy,r:4.2,fill:nodes===ring && i%2?"#fff5e9":"#ff714c",stroke:"#13243a","stroke-width":1.4}));
+}
+drawGraph();
+
+function node(tag, text, cls) {
+  const n = document.createElement(tag);
+  if (text != null) n.textContent = text;
+  if (cls) n.className = cls;
+  return n;
+}
+function link(label,href) {
+  const a = node("a",label);
+  a.href = href;
+  return a;
+}
+const displayDate = iso => new Date(iso+"T00:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+const lean = r => r.files.filter(name=>name.endsWith(".lean"));
+const doi = r => "10.48550/arXiv."+r.id;
+const narrow = matchMedia("(max-width:650px)");
+function placeholder() {
+  search.placeholder = narrow.matches ? "DOI, arXiv ID, title or author…" : "Search DOI, arXiv ID, author, title or question…";
+}
+narrow.addEventListener("change",placeholder);
+placeholder();
+const clean = text => text.normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase()
+  .replace(/(?:https?:\/\/)?(?:(?:www\.)?arxiv\.org\/(?:abs|pdf)\/|(?:dx\.)?doi\.org\/|arxiv:|doi:)/g," ")
+  .replace(/(\d{4}\.\d{4,5})(?:v\d+)?(?:\.pdf)?/g,"$1")
+  .replace(/[^\p{L}\p{N}]+/gu," ").trim();
+function label(r) {
+  const tags = node("div",null,"tags");
+  tags.append(node("span",r.kind,"tag "+r.kind));
+  if (r.check) tags.append(node("span",r.slug==="black-spectrum-counterexample"?"✓ Lean checked":"✓ Lean lemmas","tag Checked"));
+  else if (lean(r).length) tags.append(node("span","Lean files","tag"));
+  return tags;
+}
+function update() {
+  const url = new URL(location.href);
+  for (const [k,v] of [["q",search.value],["filter",filter==="All"?"":filter],["sort",sort.value==="desc"?"":sort.value]])
+    v ? url.searchParams.set(k,v) : url.searchParams.delete(k);
+  history.replaceState(history.state,"",url);
+  options.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.filter===filter)));
+  const words = clean(search.value).split(" ");
+  const selected = records.filter(r=>
+    (filter==="All" || filter===r.kind || (filter==="Lean" && lean(r).length) || (filter==="Checked" && r.check)) &&
+    words.every(w=>r.text.includes(w)));
+  if(sort.value==="alpha") selected.sort((a,b)=>a.name.localeCompare(b.name));
+  if(sort.value==="asc") selected.reverse();
+  const papers = new Set(selected.map(r=>r.id)).size;
+  el("#count").textContent = selected.length+" note"+(selected.length===1?"":"s")+"  /  "+papers+" paper"+(papers===1?"":"s");
+  el("#clear").hidden = !search.value && filter==="All" && sort.value==="desc";
+  const rows = selected.map(r=>{
+    const a=link(null,"#"+r.slug);
+    a.className="entry";
+    const info=node("div",r.id,"number");
+    info.append(node("span",displayDate(r.date)));
+    const title=node("div",r.name,"name");
+    title.append(node("span",r.authors.join(", "),"byline"));
+    a.append(info,title,label(r),node("span","↗","arrow"));
+    return a;
+  });
+  el("#results").replaceChildren(...(rows.length?rows:[node("p","No matches. Try a surname, an arXiv ID or a shorter phrase.")]));
+}
+
+function details(text) {
+  const d=node("details");
+  d.append(node("summary",text));
+  return d;
+}
+function showRecord(article,r) {
+  const path="/problems/"+r.slug+"/";
+  const source=repo+"/blob/main"+path;
+  const meta=node("div",r.section,"meta");
+  meta.append(...label(r).children);
+  article.append(meta,node("h2",r.name),node("h3","Question"),node("p",r.question,"question"),node("h3","Answer"),node("p",r.answer));
+  if (r.topics) {
+    article.append(node("h3","By question"));
+    for(const [title,answer] of r.topics) {
+      const d=details(title);
+      d.append(node("p",answer));
+      article.append(d);
+    }
+  }
+  const links=node("div",null,"links");
+  links.append(link("Read full note ↗",repo+"/tree/main"+path));
+  for (const f of ["proof.pdf","proof.tex","PROOF.md","verify.py"])
+    if (r.files.includes(f)) links.append(link(f+" ↗",source+f));
+  article.append(links,node("h3","Verification"));
+  article.append(node("p",r.check || (lean(r).length ?
+    "Lean files are archived here. They have not been rechecked for this edition. The full note distinguishes formal results from computational evidence." :
+    "No Lean verification is recorded for this note. See the full argument for assumptions, checks and remaining questions.")));
+  for (const file of lean(r)) {
+    const d=details(file);
+    d.append(link("Open on GitHub ↗",source+file));
+    d.addEventListener("toggle",async()=>{
+      if (!d.open || d.querySelector("pre")) return;
+      const pre=node("pre","Loading source…");
+      d.append(pre);
+      try {
+        const res=await fetch("https://raw.githubusercontent.com/Matthew-Eucaristo/math-problems/main"+path+file);
+        if(!res.ok) throw new Error(res.status);
+        pre.textContent=await res.text();
+      } catch (err) { pre.textContent="Source unavailable here. Open on GitHub. ("+err.message+")"; }
+    });
+    article.append(d);
+  }
+  const files=details("All proof and code files ("+r.files.length+")");
+  r.files.forEach(f=>files.append(link(f+" ↗",source+f)));
+  const paper=node("section",null,"paper");
+  const abstract=details("Paper abstract");
+  abstract.append(node("p",r.abstract));
+  paper.append(node("h3","Source paper · "+displayDate(r.date)),
+    node("strong",r.title.replace(/\$/g,"").replace("\\mathcal{P}","𝒫").replace("\\sqrt{m}","√m")),
+    node("p",r.authors.join(", ")),link("arXiv:"+r.id,"https://arxiv.org/abs/"+r.id)," · ",
+    link(doi(r),"https://doi.org/"+doi(r)),abstract);
+  article.append(files,paper);
+}
+function route() {
+  const slug=location.hash.slice(1);
+  const record=records.find(r=>r.slug===slug);
+  if(!slug) { modal.close(); return; }
+  const article=el("article");
+  article.replaceChildren();
+  if(record) showRecord(article,record);
+  else if(slug==="about") {
+    article.append(node("h2","About this index"),
+      node("p","I’m Matthew Eucaristo. I collect my work on questions in mathematics here, alongside formalizations of existing results. The names under each note identify the source paper’s authors. Dates refer to the first arXiv submission."),
+      node("h3","Reading the labels"),
+      node("p","Proof and counterexample describe the argument in the linked note. Partial means that some of the source question remains. Conditional marks a result that relies on specified assumptions. Formalization revisits a known theorem."),
+      node("p","Lean checked and Lean lemmas apply only to the statements named in the verification section, checked with Lean 4.37.1. Lean files alone indicates available source. A kernel check cannot establish priority or that a formal statement perfectly captures a paper’s question. This archive makes no claim of peer review."),
+      node("p","Search includes the authors, title, abstract, DOI, arXiv ID, date, question, answer and file names. The DOI is the preprint DOI."),
+      link("arXiv descriptive metadata · CC0 ↗","https://info.arxiv.org/help/api/tou.html"));
+  } else article.append(node("h2","Note not found"),node("p","Return to the index to search all notes."));
+  article.querySelector("h2").id="heading";
+  el("#copy").textContent="Copy link";
+  if (!modal.open) modal.showModal();
+  modal.scrollTop=0;
+}
+function closeNote() {
+  if(history.state?.fromIndex) history.back();
+  else { history.replaceState(null,"",location.pathname+location.search); route(); }
+}
+el("#close").onclick=closeNote;
+modal.oncancel=e=>{e.preventDefault();closeNote();};
+modal.onclick=e=>{
+  const b=modal.getBoundingClientRect();
+  if(e.target===modal && (e.clientX<b.left || e.clientX>b.right || e.clientY<b.top || e.clientY>b.bottom)) closeNote();
+};
+el("#copy").onclick=async()=>{
+  try { await navigator.clipboard.writeText(location.href); el("#copy").textContent="Copied"; }
+  catch { el("#copy").textContent="Copy the address bar"; }
+};
+function openNote(hash) {
+  history.pushState({fromIndex:true},"",hash);
+  route();
+}
+el("#about").onclick=()=>openNote("#about");
+document.addEventListener("click",e=>{
+  const a=e.target.closest('a[href^="#"]');
+  if(a && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {e.preventDefault();openNote(a.hash);}
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="/" && !modal.open && document.activeElement!==search) {e.preventDefault();search.focus();}
+});
+window.addEventListener("hashchange",route);
+el("form").onsubmit=e=>e.preventDefault();
+function setup(data) {
+  records=data;
+  for(const r of data) r.text=clean([...Object.values(r),doi(r)].join(" "));
+  search.oninput=sort.onchange=update;
+  options.forEach(b=>b.onclick=()=>{filter=b.dataset.filter;update();});
+  el("#clear").onclick=()=>{filter="All";search.value="";sort.value="desc";update();};
+  update();
+  route();
+}
+fetch("records.json").then(res=>{
+  if(!res.ok) throw new Error(res.status);
+  return res.json();
+}).then(setup).catch(err=>{
+  el("#count").textContent="Archive unavailable";
+  el("#results").append(link("Browse the repository ↗",repo));
+  console.error(err);
+});

@@ -1,0 +1,1248 @@
+[
+  {
+    "slug": "degree-eccentricity-extrema",
+    "name": "Optimal diameters of trees",
+    "section": "§7",
+    "question": "Which trees maximize the degree–eccentricity index, including when the exponent lies between zero and one?",
+    "answer": "Every maximizer is a caterpillar for positive eccentricity exponents. For the inverse index at most 4(Δ−2) diameters need comparison. The minimum has an exact dynamic program. A structural classification of minimizers remains open.",
+    "kind": "Partial",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "check": null,
+    "id": "2612.16448",
+    "title": "Extremal Trees for Degree-Eccentricity Indices",
+    "authors": [
+      "Darja Rupnik Poklukar"
+    ],
+    "abstract": "We study the maximum of the general degree-eccentricity index over trees of prescribed order and exact maximum degree, with a negative degree exponent and an eccentricity exponent of at least one. We first prove that every maximizer is a caterpillar. Strict convexity and an exchange argument then determine, for each feasible diameter, a unique maximizing caterpillar up to isomorphism. Consequently, the global problem reduces to comparing a finite family of canonical trees. For the inverse connective eccentricity index, we derive explicit candidate values and show that the broom is uniquely optimal among trees of largest possible diameter. An explicit family demonstrates that the broom need not be a global maximizer. For maximum degree three, we characterize all maximizing diameters using at most four candidates and derive asymptotic formulas for the optimal diameter and maximum value.",
+    "date": "2026-12-10",
+    "topics": [
+      [
+        "How many diameters must be tested?",
+        "For the inverse index it suffices to compare at most 4(Δ−2) candidates. Retain every tied maximum."
+      ],
+      [
+        "What happens for 0 < b < 1?",
+        "Counting the gain at the opposite endpoint proves the caterpillar reduction for every b > 0."
+      ],
+      [
+        "How does the maximizing diameter depend on the exponents?",
+        "For fixed exponents and maximum degree the note gives the limiting ratio with bounded diameter error. All finite transition values are not known in closed form."
+      ],
+      [
+        "Can the minimum be computed?",
+        "An exact dynamic program over a diameter path uses O(Δ n⁴) arithmetic operations. A structural classification is still missing."
+      ]
+    ]
+  },
+  {
+    "slug": "vincular-13-24-24-13",
+    "name": "Vincular patterns 13-24 and 24-13",
+    "section": "§6.2, part 2",
+    "question": "Do the two vincular patterns have equally many avoiding permutations at every length?",
+    "answer": "Yes. A correspondence on increasing runs gives the equality for all n including zero. No priority claim is made.",
+    "kind": "Proof",
+    "files": [
+      "PROOF.md",
+      "README.md",
+      "bf.c",
+      "lean/Audit.lean",
+      "lean/Vincular.lean",
+      "lean/Vincular/Main.lean",
+      "lean/Vincular/Runs.lean",
+      "lean/Vincular/Spec.lean",
+      "lean/Vincular/Splits.lean",
+      "test_verify.py",
+      "verify.py"
+    ],
+    "check": null,
+    "id": "2612.16039",
+    "title": "23-1-4 avoiding permutations and the powered Catalan numbers",
+    "authors": [
+      "Nicholas Beaton",
+      "Nathan Britt"
+    ],
+    "abstract": "It has been conjectured by several authors over the last decade that permutations avoiding the vincular pattern 23-1-4 are counted by the powered Catalan numbers (OEIS A113227). We prove this fact by means of a bijection with a class of labelled ordered trees which were defined by Callan in 2010. In doing so we also establish that a 5-tuple of statistics on 23-1-4 avoiding permutations has the same distribution as a set of statistics on Callan's labelled trees, and another set of statistics on inversion sequences avoiding the pattern 110. This partially settles a conjecture by Lin and Fu from 2021.",
+    "date": "2026-12-10"
+  },
+  {
+    "slug": "hexagon-three-pieces",
+    "name": "The three-piece hexagon defect",
+    "section": "Conjecture 6.3 and §10 (2)",
+    "question": "Which cuts minimize the three-piece area defect? Can four noncongruent pieces have defect one?",
+    "answer": "For three pieces, compare the two nearest chord lengths and their parallel pair. Four pieces never have defect one. The note gives a lower bound for four pieces and leaves the complete defect-two classification open.",
+    "kind": "Proof",
+    "files": [
+      "Defect.lean",
+      "Four.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "check": "Lean 4.37.1 checked Hexagon.exact_minimum, the arithmetic cut bounds, Four.four_bound and Four.no_one. Geometry and the reduction to these inequalities are written proofs, not formalized.",
+    "id": "2612.12915",
+    "title": "The Sophie Taeuber-Arp Problem: Partitioning Hexagons into Non-Congruent Convex Polyiamonds",
+    "authors": [
+      "Érika Roldán"
+    ],
+    "abstract": "The Mondrian art puzzle asks to cut a square into pairwise non-congruent rectangles with integer sides whose areas are as close as possible. We introduce the analogous problem on the triangular lattice, the Sophie Taeuber-Arp problem: cut the regular hexagon of side $n$, made of $6n^2$ unit triangles, into at least two pairwise non-congruent convex polyiamonds (convex unions of unit triangles) whose areas are as close as possible. A partition is perfect when the difference between its largest and smallest piece areas, its defect, is zero. Our main results rule out perfect partitions into two, three or four pairwise non-congruent convex polyiamonds, for every $n$. Every partition of the hexagon into three convex polyiamonds is made either by two straight cuts or by three cuts meeting at $120^\\circ$. Using this description we show that, for $n \\ge 2$, every partition into three pairwise non-congruent convex polyiamonds has defect at least 3, and that one of defect exactly 3 exists if and only if the Pell equation $x^2 - 3n^2 = -2$ has a solution in positive integers with $4 \\mid x - n$; this happens for infinitely many $n$, first at $n = 11$. With four pairwise non-congruent pieces, defect 2 is reached whenever $x^2 - 10m^2 = 1$ has a solution in positive integers and $n = 2m$, hence for infinitely many $n$, first at $n = 12$. Two exhaustive searches, each run by independent programs, give the minimum defect for every $n \\le 12$ and find no perfect partition for $n \\le 38$.",
+    "date": "2026-12-08",
+    "topics": [
+      [
+        "6.3 · Which three cuts need comparison?",
+        "For n ≥ 4 set x = floor(√3 n). Compare T partitions at x and x + 1 with their parallel pair. The minimum is at most 2x + 1. At n = 2, 3 the values are 6, 8."
+      ],
+      [
+        "§10 (2) · Can four pieces have defect one?",
+        "No. At even side length the sum forbids it. At odd side length a near-optimal partition would force twice a square to be one or minus one modulo five."
+      ],
+      [
+        "§10 (2) · Is there a four-piece lower bound?",
+        "Yes. Let e be the smallest distance of 5n² from twice a square of an integer strictly between n and 2n. The defect is at least the smaller of ⌈n/2⌉ and ⌈2e/3⌉."
+      ],
+      [
+        "§10 (2) · Is the known defect-two family exhaustive?",
+        "Unresolved here. The inequality gives a necessary condition, not a classification."
+      ]
+    ]
+  },
+  {
+    "slug": "f3-forest-edge-indifference",
+    "name": "Edge indifference of forests over F₃",
+    "section": "Question 1",
+    "question": "Can changing nonzero edge weights over F₃ affect pressing behavior on forests?",
+    "answer": "Every finite forest is edge indifferent. Diagonal sign changes eliminate the differences between the edge weights.",
+    "kind": "Proof",
+    "files": [
+      "F3ForestEdgeIndifference.lean",
+      "F3ForestEdgeIndifference/Basic.lean",
+      "PROOF.md",
+      "README.md",
+      "test_verify.py",
+      "verify.py"
+    ],
+    "check": null,
+    "id": "2612.12450",
+    "title": "Algebraic Positive Definiteness and Pressing Sequences",
+    "authors": [
+      "Joshua Cooper",
+      "Declan Liming",
+      "Hays Whitlatch"
+    ],
+    "abstract": "We generalize the pressing operation on bicolored graphs over $\\mathbb{F}_2$ to graphs whose vertex and edge colors are drawn from an arbitrary field $\\mathbb{F}$ and ask: Which field-colored graphs possess successful pressing sequences, and how much do they depend on the assigned colors? This framework allows a purely algebraic way of studying positive definiteness, since we show that the adjacency matrices of these ``$\\mathbb{F}$-graphs'' can be characterized via Cholesky factorization, $LDL$ decomposition, and Sylvester's criterion. We introduce a family of universal graphs from which all successfully pressable $\\mathbb{F}_q$-graphs can be constructed and enumerate colorings that admit a prescribed successful pressing sequence, subject to restrictions on the permitted edge colors. We then introduce the notion of \\emph{edge indifference} to describe when the set of successful pressing sequences is independent of the nonzero edge colors. While every simple graph is edge indifferent over $\\mathbb{F}_2$, no nonempty simple graph is edge indifferent over $\\mathbb{F}_q$ for $q>3$. Over $\\mathbb{F}_3$, we show that paths and stars are edge indifferent, whereas graphs containing cycles are not. We also establish a sufficient condition for individual successful pressing sequences to be edge indifferent over $\\mathbb{F}_3$.",
+    "date": "2026-12-08"
+  },
+  {
+    "slug": "chung-conj-odd-counterexample",
+    "name": "A binomial gcd counterexample",
+    "section": "Conjecture 5.2",
+    "question": "Does the proposed gcd formula hold for every admissible odd integer?",
+    "answer": "No. At n = 4,782,975 the gcd is divisible by 9, while the proposed product of n and 4,782,971 is not.",
+    "kind": "Counterexample",
+    "files": [
+      "README.md",
+      "lean/Audit.lean",
+      "lean/ConjOdd.lean",
+      "lean/ConjOdd/Counterexample.lean",
+      "lean/ConjOdd/Soule.lean",
+      "proof.pdf",
+      "proof.tex",
+      "scan.py",
+      "test_verify.py",
+      "verify.py"
+    ],
+    "check": null,
+    "id": "2612.11603",
+    "title": "On the greatest common divisor of central binomial coefficients with coprime lower and upper indices",
+    "authors": [
+      "Chan-Liang Chung"
+    ],
+    "abstract": "This paper studies the greatest common divisor of the binomial coefficients in the central band determined by the Soul\\'{e} threshold, with emphasis on the lower indices that are coprime to the upper index. A new proof of the known formula for the full central band is given by Kummer's theorem. For the coprime family, the prime divisors are determined for every odd upper index and for every sufficiently large upper index. They are the prime of the largest prime power not exceeding the upper index, together with the prime divisors of the upper index. This common divisor is a multiple of the product of the upper index and this prime whenever the upper index is not a prime power. The exact exponent of this distinguished prime is found in a wide range of cases, and the whole problem is reduced to the exponents of finitely many primes. An infinite family built from powers of two shows that the natural formula can fail by an extra power of two. Several conjectures are proposed with numerical evidence, and their links with gaps between prime powers and with the ternary digits of powers of two are discussed.",
+    "date": "2026-12-07"
+  },
+  {
+    "slug": "black-spectrum-counterexample",
+    "name": "The dodecahedron’s black spectrum",
+    "section": "Conjecture 4.1",
+    "question": "Must valid black counts in a connected cubic graph form an interval, possibly missing only half the order?",
+    "answer": "No. The dodecahedron allows exactly 8, 10 and 12 black vertices. Both intervening odd counts are impossible.",
+    "kind": "Counterexample",
+    "files": [
+      "PROOF.md",
+      "README.md",
+      "lean/Dodecahedron.lean",
+      "search/run.sh",
+      "search/spec.cpp",
+      "test_verify.py",
+      "verify.py"
+    ],
+    "check": "Lean 4.37.1 checked BlackSpectrum.black_spectrum_components and counterexample_components for the explicit dodecahedron. This excludes the other graphs and minimality search.",
+    "id": "2612.10042",
+    "title": "2-quasi-bisections of subcubic graphs",
+    "authors": [
+      "Rong-Xia Hao",
+      "Yilun Luo",
+      "Edita Máčajová"
+    ],
+    "abstract": "A $2$-quasi-bisection of a graph is a vertex $2$-colouring in which the colour classes differ in size by at most two and every monochromatic component has at most two vertices. We prove that every subcubic graph admits a $2$-quasi-bisection, thereby establishing a conjecture of Ban and Linial for cubic graphs.",
+    "date": "2026-12-06"
+  },
+  {
+    "slug": "picf-nondegenerate",
+    "name": "Periodic continued fractions of square roots",
+    "section": "End of §4",
+    "question": "Can a periodic integer continued fraction of type (1, ℓ) always be replaced by a nondegenerate one?",
+    "answer": "Yes for every ℓ, conditional on the source paper’s Theorem 1 and the cited continued-fraction criterion. See the proof for the exact assumptions.",
+    "kind": "Conditional",
+    "files": [
+      "PROOF.md",
+      "README.md",
+      "gen_lean_certs.py",
+      "lean/PICF.lean",
+      "lean/PICF/Basic.lean",
+      "lean/PICF/Certificates.lean",
+      "picf.py",
+      "search_box.c",
+      "test_verify.py",
+      "verify.py"
+    ],
+    "check": null,
+    "id": "2612.09467",
+    "title": "Pre-period independence of periodic integer continued fraction expansions of $\\sqrt{m}$",
+    "authors": [
+      "Hyuga Yoshizaki"
+    ],
+    "abstract": "We prove that, for a positive non-square integer $m$, the existence of a periodic integer continued fraction expansion of $\\sqrt{m}$ with pre-period length $N$ and period length $\\ell$ does not depend on $N$, provided that zero partial quotients are allowed. As a corollary, we confirm a conjecture of Kanamura and the author. For period lengths at most three, we moreover prove the same independence without allowing zero partial quotients. The proof combines the PCF varieties of Brock, Elkies and Jordan with paths in the Farey graph.",
+    "date": "2026-12-06"
+  },
+  {
+    "slug": "well-ve-covered-girth-eight",
+    "name": "The girth-eight obstruction",
+    "section": "Final conjectures",
+    "question": "Which connected well-ve-covered graphs have minimum degree two or more and girth at least eight?",
+    "answer": "Only the nine-cycle survives. In particular, no such graph has girth exactly eight.",
+    "kind": "Proof",
+    "files": [
+      "README.md",
+      "check_exchanges.py",
+      "check_exchanges_exhaustive.py",
+      "lean/ShrinkExchange.lean",
+      "proof.pdf",
+      "proof.tex",
+      "search_girth7.py",
+      "search_girth8.py",
+      "search_girth8_random.py",
+      "test_verify.py",
+      "validate_generator.py",
+      "verify.py",
+      "wvc/Audit.lean",
+      "wvc/WVC.lean",
+      "wvc/WVC/Basic.lean",
+      "wvc/WVC/Bridge.lean",
+      "wvc/WVC/Bridge2.lean",
+      "wvc/WVC/Bridge3.lean",
+      "wvc/WVC/Defs.lean",
+      "wvc/WVC/Exch.lean",
+      "wvc/WVC/Final.lean",
+      "wvc/WVC/Gen.lean",
+      "wvc/WVC/LowCenter.lean",
+      "wvc/WVC/Main.lean",
+      "wvc/WVC/Nine.lean",
+      "wvc/WVC/ThreeLow.lean",
+      "wvc/WVC/Two.lean",
+      "wve.py"
+    ],
+    "check": null,
+    "id": "2612.08962",
+    "title": "Girth Bounds for Well-ve-Covered Graphs",
+    "authors": [
+      "Yasemin Büyükçolak",
+      "Kirsti Kuenzel"
+    ],
+    "abstract": "A graph is well-ve-covered if all its minimal independent vertex-edge dominating sets have the same cardinality, and well-ve-dominated if this holds for all minimal vertex-edge dominating sets. We prove that a connected well-ve-covered graph of minimum degree at least two has girth at most nine, with $C_9$ as the unique graph with girth equal to nine. In the bipartite case, the sharp bound is six, attained only by $C_6$. For minimum degree at least three, the bounds improve to seven in general and four in the bipartite case. All four conclusions apply particularly to well-ve-dominated graphs. For well-ve-covered graphs that are not well-ve-dominated, the general bound drops from nine to eight, and the bipartite bound drops from six to four. We construct such bipartite well-ve-covered graphs of every minimum degree at least two in which the common cardinality of the minimal independent ve-dominating sets is arbitrarily large. Whether girth eight (under minimum degree at least two) and girth seven (under minimum degree at least three) can occur remains open; we conjecture that neither does.",
+    "date": "2026-12-05"
+  },
+  {
+    "slug": "kneser-graph-tameness-classification",
+    "name": "Tameness of Kneser graphs",
+    "section": "Kneser question",
+    "question": "Which Kneser graphs are tame for k ≥ 3 and 2k + 1 ≤ n ≤ 3k − 2?",
+    "answer": "Tameness and strong tameness coincide. They hold at n = 2k + 1, and at n = 2k + 2 exactly when k is not three modulo four.",
+    "kind": "Proof",
+    "files": [
+      "README.md",
+      "proof.tex",
+      "test_verify.py",
+      "verify.py"
+    ],
+    "check": null,
+    "id": "2612.06772",
+    "title": "Lin-Lu-Yau Curvature by Counting: Closed Formulas at Pairs of Vertices",
+    "authors": [
+      "Víctor Mijailovic",
+      "Mircea Petrache"
+    ],
+    "abstract": "Closed formulas for the Lin-Lu-Yau curvature were known essentially only for adjacent vertices. We show that, at arbitrary pairs of vertices satisfying combinatorial conditions on their neighbourhoods, the optimal transport problem that defines the curvature reduces to counting. Writing the curvature as an explicit term plus a maximum-weight matching between the two neighbourhoods, we split each neighbourhood into six layers according to distances and introduce tame and strongly tame pairs: at strongly tame pairs the curvature is a linear expression in the sizes of the layers, and at tame pairs this expression is a lower bound. For distance-regular graphs, under conditions that we verify for several classical families, this gives a formula in terms of the intersection numbers. It recovers in a unified way the curvature at all pairs of the Hamming graphs, the Johnson graphs and the halved cubes, and gives new formulas for the folded cubes, the Grassmann graphs, the Kneser graphs $K(n,2)$ and the non-adjacent pairs of Paley graphs, where the curvature equals $\\frac{3}{4}$ for every $q$. Beyond distance-regular graphs, we determine the curvature at all pairs of the Kneser graphs $K(n,k)$ with $n\\geq3k$. Finally, strong tameness is preserved by Cartesian products, by a tree-attachment construction and, under explicit conditions, by lexicographic products, and we compute the curvature of the resulting graphs.",
+    "date": "2026-12-04"
+  },
+  {
+    "slug": "line-graph-randic-two-ninths-bound",
+    "name": "Randić indices of line graphs",
+    "section": "Problem 1",
+    "question": "Must a simple bipartite graph’s line graph have Randić index at least one quarter of its edge count in the original graph?",
+    "answer": "No. Four-layer examples violate the quarter bound. A separate multilayer construction gives an asymptotic upper bound of 2/9. The matching lower bound is open.",
+    "kind": "Counterexample",
+    "files": [
+      "README.md",
+      "proof.tex",
+      "test_verify.py",
+      "verify.py"
+    ],
+    "check": null,
+    "id": "2612.04870",
+    "title": "A sharp lower bound for line graphs and counterexamples to two claw-free Randic conjectures",
+    "authors": [
+      "Aleksandar Ilic"
+    ],
+    "abstract": "The Randi\\'c index of a graph $G$ is $R(G)=\\sum_{uv\\in E(G)}(d(u)d(v))^{-1/2}$. Zhang and Wu conjectured that $R(L(G))\\ge R(G)$ for every connected graph $G$ of minimum degree at least two, with equality only for cycles, and that $R(G)>|V(G)|/4$ for every connected claw-free graph $G$. We prove the first conjecture in the stronger form \\[ R(L(G))\\ \\ge\\ H(L(G))\\ \\ge\\ \\Rp(L(G))\\ \\ge\\ \\tfrac12|V(G)|\\ \\ge\\ R(G), \\] where $H$ is the harmonic index and $\\Rp$ is the modified Randi\\'c index; the proof is a short double count over the cliques of $L(G)$ formed by the edges at each vertex. We disprove the second conjecture, and a stronger conjecture of the same authors, with an explicit infinite family of connected claw-free graphs satisfying $R(G)<|V(G)|/4$. These graphs are line graphs of multigraphs, and along the family $R(G)/|V(G)|\\to 13/56$.",
+    "date": "2026-12-03"
+  },
+  {
+    "slug": "subtraction-game-minimum-set-disproof",
+    "name": "Minimum moves in subtraction games",
+    "section": "Conjecture 1",
+    "question": "Is the proposed condition necessary for a minimum subtraction set?",
+    "answer": "No. A minimum exists exactly when the essential moves alone realize the prescribed losing positions. The paper’s condition is stronger.",
+    "kind": "Counterexample",
+    "files": [
+      "README.md",
+      "proof.tex",
+      "test_verify.py",
+      "verify.py"
+    ],
+    "check": null,
+    "id": "2612.03786",
+    "title": "Extremal elements of the family of subtraction sets with common $\\mathcal{P}$-positions in subtraction games",
+    "authors": [
+      "Takuto Maki"
+    ],
+    "abstract": "We consider the family of subtraction sets sharing $\\mathcal{P}$-positions in subtraction games, and discuss its extremal elements. For a set of positions $W$, we denote by $\\mathscr{S}(W)$ the family of subtraction sets whose $\\mathcal{P}$-position set coincides with $W$. We give the following results on $\\mathscr{S}(W)$: (1) the existence of the maximum element and its description; (2) a criterion for $\\mathscr{S}(W)$ to be non-empty; (3) a sufficient condition for a set to be minimum in $\\mathscr{S}(W)$; (4) the convexity of $\\mathscr{S}(W)$. Using these results, we can also describe $\\mathscr{S}(W)$, whenever it has a minimum element.",
+    "date": "2026-12-02"
+  },
+  {
+    "slug": "k4-six-goods-efx-menu-number",
+    "name": "A fair menu for six goods",
+    "section": "Problem 4",
+    "question": "Can two picking orders always achieve EFX for four agents and six goods with positive Borda valuations?",
+    "answer": "No. Six explicit profiles rule out every pair. Together with the paper’s upper bound this gives a minimum menu size of three.",
+    "kind": "Proof",
+    "files": [
+      "README.md",
+      "proof.tex",
+      "test_verify.py",
+      "verify.py"
+    ],
+    "check": null,
+    "id": "2612.02800",
+    "title": "First in, last out: fair drafts along a line and in the long run",
+    "authors": [
+      "Marcin Anholcer",
+      "Maciej Bartkowiak",
+      "Bartłomiej Bosek",
+      "Jarosław Grytczuk"
+    ],
+    "abstract": "In a draft, agents pick items one at a time in an order that is fixed before their preferences are known. An order is \\emph{universal} for a graph $G$ on the agents if, whenever the agents value the $m$ items by the Borda scores $m,m-1,\\dots,1$, sincere picking yields an allocation that is envy-free up to any item (EFX) along every edge of $G$. On complete graphs universal orders have at most $2n$ items, and whenever every component of $G$ has at least three vertices their length is linear in the number $n$ of agents. We show that on a path the longest universal order has $\\frac92n+O(n^{3/4})$ items. The upper bound, $3n+3\\alpha(G)+O(n^{3/4})$ for every connected graph $G$ with independence number $\\alpha(G)$, comes from counting the picks near the end of the draft. The matching construction gives neighbouring agents four and five items and lets the agents finish in the reverse order of their start: first in, last out. Longer drafts must relax EFX. If any $h$ items may be removed from a neighbour's bundle, the least feasible $h$ is of order $\\sqrt{m/n}$. For drafts run in $T$ rounds, round robin needs about $\\sqrt{2(n-1)T/n}$ removals, the snake draft about $\\sqrt{2(n-2)T/n}$, and no order of rounds fewer than about $\\sqrt{2(n-2)(n+1)T/(n(n+2))}$; for up to twenty agents and ninety rounds the snake draft is within one removal of the optimum. Finally, on the four-cycle $11$ items are impossible although $12$, $13$ and $14$ are possible, and a menu of three orders succeeds where every single order fails.",
+    "date": "2026-12-01"
+  },
+  {
+    "slug": "threshold-distance-two-level-inertia",
+    "name": "Two-level threshold graph inertia",
+    "section": "Problem 1, two levels",
+    "question": "When does the distance matrix have at least two positive eigenvalues?",
+    "answer": "The four block sizes must dominate at least one of 15 minimal signatures coordinate by coordinate. All signatures appear in the proof.",
+    "kind": "Proof",
+    "files": [
+      "README.md",
+      "proof.tex",
+      "test_verify.py",
+      "verify.py"
+    ],
+    "check": null,
+    "id": "2612.02794",
+    "title": "The inertia of the distance matrix of threshold graphs",
+    "authors": [
+      "Dionatan R. Schmidt",
+      "Fernando C. Tura"
+    ],
+    "abstract": "Let $G$ be a connected threshold graph with creation sequence $0^{t_1}1^{s_1}\\cdots0^{t_h}1^{s_h}$, and let $D$ be its distance matrix. We prove that the number of positive eigenvalues of $D$ is at least $\\lfloor(h+\\tfrac32)\\theta/\\pi+\\tfrac12\\rfloor$, where $\\theta=\\arccos(3/4)$, and at most $h+1$; thus, in contrast with trees, it grows linearly with $h$. Both bounds are sharp for every $h$: the lower bound is the number of positive distance eigenvalues of the antiregular graph, whose inertia we determine, and the upper bound is attained exactly when the tridiagonal matrix with diagonal $(t_1-2,s_1,t_2,s_2,\\dots,t_h,s_h-2)$ and off-diagonal entries $\\sqrt2$ is positive definite. We also show that, if $t_1\\ge2$, the $(h+1)$-th largest eigenvalue of $D$ lies in the interval $(-1,\\min\\{t_1-2,\\,s_h/2-1\\})$. The proofs rest on an explicit congruence between $D-\\lambda I$ and the direct sum of a scalar matrix and a symmetric tridiagonal matrix of order $2h$ whose entries are linear in $\\lambda$. This reduction also gives a short proof of the description of the distance spectrum due to Lu, Huang and Lou, an interpretation in terms of inertia of a tridiagonal matrix of Alazemi, An\\dj eli\\'c, Koledin and Stani\\'c, and an algorithm that computes the inertia of $D-\\lambda I$ with $O(h)$ arithmetic operations.",
+    "date": "2026-12-01"
+  },
+  {
+    "slug": "weighted-spinal-tree-fiedler-extrema",
+    "name": "Fiedler extrema on weighted spinal trees",
+    "section": "Weights question",
+    "question": "Must the Fiedler extrema remain diametral when edge weights are allowed?",
+    "answer": "No. Even with unit spine weights and single-edge pendant paths the ratio of extremal distance to diameter can approach zero.",
+    "kind": "Counterexample",
+    "files": [
+      "README.md",
+      "proof.tex",
+      "test_verify.py",
+      "verify.py"
+    ],
+    "check": null,
+    "id": "2612.02764",
+    "title": "When the branches fit inside the diameter: extremal entries of Fiedler vectors on trees",
+    "authors": [
+      "Santiago Pineda Montoya",
+      "Edisson Gallego González",
+      "Jaiberth Porras Barrera",
+      "Johan Heriberto Rúa Muñoz"
+    ],
+    "abstract": "Let $T$ be a finite tree and $u$ a Fiedler vector of its combinatorial Laplacian. Lederman and Steinerberger proved that if every vertex $\\kappa$ of a path $P_n$ carries pendant paths of length at most $\\frac{1}{20}\\min\\{\\kappa,n-\\kappa\\}$, then the extrema of $u$ are attained at the endpoints of $P_n$, and they suggested that the bound $\\min\\{\\kappa,n-\\kappa\\}-1$ might suffice. The suggested bound holds, as a special case of the following result. If some diametral path of $T$ contains every vertex of degree at least three, that is, if every branch is a pendant path fitting inside the diameter, then every global maximum and every global minimum of every Fiedler vector lie at distance $\\mathrm{diam}(T)$. The algebraic connectivity is simple except for one starlike configuration, whose Fiedler eigenspace is computed explicitly. Outside it, the endpoints of every diametral path containing all branching vertices carry the extrema, the vertices tying with them are determined by the combinatorics of $T$, and the admissible branch lengths cannot be increased at any vertex. The hypothesis cannot be weakened to the branching vertices lying on a common path: the twelve-vertex rose tree that Lef\\`evre identified as the smallest tree violating the longest path property is such an example, certified by hand and in exact arithmetic. The proof rests on a positivity argument that places the eigenvalue below the spectrum of every positive terminal segment of the path, grounded at its first vertex, before any resolvent comparison is made.",
+    "date": "2026-12-01"
+  },
+  {
+    "slug": "mesh-pattern-fibers",
+    "name": "Mesh patterns on 132-avoiding permutations",
+    "section": "§6, Questions 1–2",
+    "question": "Can one give explicit bivariate series and occurrence-preserving bijections for the distribution classes?",
+    "answer": "Nested integer thresholds give a nonrecursive multisum for every length-two mesh pattern. Matching equal ranks within each occurrence count gives a bijection using the paper’s equidistribution theorem. This leaves the classification on other host classes open.",
+    "kind": "Partial",
+    "files": [
+      "Mesh.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "check": "Lean 4.37.1 checked the comparison-table correspondence, coefficient extraction for a complete code list and occurrence_bijection under equal distributions. The generating-series interpretation is a written argument.",
+    "id": "2612.02532",
+    "title": "Distributions of mesh patterns of short lengths on 132-avoiding permutations",
+    "authors": [
+      "Akyedeli Galehenbek",
+      "Alice L.L. Gao",
+      "Sergey Kitaev",
+      "Ya-Xing Li",
+      "Yun Li",
+      "Amirzhan Zhanseitov"
+    ],
+    "abstract": "We study the distributions of all $1024$ mesh patterns of length $2$ on $132$-avoiding permutations and show that they fall into exactly $91$ equidistribution classes. Our proofs use pointwise identities, an involution on Catalan trees, and recursive generating functions. We also collect identities valid on arbitrary permutations, which apply to other host classes. At the avoidance level, the number of Wilf-equivalence classes is exactly $23$, by reversal from the classification of Tannock and Ulfarsson. We relate this known classification to the distribution classes and obtain explicit generating functions for several pattern statistics.",
+    "date": "2026-12-01",
+    "topics": [
+      [
+        "§6 (1) · Can the distributions be expressed without recursion?",
+        "Yes as explicit sums over nested integer tuples. The product contributes one factor of q for every occurrence. The number of summands still grows at the Catalan rate."
+      ],
+      [
+        "§6 (2) · Can the equalities be realized by bijections?",
+        "Yes. Rank a permutation among hosts with its score, then take the same rank in the target group. This uses the paper’s equal counts and can take exhaustive search."
+      ],
+      [
+        "§6 (3) · What about other host classes?",
+        "The classification for other classes, including 123-avoiders, is not settled here."
+      ]
+    ]
+  },
+  {
+    "slug": "dow-pattern-recurrence-index-two",
+    "name": "Double occurrence words of index two",
+    "section": "Conjecture 1",
+    "question": "How many leximin double occurrence words on n letters have recurrence index two?",
+    "answer": "For n at least three the count is (7n³ − 18n² − 7n + 30)/3. The proof classifies the possible first reductions.",
+    "kind": "Proof",
+    "files": [
+      "README.md",
+      "proof.tex",
+      "test_verify.py",
+      "verify.py"
+    ],
+    "check": null,
+    "id": "2612.00880",
+    "title": "Pattern Recurrence Indices of Double Occurrence Words",
+    "authors": [
+      "Tristan Cohen-Rider",
+      "Manda Riehl",
+      "Kaelin Wang Hu"
+    ],
+    "abstract": "Double occurrence words (DOWs) arise naturally in models of gene rearrangement in the ciliate Oxytricha trifallax, where scrambled micronuclear DNA is reorganized into functional genes during macronuclear development. We study the pattern recurrence index of a DOW, which is the minimum number of repeat and return reductions required to obtain the empty word. We prove that an optimal reduction sequence can always be chosen using only maximal reductions, allowing us to restrict the search space of an exact algorithm without sacrificing optimality. Using this result, we exhaustively compute the pattern recurrence indices of DOWs up to size 9 and examine randomly sampled DOWs up to size 24. Our computational results suggest approximately linear growth in the mean pattern recurrence index and increasing concentration of the normalized pattern recurrence index. As well, we investigate a randomized greedy algorithm and observe that its performance relative to optimality deteriorates as the size of the DOW increases. Finally, we conjecture a cubic expression for the number of leximin DOWs with pattern recurrence index two and verify it computationally for sizes 3 through 20.",
+    "date": "2026-12-01"
+  },
+  {
+    "slug": "cayley-avoidance",
+    "name": "Cayley permutations and insertion gaps",
+    "section": "§10, Questions 10.1–10.5",
+    "question": "How can we count Cayley avoiders with a specified maximum, and which insertion gaps are legal for a single larger letter?",
+    "answer": "A finite transfer computes every coefficient for a fixed alphabet, including the primitive counts. A gap bijection handles the whole one-larger-letter family. The single-larger-letter family has an explicit refined series. General equivalence testing remains open.",
+    "kind": "Partial",
+    "files": [
+      "Gaps.lean",
+      "README.md",
+      "Transfer.lean",
+      "verify.py"
+    ],
+    "check": "Lean 4.37.1 checked word_mem, word_unique, cayley_count, pointing and roots_bijection. These cover the coefficient recurrence and the insertion-profile bijections. The generating-series interpretation is written separately.",
+    "id": "2612.04388",
+    "title": "Length-four pattern avoidance in Cayley permutations via combinatorial species",
+    "authors": [
+      "Sebastian Song"
+    ],
+    "abstract": "Cerbai, Claesson, Ernst and Golab initiated the study of pattern-avoiding Cayley permutations through combinatorial species and resolved every pattern of length at most three. This report treats the length-four patterns 1121 and 1112. For 1121, deleting the 1's gives a shorter avoider, but reconstruction requires a weakly ordered pair of insertion gaps that may coincide. We encode this data by an L-species operation F^{<2>}[l] = F[l] x MSet_2(l), which records an unordered pair of roots with repetition allowed. The resulting species equations, together with a convolution form, give (1 - x - x^2/2) Cay(1121)'' = (x + 3) Cay(1121)' and (1 - x - x^2/2) Cay(1112)' = 2 Cay(1112) - 1. The second equation implies the first, so Cay(1112) = Cay(1121) as L-species. Their common generating series is 1/2 (1 + ((2 - sqrt(3))(x + 1 + sqrt(3))/(sqrt(3) - 1 - x))^(2/sqrt(3))), with coefficients 1, 1, 3, 13, 74, 522, 4394, 42982, ... . Reversal and complementation give six further patterns, producing an eight-element Cayley-equivalence class; direct enumeration at length five separates this class from every other length-four pattern. The counting equivalence itself already follows from Burstein and Mansour together with a result of Cerbai, Claesson, Ernst and Golab. The contribution here is the L-species formulation, the two-gap operation used for 1121, and the resulting explicit generating series.",
+    "date": "2026-11-30",
+    "topics": [
+      [
+        "10.1 · Can we count by alphabet size?",
+        "Yes, at every specified size. The transfer tracks missing letters. The single-larger-letter family also has an explicit bivariate series. A decision procedure comparing all alphabet sizes at once is still missing."
+      ],
+      [
+        "10.2 · How many words avoid 1122, 1221 or 1212?",
+        "The three transfer systems use residual words iijj, ijji and ijij for each i < j. The counts first separate at length six, with 4,340, 4,338 and 4,337 avoiders respectively."
+      ],
+      [
+        "10.3 · What changes for primitive 1212-avoiders?",
+        "Remember the last letter and exclude repetitions. Each primitive word of length r expands into C(n−1, r−1) words of length n. This overlaps 10.2."
+      ],
+      [
+        "10.4 · Can we write the series for maxima three and four?",
+        "Yes as a sum of finite matrix exponentials, one per alphabet. This is coefficientwise and does not give a fixed-size closed form."
+      ],
+      [
+        "10.5 · Is bounded multiset pointing sufficient?",
+        "Yes. With k inserted smallest letters, compress the allowed prefix counts. The number of roots is the smaller of k and m + ℓ − 1."
+      ]
+    ]
+  },
+  {
+    "slug": "universal-efx-draft-classification",
+    "name": "Maximal universal EFX drafts",
+    "section": "Problem 2",
+    "question": "Are there any other universal picking words of lengths 2n and 2n − 1?",
+    "answer": "The listed families exhaust both lengths for n ≥ 3. Their sizes are n! · 2ⁿ⁻¹ and n!, respectively.",
+    "kind": "Proof",
+    "files": [
+      "README.md",
+      "proof.tex",
+      "test_verify.py",
+      "verify.py"
+    ],
+    "check": null,
+    "id": "2611.41596",
+    "title": "How long can a draft be fair? Picking orders that guarantee EFX for every Borda profile",
+    "authors": [
+      "Marcin Anholcer",
+      "Maciej Bartkowiak",
+      "Bartłomiej Bosek",
+      "Jarosław Grytczuk"
+    ],
+    "abstract": "In a draft, agents take turns in a fixed order, and at each turn the current agent takes her favourite remaining item. Drafts are simple, transparent and need no preference reports. We ask which orders are fair \\emph{whatever the preferences are}. Agents rank the $m$ items and value them by the Borda scores $m,m-1,\\dots,1$, and envy is felt only along the edges of a graph $G$. An order is \\emph{universal} if it yields an allocation that is envy-free up to any item (EFX) along every edge, for every profile. We prove an exact formula for the worst EFX violation of a given order: it is the violation under a common ranking plus an explicit gain for each item taken by a third agent. Thus universality can be tested in linear time, although $(m!)^n$ profiles are involved. For two agents identical preferences are the worst case, and the orders that are fair after every pick are exactly the concatenations of $\\A\\B\\B\\A$ and $\\B\\A\\A\\B$, the Thue--Morse word among them. Universal orders of every length exist if and only if $G$ has an isolated vertex or a component $K_2$; otherwise every universal order has fewer than $17n+153\\,\\alpha(G)$ items. For complete graphs we determine all attainable lengths; for $n\\ge5$ agents they are $0,1,\\dots,n+1$, $2n-1$ and $2n$. In particular, the snake draft $1\\,2\\cdots n\\,n\\cdots2\\,1$ known from fantasy leagues is EFX for every profile, and for $n\\ge5$ no fixed order can handle more items.",
+    "date": "2026-11-30"
+  },
+  {
+    "slug": "bifix-free-shift-invariant-cycles",
+    "name": "Cycles of binary shift maps",
+    "section": "Bifix-free cycle structure",
+    "question": "Does changing the bifix-free word change cycle counts when its length does not divide the input length?",
+    "answer": "No. All cycles have power-of-two lengths, and counts of the associated cyclic avoiders are independent of the chosen word at fixed length.",
+    "kind": "Proof",
+    "files": [
+      "README.md",
+      "proof.tex",
+      "test_verify.py",
+      "verify.py"
+    ],
+    "check": null,
+    "id": "2611.41513",
+    "title": "Shift-invariant functions with the polynomial composition property",
+    "authors": [
+      "Björn Kriepke"
+    ],
+    "abstract": "Shift-invariant functions on $\\mathbb{F}_2^n$ play an important role in the design of cryptographic primitives, with the nonlinear map $\\chi$ used in SHA-3 being a prominent example. The iterates of $\\chi$ have an interesting algebraic behavior: they can be described using a family of functions whose composition behaves similar to polynomial multiplication. This structure leads to a connection between shift-invariant permutations and polynomial quotient rings. In this thesis, we investigate the general phenomenon underlying these constructions. We introduce the notion of a quasi-conserved landscape and a corresponding polynomial composition property. Our main result characterizes quasi-conserved landscapes as precisely those whose associated families of functions satisfy the polynomial composition property. We further classify the polynomial rings arising from this construction. This provides a general framework for the algebraic structures previously observed for $\\chi$ and several of its generalizations. Finally, we determine the complete cycle structure of the functions $\\chi^{(m)}$. We derive closed forms for generating functions encoding the number of cycles of each possible length by translating the problem into combinatorics on words. This description also yields asymptotic results for the number of cycles.",
+    "date": "2026-11-30"
+  },
+  {
+    "slug": "perfect-code-edge-repair-bounds",
+    "name": "Repairing perfect codes after edge deletion",
+    "section": "Problems 1, 2 and 4",
+    "question": "What is the largest finite repair cost and can costs vary widely between codes?",
+    "answer": "The maximum is the ceiling of (2n − 1)/3. The spread within a single connected graph is unbounded across the constructed family.",
+    "kind": "Partial",
+    "files": [
+      "README.md",
+      "proof.tex",
+      "test_verify.py",
+      "verify.py"
+    ],
+    "check": null,
+    "id": "2611.41121",
+    "title": "Maximum Edge Repair Costs of Perfect Codes in Graphs",
+    "authors": [
+      "L.M.Paleta"
+    ],
+    "abstract": "We study the worst-case number of vertex-membership changes needed to repair a perfect code after one edge deletion. We give general bounds and parity constraints, characterize repairs of costs one and two, determine exact maximum costs for paths, cycles, and complete graphs, and characterize all repaired perfect codes in regular graphs of degree at least two. For vertex-transitive graphs of such degree, finiteness follows from bondage bounds of Huang and Xu. We give a direct proof that, for every failed edge, an automorphic image of any specified initial code survives.",
+    "date": "2026-11-30"
+  },
+  {
+    "slug": "good-vertex-edge-ideal-regularity",
+    "name": "Regularity from bad vertices",
+    "section": "Question 3",
+    "question": "How does the bad-vertex set constrain the regularity of an edge ideal?",
+    "answer": "The graph problem reduces to the subgraph induced by bad vertices. In degrees at least three the analogous linear-resolution conclusion fails even without bad vertices.",
+    "kind": "Proof",
+    "files": [
+      "README.md",
+      "proof.tex",
+      "test_verify.py",
+      "verify.py"
+    ],
+    "check": null,
+    "id": "2611.40114",
+    "title": "Good-vertex splittability and constraints for regularity",
+    "authors": [
+      "Hoài Đào",
+      "Ritika Nair"
+    ],
+    "abstract": "In this paper, we introduce the concept of a good vertex for a monomial ideal, which is a variable in the support of the ideal that satisfies a specific exchange property. A good vertex for a squarefree monomial ideal is a shedding vertex of the Alexander dual simplicial complex. We explore several nice consequences of having a good vertex, particularly for edge ideals of graphs. If almost all vertices are good, the edge ideal has a linear resolution. We also develop an inductive technique in terms of good vertex to show that several families of monomial ideals have linear resolution. This technique gives the stronger property of good-vertex splittability, which extends the idea of vertex splittability first defined by Moradi and Khosh-Ahang. We use some techniques developed in this paper to show that squarefree monomial ideals whose `complements' are small enough are good-vertex splittable. Lastly, we present some sufficient combinatorial conditions for edge ideals having regularity at most $3$ in terms of forbidden induced subgraphs of size $5$ or $6$, complementing the recent work by Kanno.",
+    "date": "2026-11-29"
+  },
+  {
+    "slug": "ornamentation-lattice-min-chains",
+    "name": "Fewest longest chains in ornamentation lattices",
+    "section": "Question 3",
+    "question": "Which rooted trees minimize the number of maximum-length chains?",
+    "answer": "The rooted path wins through five vertices. At six, use two leaves and a three-edge arm at the root. From seven onward the unique minimum is the rooted star.",
+    "kind": "Partial",
+    "files": [
+      "README.md",
+      "proof.tex",
+      "test_verify.py",
+      "verify.py"
+    ],
+    "check": null,
+    "id": "2611.39188",
+    "title": "Chains of Maximum Length in Ornamentation Lattices",
+    "authors": [
+      "Minh-Chau Bach",
+      "Hyunseo Cho",
+      "Xiang Lu",
+      "Luka Todorovic"
+    ],
+    "abstract": "Ornamentation lattices of finite rooted trees, introduced by Defant and Sack, generalize the Tamari and Boolean lattices. We identify the spine of an ornamentation lattice with the lattice of order ideals of a poset of proper ancestor-descendant pairs, thereby reducing the enumeration of chains of maximum length to counting linear extensions. We obtain explicit formulas for the number of these chains for trees in which every vertex with at least two children has depth at most 2.",
+    "date": "2026-11-29"
+  },
+  {
+    "slug": "degree-forcing-abelian-cayley-hosts",
+    "name": "Degree forcing in abelian Cayley hosts",
+    "section": "Problem 3",
+    "question": "Can an induced subgraph force higher host degree, even far above its own maximum degree?",
+    "answer": "Yes. A clique with one edge removed supplies obstructions for every degree at least three. Other constructions give unbounded gaps and strong examples from degree four.",
+    "kind": "Proof",
+    "files": [
+      "README.md",
+      "proof.tex",
+      "test_verify.py",
+      "verify.py"
+    ],
+    "check": null,
+    "id": "2611.38617",
+    "title": "Degree deficiency, rigidity and a spectral obstruction for induced embeddings into abelian Cayley graphs",
+    "authors": [
+      "Rigobert Fokam Souop",
+      "Laurent Bitjoka"
+    ],
+    "abstract": "Let $\\eta(G)$ be the least order of a finite abelian group whose Cayley graph contains the connected graph $G$ as an induced subgraph. Generator classes give a weighted edge decomposition, whose minimum cost we characterize for arbitrary graphs. Commutativity gives stronger restrictions. If $G$ contains an induced copy of $K_4$ with one edge subdivided, then no host has degree four once $G$ has eight vertices, and none has degree five once $\\eta(G)\\ge 15$; the second result rests on a finite computation. We also prove $\\eta(G)\\ge 2\\lceil 7n/10\\rceil$ for cubic graphs of girth at least five on $n$ vertices. The Erd\\H{o}s-Kelly conditions and host-degree lower bounds alone give at most 14, 28 and 17 for the Petersen graph, the Desargues graph and a specified eleven-vertex graph, respectively. A character-sum obstruction for tight regular embeddings gives a computer-free proof of $\\eta=16$ for Petersen and $\\eta\\ge 30$ for Desargues. SAT computations with checked proofs give $\\eta=32$ for Desargues, 20 for the eleven-vertex graph and 36 for the smallest cubic graph without a perfect matching.",
+    "date": "2026-11-28"
+  },
+  {
+    "slug": "double-star-abelian-cayley-hosts",
+    "name": "Smallest abelian hosts for double stars",
+    "section": "Problem 1",
+    "question": "How small can an abelian Cayley graph containing a given double star be?",
+    "answer": "The rounded Kneser lower bound equals the monotone upper envelope for every pair of positive arm counts. Breakpoints give a square-root time evaluation.",
+    "kind": "Proof",
+    "files": [
+      "README.md",
+      "proof.tex",
+      "test_verify.py",
+      "verify.py"
+    ],
+    "check": null,
+    "id": "2611.38607",
+    "title": "Minimum abelian Cayley hosts: complete multipartite graphs, double stars, and a lower bound for the tree problem of Baba\\\"i and S\\^os",
+    "authors": [
+      "Rigobert Fokam Souop",
+      "Laurent Bitjoka"
+    ],
+    "abstract": "For a finite graph G, let $\\eta(G)$ be the least order of a finite abelian group having a Cayley graph that contains G as an induced subgraph. Babai and S\\'os showed that the largest value of $\\eta$ on n-vertex graphs is of order $n^2$, and raised the possibility of substantially smaller hosts for trees. We determine $\\eta$ for all complete multipartite graphs and for blow-ups of graphs meeting the Erd\\H{o}s-Kelly bound. For double stars, cyclic constructions and a rounded form of Kneser's theorem give exact values when one centre carries at most three leaves and, by exact integer computation, whenever each centre carries at most 150 leaves. Hence a linear bound for trees, if one exists, has constant at least 3. A counting argument shows that almost all cubic graphs need hosts of order at least a constant times $n^{6/5}$, but gives no superlinear bound for trees. We also give a computer-assisted census, with checked proofs, of the 995 connected graphs on at most seven vertices.",
+    "date": "2026-11-28"
+  },
+  {
+    "slug": "alon-tarsi-ohba-extremal-and-multigraph-gap",
+    "name": "The Alon–Tarsi Ohba extremum",
+    "section": "Questions 9.2–9.3",
+    "question": "Which graphs maximize the parameter, and does the coloring multigraph recover it?",
+    "answer": "Balanced complete bipartite graphs attain the maximum. The multigraph estimate has an unbounded gap at each fixed chromatic number of at least two.",
+    "kind": "Proof",
+    "files": [
+      "README.md",
+      "proof.tex",
+      "test_verify.py",
+      "verify.py"
+    ],
+    "check": null,
+    "id": "2611.37757",
+    "title": "An Alon-Tarsi analogue of Ohba's Theorem",
+    "authors": [
+      "Witold Sikora"
+    ],
+    "abstract": "Ohba proved that joining a graph $G$ to a large enough clique $K_k$ produces a chromatic-choosable graph. We study the same question for the Alon-Tarsi number: let $f(G)$ be the least $k$ with $\\mathrm{AT}(G\\vee K_k)=\\chi(G)+k$. Our main result is that, for a uniquely $\\chi$-colourable graph $G$, the whole infinite family $G\\vee K_k$ is governed by a single multigraph $M_G$ on $\\chi$ vertices: $f(G)=\\mathrm{AT}(M_G)-\\chi$. The proof removes the universal vertices with the dual Cauchy identity for Schur functions and then uses Lagrange interpolation on the colour classes. Since every graph can be made uniquely colourable by adding edges without changing its chromatic number, this has consequences for all graphs. We show that $f(G)$ is always finite, that $f(G)\\le n^2/8$ for every $n$-vertex graph, tight up to an additive $O(n)$, and that with high probability $f(G(n,1/2))=(\\frac12+o(1))\\,n\\log_2n$. Thus quadratically many universal vertices may be needed, as for DP-colouring and unlike list colouring. Every graph with at most $\\chi(G)+2\\sqrt{2\\chi(G)-2}-2$ vertices has Alon-Tarsi number $\\chi(G)$; the constant $2\\sqrt2$ is best possible for the Alon-Tarsi number, and for the paint number it improves the previously known bound $\\chi(G)+2\\sqrt{\\chi(G)-1}$. We also prove the on-line version of Ohba's conjecture for graphs with a proper $\\chi(G)$-colouring in which at most one colour class has more than two vertices. Combined with the constant term identities of Dyson and Morris, this reduction gives exact values of $f$ for bipartite graphs and for complete multipartite graphs in which all parts but one have the same size, and it determines $f$ up to an additive error of at most one for complete tripartite graphs.",
+    "date": "2026-11-27"
+  },
+  {
+    "slug": "reversible-threshold-conversion-bounds",
+    "name": "Reversible threshold conversion",
+    "section": "§6",
+    "question": "How small can a set that converts the whole graph be?",
+    "answer": "Summing the smaller of the threshold and degree plus one over the initial set gives at least n. This also yields a uniform-threshold bound.",
+    "kind": "Partial",
+    "files": [
+      "README.md",
+      "proof.tex",
+      "test_verify.py",
+      "verify.py"
+    ],
+    "check": null,
+    "id": "2611.37577",
+    "title": "Minimum Conversion Sets of f-reversible Processes on Paths",
+    "authors": [
+      "Volker Turau"
+    ],
+    "abstract": "We study $f$-reversible processes on a path $P_n$, in which synchronously each node $v$ flips its label whenever at least $f(v)$ of its neighbors disagree with it, for an arbitrary threshold function $f$. The central parameter is the minimum $f$-conversion set number $r_f(P_n)$, the smallest initial seed set guaranteeing eventual convergence to full activation, i.e., all nodes reach label $1$. We prove the lower bound $r_f(P_n) \\ge \\left\\lceil n/2\\right\\rceil$, valid for every choice of $f$, and completely classify threshold functions attaining each extreme: those for which $r_f(P_n) = \\left\\lceil n/2\\right\\rceil$ and those for which the process degenerates to $r_f(P_n) = n$. These results give an exact, non-asymptotic picture of extremal conversion behavior on the sparsest connected graphs, complementing existing hardness and constant-threshold results in the literature. Finally, we prove that the number of threshold functions $f$ with $r_f(P_n) = n$ can be computed in time $O(n)$ and that these threshold functions can be enumerated in time $O(n + I)$, where $I$ is the number of such threshold functions.",
+    "date": "2026-11-27"
+  },
+  {
+    "slug": "unipolar-cover-complexity",
+    "name": "Complexity of unipolar edge covers",
+    "section": "Question 3",
+    "question": "How hard is deciding whether two unipolar subgraphs cover all edges?",
+    "answer": "The decision is NP-complete. With the cover size given as input, it remains NP-complete on bipartite graphs.",
+    "kind": "Proof",
+    "files": [
+      "README.md",
+      "proof.tex",
+      "test_verify.py",
+      "verify.py"
+    ],
+    "check": null,
+    "id": "2611.35722",
+    "title": "Cover numbers by generalized split graphs and their subclasses",
+    "authors": [
+      "Donát Ákos Köller",
+      "Márton Marits"
+    ],
+    "abstract": "The cover number of a graph $G$ by a graph class $\\mathcal P$ is the minimum number of subgraphs of $G$ belonging to $\\mathcal P$ whose edge sets together cover the edge set of $G$. Marits (2026) asked for the exact values of the cover numbers by perfect, generalized split, co-unipolar and unipolar graphs. We show that the cover numbers by perfect, generalized split and co-unipolar graphs are not functions of the chromatic number $\\chi$ and the clique number $\\omega$. For all $n\\ge w\\ge2$ they attain the largest possible value $\\lceil\\log_2 n\\rceil$ on a graph with $\\chi=n$ and $\\omega=w$, and for $\\chi=\\omega=n$ they attain every value from $1$ to $\\lceil\\log_2 n\\rceil$. On the other hand, the cover numbers by co-unipolar and by generalized split graphs are at least $1+\\lceil\\log_2(\\chi/\\omega)\\rceil$ and $\\lceil\\log_2(\\chi/\\omega)\\rceil$, respectively, and these bounds are best possible up to small additive constants. For unipolar graphs we prove an exact formula: the cover number is the minimum, over all vertex sets $S$, of the larger of two quantities, namely the clique cover number of the subgraph induced by $S$ and the equivalence covering number of the subgraph induced by the remaining vertices. As consequences, we obtain an explicit formula for bipartite graphs, the exact values for complete bipartite graphs and for all hypercubes, a lower bound that is linear in $\\chi$, and the NP-completeness of deciding whether three unipolar graphs suffice, even for triangle-free graphs.",
+    "date": "2026-11-26"
+  },
+  {
+    "slug": "one-joined-path-trees-classification",
+    "name": "Trees assembled by joining paths",
+    "section": "Future work",
+    "question": "Which trees can be built by one-joining labeled paths?",
+    "answer": "Exactly the trees of maximum degree at most three whose degree-three vertices all lie on a single path.",
+    "kind": "Proof",
+    "files": [
+      "README.md",
+      "proof.tex",
+      "test_verify.py",
+      "verify.py"
+    ],
+    "check": null,
+    "id": "2611.34794",
+    "title": "Monoid Representation of the Determinants of the Adjacency Matrices of 1-joined Path Graphs",
+    "authors": [
+      "Daniel Pinzon",
+      "Daniel Pragel",
+      "Joshua Roberts",
+      "Zack Marshall",
+      "Olivia Strain"
+    ],
+    "abstract": "Following previous work by these authors, this paper explores all labeled path graphs joined by 1 edge where the labeling contains the information on how to join that graph. The algebraic structure that this operation has on the determinant of the adjacency matrix of the graph gives a finite monoid of matrices under matrix multiplication. We completely characterize the monoid using the representation theory discussed in Khovanov et al(2024). Finally, we demonstrate how these results can be used to find general formulas for the determinants of chains of 1-joined labeled paths.",
+    "date": "2026-11-25"
+  },
+  {
+    "slug": "permutohedron-nmp-failure-thresholds",
+    "name": "Normalized matching in the permutohedron",
+    "section": "Open Question 2",
+    "question": "Does normalized matching hold between consecutive levels below the mode?",
+    "answer": "For every fixed level j ≥ 2 it fails for all sufficiently large n. The note gives an explicit threshold.",
+    "kind": "Counterexample",
+    "files": [
+      "README.md",
+      "proof.tex",
+      "test_verify.py",
+      "verify.py"
+    ],
+    "check": null,
+    "id": "2611.34537",
+    "title": "Hall's condition between adjacent levels of the face lattice of the permutohedron",
+    "authors": [
+      "Giovanni Rossi"
+    ],
+    "abstract": "Let $\\OP$ be the poset of ordered set partitions of $[n]$, ordered by merging adjacent blocks; with a bottom element adjoined it is the face lattice of the permutohedron. Whether it has the Sperner property is open. We show that for every pair of adjacent levels, the smaller one can be matched into the larger one by parent--child pairs, except possibly for the pairs $(j,j+1)$ with $(28n-36)/39<j<(13n+5)/18$ (for small $n$ the window is slightly smaller still). This window has width about $n/234\\approx0.0043\\,n$. The largest level lies near $n/(2\\ln2)\\approx0.7213\\,n$, which we prove using the law of the block sizes of a uniformly random ordered set partition of $[n]$, and for $n$ large it falls inside the window. Since the level sizes are log-concave, Hall's condition for all pairs would make $\\OP$ Sperner. The proofs use explicit weights on the parent--child pairs; they reduce to a finite inequality between pairs of adjacent blocks. We explain why the simplest weights fail exactly at the boundary of a much larger window, and report computations supporting Hall's condition inside the window: exactly for $n\\le14$, and by equalizing flows for every window pair with $n\\le25$.",
+    "date": "2026-11-25"
+  },
+  {
+    "slug": "directed-weak-coloring-numbers",
+    "name": "Directed weak coloring numbers on paths",
+    "section": "Problems 3.5–3.6",
+    "question": "Can one control the two-sided weak coloring number using the outgoing one?",
+    "answer": "No. Every orientation of a path has outgoing value one. Orienting the whole path consistently recovers the undirected weak coloring number.",
+    "kind": "Counterexample",
+    "files": [
+      "README.md",
+      "proof.tex",
+      "test_verify.py",
+      "verify.py"
+    ],
+    "check": null,
+    "id": "2611.33681",
+    "title": "Generalized oriented chromatic numbers and oriented generalized coloring numbers of graphs",
+    "authors": [
+      "Wenwen Li",
+      "Jaroslav Nesetril",
+      "Daqing Yang"
+    ],
+    "abstract": "For a graph $G$ and a positive integer $q$, we bound the $q$-transitive oriented chromatic number $\\chi_o^q(G)$ in terms of the oriented weak coloring number $\\overrightarrow{wcol}_{2q}(G)$. For orientations with no directed cycle of length at most $2q$, we compare $q$-transitive oriented colorings with $\\vec P_{2q}$-preserving oriented colorings. We also show that the oriented strong $(2k-1)$-coloring number bounds the strong $k$-coloring number of $G$. These results characterize bounded expansion in terms of oriented generalized coloring numbers, generalized oriented chromatic number and homomorphisms of acyclic orientations.",
+    "date": "2026-11-25"
+  },
+  {
+    "slug": "oriented-weak-coloring-gap",
+    "name": "The oriented weak coloring gap",
+    "section": "Problems 1–2",
+    "question": "Does a linear comparison or an exact halving rule hold for the weak parameters?",
+    "answer": "Neither holds. Paths keep the outgoing parameter at one while the two-sided value grows. The strong parameters are outside this argument.",
+    "kind": "Counterexample",
+    "files": [
+      "README.md",
+      "proof.tex",
+      "test_verify.py",
+      "verify.py"
+    ],
+    "check": null,
+    "id": "2611.33681",
+    "title": "Generalized oriented chromatic numbers and oriented generalized coloring numbers of graphs",
+    "authors": [
+      "Wenwen Li",
+      "Jaroslav Nesetril",
+      "Daqing Yang"
+    ],
+    "abstract": "For a graph $G$ and a positive integer $q$, we bound the $q$-transitive oriented chromatic number $\\chi_o^q(G)$ in terms of the oriented weak coloring number $\\overrightarrow{wcol}_{2q}(G)$. For orientations with no directed cycle of length at most $2q$, we compare $q$-transitive oriented colorings with $\\vec P_{2q}$-preserving oriented colorings. We also show that the oriented strong $(2k-1)$-coloring number bounds the strong $k$-coloring number of $G$. These results characterize bounded expansion in terms of oriented generalized coloring numbers, generalized oriented chromatic number and homomorphisms of acyclic orientations.",
+    "date": "2026-11-25"
+  },
+  {
+    "slug": "av-3421-4312-cycle-type",
+    "name": "Cycle type from a permutation graph",
+    "section": "Conjectures 8.3 and 8.5",
+    "question": "Does the graph determine cycle type for permutations avoiding 3421 and 4312?",
+    "answer": "Yes. Isomorphic graphs give the same cycle type throughout this avoidance class.",
+    "kind": "Proof",
+    "files": [
+      "README.md",
+      "proof.tex",
+      "test_verify.py",
+      "verify.py"
+    ],
+    "check": null,
+    "id": "2611.33575",
+    "title": "Reflections in graphs",
+    "authors": [
+      "Sean Mandrick",
+      "Bridget Eileen Tenner",
+      "Vincent Vatter"
+    ],
+    "abstract": "We introduce and study an operation on graphs, called edge reflection, modeled on the effect of a reflection on the inversion graph of a permutation. The edge reflection length of a graph counts the fewest edge reflections needed to reduce it to the edgeless graph. Emptying a graph one edge at a time, or one vertex at a time, gives two upper bounds on this length, and each holds with equality precisely when the graph is a forest. For the edge bound we say more: the cyclomatic number of the graph bounds, above and below, the difference between the graph's size and its edge reflection length. Returning to permutations, we show that the edge reflection length of an inversion graph is at most the reflection length of any permutation realizing it, with equality whenever each connected component of the inversion graph has cyclomatic number at most one.",
+    "date": "2026-11-25"
+  },
+  {
+    "slug": "chromatic-real-logconcavity-classes",
+    "name": "Log-concavity beyond chordal graphs",
+    "section": "Problem 1",
+    "question": "Which cycle chromatic polynomials satisfy the real log-concavity bound above the clique number?",
+    "answer": "Odd cycles and the four-cycle satisfy it. Every even cycle of length at least six fails at 7/3.",
+    "kind": "Partial",
+    "files": [
+      "README.md",
+      "proof.tex",
+      "test_verify.py",
+      "verify.py"
+    ],
+    "check": null,
+    "id": "2611.32465",
+    "title": "A sharp form of Welsh's log-concavity inequality for chromatic polynomials",
+    "authors": [
+      "Meiqiao Zhang",
+      "Fengming Dong"
+    ],
+    "abstract": "Let $G$ be a simple graph of order $n\\ge 1$, and let $P_G(x)$ be its chromatic polynomial. In the early 1970s, Welsh conjectured that $P_G(k)^2 \\ge P_G(k-1)P_G(k+1)$ holds for any positive integer $k$. This conjecture was also independently proposed by Brenti in 1992, while in 1997, Seymour disproved it for $k=6$ by constructing an infinite family of graphs of sufficiently large order as counterexamples. In 2005, Dong, Koh and Teo conjectured that $P_G(x)^2 \\ge P_G(x-1)P_G(x+1)$ holds for all real $x\\ge n$. In this paper, we prove that the inequality holds for all real $x\\ge n-1$. Equality holds if and only if $n\\ge 2$, $G$ is complete, and $x=n-1$. Moreover, the bound $x\\ge n-1$ is best possible for every $n\\ge 2$.",
+    "date": "2026-11-24"
+  },
+  {
+    "slug": "biconnected-rooted-connected-subgraphs",
+    "name": "Rooted connected induced subgraphs",
+    "section": "Conjecture 8.1",
+    "question": "How few connected induced subgraphs can contain all prescribed roots in a 2-connected graph?",
+    "answer": "Distribute the remaining vertices as evenly as possible among the roots. One plus the sum of the resulting triangular numbers is a lower bound.",
+    "kind": "Proof",
+    "files": [
+      "README.md",
+      "proof.tex",
+      "test_verify.py",
+      "verify.py"
+    ],
+    "check": null,
+    "id": "2612.00029",
+    "title": "Graphs with a given number of cut vertices and the fewest connected induced subgraphs",
+    "authors": [
+      "Ahmed Alghafri",
+      "Audace A. V. Dossou-Olory"
+    ],
+    "abstract": "For a graph $G$, let $N(G)$ be the number of nonempty vertex sets that induce a connected subgraph. In 2021 the second author determined the maximum of $N$ over the connected graphs of order $n$ with exactly $c$ cut vertices, showed that the cycle is the minimiser for $c=0$, and asked for the minimisers for $c>0$. We answer this question for $c\\in\\{1,2,3,4\\}$ and for $c\\ge n-4$, for every $n$. In all these cases the minimiser is unique, and it is a \\emph{chain}: a path whose two end vertices carry a pendant vertex, two pendant vertices or a cycle. For $1\\le c\\le4$ and $n\\ge2c+3$ ($n\\ge6$ if $c=1$) it is the tadpole formed by the cycle $C_{n-c}$ and a pendant path of $c$ vertices, with $N=\\binom{c-1}2+3c+(c+2)\\binom{n-c}2$; for $c\\ge n-4$ it is the Li--Wang tree with $n-c$ leaves; three small cases remain. For $c=n-4$ we also determine the next three smallest values of $N$. As corollaries we obtain the unicyclic minimisers for $c\\le4$ and for $c=n-4$, which answers a question from earlier work in these cases. We conjecture that for every $c$ all minimisers are chains, and support this by an exhaustive computation for $n\\le12$. Unlike the analogous problem for connected subgraphs that need not be induced, solved by Pandey and Ravi for at most four cut vertices, the optimal chain is not always a tadpole: a chain with two cycles ties at $(n,c)=(12,6)$ and wins at $(13,7)$.",
+    "date": "2026-11-22"
+  },
+  {
+    "slug": "distance-hereditary-odd-chromatic",
+    "name": "Odd coloring of distance-hereditary graphs",
+    "section": "Research direction",
+    "question": "What bound on the odd chromatic number follows from the clique number?",
+    "answer": "Three times the clique number suffices. The bound is attained at each clique number of at least two.",
+    "kind": "Proof",
+    "files": [
+      "README.md",
+      "proof.tex",
+      "test_verify.py",
+      "verify.py"
+    ],
+    "check": null,
+    "id": "2611.29332",
+    "title": "Odd Chromatic Number of Graph Classes: Bounds and Structural Results",
+    "authors": [
+      "Musarof Hossain",
+      "Sandeep Kumar",
+      "Vikash Tripathi",
+      "Mirza Galib Anwarul Husain Baig"
+    ],
+    "abstract": "A proper coloring of a graph $G$ is called an \\emph{odd coloring} if, for every non-isolated vertex $v\\in V(G)$, there exists a color that occurs an odd number of times in the open neighborhood of $v$. For a graph $G$, the minimum number of colors required for such a coloring is called the {\\em odd chromatic number}, denoted by $\\chi_{o}(G)$. The odd chromatic number has been well-studied from both combinatorial and algorithmic perspectives, and several bounds on $\\chi_o(G)$ are known. In this paper, we establish tight bounds on $\\chi_o(G)$ for several graph classes. In particular, we obtain the following results: 1. For every block-cactus graph $G$, we prove that $\\chi_o(G) \\leq \\max \\{5,\\omega(G)+1\\}$, where $\\omega(G)$ denotes the clique number of $G$. 2. For block graphs and proper interval graphs, we establish the bounds $\\omega(G) \\leq \\chi_o(G) \\leq \\omega(G)+1$. 3. For a bipartite circle graph, we prove that $\\chi_o(G) \\leq 6$. This settles an open question asked by Davis et al., 2026. 4. For every biconvex bipartite graph $G$, we prove that $\\chi_o(G) \\leq 5$. 5. For $C_4$-free cographs $G$, we establish the bound $\\chi_o(G) \\leq \\omega(G)+1$. Moreover, we characterize block graphs, proper interval graphs, and cactus graphs based on their odd chromatic number.",
+    "date": "2026-11-22"
+  },
+  {
+    "slug": "unicyclic-sqrt-spectral-radius-degrees",
+    "name": "Square-root spectra of unicyclic graphs",
+    "section": "Problem 2",
+    "question": "Which maximum degrees occur at spectral radius √k and a prescribed even cycle length?",
+    "answer": "For nonsquare k ≥ 5 all degrees from the ceiling of (k + 1)/2 to k − 1 occur. A spectral lower bound restricts the remaining cases.",
+    "kind": "Partial",
+    "files": [
+      "README.md",
+      "proof.tex",
+      "test_verify.py",
+      "verify.py"
+    ],
+    "check": null,
+    "id": "2611.28588",
+    "title": "Spectral radii of connected graphs with prescribed maximum degree",
+    "authors": [
+      "Fengming Dong"
+    ],
+    "abstract": "For a real number $\\alpha>0$ and a positive integer $r$, we give recursive characterizations of the existence of finite simple connected graphs $G$ with adjacency spectral radius $\\rho(G)=\\alpha$ and maximum degree $\\Delta(G)\\le r$ (or $=r$). Adding one vertex to a graph $F$ at a time to update the Schur-complement $q=\\alpha-{\\mathbf b}^{\\mathsf T}B^{-1}{\\mathbf b}$, where $B=\\alpha I-A(F)$ is positive definite and ${\\mathbf b}$ is a nonzero $0$--$1$ that specifies the neighbours of $z$ in $F$. Realizability is characterized by admissible constructions with positive intermediate outputs $q$ and a final zero output. We also establish a reduction for a graph $G$ obtained by attaching pairwise disjoint rooted trees, each by a single edge, to a nonempty connected graph $H$. Assume that $\\alpha I-A(T)\\succ0$ for every attached tree $T$. For each $z\\in V(H)$, let $q_{z,1},\\ldots,q_{z,s_z}$ be the positive root pivots obtained by the scalar tree recursion for the trees attached to $z$, and set \\[ a_z=\\alpha-\\sum_{j=1}^{s_z}q_{z,j}^{-1}, \\qquad M_H(\\mathbf a)=\\operatorname{diag}(a_z:z\\in V(H))-A(H), \\] where an empty sum is zero. Then $\\rho(G)=\\alpha$ if and only if $M_H(\\mathbf a)\\succeq0$ and $\\det M_H(\\mathbf a)=0$. Taking $H=K_1$ recovers the tree criteria, while $\\delta(H)\\geq2$ gives criteria for graphs with prescribed 2-core $H$. In particular, for unicyclic graphs of prescribed cycle length, path continuants reduce the spectral condition to positivity inequalities and one scalar equation.",
+    "date": "2026-11-21"
+  },
+  {
+    "slug": "connected-cayley-density-abelian",
+    "name": "Connected Cayley intersection density",
+    "section": "§7",
+    "question": "Can the density for a rank-two p-group times a cyclic q-group be evaluated explicitly?",
+    "answer": "Reduce to local counts on the p-group. Sorting their weights and enforcing generation yields a finite formula for the optimum.",
+    "kind": "Proof",
+    "files": [
+      "README.md",
+      "proof.tex",
+      "test_verify.py",
+      "verify.py"
+    ],
+    "check": null,
+    "id": "2611.26732",
+    "title": "Connected Cayley Approximation of Power Graphs of Finite Groups",
+    "authors": [
+      "Zahra Rabie",
+      "Mohammad A. Iranmanesh"
+    ],
+    "abstract": "For a nontrivial finite group \\(G\\), we define its connected intersection density as the maximum, over all connected Cayley graphs on \\(G\\), of the proportion of edges that also belong to the undirected power graph of \\(G\\). We show that this density is \\(1\\) if and only if \\(G\\) is cyclic, and that it is \\(1/4\\), \\(1/6\\), and \\(1/12\\) for \\(A_4\\), \\(S_4\\), and \\(A_5\\), respectively. For the dihedral group of order \\(2n\\), with \\(n\\geq 3\\), we give a general formula and show that the connected intersection density equals \\((\\binom{n}{2}+1)/n^2\\) if and only if \\(n\\) is a prime power. We also give a formula for the connected intersection density of dicyclic groups. For generalized quaternion groups of order \\(2N\\), where \\(N=2^{m-1}\\geq 4\\), the density is \\(\\frac{N^2+8}{2N(N+1)}\\). For the elementary abelian group \\(C_p^r\\), where \\(p\\) is prime and \\(r\\geq 1\\), the density is \\(p^{1-r}\\).",
+    "date": "2026-11-19"
+  },
+  {
+    "slug": "non-overlapping-unidomination-thresholds",
+    "name": "Thresholds for non-overlapping unidomination",
+    "section": "Complexity thresholds",
+    "question": "Where does the decision problem become hard on connected graphs?",
+    "answer": "It is trivial at thresholds at most one and NP-complete at every fixed rational threshold above one. The note also studies split graphs and growing thresholds.",
+    "kind": "Partial",
+    "files": [
+      "README.md",
+      "proof.tex",
+      "test_verify.py",
+      "verify.py"
+    ],
+    "check": null,
+    "id": "2611.21210",
+    "title": "Full-Cover and Non-Overlapping Uni-domination in Graphs: Bounds and Complexity",
+    "authors": [
+      "Florent Foucaud",
+      "Yan Gerard",
+      "Christian Laforest",
+      "Le Vu Pham"
+    ],
+    "abstract": "A vertex is uni-dominated by a set $S \\subseteq V(G)$ if exactly one vertex of $S$ lies in its closed neighborhood, and the uni-domination number $\\mathrm{ud}^*(G)$ is the largest number of vertices a single set can uni-dominate. The graphs admitting an efficient dominating set are those with $\\mathrm{ud}^*(G) = n$. Hedetniemi and Rall asked for the largest constant $c$ with $\\mathrm{ud}^*(T) \\geq c \\cdot n$ for every tree $T$ of order $n$. We answer their question: the constant is $4/5$, and a set attaining it can be computed in linear time. This set is moreover a dominating set. Recall that an efficient dominating set satisfies two requirements at once: it dominates every vertex, and it dominates no vertex twice. Our set satisfies the first one, which leads us to study $\\mathrm{ud}^*$ under each of the two requirements separately, giving the Full-Cover variant $\\mathrm{ud}^*_0$ and the Non-Overlapping variant $\\mathrm{ud}^*_+$. The two behave very differently: on arbitrarily large graphs $\\mathrm{ud}^*_0$ may remain bounded by a constant, whereas $\\mathrm{ud}^*_+$ always grows with the order. We present bounds for both, and show that the associated decision problems are polynomial for constant thresholds and NP-complete for the thresholds $\\lceil \\sqrt[c]{n} \\rceil$ and $4\\sqrt{n}$, respectively, the latter even on split graphs. Finally, we show that neither of the two parameters bounds the other.",
+    "date": "2026-11-16"
+  },
+  {
+    "slug": "esi-set-interval-graphs-poly",
+    "name": "External support on interval graphs",
+    "section": "Open question",
+    "question": "Can maximum externally supported independent sets be found in polynomial time on interval graphs?",
+    "answer": "Yes, including the weighted version. The dynamic program takes O(n⁴) time and O(n³) space.",
+    "kind": "Proof",
+    "files": [
+      "README.md",
+      "proof.tex",
+      "test_verify.py",
+      "verify.py"
+    ],
+    "check": null,
+    "id": "2611.28073",
+    "title": "Externally supported independence in split and proper interval graphs",
+    "authors": [
+      "Dragana Božović",
+      "Tanja Dravec",
+      "Aleksander Kelenc"
+    ],
+    "abstract": "An independent set $B$ in a graph $G=(V,E)$ satisfying the additional condition that the vertices in $N(B)$ are dominated by vertices in $V(G) \\setminus N[B]$ is called an externally supported independent set (ESI-set for short). The maximum cardinality of such a set in $G$ is called externally supported independence number of $G$. We study the externally supported independence number in split graphs and proper interval graphs, two graph classes with unbounded clique-width. For split graphs we investigate the structure and computational complexity of the ESI Set problem. We prove that the ESI Set problem remains NP-complete when restricted to split graphs, while also establishing simple upper and lower bounds for the externally supported independence number. These bounds are sharp for a wide range of split graphs. For split graphs, we further investigate the relationship between the externally supported independence number and the isolation number. In particular, we characterize when an optimal ESI-set yields an optimal isolating set, and conversely, when an optimal isolating set yields an optimal ESI-set. Finally, we consider proper interval graphs and present a linear-time algorithm for finding a maximum ESI-set of an arbitrary proper interval graph.",
+    "date": "2026-11-13"
+  },
+  {
+    "slug": "pyranim-isomorphism-collision-limit",
+    "name": "When two Pyranim states coincide",
+    "section": "Open Question 4",
+    "question": "Does the nth root of the probability of isomorphic game states tend to one?",
+    "answer": "Yes. Bounds on both sides show subexponential decay of the collision probability.",
+    "kind": "Proof",
+    "files": [
+      "README.md",
+      "proof.tex",
+      "test_verify.py",
+      "verify.py"
+    ],
+    "check": null,
+    "id": "2611.16153",
+    "title": "Enumerating Pyranim Isomorphisms",
+    "authors": [
+      "Yoav Binyamin",
+      "Evan Kniffen"
+    ],
+    "abstract": "We study a Nim-adjacent poset game, where chips are arranged in a pyramid and two players take turns removing chips that do not currently support chips to the upper-left and upper-right; upon removing this chip, all supported chips above are also removed. Play continues until the final chip is removed. We use a bijection between the game states, Dyck paths, and unit interval graphs to count the number of possible game states up to isomorphism.",
+    "date": "2026-11-12"
+  },
+  {
+    "slug": "almost-symmetric-symmetrization-image",
+    "name": "Symmetrization of numerical semigroups",
+    "section": "§5",
+    "question": "Does every symmetric numerical set arise by symmetrization?",
+    "answer": "No. The image misses a family of sets for every odd Frobenius number at least five. The note characterizes the part of the image containing 2.",
+    "kind": "Partial",
+    "files": [
+      "README.md",
+      "proof.tex",
+      "test_verify.py",
+      "verify.py"
+    ],
+    "check": null,
+    "id": "2611.14268",
+    "title": "A Symmetrization for Almost Symmetric Numerical Semigroups",
+    "authors": [
+      "Manuel Delgado",
+      "Meral Süer",
+      "Mehmet Yeşil"
+    ],
+    "abstract": "We characterize almost symmetric numerical semigroups in terms of their associated Young diagrams, showing that almost symmetry is equivalent to a simple numerical identity relating the genus, the type, and the number of small elements, and also to a combinatorial condition on the hook lengths of the diagram. We then introduce a symmetrization procedure that associates with each almost symmetric numerical semigroup a symmetric numerical set. This yields a map from the set of almost symmetric numerical semigroups to the set of symmetric numerical sets. We also present experimental data on the image of this map and on the proportion of its elements that are numerical semigroups. The results show, in particular, that the map is far from injective and that its image contains many numerical sets that are not semigroups.",
+    "date": "2026-11-10"
+  },
+  {
+    "slug": "inherent-two-rooted-leaf-deletion-disproof",
+    "name": "Deleting a rooted leaf edge",
+    "section": "§5, second conjecture",
+    "question": "Does removing the edge at a leaf root preserve inherence?",
+    "answer": "No. A family of even paths loses inherence after the edge is removed, leaving an isolated root and a centrally rooted odd path.",
+    "kind": "Counterexample",
+    "files": [
+      "README.md",
+      "proof.tex",
+      "test_verify.py",
+      "verify.py"
+    ],
+    "check": null,
+    "id": "2611.06636",
+    "title": "Non-induced inherent graphs",
+    "authors": [
+      "Vladimir Gurvich",
+      "Matjaž Krnc",
+      "Martin Milanič",
+      "Mikhail Vyalyi"
+    ],
+    "abstract": "Concepts of avoidable paths and inherent two-rooted graphs were recently introduced for the case of induced subgraphs. In this paper, we translate this framework to the setting of not necessarily induced (NNI) subgraphs, where the structural constraints, as well as conclusions, are significantly relaxed. We develop a new sufficient condition for inherence, and use it to provide complete characterizations of inherent two-rooted paths and forks. We show that for these families, the obvious necessary condition for inherence from the induced case is sufficient in the NNI setting. To complement these results, we introduce two general methods for proving non-inherence and apply them to demonstrate the non-inherence of several classes of two-rooted trees. Keywords: subgraph, two-rooted graph, two-rooted tree, avoidable two-rooted graph, inherent two-rooted graph",
+    "date": "2026-11-04"
+  },
+  {
+    "slug": "constant-sum-gap-partitions-union",
+    "name": "Partitions with constant gap sums",
+    "section": "Conclusion",
+    "question": "How do the partition classes combine over all constants, and why does parity matter?",
+    "answer": "Account for common singleton partitions only once. At even length the middle gap pairs with itself, forcing the common sum to be even.",
+    "kind": "Proof",
+    "files": [
+      "README.md",
+      "proof.tex",
+      "test_verify.py",
+      "verify.py"
+    ],
+    "check": null,
+    "id": "2611.06417",
+    "title": "On Partitions with Constant-Sum Gap Sequences",
+    "authors": [
+      "Halime Ömrüuzun Seyrek"
+    ],
+    "abstract": "We introduce and study \\emph{constant-sum gap partitions}: for a fixed nonnegative integer $C$, these are partitions $\\lambda=(\\lambda_1,\\ldots,\\lambda_k)$ whose successive differences $d_i=\\lambda_{i+1}-\\lambda_i$ satisfy $d_i+d_{k-i}=C$ for all valid $i$. We derive the generating function for this family, treating partitions of odd and even length separately, and compute it explicitly for $C=0, 1,2,3,4$. We then construct explicit bijections between constant-sum gap partitions with $2m+1$, respectively $2m$, parts and partitions into odd, respectively even, parts in which parts below the largest part have bounded multiplicity, together with an exact weight relation between a partition and its image. Finally, we give a geometric characterization of constant-sum gap partitions in terms of their Ferrers diagrams: removing a prescribed, linearly growing number of cells from each row renders the diagram symmetric about its middle row, for both the odd- and even-length cases.",
+    "date": "2026-11-04"
+  },
+  {
+    "slug": "bruhat-intervals-polytopal-lean4",
+    "name": "Lattice Bruhat intervals are polytopal",
+    "section": "Theorem 1.1",
+    "question": "Can the published face-lattice realization be formalized in Lean?",
+    "answer": "The formalization constructs a full-dimensional convex polytope for each nontrivial lattice Bruhat interval. This record revisits a theorem already proved by Gao and Gui.",
+    "kind": "Formalization",
+    "files": [
+      "README.md",
+      "lean/proof_arxiv_2610_17798_readable.lean",
+      "lean/proof_arxiv_2610_17798_submitted.lean",
+      "lean/statement_arxiv_2610_17798.lean"
+    ],
+    "check": null,
+    "id": "2610.17798",
+    "title": "Lattice Bruhat intervals are polytopal",
+    "authors": [
+      "Yibo Gao",
+      "Tao Gui"
+    ],
+    "abstract": "For a Bruhat interval $[x,y]$ in an arbitrary Coxeter group which is a lattice, we give a type-uniform construction of a convex polytope whose complete face lattice realizes $[x,y]$. This gives a polytopal realization of the coincidence between classical Kazhdan--Lusztig polynomials for lattice Bruhat intervals and Stanley's toric $g$-polynomials. Consequently, the Kazhdan--Lusztig polynomial of a lattice Bruhat interval cannot have internal zeros, satisfies a multiplicative strengthening of monotonicity, and obeys the generalized upper bound theorem for polytopes. For lattice Bruhat intervals in finite Weyl groups, we explain the relation with the toric geometry of Richardson varieties and derive formulas for their local and global intersection cohomology, as well as a Boolean criterion for rational smoothness. We conjecture that the coefficients of these Kazhdan--Lusztig polynomials form an $M$-sequence.",
+    "date": "2026-10-13"
+  },
+  {
+    "slug": "carousel-tournament-cyclic-hamilton",
+    "name": "Cyclic decompositions of carousel tournaments",
+    "section": "Problem 1.2",
+    "question": "Which carousel tournaments admit cyclic Hamilton cycle decompositions?",
+    "answer": "Nontrivial odd prime powers fail, as do orders 15 and 21. For order 3q with prime q at least 11 the construction succeeds. The note also treats other semiprimes.",
+    "kind": "Partial",
+    "files": [
+      "README.md",
+      "proof.tex",
+      "test_verify.py",
+      "verify.py"
+    ],
+    "check": null,
+    "id": "2610.07102",
+    "title": "Cyclic Hamilton Cycle Decompositions of Carousel Tournaments of Order $pq$",
+    "authors": [
+      "Hongci Liao",
+      "Yongju Peng",
+      "Guang Li",
+      "Yingbin Ma"
+    ],
+    "abstract": "Kelly's conjecture asks whether every regular tournament admits a Hamilton cycle decomposition. Motivated by its symmetry-preserving extension, we study cyclic Hamilton decompositions of carousel tournaments. For an odd integer $n$, let \\[ T_n=\\Cay\\left( \\mathbb Z_n,\\left\\{1,2,\\ldots,\\frac{n-1}{2}\\right\\} \\right) \\] be the carousel tournament. We ask whether $T_n$ has a Hamilton decomposition invariant under translation by $1$. Although the answer is immediate when $n$ is prime, composite orders introduce a genuine obstruction: nonunit differences generate short cycles rather than Hamilton cycles. We resolve a general composite-order family by proving that, whenever $n=pq$ for primes $7\\le p<q$, the tournament $T_n$ admits a cyclic Hamilton cycle decomposition. The proof combines Hamiltonian difference sequences over prime fields with a matching argument that constructs two base paths with disjoint difference sets in $\\mathbb Z_{pq}$. Thus our result gives an infinite family supporting the cyclic, symmetry-preserving extension of the Hamilton decomposition problem for regular tournaments.",
+    "date": "2026-10-05"
+  },
+  {
+    "slug": "bipartite-even-q-kernels",
+    "name": "Even q-kernels in bipartite digraphs",
+    "section": "Question 1.4",
+    "question": "Does the odd-q bound extend to even q under strong connectivity?",
+    "answer": "No. The family on q(q+2)s + 2 vertices has minimum kernel size (q+1)s. The excess over n/(q+1) grows linearly.",
+    "kind": "Counterexample",
+    "files": [
+      "README.md",
+      "lean_disproof.lean",
+      "lean_statement.lean",
+      "proof.tex",
+      "test_verify.py",
+      "verify.py"
+    ],
+    "check": null,
+    "id": "2608.00825",
+    "title": "Small $q$-kernels in digraphs",
+    "authors": [
+      "Irena Penev",
+      "Maya Stein",
+      "Ana Trujillo-Negrete"
+    ],
+    "abstract": "We address three questions of Spiro [Europ. J. Combin., 133:Paper No. 104307, 2026] on smallest $q$-kernels in digraphs. All three questions are on the existence of small $q$-kernels in digraphs, where 'smallness' is measured in different ways. We answer one of these questions in the affirmative, and the other two in the negative. We further study the latter two questions in the context of bipartite digraphs. In particular, we show that in the bipartite setting, the answer to one of the two questions is affirmative if and only if $q$ is odd. For the other question, we show that the answer is positive when the digraph is bipartite and $q$ is odd (the case when the digraph is bipartite and $q$ is even remains open).",
+    "date": "2026-08-01"
+  },
+  {
+    "slug": "flow-reconfiguration-zk-to-k",
+    "name": "Reconfiguration of nowhere-zero flows",
+    "section": "Problem 2.6",
+    "question": "Does connectivity transfer between modular and integer flow spaces?",
+    "answer": "Yes for k from two through five. For k at least six a single modular move may have no adjacent lifts. This leaves the general connectivity question open.",
+    "kind": "Partial",
+    "files": [
+      "README.md",
+      "proof.tex",
+      "test_verify.py",
+      "verify.py"
+    ],
+    "check": null,
+    "id": "2512.17342",
+    "title": "Nowhere-zero flow reconfiguration",
+    "authors": [
+      "Louis Esperet",
+      "Kevin Hendrey",
+      "Aurélie Lagoutte",
+      "Margaux Marseloo",
+      "Sergey Norin",
+      "Raphael Steiner"
+    ],
+    "abstract": "We initiate the study of nowhere-zero flow reconfiguration. The natural question is whether any two nowhere-zero $k$-flows of a given graph $G$ are connected by a sequence of nowhere-zero $k$-flows of $G$, such that any two consecutive flows in the sequence differ only on a cycle of $G$. We study this problem in the setting of integer flows and group flows, and prove a number of positive and negative results. * The natural reconfiguration variant of Tutte's 5-flow conjecture, stating that any two nowhere-zero 5-flows in any 2-edge-connected graph are connected, is false in the group and integer cases. * All nowhere-zero $\\mathbb{Z}_2^8$-flows of every 2-edge-connected graph are connected and for every sufficiently large abelian group $A$, all nowhere-zero $A$-flows of every 2-edge-connected graph are connected. * The group structure affects the answer, contrary to the existence problem for nowhere-zero flows. * We highlight a duality with recoloring in planar graphs and deduce that any two nowhere-zero 7-flows in a planar graph are connected, among other results. * For every 2-edge-connected graph $G$, there is an integer $k$ such that all nowhere-zero $k$-flows of $G$ are connected.",
+    "date": "2025-12-19"
+  },
+  {
+    "slug": "strong-2kernel-split-digraphs",
+    "name": "Strong 2-kernels of split digraphs",
+    "section": "§2",
+    "question": "Must a source-free split digraph have a strong 2-kernel on at most half its vertices?",
+    "answer": "No. A 43-vertex example needs 22 vertices in a strong 2-kernel but only two in an ordinary one.",
+    "kind": "Counterexample",
+    "files": [
+      "README.md",
+      "proof.tex",
+      "test_verify.py",
+      "verify.py"
+    ],
+    "check": null,
+    "id": "2409.05039",
+    "title": "Distant digraph domination",
+    "authors": [
+      "Tung Nguyen",
+      "Alex Scott",
+      "Paul Seymour"
+    ],
+    "abstract": "A {\\em $k$-kernel} in a digraph $G$ is a stable set $X$ of vertices such that every vertex of $G$ can be joined from $X$ by a directed path of length at most $k$. We prove three results about $k$-kernels. First, it was conjectured by Erd\\H{o}s and Sz\\'ekely in 1976 that every digraph $G$ with no source has a 2-kernel $|K|$ with $|K|\\le |G|/2$. We prove this conjecture when $G$ is a ``split digraph'' (that is, its vertex set can be partitioned into a tournament and a stable set), improving a result of Langlois et al., who proved that every split digraph $G$ with no source has a 2-kernel of size at most $2|G|/3$. Second, the Erd\\H{o}s-Sz\\'ekely conjecture implies that in every digraph $G$ there is a 2-kernel $K$ such that the union of $K$ and its out-neighbours has size at least $|G|/2$. We prove that this is true if $V(G)$ can be partitioned into a tournament and an acyclic set. Third, in a recent paper, Spiro asked whether, for all $k\\ge 3$, every strongly-connected digraph $G$ has a $k$-kernel of size at most about $|G|/(k+1)$. This remains open, but we prove that there is one of size at most about $|G|/(k-1)$.",
+    "date": "2024-09-08"
+  }
+]
