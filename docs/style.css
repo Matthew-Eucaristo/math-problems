@@ -82,6 +82,15 @@ article p{margin:6px 0 14px}
 .pell-sizes b{font-weight:500}
 .related{border-top:1px solid #20695333;margin-top:14px;padding-top:6px}
 .related div{justify-content:space-between;margin-top:9px;font-size:14px}
+.symmetry .pickers span{font-size:14px;color:var(--muted)}
+.cells{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0}
+.cells button,.cells span{display:grid;place-items:center;width:34px;height:36px;border:1px solid #abb6c2;border-radius:6px;background:white;font:600 14px var(--mono)}
+.cells button[aria-pressed=true],.cells .member{color:white;background:var(--navy);border-color:var(--navy)}
+.cells button:disabled{cursor:default;border-style:dashed}
+.cells button:enabled:hover{box-shadow:0 0 0 2px var(--accent)}
+.cells span{width:28px;height:32px;font-size:13px}
+.cells .deleted{color:var(--red);background:#fff0e8;text-decoration:line-through 2px;border-color:#c86c49}
+.witness{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 .related a{font-family:var(--mono)}
 .tiling label{font:600 15px var(--mono)}
 .tiling input{width:100%;margin:10px 0 13px;accent-color:#12634e;cursor:pointer}

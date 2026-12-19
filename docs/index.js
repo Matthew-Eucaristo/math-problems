@@ -447,6 +447,102 @@ function cryView() {
   render();
   return panel;
 }
+function preimages(f) {
+  const index=new Map();
+  for (let F=f;F<=2*f;F++) {
+    const S=new Set([0]);
+    function visit(i) {
+      if (i===F) {
+        const deleted=[];
+        for (let g=1;g<F;g++) {
+          if (S.has(g)) continue;
+          let special=true;
+          for (const s of S) {
+            if (s>0 && g+s<=F && !S.has(g+s)) {special=false;break;}
+          }
+          if (special) deleted.push(g);
+        }
+        if (F-deleted.length!==f || 2*(F+1-S.size)!==F+deleted.length+1) return;
+        const target=[...S].map(s=>s-deleted.filter(g=>g<s).length).join(",");
+        if (!index.has(target)) index.set(target,{F,source:[...S],deleted});
+        return;
+      }
+      let forced=false;
+      for (const a of S) {
+        if (a>0 && S.has(i-a)) {forced=true;break;}
+      }
+      if (!forced) visit(i+1);
+      if (2*i!==F && !S.has(F-i)) {
+        S.add(i);
+        visit(i+1);
+        S.delete(i);
+      }
+    }
+    visit(1);
+  }
+  return index;
+}
+
+function symmetryView() {
+  const panel=node("section",null,"chart symmetry");
+  const tools=node("div",null,"pickers"), cells=node("div",null,"cells");
+  const select=picker(tools,"Last gap f",[1,3,5,7,9,11,13],9);
+  const count=node("span"), hint=node("p"), result=node("div",null,"witness");
+  result.setAttribute("aria-live","polite");
+  tools.append(count);
+  panel.append(node("h3","Does this set have a preimage?"),tools,hint,cells,result);
+  function reset() {
+    const f=Number(select.value), index=preimages(f);
+    const chosen=new Set([0]);
+    for (let i=1;2*i<f;i++) chosen.add(f===9&&i===3?i:f-i);
+    count.textContent=index.size+" of "+2**((f-1)/2)+" targets occur";
+    hint.textContent=f===1?"Only 0 occurs before the final gap.":
+      "Select a position to swap it with its mirror. Filled squares belong to the set. All integers above "+f+" belong too.";
+    cells.replaceChildren();
+    function render() {
+      const key=[...chosen].sort((a,b)=>a-b).join(",");
+      const found=index.get(key);
+      for (const [i,cell] of [...cells.children].entries()) {
+        cell.setAttribute("aria-pressed",String(chosen.has(i)));
+      }
+      const output=node("output",found?"In the image · smallest F = "+found.F:"Outside the image");
+      result.replaceChildren(output);
+      if (!found) {
+        result.append(node("p",chosen.has(1)?"Every image misses 1. This set contains 1.":
+          "No source works through F = "+2*f+". The cutoff theorem rules out every larger source."));
+        return;
+      }
+      const row=node("div",null,"cells");
+      row.setAttribute("role","img");
+      row.setAttribute("aria-label","Members through "+found.F+": "+found.source.join(", ")+
+        ". Deleted gaps: "+(found.deleted.join(", ")||"none")+".");
+      for (let i=0;i<=found.F;i++) {
+        const type=found.source.includes(i)?"member":found.deleted.includes(i)?"deleted":"gap";
+        row.append(node("span",i,type));
+      }
+      result.append(node("p","Source before compression, ending at its last gap."),row,
+        node("p",found.deleted.length?"Delete "+found.deleted.join(", ")+" and renumber from 0 to recover the target above.":
+          "The target is a symmetric semigroup. It maps to itself."));
+    }
+    for (let i=0;i<=f;i++) {
+      const cell=node("button",i);
+      cell.type="button";
+      cell.disabled=i===0 || i===f;
+      cell.setAttribute("aria-label",cell.disabled?i+" fixed":"Swap "+i+" and "+(f-i));
+      cell.onclick=()=>{
+        const old=chosen.has(i)?i:f-i;
+        chosen.delete(old);
+        chosen.add(f-old);
+        render();
+      };
+      cells.append(cell);
+    }
+    render();
+  }
+  select.onchange=reset;
+  reset();
+  return panel;
+}
 function showRecord(article,r) {
   const path="/problems/"+r.slug+"/";
   const revision=r.revision || "main";
@@ -458,6 +554,7 @@ function showRecord(article,r) {
   if (r.slug==="litt-two-reversals") article.append(leadChart());
   if (r.slug==="two-degree-reversal") article.append(reversalView());
   if (r.slug==="cry-index") article.append(cryView());
+  if (r.slug==="almost-symmetric-symmetrization-image") article.append(symmetryView());
   if (r.theorem) {
     const proof=node("div",null,"proof");
     proof.append(node("h3","Final theorem · Lean "+r.version),
@@ -484,7 +581,7 @@ function showRecord(article,r) {
   const links=node("div",null,"links");
   links.append(link("Read full note ↗",repo+"/tree/"+revision+path));
   if (r.paperVersion) links.append(link("Paper v"+r.paperVersion+" ↗","https://arxiv.org/pdf/"+r.id+"v"+r.paperVersion));
-  for (const f of ["proof.pdf","proof.tex","PROOF.md","verify.py"])
+  for (const f of ["proof.pdf","proof.tex","PROOF.md","verify.py","image_test.py"])
     if (r.files.includes(f)) links.append(link(f+" ↗",source+f));
   article.append(links,node("h3",r.theorem?"Lean source":"Verification"));
   if (!r.theorem) article.append(node("p",r.check || (lean(r).length ?

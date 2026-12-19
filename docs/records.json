@@ -70,6 +70,45 @@
     "paperVersion": 1
   },
   {
+    "slug": "waite-extremal-centres",
+    "name": "How many 321 centres fit?",
+    "section": "Question 6.1 · page 13",
+    "question": "What more can be said about permutations avoiding 4321 and 4231? We study how many entries can sit in the middle of a decreasing triple.",
+    "answer": "The maximum at length n ≥ 1 is ⌊(n − 1)/2⌋. At length 2k + 1 with k ≥ 1, exactly 2ᵏ⁻¹ avoiders attain it. Every one of their even positions is a fixed centre. There is a two-choice recursion starting at 321.",
+    "kind": "Proof",
+    "check": "Lean proves sharpness for all lengths and the odd extremal count via a bijection. Enumeration agrees through length 10. This structural answer to Question 6.1 leaves the full generating function open.",
+    "id": "2612.28050",
+    "theorem": "Centres.count",
+    "source": "Centres.lean",
+    "version": "4.33.1",
+    "related": [
+      [
+        "Centres.maximum",
+        "Centres.lean",
+        "Spacing of centres gives the upper bound."
+      ],
+      [
+        "Centres.attained",
+        "Centres.lean",
+        "A construction reaches the bound at every positive length."
+      ]
+    ],
+    "files": [
+      "Centres.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "title": "The generating function for Av_n(4123,4231) is not D-finite",
+    "authors": [
+      "Michael Waite"
+    ],
+    "abstract": "We prove that the generating function for the numbers $|Av_n(4123,4231)|$ of permutations avoiding the patterns $4123$ and $4231$ is not D-finite.",
+    "date": "2026-12-17",
+    "revision": "e1b9da7d447f0a1810acc1d06a05e98952d2b88d",
+    "edition": "December 2026",
+    "paperVersion": 1
+  },
+  {
     "slug": "aldous-transition",
     "name": "The exact Aldous transition",
     "section": "Problem 7.2",
@@ -126,6 +165,43 @@
     "paperVersion": 1
   },
   {
+    "slug": "snapper-hankel-test",
+    "name": "Magic positivity from rational samples",
+    "section": "Problem 1.2 · page 3",
+    "question": "When is a Snapper polynomial magic positive?",
+    "answer": "For degree d, evaluate it at 1/(2ᵐ⁺² − 1) for m from 0 to 2d. Multiply each value by (1 − 2⁻⁽ᵐ⁺²⁾)ᵈ. Put the resulting sequence on the antidiagonals of a square matrix of size d + 1. Magic positivity holds exactly when this matrix is positive semidefinite.",
+    "kind": "Proof",
+    "check": "Lean proves both directions by an invertible Vandermonde matrix, then specializes to the rank and weight formula (2). Exact arithmetic agrees with direct coefficient tests on 341 inputs.",
+    "id": "2612.20745",
+    "theorem": "Magic.snapper_iff",
+    "source": "Hankel.lean",
+    "version": "4.33.1",
+    "related": [
+      [
+        "Magic.criterion",
+        "Hankel.lean",
+        "The same test works for any real polynomial, using its actual degree."
+      ]
+    ],
+    "files": [
+      "Hankel.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "title": "A Matroid Approach to the Magic Positivity of Generalized Permutohedra",
+    "authors": [
+      "Feihu Liu",
+      "Xin-Bei Liu",
+      "Xue Yan",
+      "Chen Zhang"
+    ],
+    "abstract": "Li recently gave a sufficient condition for the magic positivity of Snapper polynomials, which are associated with matroids and lattice generalized permutohedra, in terms of their dragon Hall--Rado polymatroids. When the matroid is Boolean, the Snapper polynomial reduces to the Ehrhart polynomial. In this paper, we first express the magic transforms of Snapper polynomials in terms of weighted $h$-polynomials of matroid independence complexes. This expansion yields a sufficient condition for magic positivity of Snapper polynomials. Consequently, we give another proof of the magic positivity of two-parameter parking-function polytopes, with one exception. We next consider $\\mathbf{y}$-generalized permutohedra associated with multisets of flats of a matroid that are of generalized preorder type. In this case, we prove that the corresponding Snapper polynomials are magic positive when the defining parameters are positive. As applications, we establish the magic positivity of weighted preorder polytopes, thereby confirming a conjecture of Athanasiadis and Chapoton and recovering the corresponding result for Pitman--Stanley polytopes. Finally, we give a sufficient condition for the magic positivity of weighted analogues of graph associahedra and establish their magic positivity in the case of forests. We also propose two conjectures.",
+    "date": "2026-12-13",
+    "revision": "e1b9da7d447f0a1810acc1d06a05e98952d2b88d",
+    "edition": "December 2026",
+    "paperVersion": 1
+  },
+  {
     "slug": "fault-tolerant-visibility",
     "name": "Two tests for fault-tolerant visibility",
     "section": "§8 · dual existence and stabilization",
@@ -159,6 +235,52 @@
     "abstract": "For an integer $k\\ge 0$, a vertex set $X$ has $k$-fault-tolerant mutual-visibility if each non-adjacent pair in $X$ is joined by at least $k+1$ internally disjoint shortest paths whose internal vertices lie outside $X$. We introduce the total, outer and dual variants of this notion, which impose the same path condition on different collections of non-adjacent pairs, according to which endpoints lie in $X$. In each case the corresponding parameter is the maximum size of a feasible set $X$, when one exists. In graphs of diameter two, the path condition reduces to requiring at least $k+1$ common neighbours outside $X$ for each relevant pair. We use this criterion to characterize the feasible sets for all four forms of mutual-visibility on Johnson graphs $J(n,2)$, $n\\ge5$. For $k=0,1,2,3$, the basic mutual-visibility number equals the extremal number for $K_4$, $K_4-e$, $\\{C_3,C_4\\}$ and $P_4$, respectively. For $k\\ge4$ it equals $n-1$, and no total or dual set exists. For Kneser graphs $K(n,\\ell)$ of diameter two, we determine the first $k$ at which the basic parameter equals the clique number and express the total parameter in terms of covering designs. When $\\ell\\ge2$ and $n\\ge\\ell(2\\ell+k)$, the maximum size of a feasible set is $\\binom{n}{\\ell}-2\\ell-k$ for each of the four forms of mutual-visibility. For $\\ell=2$ and $k\\ge1$, the four parameters already coincide for $n\\ge2k+6$, and we determine their common value throughout this range. We also characterise the feasible sets for each form in complete multipartite graphs.",
     "date": "2026-12-12",
     "revision": "f8855d740c40d6eba5ebf4d9079b9266aef290d7",
+    "edition": "December 2026",
+    "paperVersion": 1
+  },
+  {
+    "slug": "conversion-gap",
+    "name": "The cost of envy-free conversion",
+    "section": "Final discussion · page 8",
+    "question": "How hard is it to minimize the number of conversions or the total value lost in an envy-free allocation?",
+    "answer": "Both are strongly NP-hard even for identical positive integer values and half retention. An equal packing allows one conversion. Otherwise every solution needs at least k conversions, with k arbitrarily close to the number of agents. Both optima remain positive.",
+    "kind": "Proof",
+    "check": "Lean proves the gap, constructive upper bound and equivalence to equal packing. The complexity conclusion uses the classical hardness of 3-PARTITION. Exact enumeration checks 90 small instances.",
+    "id": "2612.18418",
+    "theorem": "Conversion.gap",
+    "source": "Gap.lean",
+    "version": "4.33.1",
+    "related": [
+      [
+        "Conversion.decision",
+        "Gap.lean",
+        "Fewer than k conversions are possible precisely for packable inputs."
+      ],
+      [
+        "Conversion.one_split",
+        "Gap.lean",
+        "A packing gives a one-conversion allocation."
+      ],
+      [
+        "Conversion.feasible",
+        "Gap.lean",
+        "Splitting all items gives an envy-free allocation."
+      ]
+    ],
+    "files": [
+      "Gap.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "title": "Fair Division with Convertible Resources",
+    "authors": [
+      "Rong Luan",
+      "Minming Li",
+      "Xiaohui Bei"
+    ],
+    "abstract": "Indivisibility of resources is a fundamental obstacle to exact fairness in fair division, yet in many applications an indivisible item can be made shareable and hence divisible by reorganization or transformation. Such a conversion, however, may destroy value or create additional cost. Motivated by this trade-off, we study fair division with convertible items: goods or chores are initially indivisible, but items are allowed to be converted into divisible resources and allocated fractionally, subject to a multiplicative penalty. A converted good retains an $\\alpha$ fraction of its value ($0<\\alpha\\leq 1$), whereas a converted chore incurs $\\alpha$ times its original cost ($\\alpha\\geq 1$). Our central question is how many conversions are needed to guarantee exact envy-freeness. For additive goods with $n$ agents, we show that converting at most $n\\lceil 1/\\alpha\\rceil$ items always suffices, independently of the total number of items. Moreover, for every fixed $\\alpha\\in(0,1]$, there are instances requiring a number of conversions linear in the number of agents, so this dependence on $n$ is asymptotically tight. For additive chores with $n$ agents, we show that $n-1$ conversions always suffice, while $\\left\\lceil (n-1)/\\alpha\\right\\rceil$ may be necessary; hence, the dependence on $n$ is again asymptotically tight for every fixed $\\alpha$. Finally, we examine Pareto efficiency and show that envy-freeness is compatible with a natural restricted Pareto optimality guarantee, but may conflict with stronger Pareto requirements.",
+    "date": "2026-12-11",
+    "revision": "e1b9da7d447f0a1810acc1d06a05e98952d2b88d",
     "edition": "December 2026",
     "paperVersion": 1
   },
@@ -199,6 +321,64 @@
         "An exact dynamic program over a diameter path uses O(Δ n⁴) arithmetic operations. A structural classification is still missing."
       ]
     ]
+  },
+  {
+    "slug": "spider-arm-transfer",
+    "name": "An exact transfer for spider labelings",
+    "section": "Problems 2.1 and 3.5 · pages 9 and 12",
+    "question": "Which spiders admit two local antimagic total weights? What is the minimum for k equal legs?",
+    "answer": "Grow one leg from its leaf, remembering the labels used, the last edge and the current weight. Combine finished legs by taking unions and adding the edge labels that meet the hub. The smallest palette that covers all labels gives the exact answer. With four edges per leg, three weights suffice and are necessary for k ≥ 30.",
+    "kind": "Proof",
+    "check": "Lean proves the criterion, proves the minimum exists and verifies the length-four family. Exhaustive permutation checks agree on 11 small shapes. The general recurrence can be exponential.",
+    "id": "2612.16288",
+    "theorem": "Spider.minimum",
+    "source": "Transfer.lean",
+    "version": "4.33.1",
+    "related": [
+      [
+        "Spider.two",
+        "Transfer.lean",
+        "An iff test for exactly two weights for arbitrary leg lengths."
+      ],
+      [
+        "Spider.small_palette",
+        "Transfer.lean",
+        "A uniform construction using at most three weights at length four."
+      ],
+      [
+        "Spider.large",
+        "Transfer.lean",
+        "Three weights are necessary and sufficient at length four for k ≥ 30."
+      ]
+    ],
+    "topics": [
+      [
+        "Problem 2.1 · Is there an exact two-weight criterion?",
+        "Yes. Two weights suffice exactly when a pair passes the leg tables and the hub test."
+      ],
+      [
+        "Problem 3.5 · How can equal legs be handled?",
+        "For either parity take the k-fold product of a single table. Minimizing over passing palettes gives the exact value for each input."
+      ],
+      [
+        "Conjecture 3.2 · Is the minimum eventually three?",
+        "Proved here at length four, with k ≥ 30 sufficient. The general conjecture remains open here."
+      ]
+    ],
+    "files": [
+      "README.md",
+      "Transfer.lean",
+      "verify.py"
+    ],
+    "title": "Cut-and-merge constructions for graphs with small local antimagic (total) chromatic number II: Graphs with pendant vertices",
+    "authors": [
+      "Gee-Choon Lau"
+    ],
+    "abstract": "Let $G = (V, E)$ be a simple and loopless graph of order $p$ and size $q$. A bijection $h : V(G) \\cup E(G) \\to \\{1, 2, \\ldots, p + q\\}$ is called a local antimagic total labeling of $G$ if for any two adjacent vertices $u$ and $v$, we have $w_h(u) \\neq w_h(v)$, where $w_h(u) = h(u) + \\sum h(e)$ over every edge $e$ incident to $u$, is the weight of $u$ under $h$. The local antimagic total chromatic number of $G$, denoted $\\chi_{lat}(G)$, is the minimum number of distinct weights of $G$ over all local antimagic total labelings of $G$. A bijection $f : E(G) \\to \\{1, 2, \\ldots, q\\}$ is called a local antimagic labeling of $G$ if for any two adjacent vertices $u$ and $v$, we have $f^+(u) \\neq f^+(v)$, where $f^+(u) = \\sum f(e)$ over every edge $e$ incident to $u$, is the induced vertex label of $u$ under $f$. The local antimagic chromatic number of $G$, denoted $\\chi_{la}(G)$, is the minimum number of distinct induced vertex labels of $G$ over all local antimagic labelings of $G$. In this paper, we use a collection of paths with a partial total labeling to construct many infinite families of connected and disconnected graphs with pendant vertices having local antimagic total chromatic number $3$ (and at most $3$ in the bipartite cases). As a by-product, the join of every graph $G$ with $\\chi_{lat}(G) = 3$ obtained in our constructions with an isolated vertex $K_1$ has local antimagic chromatic number $4$.",
+    "date": "2026-12-10",
+    "revision": "e1b9da7d447f0a1810acc1d06a05e98952d2b88d",
+    "edition": "December 2026",
+    "paperVersion": 1
   },
   {
     "slug": "vincular-13-24-24-13",
@@ -645,6 +825,55 @@
     "abstract": "We investigate the extremal ordinal relationship between vertex degree $d(v)$ and geodesic betweenness centrality $C_B(v)$ in finite, simple, connected, unweighted graphs via the Goodman-Kruskal rank correlation $\\gamma(G)$, Kendall's $\\tau_b(G)$, and Spearman's $\\rho(G)$. We establish a sharp phase transition governed by the cyclomatic number $\\nu(G) = |E(G)| - |V(G)| + 1$: (i) Every tree ($n \\ge 3$) and every non-regular connected unicyclic graph ($n \\ge 4$) satisfies $C(G) - D(G) > 0$, forcing $\\gamma(G) > 0$ and $\\tau_b(G) > 0$. (ii) For $n$-vertex trees $\\mathcal{T}_n$, we prove $\\gamma(T) > \\sqrt{2}/(\\sqrt{n}+\\sqrt{2})$ and construct a double-caterpillar-on-a-path family $DC(m,p)$ attaining it asymptotically, establishing $\\lim_{n\\to\\infty}\\sqrt{n}\\min_{T\\in\\mathcal{T}_n}\\gamma(T)=\\sqrt{2}$. (iii) For non-regular unicyclic graphs $\\mathcal{U}_n^{\\mathrm{nr}}$, we prove $\\gamma(G) \\ge 1/(2n-3)$, while the triangle-cherry family $U_n^* = C_3 - P_{n-5} - K_{1,2}$ attains $\\gamma(U_n^*) = 2/(n-4)$ ($n \\ge 8$). (iv) At $\\nu=2$, the triangle dumbbell $D_n = C_3 - P_{n-5} - C_3$ satisfies $\\gamma(D_n) = (10-n)/(n-2)$ ($n \\ge 7$), turning negative at $n=11$ and converging to $-1$; exact rational enumeration of all 3,803 bicyclic graphs with $n \\le 10$ proves $n=11$ is globally minimal and $D_{10}$ uniquely attains $\\gamma=\\tau_b=\\rho=0$. (v) For every $k \\ge 3$, symmetric hourglass clique-joins $H(n_0,\\dots,n_{k-1})$ achieve $\\gamma=\\tau_b=\\rho=-1$ across $k$ distinct degree classes. Finally, we prove no even-order tree has a unique degree-2 betweenness maximizer, whereas $n=9$ admits a unique strict hub-broker inversion tree.",
     "date": "2026-12-03",
     "revision": "5ff4b2ace346c464cc075b7291d04a92ba88f8e7",
+    "edition": "December 2026",
+    "paperVersion": 1
+  },
+  {
+    "slug": "outerplanar-precursors",
+    "name": "Recognizing outerplanar precursors",
+    "section": "Appendix B · Future directions",
+    "question": "Which Hamiltonian polyhedra with cyclic or dihedral symmetry can be built by adding exterior edges to an outerplanar graph with the same automorphism group, and when is the precursor unique?",
+    "answer": "For each Hamiltonian cycle, two-color its chord crossing graph. Keep a coloring when the rotations and reflections preserving the inside chords form the required group. A coloring must survive for existence. Exactly one class of surviving inside diagrams up to rotation or reflection means uniqueness.",
+    "kind": "Proof",
+    "check": "Lean proves both equivalences in the circular-order model. It derives rigidity of the rim and proves that every exterior chord destroys outerplanarity even when redrawing is allowed. The note explains the translation to planar drawings.",
+    "id": "2612.05817",
+    "theorem": "Precursor.unique",
+    "source": "Precursor.lean",
+    "version": "4.33.1",
+    "related": [
+      [
+        "Precursor.possible",
+        "Precursor.lean",
+        "Existence"
+      ],
+      [
+        "Precursor.Test.forced",
+        "Precursor.lean",
+        "A crossing for every added edge"
+      ]
+    ],
+    "topics": [
+      [
+        "Why does each added edge destroy outerplanarity?",
+        "After deleting both ends, 3-connectivity gives a path between the two open arcs. One path edge crosses the added chord and has to be inside."
+      ],
+      [
+        "What does the uniqueness test compare?",
+        "Keep only the rim and inside chords. A comparison can match different cycles of the given graph. The matching permutation need not preserve the exterior edges."
+      ]
+    ],
+    "files": [
+      "Precursor.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "title": "The polyhedra with given automorphism group and minimal number of vertices",
+    "authors": [
+      "Riccardo W. Maffucci"
+    ],
+    "abstract": "Let $G$ be a polyhedron (planar, $3$-connected graph) with $p$ vertices, and automorphism group $\\text{Aut}(G)$. For every attainable $\\text{Aut}(G)$, we find the minimal $p$, and construct all corresponding solutions $G$. The nature of this problem creates an interesting interplay between spherical geometry, abstract algebra, and graph theory.",
+    "date": "2026-12-03",
+    "revision": "e1b9da7d447f0a1810acc1d06a05e98952d2b88d",
     "edition": "December 2026",
     "paperVersion": 1
   },
@@ -1459,18 +1688,21 @@
   },
   {
     "slug": "almost-symmetric-symmetrization-image",
-    "name": "Symmetrization of numerical semigroups",
-    "section": "§5",
-    "question": "Does every symmetric numerical set arise by symmetrization?",
-    "answer": "No. The image misses a family of sets for every odd Frobenius number at least five. The note characterizes the part of the image containing 2.",
-    "kind": "Partial",
+    "name": "Which symmetric sets can occur?",
+    "section": "§5 · page 9",
+    "question": "Does every symmetric numerical set arise by symmetrizing an almost symmetric semigroup? Which ones occur?",
+    "answer": "No. Every target containing 1 is missed. For a full test, let f be the target’s last gap. It occurs exactly when some almost symmetric semigroup with last gap F ≤ 2f maps to it. Every larger witness can be replaced by the target itself.",
+    "kind": "Proof",
     "files": [
+      ".gitignore",
+      "Image.lean",
       "README.md",
+      "image_test.py",
       "proof.tex",
       "test_verify.py",
       "verify.py"
     ],
-    "check": null,
+    "check": "Lean proves the cutoff, the finite image criterion and non-surjectivity using the paper’s shift formula. The explorer checks all 127 symmetric targets through f = 13. The separate analytic note also studies special fibres.",
     "id": "2611.14268",
     "title": "A Symmetrization for Almost Symmetric Numerical Semigroups",
     "authors": [
@@ -1479,7 +1711,29 @@
       "Mehmet Yeşil"
     ],
     "abstract": "We characterize almost symmetric numerical semigroups in terms of their associated Young diagrams, showing that almost symmetry is equivalent to a simple numerical identity relating the genus, the type, and the number of small elements, and also to a combinatorial condition on the hook lengths of the diagram. We then introduce a symmetrization procedure that associates with each almost symmetric numerical semigroup a symmetric numerical set. This yields a map from the set of almost symmetric numerical semigroups to the set of symmetric numerical sets. We also present experimental data on the image of this map and on the proportion of its elements that are numerical semigroups. The results show, in particular, that the map is far from injective and that its image contains many numerical sets that are not semigroups.",
-    "date": "2026-11-10"
+    "date": "2026-11-10",
+    "revision": "e1b9da7d447f0a1810acc1d06a05e98952d2b88d",
+    "upgraded": true,
+    "theorem": "Symmetry.finite_test",
+    "version": "4.33.1",
+    "source": "Image.lean",
+    "related": [
+      [
+        "Symmetry.distance",
+        "Image.lean",
+        "Each positive source element x satisfies F − x ≤ f."
+      ],
+      [
+        "Symmetry.misses_one",
+        "Image.lean",
+        "No image contains 1."
+      ],
+      [
+        "Symmetry.obstruction",
+        "Image.lean",
+        "A missing set at every odd last gap f ≥ 3."
+      ]
+    ]
   },
   {
     "slug": "inherent-two-rooted-leaf-deletion-disproof",
