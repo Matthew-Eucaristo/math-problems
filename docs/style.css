@@ -83,6 +83,22 @@ article p{margin:6px 0 14px}
 .Bob span{top:51px;background:#c04a2a;border-radius:0 0 3px 3px}
 .bars b{position:absolute;bottom:5px;left:0;width:100%;font:13px/1.4 var(--mono)}
 .bars [aria-pressed=true] b{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.pickers{display:flex;gap:14px 24px;flex-wrap:wrap;margin:12px 0 16px}
+.pickers label{display:flex;align-items:center;gap:8px;font-size:14px}
+.pickers select{background:white;font:600 15px var(--mono);border:1px solid #a5b0b9;border-radius:6px;min-width:62px;padding:6px 8px}
+.graph svg{font:600 18px var(--mono);width:100%;max-width:440px;display:block;margin:auto auto 15px}
+.graph details p{white-space:pre-line}
+.graph output+p{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.share{display:inline-flex;align-items:center;gap:5px;font:14px var(--mono);color:var(--navy);border-radius:6px;border:1px solid #c7d8d1;padding-right:5px}
+.share b{background:#d1efdf;padding:3px 6px;border-radius:5px 0 0 5px}
+.progression{margin:14px 0 16px;display:grid;gap:7px}
+.progression>div{display:grid;align-items:center;grid-template-columns:auto 1fr 4.2em;gap:14px;font:15px var(--mono)}
+.progression>div>span:first-child{white-space:nowrap}
+.progression>div>span:first-child>*{display:inline-block;padding:4px 3px;border-radius:4px}
+.progression b{color:#812511;background:#ffe0d2}
+.progression>div>span:nth-child(2){border-radius:4px;background:#e1eae6}
+.progression>div>span:nth-child(2) span{display:block;height:12px;border-radius:4px;background:#206953}
+.progression strong{text-align:right}
 .chart output{font:600 15px/1.5 var(--mono)}
 .chart p{font-size:14px;color:var(--muted);margin:7px 0}
 .chart details{margin-top:10px;font-size:14px;padding:8px 12px}

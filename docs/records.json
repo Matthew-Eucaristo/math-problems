@@ -70,6 +70,62 @@
     "paperVersion": 1
   },
   {
+    "slug": "aldous-transition",
+    "name": "The exact Aldous transition",
+    "section": "Problem 7.2",
+    "question": "Where does the second eigenvalue switch between the two candidate representations in the intermediate regime, and how can we tell whether the boundary is a tie for a given n?",
+    "answer": "Scale the eigenvalue difference by n(n−1)(n−5). Begin with the contributions forced by the family and all positive optional contributions. In lexicographic coordinate order, try dropping the next optional contribution from this maximum. Write zero if the new maximum is nonnegative. Otherwise write one and retain that contribution. The first nonnegative word is the boundary. A zero final difference identifies the unique tie, if any.",
+    "kind": "Proof",
+    "check": "Lean proves the first feasible word from the paper’s integer formulas. The full sign and tie classification uses the separation of weights from Lemma 6.4. The spectral formulas and the reduction to two representations come from the paper.",
+    "id": "2612.27624",
+    "theorem": "Transition.transition",
+    "source": "Transition.lean",
+    "version": "4.33.1",
+    "files": [
+      "README.md",
+      "Transition.lean",
+      "verify.py"
+    ],
+    "title": "The Aldous property for normal Cayley graphs on symmetric groups defined by support sizes",
+    "authors": [
+      "Chenhui Lv",
+      "Sanming Zhou"
+    ],
+    "abstract": "For $I\\subseteq\\{2,3,\\ldots,n\\}$, let $\\Supp_n(I)$ denote the set of permutations in $S_n$ whose support sizes belong to $I$. We study the second largest eigenvalue $\\Lambda(I)$ of the normal Cayley graph $\\mathrm{Cay}(S_n,\\Supp_n(I))$ for $n-1\\in I\\subseteq\\{2,3,\\ldots,n-1\\}$. We prove that, for all sufficiently large $n$, $\\Lambda(I)$ is only attained by one or both of the irreducible representations $\\rho_{(n-1,1)}$ and $\\rho_{(n-3,3)}$. Let $t_n$ be the unique integer satisfying $(t_n-1)!\\le n(n-5)/2<t_n!$, and set $M(I)=\\max(I\\setminus\\{n-1\\})$ when $I\\ne\\{n-1\\}$. If $I=\\{n-1\\}$ or $M(I)\\le n-t_n-1$, then $\\Lambda(I)$ is attained uniquely by $\\rho_{(n-3,3)}$. If $M(I)\\ge n-t_n+1$, then $\\Lambda(I)$ is attained by $\\rho_{(n-1,1)}$ and the graph has the Aldous property. In the critical case $M(I)=n-t_n$, we determine when $\\Lambda(I)$ is attained by $\\rho_{(n-1,1)}$ or $\\rho_{(n-3,3)}$ in two subcases, and prove in the remaining subcase that it transits from $\\rho_{(n-3,3)}$ to $\\rho_{(n-1,1)}$ exactly once along a linear order on the subsets $I$.",
+    "date": "2026-12-16",
+    "revision": "5ff4b2ace346c464cc075b7291d04a92ba88f8e7",
+    "edition": "December 2026",
+    "paperVersion": 1
+  },
+  {
+    "slug": "laplacian-extensions",
+    "name": "A diameter path determines a Laplacian extension",
+    "section": "Problem 1 · both values of k",
+    "question": "Which connected simple graphs of order n and diameter d have a Laplacian eigenvalue of multiplicity n−d−k ≥ 2, for k = 1 or 2?",
+    "answer": "Take the first d vertices of any diameter path and add k vertices to form S. Try the eigenvalues of the full Laplacian restricted to any fixed d+k+1 vertices. For each candidate x require C = (L−xI)[S,S] invertible. Let bᵤ be the negative adjacency row of an outsider into S. The test passes exactly when some choice predicts every outside entry of L−xI as bᵤC⁻¹bᵥᵀ, including the diagonal. Equal outside profiles force twins.",
+    "kind": "Proof",
+    "check": "Lean starts from the graph Laplacian and proves the equivalence using real eigenspace dimension, equal to multiplicity for a symmetric matrix. The test characterizes both cases by a reconstruction rule. It also works for larger k.",
+    "id": "2612.21768",
+    "theorem": "Laplacian.graph_test",
+    "source": "Extensions.lean",
+    "version": "4.33.1",
+    "files": [
+      "Extensions.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "title": "Characterization of trees with Laplacian eigenvalues of multiplicity n-d-2",
+    "authors": [
+      "Monther R. Alfuraidan",
+      "Suliman Khan"
+    ],
+    "abstract": "It is well known that every Laplacian eigenvalue of a tree with n vertices and diameter d has multiplicity at most n-d, and the trees attaining n-d or n-d-1 have been determined. In this paper, we characterize all trees admitting a Laplacian eigenvalue of multiplicity n-d-2. Our main tool is an exact branch deficiency formula, which splits n-d-mT({\\lambda}) into three nonnegative terms: branch ranks, adjacent active attachment vertices, and nonsingular interval matrices along a diametral path. When n-d-2 \\geq 2, this yields five explicit families, described by congruences modulo 3,5 and 7, and shows that the eigenvalue belongs to a fixed set of six numbers. In addition, we give a unified proof of the known characterizations for multiplicities n-d and n-d-1.",
+    "date": "2026-12-14",
+    "revision": "5ff4b2ace346c464cc075b7291d04a92ba88f8e7",
+    "edition": "December 2026",
+    "paperVersion": 1
+  },
+  {
     "slug": "fault-tolerant-visibility",
     "name": "Two tests for fault-tolerant visibility",
     "section": "§8 · dual existence and stabilization",
@@ -180,6 +236,34 @@
     "revision": "6157947fedee0ac16f77093566e05145d7786dec",
     "version": "4.33.1",
     "source": "lean/Vincular/Main.lean"
+  },
+  {
+    "slug": "cry-index",
+    "name": "Arithmetic progressions in the CRY index",
+    "section": "§4.4 · two empirical observations",
+    "question": "Does moving 1 preserve the CRY index? Does moving 2 give an arithmetic progression with triangular common difference?",
+    "answer": "Moving 1 has no effect. The index is affine in the number of entries greater than 2 that precede it. The slope counts partial integer flows obtained by processing vertices from n down to 3. With the larger letters ordered 3465 the values are 16, 28, 40, 52, 64. The common difference 12 is not triangular.",
+    "kind": "Counterexample",
+    "check": "Lean checks the conversion from inversion counts, flow enumeration and conservation, the general affine law and the six-letter counterexample. Python independently enumerates positive roots for every permutation of sizes two through six.",
+    "id": "2612.15223",
+    "theorem": "CRY.nontriangular",
+    "source": "Index.lean",
+    "version": "4.33.1",
+    "files": [
+      "Index.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "title": "A new way to compute values of the Kostant partition function",
+    "authors": [
+      "Joel B. Lewis",
+      "Alejandro H. Morales"
+    ],
+    "abstract": "The Kostant vector partition function is an important quantity that appears in the representation theory of finite-dimensional Lie algebras, as well as in algebraic and geometric combinatorics. Its values are difficult to compute in practice. We take advantage of a symmetry in a recursive expression for the Kostant partition function values to give a more efficient algorithm to compute it in various regimes. In particular, we extend by several terms the sequence of counts of Tesler matrices by size and the sequence of Ehrhart polynomials of the Chan--Robbins--Yuen polytopes, among other interesting sequences.",
+    "date": "2026-12-09",
+    "revision": "5ff4b2ace346c464cc075b7291d04a92ba88f8e7",
+    "edition": "December 2026",
+    "paperVersion": 1
   },
   {
     "slug": "antimagic-two-weight-criterion",
@@ -334,6 +418,36 @@
     "source": "lean/ConjOdd/Soule.lean"
   },
   {
+    "slug": "dual-server-classes",
+    "name": "When two servers always suffice",
+    "section": "§8 · graph classes",
+    "question": "In which graphs does every 2-dominating set split into two nonempty teams so that every outside vertex sees both?",
+    "answer": "For each such set, start with singleton blocks. For each outside vertex subtract the count with its neighboring servers merged from the count without merging. Continue on the remaining outsiders. At a leaf count two choices per block. Every result must be positive. For the hereditary version, take any subset S and join each pair that forms the entire neighborhood in S of an outside vertex. All these auxiliary graphs must be bipartite.",
+    "kind": "Proof",
+    "check": "Servers.criterion handles arbitrary finite graphs of order at least two. Servers.hereditary characterizes those whose induced subgraphs of order at least two all pass. The counting test may be exponential.",
+    "id": "2612.10822",
+    "theorem": "Servers.criterion",
+    "source": "Servers.lean",
+    "version": "4.33.1",
+    "files": [
+      "README.md",
+      "Servers.lean",
+      "verify.py"
+    ],
+    "title": "Dual-Server Domination in Graphs: Complexity and Connections with 2-Domination",
+    "authors": [
+      "Sandeep Kumar",
+      "Musarof Hossain",
+      "Vikash Tripathi",
+      "Mirza Galib Anwarul Husain Baig"
+    ],
+    "abstract": "In a graph $G=(V,E)$, a dominating set $D$ is called a {\\em dual-server dominating set} of $G$ if $D$ can be partitioned into two nonempty sets $D_1$ and $D_2$ such that each vertex $v\\in V(G)\\setminus D$ has a neighbor in each of $D_1$ and $D_2$. The minimum cardinality of {\\em dual-server dominating set} is denoted by$\\gamma_{\\rm ds}(G)$, and let $\\gamma_2(G)$ be the $2$-domination number. We prove that every $2$-dominating set of a strongly chordal graph or a chordal bipartite graph admits a dual-server partition. On strongly chordal graphs, we compute a minimum $2$-dominating set and its server partition in polynomial time, answering Rautenbach's question on the complexity of $2$-domination. Deciding whether $\\gamma_{\\rm ds}(G)=\\gamma_2(G)$ is NP-hard even on bipartite graphs. For general graphs of order $n$, we give an exact $O(2.5063^n)$-time algorithm. The decision problem is NP-complete on bipartite graphs that admit both star and comb representations on the same partite set. It is solvable in linear time on graphs of maximum degree at most two and remains NP-complete on connected planar bipartite graphs of maximum degree three. The optimization problem is APX-complete on bipartite subcubic graphs. We also establish a sharp upper bound on $\\gamma_{\\rm ds}(G)$ in terms of $n$ and $\\gamma_2(G)$. For every fixed $k\\ge 2$, infinitely many connected bipartite graphs with $\\gamma_2(G)=k$ attain this bound. For minimum degree $\\delta\\ge 2$, we further prove that $\\gamma_{\\rm ds}(G)\\le 2n(1+\\ln(\\delta+1))/(\\delta+1)$.",
+    "date": "2026-12-07",
+    "revision": "5ff4b2ace346c464cc075b7291d04a92ba88f8e7",
+    "edition": "December 2026",
+    "paperVersion": 1
+  },
+  {
     "slug": "black-spectrum-counterexample",
     "name": "The dodecahedron’s black spectrum",
     "section": "Conjecture 4.1 · interval assertion",
@@ -464,6 +578,33 @@
     ],
     "abstract": "Closed formulas for the Lin-Lu-Yau curvature were known essentially only for adjacent vertices. We show that, at arbitrary pairs of vertices satisfying combinatorial conditions on their neighbourhoods, the optimal transport problem that defines the curvature reduces to counting. Writing the curvature as an explicit term plus a maximum-weight matching between the two neighbourhoods, we split each neighbourhood into six layers according to distances and introduce tame and strongly tame pairs: at strongly tame pairs the curvature is a linear expression in the sizes of the layers, and at tame pairs this expression is a lower bound. For distance-regular graphs, under conditions that we verify for several classical families, this gives a formula in terms of the intersection numbers. It recovers in a unified way the curvature at all pairs of the Hamming graphs, the Johnson graphs and the halved cubes, and gives new formulas for the folded cubes, the Grassmann graphs, the Kneser graphs $K(n,2)$ and the non-adjacent pairs of Paley graphs, where the curvature equals $\\frac{3}{4}$ for every $q$. Beyond distance-regular graphs, we determine the curvature at all pairs of the Kneser graphs $K(n,k)$ with $n\\geq3k$. Finally, strong tameness is preserved by Cartesian products, by a tree-attachment construction and, under explicit conditions, by lexicographic products, and we compute the curvature of the resulting graphs.",
     "date": "2026-12-04"
+  },
+  {
+    "slug": "two-degree-reversal",
+    "name": "Two degrees, three exact rank reversals",
+    "section": "§6 · Problem 4, realizability at k = 2",
+    "question": "Can Kendall’s τᵦ and Spearman’s ρ both equal −1 in a connected graph with exactly two degrees?",
+    "answer": "Yes. On each of two sides, join both ends of an edge to three independent vertices. Match the two independent triples across the sides. The six matched vertices have degree 3 and betweenness 13/3. The four others have degree 4 and betweenness 3. All 24 pairs with unequal degrees are discordant. The mid-ranks sum to 11 at each vertex, so γ, τᵦ and ρ all equal −1.",
+    "kind": "Proof",
+    "check": "Lean enumerates all shortest paths, sums rational contributions and evaluates the three coefficients. The witness has order 10 and cyclomatic number 8. It settles realizability and gives upper bounds for the separate minimization questions.",
+    "id": "2612.25511",
+    "theorem": "Reversal.simultaneous",
+    "source": "Reversal.lean",
+    "version": "4.33.1",
+    "files": [
+      "README.md",
+      "Reversal.lean",
+      "verify.py"
+    ],
+    "title": "A Cyclomatic Phase Transition for Degree-Betweenness Rank Inversion in Connected Graphs",
+    "authors": [
+      "Mostafa Mohamed Samy Mostafa"
+    ],
+    "abstract": "We investigate the extremal ordinal relationship between vertex degree $d(v)$ and geodesic betweenness centrality $C_B(v)$ in finite, simple, connected, unweighted graphs via the Goodman-Kruskal rank correlation $\\gamma(G)$, Kendall's $\\tau_b(G)$, and Spearman's $\\rho(G)$. We establish a sharp phase transition governed by the cyclomatic number $\\nu(G) = |E(G)| - |V(G)| + 1$: (i) Every tree ($n \\ge 3$) and every non-regular connected unicyclic graph ($n \\ge 4$) satisfies $C(G) - D(G) > 0$, forcing $\\gamma(G) > 0$ and $\\tau_b(G) > 0$. (ii) For $n$-vertex trees $\\mathcal{T}_n$, we prove $\\gamma(T) > \\sqrt{2}/(\\sqrt{n}+\\sqrt{2})$ and construct a double-caterpillar-on-a-path family $DC(m,p)$ attaining it asymptotically, establishing $\\lim_{n\\to\\infty}\\sqrt{n}\\min_{T\\in\\mathcal{T}_n}\\gamma(T)=\\sqrt{2}$. (iii) For non-regular unicyclic graphs $\\mathcal{U}_n^{\\mathrm{nr}}$, we prove $\\gamma(G) \\ge 1/(2n-3)$, while the triangle-cherry family $U_n^* = C_3 - P_{n-5} - K_{1,2}$ attains $\\gamma(U_n^*) = 2/(n-4)$ ($n \\ge 8$). (iv) At $\\nu=2$, the triangle dumbbell $D_n = C_3 - P_{n-5} - C_3$ satisfies $\\gamma(D_n) = (10-n)/(n-2)$ ($n \\ge 7$), turning negative at $n=11$ and converging to $-1$; exact rational enumeration of all 3,803 bicyclic graphs with $n \\le 10$ proves $n=11$ is globally minimal and $D_{10}$ uniquely attains $\\gamma=\\tau_b=\\rho=0$. (v) For every $k \\ge 3$, symmetric hourglass clique-joins $H(n_0,\\dots,n_{k-1})$ achieve $\\gamma=\\tau_b=\\rho=-1$ across $k$ distinct degree classes. Finally, we prove no even-order tree has a unique degree-2 betweenness maximizer, whereas $n=9$ admits a unique strict hub-broker inversion tree.",
+    "date": "2026-12-03",
+    "revision": "5ff4b2ace346c464cc075b7291d04a92ba88f8e7",
+    "edition": "December 2026",
+    "paperVersion": 1
   },
   {
     "slug": "vincular-integrality",

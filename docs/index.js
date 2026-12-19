@@ -72,11 +72,13 @@ function update() {
   el("#scope").hidden=filter!=="Verified";
   el("#new-scope").hidden=filter!=="New";
   const words = clean(search.value).split(" ");
+  const target = search.value.trim().toLowerCase();
+  const byTheorem = records.some(r=>r.theorem?.toLowerCase()===target);
   const selected = records.filter(r=>
     (filter==="All" || filter===r.kind || (filter==="Verified" && r.theorem) ||
       (filter==="New" && newlyCovered(r)) || (filter==="Lean" && lean(r).length) ||
       (filter==="Checked" && r.check)) &&
-    words.every(w=>r.text.includes(w)));
+    (byTheorem ? r.theorem?.toLowerCase()===target : words.every(w=>r.text.includes(w))));
   if(sort.value==="alpha") selected.sort((a,b)=>a.name.localeCompare(b.name));
   if(sort.value==="asc") selected.reverse();
   const papers = new Set(selected.map(r=>r.id)).size;
@@ -236,6 +238,128 @@ function leadChart() {
   bars.children[2].click();
   return panel;
 }
+function picker(row,label,values,start) {
+  const field=node("label",label), select=node("select");
+  for (const value of values) select.append(node("option",value));
+  select.value=String(start);
+  field.append(select);
+  row.append(field);
+  return select;
+}
+function reversalView() {
+  const panel=node("section",null,"chart graph");
+  const controls=node("div",null,"pickers");
+  const points=[[129,25],[291,195],[129,110],[291,25],[129,195],[291,110],
+    [25,48],[395,48],[25,172],[395,172]];
+  const vertices=points.map((_,i)=>i);
+  const adj=vertices.map(i=>vertices.filter(j=>i!==j &&
+    (i<6&&j<6 ? (i+3)%6===j : i%2===j%2)));
+  const start=picker(controls,"From",vertices,6), end=picker(controls,"To",vertices,9);
+  const picture=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  picture.setAttribute("viewBox","0 0 420 220");
+  picture.setAttribute("role","img");
+  const result=node("output"), credit=node("p");
+  const routes=details("List the shortest paths"), paths=node("p");
+  routes.append(paths);
+  panel.append(node("h3","Who gets credit for the shortest path?"),controls,
+    picture,result,credit,routes);
+  function add(tag,attrs) {
+    const e=document.createElementNS(picture.namespaceURI,tag);
+    for (const [k,v] of Object.entries(attrs)) e.setAttribute(k,v);
+    picture.append(e);
+    return e;
+  }
+  function render() {
+    const s=Number(start.value), t=Number(end.value);
+    for(const opt of start.options) opt.disabled=Number(opt.value)===t;
+    for(const opt of end.options) opt.disabled=Number(opt.value)===s;
+    const queue=[[s]], found=[];
+    for(const path of queue) {
+      if(found.length && path.length>found[0].length) break;
+      const last=path.at(-1);
+      if(last===t) found.push(path);
+      else for(const i of adj[last]) if(!path.includes(i)) queue.push([...path,i]);
+    }
+    const used=i=>found.filter(path=>path.includes(i)).length;
+    const interior=vertices.filter(i=>i!==s && i!==t && used(i));
+    const description=found.length+" shortest path"+(found.length>1?"s":"")+
+      " · distance "+(found[0].length-1);
+    result.textContent=description;
+    credit.textContent=interior.length ? "Path credit by vertex" :
+      "The vertices are adjacent. No other vertex receives credit.";
+    for(const i of interior) {
+      const badge=node("span",null,"share");
+      badge.append(node("b",i),node("span",used(i)+"/"+found.length));
+      credit.append(badge);
+    }
+    paths.textContent=found.map(p=>p.join(" → ")).join("\n");
+    picture.replaceChildren();
+    picture.setAttribute("aria-label","From "+s+" to "+t+". "+description+". "+paths.textContent);
+    for(const active of [false,true]) for(const i of vertices) for(const j of adj[i]) {
+      if(i>j || found.some(p=>p.includes(i) && p.includes(j))!==active) continue;
+      const [x1,y1]=points[i], [x2,y2]=points[j];
+      add("line",{x1,y1,x2,y2,stroke:active?"#206953":"#c6ced2","stroke-width":active?4:1.6});
+    }
+    points.forEach(([cx,cy],i)=>{
+      const endpoint=i===s || i===t;
+      add("circle",{cx,cy,r:17,fill:endpoint?"#13243a":used(i)?"#c5efdc":"#faf9f6",
+        stroke:endpoint?"#ff704d":used(i)?"#206953":"#9daab3","stroke-width":endpoint?4:2});
+      add("text",{x:cx,y:cy+6,fill:endpoint?"white":"#13243a","text-anchor":"middle"}).textContent=i;
+    });
+  }
+  start.onchange=end.onchange=render;
+  render();
+  return panel;
+}
+function cryView() {
+  const panel=node("section",null,"chart cry");
+  const controls=node("div",null,"pickers"), grid=node("div",null,"progression");
+  function orders(chars) {
+    if(!chars.length) return [""];
+    return chars.flatMap(x=>orders(chars.filter(y=>x!==y)).map(tail=>x+tail));
+  }
+  const core=picker(controls,"Order of 3–6",orders(["3","4","5","6"]),"3465");
+  const one=picker(controls,"Position of 1",[1,2,3,4,5,6],6);
+  const summary=node("output");
+  panel.append(node("h3","Move 2 through the permutation"),controls,grid,summary,
+    node("p","Read each row as one insertion of 2. Change the position of 1 to check that all five counts stay fixed."));
+  function render() {
+    const letters=[...core.value];
+    const demands=letters.map((_,i)=>letters.slice(0,letters.indexOf(String(i+3)))
+      .filter(x=>Number(x)>i+3).length);
+    let base=0, slope=0;
+    function assign(due,from=due.length-2) {
+      if(due.length===2) {
+        base+=1+due[1];
+        slope++;
+      } else if(from<0) assign(due.slice(0,-1));
+      else for(let send=0;send<=due.at(-1);send++) {
+        const next=due.slice();
+        next[from]+=send;
+        next[next.length-1]-=send;
+        assign(next,from-1);
+      }
+    }
+    assign([0,0,...demands]);
+    grid.replaceChildren();
+    for(let j=0;j<=4;j++) {
+      const perm=letters.slice();
+      perm.splice(j,0,"2");
+      perm.splice(Number(one.value)-1,0,"1");
+      const item=node("div"), word=node("span"), track=node("span");
+      const value=base+j*slope;
+      for(const token of perm) word.append(node(token==="2"?"b":"span",token));
+      track.append(node("span"));
+      track.firstChild.style.width=(100*value/(base+4*slope))+"%";
+      item.append(word,track,node("strong",value));
+      grid.append(item);
+    }
+    summary.textContent="Common difference +"+slope+" · first value "+base;
+  }
+  one.onchange=core.onchange=render;
+  render();
+  return panel;
+}
 function showRecord(article,r) {
   const path="/problems/"+r.slug+"/";
   const revision=r.revision || "main";
@@ -245,6 +369,8 @@ function showRecord(article,r) {
   article.append(meta,node("h2",r.name),node("h3","Question"),node("p",r.question,"question"),node("h3","Answer"),node("p",r.answer));
   if (r.slug==="hexagon-three-pieces") article.append(hexagonView());
   if (r.slug==="litt-two-reversals") article.append(leadChart());
+  if (r.slug==="two-degree-reversal") article.append(reversalView());
+  if (r.slug==="cry-index") article.append(cryView());
   if (r.theorem) {
     const proof=node("div",null,"proof");
     proof.append(node("h3","Final theorem · Lean "+r.version),
