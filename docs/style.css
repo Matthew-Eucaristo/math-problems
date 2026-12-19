@@ -68,7 +68,21 @@ article p{margin:6px 0 14px}
 .chart{margin-top:18px;border:1px solid var(--line);border-radius:10px;padding:14px 18px}
 .chart h3{margin:0;color:var(--navy)}
 .tiling-row{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:24px;margin-top:8px}
-.tiling svg{width:100%;font:600 19px var(--mono)}
+.tiling-row svg{width:100%;font:600 19px var(--mono)}
+.pell-tools,.pell-tools div,.pell-sizes div,.related div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pell-tools{font-size:14px;margin:14px 0}
+.pell-tools input{font:600 16px var(--mono);padding:6px 10px;border:1px solid var(--line);border-radius:6px;width:8em;flex:1;min-width:90px}
+.pell-tools button{border:1px solid var(--line);border-radius:6px;padding:6px 9px}
+.pell-tools button[aria-pressed=true]{background:var(--navy);color:white}
+.pell .single{display:block;border-top:1px solid var(--line);padding-top:14px}
+.pell-info{min-width:0}
+.pell-info output{color:#125d45}
+.pell-sizes div{flex-wrap:nowrap;border-top:1px solid var(--line);padding:6px 0;align-items:baseline;font:14px/1.5 var(--mono)}
+.pell-sizes span{font-weight:700;min-width:24px;border-radius:4px;text-align:center}
+.pell-sizes b{font-weight:500}
+.related{border-top:1px solid #20695333;margin-top:14px;padding-top:6px}
+.related div{justify-content:space-between;margin-top:9px;font-size:14px}
+.related a{font-family:var(--mono)}
 .tiling label{font:600 15px var(--mono)}
 .tiling input{width:100%;margin:10px 0 13px;accent-color:#12634e;cursor:pointer}
 .tiling button{display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%;padding:9px;border:1px solid var(--line);border-radius:6px;font-size:14px;margin-bottom:6px}
@@ -124,7 +138,7 @@ pre{overflow:auto;max-height:48vh;background:#122237;color:#eaf0ff;padding:14px;
 .entry{grid-template-columns:120px 1fr auto;gap:12px}.arrow{display:none}.hero p{font-size:16px}.tools{gap:10px;margin-bottom:16px}select{padding-left:0}
 }
 @media(max-width:650px){
-.tiling-row{grid-template-columns:1fr;gap:14px}.tiling svg{max-width:295px;margin:auto}
+.tiling-row{grid-template-columns:1fr;gap:14px}.tiling-row svg{max-width:295px;margin:auto}
 nav{height:62px}.brand{font-size:14px;gap:6px}.brand img{width:24px}nav div{gap:14px}nav{font-size:13px;gap:4px}
 .hero{padding:33px 0 58px}.hero p{max-width:280px;font-size:15px}.hero br,kbd,#diagram small{display:none}
 h1{font-size:clamp(49px,13vw,68px);margin:10px 0 14px}#diagram{position:absolute;width:45%;right:-4vw;top:18px;z-index:-1;opacity:.57;overflow:hidden}#diagram svg{width:127%}

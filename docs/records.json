@@ -294,29 +294,49 @@
   },
   {
     "slug": "hexagon-three-pieces",
-    "name": "The three-piece hexagon defect",
-    "section": "Conjecture 6.3 · three pieces",
-    "question": "How small can the gap between the largest and smallest areas be when a lattice hexagon is divided into three pairwise noncongruent convex polyiamonds?",
-    "answer": "For side n ≥ 4, take x = ⌊√(3n²)⌋. Compare T-cuts at lengths x and x + 1 with a pair of parallel cuts at those lengths. The least of the three defects is optimal. For sides 2 and 3 a single T-cut candidate gives 6 and 8.",
+    "name": "Three and four pieces in the Sophie Taeuber-Arp problem",
+    "section": "Conjecture 6.3 · §10 (2)",
+    "question": "How small can the area spread be for three pairwise noncongruent convex polyiamonds tiling a lattice hexagon? For four pieces, when can the spread be one or two?",
+    "answer": "For three pieces and n ≥ 4, put x = ⌊√(3n²)⌋. Compare T-cuts at lengths x and x + 1 with parallel cuts at those lengths. The smallest spread is optimal. Sides 2 and 3 give 6 and 8. For four pieces, defect one is impossible. Defect two occurs exactly on the positive Pell family below.",
     "kind": "Proof",
     "files": [
+      "Angles.lean",
+      "Apex.lean",
       "Attain.lean",
+      "Belt.lean",
+      "Bounds.lean",
       "Cells.lean",
+      "Center.lean",
       "Chord.lean",
       "Costs.lean",
       "Cuts.lean",
       "Defect.lean",
+      "Exhaust.lean",
       "Four.lean",
+      "FourPieces.lean",
       "Geometry.lean",
+      "Hub.lean",
+      "Junction.lean",
+      "LowerSide.lean",
+      "Pairs.lean",
       "Partition.lean",
+      "Pell.lean",
       "Pieces.lean",
+      "Profile.lean",
       "README.md",
+      "Regions.lean",
+      "Remainder.lean",
+      "Rim.lean",
       "Sectors.lean",
+      "SideTwo.lean",
+      "Sides.lean",
       "Three.lean",
+      "Tiny.lean",
+      "Transverse.lean",
       "check.sh",
       "verify.py"
     ],
-    "check": "Lean proves existence and minimality for every n ≥ 2 over all admissible partitions in the paper’s integer lattice model. It counts the cells and checks disjointness, coverage and congruence. The note explains how this model represents plane polygons. The four-piece questions have separate status below.",
+    "check": "The three-piece theorem proves existence and minimality for every n ≥ 2. The four-piece proofs exclude defects zero and one, classify defect two for every positive side and give a general lower bound. They quantify over all admissible partitions in the paper’s integer cell model. The note explains its geometric interpretation and credits earlier solutions of the four-piece questions.",
     "id": "2612.12915",
     "title": "The Sophie Taeuber-Arp Problem: Partitioning Hexagons into Non-Congruent Convex Polyiamonds",
     "authors": [
@@ -331,23 +351,45 @@
       ],
       [
         "§10 (2) · Can four pieces have defect one?",
-        "The note gives a negative answer. Lean verifies the even-side case and the final arithmetic obstruction. The geometric reduction for odd sides is still a written argument."
+        "No. With four pieces any spread below the side length forces a cap. Its doubled deviation can be neither zero nor one in absolute value. At side one no four-piece partition has four distinct shapes."
       ],
       [
         "§10 (2) · Is there a four-piece lower bound?",
-        "The written bound is the smaller of ⌈n/2⌉ and ⌈2e/3⌉, where e is the smallest distance of 5n² from twice a square with integer root strictly between n and 2n."
+        "For n ≥ 2 the bound is min(n, ⌈2e/3⌉). Here e is the smallest distance from 5n² to twice the square of an integer strictly between n and 2n. This gives a lower bound for other sides without asserting an exact minimum."
       ],
       [
         "§10 (2) · Is the known defect-two family exhaustive?",
-        "Open here. The four-piece inequality gives a necessary condition for small defects."
+        "Yes. Exactly the sides n = 2m with x² − 10m² = 1 for positive integers x and m admit four pieces of defect two. At side 12 the four areas are 215, 216, 216 and 217."
       ]
     ],
-    "revision": "9cad76166fc21dd4eed8307d444e496428a98bc6",
+    "revision": "2c2130fe3e881fd6165f5bbc34fade1c93281d93",
     "version": "4.33.1",
     "source": "Three.lean",
     "upgraded": true,
     "theorem": "Hive.conjecture_6_3",
-    "paperVersion": 1
+    "paperVersion": 1,
+    "related": [
+      [
+        "Hive.minimum_II",
+        "Three.lean",
+        "Optimal second cut"
+      ],
+      [
+        "Hive.Quad.minimum",
+        "FourPieces.lean",
+        "Defect at least two"
+      ],
+      [
+        "Hive.Quad.defect_two_iff",
+        "FourPieces.lean",
+        "Pell equivalence"
+      ],
+      [
+        "Hive.Quad.lower_bound",
+        "Bounds.lean",
+        "General lower bound"
+      ]
+    ]
   },
   {
     "slug": "f3-forest-edge-indifference",

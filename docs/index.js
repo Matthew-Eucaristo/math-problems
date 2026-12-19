@@ -73,12 +73,13 @@ function update() {
   el("#new-scope").hidden=filter!=="New";
   const words = clean(search.value).split(" ");
   const target = search.value.trim().toLowerCase();
-  const byTheorem = records.some(r=>r.theorem?.toLowerCase()===target);
+  const matches = r => r.theorem?.toLowerCase()===target || r.related?.some(([name])=>name.toLowerCase()===target);
+  const byTheorem = records.some(matches);
   const selected = records.filter(r=>
     (filter==="All" || filter===r.kind || (filter==="Verified" && r.theorem) ||
       (filter==="New" && newlyCovered(r)) || (filter==="Lean" && lean(r).length) ||
       (filter==="Checked" && r.check)) &&
-    (byTheorem ? r.theorem?.toLowerCase()===target : words.every(w=>r.text.includes(w))));
+    (byTheorem ? matches(r) : words.every(w=>r.text.includes(w))));
   if(sort.value==="alpha") selected.sort((a,b)=>a.name.localeCompare(b.name));
   if(sort.value==="asc") selected.reverse();
   const papers = new Set(selected.map(r=>r.id)).size;
@@ -103,9 +104,121 @@ function details(text) {
   d.append(node("summary",text));
   return d;
 }
+const tilingColors=["#93d3bc","#ffb296","#afc9ee","#f4d477"];
+function drawTiling(picture,n,parts,labels,description) {
+  function add(type,attrs) {
+    const obj=document.createElementNS(picture.namespaceURI,type);
+    for(const [key,value] of Object.entries(attrs)) obj.setAttribute(key,value);
+    picture.append(obj);
+    return obj;
+  }
+  const point=([u,v])=>[180+170*(Number(v)+Number(u)/2)/n,158-85*Math.sqrt(3)*Number(u)/n];
+  picture.replaceChildren();
+  picture.setAttribute("aria-label",description);
+  const colors=tilingColors;
+  const transform="matrix("+[85/n,-85*Math.sqrt(3)/n,170/n,0,180,158].join(" ")+")";
+  parts.forEach((poly,i)=>add("polygon",{...(n>100 ? {points:poly.map(point).join(" ")} : {points:poly.join(" "),transform}),fill:colors[i],
+    stroke:"#13243a","stroke-width":1.7,"vector-effect":"non-scaling-stroke"}));
+  if(n<=24) {
+    for(let i=1-n;i<n;i++) {
+      const l=Math.max(-n,-n-i), r=Math.min(n,n-i);
+      for(const ends of [[[i,l],[i,r]],[[l,i],[r,i]],[[l,-i-l],[r,-i-r]]]) {
+        const [[x1,y1],[x2,y2]]=ends.map(point);
+        add("line",{x1,y1,x2,y2,stroke:"#13243a","stroke-opacity":0.19,"stroke-width":0.7});
+      }
+    }
+  }
+  parts.forEach((poly,i)=>{
+    const [x,y]=[0,1].map(k=>poly.reduce((sum,p)=>sum+point(p)[k],0)/poly.length);
+    add("text",{x,y,"text-anchor":"middle","dominant-baseline":"central",stroke:colors[i],
+      "stroke-width":5,"paint-order":"stroke",fill:"#13243a"}).textContent=labels[i];
+  });
+}
+
+function integerRoot(value) {
+  let lo=0n, hi=value+1n;
+  while(hi-lo>1n) {
+    const mid=(lo+hi)/2n;
+    if(mid*mid<=value) lo=mid;
+    else hi=mid;
+  }
+  return lo;
+}
+
+function pellView() {
+  const panel=node("section",null,"chart pell");
+  const label=node("label","Side length");
+  label.htmlFor="pell-side";
+  const input=node("input");
+  Object.assign(input,{id:"pell-side",type:"text",inputMode:"numeric",value:"12",autocomplete:"off"});
+  const tools=node("div",null,"pell-tools"), examples=node("div");
+  for(const n of [12,13,456,17316]) {
+    const pick=node("button",String(n));
+    pick.onclick=()=>{input.value=String(n);render();};
+    examples.append(pick);
+  }
+  tools.append(label,input,examples);
+  const row=node("div",null,"tiling-row");
+  const picture=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  picture.setAttribute("viewBox","0 0 360 316");
+  picture.setAttribute("role","img");
+  const info=node("div",null,"pell-info"), sizes=node("div",null,"pell-sizes");
+  const result=node("output"), reason=node("p");
+  result.htmlFor.add(input.id);
+  info.append(result,reason,sizes);
+  panel.append(node("h3","Four pieces · test any side"),
+    node("p","Defect two occurs exactly when n = 2m and 10m² + 1 is a square. Choose an example or enter up to 36 digits."),tools,row);
+  function render() {
+    const raw=input.value.trim();
+    for(const button of examples.children) button.setAttribute("aria-pressed",String(raw===button.textContent));
+    sizes.replaceChildren();
+    row.replaceChildren(info);
+    row.classList.add("single");
+    if(!/^\d{1,36}$/.test(raw) || BigInt(raw)===0n) {
+      result.textContent="Enter a positive integer.";
+      reason.textContent="Use up to 36 digits.";
+      return;
+    }
+    const n=BigInt(raw), m=n/2n, v=10n*m*m+1n, x=integerRoot(v);
+    if(n===1n) {
+      result.textContent="No admissible four-piece tiling";
+      reason.textContent="Six cells leave too few different shapes.";
+      return;
+    }
+    if(n%2n!==0n || x*x!==v) {
+      const y=integerRoot(5n*n*n/2n);
+      const below=5n*n*n-2n*y*y, above=2n*(y+1n)*(y+1n)-5n*n*n;
+      const e=y+1n>=2n*n || below<=above ? below : above;
+      const bound=(2n*e+2n)/3n;
+      const floor=bound<n?bound:n;
+      result.textContent="Defect at least "+(floor<3n?3n:floor);
+      reason.textContent=(n%2n!==0n?"An odd side cannot equal 2m.":v+" lies between "+x+"² and "+(x+1n)+"².")+
+        " The general lower bound uses e = "+e+". The exact minimum may be larger.";
+      return;
+    }
+    row.classList.remove("single");
+    row.prepend(picture);
+    const a=6n*m*m, areas=[a+1n,a-1n,a,a];
+    const l=n, u=2n*n-x, w=n/4n;
+    const parts=[[[u,-l],[l,-l],[l,0],[u,l-u]],[[0,-l],[u,-l],[u,l-u],[0,l]],
+      [[-l,w],[0,w],[0,l],[-l,l]],[[-l,0],[0,-l],[0,w],[-l,w]]];
+    drawTiling(picture,Number(n),parts,"ABCD","Side "+n+", areas "+areas.join(", "));
+    result.textContent="Minimum defect 2";
+    reason.textContent="With m = "+m+", the square is "+x+"². Two pieces share an area and have different shapes.";
+    areas.forEach((area,i)=>{
+      const entry=node("div"), letter=node("span","ABCD"[i]);
+      letter.style.background=tilingColors[i];
+      entry.append(letter,node("b",String(area)));
+      sizes.append(entry);
+    });
+  }
+  input.oninput=render;
+  render();
+  return panel;
+}
 function hexagonView() {
   const panel=node("section",null,"chart tiling");
-  panel.append(node("h3","Explore the minimum"));
+  panel.append(node("h3","Three pieces · compare the cuts"));
   const row=node("div",null,"tiling-row");
   const picture=document.createElementNS("http://www.w3.org/2000/svg","svg");
   picture.setAttribute("viewBox","0 0 360 316");
@@ -119,18 +232,11 @@ function hexagonView() {
   controls.append(title,range,comparison,report,caption);
   row.append(picture,controls);
   panel.append(row);
-  function add(type,attrs) {
-    const obj=document.createElementNS(picture.namespaceURI,type);
-    for(const [key,value] of Object.entries(attrs)) obj.setAttribute(key,value);
-    picture.append(obj);
-    return obj;
-  }
   function render() {
     const n=range.valueAsNumber, x=Math.floor(Math.sqrt(3*n*n));
     title.textContent="Side length  "+n;
     comparison.replaceChildren();
     const vertices=[[n,0],[0,n],[-n,n],[-n,0],[0,-n],[n,-n]];
-    const point=([u,v])=>[180+170*(v+u/2)/n,158-85*Math.sqrt(3)*u/n];
     function clip(poly,axis,mark,sign) {
       const out=[];
       poly.forEach((p,i)=>{
@@ -159,26 +265,7 @@ function hexagonView() {
       choice.append(label,node("b","Δ "+diff));
       choice.onclick=()=>{
         for(const b of comparison.children) b.setAttribute("aria-pressed",String(b===choice));
-        picture.replaceChildren();
-        picture.setAttribute("aria-label",label+", piece areas "+sizes.join(", "));
-        const colors=["#93d3bc","#ffb296","#afc9ee"];
-        const transform="matrix("+[85/n,-85*Math.sqrt(3)/n,170/n,0,180,158].join(" ")+")";
-        parts.forEach((poly,i)=>add("polygon",{points:poly.join(" "),transform,fill:colors[i],
-          stroke:"#13243a","stroke-width":1.7,"vector-effect":"non-scaling-stroke"}));
-        if(n<=24) {
-          for(let i=1-n;i<n;i++) {
-            const l=Math.max(-n,-n-i), r=Math.min(n,n-i);
-            for(const ends of [[[i,l],[i,r]],[[l,i],[r,i]],[[l,-i-l],[r,-i-r]]]) {
-              const [[x1,y1],[x2,y2]]=ends.map(point);
-              add("line",{x1,y1,x2,y2,stroke:"#13243a","stroke-opacity":0.19,"stroke-width":0.7});
-            }
-          }
-        }
-        parts.forEach((poly,i)=>{
-          const [x,y]=[0,1].map(k=>poly.reduce((sum,p)=>sum+point(p)[k],0)/poly.length);
-          add("text",{x,y,"text-anchor":"middle","dominant-baseline":"central",stroke:colors[i],
-            "stroke-width":5,"paint-order":"stroke",fill:"#13243a"}).textContent=sizes[i];
-        });
+        drawTiling(picture,n,parts,sizes,label+", piece areas "+sizes.join(", "));
         report.textContent="Minimum defect  "+best;
         caption.textContent=diff===best?"This cut attains the minimum. Areas count unit triangles.":"This cut is "+(diff-best)+" above the minimum.";
       };
@@ -367,7 +454,7 @@ function showRecord(article,r) {
   const meta=node("div",r.section,"meta");
   meta.append(...label(r).children);
   article.append(meta,node("h2",r.name),node("h3","Question"),node("p",r.question,"question"),node("h3","Answer"),node("p",r.answer));
-  if (r.slug==="hexagon-three-pieces") article.append(hexagonView());
+  if (r.slug==="hexagon-three-pieces") article.append(hexagonView(),pellView());
   if (r.slug==="litt-two-reversals") article.append(leadChart());
   if (r.slug==="two-degree-reversal") article.append(reversalView());
   if (r.slug==="cry-index") article.append(cryView());
@@ -375,6 +462,15 @@ function showRecord(article,r) {
     const proof=node("div",null,"proof");
     proof.append(node("h3","Final theorem · Lean "+r.version),
       node("code",r.theorem),node("p",r.check),link("Read "+r.source+" ↗",source+r.source));
+    if (r.related) {
+      const more=node("div",null,"related");
+      for(const [name,file,scope] of r.related) {
+        const entry=node("div");
+        entry.append(node("span",scope),link(name+" ↗",source+file));
+        more.append(entry);
+      }
+      proof.append(more);
+    }
     article.append(proof);
   }
   if (r.topics) {
@@ -437,7 +533,7 @@ function route() {
       node("p","I’m Matthew Eucaristo. I collect my work on questions in mathematics here, alongside formalizations of existing results. The names under each note identify the source paper’s authors. Dates refer to the first arXiv submission."),
       node("h3","Reading the labels"),
       node("p","Proof and counterexample describe the argument in the linked note. Partial means that some of the source question remains. Conditional marks a result that relies on specified assumptions. Formalization revisits a known theorem."),
-      node("p","Lean verified identifies one complete answer per paper. Each entry names the target, final theorem, Lean version and source revision. The audit allows only the standard axioms of propositional extensionality, classical choice and quotient soundness. Related claims in the same note may have a different scope."),
+      node("p","The Lean verified count includes each paper once, even when it has several verified answers. Each entry names the target, final theorem, Lean version and source revision. The audit allows only the standard axioms of propositional extensionality, classical choice and quotient soundness. Related claims in the same note may have a different scope."),
       node("p","Lean lemmas marks intermediate results. All Lean checks includes both categories. Lean files indicates that source is available. Kernel verification applies to the formal statement. It does not establish priority, peer review or the correspondence with a paper’s wording."),
       node("p","Search includes the authors, title, abstract, DOI, arXiv ID, date, question, answer and file names. The DOI is the preprint DOI."),
       link("arXiv descriptive metadata · CC0 ↗","https://info.arxiv.org/help/api/tou.html"));
