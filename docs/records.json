@@ -1,5 +1,112 @@
 [
   {
+    "slug": "litt-two-reversals",
+    "name": "Two changes of lead in Litt’s game",
+    "section": "§12(2) · first question",
+    "question": "Can the more likely winner change more than once as the length of the same coin-toss game increases?",
+    "answer": "Yes. Let Alice count HTTTTH and Bob count TTHHTT, including overlaps, with an independent chance of heads of 105/358. Alice leads at length 81. Bob leads at lengths 82 and 85. Alice leads again at 86. The same two equally likely patterns and the same coin give both reversals.",
+    "kind": "Proof",
+    "check": "Lean checks the unequal self-overlaps and derives the four strict comparisons from weighted counts of all strings. The general bound in the second question of §12(2) remains open.",
+    "id": "2612.29309",
+    "theorem": "Litt.two_reversals",
+    "source": "Reversals.lean",
+    "version": "4.37.1",
+    "topics": [
+      [
+        "How can such long strings be counted?",
+        "Keep the last relevant part of the string and the current score difference. Only eleven suffix states are needed. Each new head multiplies the count by 105, each tail by 253. Dividing by 358 to the power of the length gives the true probability."
+      ]
+    ],
+    "files": [
+      "README.md",
+      "Reversals.lean",
+      "verify.py"
+    ],
+    "title": "Finite-horizon win probabilities in Litt's game",
+    "authors": [
+      "Vaios Laschos"
+    ],
+    "abstract": "Two players count overlapping occurrences of their respective words in the same random string. The words have equal length and the letters are independent and uniform on a finite alphabet. We prove that the word with smaller autocorrelation is strictly more likely to win at every string length from an explicit $n_0$ onwards, and that the two are equally likely to win before it. At length $n_0$ the winning counts differ by exactly one string. For unequal autocorrelations each player's chance of a strict win stays below one half. This proves Conjecture 2 of Basdevant, H\\'enard, Maurel-Segala and Singh for fair coins and extends it to every finite uniform alphabet. The proof factors the generating function of the lead and shows that no factor has a negative coefficient. It also applies to letters of unequal probability. There we prove the bound one half whenever no letter has probability greater than one third, and the ordering under a condition on the overlaps. As long as the lead has not changed hands, the player who wins less often wins by more, in the sense of the convex order. If the weighted self-overlaps differ, we determine the behavior for long strings under every letter law. For a biased coin the advantage can reverse in a single toss. The main theorem and most of the other results have been formalized in Lean.",
+    "date": "2026-12-17",
+    "revision": "aa196d1edd86b79f789ccf2aa7b27e76c8819ae0",
+    "edition": "December 2026",
+    "paperVersion": 1
+  },
+  {
+    "slug": "pisano-defective-moduli",
+    "name": "Which moduli miss Fibonacci block differences?",
+    "section": "§7 · open problem 3",
+    "question": "For which bases m ≥ 2 does some positive shift fail to produce all possible block differences modulo m?",
+    "answer": "Exactly those for which the first m² Fibonacci numbers, starting at F₀, miss a residue modulo m. Shift one already detects every such base. When no Fibonacci residue is missing, every positive shift gives full coverage.",
+    "kind": "Proof",
+    "check": "Lean verifies the criterion, the shift-one formula and an exact membership test for each shift. The effect on the number of Parikh vectors for an individual remainder is a separate calculation.",
+    "id": "2612.29266",
+    "theorem": "BlockDifference.defective",
+    "source": "Coverage.lean",
+    "version": "4.33.1",
+    "topics": [
+      [
+        "What happens at shift one?",
+        "Subtract one from every residue attained by Fibonacci numbers. The resulting set is precisely the set of block differences. For bases 8, 11 and 12 it misses respectively {3, 5}, {3, 5, 6, 8} and {5}."
+      ],
+      [
+        "What about a larger shift?",
+        "Split off enough low digits that adding the shift can send at most one carry into the high digits. A carry contributes a translate of the Fibonacci residue image. BlockDifference.exact_test gives the union over all low parts."
+      ]
+    ],
+    "files": [
+      "Coverage.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "title": "Abelian and Factor Complexity of Meta-Automatic Sequences via Ruler Words",
+    "authors": [
+      "Yubo Ding"
+    ],
+    "abstract": "In the balanced setting, every non-periodic binary-balanced sequence satisfies $\\rho^{\\mathrm{ab}}(2m+1)=2$ and $\\rho^{\\mathrm{ab}}(2m)=3$, while base-$3$ binary sequences of constant aligned block sum~$2$ have $3$-automatic abelian complexity in $\\{1, 2, 3\\}$. For the arithmetic-progression balanced family $\\mathcal{M}_2^{(m)}$ ($m \\geq 2$), we express $\\rho^{\\mathrm{ab}}$ via a carry-transducer difference set: this establishes $m$-automaticity for all $m$, yields closed-form values under full residue coverage, and classifies the three-level values $\\{113, 121, 129\\}$ at $m = 8$ along single-digit multiples $q = c \\cdot 8^e$. Once balance is dropped, modulo-$2$ reductions of meta-regular Stern sequences exhibit unbounded $2$-regular abelian complexities of logarithmic or Fibonacci growth, while a $9$-state non-balanced base-$4$ rule displays exponential empirical $2$-kernel growth. We also generalize $\\mathcal{M}_2^{(m)}$ to arbitrary Lucas companion matrices and steps~$d$ via $m$-adic ruler words, and obtain closed-form factor complexities without \\texttt{Walnut} for Campbell and Cloitre's remaining base-$4$ specializations $a_{24}, a_{25}, a_{16}, a_{21}$.",
+    "date": "2026-12-17",
+    "revision": "aa196d1edd86b79f789ccf2aa7b27e76c8819ae0",
+    "edition": "December 2026",
+    "paperVersion": 1
+  },
+  {
+    "slug": "fault-tolerant-visibility",
+    "name": "Two tests for fault-tolerant visibility",
+    "section": "§8 · dual existence and stabilization",
+    "question": "Which graphs admit dual visibility sets at the intermediate fault levels, and when is the stabilization bound tight?",
+    "answer": "Build local obstructions by choosing one internal vertex from every packing of k+1 internally disjoint shortest paths for each nonedge. Count the ways to avoid these obstructions by size. Dual sets exist exactly when some dual count is positive. Let M be the maximum number of internally disjoint shortest paths between nonadjacent vertices, or zero if the graph is complete. This bound is tight if M is zero or the mutual count one level earlier is positive at size one above the clique number.",
+    "kind": "Proof",
+    "check": "The proof starts from graph walks. Visibility.size_distribution counts every size, Visibility.dual_existence tests existence, and Visibility.tight proves the equality criterion. The obstruction lists can be very large.",
+    "id": "2612.20000",
+    "theorem": "Visibility.dual_existence",
+    "source": "Obstructions.lean",
+    "version": "4.33.1",
+    "topics": [
+      [
+        "What does a forbidden choice mean?",
+        "If the chosen vertices hit every packing internally, both endpoints cannot belong to the visibility set together. In the dual variant they cannot both lie outside it either."
+      ],
+      [
+        "How do we count the sets?",
+        "For each obstruction subtract the count in which its required memberships and exclusions are all enforced. With no obstructions left, choose the remaining vertices by a binomial coefficient."
+      ]
+    ],
+    "files": [
+      "Obstructions.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "title": "Co-degree conditions for fault-tolerant mutual-visibility problems in graphs of diameter two",
+    "authors": [
+      "Serafino Cicerone"
+    ],
+    "abstract": "For an integer $k\\ge 0$, a vertex set $X$ has $k$-fault-tolerant mutual-visibility if each non-adjacent pair in $X$ is joined by at least $k+1$ internally disjoint shortest paths whose internal vertices lie outside $X$. We introduce the total, outer and dual variants of this notion, which impose the same path condition on different collections of non-adjacent pairs, according to which endpoints lie in $X$. In each case the corresponding parameter is the maximum size of a feasible set $X$, when one exists. In graphs of diameter two, the path condition reduces to requiring at least $k+1$ common neighbours outside $X$ for each relevant pair. We use this criterion to characterize the feasible sets for all four forms of mutual-visibility on Johnson graphs $J(n,2)$, $n\\ge5$. For $k=0,1,2,3$, the basic mutual-visibility number equals the extremal number for $K_4$, $K_4-e$, $\\{C_3,C_4\\}$ and $P_4$, respectively. For $k\\ge4$ it equals $n-1$, and no total or dual set exists. For Kneser graphs $K(n,\\ell)$ of diameter two, we determine the first $k$ at which the basic parameter equals the clique number and express the total parameter in terms of covering designs. When $\\ell\\ge2$ and $n\\ge\\ell(2\\ell+k)$, the maximum size of a feasible set is $\\binom{n}{\\ell}-2\\ell-k$ for each of the four forms of mutual-visibility. For $\\ell=2$ and $k\\ge1$, the four parameters already coincide for $n\\ge2k+6$, and we determine their common value throughout this range. We also characterise the feasible sets for each form in complete multipartite graphs.",
+    "date": "2026-12-12",
+    "revision": "f8855d740c40d6eba5ebf4d9079b9266aef290d7",
+    "edition": "December 2026",
+    "paperVersion": 1
+  },
+  {
     "slug": "degree-eccentricity-extrema",
     "name": "Optimal diameters of trees",
     "section": "§7",
@@ -73,6 +180,33 @@
     "revision": "6157947fedee0ac16f77093566e05145d7786dec",
     "version": "4.33.1",
     "source": "lean/Vincular/Main.lean"
+  },
+  {
+    "slug": "antimagic-two-weight-criterion",
+    "name": "Two weights in a local antimagic total labeling",
+    "section": "Problem 3.1",
+    "question": "When does a connected or disconnected bipartite graph have local antimagic total chromatic number two?",
+    "answer": "Process edge labels while keeping the unused labels and incident sums. Try each ordered bipartition. The least unused label plus the largest incident sum on the first side fixes that side’s weight. Assign its vertex labels by subtraction and repeat on the second side. An assignment passes exactly when the weights differ and the vertex labels use every remaining label once.",
+    "kind": "Proof",
+    "check": "The equivalence covers every finite simple graph and eliminates the search over vertex permutations. It is an exact finite test whose running time may be exponential.",
+    "id": "2612.15117",
+    "theorem": "TwoWeights.characterization",
+    "source": "Criterion.lean",
+    "version": "4.37.1",
+    "files": [
+      "Criterion.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "title": "Cut-and-merge constructions for graphs with small local antimagic (total) chromatic number I: Even graphs",
+    "authors": [
+      "Gee-Choon Lau"
+    ],
+    "abstract": "For a simple graph $G$, let $\\chi_{la}(G)$ and $\\chi_{lat}(G)$ denote the local antimagic chromatic number and the local antimagic total chromatic number of $G$, respectively. Motivated by recent path-merging constructions, we begin with disjoint copies of even-order paths equipped with a partial initial labeling and apply a systematic cut-and-merge method to construct infinite families of connected and disconnected graphs whose components are all Eulerian -- including $(k+1)$-cyclic tripartite graphs, one-point unions of cycles, cactus graphs, and generalized bridge graph -- with $\\chi_{lat}(G) = 3$ (and $\\chi_{lat}(G) \\le 3$ in the bipartite cases). As a by-product, for every tripartite graph $G$ obtained in our constructions, the join $G \\vee K_1$ satisfies $\\chi_{la}(G \\vee K_1) = 4$, while deleting the edge $e$ of label~$1$ yields a graph $H = G - e$ with $\\chi_{lat}(H) = 3$ and $\\chi_{la}(H \\vee K_1) = 4$.",
+    "date": "2026-12-09",
+    "revision": "aa196d1edd86b79f789ccf2aa7b27e76c8819ae0",
+    "edition": "December 2026",
+    "paperVersion": 2
   },
   {
     "slug": "hexagon-three-pieces",
@@ -316,6 +450,34 @@
     ],
     "abstract": "Closed formulas for the Lin-Lu-Yau curvature were known essentially only for adjacent vertices. We show that, at arbitrary pairs of vertices satisfying combinatorial conditions on their neighbourhoods, the optimal transport problem that defines the curvature reduces to counting. Writing the curvature as an explicit term plus a maximum-weight matching between the two neighbourhoods, we split each neighbourhood into six layers according to distances and introduce tame and strongly tame pairs: at strongly tame pairs the curvature is a linear expression in the sizes of the layers, and at tame pairs this expression is a lower bound. For distance-regular graphs, under conditions that we verify for several classical families, this gives a formula in terms of the intersection numbers. It recovers in a unified way the curvature at all pairs of the Hamming graphs, the Johnson graphs and the halved cubes, and gives new formulas for the folded cubes, the Grassmann graphs, the Kneser graphs $K(n,2)$ and the non-adjacent pairs of Paley graphs, where the curvature equals $\\frac{3}{4}$ for every $q$. Beyond distance-regular graphs, we determine the curvature at all pairs of the Kneser graphs $K(n,k)$ with $n\\geq3k$. Finally, strong tameness is preserved by Cartesian products, by a tree-attachment construction and, under explicit conditions, by lexicographic products, and we compute the curvature of the resulting graphs.",
     "date": "2026-12-04"
+  },
+  {
+    "slug": "vincular-integrality",
+    "name": "An integrality test for open patterns",
+    "section": "Question 7 · sufficient hypotheses",
+    "question": "What extra assumption allows integrality of open pattern expressions with higher-degree means?",
+    "answer": "For a pattern of length m ≥ 3, number positions from zero. Require the smallest letter strictly before position ⌊m/2⌋ and the largest strictly after it. Allow any dashes, and take shorter patterns contiguous. Then integer values through permutation length 2d−1 force each distinct coefficient to be integral for expressions of maximum length d.",
+    "kind": "Proof",
+    "check": "The proof standardizes the test permutations, counts occurrences with adjacency constraints and proves integrality for this support condition. This answers the additional-hypotheses part. The generalization without restrictions has separate counterexamples.",
+    "id": "2612.05763",
+    "theorem": "Vincular.finite_integrality",
+    "source": "Integral.lean",
+    "version": "4.33.1",
+    "files": [
+      "Integral.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "title": "Mahonian pattern functions, nonnegative and integral representations",
+    "authors": [
+      "Eric Babson",
+      "Einar Steingrímsson"
+    ],
+    "abstract": "We study representations of Mahonian permutation statistics as real linear combinations of vincular patterns. We show that every Mahonian function having a nonnegative real open d-expression has a nonnegative integral open d-expression, where open patterns can begin and end anywhere in a permutation. Thus the fourteen 3-functions in the original classification in \"Generalized permutation patterns and a classification of the Mahonian statistics\" exhaust the Mahonian functions having a nonnegative real open 3-expression, up to reversal and complementation of patterns. We also give Mahonian 3-functions having no nonnegative open expression of any length. Even when anchored patterns, whose occurrences must use prescribed endpoints, are allowed, some require length four to obtain a nonnegative expression. For the family consisting of the number of descents plus a real combination of the twelve open one-dash 3-patterns, an exhaustive search and proofs for every survivor show that Mahonicity is equivalent to having the Mahonian distribution through length five. There are exactly 65 such functions. When anchored patterns are allowed, 53 have nonnegative integral 3-expressions, and the remaining twelve have nonnegative integral 4-expressions but no nonnegative real 3-expressions. Both the testing bound five and the representation bound four are sharp. We also report on a search for nonnegative open 4-expressions and pose several questions about nonnegative representations and finite Mahonicity tests.",
+    "date": "2026-12-03",
+    "revision": "f8855d740c40d6eba5ebf4d9079b9266aef290d7",
+    "edition": "December 2026",
+    "paperVersion": 1
   },
   {
     "slug": "line-graph-randic-two-ninths-bound",

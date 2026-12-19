@@ -44,6 +44,7 @@ function link(label,href) {
 const displayDate = iso => new Date(iso+"T00:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
 const lean = r => r.files.filter(name=>name.endsWith(".lean"));
 const doi = r => "10.48550/arXiv."+r.id;
+const newlyCovered = r => r.theorem && r.edition==="December 2026";
 const narrow = matchMedia("(max-width:650px)");
 function placeholder() {
   search.placeholder = narrow.matches ? "DOI, arXiv ID, title or author…" : "Search DOI, arXiv ID, author, title or question…";
@@ -69,10 +70,12 @@ function update() {
   history.replaceState(history.state,"",url);
   options.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.filter===filter)));
   el("#scope").hidden=filter!=="Verified";
+  el("#new-scope").hidden=filter!=="New";
   const words = clean(search.value).split(" ");
   const selected = records.filter(r=>
     (filter==="All" || filter===r.kind || (filter==="Verified" && r.theorem) ||
-      (filter==="Lean" && lean(r).length) || (filter==="Checked" && r.check)) &&
+      (filter==="New" && newlyCovered(r)) || (filter==="Lean" && lean(r).length) ||
+      (filter==="Checked" && r.check)) &&
     words.every(w=>r.text.includes(w)));
   if(sort.value==="alpha") selected.sort((a,b)=>a.name.localeCompare(b.name));
   if(sort.value==="asc") selected.reverse();
@@ -98,6 +101,54 @@ function details(text) {
   d.append(node("summary",text));
   return d;
 }
+function leadChart() {
+  const points=[];
+  let states=new Map([[0,1n]]);
+  const outcomes=[[0,253n],[1,105n]];
+  for(let n=1;n<=87;n++) {
+    const next=new Map();
+    for(const [key,mass] of states) {
+      const suffix=key&31, score=key>>5;
+      for(const [bit,weight] of outcomes) {
+        const word=2*suffix+bit;
+        const change=n<6 ? 0 : Number(word===0b100001)-Number(word===0b001100);
+        const k=32*(score+change)+(word&31);
+        next.set(k,(next.get(k)||0n)+weight*mass);
+      }
+    }
+    states=next;
+    if(n<80) continue;
+    let margin=0n;
+    for(const [key,mass] of states) margin+=BigInt(Math.sign(key>>5))*mass;
+    points.push({n,margin,lead:Number(margin)/Number(358n**BigInt(n))});
+  }
+  const scale=Math.max(...points.map(p=>Math.abs(p.lead)));
+  const panel=node("section",null,"chart");
+  const bars=node("div",null,"bars");
+  const result=node("output"), fraction=details("Exact signed difference");
+  result.setAttribute("aria-live","polite");
+  const exact=node("p");
+  fraction.append(exact);
+  for(const {n,margin,lead} of points) {
+    const player=margin>0n?"Alice":"Bob";
+    const item=node("button",null,player);
+    const bar=node("span");
+    bar.style.height=(46*Math.abs(lead)/scale)+"px";
+    item.append(bar,node("b",n));
+    item.setAttribute("aria-label",n+" tosses, "+player+" leads");
+    item.setAttribute("aria-pressed","false");
+    item.onclick=()=>{
+      for(const b of bars.children) b.setAttribute("aria-pressed",String(b===item));
+      result.textContent=n+" tosses · "+player+" leads by ≈ "+Math.abs(lead).toExponential(4);
+      exact.textContent=margin.toString()+" / 358^"+n;
+    };
+    bars.append(item);
+  }
+  panel.append(node("h3","Alice’s win probability minus Bob’s"),bars,result,
+    node("p","Select a toss count. The chart counts overlapping matches with exact integers. Lean checks the comparisons at 81, 82, 85 and 86."),fraction);
+  bars.children[2].click();
+  return panel;
+}
 function showRecord(article,r) {
   const path="/problems/"+r.slug+"/";
   const revision=r.revision || "main";
@@ -105,6 +156,7 @@ function showRecord(article,r) {
   const meta=node("div",r.section,"meta");
   meta.append(...label(r).children);
   article.append(meta,node("h2",r.name),node("h3","Question"),node("p",r.question,"question"),node("h3","Answer"),node("p",r.answer));
+  if (r.slug==="litt-two-reversals") article.append(leadChart());
   if (r.theorem) {
     const proof=node("div",null,"proof");
     proof.append(node("h3","Final theorem · Lean "+r.version),
@@ -121,6 +173,7 @@ function showRecord(article,r) {
   }
   const links=node("div",null,"links");
   links.append(link("Read full note ↗",repo+"/tree/"+revision+path));
+  if (r.paperVersion) links.append(link("Paper v"+r.paperVersion+" ↗","https://arxiv.org/pdf/"+r.id+"v"+r.paperVersion));
   for (const f of ["proof.pdf","proof.tex","PROOF.md","verify.py"])
     if (r.files.includes(f)) links.append(link(f+" ↗",source+f));
   article.append(links,node("h3",r.theorem?"Lean source":"Verification"));
@@ -211,6 +264,7 @@ el("form").onsubmit=e=>e.preventDefault();
 function setup(data) {
   records=data;
   el("#verified-count").textContent=records.filter(r=>r.theorem).length;
+  el("#new-count").textContent=records.filter(newlyCovered).length;
   for(const r of data) r.text=clean([...Object.values(r),doi(r)].join(" "));
   search.oninput=sort.onchange=update;
   options.forEach(b=>b.onclick=()=>{filter=b.dataset.filter;update();});
