@@ -19,6 +19,10 @@ In Section 3.2 of [arXiv:2611.33681](https://arxiv.org/abs/2611.33681), the auth
   \overrightarrow{\mathrm{col}}^+_k(\vec{G}) = \left\lceil \frac{\overrightarrow{\mathrm{col}}_k(G)}{2} \right\rceil \qquad \text{and} \qquad \overrightarrow{\mathrm{wcol}}^+_k(\vec{G}) = \left\lceil \frac{\overrightarrow{\mathrm{wcol}}_k(G)}{2} \right\rceil?
   ```
 
+## Lean verification
+
+[Path.lean](Path.lean) refutes Problem 3.6 for the weak parameter at $k=2$ on the four-vertex path. Three bits describe all orientations. The maximum over orientations of the minimum two-sided score is three, while each orientation admits a ranking with outgoing scores at most one. Thus no orientation reaches the required ceiling of two. Run `lean -DwarningAsError=true Path.lean` with Lean 4.37.1. The general growth result for Problem 3.5 is a written argument.
+
 ## Main Results
 
 ### Theorem 1 (Disproof of the Weak Coloring Number Parts of Problems 3.5 and 3.6)

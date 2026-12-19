@@ -128,3 +128,104 @@ theorem exact_minimum (n x : Nat) (hn : 4 ≤ n) (hx : 3*n ≤ 2*x) (h2 : x+1 < 
 #print axioms two_neighbor_bound
 #print axioms lower_bound
 end Hexagon
+
+namespace Hexagon
+
+theorem not_square (n y : Nat) (hn : 0 < n) : y*y ≠ 3*n*n := by
+  induction n using Nat.strongRecOn generalizing y with
+  | ind n ih =>
+    intro eq
+    have div (a : Nat) (h : (a*a)%3 = 0) : a%3 = 0 := by
+      rw [Nat.mul_mod] at h
+      have : a%3 = 0 ∨ a%3 = 1 ∨ a%3 = 2 := by omega
+      rcases this with h'|h'|h'
+      · exact h'
+      · simp [h'] at h
+      · simp [h'] at h
+    have y3 : y = 3*(y/3) := by
+      have := div y (by rw [eq,Nat.mul_assoc]; omega)
+      omega
+    have e : n*n = 3*(y/3)*(y/3) := by
+      have h : (3*(y/3))*(3*(y/3)) = 3*n*n := by rw [← y3,eq]
+      grind
+    have n3 : n = 3*(n/3) := by
+      have := div n (by rw [e,Nat.mul_assoc]; omega)
+      omega
+    apply ih (n/3) (by omega) (y/3) (by omega)
+    have h : (3*(n/3))*(3*(n/3)) = 3*(y/3)*(y/3) := by rw [← n3,e]
+    grind
+
+theorem brackets (n : Nat) (hn : 4 ≤ n) :
+    let x := Nat.sqrt (3*n*n)
+    x*x < 3*n*n ∧ 3*n*n < (x+1)*(x+1) ∧ 3*n ≤ 2*x ∧ x+1 < 2*n := by
+  let x := Nat.sqrt (3*n*n)
+  have lo : x*x < 3*n*n := Nat.lt_of_le_of_ne (Nat.sqrt_le _) (not_square n x (by omega))
+  have hi : 3*n*n < (x+1)*(x+1) := Nat.lt_succ_sqrt _
+  refine ⟨lo,hi,?_,?_⟩
+  · apply Classical.byContradiction
+    intro h
+    have le : 2*(x+1) ≤ 3*n+1 := by omega
+    have a := Nat.mul_le_mul le le
+    have b := Nat.mul_le_mul_right n hn
+    grind
+  · apply Classical.byContradiction
+    intro h
+    let t := 2*n-1
+    have te : t+1 = 2*n := by omega
+    have le : t ≤ x := by omega
+    have a := Nat.mul_le_mul le le
+    have b := Nat.mul_le_mul_right n hn
+    have e : t*t + 4*n = 4*n*n+1 := by
+      have hsq := congrArg (fun z : Nat => z*z) te
+      grind
+    rw [Nat.mul_assoc 3] at lo
+    rw [Nat.mul_assoc 4] at e
+    omega
+
+def formula (n : Nat) :=
+  let x := Nat.sqrt (3*n*n)
+  if n < 4 then tCost n x (err n x) else optimum n x (err n x) (err n (x+1))
+
+theorem small (n : Nat) (hn : n = 2 ∨ n = 3) :
+    Bound n (formula n) ∧ ∀ d, Bound n d → formula n ≤ d := by
+  constructor
+  · unfold formula
+    rw [ite_eq_left (by omega)]
+    exact Bound.tee _ (Nat.le_refl _)
+  · intro d hd
+    have a : formula 2 = 6 := by decide +kernel
+    have b : formula 3 = 8 := by decide +kernel
+    have f : formula n = (if n = 2 then 6 else 8) := by rcases hn with rfl|rfl <;> assumption
+    have near (y : Nat) (e : 3*err n y ≤ 2*d) (bad : d < formula n) :
+        (n = 2 ∧ y = 3) ∨ (n = 3 ∧ y = 5) := by
+      unfold err at e
+      have sq (i : Nat) : y ≤ i → y*y ≤ i*i := fun h => Nat.mul_le_mul h h
+      have sq' (i : Nat) : i ≤ y → i*i ≤ y*y := fun h => Nat.mul_le_mul h h
+      have := sq 2
+      have := sq 4
+      have := sq' 4
+      have := sq' 6
+      rcases hn with rfl|rfl <;> simp at f e <;> omega
+    apply Nat.le_of_not_gt
+    intro bad
+    cases hd with
+    | apex => rcases hn with rfl|rfl <;> omega
+    | large => rcases hn with rfl|rfl <;> omega
+    | tee y le =>
+      have e : 3*err n y ≤ 2*d := by simp only [tCost] at le; omega
+      rcases near y e bad with ⟨rfl,rfl⟩|⟨rfl,rfl⟩
+      · rw [show tCost 2 3 (err 2 3) = 6 by decide] at le; omega
+      · rw [show tCost 3 5 (err 3 5) = 8 by decide] at le; omega
+    | parallel y z lt e g => have := near y e bad; have := near z g bad; omega
+
+theorem all_sizes (n : Nat) (hn : 2 ≤ n) :
+    Bound n (formula n) ∧ ∀ d, Bound n d → formula n ≤ d := by
+  by_cases h : n < 4
+  · exact small n (by omega)
+  have b := brackets n (by omega)
+  unfold formula
+  rw [ite_eq_right h]
+  exact exact_minimum n _ (by omega) b.2.2.1 b.2.2.2 b.1 b.2.1
+
+#print axioms all_sizes
+end Hexagon

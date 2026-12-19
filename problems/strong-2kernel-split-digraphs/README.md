@@ -81,6 +81,10 @@ Let $r = 2k + 1$. Define $G_{k,m}$ with partition $(S, T)$ as follows:
 
    In every feasible case, $|K| \ge (2k+1)m + 1$. (Equality is achieved by $\{p_0\} \cup \bigcup_{i=0}^{r-1} S_i$ and by $\{t_i\} \cup Q \cup \bigcup_{t_j \to t_i} S_j$.) $\blacksquare$
 
+## Lean verification
+
+[Split.lean](Split.lean) proves the negative answer for the 43-vertex graph, including orientation, absence of sources, uniqueness of the split and the lower bound 22 for every strong kernel. The matching example of size 22, ordinary kernel of size two and asymptotic family are separate written results. Run `lean -DwarningAsError=true Split.lean` with Lean 4.37.1.
+
 ## Verification & Peer Review
 
 Run the zero-dependency exact verifier and test suite locally:

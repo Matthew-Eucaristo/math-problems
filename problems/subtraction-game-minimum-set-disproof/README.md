@@ -1,6 +1,8 @@
 # Disproof of the Minimum Subtraction-Set Conjecture and Exact Characterization
 
-Complete disproof of **Conjecture 1 (`conj:necessary-of-minimum-element`)** — together with all three conditional results derived from it (Theorem `thm:no-reflexive-no-minimum`, Corollary `cor:which-is-minimum`, and Corollary `thm:criterion-existence-minimum`) — from Takuto Maki, *Extremal elements of the family of subtraction sets with common $\mathcal{P}$-positions in subtraction games* ([arXiv:2612.03786](https://arxiv.org/abs/2612.03786), December 2026), together with the exact necessary and sufficient characterization of when $\mathscr{S}(W)$ has a minimum element.
+This note refutes **Conjecture 4.2** of Takuto Maki, *Extremal elements of the family of subtraction sets with common $\mathcal P$-positions in subtraction games* ([arXiv:2612.03786](https://arxiv.org/pdf/2612.03786)). The example following Theorem 4.3 also shows why the conclusions of Theorem 4.3 and Corollaries 4.5 and 4.6 fail without the conjecture. Their conditional proofs remain intact.
+
+[Minimum.lean](Minimum.lean) defines losing positions by well-founded recursion. It proves that the minimum in the one-pile example is exactly $\{2,3\}$, then uses $3-2=1$ to refute the proposed necessity. Run `lean -DwarningAsError=true Minimum.lean` with Lean 4.37.1. The general characterization and infinite family are proved in the written note.
 
 ## Main Results
 
@@ -8,7 +10,7 @@ Let $\mathcal{X} = (\mathbb{N}_0)^n$, let $W \subseteq \mathcal{X}$ with $\vec{0
 $$E(W) := \bigl\{ m \in M : \exists\, x \in W^c \text{ such that } (x - W) \cap M = \{m\} \bigr\}.$$
 
 1. **Exact Characterization (Theorem 1).** Suppose $\mathscr{S}(W) \ne \emptyset$. Then $\mathscr{S}(W)$ has a minimum element if and only if $E(W) \in \mathscr{S}(W)$ (equivalently, $W + E(W) = W^c$, or $\mathcal{P}(E(W)) = W$), in which case $\min \mathscr{S}(W) = E(W)$. Moreover, $E(W) = \bigcap \mathscr{S}(W)$ always.
-2. **Disproof of Conjecture 1 via the Paper's Own Example (Theorem 2).** For $n = 1$ and $W = 5\mathbb{N}_0 + \{0, 1\}$ (Example 5.3 of Maki, where the paper concluded conditionally that $\mathscr{S}(W)$ has no minimum element):
+2. **Disproof of Conjecture 4.2 via the Paper's Own Example (Theorem 2).** For $n = 1$ and $W = 5\mathbb{N}_0 + \{0, 1\}$ (the unnumbered example following Theorem 4.3, where the paper concluded conditionally that $\mathscr{S}(W)$ has no minimum element):
    - $M = 5\mathbb{N}_0 + \{2, 3\}$,
    - $E(W) = \{2, 3\}$ (witnessed at $x = 2$ and $x = 4$) satisfies $W + \{2, 3\} = W^c$, so $\min \mathscr{S}(W) = \{2, 3\}$ **exists**,
    - yet $(E(W) - M) \cap W = \{0, 1\} \ne \{0\}$, $W \setminus \{0\}$ is **not reflexive**, and $(W \setminus \{0\})^* = \{2, 4\} \notin \mathscr{S}(W)$.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent verifier for the disproof of arXiv:2612.03786 Conjecture 1."""
+"""Independent verifier for the disproof of arXiv:2612.03786 Conjecture 4.2."""
 
 
 def p_positions(S, N):
@@ -41,7 +41,7 @@ def verify_family():
         for s in S_k:
             assert p_positions(S_k - {s}, N) != W
 
-        # Disproof of Conjecture 1: (S_k - M) cap W == {0, ..., k}
+        # Disproof of Conjecture 4.2: (S_k - M) cap W == {0, ..., k}
         sm_cap_w = {s - m for s in S_k for m in M if s >= m and (s - m) in W}
         assert sm_cap_w == set(range(k + 1)), f"(S-M)capW mismatch at k={k}: {sm_cap_w}"
 
@@ -66,7 +66,7 @@ def verify_family():
     assert set.intersection(*valid_sets) == {2, 3}
 
     print(
-        "ALL CHECKS PASSED: exact characterization (Theorem 1), paper's Example 5.3 (k=1), "
+        "ALL CHECKS PASSED: exact characterization (Theorem 1), example after Theorem 4.3 (k=1), "
         "and infinite counterexample family W_k for k=1..12."
     )
 

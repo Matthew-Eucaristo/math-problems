@@ -41,6 +41,8 @@ The 18 graphs on 20 vertices are in `data/counterexamples_n20.g6` (graph6). They
 the dodecahedron and the Desargues graph; 4 are bipartite, 4 are planar. The n = 22 row
 comes from the C++ search only; it was not re-checked by a second implementation.
 
+The proof index also checks `BlackSpectrum.refutation` with Lean 4.37.1 from the problem directory using `lean -DwarningAsError=true lean/Dodecahedron.lean`. It combines cubicity, reachability from zero and failure of the interval assertion. The separate midpoint implication is outside this result.
+
 ## Reproduce
 
 ```

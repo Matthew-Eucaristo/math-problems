@@ -39,3 +39,27 @@ theorem no_one (n : Nat) (hn : 3 ≤ n) (odd : n%2 = 1) : ¬NearChord n 1 := by
 #print axioms four_bound
 #print axioms no_one
 end Four
+
+namespace Four
+
+theorem even_area (n a b c d : Nat) (even : n%2 = 0)
+    (area : a+b+c+d = 6*n*n) (ab : a ≤ b) (bc : b ≤ c) (cd : c ≤ d) :
+    d-a ≠ 1 := by
+  have prod : n*n%2 = 0 := by rw [Nat.mul_mod, even]
+  rw [Nat.mul_assoc] at area
+  omega
+
+theorem exclude_one (n a b c d : Nat) (hn : 2 ≤ n)
+    (area : a+b+c+d = 6*n*n) (ab : a ≤ b) (bc : b ≤ c) (cd : c ≤ d)
+    (geometry : n%2 = 1 → NearChord n (d-a)) : d-a ≠ 1 := by
+  by_cases h : n%2 = 0
+  · exact even_area _ _ _ _ _ h area ab bc cd
+  intro eq
+  have odd : n%2 = 1 := by omega
+  have p := geometry odd
+  rw [eq] at p
+  exact no_one _ (by omega) odd p
+
+#print axioms even_area
+#print axioms exclude_one
+end Four

@@ -313,8 +313,28 @@ theorem counterexample_components :
   have := (black_spectrum_components 9).1 h
   omega
 
+def intervalExceptMiddle :=
+  ∀ a b d, (∃ c, ValidComp c ∧ black c = a) → (∃ c, ValidComp c ∧ black c = d) →
+    a ≤ b → b ≤ d → 2*b ≠ 20 → ∃ c, ValidComp c ∧ black c = b
+
+theorem refutation :
+    (∀ v ∈ List.range 20, (nbrs v).length = 3) ∧
+    (∀ v ∈ List.range 20, Reach (fun _ => true) 0 v) ∧ ¬intervalExceptMiddle := by
+  refine ⟨cubic,?_,?_⟩
+  · intro v hv
+    induction v with
+    | zero => exact .refl
+    | succ i ih =>
+      have hi : i + 1 < 20 := List.mem_range.mp hv
+      exact .step (ih (List.mem_range.mpr (by omega)))
+        (hamiltonian_path i (List.mem_range.mpr (by omega))) rfl
+  · intro interval
+    obtain ⟨h8,h9,h10⟩ := counterexample_components
+    exact h9 (interval 8 9 10 h8 h10 (by decide) (by decide) (by decide))
+
 end BlackSpectrum
 
+#print axioms BlackSpectrum.refutation
 #print axioms BlackSpectrum.black_spectrum
 #print axioms BlackSpectrum.counterexample
 #print axioms BlackSpectrum.cubic

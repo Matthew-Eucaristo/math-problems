@@ -45,6 +45,23 @@ Since $q$ and $L$ are even, placing $`c_{\mathrm{even}}, w, y_{j,\mathrm{even}}`
 
 ---
 
+## Lean verification of the bipartite question
+
+Question 1.4 starts at $q=3$. The bipartite variant discussed around Theorem 1.6 fails already at $q=4$. [Four.lean](Four.lean) proves strong connectivity, bipartiteness and a lower bound of $5s$ on the kernel size for $24s+2$ vertices. Taking $s=5C+3$ defeats every proposed additive constant $C$. [lean_statement.lean](lean_statement.lean) contains the definitions and the proposition. [lean_disproof.lean](lean_disproof.lean) covers the separate $q=2$ case. The all-even exact minimum remains a written theorem.
+
+The following commands start at the repository root and use the existing Lean 4.33.1 and Mathlib environment.
+
+```sh
+cd problems/f3-forest-edge-indifference
+lake exe cache get
+export LEAN_PATH="$(lake env printenv LEAN_PATH):."
+export ELAN_TOOLCHAIN="$(cat lean-toolchain)"
+cd ../bipartite-even-q-kernels
+lean -DwarningAsError=true -o lean_statement.olean lean_statement.lean
+lean -DwarningAsError=true Four.lean
+lean -DwarningAsError=true lean_disproof.lean
+```
+
 ## Verification
 
 Run the standalone, zero-dependency Python verifier (pure-Python definition-only branch-and-bound solver + optional SciPy MILP cross-check with explicit status) and unit test suite:

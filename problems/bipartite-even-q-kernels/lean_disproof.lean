@@ -1,11 +1,11 @@
-import OMAStatements.S_arxiv_2608_00825
+import lean_statement
 
 /-!
 # Disproof of the even-$q$ bipartite small $q$-kernel bound (arXiv:2608.00825)
 
 Credit: @Matthew-Eucaristo
 
-We disprove `OMA.S_arxiv_2608_00825.main` by constructing, for every integer `s ≥ 1`,
+We disprove the separate q = 2 extension by constructing, for every integer `s ≥ 1`,
 the explicit strongly connected bipartite digraph `B2 s` on `8 * s + 2` vertices whose
 every `2`-kernel `Q` satisfies `|Q| ≥ 3 * s`. For any candidate constant `C : ℕ`, choosing
 `s = 3 * C + 3` gives `3 * |Q| ≥ 9 * s > (8 * s + 2) + 3 * C`.
@@ -401,9 +401,9 @@ lemma B2_qkernel_card_ge (s : ℕ) (hs : 1 ≤ s) (Q : Finset (Fin (8 * s + 2)))
 
 end OMA.P_arxiv_2608_00825
 
-theorem OMA.disproof : ¬ (type_of% @OMA.S_arxiv_2608_00825.main) := by
+theorem OMA.disproof : ¬ OMA.S_arxiv_2608_00825.bound 2 := by
   intro hmain
-  rcases hmain 2 (by norm_num) ⟨1, rfl⟩ with ⟨C, hC⟩
+  rcases hmain with ⟨C, hC⟩
   let s := 3 * C + 3
   have hs : 1 ≤ s := by omega
   rcases hC (8 * s + 2) (by omega) (OMA.P_arxiv_2608_00825.B2 s hs)
@@ -411,3 +411,5 @@ theorem OMA.disproof : ¬ (type_of% @OMA.S_arxiv_2608_00825.main) := by
     (OMA.P_arxiv_2608_00825.B2_isBipartite s hs) with ⟨Q, hQ, hcard⟩
   have hlb := OMA.P_arxiv_2608_00825.B2_qkernel_card_ge s hs Q hQ
   omega
+
+#print axioms OMA.disproof

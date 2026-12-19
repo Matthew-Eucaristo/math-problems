@@ -254,3 +254,139 @@ theorem runs1212 (k n : Nat) :
 
 #print axioms runs1212
 end Cayley
+
+namespace Cayley
+
+def alphabet (w : Word) (k : Nat) : Prop := ∀ a, a ∈ w ↔ a < k
+
+def avoids (p w : Word) : Prop := ∀ q : Word, q.Sublist w → ¬sameOrder p q
+
+def classAt (p : Word) (n : Nat) (prim : Bool) (w : Word) : Prop :=
+  w.length = n ∧ (∃ k, alphabet w k) ∧ avoids p w ∧
+    (prim = true → n ≠ 0 ∧ separated none w)
+
+theorem alphabet_size {w : Word} {k : Nat} (h : alphabet w k) : k ≤ w.length := by
+  have aux : ∀ (l v : Word), l.Nodup → l ⊆ v → l.length ≤ v.length := by
+    intro l
+    induction l with
+    | nil => simp
+    | cons a l ih =>
+      intro v nd hv
+      have ha := hv (List.mem_cons_self ..)
+      have sub : l ⊆ v.erase a := by
+        intro b hb
+        have ne : b ≠ a := by rintro rfl; exact (List.nodup_cons.mp nd).1 hb
+        exact (List.mem_erase_of_ne ne).mpr (hv (List.mem_cons_of_mem _ hb))
+      have ht := ih _ (List.nodup_cons.mp nd).2 sub
+      rw [List.length_erase_of_mem ha] at ht
+      have := List.length_pos_of_mem ha
+      simp only [List.length_cons]
+      omega
+  simpa using aux (List.range k) w List.nodup_range
+    (fun a ha => (h a).mpr (List.mem_range.mp ha))
+
+theorem order_length (p q : Word) (h : sameOrder p q) : q.length = p.length := by
+  induction p generalizing q with
+  | nil => cases q <;> simp_all [sameOrder]
+  | cons a p ih =>
+    cases q with
+    | nil => simp [sameOrder] at h
+    | cons b q =>
+      simp only [sameOrder, Bool.and_eq_true] at h
+      simp [ih q h.2]
+
+def group (p : Word) (n : Nat) (prim : Bool) (k : Nat) :=
+  (words k n).filter fun w =>
+    (!prim || (n != 0 && separated none w)) &&
+    (List.range k).all (fun a => w.contains a) &&
+    (targets p k).all (fun q => !q.isSublist w)
+
+theorem in_group (p : Word) (n : Nat) (prim : Bool) (k : Nat) (w : Word) :
+    w ∈ group p n prim k ↔ classAt p n prim w ∧ alphabet w k := by
+  simp only [group, List.mem_filter, word_mem, Bool.and_eq_true, List.all_eq_true,
+    List.mem_range, List.contains_iff_mem, Bool.not_eq_true', ← Bool.not_eq_true,
+    List.isSublist_iff_sublist]
+  constructor
+  · rintro ⟨⟨len,bd⟩,⟨pr,all⟩,avoid⟩
+    have hw : alphabet w k := fun a => ⟨bd a,all a⟩
+    refine ⟨⟨len,⟨k,hw⟩,?_,?_⟩,hw⟩
+    · intro q sub ord
+      have mem : q ∈ targets p k := List.mem_filter.mpr
+        ⟨(word_mem _ _ _).mpr ⟨order_length p q ord,fun a ha => bd a (sub.subset ha)⟩,ord⟩
+      have := avoid q mem
+      simp [sub] at this
+    · intro hp
+      simpa [hp] using pr
+  · rintro ⟨⟨len,_,av,pr⟩,hw⟩
+    refine ⟨⟨len,fun a => (hw a).mp⟩,⟨?_,fun a => (hw a).mpr⟩,?_⟩
+    · cases prim <;> simp_all
+    · intro q hq
+      have h : ¬q.Sublist w := fun sub => av q sub (List.mem_filter.mp hq).2
+      simp [h]
+
+def series (p : Word) (prim : Bool) (n : Nat) :=
+  ((List.range (n+1)).map fun k => coeff p k n prim).sum
+
+theorem series_exact (p : Word) (prim : Bool) (n : Nat) :
+    ∃ ws : List Word, ws.Nodup ∧ (∀ w, w ∈ ws ↔ classAt p n prim w) ∧
+      series p prim n = ws.length := by
+  refine ⟨(List.range (n+1)).flatMap (group p n prim),?_,?_,?_⟩
+  · rw [List.Nodup, List.pairwise_flatMap]
+    refine ⟨fun k _ => (word_unique _ _).filter _,?_⟩
+    apply List.nodup_range.imp
+    intro i j ne w hw v hv eq
+    subst v
+    have hi := ((in_group _ _ _ _ _).mp hw).2
+    have hj := ((in_group _ _ _ _ _).mp hv).2
+    have a := (hi i).symm.trans (hj i)
+    have b := (hi j).symm.trans (hj j)
+    omega
+  · intro w
+    simp only [List.mem_flatMap, List.mem_range, in_group]
+    constructor
+    · rintro ⟨_,_,h,_⟩; exact h
+    · intro h
+      obtain ⟨k,hk⟩ := h.2.1
+      have := alphabet_size hk
+      exact ⟨k,by rw [← h.1]; omega,h,hk⟩
+  · simp only [series, List.length_flatMap, cayley_count, group]
+
+theorem pad (p : Word) (prim : Bool) (n m : Nat) (h : n ≤ m) :
+    ((List.range (m+1)).map fun k => coeff p k n prim).sum = series p prim n := by
+  induction m with
+  | zero => have : n = 0 := by omega
+            subst n; rfl
+  | succ m ih =>
+    by_cases eq : n = m+1
+    · subst n; rfl
+    have empty : group p n prim (m+1) = [] := by
+      apply Classical.byContradiction
+      intro hh
+      obtain ⟨w,hw⟩ := List.exists_mem_of_ne_nil _ hh
+      obtain ⟨hp,hk⟩ := (in_group _ _ _ _ _).mp hw
+      have := alphabet_size hk
+      rw [hp.1] at this
+      omega
+    have zero : coeff p (m+1) n prim = 0 :=
+      (cayley_count ..).trans (congrArg List.length empty)
+    rw [List.range_succ,List.map_append,List.sum_append,ih (by omega)]
+    simp [zero]
+
+theorem total_runs1212 (n : Nat) :
+    series [1,2,1,2] false (n+1) =
+      binomial n (fun j => series [1,2,1,2] true (j+1)) := by
+  have ext (d : Nat) (f g : Nat → Nat) (h : ∀ i, i ≤ d → f i = g i) :
+      binomial d f = binomial d g := by
+    induction d generalizing f g with
+    | zero => exact h 0 (by omega)
+    | succ d ih =>
+      rw [binomial,binomial,ih f g (fun i hi => h i (by omega)),
+        ih (fun i => f (i+1)) (fun i => g (i+1)) (fun i hi => h (i+1) (by omega))]
+  unfold series
+  simp only [runs1212]
+  rw [← bin_sum n _ (fun a j => coeff [1,2,1,2] a (j+1) true)]
+  exact ext _ _ _ (fun i hi => pad _ _ _ _ (by omega))
+
+#print axioms series_exact
+#print axioms total_runs1212
+end Cayley

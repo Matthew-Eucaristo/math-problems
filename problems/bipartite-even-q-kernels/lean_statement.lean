@@ -8,14 +8,14 @@ Source: https://arxiv.org/abs/2608.00825 (Irena Penev, Maya Stein, Ana Trujillo-
 Europ. J. Combin. 133, 2026, Question 7.7)
 Credit: @Matthew-Eucaristo
 
-For a finite loopless digraph $D$ and an integer $q \ge 2$, a $q$-kernel of $D$ is an
+For a finite loopless digraph $D$ and an integer $q \ge 3$, a $q$-kernel of $D$ is an
 independent set $Q \subseteq V(D)$ such that every vertex $v \in V(D)$ is reachable from
 some vertex of $Q$ by a directed path of length at most $q$. Penev, Stein, and
 Trujillo-Negrete proved that for every odd $q \ge 3$, every source-free bipartite digraph
 containing an out-branching (in particular, every strongly connected bipartite digraph)
 admits a $q$-kernel of size at most $|V(D)|/(q+1) + 1$, and left open whether every
 strongly connected bipartite digraph admits a $q$-kernel of size at most $|V(D)|/(q+1) + C$
-(for some constant $C$ depending only on $q$) when $q \ge 2$ is even.
+(for some constant $C$ depending only on $q$) when $q \ge 3$ is even.
 -/
 
 namespace OMA.S_arxiv_2608_00825
@@ -45,15 +45,15 @@ def IsQKernel {V : Type*} (D : Digraph V) (q : ℕ) (Q : Finset V) : Prop :=
   (∀ v : V, ∃ u ∈ Q, ReachableWithin D q u v)
 
 /-- Open question of Penev, Stein, and Trujillo-Negrete (arXiv:2608.00825, following
-Spiro, Question 7.7) for strongly connected bipartite digraphs and even `q ≥ 2`:
+Spiro, Question 7.7) for strongly connected bipartite digraphs and even `q ≥ 3`:
 does there exist a constant `C` (depending only on `q`) such that every finite nonempty
 strongly connected bipartite digraph `D` admits a `q`-kernel `Q` with
 `|Q| ≤ |V(D)| / (q + 1) + C`? (Equivalently, `(q + 1) * |Q| ≤ |V(D)| + (q + 1) * C`.) -/
-theorem main :
-    ∀ q : ℕ, 2 ≤ q → Even q →
+def bound (q : ℕ) : Prop :=
       ∃ C : ℕ, ∀ (n : ℕ) (_ : 0 < n) (D : Digraph (Fin n)),
         StronglyConnected D → IsBipartite D →
-          ∃ Q : Finset (Fin n), IsQKernel D q Q ∧ (q + 1) * Q.card ≤ n + (q + 1) * C := by
-  sorry
+          ∃ Q : Finset (Fin n), IsQKernel D q Q ∧ (q + 1) * Q.card ≤ n + (q + 1) * C
+
+def question : Prop := ∀ q : ℕ, 3 ≤ q → Even q → bound q
 
 end OMA.S_arxiv_2608_00825
