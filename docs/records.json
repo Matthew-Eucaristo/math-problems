@@ -480,7 +480,7 @@
       "Transfer.lean",
       "verify.py"
     ],
-    "check": "Lean 4.37.1 checked word_mem, word_unique, cayley_count, pointing and roots_bijection. These cover the coefficient recurrence and the insertion-profile bijections. The generating-series interpretation is written separately.",
+    "check": "Lean 4.37.1 checked word_mem, word_unique, cayley_count, runs1212 and gap_rule. These cover the coefficient recurrence, the run transform and the bijection on gap multiplicities. The generating-series interpretation is written separately.",
     "id": "2612.04388",
     "title": "Length-four pattern avoidance in Cayley permutations via combinatorial species",
     "authors": [

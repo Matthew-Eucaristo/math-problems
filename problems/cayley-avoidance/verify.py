@@ -49,7 +49,26 @@ def check(n,k):
         assert sum(comb(n-1,r-1)*transfer(p,k,r,True) for r in range(1,n+1)) == total-hits[p]
 
 
+def check_insertion(d):
+    counts = {(0,0):1}
+    for n in range(1,7):
+        for j in range(1,n+1):
+            counts[n,j] = sum(comb(n-k+min(k,d),n-k)*counts.get((n-k,j-1),0)
+                              for k in range(1,n+1))
+            for m in range(d+2):
+                p = (0,)*m+(1,)+(0,)*(d+1-m)
+                assert transfer(p,j,n) == counts[n,j], (p,n,j)
+            prev = n-1
+            pascal = counts.get((prev,j),0) + counts.get((prev,j-1),0)
+            pascal += sum(comb(prev,i)*counts.get((n-i,j-1),0)
+                          for i in range(1,min(d,prev)+1))
+            assert pascal == counts[n,j]
+
+
 if __name__ == '__main__':
+    for d in range(5):
+        check_insertion(d)
+    print("420 insertion comparisons and 105 Pascal coefficients verified")
     for n in range(7):
         for k in range(n+1):
             check(n,k)

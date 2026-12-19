@@ -154,3 +154,77 @@ theorem roots_bijection :
 
 #print axioms roots_bijection
 end Gaps
+
+namespace Gaps
+
+abbrev MultisetOnGaps (r k : Nat) :=
+  {f : Fin (r+1) → Nat // prefixSum f (r+1) (by omega) = k}
+
+def toGaps {r k : Nat} (v : Roots k r) : MultisetOnGaps r k :=
+  ⟨multiplicity v, (roots_bijection.1 v).1⟩
+
+def profile {r k : Nat} (f : MultisetOnGaps r k) : Roots k r :=
+  fromRoots f.val f.property
+
+theorem to_profile {r k : Nat} (v : Roots k r) : profile (toGaps v) = v :=
+  (roots_bijection.1 v).2 _
+
+theorem to_multiset {r k : Nat} (f : MultisetOnGaps r k) : toGaps (profile f) = f :=
+  Subtype.ext (roots_bijection.2 f.val f.property)
+
+variable {r k m l : Nat}
+
+def creates (m l : Nat) (f : MultisetOnGaps r k) :=
+  ∃ i : Fin r, m ≤ prefixSum f.val (i.val+1) (by omega) ∧
+    prefixSum f.val (i.val+1) (by omega) + l ≤ k
+
+abbrev Safe (m l k r : Nat) := {f : MultisetOnGaps r k // ¬creates m l f}
+
+def safeProfile (f : Safe m l k r) : Insertions m l k r where
+  before := (profile f.val).before
+  ordered := (profile f.val).ordered
+  valid i := by
+    have h : (profile f.val).before i ≤ k := (profile f.val).valid i
+    refine ⟨h, ?_⟩
+    intro w
+    apply f.property
+    refine ⟨i,w.1,?_⟩
+    change (profile f.val).before i + l ≤ k
+    omega
+
+def forget (u : Insertions m l k r) : Roots k r where
+  before := u.before
+  ordered := u.ordered
+  valid i := (u.valid i).1
+
+def restore (u : Insertions m l k r) : Safe m l k r := by
+  refine ⟨toGaps (forget u),?_⟩
+  rintro ⟨i,h,g⟩
+  change m ≤ (profile (toGaps (forget u))).before i at h
+  change (profile (toGaps (forget u))).before i + l ≤ k at g
+  rw [to_profile] at h g
+  apply (u.valid i).2
+  exact ⟨h, by change u.before i + l ≤ k at g; omega⟩
+
+theorem gap_rule (m l k r : Nat) (pos : 0 < m+l) :
+    ∃ (f : Safe m l k r → MultisetOnGaps r (height m l k))
+      (g : MultisetOnGaps r (height m l k) → Safe m l k r),
+      (∀ x, g (f x) = x) ∧ (∀ y, f (g y) = y) := by
+  have undoSafe (u : Insertions m l k r) : safeProfile (restore u) = u := by
+    have h : (safeProfile (restore u)).before = u.before :=
+      congrArg (fun v : Roots k r => v.before) (to_profile (forget u))
+    cases u
+    exact Profile.mk.injEq _ _ _ _ _ _ |>.mpr h
+  have undoRestore (v : Safe m l k r) : restore (safeProfile v) = v :=
+    Subtype.ext (to_multiset v.val)
+  refine ⟨fun x => toGaps (compress (safeProfile x)),
+    fun y => restore (expand pos (profile y)), ?_, ?_⟩
+  · intro x
+    dsimp only
+    rw [to_profile, (pointing pos).1, undoRestore]
+  · intro y
+    dsimp only
+    rw [undoSafe, (pointing pos).2, to_multiset]
+
+#print axioms gap_rule
+end Gaps
