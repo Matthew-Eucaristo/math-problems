@@ -99,30 +99,31 @@ theorem Bad.witnesses (h : Bad n a b c) (x : Split a b i) (y : Split b c j)
     (fun hc => kq (z.1 q hc))
   exact ⟨⟨p,hp,ip,y.2 p cp,z.1 p cp⟩,⟨q,hq,x.2 q bq,y.1 q bq,kq⟩⟩
 
-theorem Bad.distinct (h : Bad n a b c) (x : Split a b i) (y : Split b c j)
-    (z : Split c a k) : i.axis ≠ j.axis := by
-  obtain ⟨⟨p,_,ip,jp,_⟩,⟨q,_,iq,jq,_⟩⟩ := h.witnesses x y z
-  obtain ⟨⟨r,_,jr,_,ir⟩,⟨s,_,js,_,is'⟩⟩ := h.cycle.witnesses y z x
+def Cross (i j k : Cut) :=
+  (∃ p, Unit p ∧ i.test p ∧ ¬j.test p ∧ k.test p) ∧
+  (∃ p, Unit p ∧ ¬i.test p ∧ j.test p ∧ ¬k.test p)
+
+theorem Cross.distinct (a : Cross i j k) (b : Cross j k i) : i.axis ≠ j.axis := by
+  obtain ⟨⟨p,_,ip,jp,_⟩,⟨q,_,iq,jq,_⟩⟩ := a
+  obtain ⟨⟨r,_,jr,_,ir⟩,⟨s,_,js,_,is'⟩⟩ := b
   intro eq
   simp only [Cut.test,eq] at ip jp iq jq jr ir js is'
   cases hi : i.pos <;> cases hj : j.pos <;>
     simp [hi,hj] at ip jp iq jq jr ir js is' <;> omega
 
-theorem Bad.signs (h : Bad n a b c) (x : Split a b i) (y : Split b c j)
-    (z : Split c a k) (hx : i.pos = true) : j.pos = true ∧ k.pos = true := by
-  have dx := h.distinct x y z
-  have dy := h.cycle.distinct y z x
-  have dz := h.cycle.cycle.distinct z x y
-  have bounds (p : Cell) (hp : InHex n p) :
+theorem Cross.signs (a : Cross i j k) (b : Cross j k i) (c : Cross k i j) (hx : i.pos = true) : j.pos = true ∧ k.pos = true := by
+  have dx := a.distinct b
+  have dy := b.distinct c
+  have dz := c.distinct a
+  have bounds (p : Cell) (hp : Unit p) :
       -2 ≤ i.axis.coord p + j.axis.coord p + k.axis.coord p ∧
       i.axis.coord p + j.axis.coord p + k.axis.coord p ≤ -1 := by
-    have e := hp.1
-    unfold Unit at e
+    unfold Unit at hp
     cases hi : i.axis <;> cases hj : j.axis <;> cases hk : k.axis <;>
       simp [hi,hj,hk,Axis.coord] at dx dy dz ⊢ <;> omega
-  obtain ⟨⟨p,hp,ip,jp,kp⟩,⟨q,hq,iq,jq,kq⟩⟩ := h.witnesses x y z
-  obtain ⟨⟨r,hr,jr,kr,ir⟩,⟨s,hs,js,ks,is'⟩⟩ := h.cycle.witnesses y z x
-  obtain ⟨⟨t,ht,kt,it',jt⟩,⟨u,hu,ku,iu,ju⟩⟩ := h.cycle.cycle.witnesses z x y
+  obtain ⟨⟨p,hp,ip,jp,kp⟩,⟨q,hq,iq,jq,kq⟩⟩ := a
+  obtain ⟨⟨r,hr,jr,kr,ir⟩,⟨s,hs,js,ks,is'⟩⟩ := b
+  obtain ⟨⟨t,ht,kt,it',jt⟩,⟨u,hu,ku,iu,ju⟩⟩ := c
   have := bounds p hp
   have := bounds q hq
   have := bounds r hr
@@ -132,5 +133,18 @@ theorem Bad.signs (h : Bad n a b c) (x : Split a b i) (y : Split b c j)
   cases hj : j.pos <;> cases hk : k.pos <;>
     simp [Cut.test,hx,hj,hk] at ip jp kp iq jq kq jr kr ir js ks is' kt it' jt ku iu ju ⊢ <;>
     omega
+
+theorem Bad.cross (h : Bad n a b c) (x : Split a b i) (y : Split b c j) (z : Split c a k) :
+    Cross i j k := by
+  obtain ⟨⟨p,hp,r⟩,⟨q,hq,s⟩⟩ := h.witnesses x y z
+  exact ⟨⟨p,hp.1,r⟩,⟨q,hq.1,s⟩⟩
+
+theorem Bad.distinct (h : Bad n a b c) (x : Split a b i) (y : Split b c j)
+    (z : Split c a k) : i.axis ≠ j.axis :=
+  (h.cross x y z).distinct (h.cycle.cross y z x)
+
+theorem Bad.signs (h : Bad n a b c) (x : Split a b i) (y : Split b c j)
+    (z : Split c a k) (hx : i.pos = true) : j.pos = true ∧ k.pos = true :=
+  (h.cross x y z).signs (h.cycle.cross y z x) (h.cycle.cycle.cross z x y) hx
 
 end Hive
