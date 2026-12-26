@@ -241,8 +241,13 @@ def solve(n):
             # Check CA and BC in cyclic order, with z located at C.
             at_c = rot(rot(z))
             for x, y in product(right[z], left[z]):
+                # With zero slack the third side AB must also admit a
+                # zero extension. The C profile misses that entire band.
+                if not slack and not pair(x | rot(y)):
+                    continue
                 assert not test(at_c | x | rot(y))
                 count += 1
+        assert count == (1424 if slack else 2938)
         print("17: extra budget", slack, "rejected", count, flush=True)
 
 

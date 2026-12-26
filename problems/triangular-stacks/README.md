@@ -47,7 +47,7 @@ Here is how to reproduce the reduction before testing the entire board.
 
 - Put the exceptional tip at $C$. Each side joining a 3 to a 4 must admit a zero-loss extension across its first three rows. In the first case the only possible outside payment is along $AB$ and it cannot reach either of those other bands.
 - C++ first discards a loss-4 profile if it cannot extend through the ninth row using zero-loss footprints and arbitrary footprints meeting either other seven-row tip. This generous test is necessary because any outside payment misses those nine rows of the 4-tip. It leaves 980 profiles. The three-row test then leaves 1,564 ordered mixed pairs in each direction.
-- Join the two mixed pairs on their identical $C$ profile. For every resulting triple cover all remaining cells with the stated allowance. No triple works. The second program skips the ninth-row filter. It considers 3,340 mixed pairs per direction, so it checks more triples.
+- Join the two mixed pairs on their identical $C$ profile. For every resulting triple cover all remaining cells with the stated allowance. No triple works. The second program skips the ninth-row filter. It uses 3,340 mixed pairs per direction. In the zero-allowance case it also requires the third side to pass the three-row test. This is necessary because no footprint meeting the opposite seven-row tip reaches that band. It tests 1,424 and 2,938 whole-board triples respectively.
 
 ## Twenty-two rows
 
