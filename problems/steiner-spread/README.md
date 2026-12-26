@@ -1,0 +1,64 @@
+# Losing only a constant in the color spread
+
+A proposed partial answer to [Gionfriddo and Voloshin, Problem 6](https://arxiv.org/pdf/2612.30869v1#page=10). Let $D(v)$ be the maximum difference between the largest and smallest feasible color counts at order $v$, where every triple must use exactly two colors. Let $L(d)$ be the least order admitting difference at least $d$.
+
+**Claim.** There is a fixed integer $H$ such that for every $h\ge H$ a system obtained by successive doublings of the three-point triple admits both $H$ and $h$ colors at order $2^h-1$. Hence
+$$h-H\le D(2^h-1)\le h-3,\qquad
+ 2^{d+3}\le L(d)+1\le 2^{d+H}\quad(d\ge1).$$
+
+Here the upper bound on spread is the [source's Section 8.2](https://arxiv.org/pdf/2612.30869v1#page=8). In particular the limsup of $D(v)/\log_2(v+1)$ over its domain is one and $\log_2(L(d)+1)=d+O(1)$. The argument gives no effective small value of $H$, exact minimum orders or uniform estimate at other orders. It uses a finite integer inequality certificate and a compactness argument.
+
+The idea is to keep a fixed palette forever. We let only the eight largest classes grow. Integer class sizes must satisfy an exact sum of squares at every step. We first give a real solution with room to spare in the matching inequalities. We then approximate **all steps with one common denominator**, preserving both moments exactly.
+
+## 1. A sufficient test for one step
+
+Suppose the current order is $N-1$. In the active classes let $a_i$ count old points and $b_i$ count added points. All $b_i$ are positive and even, and the inactive classes receive no additions. Require
+$$\sum b_i=N,\qquad \sum_i a_i b_i=\sum_{i<j}b_i b_j.$$
+We seek even allocations $c_{ij}$ as in the [matching construction](../steiner-2047/README.md). For every pair require $a_i b_j+a_j b_i\ge b_i b_j$. For every nonempty proper subset $J$ require
+$$\sum_{i\in J}a_i b_i\ \ge\
+\sum_{i<j,\ i,j\in J}b_i b_j+
+\left(\sum_{i\in J} b_i\right)\sum_{j\notin J}\max(0,b_j-a_j). \tag{1}$$
+
+Indeed, a pair node has supply $b_i b_j$ and can send up to $a_i b_j$ to node $i$ and $a_j b_i$ to node $j$. Node $i$ must receive $a_i b_i$. In a cut with class nodes $J$ on the source side, put each pair node on its cheaper side. The saving relative to cutting off its entire supply is the whole supply for internal pairs, zero for external pairs by the pair bound, and $b_i\max(0,b_j-a_j)$ across the boundary with $i\in J$. The capacities from $J$ to the sink must cover these savings. These are exactly (1) and the two trivial cuts. Divide every capacity by two, apply integral max-flow and double back. This gives the required even allocations. Inactive old colors use factors containing only within-group edges. The cyclic distribution and Hall splitting argument in the linked construction produce all the perfect matchings.
+
+## 2. A real path with uniformly strict inequalities
+
+Take $n=1,2,4,\ldots$ and $t=1/n$. Define
+$$X(t)=(96+r,96-r,32,16,8,4,2,2-t),$$
+where $r$ is the positive root making $\|X(t)\|^2=(256^2-t^2)/3$. Explicitly, with $Q=(256^2-t^2)/3-(32^2+16^2+8^2+4^2+2^2)-(2-t)^2$, take $r=\sqrt{2Q-192^2}/2$. The coordinate sum is $256-t$. At $t=1$ we have the eight powers of two from 128 down to 1.
+
+Use $a=X(t)$ and $b=2X(t/2)-X(t)$ as normalized sizes. The following **robustness certificate** is useful. Perturb each coordinate of each of $X(t)$ and $X(t/2)$ independently by at most $10^{-7}$. Then all coordinates of $a,b$ are positive, every pair bound is strict, and every proper nonempty cut in (1) has slack greater than $0.99$. This statement concerns inequalities alone.
+
+Here is a reproducible finite check. Use the ten singletons $2^{-j}$ for $0\le j<10$ and the interval $[0,2^{-10}]$. The function $Q$ increases there and throughout $[0,1]$ since $Q'=4-8t/3$. Enclose the two square roots at each endpoint by rounding down in units of $10^{-10}$ and adding one unit for an upper bound. Take coordinate bounds for $X(t), X(t/2)$, then subtract lower from twice upper and upper from twice lower to enclose $b$. Widen $a$ by $10^{-7}$ and $b$ by $3\cdot10^{-7}$. Evaluate the left sides using lower bounds and the right sides using upper bounds, using **lower** $a_j$ inside the positive part. In [verify.py](verify.py), `bounds` and `certificate` do this with integers. The smallest lower bound over $11\cdot254$ cuts, multiplied by $10^{20}$, is $99973094706967524000$. The checker also tests the pair bounds. The final 40 sample flows are a separate diagnostic with rounded totals.
+
+## 3. Approximating the direction without changing the moments
+
+A dyadic rational has denominator a power of two. We need the following fact in dimension eight.
+
+**Lemma.** On the unit sphere in $W=\{x:\sum x_i=0\}$, for any $\epsilon>0$ there is a finite list of dyadic orthogonal matrices fixing the all-ones vector such that for every pair $u,v$ on the sphere some matrix sends $u$ within $\epsilon$ of $v$.
+
+**Proof.** Use the group generated by reflections with normals all permutations of $(1,1,-1,-1,0,0,0,0)$. The matrix for normal $p$ is $I-pp^T/2$. For normals $p,q$ with supports meeting in one coordinate the cosine of their angle is $\pm1/4$. The angle cannot be a rational multiple of $\pi$, since then twice its cosine would be a rational algebraic integer, hence an integer. The product of reflections therefore has powers dense in all rotations in their plane, fixing its orthogonal complement.
+
+Fix any such $p$. The possible $q$ span $W$. Indeed take $q=e_i+e_j-e_k-e_l$ with $i$ in the support of $p$ and $j,k,l$ distinct outside. Differences as $i$ varies give all coordinate differences inside, and varying $j$ with the other two fixed gives all differences outside. One $q$ links the two groups.
+
+Maximize the inner product with $v$ on the closure of the orbit of $u$, and call a maximizer $w$. The closure is invariant under the plane rotations above. Differentiating the inner product along each rotation at its maximum gives
+$$(w\cdot p)(v\cdot q)=(w\cdot q)(v\cdot p).$$
+Choose $p$ with $w\cdot p\ne0$, possible by the spanning observation. Varying $q$ now forces $v,w$ proportional. The maximum cannot be attained at $-v$ because rotating a vector with nonzero projection on the plane moves it away from that unique minimum. Hence $w=v$. The sets of pairs satisfying $\|Ru-v\|<\epsilon$ for group elements $R$ form an open cover of the compact product of spheres. A finite subcover proves the lemma.
+
+### One scale works forever
+
+Put $S=256n-1$ and $V=((256n)^2-1)/3$, an integer. We need a vector close to $nX(1/n)$ with sum $S$ and squared norm $V$. By Lagrange's four-square theorem write the positive integer $32V-4S^2$ as $\sum_{i=1}^4 z_i^2$. The eight values
+$$\frac{S+z_i}{8},\quad\frac{S-z_i}{8}\qquad(1\le i\le4)$$
+have exactly these moments. Subtract the common mean from this vector and from the target. They have equal positive length at most $256n$. Apply the lemma to their unit directions with $\epsilon=10^{-7}/256$. The selected matrix fixes the mean vector, so applying it to the uncentered vector gives a dyadic vector $U_n$ with both moments unchanged and every coordinate within $10^{-7}n$ of the target. For $n=1$ simply take $U_1=X(1)$.
+
+Only finitely many matrices are needed, regardless of $n$. Choose one power of two $C$ large enough that every $C U_n$ has even integer coordinates, by clearing eight times the common denominator and a further factor of two.
+
+## 4. Closing the induction
+
+Set $H=8+\log_2 C$. Start with the binary vector system of dimension $H$ colored by highest nonzero bit. Its eight largest classes are $C U_1$. Leave the remaining classes of total size $C-1$ unchanged forever.
+
+At stage $n$ the active sizes are $C U_n$, giving order $N-1$ for $N=256Cn$. To double, add $b=C(U_{2n}-U_n)$ to $a=C U_n$. Both the pair and cut inequalities hold by Section 2 after scaling by $Cn$. The $b_i$ are even and sum to $N$. Also
+$$2a\cdot b+\|b\|^2=C^2(\|U_{2n}\|^2-\|U_n\|^2)=N^2,$$
+which is exactly the remaining total condition of Section 1. Thus the same palette extends at every step. Independently, giving a common fresh color to each successive layer always gives the larger count $h$. This proves the claim, and the source's interval theorem gives every intervening count.
+
+Run `python3 -I -B verify.py` to check the finite inequalities. The rotation, compactness, flow and induction arguments are written proofs. The size of the common denominator is deliberately left unoptimized. No priority claim is made.

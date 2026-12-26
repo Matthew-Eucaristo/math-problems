@@ -13,7 +13,7 @@ Add one point $\infty$. Replace each old point $x$ by two points $x_0,x_1$ and p
 
 A pair in distinct columns determines the missing column and its bit. The vertical triples take care of all remaining pairs. This gives a Steiner triple system.
 
-**Translation theorem.** Every choice of the bits gives exactly $\Omega_{\rm old}+1$. In particular every gap-free input stays gap-free.
+**Translation theorem.** Every choice of the bits gives exactly $\Omega_{\mathrm{old}}+1$. In particular every gap-free input stays gap-free.
 
 To prove this, take any admissible coloring and write $c$ for the color of $\infty$. In column $x$ there is exactly one color $g(x)$ different from $c$. It can occur once or twice. Above an old triple the six copies and $\infty$ form a seven-point subsystem. It has seven triples and therefore exactly seven same-color pairs, one in each triple. If the color sizes are $n_i$, this gives $\sum n_i=7$ and $\sum\binom{n_i}{2}=7$. The largest size is at most four and must exceed three, since even sizes $3,3,1$ give only six pairs. The sizes are consequently $4,2,1$.
 
