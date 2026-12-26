@@ -55,9 +55,9 @@ The inner sum for $A$ excludes empty lines by inclusion–exclusion. Call the up
 
 For $r,s\ge2$ let $X_r=\binom{a-2}{r-2}$ and $Y_s=\binom{b-2}{s-2}$. Restoring rows and columns gives
 
-$$R_k^{\rm mixed}=\sum_{r=2}^a\sum_{s=2}^b C_{rs,k}X_rY_s,$$
+$$R_k^{\mathrm{mixed}}=\sum_{r=2}^a\sum_{s=2}^b C_{rs,k}X_rY_s,$$
 
-$$R_k^{\rm vertex}=R_k^{\rm edge}=
+$$R_k^{\mathrm{vertex}}=R_k^{\mathrm{edge}}=
 2\binom{a-2}{k-2}+2\binom{b-2}{k-2}
 +\sum_{r=2}^a\sum_{s=2}^b C_{rs,k}
 \left(X_r\binom bs+\binom ar Y_s-X_rY_s\right).$$
