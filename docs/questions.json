@@ -3685,7 +3685,7 @@
       "recent": true,
       "question": "Which recurrence holds for the A000382 program, and does one quarter of the fourth cyclic permutation column give the same answer?",
       "why": "The program preserves a linear difference. For permutations, split the circular transfer into blocks by the number of positions already occupied.",
-      "test": "The program subtracts two from the sum of the previous three terms from n = 8. The permutation version subtracts one from n = 7. At index 8 the values are 65 and 66, and they stay different."
+      "test": "Previously solved at Left to Solve. The program subtracts two from the sum of the previous three terms from n = 8. The permutation version subtracts one from n = 7. At index 8 the values are 65 and 66, and they stay different."
     },
     {
       "id": "oeis-a147796",
@@ -3700,7 +3700,7 @@
       "recent": true,
       "question": "For a fixed number k of consistent comparisons, what determines the shortest recurrence and the series for three, four and five comparisons?",
       "why": "Choose the non-isolated vertices of an acyclic directed graph. Disjoint arcs give the top term. Count graphs by inclusion–exclusion on sources.",
-      "test": "The degree is exactly 2k and the minimum recurrence order is 2k + 1. A common derivation gives the three numerators and also verifies the listed counting polynomials through ten arcs."
+      "test": "Previously solved at Left to Solve. The degree is exactly 2k and the minimum recurrence order is 2k + 1. A common derivation gives the three numerators and also verifies the listed counting polynomials through ten arcs."
     },
     {
       "id": "oeis-a322599",
@@ -3715,7 +3715,7 @@
       "recent": true,
       "question": "What series and recurrence count unlabeled rank-three graded lattices with four coatoms?",
       "why": "Fix a permutation of the coatoms, count invariant families of larger neighborhoods and distribute the remaining singleton counts by cycles.",
-      "test": "The proposed series holds. Taking the term at zero to be zero gives the recurrence already at index ten."
+      "test": "Previously solved at Left to Solve. The proposed series holds. Taking the term at zero to be zero gives the recurrence already at index ten."
     },
     {
       "id": "1804.03679v3",
@@ -3892,7 +3892,7 @@
     {
       "slug": "confined-shifts",
       "name": "A recurrence and a conflicting permutation interpretation",
-      "revision": "9a266175c0b20f16d3c2b7e0741cb21af022fcdf",
+      "revision": "656174b6f84f579f73162dbc56c930543031323c",
       "files": [
         "README.md",
         "Recurrence.lean",
@@ -3910,7 +3910,7 @@
     {
       "slug": "fixed-arc-orders",
       "name": "A fixed number of comparisons gives a polynomial",
-      "revision": "601a84b6753ab0a21f1a48ea57b051c492b95566",
+      "revision": "656174b6f84f579f73162dbc56c930543031323c",
       "files": [
         "Differences.lean",
         "README.md",
@@ -3928,7 +3928,7 @@
     {
       "slug": "lattice-layers",
       "name": "Gluing two lattices and selecting a lattice by number",
-      "revision": "dee2a423a501007c39f36d28cb82c106db39f97d",
+      "revision": "656174b6f84f579f73162dbc56c930543031323c",
       "files": [
         "Period.lean",
         "README.md",
