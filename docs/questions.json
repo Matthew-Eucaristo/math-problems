@@ -3761,9 +3761,10 @@
       "question": "For fixed integers r > 1, what can be said about sums and products of continued fractions with all partial quotients of a specified parity equal to r?",
       "round": 9,
       "status": "Partial",
-      "slug": "mixed-continued-fractions",
-      "why": "Compare fractional parts of reciprocals. Allow signed integer parts, which require a separate check when both factors are negative.",
-      "test": "For infinite mixed expansions with odd digits r on one side and even digits r on the other, no integer is a sum and 1/r is never a product. Other arrangements and a full classification remain open here."
+      "slug": "fixed-parity",
+      "why": "A finite graph reads two continued fractions. Each successful closed walk gives a periodic witness. Separate interval checks certify the exceptional products.",
+      "test": "A finite test decides every rational target. For two even restrictions each fixed digit r ≥ 3 rules out a positive rational product. At r = 2 every positive reduced rational with numerator not divisible by 8 occurs. Universality in this last case remains open here.",
+      "recent": true
     },
     {
       "id": "2612.39172",
@@ -3777,8 +3778,7 @@
       "status": "Answer",
       "slug": "parity-bounds",
       "why": "Alternate the choice of digit pairs to reduce a positive remainder, or overlap two intervals for a difference. A chain of 32 rational intervals covers the last third of the even sum proof.",
-      "test": "For lower bounds the largest universal sum thresholds are 1 for odd with odd, 3 for mixed and 5 for even with even. The least upper bounds needed are 2, 2 and 1 respectively. All nonzero products occur with signed integer parts.",
-      "recent": true
+      "test": "For lower bounds the largest universal sum thresholds are 1 for odd with odd, 3 for mixed and 5 for even with even. The least upper bounds needed are 2, 2 and 1 respectively. All nonzero products occur with signed integer parts."
     }
   ],
   "companion": [

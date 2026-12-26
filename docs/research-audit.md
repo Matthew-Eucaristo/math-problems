@@ -1,5 +1,17 @@
 # Proof Index research audit · 27 December 2026
 
+## Q219 · A rational test and fixed even digits
+
+**One partial result updated.** [Skarka and Turek, Section 5, third question, p. 20](https://arxiv.org/pdf/2612.39172v1#page=20) asks about fixed digits $r>1$ on one parity. The [new note and example selector](https://matthew-eucaristo.github.io/math-problems/research.html#fixed-parity) give a proposed decision procedure for any rational target, either operation, either parity on each expansion and signed integer parts. A positive answer comes with eventually periodic witnesses. This extends the earlier mixed obstructions without counting the question again.
+
+All three parity choices have excluded sums. When the even digits of both factors are fixed at $r\ge3$, some positive rational product is impossible. At $r=2$ every positive reduced rational with numerator not divisible by eight has an explicit construction. For example, $2/11$ works at 2 and fails at 3. The dense family and finite tests do not establish universality for the fixed digit 2. A sequence of first free digits tending to infinity can leave a rational endpoint.
+
+The source PDF matches the earlier hash under Q013. For the classical LR coding and Raney transducers see [Dong, Dupont, O'Dorney and Waitkus, Section 4](https://arxiv.org/pdf/2409.15480v1#page=8), SHA-256 `e72f7279a90786400225593f934c2d1a18d263ea59207a7272f8fbb3eb1c30be`. Targeted arXiv searches covered fixed partial quotients, alternation, transducers, Raney and automata. The method has classical precedents. These checks establish no priority. Searches for the source identifier returned no corresponding Left to Solve PR or matching target at the direct identifier.
+
+Run `python3 -I -B scripts/check_research.py fixed-parity parity-bounds mixed-continued-fractions` with Lean 4.37.1. Four Lean declarations in the new note cover the matrix bounds and determinant identities. The finite product obstruction uses an arithmetic scan through 65,536 and independent rational interval exclusions for the 17 exceptional rows, with 1,274 interval nodes. The program also checks 588 explicit constructions by exact quadratic arithmetic. All 143 reduced positive targets of height at most 15 succeed for two even restrictions at 2 in a separate experiment. Run `python3 scripts/check_fixed_widget.py` with Playwright and Chromium to compare the displayed words and decisions for 360 saved inputs. The general graph argument and mathematical applications remain written proofs for review.
+
+The totals stay at 218 questions with 101 answers including attributed prior work, 40 partial results and 77 open here, plus 342 evaluations by one series theorem. The reader now contains 109 notes.
+
 ## Q220 · Sharp bounds for universal sums
 
 **One proposed answer.** [Skarka and Turek, Section 5, last question, p. 20](https://arxiv.org/pdf/2612.39172v1#page=20) asks about upper and lower bounds on alternate digits. [The note and interactive cover](https://matthew-eucaristo.github.io/math-problems/research.html#parity-bounds) treat universality for two infinite expansions with the same one-sided bound. The largest lower bounds allowing every sum are 1 for odd with odd, 3 for mixed and 5 for even with even. Requiring every even digit to be at least 6 excludes $7/10$. The least sufficient upper bounds are 2, 2 and 1. Every nonzero product occurs if signed integer parts are allowed. For lower bounds a positive target admits positive factors. The note does not classify all individual targets when universality fails.

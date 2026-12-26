@@ -22,7 +22,9 @@ problems/
 
 ### 27 December 2026
 
-The [homepage](https://matthew-eucaristo.github.io/math-problems/) lists all 560 entries. Its 218 questions comprise 101 answers including earlier work with attribution, 40 partial results and 77 open questions here. The remaining 342 entries evaluate different series by one theorem. The [paper notes tab](https://matthew-eucaristo.github.io/math-problems/?view=notes) counts 164 notes on 121 papers separately. These views overlap.
+The [homepage](https://matthew-eucaristo.github.io/math-problems/) lists all 560 entries. Its 218 questions comprise 101 answers including earlier work with attribution, 40 partial results and 77 open questions here. The remaining 342 entries evaluate different series by one theorem. The [paper notes tab](https://matthew-eucaristo.github.io/math-problems/?view=notes) counts 165 notes on 121 papers separately. These views overlap.
+
+[Try 2/11 in Q219](docs/research.html#fixed-parity). With both even digits fixed at 2 the product is possible. With every even digit fixed at 3 it fails. The [partial result](problems/fixed-parity/) includes a [solver](problems/fixed-parity/solve.py) for individual rational targets. Run `python3 -I -B problems/fixed-parity/verify.py` for exact arithmetic checks and `python3 scripts/check_fixed_widget.py` for the 360 examples. Lean checks the local matrix bounds and determinant identities. The general graph proof is written.
 
 [Explore the 32 intervals](docs/research.html#parity-bounds) in the [proposed answer to Q220](problems/parity-bounds/). Even digits at least 5 still allow every real sum. Raising the minimum to 6 rules out 7/10. The product result allows signed integer parts. [Lean](problems/parity-bounds/Cover.lean) checks the finite certificate and local inequalities. The infinite constructions are written proofs. Run `python3 scripts/check_parity_widget.py` to compare the diagram with the [exact replay](problems/parity-bounds/verify.py).
 

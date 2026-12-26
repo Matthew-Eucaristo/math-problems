@@ -8,6 +8,37 @@
     ],
     "date": "2026-12-23",
     "paperVersion": 1,
+    "slug": "fixed-parity",
+    "name": "Fixed alternating digits and a finite test for rational targets",
+    "revision": "5afc453510454e0442c51c14caa820ff1a731672",
+    "files": [
+      "Box.lean",
+      "README.md",
+      "examples.json",
+      "solve.py",
+      "verify.py"
+    ],
+    "version": "4.37.1",
+    "question": "For fixed integers r > 1, what can be said about sums and products of continued fractions with all partial quotients of a specified parity equal to r?",
+    "section": "Section 5, third question",
+    "answer": "A finite test decides every rational target. For two even restrictions each fixed digit r ≥ 3 rules out a positive rational product. At r = 2 every positive reduced rational with numerator not divisible by 8 occurs. Universality in this last case remains open here.",
+    "kind": "Partial",
+    "check": "Partial result. Lean checks the determinant and coefficient bounds. Python checks the finite table of obstructions and replays quadratic examples. The graph argument, infinite limits and uniform estimates are written proofs for review.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.39172"
+    ]
+  },
+  {
+    "id": "2612.39172",
+    "title": "Representing numbers as sums and products of continued fractions with special partial quotients",
+    "authors": [
+      "Richard Skarka",
+      "Ondřej Turek"
+    ],
+    "date": "2026-12-23",
+    "paperVersion": 1,
     "slug": "parity-bounds",
     "name": "How large can the required digits be?",
     "revision": "ba542c523903f4514d6150b8cd330728e745eae2",
@@ -69,6 +100,9 @@
         "Q219 · Partial · For fixed integers r > 1, what can be said about sums and products of continued fractions with all partial quotients of a specified parity equal to r?",
         "For infinite mixed expansions with odd digits r on one side and even digits r on the other, no integer is a sum and 1/r is never a product. Other arrangements and a full classification remain open here."
       ]
+    ],
+    "followup": [
+      "fixed-parity"
     ]
   },
   {

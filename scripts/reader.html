@@ -136,6 +136,15 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 #cfTrack #cfOverlap:before,#cfOverlap i{height:8px}
 #cfOverlap i{background:#b54b22}
 #cfBounds{display:flex;justify-content:space-between;font:13px var(--mono)}
+#fixedChoices,#fixedWords{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#fixedDemo select{width:100%;margin:4px 0 0;background:#fff}
+#fixedVerdict{padding:10px 0}
+#fixedWords>div{background:white;border-radius:10px;padding:12px;font-size:14px}
+#fixedWords span{display:inline-block;margin:3px 2px;border-radius:5px;padding:3px 6px;color:white;font:13px var(--mono)}
+#fixedWords .L{background:#175e52}
+#fixedWords .R{background:#304f7c}
+#fixedWords .period{border-top:1px dashed #bac7c4;margin-top:6px;padding-top:6px}
+@media(max-width:550px){#fixedWords{grid-template-columns:1fr}}
 #parityDemo .bar{display:flex;height:17px;background:#fff}
 #parityDemo .bar span{background:#305586}
 #parityDemo #parityNew{background:#bd4e20}
@@ -150,7 +159,7 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <header><div><div class="label">RESEARCH NOTES &nbsp; / &nbsp; DECEMBER 2026</div>
 <h1>@@N@@ entries<span style="color:var(--orange)">.</span></h1>
 <p>@@Q@@ questions from @@P@@ recent papers, @@EXT@@ more from earlier work, OEIS and Left to Solve, and @@I@@ empirical series identities evaluated with one shared proof. Browse @@M@@ notes, including earlier work.</p>
-<p>Read every note and save its code offline. <a href="#parity-bounds">Follow 32 intervals</a>. <a href="#mixed-continued-fractions">Match two intervals</a>. <a href="#four-pair-path">Try the eight bags</a>. <a href="#ore-odd-tree">Move two branches</a>. <a href="#slow-claw-free">Play slow coloring</a>. <a href="#dice-density">Join two dice cycles</a>. <a href="#hofstadter-gaussian-rate">Compare Gaussian profiles</a> or <a href="#baxter-face-bijection">color an arc</a>. <a href="#mixed-cycle-obstructions">Test three paths</a>. <a href="#shortest-palindrome-witness">Split a binary word</a> or <a href="#cycle-reflection">reflect a cycle</a>. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
+<p>Read every note and save its code offline. <a href="#fixed-parity">Test a rational target</a>. <a href="#parity-bounds">Follow 32 intervals</a>. <a href="#mixed-continued-fractions">Match two intervals</a>. <a href="#four-pair-path">Try the eight bags</a>. <a href="#ore-odd-tree">Move two branches</a>. <a href="#slow-claw-free">Play slow coloring</a>. <a href="#dice-density">Join two dice cycles</a>. <a href="#hofstadter-gaussian-rate">Compare Gaussian profiles</a> or <a href="#baxter-face-bijection">color an arc</a>. <a href="#mixed-cycle-obstructions">Test three paths</a>. <a href="#shortest-palindrome-witness">Split a binary word</a> or <a href="#cycle-reflection">reflect a cycle</a>. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
 <figure><div class="label">FIG. 01 &nbsp; / &nbsp; GEOMETRY</div><h3>How many points keep six parts frozen?</h3>
 <p>Each part is a group of points. In a frozen partition every transfer would make two convex hulls intersect. Compare the sizes of two constructions.</p>
 <label for="dimension">Dimension <output id="dim">5</output></label>
@@ -198,6 +207,67 @@ all('button[data-name]').forEach(b=>b.onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b.nextElementSibling.textContent],{type:'text/plain;charset=utf-8'}));
  a.download=b.dataset.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 });
+// Q219. Show the signed periodic expansions returned by the offline solver.
+if ($('fixed-parity')) {
+ const samples=JSON.parse($('fixed-parity-examples.json').querySelector('pre code').textContent);
+ const panel=document.createElement('figure');
+ panel.id='fixedDemo';
+ panel.className='wordDemo';
+ panel.innerHTML=`<div class="label">Q219 &nbsp; / &nbsp; Fixed partial quotients</div>
+ <h3>Can two expansions reach the target?</h3>
+ <p>Start with 2/11 and change the fixed digit from 2 to 3. Both signs of the factors are allowed.</p>
+ <div id="fixedChoices">
+ <label>Fixed digit<select id="fixedR"></select></label>
+ <label>Positions<select id="fixedPair"><option value="EE">Both even</option><option value="OE">Odd and even</option><option value="OO">Both odd</option></select></label>
+ <label>Operation<select id="fixedOp"><option value="product">Product</option><option value="sum">Sum</option></select></label>
+ <label>Target<select id="fixedT"></select></label>
+ </div>
+ <output id="fixedVerdict" aria-live="polite"></output>
+ <div id="fixedWords"></div>
+ <p id="fixedExplain"></p>
+ <details><summary>How to read the letters</summary>
+ <p>Read the magnitude from left to right. Count initial R letters for the integer part. Then count the lengths of alternating L and R runs for the digits. Join adjacent runs of the same letter, even across a repeat boundary. Apply the sign last.</p>
+ <p>For instance, R R followed by eleven L letters and then repeating pairs of two R and eleven L letters gives [2; 11, 2, 11, 2, …].</p></details>
+ <p>These 360 exact examples are saved with the note. Try other rational targets with the Python program below.</p>`;
+ $('fixed-parity').querySelector('table').after(panel);
+ const columns=Object.keys(samples).map(key=>key.split(' '));
+ for(const [id,i] of [['fixedR',0],['fixedT',3]]){
+  for(const value of new Set(columns.map(row=>row[i]))) $(id).add(new Option(value,value));
+ }
+ function drawFixed(){
+  const key=['fixedR','fixedPair','fixedOp','fixedT'].map(id=>$(id).value).join(' ');
+  const sample=samples[key];
+  $('fixedVerdict').textContent=(sample.yes?'Yes':'No')+' · '+sample.states+' reachable states examined';
+  $('fixedWords').replaceChildren();
+  if(sample.yes){
+   sample.words.forEach((w,i)=>{
+    const line=document.createElement('div');
+    const title=document.createElement('b');
+    title.textContent=(i?'Second':'First')+' · '+(w.sign>0?'positive':'negative');
+    line.append(title);
+    for(const kind of ['prefix','period']){
+     const block=document.createElement('div');
+     block.className=kind;
+     block.append(kind==='prefix'?'Start ':'Repeat ');
+     if(!w[kind]) block.append('∅');
+     for(const run of w[kind].match(/L+|R+/g)||[]){
+      const chip=document.createElement('span');
+      chip.textContent=run[0]+(run.length===1?'':' × '+run.length);
+      chip.className=run[0];
+      block.append(chip);
+     }
+     line.append(block);
+    }
+    $('fixedWords').append(line);
+   });
+   $('fixedExplain').textContent='Read Start once, then Repeat forever. The colors separate the L and R runs.';
+  }else{
+   $('fixedExplain').textContent=sample.states===0?'An infinite simple continued fraction is irrational. Neither factor can equal zero.':'No reachable group of mutually connected states allows both letters to recur on both sides. A finite expansion would not count.';
+  }
+ }
+ $('fixedChoices').onchange=drawFixed;
+ drawFixed();
+}
 // Q220. Exact labels and witness prefixes are read from the interval certificate.
 if ($('parity-bounds')) {
  const rows=@@PARITYROWS@@;
