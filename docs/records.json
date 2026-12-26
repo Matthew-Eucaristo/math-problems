@@ -1,5 +1,394 @@
 [
   {
+    "id": "2612.39302",
+    "title": "Excedances of graph-supported permutations and the order of the vertices",
+    "authors": [
+      "Daniel Yaqubi",
+      "Madjid Mirzavaziri"
+    ],
+    "abstract": "We count the permutations that move each vertex of an ordered graph $G$ to itself or to a neighbour, by cycles, fixed points and excedances. The resulting polynomial is independent of the order exactly when all blocks of $G$ are complete, and the variance of the number of excedances already detects this. We write this variance as a quadratic form on the cycle space and relate its minimum to the chromatic number. With edge weights, we count the different polynomials by means of the Tutte polynomial. We also find the graphs whose acyclic orientations all have cospectral skew-adjacency matrices.",
+    "date": "2026-12-23",
+    "paperVersion": 1,
+    "slug": "excedance-order-rigidity",
+    "name": "Detecting order dependence at Eulerian roots",
+    "section": "Question 8.3",
+    "question": "Can a zero of an Eulerian polynomial other than −1 hide order dependence when x stays free?",
+    "answer": "No. For every complex t outside {0, 1, −1}, the polynomial is order-independent exactly when every block is complete. Ordering by distance aligns the shortest paths. Exchanging two layers detects the cases where the first coefficient cancels.",
+    "kind": "Proof",
+    "check": "Excedance.obstruction in Rigidity.lean proves nonvanishing for one of the two orders from the paired terms. The reduction from graph-supported permutations and the four-order identity are written. Python checks 4,128 coefficient comparisons.",
+    "version": "4.37.1",
+    "revision": "82acf6bb549fc7f4d48611d720b9f7eaf6f13335",
+    "files": [
+      "README.md",
+      "Rigidity.lean",
+      "verify.py"
+    ],
+    "edition": "December 2026",
+    "collection": "26dec2026"
+  },
+  {
+    "id": "2612.38981",
+    "title": "The Decrease in the Frobenius Number after Adjoining a Gap",
+    "authors": [
+      "Yangbiao Zhou"
+    ],
+    "abstract": "Let $a<b$ be coprime positive integers with $a\\geq2$. For each gap $c$ of $\\langle a,b\\rangle$, we consider the difference $F(a,b)-F(a,b,c)$. By enumerating lattice points in a triangle and constructing the corresponding Ap\\'ery sets, we obtain a limiting distribution for this difference divided by $ab$, with each gap counted once. The uniform error is of order $1/a$, independently of $b$. Furthermore, we derive an explicit formula for the distribution function on $[0,1/2]$ and show that the mean of the normalized difference tends to $2\\zeta(2)\\zeta(3)/(3\\zeta(5))-1$.",
+    "date": "2026-12-23",
+    "paperVersion": 1,
+    "slug": "frobenius-joint",
+    "name": "Frobenius number and genus after adjoining a gap",
+    "section": "Closing questions · p. 15",
+    "question": "How do the Frobenius number and genus decrease together, and how can their higher moments be computed?",
+    "answer": "On each Farey rectangle the two normalized drops share the same affine part. The extra terms are min(U,V)/q and UV/q. This gives every mixed moment and a joint distribution with uniform error at most 2/a + 2/b.",
+    "kind": "Proof",
+    "check": "Gap.genus_drop, Gap.discrepancy and Gap.sharp in Genus.lean check the finite formulas from the Apéry relations. The distribution and integration are written proofs. Reachability agrees on 37,942 gaps.",
+    "version": "4.37.1",
+    "revision": "82acf6bb549fc7f4d48611d720b9f7eaf6f13335",
+    "files": [
+      "Genus.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "edition": "December 2026",
+    "collection": "26dec2026"
+  },
+  {
+    "id": "2612.36820",
+    "title": "Equality of Outcome and Grundy Periods in Three-Move Subtraction Games",
+    "authors": [
+      "Richard M. Low"
+    ],
+    "abstract": "A subtraction game gives rise to two eventually periodic sequences: the Sprague--Grundy sequence and its simpler projection recording winning and losing positions. Must these sequences have the same least eventual period? Ho conjectured equality for all finite subtraction sets in 2012. Although counterexamples exist for games with four subtraction moves, we prove that equality always holds for games with at most three moves, even with a positive preperiod. An elementary propagation property bounds gaps between losing positions in arithmetic progressions. Together with an invariant arising from the ordinary initial conditions, this permits reconstruction of the eventual Grundy sequence from a bounded window of outcomes. We also bound the difference between the two preperiods and explain why the three-move restriction is sharp.",
+    "date": "2026-12-22",
+    "paperVersion": 1,
+    "slug": "subtraction-losing-gaps",
+    "name": "Two sharp bounds for losing heaps",
+    "section": "§9 · losing gaps",
+    "question": "How far apart can consecutive losing heaps in the same residue class modulo the smallest move x be?",
+    "answer": "Measure the gap in steps of x. For moves x < y < z, a larger move equal to kx gives a bound of k + 2. A separation z − y = 2qx gives a bound of 2q + 1. Both are attained for every parameter in the stated families.",
+    "kind": "Proof",
+    "check": "Lean derives both bounds from recursive losing positions and constructs sharp examples. Python checks 15,447 move triples and 284 examples of equality. The unrestricted optimum and preperiod question are separate.",
+    "version": "4.37.1",
+    "revision": "82acf6bb549fc7f4d48611d720b9f7eaf6f13335",
+    "files": [
+      "Gaps.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "edition": "December 2026",
+    "collection": "26dec2026",
+    "theorem": "Subtraction.Game.multiple",
+    "source": "Gaps.lean",
+    "related": [
+      [
+        "Subtraction.Game.even_separation",
+        "Gaps.lean",
+        "Second bound"
+      ],
+      [
+        "Subtraction.Game.multiple_sharp",
+        "Gaps.lean",
+        "First sharp family"
+      ],
+      [
+        "Subtraction.Game.even_separation_sharp",
+        "Gaps.lean",
+        "Second sharp family"
+      ]
+    ]
+  },
+  {
+    "id": "2612.33903",
+    "title": "Distributions and Wilf-equivalence of mesh patterns of length two on 123-avoiding permutations",
+    "authors": [
+      "Alice L. L. Gao",
+      "Sergey Kitaev",
+      "Yun Li",
+      "Artem Pyatkin",
+      "Lu-Xin Zhang"
+    ],
+    "abstract": "The symmetries of the square reduce the distribution classification of mesh patterns of length two on permutations avoiding a classical pattern of length three to the cases of 123 and 132. The 132 case was settled in earlier work. We complete the classification by showing that the 1024 mesh patterns of length two form exactly 162 equidistribution classes and 72 Wilf-equivalence classes on 123-avoiding permutations. The proof uses generating functions, marked contractions, a local involution, and exact finite separation. We show that the occurrence multiplicity of a length-two mesh pattern is either unbounded or has maximum 1, 2, 3, or 4. We determine the occurrence distributions of all 472 patterns of bounded multiplicity, forming 73 equidistribution classes. Together with three unbounded classes treated in Section 3, these account for 76 equidistribution classes comprising 573 patterns. We also show that recording the number of skew components splits exactly one of the 22 distribution classes of increasing mesh patterns. A joint refinement of the contraction argument yields a descent-refined Narayana distribution for right big descents. Several of the resulting formulas connect mesh-pattern distributions and avoidance counts with Catalan, Narayana, Motzkin, and Fibonacci numbers.",
+    "date": "2026-12-21",
+    "paperVersion": 1,
+    "slug": "mesh-bond-bijection",
+    "name": "A direct bijection for right big descents",
+    "section": "§7.4 · after Corollary 7.3",
+    "question": "Can the joint distribution on 123-avoiders be explained by a direct bijection preserving descents and the endpoint statistic?",
+    "answer": "Yes. Mark the smallest value of each colour block. Recolour every unmarked value by whether its colour agrees with the next smaller value. This sends the upper values of descending bonds precisely to those of adjacent minima. A Dyck path argument also answers Problem 4.1 of arXiv:2408.15111.",
+    "kind": "Proof",
+    "check": "Lean checks validity, the inverse and the statistics on marked words. The equivalence with 123-avoiders and the counting corollary are written. Both directions agree on all 6,918 avoiders through length nine.",
+    "version": "4.37.1",
+    "revision": "a7b0529970e075e62905de118b0ebdff59567e1b",
+    "files": [
+      "Bonds.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "edition": "December 2026",
+    "collection": "26dec2026",
+    "theorem": "MeshBonds.bijection",
+    "source": "Bonds.lean"
+  },
+  {
+    "id": "2612.33352",
+    "title": "Cost-Constrained Roman Reinforcement in Graphs",
+    "authors": [
+      "Leonard M. Paleta"
+    ],
+    "abstract": "We study the least cost of adding permitted nonedges to decrease the Roman domination number of a graph. For a fixed set of vertices labeled $2$, the optimum is a sum of the cheapest connection costs for distinct uncovered vertices. This formula yields a closed-neighborhood expression for classical Roman reinforcement. Every inclusion-minimal successful set forms a star forest and can be made uniquely optimal by a suitable choice of positive costs. For connected graphs of order $n$ admitting reinforcement, the difference between the largest and smallest cardinalities of these sets is at most $n-3$. A tree attains the bound for every $n\\ge5$. When the classical reinforcement number equals the maximum degree $\\Delta$, a price ratio of at most $1+1/\\Delta$ guarantees a minimum-cost solution of minimum cardinality under unrestricted permissions. The threshold is sharp for each $\\Delta\\ge3$. We also determine the cost for complete multipartite graphs and square-page books.",
+    "date": "2026-12-20",
+    "paperVersion": 1,
+    "slug": "roman-price-threshold",
+    "name": "How much price variation can Roman reinforcement tolerate?",
+    "section": "§7 · Problems 1 and 3",
+    "question": "When do all minimal reinforcements have minimum size, and which price ratios guarantee a cheapest solution of that size?",
+    "answer": "Let r be the minimum size and d(F) the fewest edges a minimum solution has outside a successful purchase F. The threshold is one plus the minimum of (|F| − r)/d(F) over positive distances. An empty minimum gives infinity, exactly the zero-spread case. A neighborhood test covers trees and a closed formula covers complete multipartite graphs.",
+    "kind": "Proof",
+    "check": "Lean proves the price criterion, the sharpness test and the zero-spread equivalence for finite families. The neighborhood reduction and graph specializations are written. The finite test may be exponential. Python checks 7,563 feasible instances.",
+    "version": "4.37.1",
+    "revision": "82acf6bb549fc7f4d48611d720b9f7eaf6f13335",
+    "files": [
+      "README.md",
+      "Threshold.lean",
+      "verify.py"
+    ],
+    "edition": "December 2026",
+    "collection": "26dec2026",
+    "theorem": "RomanPrice.threshold",
+    "source": "Threshold.lean",
+    "related": [
+      [
+        "RomanPrice.zero_spread",
+        "Threshold.lean",
+        "Zero spread"
+      ],
+      [
+        "RomanPrice.sharp",
+        "Threshold.lean",
+        "Equality at the lower bound"
+      ]
+    ]
+  },
+  {
+    "id": "2612.33204",
+    "title": "The Budgetary Hierarchy of Partizan Octal Games",
+    "authors": [
+      "Kai Liang"
+    ],
+    "abstract": "We study the outcomes of two-digit partizan octal games under normal play. Finite automata decide the outcomes of many such games, but some cannot be decided in this way. We introduce a budget: an integer weight attached to each heap size, whose total sign determines the winner. The set of heap sizes on which a budget is defined is called its budget support. According to the size of the support, we distinguish complete budgetary games (budget defined on all heap sizes), almost budgetary games (budget defined on a cofinite set), and partial budgetary games (budget defined on a two-element set). These three classes are inclusive. We prove that whenever a game has a budget with one positive and one negative value on a two-element set, its outcome cannot be decided by a finite automaton; hence the outcomes of games in all three classes cannot be decided by a finite automaton. Among the \\(2556\\) nontrivial two-digit games, we find \\(68\\) complete budgetary games, \\(22\\) properly almost budgetary games, and \\(167\\) properly partial budgetary games, and we completely characterize the outcomes of the first two classes. We also prove a structure theorem for budget supports, discuss the analogous theory under mis\\`ere play, and list open problems. These counts come from finite computations; the exhaustiveness of the classification remains open.",
+    "date": "2026-12-20",
+    "paperVersion": 1,
+    "slug": "octal-one-counter",
+    "name": "One counter decides four partizan octal games",
+    "section": "Problems 8.1–8.2 · four games",
+    "question": "Do the proposed rules for 0.45:0.23, 0.47:0.22, 0.47:0.23 and 0.57:0.33 still predict both winners beyond the tested size of 24?",
+    "answer": "Yes, for every position. Shift each heap size up by one in the fourth game. A single counter with a finite exception test gives the outcomes. These four games admit a semilinear automaton, no finite-state outcome machine and no mixed budget. This leaves 41 games outside the result.",
+    "kind": "Proof",
+    "check": "Lean proves the recurrence and its equivalence to recursive normal play. The code translation and the language and budget consequences are written. Python checks 28,629 positions per code, including a fifth control game.",
+    "version": "4.37.1",
+    "revision": "8eb7f3fde796ee2cec011beef547ea5d5ab10992",
+    "files": [
+      "Counter.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "edition": "December 2026",
+    "collection": "26dec2026",
+    "theorem": "Octal.outcomes",
+    "source": "Counter.lean",
+    "related": [
+      [
+        "Octal.counter",
+        "Counter.lean",
+        "Both recurrences"
+      ]
+    ]
+  },
+  {
+    "id": "2612.31793",
+    "title": "A New Combinatorial Game, LinkStones: Definition and Properties",
+    "authors": [
+      "Hiromi Oginuma",
+      "Masato Shinoda"
+    ],
+    "abstract": "We introduce a new impartial combinatorial game, LinkStones, in which players place one or more stones adjacent to previously placed stones. We obtain weak solutions for rectangular boards with at most three rows and establish periodic patterns of winning positions on certain circular and toroidal boards. The selective sum of games plays an important role in our analysis. We further generalize LinkStones to finite connected graphs and determine the winner on $d$-dimensional hypercube graphs for $1\\leq d\\leq5$. For trees, we prove that the second player has a winning strategy if and only if the underlying graph has a perfect matching. We also discuss open problems and possible directions for further research.",
+    "date": "2026-12-19",
+    "paperVersion": 1,
+    "slug": "linkstones-split",
+    "name": "A winning strategy for LinkStones on split graphs",
+    "section": "§6 · beyond trees",
+    "question": "Who wins on a connected graph partitioned into a clique and a nonempty independent set?",
+    "answer": "The second player wins exactly when every clique vertex touches the independent set and each independent vertex has a clique neighbor that touches no other independent vertex. Once a clique vertex is occupied, take all available vertices with no white neighbor if any exist.",
+    "kind": "Proof",
+    "check": "Lean starts from legal moves and proves the opening criterion and unique replies. Python checks 53,936 openings and 21,134 positions with independent white vertices. The standard board and higher hypercubes remain separate.",
+    "version": "4.37.1",
+    "revision": "82acf6bb549fc7f4d48611d720b9f7eaf6f13335",
+    "files": [
+      "LinkStones.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "edition": "December 2026",
+    "collection": "26dec2026",
+    "theorem": "LinkStones.Board.split_winner",
+    "source": "LinkStones.lean",
+    "related": [
+      [
+        "LinkStones.Board.unique_clear",
+        "LinkStones.lean",
+        "Forced winning move"
+      ],
+      [
+        "LinkStones.Board.unique_answer",
+        "LinkStones.lean",
+        "Unique winning reply"
+      ]
+    ]
+  },
+  {
+    "id": "2612.31624",
+    "title": "Recovering divisor intervals from output-preserving changes",
+    "authors": [
+      "ChangBeom Woo"
+    ],
+    "abstract": "Two parenthesizations of an expression involving multiplication and division can agree on all positive inputs and still use different divisors. For these inputs, the output $Q$ and the input product $\\Pi$ determine the product $D$ of the direct divisors by $\\Pi=QD^2$. Each variable occurs once in a fixed order. Given the operators and output exponents, we vary the inputs while preserving the output and observe one change bit per divisor. With at most $q$ adaptive rounds we can always recover all divisor intervals on up to $2+3^q$ inputs, and this bound is sharp. We form prefix products of the input multipliers raised to their output exponents. If at most $k$ rounds per response path may use more than two distinct prefix products, the sharp bound is $2+2^{q-k}3^k$ for $0\\le k\\le q$. A shared endpoint gives the upper bound. Solving subproblems in parallel attains it. For 21-29 inputs the worst case is three adaptive rounds. For pure division with alternating colors on the retained starts, we characterize when one round identifies the intervals crossing a cut. We recover the cut from the ascent sequence encoding the class, cut and coloring. Crossings among feasible intervals determine independence. Testing a proposed endpoint list takes at most two rounds. The smallest example requiring two has ten inputs. With only the parity of the change count, the worst case is within one round of the information bound for sufficiently long formulas. We also study quotient observations, consistency across expressions and exact outputs after adding one at each internal node.",
+    "date": "2026-12-18",
+    "paperVersion": 2,
+    "slug": "divisor-mismatch-125",
+    "name": "Exactly 125 candidates after finding the mismatches",
+    "section": "§8.14 and Appendix G.4",
+    "question": "With a free choice of target, can round two identify every mismatch and round three leave at most 125 candidates in each branch?",
+    "answer": "Yes. Choose the first five endpoints (100, 100, 100, 6, 6). One second probe and four choices of third probe give 56 final records with largest group exactly 125. The note includes all five colorings and a necessary condition on the target.",
+    "kind": "Proof",
+    "check": "Lean checks the decoder and the exact maximum over the 4,750 candidates from the paper. Python reconstructs the candidates from scratch. The matching lower bound and the translation from colorings to input changes are written.",
+    "version": "4.37.1",
+    "revision": "a7b0529970e075e62905de118b0ebdff59567e1b",
+    "files": [
+      "Probes.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "edition": "December 2026",
+    "collection": "26dec2026",
+    "theorem": "Mismatch.optimum",
+    "source": "Probes.lean",
+    "related": [
+      [
+        "Mismatch.settles",
+        "Probes.lean",
+        "Round-two identification"
+      ]
+    ]
+  },
+  {
+    "id": "2612.30858",
+    "title": "On the Parity Bias of Missing Integers in Overpartition $k$-Tuples",
+    "authors": [
+      "Gitartha Kalita",
+      "Manjil P. Saikia"
+    ],
+    "abstract": "Bhoria, Eyyunni and Santra recently studied the difference $\\mathcal{M}(n)$ between the numbers of overpartitions of $n$ with an even and with an odd number of missing integers, and Sarmah and the first author recently obtained congruences for $\\mathcal{M}(n)$ modulo $8$, $16$ and $32$. We consider the natural $k$-tuple analogue $\\mathcal{M}_k(n)$, whose generating function is the $k$-th power of that of $\\mathcal{M}(n)$. In this paper we prove some infinite families of congruences modulo powers of $2$ satisfied by $\\mathcal{M}_k(n)$. In particular, if $2^\\alpha$ is the highest power of $2$ dividing $k$, we determine all positive integers $n$ for which $2^{\\alpha+1}$ is the highest power of $2$ dividing $\\mathcal{M}_k(n)$. We give two proofs of this result, one by cyclically permuting the colours and the other by using $q$-series. The first proof also leads to congruences modulo $2^{\\alpha+3}$ and $2^{\\alpha+4}$.",
+    "date": "2026-12-18",
+    "paperVersion": 1,
+    "slug": "missing-residues",
+    "name": "Missing integers in every residue class",
+    "section": "§6 · residue counts",
+    "question": "For each residue modulo h, which counts of overpartition tuples have the smallest possible 2-adic valuation?",
+    "answer": "Write k = 2ᵅu with u odd. The valuation is α + 1 precisely when a divisor count is odd, including a doubled-label correction for even k. A second formula gives all counts modulo 2ᵅ⁺³. The separate Conjecture 6.1 was proved in arXiv:2612.39719.",
+    "kind": "Proof",
+    "check": "Residues.lean checks the power expansion and truncation in any commutative ring. The generating series and extraction of residues are justified in writing. Independent enumeration checks 29,952 counts.",
+    "version": "4.37.1",
+    "revision": "a7b0529970e075e62905de118b0ebdff59567e1b",
+    "files": [
+      "README.md",
+      "Residues.lean",
+      "verify.py"
+    ],
+    "edition": "December 2026",
+    "collection": "26dec2026"
+  },
+  {
+    "id": "2612.29788",
+    "title": "A note on enumerating permutations by their Rajchgot index",
+    "authors": [
+      "William T. Dugan",
+      "GaYee Park",
+      "Jesse Selover"
+    ],
+    "abstract": "In 2021, Pechenik, Speyer, and Weigandt introduced the Rajchgot index of a permutation in order to compute the Castelnuovo-Mumford regularity of a matrix Schubert variety $X_w$. In doing so, they initiated the study of the combinatorial properties of this statistic in relation to other well-known permutation statistics such as maj and inv. We continue this investigation into the Rajchgot index, introducing three new classes of permutations related to dominant, fireworks, and inverse valley permutations, respectively, and provide generating functions for their enumeration.",
+    "date": "2026-12-17",
+    "paperVersion": 1,
+    "slug": "rajchgot-denominator",
+    "name": "A denominator for every pair of Rajchgot defects",
+    "section": "Conjecture 5.11",
+    "question": "For fixed differences i and j from the inversion count and major index, does the joint generating function have the proposed denominator?",
+    "answer": "Yes. A cutoff on record maxima and a reversible compression of runs of minima give an integral numerator over (1 − 2x)ⁱ⁺¹(1 − x)ʲ. The note also gives a degree bound. No assertion of a reduced denominator is needed.",
+    "kind": "Proof",
+    "check": "Rajchgot.denominator checks the denominator given the finite prefix decomposition. Runs.lean checks insertion costs, the record bound and a protected duplication. The construction of the decomposition is written. Python checks nine pairs on 409,113 permutations.",
+    "version": "4.37.1",
+    "revision": "82acf6bb549fc7f4d48611d720b9f7eaf6f13335",
+    "files": [
+      "Denominator.lean",
+      "README.md",
+      "Runs.lean",
+      "verify.py"
+    ],
+    "edition": "December 2026",
+    "collection": "26dec2026"
+  },
+  {
+    "id": "2612.35794",
+    "title": "Degree Maximizers near a Staircase in the Partition Graph",
+    "authors": [
+      "Fedor B. Lyudogovskiy"
+    ],
+    "abstract": "Two partitions of $n$ are adjacent in the partition graph $G_n$ if one Ferrers diagram can be obtained from the other by moving a single cell. Write $n=T_s+q$, where $T_j=j(j+1)/2$, $s\\ge1$ and $0\\le q\\le s$. For fixed $q$, we prove that the vertices of maximum degree induce isomorphic graphs for all admissible $s$. The maximizers correspond bijectively to the ordered pairs $(U,V)$ of partitions of total size $q$ that maximize $d(U)+d(V)$, where $d$ counts distinct part sizes. Conjugation exchanges the two components. If $D(P,Q)$ is the size of the symmetric difference of two diagrams, then maximizers labelled $(U,V)$ and $(W,Z)$ differ in exactly $D(U,W)+D(V,Z)$ cells. A maximizing profile $(a,b)=(d(U),d(V))$ occurs $p_4(q-T_a-T_b)$ times, where $p_4(m)$ counts ordered quadruples of partitions of total size $m$. We also count the maximizers fixed by conjugation. For both $q=3$ and $q=7$, the three nonempty profile classes have sizes $1,4,1$. The six vertices span ten edges for $q=3$ and six for $q=7$.",
+    "date": "2026-12-09",
+    "paperVersion": 1,
+    "slug": "partition-offsets",
+    "name": "When the partition graphs stabilize",
+    "section": "Conjecture 6.1",
+    "question": "At which offsets do the two families of partition graphs stabilize, and how many edges disappear at the boundary?",
+    "answer": "For fixed h, stabilization starts at k = h + 2 for squares and k = h + 1 for products. The edge losses are 2h² + h + 1 and 4h² − 2h + 2 respectively. The second difference starts at h = 1. Within each stable profile the moves are exactly the single-cell moves on four partitions.",
+    "kind": "Proof",
+    "check": "Lean proves both isomorphisms on the paper’s labels, classifies exceptional moves and evaluates both sums. The Ferrers correspondence and the counting bijections are written. Python compares every labelled edge through h = 9.",
+    "version": "4.37.1",
+    "revision": "82acf6bb549fc7f4d48611d720b9f7eaf6f13335",
+    "files": [
+      "Isomorphism.lean",
+      "Profiles.lean",
+      "README.md",
+      "Stability.lean",
+      "verify.py"
+    ],
+    "edition": "December 2026",
+    "collection": "26dec2026",
+    "theorem": "Offset.Vertex.stability",
+    "source": "Isomorphism.lean",
+    "related": [
+      [
+        "Offset.internal_edges",
+        "Stability.lean",
+        "Single-profile classification"
+      ],
+      [
+        "Offset.Profile.cross_indices",
+        "Profiles.lean",
+        "Crossings between profiles"
+      ],
+      [
+        "Offset.square_jump",
+        "Profiles.lean",
+        "Square sum"
+      ],
+      [
+        "Offset.product_jump",
+        "Profiles.lean",
+        "Product sum"
+      ]
+    ]
+  },
+  {
     "slug": "litt-two-reversals",
     "name": "Two changes of lead in Litt’s game",
     "section": "§12(2) · first question",
