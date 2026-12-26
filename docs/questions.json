@@ -1755,8 +1755,7 @@
       "test": "The cycle strictly beats every noncycle with at most two independent cycles, every graph with a cut vertex and every union of three or more internally disjoint paths between two poles. General graphs remain open.",
       "group": "Graphs",
       "status": "Partial",
-      "number": 72,
-      "recent": true
+      "number": 72
     },
     {
       "id": "2612.35538",
@@ -2142,13 +2141,14 @@
       "page": 18,
       "section": "Problem 11.1, density and Conjecture 11.3 on p. 19",
       "question": "Does a longest directed dice cycle cover a positive fraction of all dice for all large n, or even a fraction tending to one?",
-      "why": "A sharp exponential growth rate allows substantial losses in the fraction covered.",
-      "test": "Track the number of base dice per block. The helper construction loses a subexponential factor and does not establish positive density.",
-      "slug": "",
-      "status": "Open",
+      "why": "Rotate blocks of 13 ranks, then use three-way choices to tune the exact win count. Join cycles by exchanging targets.",
+      "test": "The proposed longest-cycle fraction tends to one. For every fixed A > 0 the missing fraction is o(n⁻ᴬ).",
+      "slug": "dice-density",
+      "status": "Answer",
       "group": "Graphs",
       "round": 3,
-      "number": 102
+      "number": 102,
+      "recent": true
     },
     {
       "id": "2612.35806",
@@ -2156,13 +2156,14 @@
       "page": 18,
       "section": "Problem 11.1, packing density",
       "question": "Does the largest union of disjoint directed cycles in Gₙ cover a fraction tending to one of the n-sided dice?",
-      "why": "Packing permits several cycles and admits an assignment formulation.",
-      "test": "Look for a partial permutation with few missing vertices using the exact win counts. An assignment dual can certify an upper bound.",
-      "slug": "",
-      "status": "Open",
+      "why": "A single directed cycle is an admissible packing. Use the same cycle as for Q102.",
+      "test": "The maximum packing also covers a fraction tending to one.",
+      "slug": "dice-density",
+      "status": "Answer",
       "group": "Graphs",
       "round": 3,
-      "number": 103
+      "number": 103,
+      "recent": true
     },
     {
       "id": "2612.35806",
@@ -2170,13 +2171,14 @@
       "page": 19,
       "section": "Conjecture 11.2",
       "question": "Is the circumference of Gₙ equal to the maximum number of dice covered by vertex-disjoint cycles for every n≥7?",
-      "why": "An optimal cycle assignment may separate into many components.",
-      "test": "Try switching two arcs of an optimal assignment to merge cycles while retaining the prescribed win counts. Failure for one assignment cannot disprove the conjecture.",
-      "slug": "",
-      "status": "Open",
+      "why": "Compare both optima with the common upper bound given by the number of dice.",
+      "test": "The ratio c(n)/ν(Gₙ) approaches one faster than any inverse power. Exact equality for every n ≥ 7 remains open here.",
+      "slug": "dice-density",
+      "status": "Partial",
       "group": "Graphs",
       "round": 3,
-      "number": 104
+      "number": 104,
+      "recent": true
     },
     {
       "id": "2612.35806",
@@ -2184,13 +2186,14 @@
       "page": 19,
       "section": "Problem 11.4",
       "question": "Does Gₙ contain directed cycles of every length from 3 through its circumference for each n≥7?",
-      "why": "The previous consecutive range is linear in n.",
-      "test": "The construction proves an initial interval reaching 4^(n−O(n^(2/3) log n)) for large n. It leaves the lengths near the actual maximum unresolved.",
-      "slug": "dice-cycle-exponent",
+      "why": "Grow a connected subtree of 13-cycles and attach up to twelve cycles of length 129,999 to fill all residues.",
+      "test": "For each fixed A > 0, all lengths from 3 through ⌊(1−n⁻ᴬ)N⌋ occur for large n, where N counts all dice. The last lengths up to c(n) remain unresolved.",
+      "slug": "dice-density",
       "status": "Partial",
       "group": "Graphs",
       "round": 3,
-      "number": 105
+      "number": 105,
+      "recent": true
     },
     {
       "id": "2612.22879",
@@ -3274,8 +3277,7 @@
       "status": "Answer",
       "group": "Words & orders",
       "round": 3,
-      "number": 184,
-      "recent": true
+      "number": 184
     },
     {
       "id": "2612.24754",
@@ -3527,8 +3529,7 @@
       "status": "Answer",
       "group": "Words & orders",
       "round": 3,
-      "number": 202,
-      "recent": true
+      "number": 202
     },
     {
       "id": "2612.31246",

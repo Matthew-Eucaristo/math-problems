@@ -1,5 +1,33 @@
 [
   {
+    "id": "2612.35806",
+    "title": "Long non-transitive cycles of dice",
+    "authors": [
+      "Vadim Genkin"
+    ],
+    "date": "2026-12-15",
+    "paperVersion": 1,
+    "slug": "dice-density",
+    "name": "One cycle through almost all dice, with nearly every shorter length",
+    "revision": "63483b6a4a87896635cde771e159300a03fc4e9d",
+    "files": [
+      "Masks.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "version": "4.37.1",
+    "question": "Does a longest directed dice cycle cover a positive fraction of all dice for all large n, or even a fraction tending to one? Does the largest union of disjoint directed cycles in Gₙ cover a fraction tending to one of the n-sided dice? Is the circumference of Gₙ equal to the maximum number of dice covered by vertex-disjoint cycles for every n≥7? Does Gₙ contain directed cycles of every length from 3 through its circumference for each n≥7?",
+    "section": "Problems 11.1 and 11.4, Conjectures 11.2 and 11.3",
+    "answer": "The proposed longest-cycle fraction tends to one. For every fixed A > 0 the missing fraction is o(n⁻ᴬ). The maximum packing also covers a fraction tending to one. The ratio c(n)/ν(Gₙ) approaches one faster than any inverse power. Exact equality for every n ≥ 7 remains open here. For each fixed A > 0, all lengths from 3 through ⌊(1−n⁻ᴬ)N⌋ occur for large n, where N counts all dice. The last lengths up to c(n) remain unresolved.",
+    "kind": "Proof",
+    "check": "Proposed density proof with partial results on exact equality and cycle lengths. Python checks every arc on cycles of lengths 2,106 and 103. Lean checks seven local lemmas. The asymptotic proof is written, pending independent review.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.35806"
+    ]
+  },
+  {
     "id": "2612.35538",
     "title": "Probabilistic metric dimension of graphs",
     "authors": [
@@ -1262,6 +1290,9 @@
     "collection": "round3",
     "sources": [
       "2612.35806"
+    ],
+    "followup": [
+      "dice-density"
     ]
   },
   {

@@ -101,13 +101,20 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 #thetaBoard svg{width:100%;display:block}
 #thetaBoard button{position:absolute;transform:translate(-50%,-50%);width:clamp(23px,7.5vw,40px);aspect-ratio:1;border-radius:50%;padding:0;font:600 clamp(12px,3.6vw,16px) var(--mono)}
 #thetaBoard button[aria-pressed=true]{background:var(--green);border-color:var(--green)}
+#diceGrid{display:table;width:100%;max-width:448px;border-spacing:4px;border-collapse:separate;font:600 14px/1.4 system-ui}
+#diceGrid th,#diceGrid td{text-align:center;padding:7px 2px;border:0;border-radius:5px;width:25%}
+#diceGrid th{background:none}
+#diceGrid td{background:white}
+#diceGrid .scoreWin,#diceSwap b{background:var(--green);color:white}
+#diceSwap{font:600 17px/1.9 var(--mono);letter-spacing:.04em}
+#diceSwap b{border-radius:3px;padding:1px 0}
 </style>
 <nav><a href="#index">● &nbsp;Proof Index</a><span>Matthew Eucaristo &nbsp;/&nbsp; 26 Dec 2026</span><a href="#archive">Earlier notes ↓</a></nav>
 <main><div id="index">
 <header><div><div class="label">RESEARCH NOTES &nbsp; / &nbsp; DECEMBER 2026</div>
 <h1>557 entries<span style="color:var(--orange)">.</span></h1>
-<p>201 questions from 82 recent papers, 14 more from earlier work, OEIS and Left to Solve, and 342 empirical series identities evaluated with one shared proof. Browse 101 notes, including earlier work.</p>
-<p>Read every note and save its code offline. <a href="#hofstadter-gaussian-rate">Compare Gaussian profiles</a> or <a href="#baxter-face-bijection">color an arc</a>. <a href="#mixed-cycle-obstructions">Test three paths</a>. <a href="#shortest-palindrome-witness">Split a binary word</a> or <a href="#cycle-reflection">reflect a cycle</a>. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
+<p>201 questions from 82 recent papers, 14 more from earlier work, OEIS and Left to Solve, and 342 empirical series identities evaluated with one shared proof. Browse 102 notes, including earlier work.</p>
+<p>Read every note and save its code offline. <a href="#dice-density">Join two dice cycles</a>. <a href="#hofstadter-gaussian-rate">Compare Gaussian profiles</a> or <a href="#baxter-face-bijection">color an arc</a>. <a href="#mixed-cycle-obstructions">Test three paths</a>. <a href="#shortest-palindrome-witness">Split a binary word</a> or <a href="#cycle-reflection">reflect a cycle</a>. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
 <figure><div class="label">FIG. 01 &nbsp; / &nbsp; GEOMETRY</div><h3>How many points keep six parts frozen?</h3>
 <p>Each part is a group of points. In a frozen partition every transfer would make two convex hulls intersect. Compare the sizes of two constructions.</p>
 <label for="dimension">Dimension <output id="dim">5</output></label>
@@ -116,30 +123,37 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <div class="legend">Shared directions <strong id="new"></strong></div><div class="bar"><span id="short"></span></div>
 <p><a href="#thin-lift">See the construction and proof →</a></p></figure></header>
 <div class="band"><b>Identity</b> labels one exact substitution into a common theorem. The original conjectures are Simon Plouffe’s. OEIS data and adapted formulas © OEIS Foundation, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <b>Answer</b> covers the stated question under its assumptions. <b>Partial</b> covers a subcase, bound or restriction. <b>Open</b> gives a starting test or approach. Several questions can share a note. Formal checks apply only to the named Lean statements. These AI-assisted drafts carry no claim of priority, peer review or acceptance by Left to Solve.</div>
-<div class="actions"><input id="search" type="search" aria-label="Search the questions" placeholder="Search a question, source, author or ID…"><select id="round" aria-label="Research round"><option value="">All rounds</option><option value="recent">Latest results · 3</option><option value="3">Second collection · 446</option><option value="2">First 100</option></select><select id="subject" aria-label="Filter by subject"><option value="">All subjects</option><option>Dedekind eta</option><option>Euler products</option><option>Games &amp; strategies</option><option>Geometry &amp; numbers</option><option>Graphs</option><option>Jacobi theta</option><option>Lattice points</option><option>Lattice walks</option><option>Lattices</option><option>Left to Solve</option><option>OEIS</option><option>Permutations</option><option>Ramanujan theta</option><option>Triangular numbers</option><option>Words &amp; orders</option></select></div>
-<div class="filters"><button data-filter="" aria-pressed="true">All 557</button><button data-filter="Answer">Answers 91</button><button data-filter="Partial">Partial 40</button><button data-filter="Open">Open 84</button><button data-filter="Identity">Identities 342</button><span id="matches" aria-live="polite" class="compact"></span></div>
+<div class="actions"><input id="search" type="search" aria-label="Search the questions" placeholder="Search a question, source, author or ID…"><select id="round" aria-label="Research round"><option value="">All rounds</option><option value="recent">Latest results · 4</option><option value="3">Second collection · 446</option><option value="2">First 100</option></select><select id="subject" aria-label="Filter by subject"><option value="">All subjects</option><option>Dedekind eta</option><option>Euler products</option><option>Games &amp; strategies</option><option>Geometry &amp; numbers</option><option>Graphs</option><option>Jacobi theta</option><option>Lattice points</option><option>Lattice walks</option><option>Lattices</option><option>Left to Solve</option><option>OEIS</option><option>Permutations</option><option>Ramanujan theta</option><option>Triangular numbers</option><option>Words &amp; orders</option></select></div>
+<div class="filters"><button data-filter="" aria-pressed="true">All 557</button><button data-filter="Answer">Answers 93</button><button data-filter="Partial">Partial 41</button><button data-filter="Open">Open 81</button><button data-filter="Identity">Identities 342</button><span id="matches" aria-live="polite" class="compact"></span></div>
 <p id="empty" hidden>No matches. <button id="reset">Reset filters</button></p>
-<div id="cards"><section class="card" id="q184" data-round="3" data-recent="1" data-group="Words &amp; orders" data-status="Answer">
-<div class="label"><a href="#q184">Q184</a><b class="Answer">Answer</b>Words &amp; orders</div>
-<h3>Can the Gaussian profile convergence for the modified single-edit family be given an explicit exponent?</h3>
-<p>The uniform profile error is O(log²(k+2)/k) for each fixed seed, with k measured in half-steps. This gives exponent 3/4, including the signed joins and both parities.</p>
-<details><summary>Approach and source</summary><p>Start a sine comparison when the grid first resolves the distance to the nearer tip. Use the same widened Gaussian with two different vertical shifts.</p>
-<p>General Initial Words and Positive Perturbations of Hofstadter Recursions: Gaussian Profiles and Exact Tail Stability<br>Marco Mantovanelli · 2026-12-03</p></details>
-<footer><a class="cta" href="#hofstadter-gaussian-rate">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.25513v1#page=40" target="_blank" rel="noopener noreferrer">2612.25513v1 · p. 40 ↗</a><span>§10, Gaussian convergence rate</span></footer></section>
-<section class="card" id="q202" data-round="3" data-recent="1" data-group="Words &amp; orders" data-status="Answer">
-<div class="label"><a href="#q202">Q202</a><b class="Answer">Answer</b>Words &amp; orders</div>
-<h3>Is there a direct bijection from nonempty faces of the Baxter-tableau cubical complex Xₙ to two-colored noncrossing partitions on n+1 vertices?</h3>
-<p>A recursive bijection preserves each free position. Fixing a free direction i adds the red or blue arc from i to i+1 while leaving all other arcs unchanged.</p>
-<details><summary>Approach and source</summary><p>Encode the gaps by cutting a ballot word into slots. Two symmetries reduce the conversion to smaller words. Finite cancellation keeps all cube coordinates in place.</p>
-<p>2-Colored Noncrossing Set Partitions and 1234-Avoiding Permutations<br>Seongjune Han, Anna Pun, Catherine Yan, Chenchen Zhao · 2026-12-08</p></details>
-<footer><a class="cta" href="#baxter-face-bijection">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.13315v1#page=25" target="_blank" rel="noopener noreferrer">2612.13315v1 · p. 25 ↗</a><span>§6.4, faces of the Baxter complex</span></footer></section>
-<section class="card" id="q72" data-round="2" data-recent="1" data-group="Graphs" data-status="Partial">
-<div class="label"><a href="#q72">Q072</a><b class="Partial">Partial</b>Graphs</div>
-<h3>Among connected graphs on n ≥ 4 vertices, is the cycle the unique minimizer of the expected number of independent uniform vertex draws with replacement needed to distinguish every vertex and edge from every other by distances to the draws? Distance to an edge is the smaller endpoint distance.</h3>
-<p>The cycle strictly beats every noncycle with at most two independent cycles, every graph with a cut vertex and every union of three or more internally disjoint paths between two poles. General graphs remain open.</p>
-<details><summary>Approach and source</summary><p>At a cut vertex, both components need two hits if there are no leaves. At parallel paths compare the vertex and incident edge codes, using both ends when two shortest arms tie.</p>
-<p>Probabilistic metric dimension of graphs<br>Jesse Geneson, Haojun Lu, Kyle Worley · 2026-12-20</p></details>
-<footer><a class="cta" href="#mixed-cycle-obstructions">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.35538v1#page=29" target="_blank" rel="noopener noreferrer">2612.35538v1 · p. 29 ↗</a><span>Conjecture 8.1</span></footer></section>
+<div id="cards"><section class="card" id="q102" data-round="3" data-recent="1" data-group="Graphs" data-status="Answer">
+<div class="label"><a href="#q102">Q102</a><b class="Answer">Answer</b>Graphs</div>
+<h3>Does a longest directed dice cycle cover a positive fraction of all dice for all large n, or even a fraction tending to one?</h3>
+<p>The proposed longest-cycle fraction tends to one. For every fixed A &gt; 0 the missing fraction is o(n⁻ᴬ).</p>
+<details><summary>Approach and source</summary><p>Rotate blocks of 13 ranks, then use three-way choices to tune the exact win count. Join cycles by exchanging targets.</p>
+<p>Long non-transitive cycles of dice<br>Vadim Genkin · 2026-12-15</p></details>
+<footer><a class="cta" href="#dice-density">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.35806v1#page=18" target="_blank" rel="noopener noreferrer">2612.35806v1 · p. 18 ↗</a><span>Problem 11.1, density and Conjecture 11.3 on p. 19</span></footer></section>
+<section class="card" id="q103" data-round="3" data-recent="1" data-group="Graphs" data-status="Answer">
+<div class="label"><a href="#q103">Q103</a><b class="Answer">Answer</b>Graphs</div>
+<h3>Does the largest union of disjoint directed cycles in Gₙ cover a fraction tending to one of the n-sided dice?</h3>
+<p>The maximum packing also covers a fraction tending to one.</p>
+<details><summary>Approach and source</summary><p>A single directed cycle is an admissible packing. Use the same cycle as for Q102.</p>
+<p>Long non-transitive cycles of dice<br>Vadim Genkin · 2026-12-15</p></details>
+<footer><a class="cta" href="#dice-density">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.35806v1#page=18" target="_blank" rel="noopener noreferrer">2612.35806v1 · p. 18 ↗</a><span>Problem 11.1, packing density</span></footer></section>
+<section class="card" id="q104" data-round="3" data-recent="1" data-group="Graphs" data-status="Partial">
+<div class="label"><a href="#q104">Q104</a><b class="Partial">Partial</b>Graphs</div>
+<h3>Is the circumference of Gₙ equal to the maximum number of dice covered by vertex-disjoint cycles for every n≥7?</h3>
+<p>The ratio c(n)/ν(Gₙ) approaches one faster than any inverse power. Exact equality for every n ≥ 7 remains open here.</p>
+<details><summary>Approach and source</summary><p>Compare both optima with the common upper bound given by the number of dice.</p>
+<p>Long non-transitive cycles of dice<br>Vadim Genkin · 2026-12-15</p></details>
+<footer><a class="cta" href="#dice-density">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.35806v1#page=19" target="_blank" rel="noopener noreferrer">2612.35806v1 · p. 19 ↗</a><span>Conjecture 11.2</span></footer></section>
+<section class="card" id="q105" data-round="3" data-recent="1" data-group="Graphs" data-status="Partial">
+<div class="label"><a href="#q105">Q105</a><b class="Partial">Partial</b>Graphs</div>
+<h3>Does Gₙ contain directed cycles of every length from 3 through its circumference for each n≥7?</h3>
+<p>For each fixed A &gt; 0, all lengths from 3 through ⌊(1−n⁻ᴬ)N⌋ occur for large n, where N counts all dice. The last lengths up to c(n) remain unresolved.</p>
+<details><summary>Approach and source</summary><p>Grow a connected subtree of 13-cycles and attach up to twelve cycles of length 129,999 to fill all residues.</p>
+<p>Long non-transitive cycles of dice<br>Vadim Genkin · 2026-12-15</p></details>
+<footer><a class="cta" href="#dice-density">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.35806v1#page=19" target="_blank" rel="noopener noreferrer">2612.35806v1 · p. 19 ↗</a><span>Problem 11.4</span></footer></section>
 <section class="card" id="q213" data-round="8" data-recent="0" data-group="Left to Solve" data-status="Answer">
 <div class="label"><a href="#q213">Q213</a><b class="Answer">Answer</b>Left to Solve</div>
 <h3>Which recurrence holds for the A000382 program, and does one quarter of the fourth cyclic permutation column give the same answer?</h3>
@@ -224,34 +238,6 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <details><summary>Approach and source</summary><p>The known lower exponent exceeds 1.728 and the vertex count gives 2 as an upper bound.</p>
 <p>Long non-transitive cycles of dice<br>Vadim Genkin · 2026-12-15</p></details>
 <footer><a class="cta" href="#dice-cycle-exponent">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.35806v1#page=18" target="_blank" rel="noopener noreferrer">2612.35806v1 · p. 18 ↗</a><span>Problem 11.1, first question</span></footer></section>
-<section class="card" id="q102" data-round="3" data-recent="0" data-group="Graphs" data-status="Open">
-<div class="label"><a href="#q102">Q102</a><b class="Open">Open</b>Graphs</div>
-<h3>Does a longest directed dice cycle cover a positive fraction of all dice for all large n, or even a fraction tending to one?</h3>
-<p>Track the number of base dice per block. The helper construction loses a subexponential factor and does not establish positive density.</p>
-<details><summary>Approach and source</summary><p>A sharp exponential growth rate allows substantial losses in the fraction covered.</p>
-<p>Long non-transitive cycles of dice<br>Vadim Genkin · 2026-12-15</p></details>
-<footer><a href="https://arxiv.org/pdf/2612.35806v1#page=18" target="_blank" rel="noopener noreferrer">2612.35806v1 · p. 18 ↗</a><span>Problem 11.1, density and Conjecture 11.3 on p. 19</span></footer></section>
-<section class="card" id="q103" data-round="3" data-recent="0" data-group="Graphs" data-status="Open">
-<div class="label"><a href="#q103">Q103</a><b class="Open">Open</b>Graphs</div>
-<h3>Does the largest union of disjoint directed cycles in Gₙ cover a fraction tending to one of the n-sided dice?</h3>
-<p>Look for a partial permutation with few missing vertices using the exact win counts. An assignment dual can certify an upper bound.</p>
-<details><summary>Approach and source</summary><p>Packing permits several cycles and admits an assignment formulation.</p>
-<p>Long non-transitive cycles of dice<br>Vadim Genkin · 2026-12-15</p></details>
-<footer><a href="https://arxiv.org/pdf/2612.35806v1#page=18" target="_blank" rel="noopener noreferrer">2612.35806v1 · p. 18 ↗</a><span>Problem 11.1, packing density</span></footer></section>
-<section class="card" id="q104" data-round="3" data-recent="0" data-group="Graphs" data-status="Open">
-<div class="label"><a href="#q104">Q104</a><b class="Open">Open</b>Graphs</div>
-<h3>Is the circumference of Gₙ equal to the maximum number of dice covered by vertex-disjoint cycles for every n≥7?</h3>
-<p>Try switching two arcs of an optimal assignment to merge cycles while retaining the prescribed win counts. Failure for one assignment cannot disprove the conjecture.</p>
-<details><summary>Approach and source</summary><p>An optimal cycle assignment may separate into many components.</p>
-<p>Long non-transitive cycles of dice<br>Vadim Genkin · 2026-12-15</p></details>
-<footer><a href="https://arxiv.org/pdf/2612.35806v1#page=19" target="_blank" rel="noopener noreferrer">2612.35806v1 · p. 19 ↗</a><span>Conjecture 11.2</span></footer></section>
-<section class="card" id="q105" data-round="3" data-recent="0" data-group="Graphs" data-status="Partial">
-<div class="label"><a href="#q105">Q105</a><b class="Partial">Partial</b>Graphs</div>
-<h3>Does Gₙ contain directed cycles of every length from 3 through its circumference for each n≥7?</h3>
-<p>The construction proves an initial interval reaching 4^(n−O(n^(2/3) log n)) for large n. It leaves the lengths near the actual maximum unresolved.</p>
-<details><summary>Approach and source</summary><p>The previous consecutive range is linear in n.</p>
-<p>Long non-transitive cycles of dice<br>Vadim Genkin · 2026-12-15</p></details>
-<footer><a class="cta" href="#dice-cycle-exponent">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.35806v1#page=19" target="_blank" rel="noopener noreferrer">2612.35806v1 · p. 19 ↗</a><span>Problem 11.4</span></footer></section>
 <section class="card" id="q106" data-round="3" data-recent="0" data-group="Graphs" data-status="Partial">
 <div class="label"><a href="#q106">Q106</a><b class="Partial">Partial</b>Graphs</div>
 <h3>What is the least minimum degree forcing a k-block for each k≥4?</h3>
@@ -784,6 +770,13 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <details><summary>Approach and source</summary><p>A component with an edge would permit a coordinated change of prefix values without changing the generated tail.</p>
 <p>General Initial Words and Positive Perturbations of Hofstadter Recursions: Gaussian Profiles and Exact Tail Stability<br>Marco Mantovanelli · 2026-12-03</p></details>
 <footer><a class="cta" href="#hofstadter-stability-components">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.25513v1#page=40" target="_blank" rel="noopener noreferrer">2612.25513v1 · p. 40 ↗</a><span>§10, finite graph criterion</span></footer></section>
+<section class="card" id="q184" data-round="3" data-recent="0" data-group="Words &amp; orders" data-status="Answer">
+<div class="label"><a href="#q184">Q184</a><b class="Answer">Answer</b>Words &amp; orders</div>
+<h3>Can the Gaussian profile convergence for the modified single-edit family be given an explicit exponent?</h3>
+<p>The uniform profile error is O(log²(k+2)/k) for each fixed seed, with k measured in half-steps. This gives exponent 3/4, including the signed joins and both parities.</p>
+<details><summary>Approach and source</summary><p>Start a sine comparison when the grid first resolves the distance to the nearer tip. Use the same widened Gaussian with two different vertical shifts.</p>
+<p>General Initial Words and Positive Perturbations of Hofstadter Recursions: Gaussian Profiles and Exact Tail Stability<br>Marco Mantovanelli · 2026-12-03</p></details>
+<footer><a class="cta" href="#hofstadter-gaussian-rate">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.25513v1#page=40" target="_blank" rel="noopener noreferrer">2612.25513v1 · p. 40 ↗</a><span>§10, Gaussian convergence rate</span></footer></section>
 <section class="card" id="q185" data-round="3" data-recent="0" data-group="Words &amp; orders" data-status="Open">
 <div class="label"><a href="#q185">Q185</a><b class="Open">Open</b>Words &amp; orders</div>
 <h3>Does log Rₖ(n) divided by n^(2/3) converge for the number of rich words over each fixed alphabet of size k ≥ 2?</h3>
@@ -903,6 +896,13 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <details><summary>Approach and source</summary><p>The explicit eigenfunction establishes the upper bound and the decomposition in the appendix reduces the missing inequality to a quotient operator.</p>
 <p>Mixing Time of a Random Transpositions Chain on Dyck Paths<br>Gabriel Najmias, Prasad Tetali · 2026-12-08</p></details>
 <footer><a href="https://arxiv.org/pdf/2612.13484v1#page=16" target="_blank" rel="noopener noreferrer">2612.13484v1 · p. 16 ↗</a><span>§6(2), exact spectral gap</span></footer></section>
+<section class="card" id="q202" data-round="3" data-recent="0" data-group="Words &amp; orders" data-status="Answer">
+<div class="label"><a href="#q202">Q202</a><b class="Answer">Answer</b>Words &amp; orders</div>
+<h3>Is there a direct bijection from nonempty faces of the Baxter-tableau cubical complex Xₙ to two-colored noncrossing partitions on n+1 vertices?</h3>
+<p>A recursive bijection preserves each free position. Fixing a free direction i adds the red or blue arc from i to i+1 while leaving all other arcs unchanged.</p>
+<details><summary>Approach and source</summary><p>Encode the gaps by cutting a ballot word into slots. Two symmetries reduce the conversion to smaller words. Finite cancellation keeps all cube coordinates in place.</p>
+<p>2-Colored Noncrossing Set Partitions and 1234-Avoiding Permutations<br>Seongjune Han, Anna Pun, Catherine Yan, Chenchen Zhao · 2026-12-08</p></details>
+<footer><a class="cta" href="#baxter-face-bijection">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.13315v1#page=25" target="_blank" rel="noopener noreferrer">2612.13315v1 · p. 25 ↗</a><span>§6.4, faces of the Baxter complex</span></footer></section>
 <section class="card" id="q203" data-round="3" data-recent="0" data-group="Words &amp; orders" data-status="Open">
 <div class="label"><a href="#q203">Q203</a><b class="Open">Open</b>Words &amp; orders</div>
 <h3>Can the definitions of ballot tableaux, semistandardness and coswitching be extended coherently to all d-complete posets?</h3>
@@ -1428,6 +1428,13 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <details><summary>Approach and source</summary><p>Separate simultaneous steps that can be split into two safe moves from those that cannot.</p>
 <p>Mobile spans of graphs<br>Andrej Taranenko · 2026-12-20</p></details>
 <footer><a class="cta" href="#mobile-spans">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.33132v1#page=21" target="_blank" rel="noopener noreferrer">2612.33132v1 · p. 21 ↗</a><span>Problem 7.3</span></footer></section>
+<section class="card" id="q72" data-round="2" data-recent="0" data-group="Graphs" data-status="Partial">
+<div class="label"><a href="#q72">Q072</a><b class="Partial">Partial</b>Graphs</div>
+<h3>Among connected graphs on n ≥ 4 vertices, is the cycle the unique minimizer of the expected number of independent uniform vertex draws with replacement needed to distinguish every vertex and edge from every other by distances to the draws? Distance to an edge is the smaller endpoint distance.</h3>
+<p>The cycle strictly beats every noncycle with at most two independent cycles, every graph with a cut vertex and every union of three or more internally disjoint paths between two poles. General graphs remain open.</p>
+<details><summary>Approach and source</summary><p>At a cut vertex, both components need two hits if there are no leaves. At parallel paths compare the vertex and incident edge codes, using both ends when two shortest arms tie.</p>
+<p>Probabilistic metric dimension of graphs<br>Jesse Geneson, Haojun Lu, Kyle Worley · 2026-12-20</p></details>
+<footer><a class="cta" href="#mixed-cycle-obstructions">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.35538v1#page=29" target="_blank" rel="noopener noreferrer">2612.35538v1 · p. 29 ↗</a><span>Conjecture 8.1</span></footer></section>
 <section class="card" id="q73" data-round="2" data-recent="0" data-group="Graphs" data-status="Answer">
 <div class="label"><a href="#q73">Q073</a><b class="Answer">Answer</b>Graphs</div>
 <h3>On the rectangular grid P_a □ P_b, find closed forms for the expected number of independent uniform vertex draws with replacement until the distance vectors distinguish all vertices, all edges, or all vertices and edges together. Edge distance is minimum endpoint distance.</h3>
@@ -7916,6 +7923,785 @@ if __name__ == &quot;__main__&quot;:
 <a class="archive" href="#rajchgot-denominator"><span>2612.29788</span>A denominator for every pair of Rajchgot defects →</a>
 <a class="archive" href="#partition-offsets"><span>2612.35794</span>When the partition graphs stabilize →</a></div>
 </div>
+<article id="dice-density" hidden>
+<a class="back" href="#index">← Question index</a>
+<div class="label">2612.35806v1 · Problems 11.1 and 11.4, Conjectures 11.2 and 11.3 <a href="#q102">Q102</a> <a href="#q103">Q103</a> <a href="#q104">Q104</a> <a href="#q105">Q105</a></div>
+<h1>One cycle through almost all dice, with nearly every shorter length</h1>
+<aside><b>Verification scope</b><br>Proposed density proof with partial results on exact equality and cycle lengths. Python checks every arc on cycles of lengths 2,106 and 103. Lean checks seven local lemmas. The asymptotic proof is written, pending independent review. <a href="#dice-density-files">Source files ↓</a></aside>
+<p><a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.35806v1#page=18">Vadim Genkin, Long non-transitive cycles of dice, Problem 11.1</a> asks for the density of a longest cycle and of an optimal cycle packing. The proposed answer to both is <strong>one in the limit</strong>. This proves <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.35806v1#page=19">Conjecture 11.3</a> if the argument below is correct.</p>
+<p>Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mn>2</mn><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mi>n</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">N=\binom{2n-1}{n}</annotation></semantics></math>. We prove the following stronger statement. For every fixed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A&gt;0</annotation></semantics></math>, for all sufficiently large <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>, <strong>every integer length from 3 through <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>n</mi><mrow><mi>−</mi><mi>A</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mi>N</mi><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor(1-n^{-A})N\rfloor</annotation></semantics></math> occurs</strong>. The possible gap at the top still matters for Problem 11.4. We do not prove exact equality of the two optima in Conjecture 11.2.</p>
+<h2 id="dice-density-what-has-to-be-exact">What has to be exact</h2>
+<p>A vertex is a vector of multiplicities on ranks <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">1,\ldots,n</annotation></semantics></math> summing to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>. Count ordered wins by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mo>∑</mo><mrow><mi>i</mi><mo>&gt;</mo><mi>j</mi></mrow></msub><msub><mi>x</mi><mi>i</mi></msub><msub><mi>y</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">w(x,y)=\sum_{i&gt;j}x_i y_j</annotation></semantics></math>. The directed edge test is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>W</mi><mo>=</mo><mo stretchy="false" form="prefix">⌊</mo><msup><mi>n</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo><mo>+</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+w(x,y)=W=\lfloor n^2/2\rfloor+1.
+</annotation></semantics></math></p>
+<p>Ties give no wins. We want many short cycles whose edges pass this equality, then we want to join the cycles <strong>without changing either winning count</strong>.</p>
+<p>The construction has three steps.</p>
+<ol type="1">
+<li>Rotate counts down by one place in many blocks of 13 consecutive ranks. Each block returns after 13 steps. On average the rotation earns a small surplus. Fixed ranks create a deficit.</li>
+<li>Correct the remaining discrepancy one win at a time with independent three-way choices. This partitions most vertices into cycles of length 13.</li>
+<li>Exchange the heads of two edges to join cycles. The three-way choices let us make both new edges exact. A few longer cycles supply the missing length residues.</li>
+</ol>
+<p>The limit argument uses very large <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>. The finite example in <code>verify.py</code> instead engineers the needed counts.</p>
+<h2 id="dice-density-1-the-score-ledger">1. The score ledger</h2>
+<p>Partition the ranks into consecutive blocks. When the two dice have equal mass <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>M</mi><mi>b</mi></msub><annotation encoding="application/x-tex">M_b</annotation></semantics></math> in each block <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>, the number of wins across different blocks is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo>−</mo><msub><mo>∑</mo><mi>b</mi></msub><msubsup><mi>M</mi><mi>b</mi><mn>2</mn></msubsup><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(n^2-\sum_b M_b^2)/2</annotation></semantics></math>. Thus their <strong>deficit</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn><mo>−</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">n^2/2-w</annotation></semantics></math> is the sum of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>M</mi><mi>b</mi><mn>2</mn></msubsup><mi>/</mi><mn>2</mn><mo>−</mo><msub><mi>w</mi><mi>b</mi></msub></mrow><annotation encoding="application/x-tex">M_b^2/2-w_b</annotation></semantics></math> over blocks. For a fixed block compared with itself this is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><msubsup><mi>x</mi><mi>i</mi><mn>2</mn></msubsup><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\sum_i x_i^2/2</annotation></semantics></math>.</p>
+<p>In a rotating block let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> move the count at rank 1 to rank 13 and every other count down one. To estimate the typical deficit start with independent counts of law <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Pr</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>=</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mn>2</mn><mrow><mi>−</mi><mn>1</mn><mo>−</mo><mi>j</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\Pr(X=j)=2^{-1-j}</annotation></semantics></math> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">j\ge0</annotation></semantics></math>. The mean, second moment and variance are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">1,3,2</annotation></semantics></math>. A block of length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>13</mn></mrow><annotation encoding="application/x-tex">L=13</annotation></semantics></math> has</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><msup><mi>M</mi><mn>2</mn></msup><mo>=</mo><msup><mi>L</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>L</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>𝔼</mi><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>R</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>L</mi><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathbb E M^2=L^2+2L,\qquad
+\mathbb E w(x,Rx)=\binom L2+2(L-1).
+</annotation></semantics></math></p>
+<p>Indeed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">L-1</annotation></semantics></math> terms are squares and all other products have expectation one. The expected deficit is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>−</mo><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo>=</mo><mi>−</mi><mn>9</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(4-L)/2=-9/2</annotation></semantics></math>. This holds at every phase. For a shift by two, only <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">L-2</annotation></semantics></math> squares occur and the expected deficit increases by 2.</p>
+<p>In a fixed block of six, group consecutive ranks into three pairs. Mark this block if there is one face in each pair and exactly one of the three faces is on the upper rank of its pair. Use that pair's index as a letter in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝔽</mi><mn>3</mn></msub><annotation encoding="application/x-tex">\mathbb F_3</annotation></semantics></math>. The three patterns are</p>
+<table>
+<thead>
+<tr class="header">
+<th>Letter</th>
+<th>Local faces</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>2, 3, 5</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>1, 4, 5</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>1, 3, 6</td>
+</tr>
+</tbody>
+</table>
+<p>Two such patterns give three wins across different pairs. Unequal letters earn precisely one additional win. The mark probability is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>3</mn><mi>/</mi><mn>512</mn></mrow><annotation encoding="application/x-tex">p=3/512</annotation></semantics></math>. Changing letters preserves the marks, the block masses and the self-deficit.</p>
+<p>Take <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mo stretchy="false" form="prefix">⌈</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo stretchy="false" form="postfix">⌉</mo></mrow><annotation encoding="application/x-tex">h=\lceil(\log n)^2\rceil</annotation></semantics></math>. Leave the first <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> ranks fixed as a guard block and rank <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">h+1</annotation></semantics></math> fixed separately. Use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mo stretchy="false" form="prefix">⌊</mo><mi>ρ</mi><mi>n</mi><mi>/</mi><mn>13</mn><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">B=\lfloor\rho n/13\rfloor</annotation></semantics></math> rotating blocks next, then as many fixed sixes as fit and at most five fixed singletons. Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>ρ</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;\rho&lt;1</annotation></semantics></math> solves</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mfrac><mn>9</mn><mn>26</mn></mfrac><mi>ρ</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>−</mo><mfrac><mi>p</mi><mn>12</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ρ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+-\frac9{26}\rho+\left(\frac32-\frac p{12}\right)(1-\rho)=0.
+</annotation></semantics></math></p>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> count marked sixes and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ρ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>6</mn><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mu=p(1-\rho)/6&gt;0</annotation></semantics></math>. Erase the letters, retaining the mark locations, to obtain a <strong>base</strong>. Rotate its rotating blocks simultaneously, keeping the other blocks fixed. For phase <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> modulo 13 define <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>t</mi></msub><mo>=</mo><mi>W</mi><mo>−</mo><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>x</mi><mi>t</mi></msub><mo>,</mo><msub><mi>x</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r_t=W-w(x_t,x_{t+1})</annotation></semantics></math> using identical letters on both sides. This is well defined and integral. Namely <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mi>t</mi></msub><annotation encoding="application/x-tex">r_t</annotation></semantics></math> is the sum of the block deficits plus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>−</mo><msup><mi>n</mi><mn>2</mn></msup><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">W-n^2/2</annotation></semantics></math>, which is 1 or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>. Thus</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mi>m</mi><mo>=</mo><mi>μ</mi><mi>n</mi><mo>+</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>r</mi><mi>t</mi></msub><mo>−</mo><mi>m</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathbb E m=\mu n+O(h),\qquad
+\mathbb E (r_t-m/2)=O(h).
+</annotation></semantics></math></p>
+<p>Here and below, before conditioning on the total mass, these estimates refer to the <strong>additive</strong> formulas just given, with the same fixed parity offset. We do not substitute a random total into <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>.</p>
+<h2 id="dice-density-2-which-bases-suffice">2. Which bases suffice?</h2>
+<p>Call a base good when its guard has positive mass, each count is at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>h</mi></mrow><annotation encoding="application/x-tex">2h</annotation></semantics></math>, some rotating block is nonconstant, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≥</mo><mi>μ</mi><mi>n</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">m\ge\mu n/2</annotation></semantics></math>, and</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.49</mn><mi>m</mi><mo>≤</mo><msub><mi>r</mi><mi>t</mi></msub><mo>≤</mo><mn>0.51</mn><mi>m</mi><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>≤</mo><mi>t</mi><mo>&lt;</mo><mn>13</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+0.49m\le r_t\le 0.51m\quad(0\le t&lt;13).
+</annotation></semantics></math></p>
+<p>Goodness is invariant under rotation and changing letters. Every good base orbit has size 13 since 13 is prime. A <strong>fiber</strong> comprises this orbit with all <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>3</mn><mi>m</mi></msup><annotation encoding="application/x-tex">3^m</annotation></semantics></math> letter words at each phase.</p>
+<p>We need almost all vertices in <strong>one connected family</strong> of good fibers. Adjacency of fibers here only means that some representatives differ by moving one face to an adjacent rank. The actual directed edges will be constructed later.</p>
+<p>Call a die typical if its guard is nonempty, its maximum count is at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>, at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">B/2</annotation></semantics></math> rotating blocks are nonconstant and</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>m</mi><mo>−</mo><mi>μ</mi><mi>n</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><msup><mi>n</mi><mrow><mn>4</mn><mi>/</mi><mn>5</mn></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>r</mi><mi>t</mi></msub><mo>−</mo><mi>m</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><msup><mi>n</mi><mrow><mn>4</mn><mi>/</mi><mn>5</mn></mrow></msup><mspace width="1.0em"></mspace><mrow><mtext mathvariant="normal">for every </mtext><mspace width="0.333em"></mspace></mrow><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+|m-\mu n|\le n^{4/5},\qquad |r_t-m/2|\le n^{4/5}\quad\text{for every }t.
+</annotation></semantics></math></p>
+<p>Under the independent model all failures together have probability smaller than any fixed inverse power for large <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>. Here are details. An empty guard costs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>−</mi><mi>h</mi></mrow></msup><annotation encoding="application/x-tex">2^{-h}</annotation></semantics></math> and any excessive count costs at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><msup><mn>2</mn><mrow><mi>−</mi><mi>h</mi></mrow></msup></mrow><annotation encoding="application/x-tex">n2^{-h}</annotation></semantics></math>. For the remaining estimates cap each count at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> first. Split the fixed guard into singleton terms for these sums. Each independent block now contributes at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>h</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(h^2)</annotation></semantics></math> in absolute value to each sum. The change in expectations is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><msup><mn>2</mn><mrow><mi>−</mi><mi>h</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n(h+1)^2 2^{-h})</annotation></semantics></math> by the geometric tail and the fixed sizes of all nonsingleton terms after the split. The chance that a rotating block is constant is at most the chance its first two counts agree, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">1/3</annotation></semantics></math> before capping. Hoeffding's inequality now gives the claim, with exponent at least a constant times <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mrow><mn>3</mn><mi>/</mi><mn>5</mn></mrow></msup><mi>/</mi><msup><mi>h</mi><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">n^{3/5}/h^4</annotation></semantics></math> for the displayed deviations.</p>
+<p>Conditioning on total <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> gives the uniform distribution on dice, since each vector has probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>4</mn><mrow><mi>−</mi><mi>n</mi></mrow></msup><annotation encoding="application/x-tex">4^{-n}</annotation></semantics></math> before conditioning. By Stirling the event costs only a factor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mi>n</mi></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(\sqrt n)</annotation></semantics></math>. Thus typical dice have proportion <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mrow><mi>−</mi><mi>A</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">1-o(n^{-A})</annotation></semantics></math> for every fixed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>.</p>
+<h3 id="dice-density-connecting-two-typical-dice">Connecting two typical dice</h3>
+<p>Order the whole blocks at random. Replace the blocks of the first die by those of the second in this order. Temporarily ignore the total. We can choose the order so at <strong>every</strong> prefix the mass, mark count, nonconstant count and all 13 additive discrepancies differ from their linear interpolations by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mrow><mn>4</mn><mi>/</mi><mn>5</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n^{4/5})</annotation></semantics></math>.</p>
+<p>Indeed for each statistic the differences are a list of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math> numbers bounded by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>h</mi><mn>3</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(h^3)</annotation></semantics></math>, allowing the whole guard as one block. A random prefix of length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> samples without replacement. The martingale of conditional expectations of the prefix sum, revealing one sample at a time, has increments at most twice this bound. Changing the revealed value can be coupled by swapping two entries of the remaining permutation. Azuma's inequality and a union bound over prefixes and statistics give the desired order.</p>
+<p>Repair the mass at each prefix. Add one face at each of the first required number of ranks outside the guard if mass is short. If mass is excessive, remove the required number of individual faces from outside the guard in rank order. There are enough such faces and ranks. This costs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mrow><mn>4</mn><mi>/</mi><mn>5</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n^{4/5})</annotation></semantics></math> individual edits, leaves the guard nonempty and keeps the maximum at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">h+1</annotation></semantics></math>. Each edit changes the statistics by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>h</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(h^2)</annotation></semantics></math> at most. Hence the errors remain <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">o(n)</annotation></semantics></math>.</p>
+<p>Two consecutive repaired prefixes differ in only <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>h</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(h^2)</annotation></semantics></math> faces. The replaced block has at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>h</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(h^2)</annotation></semantics></math> faces on either side, and the amount of repair changes by at most that much. For removals, inserting or deleting one item in an ordered list changes the multiset of its first <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> items by at most one replacement. If the repair changes sign both repairs are small.</p>
+<p>Pair surplus faces to missing faces and transport them one at a time in unit rank steps. First do moves internal to the guard, then incoming moves before outgoing ones, keeping the guard nonempty. The other moves stay outside. Each coordinate stays between its endpoint bounds apart from at most one passing face. At all times only <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>h</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(h^2)</annotation></semantics></math> faces differ from the repaired prefix, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">o(n)</annotation></semantics></math> effect on the recorded statistics. Therefore the path stays good for all sufficiently large <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>. Projecting to fibers and ignoring repetitions proves the connectivity assertion.</p>
+<h2 id="dice-density-3-building-and-joining-the-13-cycles-in-a-fiber">3. Building and joining the 13-cycles in a fiber</h2>
+<p>Choose phase zero separately in each good fiber. Use a mask <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>t</mi></msub><mo>∈</mo><msubsup><mi>𝔽</mi><mn>3</mn><mi>m</mi></msubsup></mrow><annotation encoding="application/x-tex">a_t\in\mathbb F_3^m</annotation></semantics></math> to advance a word <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>+</mo><msub><mi>a</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">u+a_t</annotation></semantics></math> at the next phase. We want weight <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>r</mi><mi>t</mi></msub><annotation encoding="application/x-tex">r_t</annotation></semantics></math> (the number of nonzero entries) in row <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> and column sums zero in the field. The first condition gives the required win count by the letter rule. The second closes the cycles after 13 steps. These edges partition the fiber into <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>3</mn><mi>m</mi></msup><annotation encoding="application/x-tex">3^m</annotation></semantics></math> directed 13-cycles, indexed by the phase-zero word.</p>
+<p>We designate six phases for joining cycles within a fiber and seven for joining different fibers. The designation can be any fixed split. We will also use the following properties.</p>
+<ul>
+<li>Each column is zero in at least two of the six internal phases.</li>
+<li>Every pair of internal phases has at least two columns with entry <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math> in both.</li>
+<li>In increasing rank order of marks, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mo stretchy="false" form="prefix">⌊</mo><mi>m</mi><mi>/</mi><mn>100</mn><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">d=\lfloor m/100\rfloor</annotation></semantics></math>. In all seven external phases the first <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> columns have entry <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math> and the next <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> have entry zero.</li>
+</ul>
+<p>To obtain these properties put <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math> in the first <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> columns in all seven external rows and in exactly two internal rows per column, cycling through the 15 pairs. Nine ones sum to zero. Leave the next <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> columns all zero.</p>
+<p>Allocate the remaining required weights separately for the two groups of rows. In each group run a pointer cyclically over the remaining <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mn>2</mn><mi>d</mi></mrow><annotation encoding="application/x-tex">m-2d</annotation></semantics></math> columns. In each row take the required number of successive places, continuing the pointer where the preceding row stopped. Each row needs between <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.48</mn><mi>m</mi></mrow><annotation encoding="application/x-tex">0.48m</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.51</mn><mi>m</mi></mrow><annotation encoding="application/x-tex">0.51m</annotation></semantics></math> places, with no repetitions. The column loads within each group differ by at most one. The internal load lies between 2 and 4 and the external load between 3 and 4, by bounding their averages. In every remaining column we can sign the occupied positions to sum to zero modulo 3. Use cancelling pairs for even load and three ones followed by cancelling pairs for odd load.</p>
+<h3 id="dice-density-how-the-exchanges-work">How the exchanges work</h3>
+<p>Two directed cycles become a single cycle when we exchange the targets of one edge from each, provided the two new edges are allowed. More generally take a tree on disjoint cycles with one such exchange specified per tree edge. If no original outgoing edge is used twice, applying the exchanges in any order joins the cycles. Each next exchange joins distinct components of the forest built so far and still has its original two edges available.</p>
+<p>For two cycles in this fiber, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> be their phase-zero word difference. It is the same at every phase. At phase <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> the new letter differences are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>t</mi></msub><mo>+</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">a_t+z</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>t</mi></msub><mo>−</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">a_t-z</annotation></semantics></math>. For each column <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>, choose two internal phases in which <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> is zero and two distinct columns <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>,</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">b,c</annotation></semantics></math> with entry <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math> at both phases. Either choice</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><msub><mi>e</mi><mi>b</mi></msub><mo>−</mo><msub><mi>e</mi><mi>c</mi></msub><mspace width="0.222em"></mspace><mo>±</mo><msub><mi>e</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">
+z=e_b-e_c\ \pm e_j
+</annotation></semantics></math></p>
+<p>works at both phases, as does its negative. In each crossed edge one of the two active entries becomes zero, the other stays active, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> becomes active. For instance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1,0)</annotation></semantics></math> crossed with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,-1,1)</annotation></semantics></math> gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,0,1)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,2,2)</annotation></semantics></math>, both of weight two.</p>
+<p>These differences span the whole word space. Subtracting the two choices gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>e</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">2e_j</annotation></semantics></math> for every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>. Select a basis from them. Visit all phase-zero words by a reflected ternary Gray path in this basis. Recursively traverse the smaller list forward, backward and forward in the three successive slices of a new coordinate. Consecutive words differ by a signed basis vector. Specify the exchanges along this path, always taking one of the two available phases different from the previous one. Each 13-cycle uses at most two internal edges. The tree observation now joins the entire fiber and leaves <strong>all external edges untouched</strong>.</p>
+<h2 id="dice-density-4-joining-neighboring-fibers">4. Joining neighboring fibers</h2>
+<p>This step must handle changes in the mark set and changes in the masses of individual blocks.</p>
+<p>Suppose two good fibers have representatives differing by a unit rank move. Advance both by the same number of rotations until both phases are external. This is possible since each uses seven of thirteen phases. The moved face is then at two ranks at bounded distance (at most 25), because rotations act by the same permutation inside each block. At most two sixes have different mark status. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math> for the common marked positions and align columns there by actual rank.</p>
+<p>First take the two source words equal on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>, keeping the original letters at noncommon marks. Advance by the respective masks to the original targets. Exchanging the targets gives scores <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>+</mo><msub><mi>D</mi><mn>1</mn></msub><mo>,</mo><mi>W</mi><mo>+</mo><msub><mi>D</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">W+D_1,W+D_2</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>D</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">|D_i|=O(h)</annotation></semantics></math>.</p>
+<p>Indeed each crossed target can be compared with its own original source and then the other source. The latter substitution moves just one face a bounded distance, since equal changes of the common letters affect both sources identically. Each target count is at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>h</mi></mrow><annotation encoding="application/x-tex">2h</annotation></semantics></math>. Thus only <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(h)</annotation></semantics></math> opposing faces can change their comparisons. This argument does not require equal block masses across the two fibers.</p>
+<p>The two errors are independent of the equal common letters chosen. In any comparison a common marked block has three faces on either side. Wins involving just one face in this block and another outside it do not depend on the letter. Its internal score depends only on whether the letters differ. We can therefore change the second source word on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math> by a difference <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>, carrying the change into its own target, with exactly the following effects.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Both mask entries</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math></th>
+<th>First crossed score change</th>
+<th>Second crossed score change</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>In the first crossed edge the difference is the second mask plus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>, and in the other it is the first mask minus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>. Each kind of shared mask entry in the table occurs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Ω</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Omega(n)</annotation></semantics></math> times. The two ordered mark sets differ in at most two places and their <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> values differ by at most one, so the designated prefixes overlap except for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math> positions.</p>
+<p>For desired changes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>−</mi><msub><mi>D</mi><mn>1</mn></msub><mo>,</mo><mi>v</mi><mo>=</mo><mi>−</mi><msub><mi>D</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">u=-D_1,v=-D_2</annotation></semantics></math>, take <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">k=\max(0,u,v)</annotation></semantics></math>. Use the three rows on respectively <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>,</mo><mi>k</mi><mo>−</mo><mi>u</mi><mo>,</mo><mi>k</mi><mo>−</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">k,k-u,k-v</annotation></semantics></math> distinct coordinates. This gives both changes exactly and uses only <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(h)</annotation></semantics></math> positions.</p>
+<p>There are at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>3</mn><mrow><mo stretchy="true" form="prefix">|</mo><mi>I</mi><mo stretchy="true" form="postfix">|</mo></mrow></msup><annotation encoding="application/x-tex">3^{|I|}</annotation></semantics></math> candidate pairs for this exchange, indexed by the first source's common letters. On either side different choices give distinct outgoing edges and distinct elementary cycles at this phase. Meanwhile each fiber has polynomially many neighboring fibers. For each of 13 phases there are at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>n</mi></mrow><annotation encoding="application/x-tex">2n</annotation></semantics></math> possible unit moves, and only the letters of the at most two affected sixes matter to the resulting base. Thus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>13</mn><mo>⋅</mo><mn>2</mn><mi>n</mi><mo>⋅</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">13\cdot2n\cdot 9</annotation></semantics></math> is an upper bound on its degree.</p>
+<p>Take the connected component containing the typical dice and a spanning tree on its fibers. Choose the exchanges greedily along this tree. Even if we reserve a fixed number of additional external edges, only polynomially many choices can be forbidden per tree edge. Together with the internal paths this gives a tree on the elementary cycles. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> for their number. We have proved</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>13</mn><mi>M</mi><mo>≥</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mrow><mi>−</mi><mi>A</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">
+13M\ge (1-o(n^{-A}))N
+</annotation></semantics></math></p>
+<p>for each fixed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A&gt;0</annotation></semantics></math>. Every connected subtree of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>ℓ</mo><annotation encoding="application/x-tex">\ell</annotation></semantics></math> elementary cycles gives length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>13</mn><mo>ℓ</mo></mrow><annotation encoding="application/x-tex">13\ell</annotation></semantics></math>. In particular a single cycle occupies almost all dice. Since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>ν</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>G</mi><mi>n</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">c(n)\le \nu(G_n)\le N</annotation></semantics></math>, this already answers the two density questions and gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>ν</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>G</mi><mi>n</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>→</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c(n)/\nu(G_n)\to1</annotation></semantics></math>.</p>
+<h2 id="dice-density-5-filling-the-length-residues">5. Filling the length residues</h2>
+<p>We need a bounded number of additional cycles, disjoint from the whole tree, that we can attach near its beginning. Fix <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mn>13</mn><mo>⋅</mo><mn>10000</mn><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">P=13\cdot10000-1</annotation></semantics></math>, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>≡</mo><mi>−</mi><mn>1</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mo>mod</mo><mspace width="0.222em"></mspace><mn>13</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">P\equiv-1\pmod{13}</annotation></semantics></math>. We will make the additional cycles use an <strong>empty guard</strong>.</p>
+<h3 id="dice-density-a-special-typical-starting-point">A special typical starting point</h3>
+<p>Take a typical die with just one face on the last guard rank <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> and none on rank <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">h+1</annotation></semantics></math>, with some additional properties specified below. Choose its fiber's phase zero at this base, designating phase zero external. Move the guard face one step to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">h+1</annotation></semantics></math> for the additional cycles. The static deficit is unchanged.</p>
+<p>Use a schedule of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> steps. Assign the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> rotating blocks as evenly as possible among steps <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>P</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1,\ldots,P-1</annotation></semantics></math>. A block rotates by two at its assigned step, by one at all others including step zero. It returns after the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> steps since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">P+1</annotation></semantics></math> is divisible by 13. Require a nonconstant block in every assignment group and require that all <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> resulting letter corrections lie in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0.49</mn><mi>m</mi><mo>,</mo><mn>0.51</mn><mi>m</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0.49m,0.51m]</annotation></semantics></math>.</p>
+<p>Here is why we can impose all the requirements simultaneously. Fix the first <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">h+1</annotation></semantics></math> counts as above and draw all others independently with the same geometric law, conditioning their sum to be <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math>. This conditioning again costs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mi>n</mi></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(\sqrt n)</annotation></semantics></math> by stars and bars and Stirling, since the target differs from the mean by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mi>n</mi></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h=o(\sqrt n)</annotation></semantics></math>. The fixed ranks only shift the expectations of the ordinary statistics by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(h)</annotation></semantics></math>. For each scheduled step the rotated counts are still independent before conditioning, and by the two-step calculation the expected required correction minus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">m/2</annotation></semantics></math> is at most</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false" form="prefix">⌈</mo><mi>B</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">⌉</mo><mo>+</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+2\lceil B/(P-1)\rceil+O(h)
+</annotation></semantics></math></p>
+<p>in absolute value. The choice of constants gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>ρ</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>13</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>&lt;</mo><mn>0.006</mn><mi>μ</mi></mrow><annotation encoding="application/x-tex">2\rho/(13(P-1))&lt;0.006\mu</annotation></semantics></math> (substitute <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>3</mn><mi>/</mi><mn>512</mn></mrow><annotation encoding="application/x-tex">p=3/512</annotation></semantics></math> in the equation for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>). Thus concentration as in Section 2, simultaneously over the fixed number of steps and the ordinary statistics, gives the claimed interval for large <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>. Every group has linearly many blocks and the nonconstant condition also holds with probability tending to one.</p>
+<p>The <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> bases at the sources of the steps are distinct. In a proper nonempty run of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> consecutive steps around the schedule, if some groups take their extra step and others do not, nonconstant blocks would have to return after both <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s+1</annotation></semantics></math> rotations. This is impossible. If none do, the run consists of step zero alone. If all do, it consists of all steps except step zero, so the shift is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>. Neither shift is zero modulo 13.</p>
+<h3 id="dice-density-closing-the-longer-cycles-and-attaching-them">Closing the longer cycles and attaching them</h3>
+<p>Use the same first mask as in the special fiber. Its weight is correct since step zero is ordinary and the guard transfer did not change the deficit. On the remaining <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">P-1</annotation></semantics></math> rows use the cyclic pointer over all <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> columns to realize the weights. Each column has at least two occupied entries in these rows, by the average load. Sign them to cancel the first entry modulo three. Two signs already realize all three residues and any further signs can be fixed first.</p>
+<p>These masks give disjoint <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>-cycles for all initial words. The first edges of the special fiber and this family differ in their bases only by the guard move. The exchange in Section 4 applies with identical masks at phase zero and gives a fixed word difference joining <strong>any</strong> initial word to its translate in the additional family. In more detail, the old guard face loses against the new one while the new face beats the old one. The two errors before adjusting letters are 0 and 1, corrected by the last row of the table.</p>
+<p>Reserve the phase-zero edges at the first twelve nodes of the internal Gray path in this fiber before selecting the exchanges between fibers. Attach a distinct additional cycle to each of those twelve nodes as needed. Starting with these consecutive nodes, extend the connected subtree one node at a time, so any number <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>ℓ</mo><annotation encoding="application/x-tex">\ell</annotation></semantics></math> between 12 and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> of the original nodes is possible. We obtain every length</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>13</mn><mo>ℓ</mo><mo>+</mo><mi>q</mi><mi>P</mi><mo>,</mo><mspace width="2.0em"></mspace><mn>12</mn><mo>≤</mo><mo>ℓ</mo><mo>≤</mo><mi>M</mi><mo>,</mo><mspace width="1.0em"></mspace><mn>0</mn><mo>≤</mo><mi>q</mi><mo>≤</mo><mn>12</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+13\ell+qP,\qquad 12\le\ell\le M,\quad 0\le q\le12.
+</annotation></semantics></math></p>
+<p>For every integer from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>156</mn><mo>+</mo><mn>12</mn><mi>P</mi></mrow><annotation encoding="application/x-tex">156+12P</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>13</mn><mi>M</mi></mrow><annotation encoding="application/x-tex">13M</annotation></semantics></math>, choose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math> for the residue modulo 13. The indicated <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>ℓ</mo><annotation encoding="application/x-tex">\ell</annotation></semantics></math> then exists. For all sufficiently large <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> the remaining fixed initial interval follows from <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.35806v1#page=2">Genkin's Theorem 1.1</a>, which gives every length from 3 through <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>15</mn><mi>n</mi><mo>−</mo><mn>67</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor(15n-67)/2\rfloor</annotation></semantics></math>. This finishes the argument.</p>
+<h2 id="dice-density-verification-scope-and-examples">Verification scope and examples</h2>
+<p>Run <code>python3 -I -B verify.py</code>. The script builds two finite examples whose parameters were chosen for exact balance. The stipulated bounds for good fibers are sufficient for a uniform asymptotic proof. The small examples check the required edges directly.</p>
+<ul>
+<li>For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>2004</mn></mrow><annotation encoding="application/x-tex">n=2004</annotation></semantics></math> use thirteen rotating blocks, each with thirteen equal faces and with the thirteen offsets all distinct. Twelve blocks win all <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>169</mn><annotation encoding="application/x-tex">169</annotation></semantics></math> comparisons at each step and the remaining block wins none. The resulting surplus is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>929.5</mn><annotation encoding="application/x-tex">929.5</annotation></semantics></math>. Four marked sixes, one face on a choice of two initial ranks, thirteen fixed doubles and 1,796 fixed singletons give a deficit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>+</mo><mn>0.5</mn><mo>+</mo><mn>26</mn><mo>+</mo><mn>898</mn><mo>=</mo><mn>930.5</mn></mrow><annotation encoding="application/x-tex">6+0.5+26+898=930.5</annotation></semantics></math>. The required correction is two. A hand-balanced array and two Gray paths join <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>⋅</mo><mn>81</mn></mrow><annotation encoding="application/x-tex">2\cdot81</annotation></semantics></math> elementary cycles. The program traverses all 2,106 distinct dice. Each edge gives 2,008,009 wins.</li>
+<li>For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>10192</mn></mrow><annotation encoding="application/x-tex">n=10192</annotation></semantics></math>, a 90-step schedule on 91 rotating blocks gives corrections of 400 or 569 among 800 letters. The program joins it to a 13-cycle and checks all 103 edges. It also checks six separate exchanges where a unit move destroys a mark.</li>
+</ul>
+<p>The final checker counts strictly smaller opposing faces by binary search on the expanded lists, independently of the block formula. It also enumerates every pair on the two linking edges of the first example. Additional tests cover 24 large mask arrays, 98,120 column choices, 312 comparisons with both parities represented, and 1,274 transfers across block boundaries.</p>
+<p>Run <code>lean -DwarningAsError=true Masks.lean</code> with Lean 4.37.1. The seven declarations check the letter scores, the internal weight calculation, the external adjustment table and its capacity, two free signs, the balanced load bounds and length residues. Concentration, connectivity, the global construction and the density conclusion have written proofs only. The checks do not establish priority or peer review.</p>
+
+<h2 id="dice-density-files">Proof and verification files</h2>
+<p>Files embedded from revision <code>63483b6a4a87896635cde771e159300a03fc4e9d</code>. Save them together. Use Lean 4.37.1 and Python 3.10+ as described above. Keep assertions enabled.</p>
+<details class="file" id="dice-density-Masks.lean"><summary>Masks.lean</summary><button type="button" data-name="Masks.lean">Save file ↓</button><pre><code>import Std
+
+namespace DiceDensity
+
+def faces (x : Fin 3) : List Nat :=
+  if x = 0 then [2,3,5] else if x = 1 then [1,4,5] else [1,3,6]
+
+def wins (x y : Fin 3) : Nat :=
+  ((faces x).flatMap fun a =&gt; (faces y).filter fun b =&gt; b &lt; a).length
+
+theorem letter : ∀ x y : Fin 3, wins x y = 3 + if x = y then 0 else 1 := by
+  decide
+
+def nz (x : Fin 3) : Nat := if x = 0 then 0 else 1
+
+/-- Differences on the three affected columns after crossing either way. -/
+theorem internal : ∀ s t : Fin 3, s ≠ 0 → t ≠ 0 →
+    nz (1+s) + nz (1-s) + nz t = 2 ∧
+    nz (1-s) + nz (1+s) + nz (0-t) = 2 := by
+  decide
+
+def change (a z : Fin 3) : Int := (nz (a+z) : Int) - nz a
+
+theorem externalTable :
+    (change 0 1, change 0 2) = (1, 1) ∧
+    (change 1 2, change 1 1) = (-1, 0) ∧
+    (change 1 1, change 1 2) = (0, -1) := by
+  decide
+
+/-- At most H shared zeros and 4H shared ones are sufficient. -/
+theorem repair (a b goal H : Int)
+    (ha : -H ≤ a-goal ∧ a-goal ≤ H) (hb : -H ≤ b-goal ∧ b-goal ≤ H) :
+    ∃ k f s : Int, 0 ≤ k ∧ k ≤ H ∧ 0 ≤ f ∧ 0 ≤ s ∧ f+s ≤ 4*H ∧
+      a+k-f = goal ∧ b+k-s = goal := by
+  let k := max 0 (max (goal-a) (goal-b))
+  refine ⟨k, a+k-goal, b+k-goal, ?_⟩
+  unfold k
+  omega
+
+/-- Two available signs can achieve any residual sum. -/
+theorem lastTwo : ∀ r : Fin 3, ∃ a b : Fin 3,
+    a ≠ 0 ∧ b ≠ 0 ∧ r+a+b = 0 := by
+  decide
+
+/-- A load within a unit of a balanced average is in the required range.
+    Here c is the number of flexible columns and t the total remaining load. -/
+theorem balanced (m d c t k : Int) (hm : 0 &lt; m) (hd : 0 ≤ d ∧ 100*d ≤ m)
+    (hc : c = m-2*d)
+    (ht : 6*48*m ≤ 100*t ∧ 100*t ≤ 7*51*m)
+    (hk : (k-1)*c &lt; t ∧ t &lt; (k+1)*c) : 2 ≤ k ∧ k ≤ 4 := by
+  have cp : 0 ≤ c := by omega
+  constructor
+  · by_cases h : 2 ≤ k
+    · exact h
+    have hmul := Int.mul_le_mul_of_nonneg_right (show k+1 ≤ 2 by omega) cp
+    omega
+  · by_cases h : k ≤ 4
+    · exact h
+    have hmul := Int.mul_le_mul_of_nonneg_right (show 4 ≤ k-1 by omega) cp
+    omega
+
+/-- For any admissible number of ordinary nodes, the attainable lengths
+    fill the central interval using at most twelve extra cycles. -/
+theorem residues (L M : Nat) (lo : 156+12*129999 ≤ L) (hi : L ≤ 13*M) :
+    ∃ q k : Nat, q ≤ 12 ∧ 12 ≤ k ∧ k ≤ M ∧ L = 13*k+q*129999 := by
+  let q := (13 - L % 13) % 13
+  refine ⟨q, (L-q*129999)/13, ?_⟩
+  unfold q
+  omega
+
+#print axioms letter
+#print axioms internal
+#print axioms externalTable
+#print axioms repair
+#print axioms lastTwo
+#print axioms balanced
+#print axioms residues
+
+end DiceDensity
+</code></pre></details><details class="file" id="dice-density-README.md"><summary>README.md</summary><button type="button" data-name="README.md">Save file ↓</button><pre><code># One cycle through almost all dice, with nearly every shorter length
+
+[Vadim Genkin, Long non-transitive cycles of dice, Problem 11.1](https://arxiv.org/pdf/2612.35806v1#page=18) asks for the density of a longest cycle and of an optimal cycle packing. The proposed answer to both is **one in the limit**. This proves [Conjecture 11.3](https://arxiv.org/pdf/2612.35806v1#page=19) if the argument below is correct.
+
+Write $N=\binom{2n-1}{n}$. We prove the following stronger statement. For every fixed $A&gt;0$, for all sufficiently large $n$, **every integer length from 3 through $\lfloor(1-n^{-A})N\rfloor$ occurs**. The possible gap at the top still matters for Problem 11.4. We do not prove exact equality of the two optima in Conjecture 11.2.
+
+## What has to be exact
+
+A vertex is a vector of multiplicities on ranks $1,\ldots,n$ summing to $n$. Count ordered wins by $w(x,y)=\sum_{i&gt;j}x_i y_j$. The directed edge test is
+
+$$
+w(x,y)=W=\lfloor n^2/2\rfloor+1.
+$$
+
+Ties give no wins. We want many short cycles whose edges pass this equality, then we want to join the cycles **without changing either winning count**.
+
+The construction has three steps.
+
+1. Rotate counts down by one place in many blocks of 13 consecutive ranks. Each block returns after 13 steps. On average the rotation earns a small surplus. Fixed ranks create a deficit.
+2. Correct the remaining discrepancy one win at a time with independent three-way choices. This partitions most vertices into cycles of length 13.
+3. Exchange the heads of two edges to join cycles. The three-way choices let us make both new edges exact. A few longer cycles supply the missing length residues.
+
+The limit argument uses very large $n$. The finite example in `verify.py` instead engineers the needed counts.
+
+## 1. The score ledger
+
+Partition the ranks into consecutive blocks. When the two dice have equal mass $M_b$ in each block $b$, the number of wins across different blocks is $(n^2-\sum_b M_b^2)/2$. Thus their **deficit** $n^2/2-w$ is the sum of $M_b^2/2-w_b$ over blocks. For a fixed block compared with itself this is $\sum_i x_i^2/2$.
+
+In a rotating block let $R$ move the count at rank 1 to rank 13 and every other count down one. To estimate the typical deficit start with independent counts of law $\Pr(X=j)=2^{-1-j}$ for $j\ge0$. The mean, second moment and variance are $1,3,2$. A block of length $L=13$ has
+
+$$
+\mathbb E M^2=L^2+2L,\qquad
+\mathbb E w(x,Rx)=\binom L2+2(L-1).
+$$
+
+Indeed $L-1$ terms are squares and all other products have expectation one. The expected deficit is $(4-L)/2=-9/2$. This holds at every phase. For a shift by two, only $L-2$ squares occur and the expected deficit increases by 2.
+
+In a fixed block of six, group consecutive ranks into three pairs. Mark this block if there is one face in each pair and exactly one of the three faces is on the upper rank of its pair. Use that pair&#x27;s index as a letter in $\mathbb F_3$. The three patterns are
+
+| Letter | Local faces |
+| --- | --- |
+| 0 | 2, 3, 5 |
+| 1 | 1, 4, 5 |
+| 2 | 1, 3, 6 |
+
+Two such patterns give three wins across different pairs. Unequal letters earn precisely one additional win. The mark probability is $p=3/512$. Changing letters preserves the marks, the block masses and the self-deficit.
+
+Take $h=\lceil(\log n)^2\rceil$. Leave the first $h$ ranks fixed as a guard block and rank $h+1$ fixed separately. Use $B=\lfloor\rho n/13\rfloor$ rotating blocks next, then as many fixed sixes as fit and at most five fixed singletons. Here $0&lt;\rho&lt;1$ solves
+
+$$
+-\frac9{26}\rho+\left(\frac32-\frac p{12}\right)(1-\rho)=0.
+$$
+
+Let $m$ count marked sixes and $\mu=p(1-\rho)/6&gt;0$. Erase the letters, retaining the mark locations, to obtain a **base**. Rotate its rotating blocks simultaneously, keeping the other blocks fixed. For phase $t$ modulo 13 define $r_t=W-w(x_t,x_{t+1})$ using identical letters on both sides. This is well defined and integral. Namely $r_t$ is the sum of the block deficits plus $W-n^2/2$, which is 1 or $1/2$. Thus
+
+$$
+\mathbb E m=\mu n+O(h),\qquad
+\mathbb E (r_t-m/2)=O(h).
+$$
+
+Here and below, before conditioning on the total mass, these estimates refer to the **additive** formulas just given, with the same fixed parity offset. We do not substitute a random total into $W$.
+
+## 2. Which bases suffice?
+
+Call a base good when its guard has positive mass, each count is at most $2h$, some rotating block is nonconstant, $m\ge\mu n/2$, and
+
+$$
+0.49m\le r_t\le 0.51m\quad(0\le t&lt;13).
+$$
+
+Goodness is invariant under rotation and changing letters. Every good base orbit has size 13 since 13 is prime. A **fiber** comprises this orbit with all $3^m$ letter words at each phase.
+
+We need almost all vertices in **one connected family** of good fibers. Adjacency of fibers here only means that some representatives differ by moving one face to an adjacent rank. The actual directed edges will be constructed later.
+
+Call a die typical if its guard is nonempty, its maximum count is at most $h$, at least $B/2$ rotating blocks are nonconstant and
+
+$$
+|m-\mu n|\le n^{4/5},\qquad |r_t-m/2|\le n^{4/5}\quad\text{for every }t.
+$$
+
+Under the independent model all failures together have probability smaller than any fixed inverse power for large $n$. Here are details. An empty guard costs $2^{-h}$ and any excessive count costs at most $n2^{-h}$. For the remaining estimates cap each count at $h$ first. Split the fixed guard into singleton terms for these sums. Each independent block now contributes at most $O(h^2)$ in absolute value to each sum. The change in expectations is $O(n(h+1)^2 2^{-h})$ by the geometric tail and the fixed sizes of all nonsingleton terms after the split. The chance that a rotating block is constant is at most the chance its first two counts agree, $1/3$ before capping. Hoeffding&#x27;s inequality now gives the claim, with exponent at least a constant times $n^{3/5}/h^4$ for the displayed deviations.
+
+Conditioning on total $n$ gives the uniform distribution on dice, since each vector has probability $4^{-n}$ before conditioning. By Stirling the event costs only a factor $O(\sqrt n)$. Thus typical dice have proportion $1-o(n^{-A})$ for every fixed $A$.
+
+### Connecting two typical dice
+
+Order the whole blocks at random. Replace the blocks of the first die by those of the second in this order. Temporarily ignore the total. We can choose the order so at **every** prefix the mass, mark count, nonconstant count and all 13 additive discrepancies differ from their linear interpolations by $O(n^{4/5})$.
+
+Indeed for each statistic the differences are a list of $O(n)$ numbers bounded by $O(h^3)$, allowing the whole guard as one block. A random prefix of length $j$ samples without replacement. The martingale of conditional expectations of the prefix sum, revealing one sample at a time, has increments at most twice this bound. Changing the revealed value can be coupled by swapping two entries of the remaining permutation. Azuma&#x27;s inequality and a union bound over prefixes and statistics give the desired order.
+
+Repair the mass at each prefix. Add one face at each of the first required number of ranks outside the guard if mass is short. If mass is excessive, remove the required number of individual faces from outside the guard in rank order. There are enough such faces and ranks. This costs $O(n^{4/5})$ individual edits, leaves the guard nonempty and keeps the maximum at most $h+1$. Each edit changes the statistics by $O(h^2)$ at most. Hence the errors remain $o(n)$.
+
+Two consecutive repaired prefixes differ in only $O(h^2)$ faces. The replaced block has at most $O(h^2)$ faces on either side, and the amount of repair changes by at most that much. For removals, inserting or deleting one item in an ordered list changes the multiset of its first $k$ items by at most one replacement. If the repair changes sign both repairs are small.
+
+Pair surplus faces to missing faces and transport them one at a time in unit rank steps. First do moves internal to the guard, then incoming moves before outgoing ones, keeping the guard nonempty. The other moves stay outside. Each coordinate stays between its endpoint bounds apart from at most one passing face. At all times only $O(h^2)$ faces differ from the repaired prefix, with $o(n)$ effect on the recorded statistics. Therefore the path stays good for all sufficiently large $n$. Projecting to fibers and ignoring repetitions proves the connectivity assertion.
+
+## 3. Building and joining the 13-cycles in a fiber
+
+Choose phase zero separately in each good fiber. Use a mask $a_t\in\mathbb F_3^m$ to advance a word $u$ to $u+a_t$ at the next phase. We want weight $r_t$ (the number of nonzero entries) in row $t$ and column sums zero in the field. The first condition gives the required win count by the letter rule. The second closes the cycles after 13 steps. These edges partition the fiber into $3^m$ directed 13-cycles, indexed by the phase-zero word.
+
+We designate six phases for joining cycles within a fiber and seven for joining different fibers. The designation can be any fixed split. We will also use the following properties.
+
+- Each column is zero in at least two of the six internal phases.
+- Every pair of internal phases has at least two columns with entry $+1$ in both.
+- In increasing rank order of marks, let $d=\lfloor m/100\rfloor$. In all seven external phases the first $d$ columns have entry $+1$ and the next $d$ have entry zero.
+
+To obtain these properties put $+1$ in the first $d$ columns in all seven external rows and in exactly two internal rows per column, cycling through the 15 pairs. Nine ones sum to zero. Leave the next $d$ columns all zero.
+
+Allocate the remaining required weights separately for the two groups of rows. In each group run a pointer cyclically over the remaining $m-2d$ columns. In each row take the required number of successive places, continuing the pointer where the preceding row stopped. Each row needs between $0.48m$ and $0.51m$ places, with no repetitions. The column loads within each group differ by at most one. The internal load lies between 2 and 4 and the external load between 3 and 4, by bounding their averages. In every remaining column we can sign the occupied positions to sum to zero modulo 3. Use cancelling pairs for even load and three ones followed by cancelling pairs for odd load.
+
+### How the exchanges work
+
+Two directed cycles become a single cycle when we exchange the targets of one edge from each, provided the two new edges are allowed. More generally take a tree on disjoint cycles with one such exchange specified per tree edge. If no original outgoing edge is used twice, applying the exchanges in any order joins the cycles. Each next exchange joins distinct components of the forest built so far and still has its original two edges available.
+
+For two cycles in this fiber, let $z$ be their phase-zero word difference. It is the same at every phase. At phase $t$ the new letter differences are $a_t+z$ and $a_t-z$. For each column $j$, choose two internal phases in which $j$ is zero and two distinct columns $b,c$ with entry $+1$ at both phases. Either choice
+
+$$
+z=e_b-e_c\ \pm e_j
+$$
+
+works at both phases, as does its negative. In each crossed edge one of the two active entries becomes zero, the other stays active, and $j$ becomes active. For instance $(1,1,0)$ crossed with $(1,-1,1)$ gives $(2,0,1)$ and $(0,2,2)$, both of weight two.
+
+These differences span the whole word space. Subtracting the two choices gives $2e_j$ for every $j$. Select a basis from them. Visit all phase-zero words by a reflected ternary Gray path in this basis. Recursively traverse the smaller list forward, backward and forward in the three successive slices of a new coordinate. Consecutive words differ by a signed basis vector. Specify the exchanges along this path, always taking one of the two available phases different from the previous one. Each 13-cycle uses at most two internal edges. The tree observation now joins the entire fiber and leaves **all external edges untouched**.
+
+## 4. Joining neighboring fibers
+
+This step must handle changes in the mark set and changes in the masses of individual blocks.
+
+Suppose two good fibers have representatives differing by a unit rank move. Advance both by the same number of rotations until both phases are external. This is possible since each uses seven of thirteen phases. The moved face is then at two ranks at bounded distance (at most 25), because rotations act by the same permutation inside each block. At most two sixes have different mark status. Write $I$ for the common marked positions and align columns there by actual rank.
+
+First take the two source words equal on $I$, keeping the original letters at noncommon marks. Advance by the respective masks to the original targets. Exchanging the targets gives scores $W+D_1,W+D_2$ with $|D_i|=O(h)$.
+
+Indeed each crossed target can be compared with its own original source and then the other source. The latter substitution moves just one face a bounded distance, since equal changes of the common letters affect both sources identically. Each target count is at most $2h$. Thus only $O(h)$ opposing faces can change their comparisons. This argument does not require equal block masses across the two fibers.
+
+The two errors are independent of the equal common letters chosen. In any comparison a common marked block has three faces on either side. Wins involving just one face in this block and another outside it do not depend on the letter. Its internal score depends only on whether the letters differ. We can therefore change the second source word on $I$ by a difference $z$, carrying the change into its own target, with exactly the following effects.
+
+| Both mask entries | $z$ | First crossed score change | Second crossed score change |
+| --- | --- | --- | --- |
+| 0 | 1 | 1 | 1 |
+| 1 | $-1$ | $-1$ | 0 |
+| 1 | 1 | 0 | $-1$ |
+
+In the first crossed edge the difference is the second mask plus $z$, and in the other it is the first mask minus $z$. Each kind of shared mask entry in the table occurs $\Omega(n)$ times. The two ordered mark sets differ in at most two places and their $d$ values differ by at most one, so the designated prefixes overlap except for $O(1)$ positions.
+
+For desired changes $u=-D_1,v=-D_2$, take $k=\max(0,u,v)$. Use the three rows on respectively $k,k-u,k-v$ distinct coordinates. This gives both changes exactly and uses only $O(h)$ positions.
+
+There are at least $3^{|I|}$ candidate pairs for this exchange, indexed by the first source&#x27;s common letters. On either side different choices give distinct outgoing edges and distinct elementary cycles at this phase. Meanwhile each fiber has polynomially many neighboring fibers. For each of 13 phases there are at most $2n$ possible unit moves, and only the letters of the at most two affected sixes matter to the resulting base. Thus $13\cdot2n\cdot 9$ is an upper bound on its degree.
+
+Take the connected component containing the typical dice and a spanning tree on its fibers. Choose the exchanges greedily along this tree. Even if we reserve a fixed number of additional external edges, only polynomially many choices can be forbidden per tree edge. Together with the internal paths this gives a tree on the elementary cycles. Write $M$ for their number. We have proved
+
+$$
+13M\ge (1-o(n^{-A}))N
+$$
+
+for each fixed $A&gt;0$. Every connected subtree of $\ell$ elementary cycles gives length $13\ell$. In particular a single cycle occupies almost all dice. Since $c(n)\le \nu(G_n)\le N$, this already answers the two density questions and gives $c(n)/\nu(G_n)\to1$.
+
+## 5. Filling the length residues
+
+We need a bounded number of additional cycles, disjoint from the whole tree, that we can attach near its beginning. Fix $P=13\cdot10000-1$, so $P\equiv-1\pmod{13}$. We will make the additional cycles use an **empty guard**.
+
+### A special typical starting point
+
+Take a typical die with just one face on the last guard rank $h$ and none on rank $h+1$, with some additional properties specified below. Choose its fiber&#x27;s phase zero at this base, designating phase zero external. Move the guard face one step to $h+1$ for the additional cycles. The static deficit is unchanged.
+
+Use a schedule of $P$ steps. Assign the $B$ rotating blocks as evenly as possible among steps $1,\ldots,P-1$. A block rotates by two at its assigned step, by one at all others including step zero. It returns after the $P$ steps since $P+1$ is divisible by 13. Require a nonconstant block in every assignment group and require that all $P$ resulting letter corrections lie in $[0.49m,0.51m]$.
+
+Here is why we can impose all the requirements simultaneously. Fix the first $h+1$ counts as above and draw all others independently with the same geometric law, conditioning their sum to be $n-1$. This conditioning again costs $O(\sqrt n)$ by stars and bars and Stirling, since the target differs from the mean by $h=o(\sqrt n)$. The fixed ranks only shift the expectations of the ordinary statistics by $O(h)$. For each scheduled step the rotated counts are still independent before conditioning, and by the two-step calculation the expected required correction minus $m/2$ is at most
+
+$$
+2\lceil B/(P-1)\rceil+O(h)
+$$
+
+in absolute value. The choice of constants gives $2\rho/(13(P-1))&lt;0.006\mu$ (substitute $p=3/512$ in the equation for $\rho$). Thus concentration as in Section 2, simultaneously over the fixed number of steps and the ordinary statistics, gives the claimed interval for large $n$. Every group has linearly many blocks and the nonconstant condition also holds with probability tending to one.
+
+The $P$ bases at the sources of the steps are distinct. In a proper nonempty run of $s$ consecutive steps around the schedule, if some groups take their extra step and others do not, nonconstant blocks would have to return after both $s$ and $s+1$ rotations. This is impossible. If none do, the run consists of step zero alone. If all do, it consists of all steps except step zero, so the shift is $P$. Neither shift is zero modulo 13.
+
+### Closing the longer cycles and attaching them
+
+Use the same first mask as in the special fiber. Its weight is correct since step zero is ordinary and the guard transfer did not change the deficit. On the remaining $P-1$ rows use the cyclic pointer over all $m$ columns to realize the weights. Each column has at least two occupied entries in these rows, by the average load. Sign them to cancel the first entry modulo three. Two signs already realize all three residues and any further signs can be fixed first.
+
+These masks give disjoint $P$-cycles for all initial words. The first edges of the special fiber and this family differ in their bases only by the guard move. The exchange in Section 4 applies with identical masks at phase zero and gives a fixed word difference joining **any** initial word to its translate in the additional family. In more detail, the old guard face loses against the new one while the new face beats the old one. The two errors before adjusting letters are 0 and 1, corrected by the last row of the table.
+
+Reserve the phase-zero edges at the first twelve nodes of the internal Gray path in this fiber before selecting the exchanges between fibers. Attach a distinct additional cycle to each of those twelve nodes as needed. Starting with these consecutive nodes, extend the connected subtree one node at a time, so any number $\ell$ between 12 and $M$ of the original nodes is possible. We obtain every length
+
+$$
+13\ell+qP,\qquad 12\le\ell\le M,\quad 0\le q\le12.
+$$
+
+For every integer from $156+12P$ to $13M$, choose $q$ for the residue modulo 13. The indicated $\ell$ then exists. For all sufficiently large $n$ the remaining fixed initial interval follows from [Genkin&#x27;s Theorem 1.1](https://arxiv.org/pdf/2612.35806v1#page=2), which gives every length from 3 through $\lfloor(15n-67)/2\rfloor$. This finishes the argument.
+
+## Verification scope and examples
+
+Run `python3 -I -B verify.py`. The script builds two finite examples whose parameters were chosen for exact balance. The stipulated bounds for good fibers are sufficient for a uniform asymptotic proof. The small examples check the required edges directly.
+
+- For $n=2004$ use thirteen rotating blocks, each with thirteen equal faces and with the thirteen offsets all distinct. Twelve blocks win all $169$ comparisons at each step and the remaining block wins none. The resulting surplus is $929.5$. Four marked sixes, one face on a choice of two initial ranks, thirteen fixed doubles and 1,796 fixed singletons give a deficit $6+0.5+26+898=930.5$. The required correction is two. A hand-balanced array and two Gray paths join $2\cdot81$ elementary cycles. The program traverses all 2,106 distinct dice. Each edge gives 2,008,009 wins.
+- For $n=10192$, a 90-step schedule on 91 rotating blocks gives corrections of 400 or 569 among 800 letters. The program joins it to a 13-cycle and checks all 103 edges. It also checks six separate exchanges where a unit move destroys a mark.
+
+The final checker counts strictly smaller opposing faces by binary search on the expanded lists, independently of the block formula. It also enumerates every pair on the two linking edges of the first example. Additional tests cover 24 large mask arrays, 98,120 column choices, 312 comparisons with both parities represented, and 1,274 transfers across block boundaries.
+
+Run `lean -DwarningAsError=true Masks.lean` with Lean 4.37.1. The seven declarations check the letter scores, the internal weight calculation, the external adjustment table and its capacity, two free signs, the balanced load bounds and length residues. Concentration, connectivity, the global construction and the density conclusion have written proofs only. The checks do not establish priority or peer review.
+</code></pre></details><details class="file" id="dice-density-verify.py"><summary>verify.py</summary><button type="button" data-name="verify.py">Save file ↓</button><pre><code>&quot;&quot;&quot;Executable examples for the dice density proof. Python 3.10+, standard library.&quot;&quot;&quot;
+from bisect import bisect_left
+from collections import Counter
+from fractions import Fraction as Q
+from itertools import combinations, product
+from random import Random
+
+LETTERS = ((2, 3, 5), (1, 4, 5), (1, 3, 6))
+ZERO = (0,) * 4
+P = 13 * 10000 - 1
+
+
+def add(x, y, sign=1):
+    return tuple((a + sign*b) % 3 for a, b in zip(x, y, strict=True))
+
+
+def wt(x):
+    return sum(a != 0 for a in x)
+
+
+def direct(x, y):
+    &quot;&quot;&quot;Count strictly smaller opposing faces by binary search on the full die.&quot;&quot;&quot;
+    assert len(x) == len(y)
+    return sum(bisect_left(y, v) for v in x)
+
+
+def target(n):
+    return n*n//2 + 1
+
+
+def moment_tests():
+    p = Q(3, 512)
+    rho = (Q(3, 2)-p/12) / (Q(3, 2)-p/12+Q(9, 26))
+    mu = p*(1-rho)/6
+    assert (rho, mu) == (Q(39923, 49139), Q(9, 49139))
+    assert 2*rho/(13*(P-1)) &lt; Q(6, 1000)*mu
+    # Integrate the actual comparison index pairs, including coincident indices.
+    for shift, expected in ((0, 39), (1, -9), (2, -5)):
+        moment = lambda i, j: 3 if i == j else 1
+        m2 = sum(moment(i, j) for i in range(13) for j in range(13))
+        wins = sum(moment(i, (j+shift) % 13) for i in range(13) for j in range(i))
+        assert m2-2*wins == expected
+    for u, v in product(LETTERS, repeat=2):
+        assert sum(a &gt; b for a in u for b in v) == 3+(u != v)
+    for n in range(12, 800):
+        for q in range(13):
+            length = n*13+q*P
+            assert (-length) % 13 == q and (length-q*P)//13 == n
+
+
+def fill(masks, rows, weights, skip):
+    m = len(masks[0])
+    cursor = 0
+    for i in rows:
+        needed = weights[i] - wt(masks[i])
+        assert 0 &lt;= needed &lt;= m-skip
+        for _ in range(needed):
+            masks[i][skip+cursor] = 1
+            cursor = (cursor+1) % (m-skip)
+
+
+def sign_columns(masks, skip=0, first=0):
+    for j in range(skip, len(masks[0])):
+        used = [i for i in range(first, len(masks)) if masks[i][j]]
+        assert len(used) &gt;= 2
+        for i in used[:-2:2]:
+            masks[i][j] = -1
+        for a, b in product((1, -1), repeat=2):
+            masks[used[-2]][j], masks[used[-1]][j] = a, b
+            if sum(row[j] for row in masks) % 3 == 0:
+                break
+        else:
+            raise AssertionError(&#x27;column residual&#x27;)
+
+
+def check_rows(masks, weights):
+    assert list(map(wt, masks)) == weights
+    assert all(sum(col) % 3 == 0 for col in zip(*masks, strict=True))
+
+
+def make_masks(m, weights):
+    # External phases 0..6, internal phases 7..12.
+    masks = [[0]*m for _ in range(13)]
+    d = m//100
+    pairs = list(combinations(range(7, 13), 2))
+    for j in range(d):
+        for i in (*range(7), *pairs[j % len(pairs)]):
+            masks[i][j] = 1
+    fill(masks, range(7), weights, 2*d)
+    fill(masks, range(7, 13), weights, 2*d)
+    sign_columns(masks, 2*d)
+    check_rows(masks, weights)
+    return masks
+
+
+def test_masks():
+    rng = Random(35806)
+    tested = 0
+    for m in (3000, 3001, 3099, 3141, 4097, 8192):
+        lo, hi = (49*m+99)//100, (51*m)//100
+        for weights in [[lo]*13, [hi]*13, [lo, hi]*6+[hi],
+                        [rng.randint(lo, hi) for _ in range(13)]]:
+            a = make_masks(m, weights)
+            assert all(row[:2*(m//100)] == [1]*(m//100)+[0]*(m//100)
+                       for row in a[:7])
+            pairs = list(combinations(range(7, 13), 2))
+            hits = {pair: [j for j in range(m) if a[pair[0]][j] == a[pair[1]][j] == 1]
+                    for pair in pairs}
+            assert all(len(lst) &gt;= 2 for lst in hits.values())
+            for j in range(m):
+                i, k = next(pair for pair in pairs if a[pair[0]][j] == a[pair[1]][j] == 0)
+                b, c = hits[i, k][:2]
+                for t, s in product((i, k), (-1, 1)):
+                    x = (a[t][b], a[t][c], a[t][j])
+                    assert wt(add(x, (1,-1,s))) == wt(add(x, (1,-1,s), -1)) == wt(x)
+                tested += 1
+    print(f&#x27;24 mask arrays, {tested} column generators tested.&#x27;)
+
+
+def die(guard, offsets, word, singles, broken=None):
+    &quot;&quot;&quot;Two guard ranks, 13 faces per rotating block, then sixes, doubles, singles.&quot;&quot;&quot;
+    faces = [guard]
+    rank = 2
+    for off in offsets:
+        faces.extend([rank+1+off]*13)
+        rank += 13
+    for j, v in enumerate(word):
+        triple = LETTERS[v] if j != broken else (2, 2, 5)
+        faces.extend(rank+t for t in triple)
+        rank += 6
+    for _ in range(3*len(word)+1):
+        rank += 1
+        faces.extend((rank, rank))
+    faces.extend(range(rank+1, rank+singles+1))
+    assert len(faces) == rank+singles
+    return tuple(faces)
+
+
+def verify_cycle(edges, labels):
+    &quot;&quot;&quot;Check one permutation orbit, unique valid dice and exact wins on every arc.&quot;&quot;&quot;
+    assert len(edges) == len(set(labels.values())) == len(labels)
+    start = u = next(iter(edges))
+    seen = set()
+    for _ in range(len(edges)):
+        assert u not in seen
+        seen.add(u)
+        v = edges[u]
+        x, y = labels[u], labels[v]
+        assert min(x) &gt;= 1 and max(x) &lt;= len(x) and list(x) == sorted(x)
+        assert direct(x, y) == target(len(x))
+        u = v
+    assert u == start
+    return len(edges)
+
+
+def gray(basis):
+    if not basis:
+        return [ZERO]
+    sub = gray(basis[1:])
+    return [add(x, basis[0], sign)
+            for sign, part in ((0, sub), (1, sub[::-1]), (-1, sub)) for x in part]
+
+
+def join_small():
+    # A small hand-balanced array in place of the large-m pointer construction.
+    a, b = (1, 1, 0, 0), (0, 0, 1, 1)
+    masks = [a]*5+[(-1,-1,0,0)]*2+[a]*3+[b]*3
+    check_rows(masks, [2]*13)
+    basis = [(1,-1,1,0), (1,-1,-1,0), (1,0,1,-1), (-1,0,1,-1)]
+    order = gray(basis)
+    assert len(set(order)) == len(order) == 81
+    edges, labels = {}, {}
+    for guard in (1, 2):
+        for start in order:
+            x = start
+            for t in range(13):
+                u = guard, start, t
+                edges[u] = guard, start, (t+1) % 13
+                labels[u] = die(guard, [(i-t) % 13 for i in range(13)], x, 1796)
+                x = add(x, masks[t])
+            assert x == start
+        last = None
+        for x, y in zip(order, order[1:]):
+            z = add(y, x, -1)
+            t = next(t for t in range(7, 13) if t != last
+                     and wt(add(masks[t], z)) == wt(add(masks[t], z, -1)) == 2)
+            u, v = (guard, x, t), (guard, y, t)
+            edges[u], edges[v] = edges[v], edges[u]
+            last = t
+    left, right = (1, ZERO, 0), (2, (1,0,0,0), 0)
+    edges[left], edges[right] = edges[right], edges[left]
+    assert verify_cycle(edges, labels) == 2106
+    for u in (left, right):
+        x, y = labels[u], labels[edges[u]]
+        assert sum(i &gt; j for i in x for j in y) == target(len(x))
+    print(f&#x27;One joined cycle with 2106 distinct dice, n={len(x)}, W={target(len(x))}.&#x27;)
+
+
+def unequal_marks(offsets, first, singles):
+    &quot;&quot;&quot;Change one face in a marked block, then recompute both crossed edges.&quot;&quot;&quot;
+    m = len(first)
+    x = (0,)*m
+    old = die(1, offsets[0], x, singles)
+    new = die(1, offsets[1], add(x, first), singles)
+    W = target(len(old))
+    assert direct(old, new) == W
+    cases = 0
+    for j in [0, 5, 10, 23, 109, m-1]:
+        y = die(1, offsets[0], x, singles, broken=j)
+        correction = W-direct(y, die(1, offsets[1], x, singles, broken=j))
+        second = make_masks(m-1, [correction]*13)[0]
+        second.insert(j, 0)
+        y1 = die(1, offsets[1], add(x, second), singles, broken=j)
+        assert direct(y, y1) == W
+        u, v = W-direct(old, y1), W-direct(y, new)
+        k = max(0, u, v)
+        z = [0]*m
+        for digit, diff, count in [(0,1,k), (1,-1,k-u), (1,1,k-v)]:
+            for _ in range(count):
+                i = next(i for i in range(m) if i != j and not z[i]
+                         and first[i] == second[i] == digit)
+                z[i] = diff
+        y = die(1, offsets[0], add(x, z), singles, broken=j)
+        y1 = die(1, offsets[1], add(z, second), singles, broken=j)
+        assert direct(old, y1) == direct(y, new) == direct(y, y1) == W
+        cases += 1
+    print(f&#x27;{cases} exchanges after losing a mark checked on full dice.&#x27;)
+
+
+def residue_example():
+    # A shorter schedule than in the limiting argument. Check actual row capacities.
+    m, singles, period = 800, 1806, 90
+    first = [i % 13 for i in range(91)]
+    short = [tuple((i-t) % 13 for i in first) for t in range(13)]
+    long, x = [], tuple(first)
+    for t in range(period):
+        long.append(x)
+        x = tuple((off-1-(t == 1+i % (period-1))) % 13 for i, off in enumerate(x))
+    assert x == long[0] and len(set(long)) == period
+    assert short[:2] == long[:2]
+
+    def weights(schedule):
+        # Each winning concentrated block contributes 13². Work with twice the deficit.
+        result = []
+        for x, y in zip(schedule, schedule[1:]+schedule[:1]):
+            deficit = 1+3*m+4*(3*m+1)+singles+169*sum(1-2*(a &gt; b) for a, b in zip(x,y))
+            assert deficit % 2 == 0
+            result.append(1+deficit//2)
+        return result
+
+    ordinary = make_masks(m, weights(short))
+    auxiliary = [ordinary[0][:]]+[[0]*m for _ in range(period-1)]
+    fill(auxiliary, range(1, period), weights(long), 0)
+    sign_columns(auxiliary, first=1)
+    check_rows(auxiliary, weights(long))
+    unequal_marks(short, ordinary[0], singles)
+    edges, labels = {}, {}
+    for guard, schedule, masks in ((1, short, ordinary), (2, long, auxiliary)):
+        start = x = (guard-1,)+(0,)*(m-1)
+        for t, (off, mask) in enumerate(zip(schedule, masks, strict=True)):
+            labels[guard,t] = die(guard, off, x, singles)
+            edges[guard,t] = guard, (t+1) % len(schedule)
+            x = add(x, mask)
+        assert x == start
+    edges[1,0], edges[2,0] = edges[2,0], edges[1,0]
+    assert verify_cycle(edges, labels) == 103
+    n = len(labels[1,0])
+    print(f&#x27;13 + 90 = 103 distinct dice, n={n}, W={target(n)}, &#x27;
+          f&#x27;long mask weights {sorted(Counter(weights(long)).items())}.&#x27;)
+
+
+
+def boundary_checks():
+    # Independent unconditioned counts. Compare the full ordered lists even when
+    # the transfer crosses a block boundary. These trials need no large-n hypothesis.
+    rng = Random(130005)
+    tested = 0
+    parities = set()
+
+    def expand(blocks):
+        return tuple(i for i, count in enumerate(sum(blocks, []), 1) for _ in range(count))
+
+    def rotate(blocks, t):
+        return [x[t:]+x[:t] if len(x) == 13 else x for x in blocks]
+
+    def marked(letter):
+        return [int(i in LETTERS[letter]) for i in range(1, 7)]
+
+    for _ in range(24):
+        blocks = [[rng.randrange(5) for _ in range(n)] for n in (5,13,13,6,6,6)]
+        blocks[-1] = marked(0)
+        for t in range(13):
+            x, y = rotate(blocks, t), rotate(blocks, (t+1) % 13)
+            y[-1] = marked(t % 3)
+            full, other = expand(x), expand(y)
+            n = len(full)
+            parities.add(n % 2)
+            deficit2 = sum(sum(a)**2-2*sum(s*sum(b[:i]) for i, s in enumerate(a))
+                           for a, b in zip(x, y))
+            actual = direct(full, other)
+            assert 2*(target(n)-actual) == deficit2+2-n % 2
+            for p in (0, 1, 2, 3, 4):
+                if not blocks[p][-1]:
+                    continue
+                moved = [row[:] for row in blocks]
+                moved[p][-1] -= 1
+                moved[p+1][0] += 1
+                alt = expand(rotate(moved, t))
+                lost, gained = Counter(full)-Counter(alt), Counter(alt)-Counter(full)
+                assert sum(lost.values()) == sum(gained.values()) == 1
+                assert abs(next(iter(lost))-next(iter(gained))) &lt;= 25
+                assert abs(direct(alt, other)-actual) &lt;= 25*max(Counter(other).values())
+                tested += 1
+    assert parities == {0,1}
+    print(f&#x27;{tested} boundary transfers and 312 block comparisons, both parities.&#x27;)
+
+
+if __name__ == &#x27;__main__&#x27;:
+    if not __debug__:
+        raise SystemExit(&#x27;Enable assertions.&#x27;)
+    moment_tests()
+    test_masks()
+    boundary_checks()
+    join_small()
+    residue_example()
+</code></pre></details>
+<p><a href="#index">← Back to the index</a></p></article>
 <article id="mixed-cycle-obstructions" hidden>
 <a class="back" href="#index">← Question index</a>
 <div class="label">2612.35538v1 · Conjecture 8.1 <a href="#q72">Q072</a></div>
@@ -22701,10 +23487,10 @@ if __name__ == &quot;__main__&quot;:
 <p><a href="#index">← Back to the index</a></p></article>
 <article id="dice-cycle-exponent" hidden>
 <a class="back" href="#index">← Question index</a>
-<div class="label">2612.35806v1 · Problem 11.1, first question <a href="#q101">Q101</a> <a href="#q105">Q105</a></div>
+<div class="label">2612.35806v1 · Problem 11.1, first question <a href="#q101">Q101</a></div>
 <h1>The exponential growth rate of non-transitive dice cycles is two</h1>
 <aside><b>Verification scope</b><br>Lean checks the lemmas identified in the note. The remaining argument is written out, with a separate Python check. <a href="#dice-cycle-exponent-files">Source files ↓</a></aside>
-<p><a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.35806v1#page=18">Vadim Genkin, <em>Long non-transitive cycles of dice</em>, Problem 11.1, PDF p. 18</a> asks whether <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>log</mo><mn>2</mn></msub><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">\log_2 c(n)/n</annotation></semantics></math> has a limit. <strong>Yes, the limit is 2.</strong> This proves the exponential conclusion of <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.35806v1#page=19">Conjecture 11.3, p. 19</a>. The density questions and equality with the maximum packing remain unresolved here.</p>
+<aside>Follow-up · <a href="#dice-density">One cycle through almost all dice, with nearly every shorter length</a></aside><p><a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.35806v1#page=18">Vadim Genkin, <em>Long non-transitive cycles of dice</em>, Problem 11.1, PDF p. 18</a> asks whether <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>log</mo><mn>2</mn></msub><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">\log_2 c(n)/n</annotation></semantics></math> has a limit. <strong>Yes, the limit is 2.</strong> This proves the exponential conclusion of <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.35806v1#page=19">Conjecture 11.3, p. 19</a>. The density questions and equality with the maximum packing remain unresolved here.</p>
 <p>In fact for all sufficiently large <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> we get every cycle length from 3 through an integer <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> satisfying</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>log</mo><mn>2</mn></msub><mi>D</mi><mo>≥</mo><mn>2</mn><mi>n</mi><mo>−</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mrow><mn>2</mn><mi>/</mi><mn>3</mn></mrow></msup><mo>log</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
 \log_2 D \ge 2n-O(n^{2/3}\log n).
@@ -54599,6 +55385,55 @@ all('button[data-name]').forEach(b=>b.onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b.nextElementSibling.textContent],{type:'text/plain;charset=utf-8'}));
  a.download=b.dataset.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 });
+// Compare all nine rolls and inspect the three affected letters of a splice.
+if ($('dice-density')) {
+ const box=document.createElement('figure');
+ box.className='wordDemo';
+ const dice=[[2,3,5],[1,4,5],[1,3,6]];
+ const options=dice.map((v,i)=>`<option value="${i}">${i} · ${v.join(', ')}</option>`).join('');
+ box.innerHTML=`<div class="label">SIX RANKS &nbsp; / &nbsp; NINE COMPARISONS</div>
+ <h3>Where does one extra win come from?</h3>
+ <div class="actions">
+ <label>Row letter<select id="diceRow">${options}</select></label>
+ <label>Column letter<select id="diceCol">${options}</select></label></div>
+ <table id="diceGrid" aria-label="Wins by the row die against the column die"></table>
+ <output id="diceScore" aria-live="polite"></output>
+ <p>Count only strictly larger rolls. The two patterns have one face per pair of ranks. Changing a letter leaves all comparisons with other blocks unchanged.</p>
+ <h3>Join two cycles</h3>
+ <p>Each digit now stands for one marked block. A changed digit gives one extra win. Swap the destinations and check both totals.</p>
+ <div id="diceSwap" aria-live="polite"></div>
+ <div class="actions"><button id="diceCross" type="button" aria-pressed="false">Swap destinations</button></div>`;
+ $('dice-density').querySelector('aside').after(box);
+ $('diceCol').value='1';
+ function compare(){
+   const u=dice[$('diceRow').value],v=dice[$('diceCol').value];
+   let wins=0;
+   const rows=u.map(x=>`<tr><th scope="row">${x}</th>${v.map(y=>{
+     wins+=Number(x>y);
+     return `<td class="${x>y?'scoreWin':''}">${x>y?'Win':x===y?'Tie':'Loss'}</td>`;
+   }).join('')}</tr>`);
+   $('diceGrid').innerHTML=`<thead><tr><th scope="col">A / B</th>${v.map(y=>`<th scope="col">${y}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody>`;
+   $('diceScore').textContent=`${wins} of 9 wins. Three come from different pairs${wins===4?' and one from the same pair.':'.'}`;
+ }
+ $('diceRow').onchange=$('diceCol').onchange=compare;
+ compare();
+ function exchange(crossed){
+   const from=['000','121'],to=crossed?['201','110']:['110','201'];
+   $('diceSwap').innerHTML=from.map((x,i)=>{
+     let extra=0;
+     const digits=Array.from(to[i],(c,j)=>{
+       if(c===x[j])return c;
+       extra++;
+       return `<b>${c}</b>`;
+     }).join('');
+     return `<div>${x} → ${digits} &nbsp; +${extra} wins</div>`;
+   }).join('');
+   $('diceCross').setAttribute('aria-pressed',String(crossed));
+   $('diceCross').textContent=crossed?'Restore destinations':'Swap destinations';
+ }
+ $('diceCross').onclick=()=>exchange($('diceCross').getAttribute('aria-pressed')==='false');
+ exchange(false);
+}
 // Compare a single four-object test with all mixed codes on the same graph.
 if ($('mixed-cycle-obstructions')) {
  const box=document.createElement('figure');

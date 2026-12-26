@@ -1,5 +1,16 @@
 # Proof Index research audit · 26 December 2026
 
+## Almost spanning cycles in the exact dice graph
+
+**One construction, four questions.** The starting point is Vadim Genkin, [Long non-transitive cycles of dice](https://arxiv.org/abs/2612.35806v1), [definitions](https://arxiv.org/pdf/2612.35806v1#page=1), [Theorem 1.1](https://arxiv.org/pdf/2612.35806v1#page=2) and [Section 11](https://arxiv.org/pdf/2612.35806v1#page=18). The December 15 version and its precise strict-win threshold were checked against the PDF. Its SHA-256 is `59142654067b97b10c490f2ae4c88004214efa8f80104ffeefc0e416060f2374`.
+
+- **Q102 and Q103, proposed answers.** A cycle covers all but a fraction smaller than every fixed inverse power for sufficiently large size. A packing may consist of that same cycle. This addresses the density parts of Problem 11.1 and Conjecture 11.3. The earlier growth exponent argument for Q101 remains available separately.
+- **Q104 and Q105, partial results.** The same bound gives asymptotic agreement of the two optima. An additional cycle schedule supplies every length residue modulo 13. Exact equality for every size and the possible final gap in the length interval remain unresolved. The paper's linear length theorem handles a fixed initial interval.
+
+The main proof uses independent geometric coordinates conditioned on their sum, concentration for bounded sums and a permutation martingale. The probability and connectivity arguments require mathematical review. `python3 -I -B scripts/check_research.py dice-density` checks seven Lean 4.37.1 declarations and runs the finite examples. These include 2,106 distinct dice at order 2,004, a 103-cycle at order 10,192, six exchanges changing the mark set, 1,274 boundary transfers, and 98,120 choices of a column for the internal exchanges. Neither a full formalization nor a practical size threshold follows. With Playwright and Chromium, `python3 -I -B scripts/check_dice_widget.py` checks all letter pairs and the two exchange states on two screen sizes.
+
+Searches on arXiv included non-transitive dice, minimal advantage, Easlick, circumference and cycle packing. These searches found the paper and earlier related work including [Easlick](https://arxiv.org/abs/2610.40321). Searches of the Left to Solve PRs for the paper identifier and minimal-advantage dice gave no match. These are limited searches. No claim of priority, external review or upstream acceptance is made.
+
 ## Rates, colored arcs and random landmarks
 
 **557 entries in 101 notes.** Of 215 questions, 91 have proposed answers, 40 have partial results and 84 remain open here. Three existing questions changed status. The 342 additional series substitutions share a proof. The counts include 14 companion questions from other sources. An answer is an AI-assisted draft, with no claim of priority, peer review or acceptance.

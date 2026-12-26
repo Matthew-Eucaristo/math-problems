@@ -22,7 +22,11 @@ problems/
 
 ### 26 December 2026
 
-[Open the offline reader](docs/research.html) and select **Latest results**. The 101 notes cover 215 questions, with 91 proposed answers, 40 partial results and 84 open here. The additional 342 series entries share one theorem.
+[Join two dice cycles](docs/research.html#dice-density) and count the wins before and after swapping their destinations. One construction gives proposed answers to the two density questions in Genkin’s [Problem 11.1](https://arxiv.org/pdf/2612.35806v1#page=18). It also gives partial results on exact equality and the attainable lengths. The [argument and checks](problems/dice-density/) include two explicit cycles and seven Lean lemmas. The global proof awaits independent review.
+
+Select **Latest results** in the [offline reader](docs/research.html) for Q102–Q105. The 102 notes cover 215 questions, with 93 proposed answers, 41 partial results and 81 open here. The additional 342 series entries share one theorem.
+
+### Profiles, arcs and landmarks
 
 - [Color an arc](docs/research.html#baxter-face-bijection) to see a free direction become a unit arc. The proposed recursive bijection works in both directions.
 - [Compare the height curves](docs/research.html#hofstadter-gaussian-rate) for three edited Hofstadter maps. The proposed uniform error is O(log²(k+2)/k) after k half-steps.
