@@ -1,5 +1,15 @@
 # Proof Index research audit · 27 December 2026
 
+## Q220 · Sharp bounds for universal sums
+
+**One proposed answer.** [Skarka and Turek, Section 5, last question, p. 20](https://arxiv.org/pdf/2612.39172v1#page=20) asks about upper and lower bounds on alternate digits. [The note and interactive cover](https://matthew-eucaristo.github.io/math-problems/research.html#parity-bounds) treat universality for two infinite expansions with the same one-sided bound. The largest lower bounds allowing every sum are 1 for odd with odd, 3 for mixed and 5 for even with even. Requiring every even digit to be at least 6 excludes $7/10$. The least sufficient upper bounds are 2, 2 and 1. Every nonzero product occurs if signed integer parts are allowed. For lower bounds a positive target admits positive factors. The note does not classify all individual targets when universality fails.
+
+The proof uses a greedy sum rule and extends the difference argument in the preceding research round. It also uses the proposed Q218 product proof for sign changes at upper bound 1. The original question, paper version, Tang paper and PDF hashes match the materials listed under Q013 below. Additional arXiv searches for lower bounds, products, partial quotients and the authors of the earlier even results were inconclusive on priority. No matching Left to Solve target or PR was found by the arXiv identifier. No external submission or priority claim is implied.
+
+**Replay.** Run `python3 -I -B scripts/check_research.py parity-bounds mixed-continued-fractions` with Lean 4.37.1. The four declarations for Q220 verify rational interval comparisons, their coverage implication for rational test points and the inequalities for one recurring step. The independent Python calculation reconstructs the endpoints from the prefix digits. It covers both ends of the 32-row chain, all six mixed intervals and 720 finite rational product examples. Infinite limits, signs and the application to real numbers remain written arguments for review. Use `python3 scripts/check_parity_widget.py` with Playwright and Chromium to compare all 32 rows on two screen widths.
+
+There are now 218 questions with 101 answers including earlier work with attribution, 40 partial results and 77 open here. Adding 342 substitutions into a single theorem gives 560 entries. The offline reader has 108 notes. Later sections preserve their own historical totals.
+
 ## Alternating continued fractions · Q013, Q218 and Q219
 
 **Two proposed answers by one method.** The first two questions concern infinite simple continued fractions, with the odd partial quotients fixed at 1 in one expansion and the even ones fixed at 1 in the other. The integer part is indexed zero and is separate from both restrictions.

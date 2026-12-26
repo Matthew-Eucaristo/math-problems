@@ -60,7 +60,7 @@ with sync_playwright() as p:
             actual = page.locator('.entry').evaluate_all('xs=>xs.map(x=>x.getAttribute("href"))')
             assert sorted(actual) == sorted('research.html#'+key for key, s in cards.items()
                                             if status in (s, 'All'))
-        for query, target in [('Q13', 'q13'), ('Q218', 'q218'), ('Q219', 'q219'),
+        for query, target in [('Q220', 'q220'), ('Q13', 'q13'), ('Q218', 'q218'), ('Q219', 'q219'),
                               ('Q124', 'q124'), ('Q085', 'q85'), ('Q136', 'q175'),
                               ('Q137', 'q177'), ('A389066', 'A389066')]:
             page.fill('#search', query)

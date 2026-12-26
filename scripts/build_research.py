@@ -2,7 +2,9 @@
 import json
 import base64
 import subprocess
+from ast import literal_eval
 from collections import Counter
+from fractions import Fraction
 from html import escape as e
 from pathlib import Path
 
@@ -120,7 +122,35 @@ def checks():
     for path in sorted((ROOT/'scripts/checks').glob('*.py')):
         yield f'<details class="file" id="test-{path.stem}"><summary>{path.name}</summary><button type="button" data-name="{path.name}">Save file ↓</button><pre><code>{e(path.read_text())}</code></pre></details>'
 
+def parity_rows():
+    # Use the same prefix witness as the Lean certificate. Only the bar lengths
+    # are rounded for display. All endpoint labels come from exact arithmetic.
+    src = (ROOT/'problems'/'parity-bounds'/'Cover.lean').read_text()
+    witness = literal_eval('[' + src.split('def chain : List Row := [')[1].split(']')[0] + ']')
+
+    def prefix(row):
+        a, n, m = row
+        b = a*n+1
+        q = b*m+a
+        return [a,n,m] if m else [a], Fraction(n*m+1,q), q, Fraction(b,q)
+
+    result = []
+    x = Fraction(2,3)
+    for first, second, shift in witness:
+        a, u, q, h = prefix(first)
+        b, v, z, k = prefix(second)
+        w = min(1/(q*q*(5+h)), max((6+h)/(z*z*(6+k)), Fraction(1,3*q*z)))
+        high = u+v-shift
+        low = high-w
+        assert low <= x < high
+        result.append([a, b, shift, str(low), str(high), str(x), str(x-low),
+                       float(3*x-2), float(3*high-2), float((x-low)/w)])
+        x = high
+    assert len(result) == 32 and x == 1
+    return json.dumps(result)
+
 parts = {
+    'PARITYROWS':parity_rows(),
     'STEINER':base64.b64encode((ROOT/'certificates/Steiner-2047-factors.bin').read_bytes()).decode('ascii'),
     'CHECKS':'\n'.join(checks()),
     'CARDS':'\n'.join([card(i,x) for i,x in sorted(numbered,key=lambda pair:(not pair[1].get('recent',False),-pair[1].get('round',2)))]+[identity(r) for r in identities]),

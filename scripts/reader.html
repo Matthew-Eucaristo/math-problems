@@ -136,6 +136,12 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 #cfTrack #cfOverlap:before,#cfOverlap i{height:8px}
 #cfOverlap i{background:#b54b22}
 #cfBounds{display:flex;justify-content:space-between;font:13px var(--mono)}
+#parityDemo .bar{display:flex;height:17px;background:#fff}
+#parityDemo .bar span{background:#305586}
+#parityDemo #parityNew{background:#bd4e20}
+#parityDemo .bar:has(#parityRepeat){background:#bd4e20}
+#parityDemo .actions{justify-content:space-between}
+#parityDemo .legend{font:14px var(--mono);margin:6px 0}
 #mixedCF .actions{justify-content:flex-start}
 #cfWidth{color:#873514;font:600 14px var(--mono)}
 </style>
@@ -144,7 +150,7 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <header><div><div class="label">RESEARCH NOTES &nbsp; / &nbsp; DECEMBER 2026</div>
 <h1>@@N@@ entries<span style="color:var(--orange)">.</span></h1>
 <p>@@Q@@ questions from @@P@@ recent papers, @@EXT@@ more from earlier work, OEIS and Left to Solve, and @@I@@ empirical series identities evaluated with one shared proof. Browse @@M@@ notes, including earlier work.</p>
-<p>Read every note and save its code offline. <a href="#mixed-continued-fractions">Match two intervals</a>. <a href="#four-pair-path">Try the eight bags</a>. <a href="#ore-odd-tree">Move two branches</a>. <a href="#slow-claw-free">Play slow coloring</a>. <a href="#dice-density">Join two dice cycles</a>. <a href="#hofstadter-gaussian-rate">Compare Gaussian profiles</a> or <a href="#baxter-face-bijection">color an arc</a>. <a href="#mixed-cycle-obstructions">Test three paths</a>. <a href="#shortest-palindrome-witness">Split a binary word</a> or <a href="#cycle-reflection">reflect a cycle</a>. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
+<p>Read every note and save its code offline. <a href="#parity-bounds">Follow 32 intervals</a>. <a href="#mixed-continued-fractions">Match two intervals</a>. <a href="#four-pair-path">Try the eight bags</a>. <a href="#ore-odd-tree">Move two branches</a>. <a href="#slow-claw-free">Play slow coloring</a>. <a href="#dice-density">Join two dice cycles</a>. <a href="#hofstadter-gaussian-rate">Compare Gaussian profiles</a> or <a href="#baxter-face-bijection">color an arc</a>. <a href="#mixed-cycle-obstructions">Test three paths</a>. <a href="#shortest-palindrome-witness">Split a binary word</a> or <a href="#cycle-reflection">reflect a cycle</a>. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
 <figure><div class="label">FIG. 01 &nbsp; / &nbsp; GEOMETRY</div><h3>How many points keep six parts frozen?</h3>
 <p>Each part is a group of points. In a frozen partition every transfer would make two convex hulls intersect. Compare the sizes of two constructions.</p>
 <label for="dimension">Dimension <output id="dim">5</output></label>
@@ -192,6 +198,49 @@ all('button[data-name]').forEach(b=>b.onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b.nextElementSibling.textContent],{type:'text/plain;charset=utf-8'}));
  a.download=b.dataset.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 });
+// Q220. Exact labels and witness prefixes are read from the interval certificate.
+if ($('parity-bounds')) {
+ const rows=@@PARITYROWS@@;
+ const panel=document.createElement('figure');
+ panel.className='wordDemo';
+ panel.id='parityDemo';
+ panel.innerHTML=`<div class="label">Q220 &nbsp; / &nbsp; Two even restrictions</div>
+ <h3>How 32 intervals cover the last third</h3>
+ <p>Every even digit must be at least 5. Each row starts two continued fractions, then leaves room for infinite tails. Blue marks the part already reached from 2/3. Orange adds new sums.</p>
+ <div class="actions"><button id="parityBack">← Back</button><label for="parityRow" id="parityLabel"></label><button id="parityNext">Next →</button></div>
+ <input id="parityRow" type="range" min="1" max="32" value="1">
+ <div class="legend"><b>2/3</b><b>1</b></div>
+ <div class="bar" aria-hidden="true"><span id="parityPast"></span><span id="parityNew"></span></div>
+ <output for="parityRow" id="parityInfo"></output>
+ <p id="parityDigits"></p>
+ <div class="legend"><b>This row, enlarged</b></div>
+ <div class="bar" aria-hidden="true"><span id="parityRepeat"></span></div>
+ <div class="legend"><span id="parityLeft"></span><span id="parityRight"></span></div>
+ <p id="parityNote"></p>
+ <p>Each interval includes its left endpoint and excludes its right endpoint. The integer 1 has a separate construction in Section 4. The bars are rounded for display.</p>`;
+ const section=$('parity-bounds');
+ section.querySelector('table').after(panel);
+ function drawParity(){
+  const n=Number($('parityRow').value);
+  const [a,b,j,lo,hi,x,overlap,start,end,repeat]=rows[n-1];
+  $('parityLabel').textContent='Row '+n+' of '+rows.length;
+  $('parityBack').disabled=n===1;
+  $('parityNext').disabled=n===rows.length;
+  $('parityInfo').textContent='From '+x+' up to '+hi+' (excluded)';
+  $('parityDigits').textContent='Start with [0; '+a.join(', ')+', …] + [0; '+b.join(', ')+', …]'+(j?' − 1':'')+'.';
+  $('parityLeft').textContent=lo;
+  $('parityRight').textContent=hi;
+  $('parityPast').style.width=100*start+'%';
+  $('parityNew').style.width=100*(end-start)+'%';
+  $('parityRepeat').style.width=100*repeat+'%';
+  $('parityNote').textContent=n===1?'The first interval starts '+overlap+' before 2/3.':
+   (overlap==='0'?'The intervals meet exactly at '+x+'. This row includes that point.':'This row overlaps the part already covered by '+overlap+'.');
+ }
+ $('parityRow').oninput=drawParity;
+ $('parityBack').onclick=()=>{$('parityRow').stepDown();drawParity()};
+ $('parityNext').onclick=()=>{$('parityRow').stepUp();drawParity()};
+ drawParity();
+}
 // Q013. Two finite traces. Endpoints are checked separately from exact CF matrices.
 if ($('mixed-continued-fractions')) {
  const panel=document.createElement('figure');

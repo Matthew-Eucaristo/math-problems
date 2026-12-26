@@ -988,8 +988,7 @@
       "slug": "mixed-continued-fractions",
       "group": "Geometry & numbers",
       "status": "Answer",
-      "number": 13,
-      "recent": true
+      "number": 13
     },
     {
       "id": "2612.30438",
@@ -3750,8 +3749,7 @@
       "status": "Answer",
       "slug": "mixed-continued-fractions",
       "why": "Write x as (k−u)/(l−v). For rational x start at a shared origin. For irrational x first choose integers k and l so that k−xl is small.",
-      "test": "Yes, with positive factors and second integer part 0. The proposed proof gives infinitely many representations for each target.",
-      "recent": true
+      "test": "Yes, with positive factors and second integer part 0. The proposed proof gives infinitely many representations for each target."
     },
     {
       "id": "2612.39172",
@@ -3765,7 +3763,21 @@
       "status": "Partial",
       "slug": "mixed-continued-fractions",
       "why": "Compare fractional parts of reciprocals. Allow signed integer parts, which require a separate check when both factors are negative.",
-      "test": "For infinite mixed expansions with odd digits r on one side and even digits r on the other, no integer is a sum and 1/r is never a product. Other arrangements and a full classification remain open here.",
+      "test": "For infinite mixed expansions with odd digits r on one side and even digits r on the other, no integer is a sum and 1/r is never a product. Other arrangements and a full classification remain open here."
+    },
+    {
+      "id": "2612.39172",
+      "number": 220,
+      "page": 20,
+      "section": "Section 5, fourth question",
+      "version": 1,
+      "group": "Geometry & numbers",
+      "question": "When do two infinite continued fractions with the same upper or lower bound on odd or even partial quotients represent all real sums and all nonzero products?",
+      "round": 10,
+      "status": "Answer",
+      "slug": "parity-bounds",
+      "why": "Alternate the choice of digit pairs to reduce a positive remainder, or overlap two intervals for a difference. A chain of 32 rational intervals covers the last third of the even sum proof.",
+      "test": "For lower bounds the largest universal sum thresholds are 1 for odd with odd, 3 for mixed and 5 for even with even. The least upper bounds needed are 2, 2 and 1 respectively. All nonzero products occur with signed integer parts.",
       "recent": true
     }
   ],

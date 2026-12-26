@@ -22,7 +22,9 @@ problems/
 
 ### 27 December 2026
 
-The [homepage](https://matthew-eucaristo.github.io/math-problems/) lists all 559 entries. Its 217 questions comprise 100 answers including earlier work with attribution, 40 partial results and 77 open questions here. The remaining 342 entries evaluate different series by one theorem. The [paper notes tab](https://matthew-eucaristo.github.io/math-problems/?view=notes) counts 163 notes on 121 papers separately. These views overlap.
+The [homepage](https://matthew-eucaristo.github.io/math-problems/) lists all 560 entries. Its 218 questions comprise 101 answers including earlier work with attribution, 40 partial results and 77 open questions here. The remaining 342 entries evaluate different series by one theorem. The [paper notes tab](https://matthew-eucaristo.github.io/math-problems/?view=notes) counts 164 notes on 121 papers separately. These views overlap.
+
+[Explore the 32 intervals](docs/research.html#parity-bounds) in the [proposed answer to Q220](problems/parity-bounds/). Even digits at least 5 still allow every real sum. Raising the minimum to 6 rules out 7/10. The product result allows signed integer parts. [Lean](problems/parity-bounds/Cover.lean) checks the finite certificate and local inequalities. The infinite constructions are written proofs. Run `python3 scripts/check_parity_widget.py` to compare the diagram with the [exact replay](problems/parity-bounds/verify.py).
 
 [Follow two continued fractions](docs/research.html#mixed-continued-fractions). A [single argument](problems/mixed-continued-fractions/) gives proposed answers to the mixed sum and product questions of Skarka and Turek. Every positive product occurs, and the sums miss exactly one fractional part. For larger fixed digits the note gives two obstructions in the mixed case. [Lean](problems/mixed-continued-fractions/Refine.lean) checks local interval comparisons. The infinite expansion argument is written. Run `python3 scripts/check_mixed_widget.py` with Playwright and Chromium to check both diagrams against exact calculations.
 

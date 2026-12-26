@@ -136,15 +136,21 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 #cfTrack #cfOverlap:before,#cfOverlap i{height:8px}
 #cfOverlap i{background:#b54b22}
 #cfBounds{display:flex;justify-content:space-between;font:13px var(--mono)}
+#parityDemo .bar{display:flex;height:17px;background:#fff}
+#parityDemo .bar span{background:#305586}
+#parityDemo #parityNew{background:#bd4e20}
+#parityDemo .bar:has(#parityRepeat){background:#bd4e20}
+#parityDemo .actions{justify-content:space-between}
+#parityDemo .legend{font:14px var(--mono);margin:6px 0}
 #mixedCF .actions{justify-content:flex-start}
 #cfWidth{color:#873514;font:600 14px var(--mono)}
 </style>
 <nav><a href="#index">● &nbsp;Proof Index</a><span>Matthew Eucaristo &nbsp;/&nbsp; 27 Dec 2026</span><a href="#archive">Earlier notes ↓</a></nav>
 <main><div id="index">
 <header><div><div class="label">RESEARCH NOTES &nbsp; / &nbsp; DECEMBER 2026</div>
-<h1>559 entries<span style="color:var(--orange)">.</span></h1>
-<p>203 questions from 82 recent papers, 14 more from earlier work, OEIS and Left to Solve, and 342 empirical series identities evaluated with one shared proof. Browse 107 notes, including earlier work.</p>
-<p>Read every note and save its code offline. <a href="#mixed-continued-fractions">Match two intervals</a>. <a href="#four-pair-path">Try the eight bags</a>. <a href="#ore-odd-tree">Move two branches</a>. <a href="#slow-claw-free">Play slow coloring</a>. <a href="#dice-density">Join two dice cycles</a>. <a href="#hofstadter-gaussian-rate">Compare Gaussian profiles</a> or <a href="#baxter-face-bijection">color an arc</a>. <a href="#mixed-cycle-obstructions">Test three paths</a>. <a href="#shortest-palindrome-witness">Split a binary word</a> or <a href="#cycle-reflection">reflect a cycle</a>. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
+<h1>560 entries<span style="color:var(--orange)">.</span></h1>
+<p>204 questions from 82 recent papers, 14 more from earlier work, OEIS and Left to Solve, and 342 empirical series identities evaluated with one shared proof. Browse 108 notes, including earlier work.</p>
+<p>Read every note and save its code offline. <a href="#parity-bounds">Follow 32 intervals</a>. <a href="#mixed-continued-fractions">Match two intervals</a>. <a href="#four-pair-path">Try the eight bags</a>. <a href="#ore-odd-tree">Move two branches</a>. <a href="#slow-claw-free">Play slow coloring</a>. <a href="#dice-density">Join two dice cycles</a>. <a href="#hofstadter-gaussian-rate">Compare Gaussian profiles</a> or <a href="#baxter-face-bijection">color an arc</a>. <a href="#mixed-cycle-obstructions">Test three paths</a>. <a href="#shortest-palindrome-witness">Split a binary word</a> or <a href="#cycle-reflection">reflect a cycle</a>. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
 <figure><div class="label">FIG. 01 &nbsp; / &nbsp; GEOMETRY</div><h3>How many points keep six parts frozen?</h3>
 <p>Each part is a group of points. In a frozen partition every transfer would make two convex hulls intersect. Compare the sizes of two constructions.</p>
 <label for="dimension">Dimension <output id="dim">5</output></label>
@@ -153,30 +159,30 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <div class="legend">Shared directions <strong id="new"></strong></div><div class="bar"><span id="short"></span></div>
 <p><a href="#thin-lift">See the construction and proof →</a></p></figure></header>
 <div class="band"><b>Identity</b> labels one exact substitution into a common theorem. The original conjectures are Simon Plouffe’s. OEIS data and adapted formulas © OEIS Foundation, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <b>Answer</b> covers the stated question under its assumptions. <b>Partial</b> covers a subcase, bound or restriction. <b>Open</b> gives a starting test or approach. Several questions can share a note. Formal checks apply only to the named Lean statements. These AI-assisted drafts carry no claim of priority, peer review or acceptance by Left to Solve.</div>
-<div class="actions"><input id="search" type="search" aria-label="Search the questions" placeholder="Search a question, source, author or ID…"><select id="round" aria-label="Research round"><option value="">All rounds</option><option value="recent">Latest results · 3</option><option value="3">Second collection · 446</option><option value="2">First 100</option></select><select id="subject" aria-label="Filter by subject"><option value="">All subjects</option><option>Dedekind eta</option><option>Euler products</option><option>Games &amp; strategies</option><option>Geometry &amp; numbers</option><option>Graphs</option><option>Jacobi theta</option><option>Lattice points</option><option>Lattice walks</option><option>Lattices</option><option>Left to Solve</option><option>OEIS</option><option>Permutations</option><option>Ramanujan theta</option><option>Triangular numbers</option><option>Words &amp; orders</option></select></div>
-<div class="filters"><button data-filter="" aria-pressed="true">All 559</button><button data-filter="Answer">Answers 100</button><button data-filter="Partial">Partial 40</button><button data-filter="Open">Open 77</button><button data-filter="Identity">Identities 342</button><span id="matches" aria-live="polite" class="compact"></span></div>
+<div class="actions"><input id="search" type="search" aria-label="Search the questions" placeholder="Search a question, source, author or ID…"><select id="round" aria-label="Research round"><option value="">All rounds</option><option value="recent">Latest results · 1</option><option value="3">Second collection · 446</option><option value="2">First 100</option></select><select id="subject" aria-label="Filter by subject"><option value="">All subjects</option><option>Dedekind eta</option><option>Euler products</option><option>Games &amp; strategies</option><option>Geometry &amp; numbers</option><option>Graphs</option><option>Jacobi theta</option><option>Lattice points</option><option>Lattice walks</option><option>Lattices</option><option>Left to Solve</option><option>OEIS</option><option>Permutations</option><option>Ramanujan theta</option><option>Triangular numbers</option><option>Words &amp; orders</option></select></div>
+<div class="filters"><button data-filter="" aria-pressed="true">All 560</button><button data-filter="Answer">Answers 101</button><button data-filter="Partial">Partial 40</button><button data-filter="Open">Open 77</button><button data-filter="Identity">Identities 342</button><span id="matches" aria-live="polite" class="compact"></span></div>
 <p id="empty" hidden>No matches. <button id="reset">Reset filters</button></p>
-<div id="cards"><section class="card" id="q218" data-round="9" data-recent="1" data-group="Geometry &amp; numbers" data-status="Answer">
+<div id="cards"><section class="card" id="q220" data-round="10" data-recent="1" data-group="Geometry &amp; numbers" data-status="Answer">
+<div class="label"><a href="#q220">Q220</a><b class="Answer">Answer</b>Geometry &amp; numbers</div>
+<h3>When do two infinite continued fractions with the same upper or lower bound on odd or even partial quotients represent all real sums and all nonzero products?</h3>
+<p>For lower bounds the largest universal sum thresholds are 1 for odd with odd, 3 for mixed and 5 for even with even. The least upper bounds needed are 2, 2 and 1 respectively. All nonzero products occur with signed integer parts.</p>
+<details><summary>Approach and source</summary><p>Alternate the choice of digit pairs to reduce a positive remainder, or overlap two intervals for a difference. A chain of 32 rational intervals covers the last third of the even sum proof.</p>
+<p>Representing numbers as sums and products of continued fractions with special partial quotients<br>Richard Skarka, Ondřej Turek · 2026-12-23</p></details>
+<footer><a class="cta" href="#parity-bounds">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.39172v1#page=20" target="_blank" rel="noopener noreferrer">2612.39172v1 · p. 20 ↗</a><span>Section 5, fourth question</span></footer></section>
+<section class="card" id="q218" data-round="9" data-recent="0" data-group="Geometry &amp; numbers" data-status="Answer">
 <div class="label"><a href="#q218">Q218</a><b class="Answer">Answer</b>Geometry &amp; numbers</div>
 <h3>Is every positive real a product of two infinite simple continued fractions, one with all odd partial quotients equal to 1 and one with all even partial quotients after the integer part equal to 1?</h3>
 <p>Yes, with positive factors and second integer part 0. The proposed proof gives infinitely many representations for each target.</p>
 <details><summary>Approach and source</summary><p>Write x as (k−u)/(l−v). For rational x start at a shared origin. For irrational x first choose integers k and l so that k−xl is small.</p>
 <p>Representing numbers as sums and products of continued fractions with special partial quotients<br>Richard Skarka, Ondřej Turek · 2026-12-23</p></details>
 <footer><a class="cta" href="#mixed-continued-fractions">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.39172v1#page=19" target="_blank" rel="noopener noreferrer">2612.39172v1 · p. 19 ↗</a><span>Section 5, second question</span></footer></section>
-<section class="card" id="q219" data-round="9" data-recent="1" data-group="Geometry &amp; numbers" data-status="Partial">
+<section class="card" id="q219" data-round="9" data-recent="0" data-group="Geometry &amp; numbers" data-status="Partial">
 <div class="label"><a href="#q219">Q219</a><b class="Partial">Partial</b>Geometry &amp; numbers</div>
 <h3>For fixed integers r &gt; 1, what can be said about sums and products of continued fractions with all partial quotients of a specified parity equal to r?</h3>
 <p>For infinite mixed expansions with odd digits r on one side and even digits r on the other, no integer is a sum and 1/r is never a product. Other arrangements and a full classification remain open here.</p>
 <details><summary>Approach and source</summary><p>Compare fractional parts of reciprocals. Allow signed integer parts, which require a separate check when both factors are negative.</p>
 <p>Representing numbers as sums and products of continued fractions with special partial quotients<br>Richard Skarka, Ondřej Turek · 2026-12-23</p></details>
 <footer><a class="cta" href="#mixed-continued-fractions">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.39172v1#page=20" target="_blank" rel="noopener noreferrer">2612.39172v1 · p. 20 ↗</a><span>Section 5, third question</span></footer></section>
-<section class="card" id="q13" data-round="2" data-recent="1" data-group="Geometry &amp; numbers" data-status="Answer">
-<div class="label"><a href="#q13">Q013</a><b class="Answer">Answer</b>Geometry &amp; numbers</div>
-<h3>When the fractional part of x differs from (√5−1)/2, is x a sum of two infinite simple continued fractions [a₀;1,a₂,1,…] and [1;b₁,1,b₃,…]?</h3>
-<p>Yes. The exact difference interval is (−(1−τ), τ) for τ = (√5−1)/2. Its integer translates omit just the specified fractional part. The note includes a periodic example for 1/4.</p>
-<details><summary>Approach and source</summary><p>Write the fractional parts as 1−u and v. To get v−u, keep their shifted intervals overlapping and force a new digit on each side in turn.</p>
-<p>Representing numbers as sums and products of continued fractions with special partial quotients<br>Richard Skarka, Ondřej Turek · 2026-12-23</p></details>
-<footer><a class="cta" href="#mixed-continued-fractions">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.39172v1#page=6" target="_blank" rel="noopener noreferrer">2612.39172v1 · p. 6 ↗</a><span>Remark 1, equation (11)</span></footer></section>
 <section class="card" id="q213" data-round="8" data-recent="0" data-group="Left to Solve" data-status="Answer">
 <div class="label"><a href="#q213">Q213</a><b class="Answer">Answer</b>Left to Solve</div>
 <h3>Which recurrence holds for the A000382 program, and does one quarter of the fourth cyclic permutation column give the same answer?</h3>
@@ -1066,6 +1072,13 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <details><summary>Approach and source</summary><p>Truncate all prime coordinates, then control the omitted tail by a product of geometric sums.</p>
 <p>Exact Tiling Probabilities for Arbitrary Cardinalities<br>Xianyang Xu, Wenchuan Hu, Chao Wang, Erxiao Wang, Fuhai Zhu · 2026-12-18</p></details>
 <footer><a class="cta" href="#tiling-profile">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.30438v1#page=32" target="_blank" rel="noopener noreferrer">2612.30438v1 · p. 32 ↗</a><span>§12, support of the second-order term</span></footer></section>
+<section class="card" id="q13" data-round="2" data-recent="0" data-group="Geometry &amp; numbers" data-status="Answer">
+<div class="label"><a href="#q13">Q013</a><b class="Answer">Answer</b>Geometry &amp; numbers</div>
+<h3>When the fractional part of x differs from (√5−1)/2, is x a sum of two infinite simple continued fractions [a₀;1,a₂,1,…] and [1;b₁,1,b₃,…]?</h3>
+<p>Yes. The exact difference interval is (−(1−τ), τ) for τ = (√5−1)/2. Its integer translates omit just the specified fractional part. The note includes a periodic example for 1/4.</p>
+<details><summary>Approach and source</summary><p>Write the fractional parts as 1−u and v. To get v−u, keep their shifted intervals overlapping and force a new digit on each side in turn.</p>
+<p>Representing numbers as sums and products of continued fractions with special partial quotients<br>Richard Skarka, Ondřej Turek · 2026-12-23</p></details>
+<footer><a class="cta" href="#mixed-continued-fractions">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.39172v1#page=6" target="_blank" rel="noopener noreferrer">2612.39172v1 · p. 6 ↗</a><span>Remark 1, equation (11)</span></footer></section>
 <section class="card" id="q14" data-round="2" data-recent="0" data-group="Geometry &amp; numbers" data-status="Answer">
 <div class="label"><a href="#q14">Q014</a><b class="Answer">Answer</b>Geometry &amp; numbers</div>
 <h3>In the normalized tiling sum (31), group the correction by the number of positive gaps before selected prime-power levels. Does stopping after a prescribed number of nonempty gaps admit a uniform relative error bound sharp enough to isolate the next layer?</h3>
@@ -7967,6 +7980,755 @@ if __name__ == &quot;__main__&quot;:
 <a class="archive" href="#rajchgot-denominator"><span>2612.29788</span>A denominator for every pair of Rajchgot defects →</a>
 <a class="archive" href="#partition-offsets"><span>2612.35794</span>When the partition graphs stabilize →</a></div>
 </div>
+<article id="parity-bounds" hidden>
+<a class="back" href="#index">← Question index</a>
+<div class="label">2612.39172v1 · Section 5, fourth question <a href="#q220">Q220</a></div>
+<h1>How large can the required digits be?</h1>
+<aside><b>Verification scope</b><br>Proposed universality classification for a common one-sided bound. Lean verifies finite rational interval certificates and local inequalities. Python replays them from continued fraction digits. The infinite constructions are written proofs for review. <a href="#parity-bounds-files">Source files ↓</a></aside>
+<p><strong>Proposed answer to Q220.</strong> Skarka and Turek ask about one-sided bounds on alternate partial quotients in <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.39172v1#page=20">Section 5, last question, p. 20</a>. We determine when the representations are universal, with the same bound and direction in both expansions. The two parities can be chosen separately.</p>
+<p>Use infinite simple continued fractions <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>a</mi><mn>0</mn></msub><mo>;</mo><msub><mi>a</mi><mn>1</mn></msub><mo>,</mo><msub><mi>a</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[a_0;a_1,a_2,\ldots]</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>0</mn></msub><mo>∈</mo><mi>ℤ</mi></mrow><annotation encoding="application/x-tex">a_0\in\mathbb Z</annotation></semantics></math> unrestricted and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_i</annotation></semantics></math> positive integers for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">i\ge1</annotation></semantics></math>. Write O for a restriction on the odd indices and E for a restriction on the positive even indices. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r\ge1</annotation></semantics></math> be an integer.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Restriction on each expansion</th>
+<th>O + O covers all reals</th>
+<th>O + E covers all reals</th>
+<th>E + E covers all reals</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Digits at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math></td>
+<td>exactly if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">r\ge2</annotation></semantics></math></td>
+<td>exactly if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">r\ge2</annotation></semantics></math></td>
+<td>always</td>
+</tr>
+<tr class="even">
+<td>Digits at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math></td>
+<td>exactly if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r=1</annotation></semantics></math></td>
+<td>exactly if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≤</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">r\le3</annotation></semantics></math></td>
+<td>exactly if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≤</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">r\le5</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Every nonzero real is a product in all six cases.</strong> Zero is impossible since the factors are irrational. For the lower bounds, positive targets even have positive factors. The upper-bound assertion allows <em>two negative factors</em>. This matters. If both factors must be positive and have odd digits at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>, both exceed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">1/(r+1)</annotation></semantics></math>.</p>
+<p>For example, demand that every even digit be at least 5. Every real is still a sum. Change 5 to 6 and even <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mi>/</mi><mn>10</mn></mrow><annotation encoding="application/x-tex">7/10</annotation></semantics></math> fails. In contrast, one can require every even digit to be at least a million and still obtain every positive product.</p>
+<p>The proof uses two constructions. For a sum of two small tails, pay down the target with one digit pair at a time, alternating sides. For a difference, keep two intervals overlapping, with a separate rule to prevent termination. Sections 3 and 4 use these tools for the lower bounds on sums. Sections 5 and 6 deal with products and upper bounds.</p>
+<h2 id="parity-bounds-1-paying-down-a-target">1. Paying down a target</h2>
+<p>Use the set <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>r</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>;</mo><msub><mi>n</mi><mn>1</mn></msub><mo>,</mo><mn>1</mn><mo>,</mo><msub><mi>n</mi><mn>2</mn></msub><mo>,</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>∣</mo><msub><mi>n</mi><mi>i</mi></msub><mo>≥</mo><mi>r</mi><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> for every </mtext><mspace width="0.333em"></mspace></mrow><mi>i</mi><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+K_r=\{[0;n_1,1,n_2,1,\ldots]\mid n_i\ge r\text{ for every }i\}.
+</annotation></semantics></math> For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">s&gt;0</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>h</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0\le h\le1</annotation></semantics></math> write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mrow><mi>s</mi><mo>,</mo><mi>h</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>s</mi><mi>z</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>h</mi><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">F_{s,h}(z)=sz/(1+hz)</annotation></semantics></math>. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>;</mo><mi>n</mi><mo>,</mo><mn>1</mn><mo>+</mo><mi>z</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">f_n(z)=[0;n,1+z]</annotation></semantics></math>, direct substitution gives <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mrow><mi>s</mi><mo>,</mo><mi>h</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>f</mi><mi>n</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>s</mi><mi>/</mi><mi>d</mi><mo>+</mo><msub><mi>F</mi><mrow><mi>s</mi><mi>/</mi><msup><mi>d</mi><mn>2</mn></msup><mo>,</mo><mspace width="0.167em"></mspace><mn>1</mn><mo>−</mo><mn>1</mn><mi>/</mi><mi>d</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>d</mi><mo>=</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>+</mo><mi>h</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+F_{s,h}(f_n(z))=s/d+F_{s/d^2,\,1-1/d}(z),\qquad d=n+1+h.
+</annotation></semantics></math></p>
+<p><strong>Sum lemma.</strong> For a second map <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mrow><mi>p</mi><mo>,</mo><mi>H</mi></mrow></msub><annotation encoding="application/x-tex">F_{p,H}</annotation></semantics></math> of the same type, the equation <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><msub><mi>F</mi><mrow><mi>s</mi><mo>,</mo><mi>h</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>F</mi><mrow><mi>p</mi><mo>,</mo><mi>H</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>u</mi><mo>,</mo><mi>v</mi><mo>∈</mo><msub><mi>K</mi><mi>r</mi></msub></mrow><annotation encoding="application/x-tex">
+t=F_{s,h}(u)+F_{p,H}(v),\qquad u,v\in K_r
+</annotation></semantics></math> has a solution whenever <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>t</mi><mo>≤</mo><mi>s</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>+</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mo>min</mo><mo stretchy="false" form="prefix">{</mo><mi>t</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>+</mo><mn>1</mn><mo>+</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="0.167em"></mspace><msup><mi>t</mi><mn>2</mn></msup><mi>/</mi><mi>s</mi><mo stretchy="false" form="postfix">}</mo><mo>≤</mo><mi>p</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>+</mo><mn>1</mn><mo>+</mo><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+0&lt;t\le s/(r+h),\qquad
+\min\{t/(r+1+h),\,t^2/s\}\le p/(r+1+H).
+</annotation></semantics></math> In particular for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mi>H</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h=H=0</annotation></semantics></math> it suffices that <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>t</mi><mo>≤</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mi>/</mi><mi>r</mi><mo>,</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">0&lt;t\le\min(s/r,p)</annotation></semantics></math>.</p>
+<p><strong>Rule.</strong> Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> now denote the unpaid amount. On the active side write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mi>s</mi><mi>/</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">R=s/t</annotation></semantics></math> and on the waiting side <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mi>p</mi><mi>/</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">P=p/t</annotation></semantics></math>. Choose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mo stretchy="false" form="prefix">⌊</mo><mi>R</mi><mo>−</mo><mi>h</mi><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">n=\lfloor R-h\rfloor</annotation></semantics></math>, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>−</mo><mn>1</mn><mo>≤</mo><mi>R</mi><mo>&lt;</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">d-1\le R&lt;d</annotation></semantics></math>. Subtract <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mi>/</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">s/d</annotation></semantics></math> and update the active map by the displayed identity. The new amount is <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mi>′</mi><mo>=</mo><mi>t</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>−</mo><mi>R</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>d</mi><mo>,</mo><mspace width="1.0em"></mspace><mn>0</mn><mo>&lt;</mo><mi>t</mi><mi>′</mi><mo>≤</mo><mi>t</mi><mi>/</mi><mi>d</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+t&#39;=t(d-R)/d,\quad 0&lt;t&#39;\le t/d.
+</annotation></semantics></math> Thus even an exact integer in the floor operation leaves a positive remainder. The updated side has shape <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mi>′</mi><mo>=</mo><mn>1</mn><mo>−</mo><mn>1</mn><mi>/</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">h&#39;=1-1/d</annotation></semantics></math> and scale divided by the new amount <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>s</mi><mi>/</mi><msup><mi>d</mi><mn>2</mn></msup></mrow><mrow><mi>t</mi><mi>′</mi></mrow></mfrac><mo>=</mo><mfrac><mi>R</mi><mrow><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>−</mo><mi>R</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>≥</mo><mi>h</mi><mi>′</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\frac{s/d^2}{t&#39;}=\frac{R}{d(d-R)}\ge h&#39;.
+</annotation></semantics></math> Swap sides.</p>
+<p><strong>Why the digits stay large.</strong> We maintain three inequalities at the start of each turn after the first two. <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>≥</mo><mi>r</mi><mo>+</mo><mi>h</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>P</mi><mo>≥</mo><mi>H</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>+</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mi>r</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+R\ge r+h,\qquad P\ge H,\qquad H(r+h)\ge r.
+</annotation></semantics></math> Indeed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">n\ge r</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">H(d-1)\ge r</annotation></semantics></math>. The waiting side gets a ratio at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>d</mi><mo>≥</mo><mi>H</mi><mi>d</mi><mo>≥</mo><mi>r</mi><mo>+</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">Pd\ge Hd\ge r+H</annotation></semantics></math>. The updated side has ratio at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">h&#39;</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>+</mo><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">h&#39;(r+H)\ge r</annotation></semantics></math> is equivalent to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">H(d-1)\ge r</annotation></semantics></math>. This proves preservation.</p>
+<p><strong>Starting the rule.</strong> The first digit is legal. Since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mn>1</mn></msub><mo>≥</mo><mi>r</mi><mo>+</mo><mn>1</mn><mo>+</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">d_1\ge r+1+h</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mn>1</mn></msub><mo>&gt;</mo><mi>s</mi><mi>/</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">d_1&gt;s/t</annotation></semantics></math>, the two hypotheses give <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mi>′</mi><mo>≤</mo><mi>p</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>+</mo><mn>1</mn><mo>+</mo><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">t&#39;\le p/(r+1+H)</annotation></semantics></math>. Thus the second digit is at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r+1</annotation></semantics></math>. The first updated shape <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mn>1</mn></msub><annotation encoding="application/x-tex">h_1</annotation></semantics></math> is at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r/(r+1)</annotation></semantics></math>, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>1</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>d</mi><mn>2</mn></msub><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">h_1(d_2-1)\ge r</annotation></semantics></math>. At turn two the waiting ratio is at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>h</mi><mn>1</mn></msub><annotation encoding="application/x-tex">h_1</annotation></semantics></math>. The same preservation calculation, using this last product inequality directly, gives all three inequalities at turn three. Now the rule continues forever. The remainder at least halves each turn, and the scale on each side drops by a factor of at least four on each visit. Both expansions are infinite and the identity passes to their limits.</p>
+<h2 id="parity-bounds-2-overlapping-intervals-for-a-difference">2. Overlapping intervals for a difference</h2>
+<p>Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math> for the positive root of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>θ</mi><mn>2</mn></msup><mo>+</mo><mi>r</mi><mi>θ</mi><mo>=</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">\theta^2+r\theta=r</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>1</mn><mo>−</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">\beta=1-\theta</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mi>θ</mi><mi>/</mi><mi>β</mi><mo>=</mo><mi>r</mi><mo>+</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">\lambda=\theta/\beta=r+\theta</annotation></semantics></math>. The maximum of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>r</mi></msub><annotation encoding="application/x-tex">K_r</annotation></semantics></math> is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>+</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">1/(r+\theta)</annotation></semantics></math>, obtained by repeating <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(r,1)</annotation></semantics></math>. Indeed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>f</mi><mi>n</mi></msub><annotation encoding="application/x-tex">f_n</annotation></semantics></math> is increasing, decreases with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> and has derivative at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math> on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math>. Zero is an excluded endpoint.</p>
+<p>A node consists of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><msub><mi>F</mi><mrow><mi>s</mi><mo>,</mo><mi>h</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>K</mi><mi>r</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">a+F_{s,h}(K_r)</annotation></semantics></math> with an extra lower bound <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>≥</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">N\ge r</annotation></semantics></math> on the first digit. Its spanning interval has width <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mi>s</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>+</mo><mi>h</mi><mo>+</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">w=s/(N+h+\theta)</annotation></semantics></math> and left endpoint <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>. Skip <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> by increasing it by one, or commit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(N,1)</annotation></semantics></math> by the formula of Section 1 and reset <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mi>N</mi><mo>+</mo><mn>1</mn><mo>+</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">d=N+1+h</annotation></semantics></math>, the two child widths and intervening gap, in order, are <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mfrac><mi>s</mi><mrow><mi>d</mi><mo>+</mo><mi>θ</mi></mrow></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mi>g</mi><mo>=</mo><mfrac><mrow><mi>s</mi><mi>θ</mi></mrow><mrow><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>+</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mi>B</mi><mo>=</mo><mfrac><mrow><mi>s</mi><mi>β</mi></mrow><mrow><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>−</mo><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+L=\frac{s}{d+\theta},\quad g=\frac{s\theta}{d(d+\theta)},\quad
+B=\frac{s\beta}{d(d-\beta)}.
+</annotation></semantics></math> In particular <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>/</mi><mi>g</mi><mo>&gt;</mo><mi>λ</mi><mo>,</mo><mspace width="2.0em"></mspace><mn>1</mn><mi>/</mi><mi>λ</mi><mo>&lt;</mo><mi>B</mi><mi>/</mi><mi>g</mi><mo>≤</mo><mn>1</mn><mo>,</mo><mspace width="2.0em"></mspace><mi>g</mi><mi>/</mi><mi>w</mi><mo>&lt;</mo><mi>θ</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+L/g&gt;\lambda,\qquad 1/\lambda&lt;B/g\le1,\qquad g/w&lt;\theta/(r+1).
+</annotation></semantics></math> For the upper bound on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>/</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">B/g</annotation></semantics></math> use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>θ</mi><mo>−</mo><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>d</mi><mo>≥</mo><mn>2</mn><mi>β</mi><mi>θ</mi></mrow><annotation encoding="application/x-tex">(\theta-\beta)d\ge2\beta\theta</annotation></semantics></math>, with equality possible at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>d</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">r=1,d=2</annotation></semantics></math>. Neither next gap increases.</p>
+<p>Call a pair compatible if the intervals overlap in positive length and each gap is shorter than the opposite width. We use the following cases of an intersection lemma.</p>
+<ol type="1">
+<li>For any <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>, a compatible pair has a common infinite value if no two descendant left endpoints can ever agree, including the initial ones.</li>
+<li>For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r=1</annotation></semantics></math> or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math> the same holds if both initial shapes are rational, the initial scale ratio is a square of a positive rational and the initial endpoints on the left are distinct or the scales are different. In the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r=1</annotation></semantics></math> case here we require both initial scales to be 1.</li>
+</ol>
+<p>Here are details, extending the <a href="#mixed-continued-fractions">mixed sum argument</a>.</p>
+<p><strong>Local moves.</strong> If one gap is at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> times the other, split that side. Both child widths exceed the smaller gap, and at least one child overlaps the opposite interval in positive length. Otherwise split the side whose left endpoint is further right, taking its left child. This overlaps in positive length and is longer than the opposite gap. In both cases compatibility persists. In an infinite sequence of local moves, each side shrinks to a point. Indeed a side refined forever shrinks by repeated scale drops or by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>→</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">N\to\infty</annotation></semantics></math>, and the opposite side cannot stand still with a fixed positive gap.</p>
+<p><strong>Equal left endpoints in case 2.</strong> Scale ratios remain rational squares since every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> is rational when the starting shapes are rational. At a new coincidence caused by committing a digit from distinct endpoints, the old gap is <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi>s</mi><mi>′</mi></mrow><mrow><mn>1</mn><mi>/</mi><mi>θ</mi><mo>+</mo><mn>1</mn><mo>−</mo><mi>h</mi><mi>′</mi></mrow></mfrac><mo>,</mo></mrow><annotation encoding="application/x-tex">
+g_{\mathrm{old}}=\frac{s&#39;}{1/\theta+1-h&#39;},
+</annotation></semantics></math> where primes refer to the new child. It was strictly smaller than the opposite width, at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>+</mo><mi>θ</mi><mo>+</mo><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p/(r+\theta+H)</annotation></semantics></math>. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">r=3</annotation></semantics></math> this rules out <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mi>′</mi><mo>=</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">s&#39;=p</annotation></semantics></math> since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>θ</mi><mo>+</mo><mn>1</mn><mo>&lt;</mo><mn>3</mn><mo>+</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">1/\theta+1&lt;3+\theta</annotation></semantics></math>. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r=1</annotation></semantics></math> it rules out equality once both sides have committed, since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mi>′</mi><mo>,</mo><mi>H</mi><mo>≥</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">h&#39;,H\ge1/2</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>θ</mi><mo>=</mo><mn>1</mn><mo>+</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">1/\theta=1+\theta</annotation></semantics></math>. If only one side has committed, its scale is at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math> and the other is 1.</p>
+<p>At a coincidence with different scales put the larger first, with ratio <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mi>s</mi><mi>/</mi><mi>p</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\rho=s/p&gt;1</annotation></semantics></math>. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>&gt;</mo><mi>λ</mi></mrow><annotation encoding="application/x-tex">\rho&gt;\lambda</annotation></semantics></math>, commit a large digit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> on the second side and skip on the first to <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mo stretchy="false" form="prefix">⌊</mo><mi>ρ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo>+</mo><mi>H</mi><mo>+</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>h</mi><mo>−</mo><mi>θ</mi><mo stretchy="false" form="postfix">⌋</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+N=\lfloor\rho(m+H+\theta)-h-\theta\rfloor .
+</annotation></semantics></math> This first interval contains the second, and its gap divided by the second width tends to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mi>/</mi><mi>ρ</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\lambda/\rho&lt;1</annotation></semantics></math>. We have compatible descendants with distinct left endpoints.</p>
+<p>Otherwise <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>&lt;</mo><mi>ρ</mi><mo>&lt;</mo><mi>λ</mi></mrow><annotation encoding="application/x-tex">1&lt;\rho&lt;\lambda</annotation></semantics></math> since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> is irrational. Commit large digits <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>,</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">n,m</annotation></semantics></math> on the two sides. In the coordinate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">s/(z-a)</annotation></semantics></math> the intervals become <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">[</mo><mi>n</mi><mo>+</mo><mi>h</mi><mo>+</mo><mi>θ</mi><mo>,</mo><mi>n</mi><mo>+</mo><mi>h</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>ρ</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>m</mi><mo>+</mo><mi>H</mi><mo>+</mo><mi>θ</mi><mo>,</mo><mi>m</mi><mo>+</mo><mi>H</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+[n+h+\theta,n+h+1],\qquad
+\rho[m+H+\theta,m+H+1].
+</annotation></semantics></math> The allowable open interval for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mi>ρ</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">n-\rho m</annotation></semantics></math> has length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>ρ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\beta(1+\rho)</annotation></semantics></math>. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mi>A</mi><mi>/</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">\rho=A/C</annotation></semantics></math> in lowest terms we have <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>+</mo><mi>C</mi><mo>≥</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">A+C\ge5</annotation></semantics></math> by the square condition, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi>β</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">5\beta&gt;1</annotation></semantics></math> for both values of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>. Thus a multiple of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">1/C</annotation></semantics></math> lies inside. Bézout's identity and shifts by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>,</mo><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(A,C)</annotation></semantics></math> give arbitrarily large choices. Back in the original coordinate the scale and width ratios both tend to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>ρ</mi></mrow><annotation encoding="application/x-tex">1/\rho</annotation></semantics></math>. Hence the scales differ and the pair is compatible for large digits, using <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mi>/</mi><mi>w</mi><mo>&lt;</mo><mn>1</mn><mi>/</mi><mi>λ</mi></mrow><annotation encoding="application/x-tex">g/w&lt;1/\lambda</annotation></semantics></math>. This jump commits on both sides, even if it ends at another coincidence.</p>
+<p><strong>Forcing a digit.</strong> Require a commitment on one specified side. A coincidence can be treated as above. In the first jump only the smaller side commits, but its interval then stays a positive distance from the old left endpoint so the other side must commit after finitely many local moves if it has not yet done so. Only the final pair in each jump needs to be compatible.</p>
+<p>Suppose local moves without coincidence never achieve the requested commitment. The requested side shrinks to its unchanged left endpoint <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>. The other side converges there, too. It cannot eventually only skip, which would force equal left endpoints, or eventually only commit, which would preserve its right endpoint at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> and preclude positive overlap. Thus infinitely often on this side a skip immediately follows a commitment. Just before such a skip its width <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> is arbitrarily small, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">N=r</annotation></semantics></math>, and the unused right child is strictly to the right of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> since the left child contains <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>. It ends within <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> and has width at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mi>w</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\beta w/(r+2)</annotation></semantics></math> by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>/</mi><mi>w</mi><mo>=</mo><mi>β</mi><mi>/</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">B/w=\beta/d</annotation></semantics></math>.</p>
+<p>Return to the start of this attempt on the requested side. Skip to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mo stretchy="false" form="prefix">⌊</mo><mi>s</mi><mi>/</mi><mi>w</mi><mo>−</mo><mi>h</mi><mo>−</mo><mi>θ</mi><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">N=\lfloor s/w-h-\theta\rfloor</annotation></semantics></math>. For small <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> this is legal and gives an interval of width at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>, asymptotic to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>, with gap <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>w</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(w^2)</annotation></semantics></math>. It is compatible with that unused right child. Their left endpoints differ. Local moves now force the requested commitment because the child stays away from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>. This proves finite progress. Requiring commitments alternately produces two infinite streams with the same value.</p>
+<h2 id="parity-bounds-3-lower-bounds-on-sums-involving-o">3. Lower bounds on sums involving O</h2>
+<p>For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r=1</annotation></semantics></math> there is no restriction. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">r\ge2</annotation></semantics></math>, two O fractional parts sum to a number strictly between 0 and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mi>r</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2/r\le1</annotation></semantics></math>, excluding all integers.</p>
+<p>For O + E and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">r\ge4</annotation></semantics></math>, the O part is less than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math>. The E part is either less than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math> or greater than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">4/5</annotation></semantics></math>, by inspecting the first two digits. Thus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">3/4</annotation></semantics></math> modulo one is impossible.</p>
+<p>It remains to show that O + E works for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">r=3</annotation></semantics></math>, which also gives every smaller bound. Take the O part from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mn>3</mn></msub><annotation encoding="application/x-tex">K_3</annotation></semantics></math> with first digit at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>. For the E part, append <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mn>3</mn></msub><annotation encoding="application/x-tex">K_3</annotation></semantics></math> to the odd-length prefix in the table. For example, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,3,5)</annotation></semantics></math> means <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>;</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>5</mn><mo>+</mo><mi>z</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0;1,3,5+z]</annotation></semantics></math> where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>∈</mo><msub><mi>K</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">z\in K_3</annotation></semantics></math>. This respects the even digit bound. The E part has the form <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>−</mo><msub><mi>F</mi><mrow><mn>1</mn><mi>/</mi><msup><mi>q</mi><mn>2</mn></msup><mo>,</mo><mspace width="0.167em"></mspace><mi>b</mi><mi>/</mi><mi>q</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">
+U-F_{1/q^2,\,b/q}(z),
+</annotation></semantics></math> where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math> is the finite convergent and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">q,b</annotation></semantics></math> are its denominator and the preceding denominator. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>q</mi><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>+</mo><mi>θ</mi><mo>+</mo><mi>b</mi><mi>/</mi><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">W=1/(q^2(3+\theta+b/q))</annotation></semantics></math>. A target <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> gives positive overlap of the O interval and the interval for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> minus the E part precisely when <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>−</mo><mi>W</mi><mo>&lt;</mo><mi>y</mi><mo>&lt;</mo><mi>U</mi><mo>+</mo><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>+</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+U-W&lt;y&lt;U+1/(N+\theta).
+</annotation></semantics></math></p>
+<table>
+<thead>
+<tr class="header">
+<th>E prefix</th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math></th>
+<th>Smaller open interval covered</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(4)</annotation></semantics></math></td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.235</mn><mo>,</mo><mn>0.363</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.235,0.363)</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3)</annotation></semantics></math></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">1/3</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.307</mn><mo>,</mo><mn>0.506</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.307,0.506)</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2)</annotation></semantics></math></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.442</mn><mo>,</mo><mn>0.763</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.442,0.763)</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,3,5)</annotation></semantics></math></td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>16</mn><mi>/</mi><mn>21</mn></mrow><annotation encoding="application/x-tex">16/21</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.762</mn><mo>,</mo><mn>0.786</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.762,0.786)</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,3,3)</annotation></semantics></math></td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>/</mi><mn>13</mn></mrow><annotation encoding="application/x-tex">10/13</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.768</mn><mo>,</mo><mn>0.806</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.768,0.806)</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1)</annotation></semantics></math></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0.792</mn><mo>,</mo><mn>1.263</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0.792,1.263)</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>The table uses inward rational bounds. Substituting <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.7912</mn><mo>&lt;</mo><mi>θ</mi><mo>&lt;</mo><mn>0.7913</mn></mrow><annotation encoding="application/x-tex">0.7912&lt;\theta&lt;0.7913</annotation></semantics></math> also gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi mathvariant="normal">O</mi></msub><mo>&lt;</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">g_{\mathrm{O}}&lt;W</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi mathvariant="normal">E</mi></msub><mo>&lt;</mo><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>+</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g_{\mathrm{E}}&lt;1/(N+\theta)</annotation></semantics></math> on every row. Hence Section 2 applies with a square scale ratio <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>q</mi><mn>2</mn></msup><annotation encoding="application/x-tex">q^2</annotation></semantics></math>. The only initial coincidence at equal scales is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y=1</annotation></semantics></math>. For this one use any <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∈</mo><msub><mi>K</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">u\in K_3</annotation></semantics></math> with first digit at least 4 and take <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">1-u</annotation></semantics></math> as the E part, using <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>;</mo><mi>n</mi><mo>,</mo><mi>m</mi><mo>,</mo><mi>…</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>;</mo><mn>1</mn><mo>,</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>m</mi><mo>,</mo><mi>…</mi><mo stretchy="true" form="postfix">]</mo></mrow><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>≥</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+1-[0;n,m,\ldots]=[0;1,n-1,m,\ldots]\quad(n\ge2).
+</annotation></semantics></math> The open intervals overlap from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.235</mn><annotation encoding="application/x-tex">0.235</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.263</mn><annotation encoding="application/x-tex">1.263</annotation></semantics></math>, more than one unit. Integer shifts finish the proof.</p>
+<h2 id="parity-bounds-4-the-threshold-for-two-e-summands">4. The threshold for two E summands</h2>
+<p>For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">r\ge6</annotation></semantics></math>, an E fractional part starting with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> belongs to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><mi>a</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mn>1</mn><mi>/</mi><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(6/(6a+1),1/a)</annotation></semantics></math>. To get <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mi>/</mi><mn>10</mn></mrow><annotation encoding="application/x-tex">7/10</annotation></semantics></math> modulo one we need a sum of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.7</mn><annotation encoding="application/x-tex">0.7</annotation></semantics></math> or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.7</mn><annotation encoding="application/x-tex">1.7</annotation></semantics></math>. Two initial ones give more than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mi>/</mi><mn>7</mn></mrow><annotation encoding="application/x-tex">12/7</annotation></semantics></math>, and exactly one gives a sum between <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi>/</mi><mn>7</mn></mrow><annotation encoding="application/x-tex">6/7</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.5</mn><annotation encoding="application/x-tex">1.5</annotation></semantics></math>. Without an initial one the sum is less than 1. Two first digits at least 3 give less than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">2/3</annotation></semantics></math>. With a 2 and a digit at least 5 it is less than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.7</mn><annotation encoding="application/x-tex">0.7</annotation></semantics></math>, while a 2 and a digit at most 4 give more than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi>/</mi><mn>13</mn><mo>+</mo><mn>6</mn><mi>/</mi><mn>25</mn><mo>&gt;</mo><mn>0.7</mn></mrow><annotation encoding="application/x-tex">6/13+6/25&gt;0.7</annotation></semantics></math>.</p>
+<p>For sufficiency take <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">r=5</annotation></semantics></math>. Again append <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mn>5</mn></msub><annotation encoding="application/x-tex">K_5</annotation></semantics></math> to odd-length prefixes. For two of them write their values as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>−</mo><msub><mi>F</mi><mrow><mi>s</mi><mo>,</mo><mi>h</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">U-F_{s,h}(u)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>−</mo><msub><mi>F</mi><mrow><mi>p</mi><mo>,</mo><mi>H</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">V-F_{p,H}(v)</annotation></semantics></math> with denominators <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>,</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">q,z</annotation></semantics></math> respectively, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>1</mn><mi>/</mi><msup><mi>q</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">s=1/q^2</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>1</mn><mi>/</mi><msup><mi>z</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">p=1/z^2</annotation></semantics></math>. Section 1 gives the entire half-open interval below. <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>U</mi><mo>+</mo><mi>V</mi><mo>−</mo><mi>j</mi><mo>−</mo><mi>w</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>U</mi><mo>+</mo><mi>V</mi><mo>−</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="1.0em"></mspace><mi>j</mi><mo>∈</mo><mi>ℤ</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
+[U+V-j-w,\ U+V-j),\quad j\in\mathbb Z,
+</annotation></semantics></math> <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>s</mi><mrow><mn>5</mn><mo>+</mo><mi>h</mi></mrow></mfrac><mo>,</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><mo>+</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>p</mi></mrow><mrow><mn>6</mn><mo>+</mo><mi>H</mi></mrow></mfrac><mo>,</mo><mfrac><mn>1</mn><mrow><mn>3</mn><mi>q</mi><mi>z</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+w=\min\left(\frac{s}{5+h},\max\left(\frac{(6+h)p}{6+H},\frac1{3qz}\right)\right).
+</annotation></semantics></math> Indeed the last choice gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>t</mi><mn>2</mn></msup><mi>/</mi><mi>s</mi><mo>≤</mo><mi>p</mi><mi>/</mi><mn>9</mn><mo>≤</mo><mi>p</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><mo>+</mo><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">t^2/s\le p/9\le p/(6+H)</annotation></semantics></math>. The open right endpoint is essential because the algorithm needs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t&gt;0</annotation></semantics></math>.</p>
+<p><strong>Two families.</strong> Take single digits <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">a=1,2</annotation></semantics></math> respectively and a second single digit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>≥</mo><mn>3</mn><mi>a</mi></mrow><annotation encoding="application/x-tex">b\ge3a</annotation></semantics></math>. We have <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>≥</mo><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">w\ge1/(b(b+1))</annotation></semantics></math> since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>+</mo><mn>1</mn><mo>≥</mo><mn>3</mn><mi>a</mi></mrow><annotation encoding="application/x-tex">b+1\ge3a</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mi>a</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">b(b+1)\ge a(5a+1)</annotation></semantics></math>. The intervals therefore cover <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><mi>a</mi><mo>,</mo><mn>1</mn><mi>/</mi><mi>a</mi><mo>+</mo><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+(1/a,1/a+1/(3a)).
+</annotation></semantics></math> The left endpoint <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">1/a</annotation></semantics></math> itself is attainable. Choose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>;</mo><mn>5</mn><mo>,</mo><mn>5</mn><msup><mi>a</mi><mn>2</mn></msup><mo>,</mo><mn>5</mn><mo>,</mo><mn>5</mn><msup><mi>a</mi><mn>2</mn></msup><mo>,</mo><mi>…</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">u=[0;5,5a^2,5,5a^2,\ldots]</annotation></semantics></math>. The difference <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mn>1</mn><mi>/</mi><mi>a</mi><mo>−</mo><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\delta=1/a-1/(a+u)</annotation></semantics></math> has reciprocal <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><msup><mi>a</mi><mn>2</mn></msup><mi>/</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">a+a^2/u</annotation></semantics></math>. Thus <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>;</mo><mi>a</mi><mo>+</mo><mn>5</mn><msup><mi>a</mi><mn>2</mn></msup><mo>,</mo><mn>5</mn><mo>,</mo><mn>5</mn><msup><mi>a</mi><mn>2</mn></msup><mo>,</mo><mn>5</mn><mo>,</mo><mn>5</mn><msup><mi>a</mi><mn>2</mn></msup><mo>,</mo><mi>…</mi><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\delta=[0;a+5a^2,5,5a^2,5,5a^2,\ldots].
+</annotation></semantics></math> Both summands meet the E bound. Modulo one we now have <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[0,1/3)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo>,</mo><mn>2</mn><mi>/</mi><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[1/2,2/3)</annotation></semantics></math>.</p>
+<p><strong>Finite certificate for the rest.</strong> The prefixes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(1),(2)</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">j=1</annotation></semantics></math> cover <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mi>/</mi><mn>3</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[1/3,1/2)</annotation></semantics></math>. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>2</mn><mi>/</mi><mn>3</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[2/3,1)</annotation></semantics></math> use the 32 rows of <code>chain</code> in <a href="#parity-bounds-Cover.lean">Cover.lean</a>. A triple <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a,0,0)</annotation></semantics></math> encodes the single digit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>. Every other triple lists three actual digits. The last entry of each row is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Row</th>
+<th>First prefix</th>
+<th>Second prefix</th>
+<th>Interval after shifting</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(5)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>102</mn><mi>/</mi><mn>155</mn><mo>,</mo><mn>7</mn><mi>/</mi><mn>10</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[102/155,7/10)</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,5,1)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,5,2)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>373</mn><mi>/</mi><mn>533</mn><mo>,</mo><mn>64</mn><mi>/</mi><mn>91</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[373/533,64/91)</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,5,1)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(4,7,1)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>68465</mn><mi>/</mi><mn>97383</mn><mo>,</mo><mn>302</mn><mi>/</mi><mn>429</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[68465/97383,302/429)</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>31</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>26</mn><mi>/</mi><mn>33</mn><mo>,</mo><mn>5</mn><mi>/</mi><mn>6</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[26/33,5/6)</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>32</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1)</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>5</mn><mi>/</mi><mn>6</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[5/6,1)</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>To verify the whole certificate, start at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>2</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">x=2/3</annotation></semantics></math>. For each row compute the interval above, check that its left endpoint is at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> and that its right endpoint exceeds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>, then set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> to that right endpoint. The final <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> is 1. Every point passed is covered, even when two endpoints agree. This is a finite check of rational inequalities, with the passage to infinite expansions supplied by Section 1.</p>
+<h2 id="parity-bounds-5-products-with-lower-bounds">5. Products with lower bounds</h2>
+<p>Use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>,</mo><mi>v</mi><mo>∈</mo><msub><mi>K</mi><mrow><mi>r</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">u,v\in K_{r+1}</annotation></semantics></math> for irrational targets. With sufficiently large <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">l&gt;0</annotation></semantics></math> and any integer <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>, the choices <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>+</mo><mi>u</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>k</mi><mo>−</mo><mi>u</mi><mo>,</mo><mspace width="1.0em"></mspace><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo>+</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo>−</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">
+k+u,\quad k-u,\quad 1/(l+v),\quad 1/(l-v)
+</annotation></semantics></math> satisfy O, E, E, O respectively. For the minus signs use the complement identity of Section 3. In particular if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>;</mo><mi>n</mi><mo>,</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">v=[0;n,1,\ldots]</annotation></semantics></math> then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo>−</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>;</mo><mi>l</mi><mo>−</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">1/(l-v)=[0;l-1,1,n-1,1,\ldots]</annotation></semantics></math>.</p>
+<p><strong>Irrational <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.</strong> Choose signs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>,</mo><mi>η</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\sigma,\eta\in\{-1,1\}</annotation></semantics></math> for the desired parities and aim for <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mfrac><mrow><mi>k</mi><mo>+</mo><mi>σ</mi><mi>u</mi></mrow><mrow><mi>l</mi><mo>+</mo><mi>η</mi><mi>v</mi></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>u</mi><mo>−</mo><mi>σ</mi><mi>η</mi><mi>x</mi><mi>v</mi><mo>=</mo><mi>σ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mi>l</mi><mo>−</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+x=\frac{k+\sigma u}{l+\eta v},\qquad
+u-\sigma\eta x v=\sigma(xl-k)=t.
+</annotation></semantics></math> By density of irrational rotations choose arbitrarily large <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>l</mi><annotation encoding="application/x-tex">l</annotation></semantics></math> making <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> positive and as small as required. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x&gt;0</annotation></semantics></math> this makes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> large and positive too.</p>
+<p>If the left side is a sum, use Section 1 with scales <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">1,|x|</annotation></semantics></math> and zero shapes. If it is a difference, intersect the nodes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mrow><mi>r</mi><mo>+</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">K_{r+1}</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><msub><mi>K</mi><mrow><mi>r</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">t+|x|K_{r+1}</annotation></semantics></math>. First impose large initial bounds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>,</mo><mi>M</mi></mrow><annotation encoding="application/x-tex">N,M</annotation></semantics></math> on the two digits with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mo stretchy="false" form="prefix">⌊</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>N</mi><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">M=\lfloor |x|N\rfloor</annotation></semantics></math>. Their widths have ratio tending to 1. Fix them within a factor of two, then choose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> shorter than half the smaller width. The gaps are each smaller than half their own widths, so the nodes are compatible. A coincidence of left endpoints would give rational prefix values <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mn>0</mn></msub><mo>,</mo><msub><mi>v</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">u_0,v_0</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo>+</mo><mi>σ</mi><msub><mi>u</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo>+</mo><mi>η</mi><msub><mi>v</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x=(k+\sigma u_0)/(l+\eta v_0)</annotation></semantics></math>, impossible. Apply Section 2, case 1.</p>
+<p><strong>Rational targets.</strong> For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>P</mi><mi>/</mi><mi>Q</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x=P/Q&gt;0</annotation></semantics></math> choose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>;</mo><mi>P</mi><mi>A</mi><mo>,</mo><mi>Q</mi><mi>A</mi><mo>,</mo><mi>P</mi><mi>A</mi><mo>,</mo><mi>Q</mi><mi>A</mi><mo>,</mo><mi>…</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">v=[0;PA,QA,PA,QA,\ldots]</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>≥</mo><mi>r</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">A\ge r+1</annotation></semantics></math>. Then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>x</mi><mi>v</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>;</mo><mi>Q</mi><mi>A</mi><mo>,</mo><mi>P</mi><mi>A</mi><mo>,</mo><mi>Q</mi><mi>A</mi><mo>,</mo><mi>P</mi><mi>A</mi><mo>,</mo><mi>…</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">u=xv=[0;QA,PA,QA,PA,\ldots]</annotation></semantics></math>, by pulling the factor through each successive reciprocal, or first doing this for finite truncations. Both <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">1/v</annotation></semantics></math> have all partial quotients after the integer part large, giving every choice of parity for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">-x</annotation></semantics></math>, use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">-u</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">1/v</annotation></semantics></math> whenever one factor may have type E. The complement identity makes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>u</mi></mrow><annotation encoding="application/x-tex">-u</annotation></semantics></math> type E. For two O factors choose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mi>/</mi><mi>l</mi><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">k/l=x</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mo>≥</mo><mi>r</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">l\ge r+1</annotation></semantics></math> and use <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>x</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>k</mi><mo>+</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo>−</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+-x=(-k+u)/(l-v).
+</annotation></semantics></math> Here the first digit of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> drops by one inside the reciprocal as before. This argument uses the unrestricted large digits of the periodic expansions, without requiring membership in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mrow><mi>r</mi><mo>+</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">K_{r+1}</annotation></semantics></math>.</p>
+<h2 id="parity-bounds-6-upper-bounds">6. Upper bounds</h2>
+<p>For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r=1</annotation></semantics></math> the E fractional parts are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><msub><mi>K</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">D=K_1</annotation></semantics></math>. Put <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>′</mi><mo>=</mo><mi>D</mi><mo>∩</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D&#39;=D\cap(0,1/2)</annotation></semantics></math>, exactly the members starting with a digit at least 2. The O fractional parts are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>D</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">1-D&#39;</annotation></semantics></math>, by complementation. In particular the negative of any O number is E. The negative of an E number is O with bound 2, since <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>;</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mi>n</mi><mo>,</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>;</mo><mn>2</mn><mo>,</mo><mi>n</mi><mo>,</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+1-[0;1,1,n,1,\ldots]=[0;2,n,1,\ldots].
+</annotation></semantics></math></p>
+<p><strong>Sums.</strong> Section 1 with unit scales and zero shapes gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo><mo>⊂</mo><mi>D</mi><mo>+</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">(0,1]\subset D+D</annotation></semantics></math>. This yields all E + E sums and, after negation, all O + O sums for bound 2. For mixed bound 2 we can use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>−</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">D-D</annotation></semantics></math>. Its interval is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>θ</mi><mo>,</mo><mi>θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-\theta,\theta)</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r=1</annotation></semantics></math> by Section 2, case 2, applied to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> and its translate. The initial widths agree and shift zero is direct. For bound 1, O + O misses integers since both fractional parts exceed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>. O + E misses <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math> modulo one since the O part is at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math> and less than 1 while the E part belongs to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>θ</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">(0,\theta]</annotation></semantics></math>.</p>
+<p><strong>Two O factors with bound 1 and positive product.</strong> First take positive nonintegral <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>. Choose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">l\ge3</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k\ge1</annotation></semantics></math> with <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>t</mi><mo>=</mo><mi>x</mi><mi>l</mi><mo>−</mo><mi>k</mi><mo>≤</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo>,</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+0&lt;t=xl-k\le \min(1/2,x).
+</annotation></semantics></math> For irrational <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> use density. For reduced <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>P</mi><mi>/</mi><mi>Q</mi></mrow><annotation encoding="application/x-tex">x=P/Q</annotation></semantics></math> take arbitrarily large <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>l</mi><annotation encoding="application/x-tex">l</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>l</mi><mo>≡</mo><mn>1</mn><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mi>Q</mi></mrow></mrow><annotation encoding="application/x-tex">Pl\equiv1\bmod Q</annotation></semantics></math>. Section 1 with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">r=2</annotation></semantics></math>, scales <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">1,x</annotation></semantics></math> and zero shapes gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mi>u</mi><mo>+</mo><mi>x</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">t=u+xv</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>,</mo><mi>v</mi><mo>∈</mo><msub><mi>K</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">u,v\in K_2</annotation></semantics></math>. Now <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mfrac><mrow><mi>k</mi><mo>+</mo><mi>u</mi></mrow><mrow><mi>l</mi><mo>−</mo><mi>v</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+x=\frac{k+u}{l-v}.
+</annotation></semantics></math> The numerator and the reciprocal of the denominator are E numbers with fractional parts in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">D&#39;</annotation></semantics></math>. Negate both to get two O factors of bound 1. For a positive integer <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>, Section 1 with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r=1</annotation></semantics></math>, scales <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m,1</annotation></semantics></math> and target 1 gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>=</mo><mi>m</mi><mi>v</mi><mo>+</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">1=mv+u</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">v\in D</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>∈</mo><mi>D</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">u\in D&#39;</annotation></semantics></math> because the first chosen digit on the second side is at least 2. Hence <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mfrac><mrow><mi>m</mi><mo>+</mo><mn>1</mn><mo>−</mo><mi>u</mi></mrow><mrow><mn>1</mn><mo>+</mo><mi>v</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+m=\frac{m+1-u}{1+v}
+</annotation></semantics></math> with both factors O.</p>
+<p><strong>Other signs and parities.</strong> Negating both O factors produces E times E, and negating just one gives a negative mixed product. For a positive mixed product use the <a href="#mixed-continued-fractions">proposed proof for Q218</a>, Section 6. Its E factor is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>l</mi><mo>−</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">1/(l-v)</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><mi>D</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">v\in D&#39;</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>l</mi><annotation encoding="application/x-tex">l</annotation></semantics></math> arbitrarily large, so this factor too has fractional part in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">D&#39;</annotation></semantics></math> when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">l\ge3</annotation></semantics></math>. Negate the E factor to get a negative O times O product, or the O factor for a negative E times E product. This proves all the upper-bound assertions.</p>
+<h2 id="parity-bounds-scope-and-replay">Scope and replay</h2>
+<p>The <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.39172v1#page=2">source, pp. 2–4</a> credits Hančl and Turek with the E results at upper bound 1 and discusses the O sum obstruction. <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2507.15552v1#page=2">Tang, Theorems 1.1–1.2</a> and <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.39172v1#page=7">Skarka and Turek, Theorem 3</a> give O products on specified ranges. The signed convention above is important for small targets. This note addresses universality for a common bound, leaving the exact attainable sets in nonuniversal cases and independent bounds outside its scope. No claim of priority is made.</p>
+<ul>
+<li>Run <code>lean -DwarningAsError=true Cover.lean</code> with Lean 4.37.1. The four declarations check the two rational interval certificates, a soundness implication for rational test points and the polynomial inequalities for a recurring greedy step. Extension of the interval coverage to real points follows from the same endpoint comparisons in Section 4.</li>
+<li>Run <code>python3 -I -B verify.py</code> for the <a href="#parity-bounds-verify.py">independent arithmetic replay</a>. It reads the witness rows, computes convergents independently and checks both covers, sample greedy traces and the obstructions. Add <code>--show</code> for every interval.</li>
+<li>The continued fraction arguments, descent, limit passages, signs and application to the paper are written proofs for review. Neither program formalizes the entire theorem.</li>
+</ul>
+
+<h2 id="parity-bounds-files">Proof and verification files</h2>
+<p>Files embedded from revision <code>ba542c523903f4514d6150b8cd330728e745eae2</code>. Save them together. Use Lean 4.37.1 and Python 3.10+ as described above. Keep assertions enabled.</p>
+<details class="file" id="parity-bounds-Cover.lean"><summary>Cover.lean</summary><button type="button" data-name="Cover.lean">Save file ↓</button><pre><code>import Std
+
+namespace ParityBounds
+
+-- (a,0,0) stands for [0;a]. Otherwise read [0;a,n,m].
+abbrev Start := Nat × Nat × Nat
+abbrev Row := Start × Start × Nat
+
+def legal : Start → Bool
+  | (a,n,m) =&gt; a &gt; 0 &amp;&amp; ((n == 0 &amp;&amp; m == 0) || (n ≥ 5 &amp;&amp; m &gt; 0))
+
+-- Value at tail zero, scale, and shape of the decreasing map.
+def data : Start → Rat × Rat × Rat
+  | (a,n,m) =&gt;
+    let q : Rat := ((a*n+1)*m+a : Nat)
+    (↑(n*m+1) / q, 1 / (q*q), ↑(a*n+1) / q)
+
+def bounds : Row → Rat × Rat
+  | (a,b,j) =&gt;
+    let (u,s,h) := data a
+    let (v,p,k) := data b
+    let q : Rat := ((a.1*a.2.1+1)*a.2.2+a.1 : Nat)
+    let z : Rat := ((b.1*b.2.1+1)*b.2.2+b.1 : Nat)
+    let w := min (s/(5+h)) (max ((6+h)*p/(6+k)) (1/(3*q*z)))
+    let endpt := u+v-j
+    (endpt-w,endpt)
+
+def check (stop : Rat) : Rat → List Row → Bool
+  | x, [] =&gt; decide (stop ≤ x)
+  | x, r :: rs =&gt;
+    legal r.1 &amp;&amp; legal r.2.1 &amp;&amp; decide ((bounds r).1 ≤ x) &amp;&amp;
+    decide (x &lt; (bounds r).2) &amp;&amp; check stop (bounds r).2 rs
+
+-- A half-open cover. A point equal to a right endpoint is passed on.
+theorem sound {stop x t : Rat} {rs : List Row}
+    (cert : check stop x rs = true) (lo : x ≤ t) (hi : t &lt; stop) :
+    ∃ r ∈ rs, legal r.1 = true ∧ legal r.2.1 = true ∧
+        (bounds r).1 ≤ t ∧ t &lt; (bounds r).2 := by
+  induction rs generalizing x with
+  | nil =&gt;
+    simp only [check, decide_eq_true_eq] at cert
+    exact False.elim ((Rat.not_lt.mpr (Rat.le_trans cert lo)) hi)
+  | cons r rs ih =&gt;
+    simp only [check, Bool.and_eq_true, decide_eq_true_eq] at cert
+    obtain ⟨⟨⟨⟨ha,hb⟩,hl⟩,_⟩,next⟩ := cert
+    by_cases ok : t &lt; (bounds r).2
+    · exact ⟨r,.head _,ha,hb,Rat.le_trans hl lo,ok⟩
+    · obtain ⟨s,mem,hs⟩ := ih next (Rat.not_lt.mp ok)
+      exact ⟨s,.tail _ mem,hs⟩
+
+def bridge : List Row := [
+    ((1,0,0),(2,0,0),1) ]
+
+def chain : List Row := [
+    ((2,0,0),(5,0,0),0),
+    ((1,5,1),(1,5,2),1),
+    ((2,5,1),(4,7,1),0),
+    ((1,6,2),(1,5,6),1),
+    ((2,5,1),(4,8,1),0),
+    ((2,0,0),(4,0,0),0),
+    ((1,5,1),(1,8,2),1),
+    ((1,7,1),(1,6,3),1),
+    ((1,6,1),(1,7,4),1),
+    ((1,5,1),(1,8,1),1),
+    ((1,5,2),(1,10,3),1),
+    ((1,10,1),(1,5,3),1),
+    ((1,6,2),(1,8,3),1),
+    ((1,5,1),(1,9,2),1),
+    ((1,6,1),(1,7,1),1),
+    ((1,5,1),(1,9,1),1),
+    ((1,6,1),(1,8,4),1),
+    ((1,6,1),(1,8,3),1),
+    ((1,6,1),(1,8,2),1),
+    ((1,7,1),(1,7,2),1),
+    ((1,5,1),(1,10,1),1),
+    ((1,6,1),(1,8,1),1),
+    ((1,5,1),(1,11,3),1),
+    ((1,7,1),(1,7,1),1),
+    ((1,5,1),(1,11,1),1),
+    ((2,6,1),(3,5,2),0),
+    ((1,8,1),(1,7,2),1),
+    ((1,5,1),(1,12,1),1),
+    ((1,6,1),(1,10,3),1),
+    ((3,0,0),(2,5,1),0),
+    ((2,0,0),(3,0,0),0),
+    ((1,0,0),(1,0,0),1) ]
+
+set_option maxRecDepth 8192
+set_option maxHeartbeats 2000000
+theorem mid : check (1/2) (1/3) bridge = true := by decide +kernel
+theorem upper : check 1 (2/3) chain = true := by decide +kernel
+
+#print axioms sound
+#print axioms mid
+#print axioms upper
+
+-- R and P are the scales divided by the current unpaid amount.
+-- The active side takes digit n, d = n+1+h and f = d-R.
+section
+variable {K : Type} [Lean.Grind.Field K] [LE K] [LT K]
+  [Std.IsLinearOrder K] [Std.LawfulOrderLT K] [Lean.Grind.OrderedRing K]
+
+theorem carry {r h H d R P : K}
+    (rpos : 0 &lt; r) (hp : 0 ≤ H) (dp : 1 ≤ d)
+    (digit : d-1 ≤ R)
+    (base : r+1+h ≤ d)
+    (state : r ≤ H*(r+h)) (other : H ≤ P) :
+    r ≤ H*(d-1) ∧ (r+H)*(d-R) ≤ P*d ∧ (d-1)*(d-R) ≤ R := by
+  have step : r ≤ H*(d-1) := by
+    have a : 0 ≤ H * (d-1-(r+h)) := Lean.Grind.OrderedRing.mul_nonneg (by grind) (by grind)
+    grind
+  have a : 0 ≤ (r+H) * (1-(d-R)) := Lean.Grind.OrderedRing.mul_nonneg (by grind) (by grind)
+  have b : 0 ≤ (P-H) * d := Lean.Grind.OrderedRing.mul_nonneg (by grind) (by grind)
+  have c : 0 ≤ (d-1) * (1-(d-R)) := Lean.Grind.OrderedRing.mul_nonneg (by grind) (by grind)
+  exact ⟨step, by grind, by grind⟩
+
+#print axioms carry
+end
+end ParityBounds
+</code></pre></details><details class="file" id="parity-bounds-README.md"><summary>README.md</summary><button type="button" data-name="README.md">Save file ↓</button><pre><code># How large can the required digits be?
+
+**Proposed answer to Q220.** Skarka and Turek ask about one-sided bounds on alternate partial quotients in [Section 5, last question, p. 20](https://arxiv.org/pdf/2612.39172v1#page=20). We determine when the representations are universal, with the same bound and direction in both expansions. The two parities can be chosen separately.
+
+Use infinite simple continued fractions $[a_0;a_1,a_2,\ldots]$ with $a_0\in\mathbb Z$ unrestricted and $a_i$ positive integers for $i\ge1$. Write O for a restriction on the odd indices and E for a restriction on the positive even indices. Let $r\ge1$ be an integer.
+
+| Restriction on each expansion | O + O covers all reals | O + E covers all reals | E + E covers all reals |
+|---|---|---|---|
+| Digits at most $r$ | exactly if $r\ge2$ | exactly if $r\ge2$ | always |
+| Digits at least $r$ | exactly if $r=1$ | exactly if $r\le3$ | exactly if $r\le5$ |
+
+**Every nonzero real is a product in all six cases.** Zero is impossible since the factors are irrational. For the lower bounds, positive targets even have positive factors. The upper-bound assertion allows *two negative factors*. This matters. If both factors must be positive and have odd digits at most $r$, both exceed $1/(r+1)$.
+
+For example, demand that every even digit be at least 5. Every real is still a sum. Change 5 to 6 and even $7/10$ fails. In contrast, one can require every even digit to be at least a million and still obtain every positive product.
+
+The proof uses two constructions. For a sum of two small tails, pay down the target with one digit pair at a time, alternating sides. For a difference, keep two intervals overlapping, with a separate rule to prevent termination. Sections 3 and 4 use these tools for the lower bounds on sums. Sections 5 and 6 deal with products and upper bounds.
+
+## 1. Paying down a target
+
+Use the set
+$$
+K_r=\{[0;n_1,1,n_2,1,\ldots]\mid n_i\ge r\text{ for every }i\}.
+$$
+For $s&gt;0$ and $0\le h\le1$ write $F_{s,h}(z)=sz/(1+hz)$. If $f_n(z)=[0;n,1+z]$, direct substitution gives
+$$
+F_{s,h}(f_n(z))=s/d+F_{s/d^2,\,1-1/d}(z),\qquad d=n+1+h.
+$$
+
+**Sum lemma.** For a second map $F_{p,H}$ of the same type, the equation
+$$
+t=F_{s,h}(u)+F_{p,H}(v),\qquad u,v\in K_r
+$$
+has a solution whenever
+$$
+0&lt;t\le s/(r+h),\qquad
+\min\{t/(r+1+h),\,t^2/s\}\le p/(r+1+H).
+$$
+In particular for $h=H=0$ it suffices that $0&lt;t\le\min(s/r,p)$.
+
+**Rule.** Let $t$ now denote the unpaid amount. On the active side write $R=s/t$ and on the waiting side $P=p/t$. Choose $n=\lfloor R-h\rfloor$, so $d-1\le R&lt;d$. Subtract $s/d$ and update the active map by the displayed identity. The new amount is
+$$
+t&#x27;=t(d-R)/d,\quad 0&lt;t&#x27;\le t/d.
+$$
+Thus even an exact integer in the floor operation leaves a positive remainder. The updated side has shape $h&#x27;=1-1/d$ and scale divided by the new amount
+$$
+\frac{s/d^2}{t&#x27;}=\frac{R}{d(d-R)}\ge h&#x27;.
+$$
+Swap sides.
+
+**Why the digits stay large.** We maintain three inequalities at the start of each turn after the first two.
+$$
+R\ge r+h,\qquad P\ge H,\qquad H(r+h)\ge r.
+$$
+Indeed $n\ge r$ and $H(d-1)\ge r$. The waiting side gets a ratio at least $Pd\ge Hd\ge r+H$. The updated side has ratio at least $h&#x27;$, and $h&#x27;(r+H)\ge r$ is equivalent to $H(d-1)\ge r$. This proves preservation.
+
+**Starting the rule.** The first digit is legal. Since $d_1\ge r+1+h$ and $d_1&gt;s/t$, the two hypotheses give $t&#x27;\le p/(r+1+H)$. Thus the second digit is at least $r+1$. The first updated shape $h_1$ is at least $r/(r+1)$, so $h_1(d_2-1)\ge r$. At turn two the waiting ratio is at least $h_1$. The same preservation calculation, using this last product inequality directly, gives all three inequalities at turn three. Now the rule continues forever. The remainder at least halves each turn, and the scale on each side drops by a factor of at least four on each visit. Both expansions are infinite and the identity passes to their limits.
+
+## 2. Overlapping intervals for a difference
+
+Write $\theta$ for the positive root of $\theta^2+r\theta=r$, $\beta=1-\theta$ and $\lambda=\theta/\beta=r+\theta$. The maximum of $K_r$ is $1/(r+\theta)$, obtained by repeating $(r,1)$. Indeed $f_n$ is increasing, decreases with $n$ and has derivative at most $1/4$ on $[0,1]$. Zero is an excluded endpoint.
+
+A node consists of $a+F_{s,h}(K_r)$ with an extra lower bound $N\ge r$ on the first digit. Its spanning interval has width $w=s/(N+h+\theta)$ and left endpoint $a$. Skip $N$ by increasing it by one, or commit $(N,1)$ by the formula of Section 1 and reset $N$ to $r$. With $d=N+1+h$, the two child widths and intervening gap, in order, are
+$$
+L=\frac{s}{d+\theta},\quad g=\frac{s\theta}{d(d+\theta)},\quad
+B=\frac{s\beta}{d(d-\beta)}.
+$$
+In particular
+$$
+L/g&gt;\lambda,\qquad 1/\lambda&lt;B/g\le1,\qquad g/w&lt;\theta/(r+1).
+$$
+For the upper bound on $B/g$ use $(\theta-\beta)d\ge2\beta\theta$, with equality possible at $r=1,d=2$. Neither next gap increases.
+
+Call a pair compatible if the intervals overlap in positive length and each gap is shorter than the opposite width. We use the following cases of an intersection lemma.
+
+1. For any $r$, a compatible pair has a common infinite value if no two descendant left endpoints can ever agree, including the initial ones.
+2. For $r=1$ or $3$ the same holds if both initial shapes are rational, the initial scale ratio is a square of a positive rational and the initial endpoints on the left are distinct or the scales are different. In the $r=1$ case here we require both initial scales to be 1.
+
+Here are details, extending the [mixed sum argument](../mixed-continued-fractions/README.md).
+
+**Local moves.** If one gap is at least $\lambda$ times the other, split that side. Both child widths exceed the smaller gap, and at least one child overlaps the opposite interval in positive length. Otherwise split the side whose left endpoint is further right, taking its left child. This overlaps in positive length and is longer than the opposite gap. In both cases compatibility persists. In an infinite sequence of local moves, each side shrinks to a point. Indeed a side refined forever shrinks by repeated scale drops or by $N\to\infty$, and the opposite side cannot stand still with a fixed positive gap.
+
+**Equal left endpoints in case 2.** Scale ratios remain rational squares since every $d$ is rational when the starting shapes are rational. At a new coincidence caused by committing a digit from distinct endpoints, the old gap is
+$$
+g_{\mathrm{old}}=\frac{s&#x27;}{1/\theta+1-h&#x27;},
+$$
+where primes refer to the new child. It was strictly smaller than the opposite width, at most $p/(r+\theta+H)$. For $r=3$ this rules out $s&#x27;=p$ since $1/\theta+1&lt;3+\theta$. For $r=1$ it rules out equality once both sides have committed, since $h&#x27;,H\ge1/2$ and $1/\theta=1+\theta$. If only one side has committed, its scale is at most $1/4$ and the other is 1.
+
+At a coincidence with different scales put the larger first, with ratio $\rho=s/p&gt;1$. If $\rho&gt;\lambda$, commit a large digit $m$ on the second side and skip on the first to
+$$
+N=\lfloor\rho(m+H+\theta)-h-\theta\rfloor .
+$$
+This first interval contains the second, and its gap divided by the second width tends to $\lambda/\rho&lt;1$. We have compatible descendants with distinct left endpoints.
+
+Otherwise $1&lt;\rho&lt;\lambda$ since $\lambda$ is irrational. Commit large digits $n,m$ on the two sides. In the coordinate $s/(z-a)$ the intervals become
+$$
+[n+h+\theta,n+h+1],\qquad
+\rho[m+H+\theta,m+H+1].
+$$
+The allowable open interval for $n-\rho m$ has length $\beta(1+\rho)$. For $\rho=A/C$ in lowest terms we have $A+C\ge5$ by the square condition, and $5\beta&gt;1$ for both values of $r$. Thus a multiple of $1/C$ lies inside. Bézout&#x27;s identity and shifts by $(A,C)$ give arbitrarily large choices. Back in the original coordinate the scale and width ratios both tend to $1/\rho$. Hence the scales differ and the pair is compatible for large digits, using $g/w&lt;1/\lambda$. This jump commits on both sides, even if it ends at another coincidence.
+
+**Forcing a digit.** Require a commitment on one specified side. A coincidence can be treated as above. In the first jump only the smaller side commits, but its interval then stays a positive distance from the old left endpoint so the other side must commit after finitely many local moves if it has not yet done so. Only the final pair in each jump needs to be compatible.
+
+Suppose local moves without coincidence never achieve the requested commitment. The requested side shrinks to its unchanged left endpoint $a$. The other side converges there, too. It cannot eventually only skip, which would force equal left endpoints, or eventually only commit, which would preserve its right endpoint at $a$ and preclude positive overlap. Thus infinitely often on this side a skip immediately follows a commitment. Just before such a skip its width $w$ is arbitrarily small, $N=r$, and the unused right child is strictly to the right of $a$ since the left child contains $a$. It ends within $w$ of $a$ and has width at least $\beta w/(r+2)$ by $B/w=\beta/d$.
+
+Return to the start of this attempt on the requested side. Skip to $N=\lfloor s/w-h-\theta\rfloor$. For small $w$ this is legal and gives an interval of width at least $w$, asymptotic to $w$, with gap $O(w^2)$. It is compatible with that unused right child. Their left endpoints differ. Local moves now force the requested commitment because the child stays away from $a$. This proves finite progress. Requiring commitments alternately produces two infinite streams with the same value.
+
+## 3. Lower bounds on sums involving O
+
+For $r=1$ there is no restriction. For $r\ge2$, two O fractional parts sum to a number strictly between 0 and $2/r\le1$, excluding all integers.
+
+For O + E and $r\ge4$, the O part is less than $1/4$. The E part is either less than $1/2$ or greater than $4/5$, by inspecting the first two digits. Thus $3/4$ modulo one is impossible.
+
+It remains to show that O + E works for $r=3$, which also gives every smaller bound. Take the O part from $K_3$ with first digit at least $N$. For the E part, append $K_3$ to the odd-length prefix in the table. For example, $(1,3,5)$ means $[0;1,3,5+z]$ where $z\in K_3$. This respects the even digit bound. The E part has the form
+$$
+U-F_{1/q^2,\,b/q}(z),
+$$
+where $U$ is the finite convergent and $q,b$ are its denominator and the preceding denominator. Write $W=1/(q^2(3+\theta+b/q))$. A target $y$ gives positive overlap of the O interval and the interval for $y$ minus the E part precisely when
+$$
+U-W&lt;y&lt;U+1/(N+\theta).
+$$
+
+| E prefix | $N$ | $U$ | Smaller open interval covered |
+|---|---:|---:|---|
+| $(4)$ | 8 | $1/4$ | $(0.235,0.363)$ |
+| $(3)$ | 5 | $1/3$ | $(0.307,0.506)$ |
+| $(2)$ | 3 | $1/2$ | $(0.442,0.763)$ |
+| $(1,3,5)$ | 40 | $16/21$ | $(0.762,0.786)$ |
+| $(1,3,3)$ | 26 | $10/13$ | $(0.768,0.806)$ |
+| $(1)$ | 3 | $1$ | $(0.792,1.263)$ |
+
+The table uses inward rational bounds. Substituting $0.7912&lt;\theta&lt;0.7913$ also gives $g_{\mathrm{O}}&lt;W$ and $g_{\mathrm{E}}&lt;1/(N+\theta)$ on every row. Hence Section 2 applies with a square scale ratio $q^2$. The only initial coincidence at equal scales is $y=1$. For this one use any $u\in K_3$ with first digit at least 4 and take $1-u$ as the E part, using
+$$
+1-[0;n,m,\ldots]=[0;1,n-1,m,\ldots]\quad(n\ge2).
+$$
+The open intervals overlap from $0.235$ to $1.263$, more than one unit. Integer shifts finish the proof.
+
+## 4. The threshold for two E summands
+
+For $r\ge6$, an E fractional part starting with $a$ belongs to $(6/(6a+1),1/a)$. To get $7/10$ modulo one we need a sum of $0.7$ or $1.7$. Two initial ones give more than $12/7$, and exactly one gives a sum between $6/7$ and $1.5$. Without an initial one the sum is less than 1. Two first digits at least 3 give less than $2/3$. With a 2 and a digit at least 5 it is less than $0.7$, while a 2 and a digit at most 4 give more than $6/13+6/25&gt;0.7$.
+
+For sufficiency take $r=5$. Again append $K_5$ to odd-length prefixes. For two of them write their values as $U-F_{s,h}(u)$ and $V-F_{p,H}(v)$ with denominators $q,z$ respectively, so $s=1/q^2$ and $p=1/z^2$. Section 1 gives the entire half-open interval below.
+$$
+[U+V-j-w,\ U+V-j),\quad j\in\mathbb Z,
+$$
+$$
+w=\min\left(\frac{s}{5+h},\max\left(\frac{(6+h)p}{6+H},\frac1{3qz}\right)\right).
+$$
+Indeed the last choice gives $t^2/s\le p/9\le p/(6+H)$. The open right endpoint is essential because the algorithm needs $t&gt;0$.
+
+**Two families.** Take single digits $a=1,2$ respectively and a second single digit $b\ge3a$. We have $w\ge1/(b(b+1))$ since $b+1\ge3a$ and $b(b+1)\ge a(5a+1)$. The intervals therefore cover
+$$
+(1/a,1/a+1/(3a)).
+$$
+The left endpoint $1/a$ itself is attainable. Choose $u=[0;5,5a^2,5,5a^2,\ldots]$. The difference $\delta=1/a-1/(a+u)$ has reciprocal $a+a^2/u$. Thus
+$$
+\delta=[0;a+5a^2,5,5a^2,5,5a^2,\ldots].
+$$
+Both summands meet the E bound. Modulo one we now have $[0,1/3)$ and $[1/2,2/3)$.
+
+**Finite certificate for the rest.** The prefixes $(1),(2)$ with $j=1$ cover $[1/3,1/2)$. For $[2/3,1)$ use the 32 rows of `chain` in [Cover.lean](Cover.lean). A triple $(a,0,0)$ encodes the single digit $a$. Every other triple lists three actual digits. The last entry of each row is $j$.
+
+| Row | First prefix | Second prefix | Interval after shifting |
+|---|---|---|---|
+| 1 | $(2)$ | $(5)$ | $[102/155,7/10)$ |
+| 2 | $(1,5,1)$ | $(1,5,2)$ | $[373/533,64/91)$ |
+| 3 | $(2,5,1)$ | $(4,7,1)$ | $[68465/97383,302/429)$ |
+| 31 | $(2)$ | $(3)$ | $[26/33,5/6)$ |
+| 32 | $(1)$ | $(1)$ | $[5/6,1)$ |
+
+To verify the whole certificate, start at $x=2/3$. For each row compute the interval above, check that its left endpoint is at most $x$ and that its right endpoint exceeds $x$, then set $x$ to that right endpoint. The final $x$ is 1. Every point passed is covered, even when two endpoints agree. This is a finite check of rational inequalities, with the passage to infinite expansions supplied by Section 1.
+
+## 5. Products with lower bounds
+
+Use $u,v\in K_{r+1}$ for irrational targets. With sufficiently large $l&gt;0$ and any integer $k$, the choices
+$$
+k+u,\quad k-u,\quad 1/(l+v),\quad 1/(l-v)
+$$
+satisfy O, E, E, O respectively. For the minus signs use the complement identity of Section 3. In particular if $v=[0;n,1,\ldots]$ then $1/(l-v)=[0;l-1,1,n-1,1,\ldots]$.
+
+**Irrational $x$.** Choose signs $\sigma,\eta\in\{-1,1\}$ for the desired parities and aim for
+$$
+x=\frac{k+\sigma u}{l+\eta v},\qquad
+u-\sigma\eta x v=\sigma(xl-k)=t.
+$$
+By density of irrational rotations choose arbitrarily large $l$ making $t$ positive and as small as required. For $x&gt;0$ this makes $k$ large and positive too.
+
+If the left side is a sum, use Section 1 with scales $1,|x|$ and zero shapes. If it is a difference, intersect the nodes $K_{r+1}$ and $t+|x|K_{r+1}$. First impose large initial bounds $N,M$ on the two digits with $M=\lfloor |x|N\rfloor$. Their widths have ratio tending to 1. Fix them within a factor of two, then choose $t$ shorter than half the smaller width. The gaps are each smaller than half their own widths, so the nodes are compatible. A coincidence of left endpoints would give rational prefix values $u_0,v_0$ with $x=(k+\sigma u_0)/(l+\eta v_0)$, impossible. Apply Section 2, case 1.
+
+**Rational targets.** For $x=P/Q&gt;0$ choose $v=[0;PA,QA,PA,QA,\ldots]$ with $A\ge r+1$. Then $u=xv=[0;QA,PA,QA,PA,\ldots]$, by pulling the factor through each successive reciprocal, or first doing this for finite truncations. Both $u$ and $1/v$ have all partial quotients after the integer part large, giving every choice of parity for $x$. For $-x$, use $-u$ and $1/v$ whenever one factor may have type E. The complement identity makes $-u$ type E. For two O factors choose $k/l=x$ with $l\ge r+1$ and use
+$$
+-x=(-k+u)/(l-v).
+$$
+Here the first digit of $v$ drops by one inside the reciprocal as before. This argument uses the unrestricted large digits of the periodic expansions, without requiring membership in $K_{r+1}$.
+
+## 6. Upper bounds
+
+For $r=1$ the E fractional parts are $D=K_1$. Put $D&#x27;=D\cap(0,1/2)$, exactly the members starting with a digit at least 2. The O fractional parts are $1-D&#x27;$, by complementation. In particular the negative of any O number is E. The negative of an E number is O with bound 2, since
+$$
+1-[0;1,1,n,1,\ldots]=[0;2,n,1,\ldots].
+$$
+
+**Sums.** Section 1 with unit scales and zero shapes gives $(0,1]\subset D+D$. This yields all E + E sums and, after negation, all O + O sums for bound 2. For mixed bound 2 we can use $D-D$. Its interval is $(-\theta,\theta)$ with $r=1$ by Section 2, case 2, applied to $D$ and its translate. The initial widths agree and shift zero is direct. For bound 1, O + O misses integers since both fractional parts exceed $1/2$. O + E misses $\theta$ modulo one since the O part is at least $\theta$ and less than 1 while the E part belongs to $(0,\theta]$.
+
+**Two O factors with bound 1 and positive product.** First take positive nonintegral $x$. Choose $l\ge3$ and $k\ge1$ with
+$$
+0&lt;t=xl-k\le \min(1/2,x).
+$$
+For irrational $x$ use density. For reduced $x=P/Q$ take arbitrarily large $l$ with $Pl\equiv1\bmod Q$. Section 1 with $r=2$, scales $1,x$ and zero shapes gives $t=u+xv$ with $u,v\in K_2$. Now
+$$
+x=\frac{k+u}{l-v}.
+$$
+The numerator and the reciprocal of the denominator are E numbers with fractional parts in $D&#x27;$. Negate both to get two O factors of bound 1. For a positive integer $m$, Section 1 with $r=1$, scales $m,1$ and target 1 gives $1=mv+u$ with $v\in D$ and $u\in D&#x27;$ because the first chosen digit on the second side is at least 2. Hence
+$$
+m=\frac{m+1-u}{1+v}
+$$
+with both factors O.
+
+**Other signs and parities.** Negating both O factors produces E times E, and negating just one gives a negative mixed product. For a positive mixed product use the [proposed proof for Q218](../mixed-continued-fractions/README.md), Section 6. Its E factor is $1/(l-v)$ with $v\in D&#x27;$ and $l$ arbitrarily large, so this factor too has fractional part in $D&#x27;$ when $l\ge3$. Negate the E factor to get a negative O times O product, or the O factor for a negative E times E product. This proves all the upper-bound assertions.
+
+## Scope and replay
+
+The [source, pp. 2–4](https://arxiv.org/pdf/2612.39172v1#page=2) credits Hančl and Turek with the E results at upper bound 1 and discusses the O sum obstruction. [Tang, Theorems 1.1–1.2](https://arxiv.org/pdf/2507.15552v1#page=2) and [Skarka and Turek, Theorem 3](https://arxiv.org/pdf/2612.39172v1#page=7) give O products on specified ranges. The signed convention above is important for small targets. This note addresses universality for a common bound, leaving the exact attainable sets in nonuniversal cases and independent bounds outside its scope. No claim of priority is made.
+
+- Run `lean -DwarningAsError=true Cover.lean` with Lean 4.37.1. The four declarations check the two rational interval certificates, a soundness implication for rational test points and the polynomial inequalities for a recurring greedy step. Extension of the interval coverage to real points follows from the same endpoint comparisons in Section 4.
+- Run `python3 -I -B verify.py` for the [independent arithmetic replay](verify.py). It reads the witness rows, computes convergents independently and checks both covers, sample greedy traces and the obstructions. Add `--show` for every interval.
+- The continued fraction arguments, descent, limit passages, signs and application to the paper are written proofs for review. Neither program formalizes the entire theorem.
+</code></pre></details><details class="file" id="parity-bounds-verify.py"><summary>verify.py</summary><button type="button" data-name="verify.py">Save file ↓</button><pre><code>&quot;&quot;&quot;Exact finite certificates and checks for Q220. Run with Python 3.10+.&quot;&quot;&quot;
+from ast import literal_eval
+from fractions import Fraction as F
+from pathlib import Path
+import sys
+
+
+def cf(digits, tail=F(0)):
+    for n in reversed(digits):
+        tail = 1 / (n + tail)
+    return tail
+
+
+def prefix(triple):
+    a, n, m = triple
+    assert a &gt;= 1 and ((n == m == 0) or (n &gt;= 5 and m &gt; 0))
+    return (a,) if n == 0 else triple
+
+
+def params(digits):
+    u = cf(digits)
+    q = u.denominator
+    s = F(1, q*q)
+    # Infer the shape from the two endpoint values, without using q_prev.
+    h = s / (u - cf(digits, F(1))) - 1
+    assert 0 &lt;= h &lt;= 1
+    for z in (F(1, 7), F(2, 5)):
+        assert cf(digits, z) == u - s*z/(1+h*z)
+    return u, s, h
+
+
+def greedy(r, first, second, t, turns=10):
+    &quot;&quot;&quot;Recompute the residual from both finite continued fractions at each turn.&quot;&quot;&quot;
+    maps = [first[1:], second[1:]]
+    streams = [[], []]
+    original = t
+    for i in range(turns):
+        j = i % 2
+        s, h = maps[j]
+        p, H = maps[1-j]
+        assert s/t &gt;= r+h
+        if i &gt;= 2:
+            assert p/t &gt;= H and H*(r+h) &gt;= r
+        n = int(s/t-h)
+        assert n &gt;= r + (i == 1)
+        streams[j].extend([n, 1])
+        d = n+1+h
+        maps[j] = (s/d**2, 1-1/d)
+        paid = F(0)
+        for digits, (_, scale, shape) in zip(streams, [first, second]):
+            z = cf(digits)
+            paid += scale*z/(1+shape*z)
+        assert original - paid == t - s/d
+        assert 0 &lt; original-paid &lt;= t/2
+        t = original-paid
+
+
+def rows(name):
+    src = Path(__file__).with_name(&#x27;Cover.lean&#x27;).read_text()
+    return literal_eval(&#x27;[&#x27; + src.split(&#x27;def &#x27;+name+&#x27; : List Row := [&#x27;)[1].split(&#x27;]&#x27;)[0] + &#x27;]&#x27;)
+
+
+def intervals(name):
+    for triple, other, shift in rows(name):
+        assert shift in (0, 1)
+        a, b = prefix(triple), prefix(other)
+        u, s, h = params(a)
+        v, p, H = params(b)
+        # Solve the two sufficient inequalities in Section 1.
+        width = min(s/(5+h), max(p*(6+h)/(6+H), F(1, 3*u.denominator*v.denominator)))
+        top = u+v-shift
+        yield a, b, shift, top-width, top
+
+
+def even_cover(show):
+    for name, start, stop, count in [(&#x27;bridge&#x27;, F(1, 3), F(1, 2), 1),
+                                     (&#x27;chain&#x27;, F(2, 3), F(1), 32)]:
+        points = list(intervals(name))
+        assert len(points) == count
+        x = start
+        for i, (a, b, j, lo, hi) in enumerate(points, 1):
+            assert lo &lt;= x &lt; hi
+            if show:
+                print(name, i, a, b, j, f&#x27;[{lo}, {hi})&#x27;)
+            first, second = params(a), params(b)
+            _, s, h = first
+            _, p, H = second
+            for y in (lo, x, (lo+hi)/2):
+                t = hi-y
+                assert t &lt;= s/(5+h) and min(t/(6+h), t*t/s) &lt;= p/(6+H)
+                greedy(5, first, second, t)
+            x = hi
+        assert x == stop
+        # Independently partition at all endpoints and check the left-closed cells.
+        cuts = sorted({start, stop} | {v for row in points for v in row[-2:] if start &lt; v &lt; stop})
+        for left, right in zip(cuts, cuts[1:]):
+            assert any(lo &lt;= left &lt; right &lt;= hi for *_, lo, hi in points)
+        print(name, count, &#x27;intervals cover&#x27;, start, &#x27;up to&#x27;, stop, &#x27;(excluded)&#x27;)
+    for a in (1, 2):
+        for b in range(3*a, 3*a+100):
+            greedy(5, params((a,)), params((b,)), F(1, b*(b+1)))
+        for n in range(1, 9):
+            # Exact finite truncations with matching terminal parity.
+            u = cf([5, 5*a*a]*n)
+            delta = cf([a+5*a*a] + [5, 5*a*a]*(n-1) + [5])
+            assert delta + 1/(a+u) == F(1, a)
+
+
+def mixed_cover(show):
+    L, U = F(7912, 10000), F(7913, 10000)
+    assert L*L+3*L &lt; 3 &lt; U*U+3*U and 5*(1-U) &gt; 1
+    data = [((4,), 8, 235, 363), ((3,), 5, 307, 506), ((2,), 3, 442, 763),
+            ((1, 3, 5), 40, 762, 786), ((1, 3, 3), 26, 768, 806), ((1,), 3, 792, 1263)]
+    end = None
+    for digits, n, low, high in data:
+        assert n &gt;= 3 and all(v &gt;= 3 for v in digits[1::2])
+        v, s, h = params(digits)
+        # Enclose the true maximum by an interior rational and use actual CF values.
+        small = F(1)/(3+U)
+        w = v-cf(digits, small)
+        z = F(1)/(n+U)
+        assert v-w &lt; F(low, 1000) &lt; F(high, 1000) &lt; v+z
+        assert cf((n, 1)) - cf((n+1, 1), small) &lt; w
+        assert cf(digits+(4, 1), small) - cf(digits+(3, 1)) &lt; z
+        assert w == s/(3+U+h)
+        if end is not None:
+            assert low &lt; end &lt; high
+        end = high
+        if show:
+            print(digits, n, f&#x27;({low}/1000, {high}/1000)&#x27;)
+    assert end &gt; data[0][2]+1000
+    print(&#x27;Six mixed open intervals cover more than one unit&#x27;)
+
+
+def signs_and_holes():
+    for p in range(1, 13):
+        for q in range(1, 13):
+            x = F(p, q)
+            for r in (1, 2, 3, 5, 1000):
+                a = r+1
+                v = cf([p*a, q*a]*4)
+                u = cf([q*a, p*a]*4)
+                assert x*v == u
+                assert 1-u == cf([1, q*a-1, p*a]+[q*a, p*a]*3)
+                k, ell = p*a, q*a
+                assert (-k+u)/(ell-v) == -x
+                assert 1/(ell-v) == cf([ell-1, 1, p*a-1, q*a]+[p*a, q*a]*3)
+            if x.denominator == 1:
+                greedy(1, (0, x, F(0)), (0, F(1), F(0)), F(1))
+            else:
+                greedy(2, (0, F(1), F(0)), (0, x, F(0)), F(1, x.denominator))
+    # Last bin accounts for the whole unbounded tail of first digits.
+    def bins(r, end):
+        return [(F(r, n*r+1), F(1, n)) for n in range(1, end)] + [(F(0), F(1, end))]
+    for a, b in bins(6, 5):
+        for c, d in bins(6, 5):
+            assert all(not (a+c &lt; x &lt; b+d) for x in (F(7, 10), F(17, 10)))
+    for a, b in bins(4, 2):
+        assert all(not (a &lt; x &lt; b+F(1, 4)) for x in (F(3, 4), F(7, 4)))
+    print(&#x27;720 finite rational product tests and both lower-bound gaps passed&#x27;)
+
+
+if __name__ == &#x27;__main__&#x27;:
+    if not __debug__:
+        raise SystemExit(&#x27;Keep Python assertions enabled&#x27;)
+    verbose = &#x27;--show&#x27; in sys.argv
+    even_cover(verbose)
+    mixed_cover(verbose)
+    signs_and_holes()
+</code></pre></details>
+<p><a href="#index">← Back to the index</a></p></article>
 <article id="mixed-continued-fractions" hidden>
 <a class="back" href="#index">← Question index</a>
 <div class="label">2612.39172v1 · Remark 1 and Section 5, questions 2–3 <a href="#q13">Q013</a> <a href="#q218">Q218</a> <a href="#q219">Q219</a></div>
@@ -58016,6 +58778,49 @@ all('button[data-name]').forEach(b=>b.onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b.nextElementSibling.textContent],{type:'text/plain;charset=utf-8'}));
  a.download=b.dataset.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 });
+// Q220. Exact labels and witness prefixes are read from the interval certificate.
+if ($('parity-bounds')) {
+ const rows=[[[2], [5], 0, "102/155", "7/10", "2/3", "4/465", 0.0, 0.1, 0.20512820512820512], [[1, 5, 1], [1, 5, 2], 1, "373/533", "64/91", "7/10", "1/5330", 0.1, 0.10989010989010989, 0.05384615384615385], [[2, 5, 1], [4, 7, 1], 0, "68465/97383", "302/429", "64/91", "13/52437", 0.10989010989010989, 0.11188811188811189, 0.2712680577849117], [[1, 6, 2], [1, 5, 6], 1, "89051/126540", "391/555", "302/429", "4067/18095220", 0.11188811188811189, 0.11351351351351352, 0.2932016437171076], [[2, 5, 1], [4, 8, 1], 0, "86356/122655", "339/481", "391/555", "11/24531", 0.11351351351351352, 0.11434511434511435, 0.6179775280898876], [[2], [4], 0, "31/44", "3/4", "339/481", "5/21164", 0.11434511434511435, 0.25, 0.005197505197505198], [[1, 5, 1], [1, 8, 2], 1, "4084/5453", "100/133", "3/4", "23/21812", 0.25, 0.2556390977443609, 0.359375], [[1, 7, 1], [1, 6, 3], 1, "875/1166", "149/198", "100/133", "225/155078", 0.2556390977443609, 0.25757575757575757, 0.692071086807929], [[1, 6, 1], [1, 7, 4], 1, "149/198", "199/264", "149/198", "0", 0.25757575757575757, 0.26136363636363635, 0.0], [[1, 5, 1], [1, 8, 1], 1, "309/410", "53/70", "199/264", "7/54120", 0.26136363636363635, 0.2714285714285714, 0.037121212121212124], [[1, 5, 2], [1, 10, 3], 1, "71941/95030", "335/442", "53/70", "36/332605", 0.2714285714285714, 0.2737556561085973, 0.12244897959183673], [[1, 10, 1], [1, 5, 3], 1, "1022/1349", "173/228", "335/442", "191/596258", 0.2737556561085973, 0.27631578947368424, 0.27292212431531315], [[1, 6, 2], [1, 8, 3], 1, "871/1148", "319/420", "173/228", "1/16359", 0.27631578947368424, 0.2785714285714286, 0.07518796992481203], [[1, 5, 1], [1, 9, 2], 1, "1898/2499", "16/21", "319/420", "1/49980", 0.2785714285714286, 0.2857142857142857, 0.008333333333333333], [[1, 6, 1], [1, 7, 1], 1, "322/423", "55/72", "16/21", "2/2961", 0.2857142857142857, 0.2916666666666667, 0.25396825396825395], [[1, 5, 1], [1, 9, 1], 1, "344/451", "59/77", "55/72", "37/32472", 0.2916666666666667, 0.2987012987012987, 0.32702020202020204], [[1, 6, 1], [1, 8, 4], 1, "85/111", "227/296", "59/77", "4/8547", 0.2987012987012987, 0.30067567567567566, 0.4155844155844156], [[1, 6, 1], [1, 8, 3], 1, "515/672", "43/56", "227/296", "13/24864", 0.30067567567567566, 0.30357142857142855, 0.35135135135135137], [[1, 6, 1], [1, 8, 2], 1, "685/893", "117/152", "43/56", "39/50008", 0.30357142857142855, 0.3092105263157895, 0.2932330827067669], [[1, 7, 1], [1, 7, 2], 1, "693/901", "118/153", "117/152", "81/136952", 0.3092105263157895, 0.3137254901960784, 0.2821207430340557], [[1, 5, 1], [1, 10, 1], 1, "379/492", "65/84", "118/153", "23/25092", 0.3137254901960784, 0.32142857142857145, 0.2630718954248366], [[1, 6, 1], [1, 8, 1], 1, "363/470", "31/40", "65/84", "29/19740", 0.32142857142857145, 0.325, 0.5523809523809524], [[1, 5, 1], [1, 11, 3], 1, "86/111", "201/259", "31/40", "1/4440", 0.325, 0.3281853281853282, 0.175], [[1, 7, 1], [1, 7, 1], 1, "370/477", "7/9", "201/259", "47/123543", 0.3281853281853282, 0.3333333333333333, 0.18146718146718147], [[1, 5, 1], [1, 11, 1], 1, "414/533", "71/91", "7/9", "5/4797", 0.3333333333333333, 0.34065934065934067, 0.29914529914529914], [[2, 6, 1], [3, 5, 2], 0, "2403/3080", "82/105", "71/91", "1/40040", 0.34065934065934067, 0.34285714285714286, 0.03296703296703297], [[1, 8, 1], [1, 7, 2], 1, "783/1003", "133/170", "82/105", "31/105315", 0.34285714285714286, 0.34705882352941175, 0.17366946778711484], [[1, 5, 1], [1, 12, 1], 1, "449/574", "11/14", "133/170", "3/24395", 0.34705882352941175, 0.35714285714285715, 0.03529411764705882], [[1, 6, 1], [1, 10, 3], 1, "641/816", "107/136", "11/14", "1/5712", 0.35714285714285715, 0.3602941176470588, 0.14285714285714285], [[3], [2, 5, 1], 0, "92/117", "31/39", "107/136", "7/15912", 0.3602941176470588, 0.38461538461538464, 0.051470588235294115], [[2], [3], 0, "26/33", "5/6", "31/39", "1/143", 0.38461538461538464, 0.5, 0.15384615384615385], [[1], [1], 1, "5/6", "1", "5/6", "0", 0.5, 1.0, 0.0]];
+ const panel=document.createElement('figure');
+ panel.className='wordDemo';
+ panel.id='parityDemo';
+ panel.innerHTML=`<div class="label">Q220 &nbsp; / &nbsp; Two even restrictions</div>
+ <h3>How 32 intervals cover the last third</h3>
+ <p>Every even digit must be at least 5. Each row starts two continued fractions, then leaves room for infinite tails. Blue marks the part already reached from 2/3. Orange adds new sums.</p>
+ <div class="actions"><button id="parityBack">← Back</button><label for="parityRow" id="parityLabel"></label><button id="parityNext">Next →</button></div>
+ <input id="parityRow" type="range" min="1" max="32" value="1">
+ <div class="legend"><b>2/3</b><b>1</b></div>
+ <div class="bar" aria-hidden="true"><span id="parityPast"></span><span id="parityNew"></span></div>
+ <output for="parityRow" id="parityInfo"></output>
+ <p id="parityDigits"></p>
+ <div class="legend"><b>This row, enlarged</b></div>
+ <div class="bar" aria-hidden="true"><span id="parityRepeat"></span></div>
+ <div class="legend"><span id="parityLeft"></span><span id="parityRight"></span></div>
+ <p id="parityNote"></p>
+ <p>Each interval includes its left endpoint and excludes its right endpoint. The integer 1 has a separate construction in Section 4. The bars are rounded for display.</p>`;
+ const section=$('parity-bounds');
+ section.querySelector('table').after(panel);
+ function drawParity(){
+  const n=Number($('parityRow').value);
+  const [a,b,j,lo,hi,x,overlap,start,end,repeat]=rows[n-1];
+  $('parityLabel').textContent='Row '+n+' of '+rows.length;
+  $('parityBack').disabled=n===1;
+  $('parityNext').disabled=n===rows.length;
+  $('parityInfo').textContent='From '+x+' up to '+hi+' (excluded)';
+  $('parityDigits').textContent='Start with [0; '+a.join(', ')+', …] + [0; '+b.join(', ')+', …]'+(j?' − 1':'')+'.';
+  $('parityLeft').textContent=lo;
+  $('parityRight').textContent=hi;
+  $('parityPast').style.width=100*start+'%';
+  $('parityNew').style.width=100*(end-start)+'%';
+  $('parityRepeat').style.width=100*repeat+'%';
+  $('parityNote').textContent=n===1?'The first interval starts '+overlap+' before 2/3.':
+   (overlap==='0'?'The intervals meet exactly at '+x+'. This row includes that point.':'This row overlaps the part already covered by '+overlap+'.');
+ }
+ $('parityRow').oninput=drawParity;
+ $('parityBack').onclick=()=>{$('parityRow').stepDown();drawParity()};
+ $('parityNext').onclick=()=>{$('parityRow').stepUp();drawParity()};
+ drawParity();
+}
 // Q013. Two finite traces. Endpoints are checked separately from exact CF matrices.
 if ($('mixed-continued-fractions')) {
  const panel=document.createElement('figure');

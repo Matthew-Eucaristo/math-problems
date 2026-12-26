@@ -8,6 +8,35 @@
     ],
     "date": "2026-12-23",
     "paperVersion": 1,
+    "slug": "parity-bounds",
+    "name": "How large can the required digits be?",
+    "revision": "ba542c523903f4514d6150b8cd330728e745eae2",
+    "files": [
+      "Cover.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "version": "4.37.1",
+    "question": "When do two infinite continued fractions with the same upper or lower bound on odd or even partial quotients represent all real sums and all nonzero products?",
+    "section": "Section 5, fourth question",
+    "answer": "For lower bounds the largest universal sum thresholds are 1 for odd with odd, 3 for mixed and 5 for even with even. The least upper bounds needed are 2, 2 and 1 respectively. All nonzero products occur with signed integer parts.",
+    "kind": "Proof",
+    "check": "Proposed universality classification for a common one-sided bound. Lean verifies finite rational interval certificates and local inequalities. Python replays them from continued fraction digits. The infinite constructions are written proofs for review.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.39172"
+    ]
+  },
+  {
+    "id": "2612.39172",
+    "title": "Representing numbers as sums and products of continued fractions with special partial quotients",
+    "authors": [
+      "Richard Skarka",
+      "Ondřej Turek"
+    ],
+    "date": "2026-12-23",
+    "paperVersion": 1,
     "slug": "mixed-continued-fractions",
     "name": "Two alternating continued fractions, one sum and one product",
     "revision": "906e89b91c218ce8f8d8e8421fa607daa143d143",
