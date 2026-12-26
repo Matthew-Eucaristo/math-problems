@@ -27,6 +27,10 @@ Following [Step 0](https://lefttosolve.com/join.txt), we checked the changed fil
 python3 -I -B scripts/check_research.py increasing-cycle-series bipartite-rounding-exceptions pressure-1324-recoding octal-7631-score octal-four-step
 ```
 
+### Additional independent computations
+
+Run `python3 -I -B scripts/crosschecks/run.py` with g++ supporting C++17. The permutation check inserts the maximum after every decreasing prefix, generating every 123-avoider without assuming any cycle restriction. It checks the Catalan totals, follows each cycle and compares the refined counts through size 15. At size 15 it visits 9,694,845 permutations and finds 6,435, 6,457 and 1,172 with zero, one and two increasing three-cycles respectively and all other cycles increasing. The sum is 14,064. A separate minimax program for Q168 and Q170 tests the single-heap signs through size 25 and compares two size-11 heaps against three, four and five negative heaps.
+
 ## Earlier 448-entry collection at first release
 
 The 448 new entries fall into two distinct groups.
