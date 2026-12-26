@@ -1,5 +1,770 @@
 [
   {
+    "id": "2612.41240",
+    "title": "Recursive Comparison and Canonical Forms for Invertible Subgroups of Blocking Universes",
+    "authors": [
+      "Svenja Huntemann",
+      "Tomasz Maciosowski",
+      "Rebecca Milley"
+    ],
+    "abstract": "In mis\\`ere play, where the player who cannot move wins, games are usually compared modulo a \"universe\" -- a set of games with certain closure properties. Modulo a universe, the order is decided by a recursive comparison test, which combines the \"maintenance\" condition known from normal play with a \"proviso\" on games in which one player has no move. In \"blocking\" universes, the $\\mathscr{P}$-free games (those in which no subposition is a win for the second player) are invertible and closed under addition. The $\\mathscr{P}$-free games do not form a universe, and maintenance is not necessary for comparison modulo the $\\mathscr{P}$-free games, so the test does not apply. We show that every pair of $\\mathscr{P}$-free games can be replaced by an equal pair for which the test is valid, and obtain a recursive comparison test modulo the $\\mathscr{P}$-free games of any blocking universe containing the integers. Each equivalence class has a unique, smallest representative and we give a reduction procedure for finding this canonical form. All of the results have been formalised and verified in Lean.",
+    "date": "2026-12-24",
+    "paperVersion": 1,
+    "slug": "misere-integer-free-comparison",
+    "name": "A recursive misère comparison when the universe omits the unit",
+    "question": "Under misère play, can one recursively decide G ≥ H when comparison tests both starting players against every added P-free game of a dicot universe or another universe lacking the literal integer 1? P-free means no subposition is a previous-player win. A dicot has either moves for both players or none at every subposition.",
+    "section": "Open Problem 4.1, literal P-freeness on p. 4",
+    "answer": "For literal P-free forms in a hereditary universe omitting the unit, the only test is zero. Two recursive outcome tests therefore suffice.",
+    "kind": "Proof",
+    "check": "Lean checks the collapse and comparison for decreasing-height game graphs. The note identifies the written steps and describes the separate Python checks.",
+    "version": "4.37.1",
+    "revision": "c225e38efefbabcc6ed74eb5f3496a06de6d257b",
+    "files": [
+      "README.md",
+      "Misere.lean",
+      "verify.py"
+    ],
+    "edition": "December 2026",
+    "collection": "round2"
+  },
+  {
+    "id": "2612.40351",
+    "title": "Random-order entropy bounds for permanents and two conjectures of Gurvits and Samorodnitsky",
+    "authors": [
+      "The Nguyen"
+    ],
+    "abstract": "The random-order entropy method bounds the permanent of a nonnegative matrix by a product of row factors $\\mathcal{R}(a)$, each given by a concave maximization over the simplex. We compare this factor with two explicit functions of a row. First, we show that $\\mathcal{R}(a)\\le\\sqrt2\\prod_j(1-a_j)^{1-a_j}$ for every probability vector $a$. Hence every row-stochastic $n\\times n$ matrix $A$ satisfies \\[ \\mathrm{per} A\\le2^{n/2}\\prod_{i,j}(1-a_{ij})^{1-a_{ij}}, \\] which was conjectured for doubly stochastic matrices by Gurvits (2011) and by Gurvits and Samorodnitsky (2014). We determine the equality cases. Second, we show that $\\mathcal{R}(a)$ is at most the Orlicz norm in Samorodnitsky's extension of the Br\\'egman--Minc inequality, recently proved by Sra; our argument uses Sra's scalar inequality but not his induction. So the random-order bound dominates both conjectured bounds, row by row. As a consequence, the constant $\\sqrt2$ can be replaced by $\\rho_k=\\frac{(k!)^{1/k}}k\\bigl(\\frac k{k-1}\\bigr)^{k-1}$ when all entries are at most $1/k$, and this is sharp for every $k\\ge2$. We also prove that near-equality with constant $\\sqrt2$ forces $A$ to consist, up to $o(n)$ rows, of nearly uniform $2\\times2$ blocks, and we find the exact worst-case ratio, exponential in $n$, between the product above and the Bethe permanent.",
+    "date": "2026-12-24",
+    "paperVersion": 1,
+    "slug": "permanent-row-factor",
+    "name": "A smaller admissible permanent factor at a nonuniform row",
+    "question": "For a nonnegative row a, define log R(a) as the maximum over probability vectors p on its support of Σⱼ pⱼ log aⱼ + Σⱼ pⱼ E log(p(Uⱼ)/pⱼ). Here Uⱼ is the suffix starting at j in a uniform random coordinate order. Is R pointwise smallest even at nonuniform rows among symmetric, zero-padding invariant factors N with per(A) ≤ ∏ᵢ N(Aᵢ) for every nonnegative square matrix?",
+    "section": "§11, Open problem 5",
+    "answer": "The pointwise minimum on the ray through (201/200,1,1) is strictly below the proposed factor. The alternative uses the row sum elsewhere.",
+    "kind": "Counterexample",
+    "check": "Lean checks the numeric inequalities described in the verification section. The note identifies the written steps and describes the separate Python checks.",
+    "version": "4.37.1",
+    "revision": "f0e6573856b448c5c38240c81a5f5ebd87f01d63",
+    "files": [
+      "README.md",
+      "Switch.lean",
+      "verify.py"
+    ],
+    "edition": "December 2026",
+    "collection": "round2"
+  },
+  {
+    "id": "2612.40963",
+    "title": "Graph bootstrap percolation on the hypercube",
+    "authors": [
+      "Pavel Zakharov",
+      "Fengxing Zhu",
+      "Maksim Zhukovskii"
+    ],
+    "abstract": "Let $F$ be a fixed subgraph of a hypercube with minimum degree $\\delta(F)$ at least $2$. We prove that the critical probability for a $p$-random subgraph of $Q_n$ to percolate in $Q_n$ under $F$-bootstrap percolation is $1/2+o(1)$. Moreover, we establish a hitting-time version of this result. In the random graph process on $Q_n$, with high probability, the first time at which the graph percolates coincides with the first time at which its minimum degree reaches $\\delta(F)-1$.",
+    "date": "2026-12-24",
+    "paperVersion": 1,
+    "slug": "cube-p4-bootstrap",
+    "name": "The four-vertex path threshold on the hypercube",
+    "question": "For a fixed subgraph F of a hypercube with minimum degree one, activate cube edges independently with probability p and repeatedly activate the missing edge of any almost complete copy of F. As the dimension n grows, at what p does full activation have probability 1/2?",
+    "section": "Question 6.1",
+    "answer": "For the four-vertex path the cube percolates exactly when two initial edges meet or have adjacent endpoints. Counting these pairs yields the asymptotic threshold.",
+    "kind": "Partial",
+    "check": "Lean checks the local activation and counting lemmas specified in the note. The note identifies the written steps and describes the separate Python checks.",
+    "version": "4.37.1",
+    "revision": "c225e38efefbabcc6ed74eb5f3496a06de6d257b",
+    "files": [
+      "README.md",
+      "Spread.lean",
+      "verify.py"
+    ],
+    "edition": "December 2026",
+    "collection": "round2"
+  },
+  {
+    "id": "2612.39908",
+    "title": "Structural characterizations and algorithmic results for the fault-tolerant power dominating set problem",
+    "authors": [
+      "José Digrazia",
+      "Mauro Lucci",
+      "Paola Tolomei"
+    ],
+    "abstract": "The power dominating set problem (PDSP) models the placement of a minimum number of phasor measurement units (PMUs) to monitor an electric power network. In this work we study its fault-tolerant version: for a non-negative integer $k$, the $k$-FPDSP asks for a minimum-cardinality $k$-fault-tolerant power dominating set, that is, a set of vertices that remains a power dominating set when any $k$ or fewer of its PMUs fail. Extending the characterization of power dominating sets through the neighborhoods of zero forcing forts, we prove that these sets are exactly those containing at least $k+1$ vertices of every fort neighborhood. From this we derive a characterization of feasible instances for $k \\leq 3$. We also show that, for every fixed $k$, the $k$-FPDSP is W[2]-hard parameterized by the solution size and its decision version is NP-complete even on split graphs, but the problem is solvable in polynomial time on graphs of bounded clique-width. We then study the join operation: we give general bounds on the optimal value of a join and, for $k\\in\\{0,1\\}$, determine it exactly in terms of a few parameters of the operands. As an application, we present a linear-time algorithm based on the modular decomposition of $P_4$-sparse graphs that solves $k$-FPDSP for $k\\in\\{0,1\\}$, in particular PDSP.",
+    "date": "2026-12-23",
+    "paperVersion": 1,
+    "slug": "power-domination-joins",
+    "name": "Fault-tolerant power domination of a join for every failure budget",
+    "question": "Extend the explicit join formulas to k ≥ 2. In the join of two nonempty graphs, what is the minimum number of distinct sensors such that after any at most k failures the survivors observe every vertex? Initially observe survivors and their neighbors, then repeatedly let an observed vertex observe its unique unobserved neighbor.",
+    "section": "Section 6, final paragraph",
+    "answer": "A recurrence in the two operand profiles computes the answer for every failure budget. It also gives a polynomial-time algorithm on cographs.",
+    "kind": "Proof",
+    "check": "Lean checks the join inequalities specified in the note. The note identifies the written steps and describes the separate Python checks.",
+    "version": "4.37.1",
+    "revision": "c225e38efefbabcc6ed74eb5f3496a06de6d257b",
+    "files": [
+      "README.md",
+      "Join.lean",
+      "verify.py"
+    ],
+    "edition": "December 2026",
+    "collection": "round2"
+  },
+  {
+    "id": "2612.39302",
+    "title": "Excedances of graph-supported permutations and the order of the vertices",
+    "authors": [
+      "Daniel Yaqubi",
+      "Madjid Mirzavaziri"
+    ],
+    "abstract": "We count the permutations that move each vertex of an ordered graph $G$ to itself or to a neighbour, by cycles, fixed points and excedances. The resulting polynomial is independent of the order exactly when all blocks of $G$ are complete, and the variance of the number of excedances already detects this. We write this variance as a quadratic form on the cycle space and relate its minimum to the chromatic number. With edge weights, we count the different polynomials by means of the Tutte polynomial. We also find the graphs whose acyclic orientations all have cospectral skew-adjacency matrices.",
+    "date": "2026-12-23",
+    "paperVersion": 1,
+    "slug": "hub-cycle-excedances",
+    "name": "Recovering cycle orders from matching counts",
+    "question": "Which graphs yield exactly ∏_B ⌈T_B(1,0)/2⌉ distinct polynomials ∑_σ x^(cycles) y^(fixed points) t^(excedances) as the vertex order varies? B runs over blocks, T_B is the Tutte polynomial, σ fixes or moves each vertex to a neighbor, and an excedance moves upward in the order.",
+    "section": "Question 8.4",
+    "answer": "A polynomial collision criterion handles cacti whose cycles share a hub, including arbitrarily many cycles of equal length.",
+    "kind": "Partial",
+    "check": "Lean checks the algebraic steps identified in the note. The note identifies the written steps and describes the separate Python checks.",
+    "version": "4.37.1",
+    "revision": "c225e38efefbabcc6ed74eb5f3496a06de6d257b",
+    "files": [
+      "README.md",
+      "Profiles.lean",
+      "verify.py"
+    ],
+    "edition": "December 2026",
+    "collection": "round2"
+  },
+  {
+    "id": "2612.39302",
+    "title": "Excedances of graph-supported permutations and the order of the vertices",
+    "authors": [
+      "Daniel Yaqubi",
+      "Madjid Mirzavaziri"
+    ],
+    "abstract": "We count the permutations that move each vertex of an ordered graph $G$ to itself or to a neighbour, by cycles, fixed points and excedances. The resulting polynomial is independent of the order exactly when all blocks of $G$ are complete, and the variance of the number of excedances already detects this. We write this variance as a quadratic form on the cycle space and relate its minimum to the chromatic number. With edge weights, we count the different polynomials by means of the Tutte polynomial. We also find the graphs whose acyclic orientations all have cospectral skew-adjacency matrices.",
+    "date": "2026-12-23",
+    "paperVersion": 1,
+    "slug": "excedance-cycle-extrema",
+    "name": "Extremal orders on cacti and a sharper chromatic bound",
+    "question": "Which vertex orders minimize and maximize the variance of the number of upward moves of a random permutation sending each vertex to itself or a neighbor, with probability proportional to x₀^(number of cycles) y₀^(number of fixed points) for fixed positive x₀,y₀? Can its minimum sharpen the lower bound on the chromatic number?",
+    "section": "Question 8.5",
+    "answer": "Cycle imbalances describe the extremal orders on cacti. A color-word estimate gives a sharper chromatic bound on general graphs.",
+    "kind": "Partial",
+    "check": "Lean checks the cycle inequalities identified in the note. The note identifies the written steps and describes the separate Python checks.",
+    "version": "4.37.1",
+    "revision": "c225e38efefbabcc6ed74eb5f3496a06de6d257b",
+    "files": [
+      "README.md",
+      "Cycles.lean",
+      "verify.py"
+    ],
+    "edition": "December 2026",
+    "collection": "round2"
+  },
+  {
+    "id": "2612.38048",
+    "title": "The Booby Trap Game on Trees and Beyond",
+    "authors": [
+      "Salim Rostami"
+    ],
+    "abstract": "In the booby trap game of Lidbetter and Lin, a defender hides one trap on a network. An attacker chooses a connected region without knowing the trap's location and earns its length if it avoids the trap and zero otherwise. How much can the attacker lose by randomizing over the regions of a single connected partition? We formulate the best partition guarantee as an optimization problem over integral partitions. Its fractional relaxation, in which regions may overlap but their weights sum to one at every point, gives the unrestricted game value. On trees, integral and fractional partitions yield the same value. We resolve the conjecture of Lidbetter and Lin by constructing an optimal integral partition at a centroid and a matching defense. The result holds for arbitrary finite nonnegative reward measures. On general networks, the best integral partition guarantees at least $8/(10-\\sqrt{2})$ (approximately $93.18\\%$) of the game value. This guarantee improves to $26/27$ on networks with a centroid. Both bounds are sharp. For length rewards, we construct strategies for both players that certify these bounds in linear time, although deciding whether the game value reaches $1/4$ of the total network length is NP-hard.",
+    "date": "2026-12-22",
+    "paperVersion": 1,
+    "slug": "two-trap-six-arm-star",
+    "name": "The exact two-trap value on a star with six equal arms",
+    "question": "Subcase of the two-trap loss question. On the metric star with six equal arms and total length one, a hidden pair of point traps cancels the reward of any connected attacked region containing either point. Otherwise its reward is its length. Is the unrestricted randomized attack value exactly 10/87, so the best single connected partition retains 29/30 of it?",
+    "section": "§7, second question, specialized to Proposition 7 on pp. 34–35",
+    "answer": "For six equal arms of total length one the unrestricted value is 10/87. A matching defense attains the lower bound of Proposition 7.",
+    "kind": "Partial",
+    "check": "Lean checks the attack and defense inequalities for the six-arm case. The note identifies the written steps and describes the separate Python checks.",
+    "version": "4.37.1",
+    "revision": "c225e38efefbabcc6ed74eb5f3496a06de6d257b",
+    "files": [
+      "README.md",
+      "Defense.lean",
+      "verify.py"
+    ],
+    "edition": "December 2026",
+    "collection": "round2"
+  },
+  {
+    "id": "2612.37690",
+    "title": "A proposed involution exchanging area and bounce on Dyck paths",
+    "authors": [
+      "Einar Steingrímsson"
+    ],
+    "abstract": "We describe a proposed involution on Dyck paths exchanging area and bounce. To a path $P$ of semilength $n$, with area $A$ and bounce $B$, we assign a partition $\\lambda(P)$ of $\\binom n2-A-B$. Our procedure uses each partition at most once for given $n,A,B$, so that for fixed $n$ the triple $(A,B,\\lambda(P))$ determines $P$ whenever the procedure succeeds. We conjecture that it always succeeds and that interchanging $A$ and $B$ gives the same set of partitions. If the conjecture holds, matching paths with the same partition gives the desired involution and hence a bijective proof of the symmetry of the $(q,t)$-Catalan numbers. We have verified the conjecture for all $n\\le14$. For $n=15$ we bypassed the labeling procedure in two cases, pairing singleton classes directly and mapping every path with $A=B$ to itself. We verified that the resulting map is an involution exchanging area and bounce. A proposed proof of the conjecture will be presented in a companion paper. We also pose questions about possible simplifications of the procedure for assigning partitions to paths. In particular, can $\\lambda(P)$ be determined directly from $P$, without considering any other path?",
+    "date": "2026-12-22",
+    "paperVersion": 2,
+    "slug": "dyck-pivot-involutions",
+    "name": "Counting distinct Dyck involutions by synchronized pivots",
+    "question": "How many distinct involutions on Dyck paths of semilength n arise by independently reordering the paths in each area–bounce class? Assign each path its parity row of jump partitions as in §§1.2–1.3, eliminate over the field of two elements with largest lexicographic partition first, and match equal pivot labels in classes (A,B) and (B,A). Count each resulting map once.",
+    "section": "§2.2, Question 1",
+    "answer": "Synchronized choices of feasible pivots count distinct involutions without overcounting orders. The recurrence gives 196,608 at semilength six.",
+    "kind": "Proof",
+    "check": "Lean checks the transfer, sorting and synchronization identities. The note identifies the written steps and describes the separate Python checks.",
+    "version": "4.37.1",
+    "revision": "c225e38efefbabcc6ed74eb5f3496a06de6d257b",
+    "files": [
+      "README.md",
+      "Flags.lean",
+      "verify.py"
+    ],
+    "edition": "December 2026",
+    "collection": "round2"
+  },
+  {
+    "id": "2612.37543",
+    "title": "Lubell Bounds and the Poset Ramsey Number of (A⊊ B) ∥  C",
+    "authors": [
+      "Yuan Si"
+    ],
+    "abstract": "Let $n\\ge4$. A family $\\mathcal{F}\\subsetneq2^{[n]}$ is \\emph{legal} if $\\varnothing,[n]\\notin\\mathcal{F}$ and $\\mathcal{F}$ contains no three pairwise distinct sets $A,B,C$ with $A\\subsetneq B$, $A\\parallel C$, $B\\parallel C$, where $\\parallel$ denotes incomparability, that is, neither set contains the other. We write $(A\\subsetneq B)\\parallel C$ for this forbidden triple. The Lubell function of $\\mathcal{F}$ is $\\lambda_n(\\mathcal{F})=\\sum_{X\\in\\mathcal{F}}\\binom{n}{|X|}^{-1}$, and we prove that every legal $\\mathcal{F}$ satisfies $\\lambda_n(\\mathcal{F})\\le 1+\\frac1{n+2}$. As an application of this Lubell bound, we show that the $k$-color induced poset Ramsey number of the forbidden triple is $R_k\\bigl((A\\subsetneq B)\\parallel C\\bigr)=k+2$ for every $k\\ge2$.",
+    "date": "2026-12-22",
+    "paperVersion": 1,
+    "slug": "sharp-lubell-legal",
+    "name": "The sharp Lubell bound for a forbidden chain and an incomparable point",
+    "question": "For n ≥ 4, is the maximum sum of 1/binom(n,|X|) over a family of nonempty proper subsets X of [n] exactly 1 + 1/binom(n,2) if no third member may be incomparable with both members of a strict inclusion pair?",
+    "section": "Conjecture 1.5, strong Lubell bound",
+    "answer": "The maximum Lubell mass is 1+1/binom(n,2) for n≥4. The proof decomposes legal families into ordered antichains and identifies the equality cases.",
+    "kind": "Proof",
+    "check": "Lean checks the order structure and the numerical bound under the stated certificate. The note identifies the written steps and describes the separate Python checks.",
+    "version": "4.37.1",
+    "revision": "f0e6573856b448c5c38240c81a5f5ebd87f01d63",
+    "files": [
+      "README.md",
+      "Sharp.lean",
+      "verify.py"
+    ],
+    "edition": "December 2026",
+    "collection": "round2"
+  },
+  {
+    "id": "2612.34065",
+    "title": "On k-Crossing-Free Partition Graphs",
+    "authors": [
+      "Sergio Gerardo Gómez-Galicia",
+      "Gerardo L. Maldonado",
+      "Deborah Oliveros",
+      "Antonio J. Torres"
+    ],
+    "abstract": "In 2025, the $k$-Tverberg partition graph was introduced to study the space of partitions of a set $S$ of $n$ points into $k$ nonempty parts whose convex hulls share a common point. In this paper, we introduce and study an analogous graph, the crossing-free $k$-partition graph $G_k(S)$, whose vertices are partitions of $S$ into $k$ nonempty parts with pairwise disjoint convex hulls. Two partitions are adjacent if one can be obtained from the other by moving a single point from one part to another. We investigate the connectivity of these graphs, establish upper bounds on their diameter, and construct an infinite family of examples containing isolated vertices for every dimension $d\\geq 3$ and every integer $k\\geq 6$.",
+    "date": "2026-12-21",
+    "paperVersion": 1,
+    "slug": "thin-lift",
+    "name": "A linear-size lift of frozen crossing-free partitions",
+    "question": "For every d>3 and k≥6, can a general-position set in dimension d have a frozen k-partition with disjoint hulls using fewer than k·2^(d−2) points?",
+    "section": "§6, size of immovable partitions",
+    "answer": "Sharing the extra directions between pairs of parts gives a linear-size construction for every d>3 and k≥6. For six parts in dimension five it needs 18 points.",
+    "kind": "Proof",
+    "check": "Lean checks the dimension budget, strict savings and the six-part cutoff. The note identifies the written steps and describes the separate Python checks.",
+    "version": "4.37.1",
+    "revision": "f0e6573856b448c5c38240c81a5f5ebd87f01d63",
+    "files": [
+      "README.md",
+      "Dimensions.lean",
+      "verify.py"
+    ],
+    "edition": "December 2026",
+    "collection": "round2"
+  },
+  {
+    "id": "2612.34065",
+    "title": "On k-Crossing-Free Partition Graphs",
+    "authors": [
+      "Sergio Gerardo Gómez-Galicia",
+      "Gerardo L. Maldonado",
+      "Deborah Oliveros",
+      "Antonio J. Torres"
+    ],
+    "abstract": "In 2025, the $k$-Tverberg partition graph was introduced to study the space of partitions of a set $S$ of $n$ points into $k$ nonempty parts whose convex hulls share a common point. In this paper, we introduce and study an analogous graph, the crossing-free $k$-partition graph $G_k(S)$, whose vertices are partitions of $S$ into $k$ nonempty parts with pairwise disjoint convex hulls. Two partitions are adjacent if one can be obtained from the other by moving a single point from one part to another. We investigate the connectivity of these graphs, establish upper bounds on their diameter, and construct an infinite family of examples containing isolated vertices for every dimension $d\\geq 3$ and every integer $k\\geq 6$.",
+    "date": "2026-12-21",
+    "paperVersion": 1,
+    "slug": "partition-apex",
+    "name": "Disconnected partition graphs with a move at every vertex",
+    "question": "Can the graph of partitions into nonempty parts with pairwise disjoint convex hulls be disconnected even though each partition permits a one-point transfer?",
+    "section": "§6, disconnection without isolation",
+    "answer": "Adding an apex gives a disconnected graph in which every partition admits a move. A separate slice construction gives disconnected radial examples in every ambient dimension from four on.",
+    "kind": "Proof",
+    "check": "Lean checks the invariant along labelled walks and the two admissible move rules. The note identifies the written steps and describes the separate Python checks.",
+    "version": "4.37.1",
+    "revision": "f0e6573856b448c5c38240c81a5f5ebd87f01d63",
+    "files": [
+      "README.md",
+      "Component.lean",
+      "verify.py"
+    ],
+    "edition": "December 2026",
+    "collection": "round2"
+  },
+  {
+    "id": "2612.34065",
+    "title": "On k-Crossing-Free Partition Graphs",
+    "authors": [
+      "Sergio Gerardo Gómez-Galicia",
+      "Gerardo L. Maldonado",
+      "Deborah Oliveros",
+      "Antonio J. Torres"
+    ],
+    "abstract": "In 2025, the $k$-Tverberg partition graph was introduced to study the space of partitions of a set $S$ of $n$ points into $k$ nonempty parts whose convex hulls share a common point. In this paper, we introduce and study an analogous graph, the crossing-free $k$-partition graph $G_k(S)$, whose vertices are partitions of $S$ into $k$ nonempty parts with pairwise disjoint convex hulls. Two partitions are adjacent if one can be obtained from the other by moving a single point from one part to another. We investigate the connectivity of these graphs, establish upper bounds on their diameter, and construct an infinite family of examples containing isolated vertices for every dimension $d\\geq 3$ and every integer $k\\geq 6$.",
+    "date": "2026-12-21",
+    "paperVersion": 1,
+    "slug": "planar-radial-cuts",
+    "name": "Moving cuts around a planar radial center",
+    "question": "For which ambient dimensions d<15 is the radial partition graph always connected for every finite set and every admissible k? Each vertex admits a common center for its pairwise strict separators.",
+    "section": "§6, radial dimension threshold",
+    "answer": "A circular cut argument handles planar radial connectivity. Together with dimension three in the paper and the higher-dimensional lift this addresses the dimension threshold.",
+    "kind": "Proof",
+    "check": "Lean checks the cut lemmas identified in the proof. The note identifies the written steps and describes the separate Python checks.",
+    "version": "4.37.1",
+    "revision": "b5483dc16262a15841190f045e8bbc6ff19d2d7a",
+    "files": [
+      "README.md",
+      "Cuts.lean",
+      "verify.py"
+    ],
+    "edition": "December 2026",
+    "collection": "round2"
+  },
+  {
+    "id": "2612.40931",
+    "title": "Real-Rootedness via Pendant Extensions and Clique Graphs",
+    "authors": [
+      "Lale Baylar"
+    ],
+    "abstract": "The independent set sequences of graphs have been widely studied, but only recently have analogous questions been considered for strong independent set sequences of hypergraphs. We develop two tools for proving and preserving real-rootedness of strong independence polynomials. The first is a pendant-edge transform for uniform pendant hyperedge attachments; it preserves real-rootedness when one or two pendant hyperedges are attached at each vertex, and this range is sharp. The second uses clique graphs and a theorem of Chudnovsky and Seymour on real-rootedness of independence polynomials of claw-free graphs to prove that any finite hypergraph in which every vertex lies in at most two hyperedges has a real-rooted strong independence polynomial. For linear hypertrees, this degree condition exactly characterizes when the clique graph is claw-free. We apply these methods to pendant extensions of linear hyperpaths and to selective pendant attachments related to partial hypercombs.",
+    "date": "2026-12-21",
+    "paperVersion": 1,
+    "slug": "nonuniform-pendant-transform",
+    "name": "A pendant transform for nonuniform attachments",
+    "question": "Can the pendant-edge transform for the size-generating polynomial of sets meeting each hyperedge at most once handle unequal numbers and sizes of pendant hyperedges attached at different old vertices, with all new vertices private to their pendant edge?",
+    "section": "Section 7, first direction",
+    "answer": "The multivariate polynomial records which vertices receive new edges. A substitution handles arbitrary attachment counts, sizes and weights.",
+    "kind": "Proof",
+    "check": "Lean checks the term identity and assembly of the transformed terms. The note identifies the written steps and describes the separate Python checks.",
+    "version": "4.37.1",
+    "revision": "150bb6bbddba07da50b45188cf1e45233f9c3e49",
+    "files": [
+      "README.md",
+      "Transform.lean",
+      "verify.py"
+    ],
+    "edition": "December 2026",
+    "collection": "round2"
+  },
+  {
+    "id": "2612.40931",
+    "title": "Real-Rootedness via Pendant Extensions and Clique Graphs",
+    "authors": [
+      "Lale Baylar"
+    ],
+    "abstract": "The independent set sequences of graphs have been widely studied, but only recently have analogous questions been considered for strong independent set sequences of hypergraphs. We develop two tools for proving and preserving real-rootedness of strong independence polynomials. The first is a pendant-edge transform for uniform pendant hyperedge attachments; it preserves real-rootedness when one or two pendant hyperedges are attached at each vertex, and this range is sharp. The second uses clique graphs and a theorem of Chudnovsky and Seymour on real-rootedness of independence polynomials of claw-free graphs to prove that any finite hypergraph in which every vertex lies in at most two hyperedges has a real-rooted strong independence polynomial. For linear hypertrees, this degree condition exactly characterizes when the clique graph is claw-free. We apply these methods to pendant extensions of linear hyperpaths and to selective pendant attachments related to partial hypercombs.",
+    "date": "2026-12-21",
+    "paperVersion": 1,
+    "slug": "pendant-log-concavity",
+    "name": "Log-concavity survives uniform pendant extensions",
+    "question": "Which conditions preserve log-concavity or unimodality of the counts of vertex subsets meeting each hyperedge at most once, when every old vertex gains b ≥ 3 pendant hyperedges each with a ≥ 1 private new vertices?",
+    "section": "Section 7, third direction",
+    "answer": "A real-rooted starting polynomial suffices for log-concavity after the stated uniform pendant extensions, even when real-rootedness is lost.",
+    "kind": "Partial",
+    "check": "Lean checks the coefficient estimates used to group factors. The note identifies the written steps and describes the separate Python checks.",
+    "version": "4.37.1",
+    "revision": "c225e38efefbabcc6ed74eb5f3496a06de6d257b",
+    "files": [
+      "README.md",
+      "Factors.lean",
+      "verify.py"
+    ],
+    "edition": "December 2026",
+    "collection": "round2"
+  },
+  {
+    "id": "2612.33660",
+    "title": "Fair turn orders for N players: the Prouhet-Thue-Morse sequence, boundary terms, and when to adapt",
+    "authors": [
+      "Ian Jordy Lopez Diaz"
+    ],
+    "abstract": "When several players take turns choosing items of decreasing value, the order of the turns decides how unfair the outcome is. For two players the Thue-Morse order ABBABAAB... is known to remove the first-mover advantage to high order; for $N$ players its generalization is Prouhet's sequence (1851). We ask when, why and by how much this order helps, for any game length, three game models and value profiles of every shape. For fixed orders the unfairness splits into bulk and boundary contributions. The Prouhet order cancels the bulk at every order in $1/M$, with $M$ the number of picks, so its worst case over stopping times is set by the end of the game and decays as $M^{-(\\ell+1)}$, with $\\ell$ fixed by how flat the values are at the end and by the base-$N$ digits of $M$; the rotating and snake orders keep a bulk term $M^{-2}$, and the fixed cycle $M^{-1}$. The Prouhet order therefore wins by large factors when the values flatten only at the end of the game or the number of rounds is a multiple of $N$, and is otherwise within a factor of 2.6 of the rotating and snake orders for the model profiles tested. For values singular at the first pick, balanced orders differ only by a constant. There an adaptive rule, in which the players who are behind pick first, reaches the end-of-game law (proved for two players, conjectured for more), unless the values are scale-free or heavy-tailed, where a bound set by the first round limits every round-based rule. We also study random values, positional advantage, strategic play, measured value curves and, by exhaustive search, the optimal orders of short games. In practice most of the gain comes from leaving the fixed cycle and, when the gains are public, from letting those behind pick first.",
+    "date": "2026-12-20",
+    "paperVersion": 1,
+    "slug": "behind-first-gap",
+    "name": "A first-round gap that behind-first cannot close",
+    "question": "In a draft of M = nR positive decreasing values v_k = a_M w(k) + f(k/M), each round assigns its n values in descending order to players in ascending order of total gain. Assume f is C¹ with integrable second derivative and the first and second differences of w are O((k+1)^(β−1)) and O((k+1)^(β−2)) for 0 ≤ β < 1. For fixed n ≥ 2, must the final gain range be O(v_(M−n) − v_(M−1)) as R grows?",
+    "section": "Conjecture 18 (End-of-game law), Eq. (19) on p. 8",
+    "answer": "The conjectured bound fails under the stated difference hypotheses. A slowly decaying term ensures the first-round lead exceeds the entire remaining catch-up budget.",
+    "kind": "Counterexample",
+    "check": "Lean checks the gap and no-constant implications. The note identifies the written steps and describes the separate Python checks.",
+    "version": "4.37.1",
+    "revision": "c225e38efefbabcc6ed74eb5f3496a06de6d257b",
+    "files": [
+      "README.md",
+      "Gap.lean",
+      "verify.py"
+    ],
+    "edition": "December 2026",
+    "collection": "round2"
+  },
+  {
+    "id": "2612.33660",
+    "title": "Fair turn orders for N players: the Prouhet-Thue-Morse sequence, boundary terms, and when to adapt",
+    "authors": [
+      "Ian Jordy Lopez Diaz"
+    ],
+    "abstract": "When several players take turns choosing items of decreasing value, the order of the turns decides how unfair the outcome is. For two players the Thue-Morse order ABBABAAB... is known to remove the first-mover advantage to high order; for $N$ players its generalization is Prouhet's sequence (1851). We ask when, why and by how much this order helps, for any game length, three game models and value profiles of every shape. For fixed orders the unfairness splits into bulk and boundary contributions. The Prouhet order cancels the bulk at every order in $1/M$, with $M$ the number of picks, so its worst case over stopping times is set by the end of the game and decays as $M^{-(\\ell+1)}$, with $\\ell$ fixed by how flat the values are at the end and by the base-$N$ digits of $M$; the rotating and snake orders keep a bulk term $M^{-2}$, and the fixed cycle $M^{-1}$. The Prouhet order therefore wins by large factors when the values flatten only at the end of the game or the number of rounds is a multiple of $N$, and is otherwise within a factor of 2.6 of the rotating and snake orders for the model profiles tested. For values singular at the first pick, balanced orders differ only by a constant. There an adaptive rule, in which the players who are behind pick first, reaches the end-of-game law (proved for two players, conjectured for more), unless the values are scale-free or heavy-tailed, where a bound set by the first round limits every round-based rule. We also study random values, positional advantage, strategic play, measured value curves and, by exhaustive search, the optimal orders of short games. In practice most of the gain comes from leaving the fixed cycle and, when the gains are public, from letting those behind pick first.",
+    "date": "2026-12-20",
+    "paperVersion": 1,
+    "slug": "prouhet-stopping-ratio",
+    "name": "How close is the Prouhet order to optimal when a draft may stop early?",
+    "question": "For fixed n ≥ 2, one permutation of the players per round, and unknown stop R/2 < r ≤ R, score each order by the maximum of (r/R)² times gain range divided by mean gain. At stop r pick k has value f(k/(nr)), starting at zero. Does the score ratio of the base-n digit-sum order modulo n to the optimum stay bounded for f(x) = exp(−x) and (1−x)²?",
+    "section": "§IV E, unknown game length and Fig. 9",
+    "answer": "For each fixed player count the ratio stays bounded on both tested profiles. Two adjacent possible stopping lengths give the lower bounds.",
+    "kind": "Proof",
+    "check": "Lean checks the two-stop drift estimates. The note identifies the written steps and describes the separate Python checks.",
+    "version": "4.37.1",
+    "revision": "c225e38efefbabcc6ed74eb5f3496a06de6d257b",
+    "files": [
+      "README.md",
+      "Stopping.lean",
+      "verify.py"
+    ],
+    "edition": "December 2026",
+    "collection": "round2"
+  },
+  {
+    "id": "2612.35538",
+    "title": "Probabilistic metric dimension of graphs",
+    "authors": [
+      "Jesse Geneson",
+      "Haojun Lu",
+      "Kyle Worley"
+    ],
+    "abstract": "We obtain formulas and sharp bounds for the expected number of independent, uniformly sampled vertices needed to resolve a graph, with repetition allowed. We consider standard, edge, and mixed resolution. Applying coupon-collector formulas to counts of non-resolving sets, we compute these expectations for several graph families. For a tree $T$ with $n\\ge2$ vertices and $\\ell$ leaves, the mixed expectation is $nH_\\ell$, where $H_\\ell$ is the $\\ell$-th harmonic number. We obtain exact mixed-cycle formulas whose values tend to $5$ as the order tends to infinity. We also derive formulas and bounds for disjoint unions and characterize equality in extremal bounds. Among connected graphs of a fixed order, paths uniquely minimize the standard and edge expectations, and complete graphs uniquely maximize the standard expectation. The edge and mixed maxima have additional equality cases, while paths do not minimize the mixed expectation for orders at least four. For each notion, computing the expectation exactly is #P-hard, and $(n-1)!$ times the expectation is a #P-complete function of the graph. The same construction gives #P-completeness for counting all resolving sets and for counting resolving sets of a supplied size $k$. Counting minimum resolving sets is #P-hard for each notion.",
+    "date": "2026-12-20",
+    "paperVersion": 1,
+    "slug": "mixed-grid-landmarks",
+    "name": "A closed count for mixed landmarks on rectangular grids",
+    "question": "On the rectangular grid P_a □ P_b, find closed forms for the expected number of independent uniform vertex draws with replacement until the distance vectors distinguish all vertices, all edges, or all vertices and edges together. Edge distance is minimum endpoint distance.",
+    "section": "Question 8.3",
+    "answer": "A compressed landmark matrix and boundary tests give an exact mixed resolving-time calculation for rectangular grids.",
+    "kind": "Partial",
+    "check": "Lean checks the steps identified in the note. The note identifies the written steps and describes the separate Python checks.",
+    "version": "4.37.1",
+    "revision": "f0e6573856b448c5c38240c81a5f5ebd87f01d63",
+    "files": [
+      "README.md",
+      "Grid.lean",
+      "verify.py"
+    ],
+    "edition": "December 2026",
+    "collection": "round2"
+  },
+  {
+    "id": "2612.35538",
+    "title": "Probabilistic metric dimension of graphs",
+    "authors": [
+      "Jesse Geneson",
+      "Haojun Lu",
+      "Kyle Worley"
+    ],
+    "abstract": "We obtain formulas and sharp bounds for the expected number of independent, uniformly sampled vertices needed to resolve a graph, with repetition allowed. We consider standard, edge, and mixed resolution. Applying coupon-collector formulas to counts of non-resolving sets, we compute these expectations for several graph families. For a tree $T$ with $n\\ge2$ vertices and $\\ell$ leaves, the mixed expectation is $nH_\\ell$, where $H_\\ell$ is the $\\ell$-th harmonic number. We obtain exact mixed-cycle formulas whose values tend to $5$ as the order tends to infinity. We also derive formulas and bounds for disjoint unions and characterize equality in extremal bounds. Among connected graphs of a fixed order, paths uniquely minimize the standard and edge expectations, and complete graphs uniquely maximize the standard expectation. The edge and mixed maxima have additional equality cases, while paths do not minimize the mixed expectation for orders at least four. For each notion, computing the expectation exactly is #P-hard, and $(n-1)!$ times the expectation is a #P-complete function of the graph. The same construction gives #P-completeness for counting all resolving sets and for counting resolving sets of a supplied size $k$. Counting minimum resolving sets is #P-hard for each notion.",
+    "date": "2026-12-20",
+    "paperVersion": 1,
+    "slug": "pendant-landmark-update",
+    "name": "What a new leaf costs in random landmarks",
+    "question": "How does adding one vertex or one edge change the expected number of uniform independent landmark draws with replacement needed to distinguish vertices, edges, or both by distance vectors? Edge distance is the nearer endpoint distance.",
+    "section": "Question 8.4",
+    "answer": "The one-leaf update handles vertex, edge and mixed resolving times separately. Arbitrary edge changes remain open.",
+    "kind": "Partial",
+    "check": "Lean checks the identities stated in the verification section. The note identifies the written steps and describes the separate Python checks.",
+    "version": "4.37.1",
+    "revision": "f0e6573856b448c5c38240c81a5f5ebd87f01d63",
+    "files": [
+      "README.md",
+      "Dominance.lean",
+      "verify.py"
+    ],
+    "edition": "December 2026",
+    "collection": "round2"
+  },
+  {
+    "id": "2612.35538",
+    "title": "Probabilistic metric dimension of graphs",
+    "authors": [
+      "Jesse Geneson",
+      "Haojun Lu",
+      "Kyle Worley"
+    ],
+    "abstract": "We obtain formulas and sharp bounds for the expected number of independent, uniformly sampled vertices needed to resolve a graph, with repetition allowed. We consider standard, edge, and mixed resolution. Applying coupon-collector formulas to counts of non-resolving sets, we compute these expectations for several graph families. For a tree $T$ with $n\\ge2$ vertices and $\\ell$ leaves, the mixed expectation is $nH_\\ell$, where $H_\\ell$ is the $\\ell$-th harmonic number. We obtain exact mixed-cycle formulas whose values tend to $5$ as the order tends to infinity. We also derive formulas and bounds for disjoint unions and characterize equality in extremal bounds. Among connected graphs of a fixed order, paths uniquely minimize the standard and edge expectations, and complete graphs uniquely maximize the standard expectation. The edge and mixed maxima have additional equality cases, while paths do not minimize the mixed expectation for orders at least four. For each notion, computing the expectation exactly is #P-hard, and $(n-1)!$ times the expectation is a #P-complete function of the graph. The same construction gives #P-completeness for counting all resolving sets and for counting resolving sets of a supplied size $k$. Counting minimum resolving sets is #P-hard for each notion.",
+    "date": "2026-12-20",
+    "paperVersion": 1,
+    "slug": "tree-landmark-balancing",
+    "name": "Sharp branch-length bounds for random landmarks on trees",
+    "question": "For a nonpath tree, give sharp bounds on the expected number of independent uniform vertex draws with replacement until distances distinguish all vertices, in terms of the counts and lengths of terminal branches. Each branch runs from a leaf up to, but excluding, its first vertex of degree at least three.",
+    "section": "Question 8.5",
+    "answer": "With local branch counts and total lengths fixed, balancing the lengths gives sharp bounds for the entire stopping-time distribution.",
+    "kind": "Proof",
+    "check": "Lean checks the balancing inequalities in the proof. The note identifies the written steps and describes the separate Python checks.",
+    "version": "4.37.1",
+    "revision": "f0e6573856b448c5c38240c81a5f5ebd87f01d63",
+    "files": [
+      "README.md",
+      "Balance.lean",
+      "verify.py"
+    ],
+    "edition": "December 2026",
+    "collection": "round2"
+  },
+  {
+    "id": "2612.33352",
+    "title": "Cost-Constrained Roman Reinforcement in Graphs",
+    "authors": [
+      "Leonard M. Paleta"
+    ],
+    "abstract": "We study the least cost of adding permitted nonedges to decrease the Roman domination number of a graph. For a fixed set of vertices labeled $2$, the optimum is a sum of the cheapest connection costs for distinct uncovered vertices. This formula yields a closed-neighborhood expression for classical Roman reinforcement. Every inclusion-minimal successful set forms a star forest and can be made uniquely optimal by a suitable choice of positive costs. For connected graphs of order $n$ admitting reinforcement, the difference between the largest and smallest cardinalities of these sets is at most $n-3$. A tree attains the bound for every $n\\ge5$. When the classical reinforcement number equals the maximum degree $\\Delta$, a price ratio of at most $1+1/\\Delta$ guarantees a minimum-cost solution of minimum cardinality under unrestricted permissions. The threshold is sharp for each $\\Delta\\ge3$. We also determine the cost for complete multipartite graphs and square-page books.",
+    "date": "2026-12-20",
+    "paperVersion": 1,
+    "slug": "roman-cost-increments",
+    "name": "When are the costs of successive Roman improvements convex?",
+    "question": "Roman domination minimizes the sum Γ of labels 0, 1, 2 with every zero adjacent to a two. Let C_q be the cheapest cost of adding missing edges to lower Γ by at least q, with C₀ = 0 and q ≤ Γ−2. When are the successive increments nondecreasing at unrestricted unit costs? Which permissions and prices preserve this on the finite range?",
+    "section": "Problem 5",
+    "answer": "At unit cost with an existing edge and Γ>2, convexity holds exactly when Γ=n+1−Δ. The note treats edgeless graphs separately.",
+    "kind": "Partial",
+    "check": "Lean checks the step bound, final increment and convexity criterion. The note identifies the written steps and describes the separate Python checks.",
+    "version": "4.37.1",
+    "revision": "c225e38efefbabcc6ed74eb5f3496a06de6d257b",
+    "files": [
+      "README.md",
+      "Increments.lean",
+      "verify.py"
+    ],
+    "edition": "December 2026",
+    "collection": "round2"
+  },
+  {
+    "id": "2612.32412",
+    "title": "How many stacks? Total acquisition on four planar lattices",
+    "authors": [
+      "Hervé Hocquard"
+    ],
+    "abstract": "In the total acquisition game on a graph $G$, every vertex initially carries one token, and the whole stack of a vertex may be moved onto an adjacent non-empty vertex whose stack is at least as high. The total acquisition number $a_t(G)$ is the minimum number of non-empty vertices at the end. We study this game on the triangular, square, hexagonal and king grids. The largest stack that can be built has $M=8$, $16$, $32$ and $66$ tokens respectively; a uniform \"crown budget\" explains why $M=2^\\Delta$ for maximum degree $\\Delta\\le 4$ and why $M$ is far below $2^\\Delta$ beyond. The set of vertices a final stack comes from turns the game into a tiling problem. On the king grid we prove that the boundary of a large board costs nothing: $a_t(K_{a,b})=\\lceil ab/66\\rceil$ for all $a,b\\ge 132$, and the same holds on king tori. On the triangular grid $T_n$ we list the 19 constructible footprints, prove by hand $a_t(T_n)\\ge\\lceil(n^2+n+18)/8\\rceil$ for $n\\ge 12$, and obtain the value up to one stack: $\\lceil(n^2+n+28)/8\\rceil\\le a_t(T_n)\\le\\lceil(n^2+n+36)/8\\rceil$ for all $n\\ge 30$, the right-hand side being exact when $n\\equiv 3,4 \\pmod 8$ and $n\\ge 91$; this corrects a conjecture of the previous version. For the hexagon $H_n$ of side $n$ we prove $a_t(H_n)=\\lceil(3n^2-3n+1)/32\\rceil$ for every $n\\ne 5$, and $a_t(H_5)=3$. On the square grid we give tiling-and-recursion proofs for all rectangles. On tori, the volume bound is attained on all square and hexagonal tori of width at least $4$ and on all triangular tori; tori of width $3$ have densities $1/15$ (square) and $1/21$ (hexagonal and king). Every statement is marked according to whether it is proved by hand, certified by a short computer-verifiable certificate, or obtained by exhaustive computation.",
+    "date": "2026-12-19",
+    "paperVersion": 3,
+    "slug": "cylinder-weights",
+    "name": "The limit of cell weights on triangular cylinders",
+    "question": "Determine the minimum stack count on a triangular-cell cylinder of circumference m and odd height h≥7, and find a hand lower bound at height five. Each vertex starts with one token and a stack can merge into a neighboring stack at least as large.",
+    "section": "§9, 12, odd cylinders",
+    "answer": "The best additive weight slopes are 15/11 and 31/17 in heights five and seven for circumference at least eight. This rules out a purely additive proof of the known height-five slope.",
+    "kind": "Partial",
+    "check": "Lean checks the linear combinations of profile inequalities. The note identifies the written steps and describes the separate Python checks.",
+    "version": "4.37.1",
+    "revision": "c225e38efefbabcc6ed74eb5f3496a06de6d257b",
+    "files": [
+      "README.md",
+      "Weights.lean",
+      "verify.py"
+    ],
+    "edition": "December 2026",
+    "collection": "round2"
+  },
+  {
+    "id": "2612.31793",
+    "title": "A New Combinatorial Game, LinkStones: Definition and Properties",
+    "authors": [
+      "Hiromi Oginuma",
+      "Masato Shinoda"
+    ],
+    "abstract": "We introduce a new impartial combinatorial game, LinkStones, in which players place one or more stones adjacent to previously placed stones. We obtain weak solutions for rectangular boards with at most three rows and establish periodic patterns of winning positions on certain circular and toroidal boards. The selective sum of games plays an important role in our analysis. We further generalize LinkStones to finite connected graphs and determine the winner on $d$-dimensional hypercube graphs for $1\\leq d\\leq5$. For trees, we prove that the second player has a winning strategy if and only if the underlying graph has a perfect matching. We also discuss open problems and possible directions for further research.",
+    "date": "2026-12-19",
+    "paperVersion": 1,
+    "slug": "linkstones-common-grundy",
+    "name": "Grundy values when the hidden vertices share a frontier",
+    "question": "Subcase of the Grundy question. In a LinkStones position after the opening, a move takes any nonempty subset of currently available vertices, meaning vacant vertices adjacent to occupied ones. Suppose the unavailable vertices have the same nonempty neighborhood among available vertices. What is the least excluded option value recursively, with terminal value zero, for all sizes of these three groups (unavailable, common neighbors, other available)?",
+    "section": "§6, Sprague–Grundy direction, common-neighborhood subcase",
+    "answer": "With w hidden vertices sharing b available neighbors and i other available vertices, the value is i for i<w and w+b+i otherwise.",
+    "kind": "Partial",
+    "check": "Lean checks the Grundy recurrence for the stated position family. The note identifies the written steps and describes the separate Python checks.",
+    "version": "4.37.1",
+    "revision": "c225e38efefbabcc6ed74eb5f3496a06de6d257b",
+    "files": [
+      "README.md",
+      "Grundy.lean",
+      "verify.py"
+    ],
+    "edition": "December 2026",
+    "collection": "round2"
+  },
+  {
+    "id": "2612.30858",
+    "title": "On the Parity Bias of Missing Integers in Overpartition k-Tuples",
+    "authors": [
+      "Gitartha Kalita",
+      "Manjil P. Saikia"
+    ],
+    "abstract": "Bhoria, Eyyunni and Santra recently studied the difference $\\mathcal{M}(n)$ between the numbers of overpartitions of $n$ with an even and with an odd number of missing integers, and Sarmah and the first author recently obtained congruences for $\\mathcal{M}(n)$ modulo $8$, $16$ and $32$. We consider the natural $k$-tuple analogue $\\mathcal{M}_k(n)$, whose generating function is the $k$-th power of that of $\\mathcal{M}(n)$. In this paper we prove some infinite families of congruences modulo powers of $2$ satisfied by $\\mathcal{M}_k(n)$. In particular, if $2^\\alpha$ is the highest power of $2$ dividing $k$, we determine all positive integers $n$ for which $2^{\\alpha+1}$ is the highest power of $2$ dividing $\\mathcal{M}_k(n)$. We give two proofs of this result, one by cyclically permuting the colours and the other by using $q$-series. The first proof also leads to congruences modulo $2^{\\alpha+3}$ and $2^{\\alpha+4}$.",
+    "date": "2026-12-18",
+    "paperVersion": 1,
+    "slug": "missing-involution",
+    "name": "A packet involution for the missing-integer congruence",
+    "question": "For N≡3 mod 8 and 4 dividing k, explain by involution the cancellation between k times the signed overpartition count and eight times binomial(k,3) times the number of ordered positive three-square representations.",
+    "section": "§6, after Conjecture 6.1",
+    "answer": "A partial exchange of inert-prime exponents pairs off unwanted divisors. The remaining pairs correspond bijectively to diagonal triples by the norm x²+2y². This acts on reduced packets.",
+    "kind": "Proof",
+    "check": "Lean checks the involution on exponent pairs and packet cancellation. The note identifies the written steps and describes the separate Python checks.",
+    "version": "4.37.1",
+    "revision": "f0e6573856b448c5c38240c81a5f5ebd87f01d63",
+    "files": [
+      "README.md",
+      "Pairing.lean",
+      "verify.py"
+    ],
+    "edition": "December 2026",
+    "collection": "round2"
+  },
+  {
+    "id": "2612.30438",
+    "title": "Exact Tiling Probabilities for Arbitrary Cardinalities",
+    "authors": [
+      "Xianyang Xu",
+      "Wenchuan Hu",
+      "Chao Wang",
+      "Erxiao Wang",
+      "Fuhai Zhu"
+    ],
+    "abstract": "Choose an $m$-element subset of a long integer interval uniformly at random. For every fixed $m\\ge2$ we give a finite formula for the limiting probability that the set tiles the integers by translation. The limit is rational. We count sets satisfying the Coven--Meyerowitz conditions directly and use the necessity of (T2) from recent preprints to identify them with all integer tiles. With three or more distinct prime factors, different pairs of points may require different primes to separate them. We encode these choices by disjoint boxes and obtain a counting polynomial. For $m\\ge5$ the second-order error has a nondegenerate limiting distribution as the interval length varies. We also determine how the least prime factor controls the proportion of tiles without an arithmetic progression complement.",
+    "date": "2026-12-18",
+    "paperVersion": 1,
+    "slug": "tiling-profile",
+    "name": "No atoms in the second-order tiling profile",
+    "question": "Does the second-order limiting law for the probability that a uniform m-subset of a long integer interval tiles the integers by translations have atoms, for m≥5?",
+    "section": "§12, distribution of the second-order term",
+    "answer": "The proposed proof rules out atoms for every m≥5 using Fourier localization. It also constructs shrinking covers of the support and proves a dimension bound below one for m≥7.",
+    "kind": "Proof",
+    "check": "Lean checks the integer dominance estimates used to separate a Fourier mode. The note identifies the written steps and describes the separate Python checks.",
+    "version": "4.37.1",
+    "revision": "f0e6573856b448c5c38240c81a5f5ebd87f01d63",
+    "files": [
+      "README.md",
+      "Dominance.lean",
+      "verify.py"
+    ],
+    "edition": "December 2026",
+    "collection": "round2"
+  },
+  {
+    "id": "2612.30438",
+    "title": "Exact Tiling Probabilities for Arbitrary Cardinalities",
+    "authors": [
+      "Xianyang Xu",
+      "Wenchuan Hu",
+      "Chao Wang",
+      "Erxiao Wang",
+      "Fuhai Zhu"
+    ],
+    "abstract": "Choose an $m$-element subset of a long integer interval uniformly at random. For every fixed $m\\ge2$ we give a finite formula for the limiting probability that the set tiles the integers by translation. The limit is rational. We count sets satisfying the Coven--Meyerowitz conditions directly and use the necessity of (T2) from recent preprints to identify them with all integer tiles. With three or more distinct prime factors, different pairs of points may require different primes to separate them. We encode these choices by disjoint boxes and obtain a counting polynomial. For $m\\ge5$ the second-order error has a nondegenerate limiting distribution as the interval length varies. We also determine how the least prime factor controls the proportion of tiles without an arithmetic progression complement.",
+    "date": "2026-12-18",
+    "paperVersion": 1,
+    "slug": "tiling-gap-tail",
+    "name": "A uniform error bound by deleting one nonempty gap",
+    "question": "In the normalized tiling sum (31), group the correction by the number of positive gaps before selected prime-power levels. Does stopping after a prescribed number of nonempty gaps admit a uniform relative error bound sharp enough to isolate the next layer?",
+    "section": "§12, final question on truncation",
+    "answer": "Deleting one gap bounds the rest beyond the first omitted layer by L/(r+2−L) times that layer. This holds uniformly over the prime factors.",
+    "kind": "Proof",
+    "check": "Lean checks the finite summation and relative error bounds given the layer recurrence. The note identifies the written steps and describes the separate Python checks.",
+    "version": "4.37.1",
+    "revision": "f0e6573856b448c5c38240c81a5f5ebd87f01d63",
+    "files": [
+      "README.md",
+      "Tail.lean",
+      "verify.py"
+    ],
+    "edition": "December 2026",
+    "collection": "round2"
+  },
+  {
+    "id": "2612.31624",
+    "title": "Recovering divisor intervals from output-preserving changes",
+    "authors": [
+      "ChangBeom Woo"
+    ],
+    "abstract": "Two parenthesizations of an expression involving multiplication and division can agree on all positive inputs and still use different divisors. For these inputs, the output $Q$ and the input product $\\Pi$ determine the product $D$ of the direct divisors by $\\Pi=QD^2$. Each variable occurs once in a fixed order. Given the operators and output exponents, we vary the inputs while preserving the output and observe one change bit per divisor. With at most $q$ adaptive rounds we can always recover all divisor intervals on up to $2+3^q$ inputs, and this bound is sharp. We form prefix products of the input multipliers raised to their output exponents. If at most $k$ rounds per response path may use more than two distinct prefix products, the sharp bound is $2+2^{q-k}3^k$ for $0\\le k\\le q$. A shared endpoint gives the upper bound. Solving subproblems in parallel attains it. For 21-29 inputs the worst case is three adaptive rounds. For pure division with alternating colors on the retained starts, we characterize when one round identifies the intervals crossing a cut. We recover the cut from the ascent sequence encoding the class, cut and coloring. Crossings among feasible intervals determine independence. Testing a proposed endpoint list takes at most two rounds. The smallest example requiring two has ten inputs. With only the parity of the change count, the worst case is within one round of the information bound for sufficiently long formulas. We also study quotient observations, consistency across expressions and exact outputs after adding one at each internal node.",
+    "date": "2026-12-18",
+    "paperVersion": 2,
+    "slug": "divisor-singletons-85",
+    "name": "Exactly 85 individual identifications in two additional probes",
+    "question": "In pure division on 100 ordered inputs with signs alternating from positive for the first six and positive thereafter, double inputs 5 and 6. Among the 4,847 endpoint lists where divisor 2 stays unchanged, can two more adaptive probes each comparing every division gap color with its right endpoint color isolate more than 85 individual lists, retaining the full first response?",
+    "section": "§21.3, question 6, singleton optimization and Appendix G.15",
+    "answer": "A counting argument bounds the singleton score by 85 and a coloring attains it.",
+    "kind": "Proof",
+    "check": "Lean checks the certificate described in the note. The note identifies the written steps and describes the separate Python checks.",
+    "version": "4.37.1",
+    "revision": "f0e6573856b448c5c38240c81a5f5ebd87f01d63",
+    "files": [
+      "README.md",
+      "Singletons.lean",
+      "verify.py"
+    ],
+    "edition": "December 2026",
+    "collection": "round2"
+  },
+  {
+    "id": "2612.29990",
+    "title": "Cycle-avoidance in permutations",
+    "authors": [
+      "Sergi Elizalde",
+      "Jeremy Quail",
+      "Puck Rombach"
+    ],
+    "abstract": "We introduce a new notion of pattern containment in permutations, which has a natural definition in terms of their cycle structure. Roughly speaking, $\\pi$ cycle-contains $\\sigma$ if $\\sigma$ can be obtained from $\\pi$ by removing some elements from its cycle notation and standardizing the rest, still in cycle notation. Otherwise, we say that $\\pi$ cycle-avoids $\\sigma$. We show that this notion of cycle-avoidance has multiple applications in combinatorics. It arises naturally in the study of positroids, where it can be used to give a concise characterization of graphic positroids and ternary positroids. It also gives simple descriptions of several classes of permutations that have appeared in the literature, including shallow (equivalently, unlinked) permutations, unknotted cycles, and $321$-avoiding cycles. In all these cases, cycle-avoidance simplifies existing descriptions using Berman and Tenner's arrow patterns. We also initiate the study of cycle-avoidance in permutations from an enumerative perspective. We find generating functions for permutations that cycle-avoid some patterns (and sets of patterns) of size $3$ and $4$. We obtain a new derivation of the algebraic equation satisfied by the generating function for shallow permutations, and we also enumerate graphic positroids by using the fact that they are in bijection with decorated permutations that cycle-avoid certain patterns.",
+    "date": "2026-12-18",
+    "paperVersion": 1,
+    "slug": "cycle-avoidance-growth",
+    "name": "How fast do cycle-avoidance classes grow?",
+    "question": "How fast can the number of size-n permutations avoiding a fixed nonempty cycle pattern grow? An occurrence deletes entries from disjoint cycles, drops empty cycles and relabels the remaining letters in increasing order.",
+    "section": "§7, paragraph following Question 7.1",
+    "answer": "The growth argument gives a leading equivalent for patterns with at least two cycles and Bell-scale bounds for nontrivial longer single cycles.",
+    "kind": "Partial",
+    "check": "Lean checks the finite harmonic estimate under the recurrence assumptions. The note identifies the written steps and describes the separate Python checks.",
+    "version": "4.37.1",
+    "revision": "f0e6573856b448c5c38240c81a5f5ebd87f01d63",
+    "files": [
+      "README.md",
+      "Tail.lean",
+      "verify.py"
+    ],
+    "edition": "December 2026",
+    "collection": "round2"
+  },
+  {
+    "id": "2612.29788",
+    "title": "A note on enumerating permutations by their Rajchgot index",
+    "authors": [
+      "William T. Dugan",
+      "GaYee Park",
+      "Jesse Selover"
+    ],
+    "abstract": "In 2021, Pechenik, Speyer, and Weigandt introduced the Rajchgot index of a permutation in order to compute the Castelnuovo-Mumford regularity of a matrix Schubert variety $X_w$. In doing so, they initiated the study of the combinatorial properties of this statistic in relation to other well-known permutation statistics such as maj and inv. We continue this investigation into the Rajchgot index, introducing three new classes of permutations related to dominant, fireworks, and inverse valley permutations, respectively, and provide generating functions for their enumeration.",
+    "date": "2026-12-17",
+    "paperVersion": 1,
+    "slug": "rajchgot-profile-enumeration",
+    "name": "Counting both Rajchgot defects by a rank profile",
+    "question": "For permutations of [n], enumerate the two marginal and joint distributions of I = raj − inv and J = raj − maj at arbitrary nonnegative parameters. Here inv counts inversions, maj sums descent positions starting at 1, and raj sums, over positions, the suffix length minus the length of a longest increasing subsequence starting at that position.",
+    "section": "§3, after Definition 3.3",
+    "answer": "A rank-profile recurrence gives the full joint distribution. Clipping makes either marginal polynomial-time for a fixed defect bound.",
+    "kind": "Proof",
+    "check": "Lean checks the transfer, enumeration and clipping identities. The note identifies the written steps and describes the separate Python checks.",
+    "version": "4.37.1",
+    "revision": "c225e38efefbabcc6ed74eb5f3496a06de6d257b",
+    "files": [
+      "README.md",
+      "Profiles.lean",
+      "verify.py"
+    ],
+    "edition": "December 2026",
+    "collection": "round2"
+  },
+  {
     "id": "2612.39302",
     "title": "Excedances of graph-supported permutations and the order of the vertices",
     "authors": [

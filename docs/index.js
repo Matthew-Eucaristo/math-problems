@@ -640,7 +640,9 @@ function mexView() {
 function showRecord(article,r) {
   const path="/problems/"+r.slug+"/";
   const revision=r.revision || "main";
-  const source=repo+"/blob/"+revision+path;
+  const embedded=["round2","26dec2026"].includes(r.collection);
+  const note="research.html#"+r.slug;
+  const source=embedded ? note+"-" : repo+"/blob/"+revision+path;
   const meta=node("div",r.section,"meta");
   meta.append(...label(r).children);
   article.append(meta,node("h2",r.name),node("h3","Question"),node("p",r.question,"question"),node("h3","Answer"),node("p",r.answer));
@@ -674,7 +676,7 @@ function showRecord(article,r) {
     }
   }
   const links=node("div",null,"links");
-  links.append(link("Read full note ↗",repo+"/tree/"+revision+path));
+  links.append(link("Read full note ↗",embedded ? note : repo+"/tree/"+revision+path));
   if (r.paperVersion) links.append(link("Paper v"+r.paperVersion+" ↗","https://arxiv.org/pdf/"+r.id+"v"+r.paperVersion));
   for (const f of ["proof.pdf","proof.tex","PROOF.md","verify.py","image_test.py"])
     if (r.files.includes(f)) links.append(link(f+" ↗",source+f));
@@ -684,10 +686,14 @@ function showRecord(article,r) {
     "No Lean verification is recorded for this note. See the full argument for assumptions, checks and remaining questions.")));
   if (r.revision) {
     const record=node("p",null,"number");
-    record.append("Lean "+r.version+" · ",link("Checked revision "+revision.slice(0,7)+" ↗",repo+"/commit/"+revision));
+    record.append("Lean "+r.version+" · ",embedded ? "Checked revision "+revision.slice(0,7) : link("Checked revision "+revision.slice(0,7)+" ↗",repo+"/commit/"+revision));
     article.append(record);
   }
   for (const file of lean(r).sort((a,b)=>Number(b===r.source)-Number(a===r.source))) {
+    if (embedded) {
+      article.append(link("Read "+file+" ↗",source+file),node("br"));
+      continue;
+    }
     const d=details(file);
     d.append(link("Open on GitHub ↗",source+file));
     d.addEventListener("toggle",async()=>{

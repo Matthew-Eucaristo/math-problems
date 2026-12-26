@@ -22,6 +22,10 @@ problems/
 
 ### 26 December 2026
 
+[Open the 100-question reader](docs/research.html) by saving the HTML and opening it in a browser. The new selection covers 47 papers with 18 proposed answers, 15 partial results and 67 open questions. The reader contains 28 new research notes and the earlier eleven. It embeds all proof files and supplementary checks.
+
+The [source audit](docs/research-audit.md) records the scope of verification, PDF fingerprints and literature queries. Run `python3 scripts/check_research.py` with Lean 4.37.1 to replay the December checks. Run `python3 scripts/build_research.py` with Pandoc to regenerate the reader from the checked sources and [question list](docs/questions.json).
+
 [Browse the eleven research notes](https://matthew-eucaristo.github.io/math-problems/?q=26dec2026) on recent arXiv questions. Each includes a written argument, a Lean 4.37.1 check and independent Python tests. See the verification section in each note for the precise boundary between formal and written results.
 
 ## Index

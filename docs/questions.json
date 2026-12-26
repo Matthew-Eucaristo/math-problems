@@ -1,0 +1,1681 @@
+{
+  "date": "2026-12-26",
+  "papers": [
+    {
+      "id": "2612.29453",
+      "title": "Pure threshold words and Ochem's exponential growth conjecture",
+      "authors": [
+        "Mikhail Gruznov"
+      ],
+      "date": "2026-12-16",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.29788",
+      "title": "A note on enumerating permutations by their Rajchgot index",
+      "authors": [
+        "William T. Dugan",
+        "GaYee Park",
+        "Jesse Selover"
+      ],
+      "date": "2026-12-17",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.29990",
+      "title": "Cycle-avoidance in permutations",
+      "authors": [
+        "Sergi Elizalde",
+        "Jeremy Quail",
+        "Puck Rombach"
+      ],
+      "date": "2026-12-18",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.30438",
+      "title": "Exact Tiling Probabilities for Arbitrary Cardinalities",
+      "authors": [
+        "Xianyang Xu",
+        "Wenchuan Hu",
+        "Chao Wang",
+        "Erxiao Wang",
+        "Fuhai Zhu"
+      ],
+      "date": "2026-12-18",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.30858",
+      "title": "On the Parity Bias of Missing Integers in Overpartition k-Tuples",
+      "authors": [
+        "Gitartha Kalita",
+        "Manjil P. Saikia"
+      ],
+      "date": "2026-12-18",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.31624",
+      "title": "Recovering divisor intervals from output-preserving changes",
+      "authors": [
+        "ChangBeom Woo"
+      ],
+      "date": "2026-12-18",
+      "paperVersion": 2
+    },
+    {
+      "id": "2612.31679",
+      "title": "Isomorphic subtrees in the tree of standard Young tableaux, and its automorphism group",
+      "authors": [
+        "Mayeul Degans"
+      ],
+      "date": "2026-12-18",
+      "paperVersion": 2
+    },
+    {
+      "id": "2612.31793",
+      "title": "A New Combinatorial Game, LinkStones: Definition and Properties",
+      "authors": [
+        "Hiromi Oginuma",
+        "Masato Shinoda"
+      ],
+      "date": "2026-12-19",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.32412",
+      "title": "How many stacks? Total acquisition on four planar lattices",
+      "authors": [
+        "Hervé Hocquard"
+      ],
+      "date": "2026-12-19",
+      "paperVersion": 3
+    },
+    {
+      "id": "2612.33132",
+      "title": "Mobile spans of graphs",
+      "authors": [
+        "Andrej Taranenko"
+      ],
+      "date": "2026-12-20",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.33204",
+      "title": "The Budgetary Hierarchy of Partizan Octal Games",
+      "authors": [
+        "Kai Liang"
+      ],
+      "date": "2026-12-20",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.33352",
+      "title": "Cost-Constrained Roman Reinforcement in Graphs",
+      "authors": [
+        "Leonard M. Paleta"
+      ],
+      "date": "2026-12-20",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.33660",
+      "title": "Fair turn orders for N players: the Prouhet-Thue-Morse sequence, boundary terms, and when to adapt",
+      "authors": [
+        "Ian Jordy Lopez Diaz"
+      ],
+      "date": "2026-12-20",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.34065",
+      "title": "On k-Crossing-Free Partition Graphs",
+      "authors": [
+        "Sergio Gerardo Gómez-Galicia",
+        "Gerardo L. Maldonado",
+        "Deborah Oliveros",
+        "Antonio J. Torres"
+      ],
+      "date": "2026-12-21",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.34732",
+      "title": "A Sharp Bound on the Palindromic Length of Factors and Binary Extremal Words",
+      "authors": [
+        "Georgii Khaziev"
+      ],
+      "date": "2026-12-21",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.35538",
+      "title": "Probabilistic metric dimension of graphs",
+      "authors": [
+        "Jesse Geneson",
+        "Haojun Lu",
+        "Kyle Worley"
+      ],
+      "date": "2026-12-20",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.35800",
+      "title": "List-color function thresholds for K₂,ₜ and general graphs",
+      "authors": [
+        "Xiamiao Zhao",
+        "Xuyang Yan",
+        "Mei Lu"
+      ],
+      "date": "2026-12-11",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.35905",
+      "title": "The game of Cops and Attacking Robbers: when the cops need backup",
+      "authors": [
+        "Florian Brendle",
+        "Alice Lacaze-Masmonteil",
+        "Torsten Ueckerdt"
+      ],
+      "date": "2026-12-21",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.36820",
+      "title": "Equality of Outcome and Grundy Periods in Three-Move Subtraction Games",
+      "authors": [
+        "Richard M. Low"
+      ],
+      "date": "2026-12-22",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.37543",
+      "title": "Lubell Bounds and the Poset Ramsey Number of (A⊊ B) ∥  C",
+      "authors": [
+        "Yuan Si"
+      ],
+      "date": "2026-12-22",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.37687",
+      "title": "Advances on Class 0 Pebbling Properties in Kneser Graphs",
+      "authors": [
+        "Selin Deniz Akdogan",
+        "Carl Yerger"
+      ],
+      "date": "2026-12-22",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.37690",
+      "title": "A proposed involution exchanging area and bounce on Dyck paths",
+      "authors": [
+        "Einar Steingrímsson"
+      ],
+      "date": "2026-12-22",
+      "paperVersion": 2
+    },
+    {
+      "id": "2612.37954",
+      "title": "Maximum number of spanning trees in triangle-free graphs with a prescribed order and diameter",
+      "authors": [
+        "Ivan Damnjanović",
+        "Jon A. Maccarello",
+        "Žarko Ranđelović"
+      ],
+      "date": "2026-12-22",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.37965",
+      "title": "Locally irregular coloring of some cubic graphs",
+      "authors": [
+        "Fábio Botler",
+        "Wanderson Lomenha"
+      ],
+      "date": "2026-12-22",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.38048",
+      "title": "The Booby Trap Game on Trees and Beyond",
+      "authors": [
+        "Salim Rostami"
+      ],
+      "date": "2026-12-22",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.38078",
+      "title": "A Combinatorial Realisation of a Gamma-Ratio Sequence: OEIS A347855",
+      "authors": [
+        "Hisanori Oshima",
+        "Saki Otsuki",
+        "Yuya Murakami"
+      ],
+      "date": "2026-12-23",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.38967",
+      "title": "Rainbow Independent Sets in Cycles and Graphs of Maximum Degree Two",
+      "authors": [
+        "Xinmin Hou",
+        "Tongchang Miao"
+      ],
+      "date": "2026-12-23",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.39064",
+      "title": "Nordhaus-Gaddum-type problems for the normalized algebraic connectivity: optimal bounds and extremal graphs",
+      "authors": [
+        "Shaowei Sun",
+        "Ziao Zhang",
+        "Kinkar Chandra Das"
+      ],
+      "date": "2026-12-23",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.39172",
+      "title": "Representing numbers as sums and products of continued fractions with special partial quotients",
+      "authors": [
+        "Richard Skarka",
+        "Ondřej Turek"
+      ],
+      "date": "2026-12-23",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.39302",
+      "title": "Excedances of graph-supported permutations and the order of the vertices",
+      "authors": [
+        "Daniel Yaqubi",
+        "Madjid Mirzavaziri"
+      ],
+      "date": "2026-12-23",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.39501",
+      "title": "Connectivity and planarity in uniquely hamiltonian graphs",
+      "authors": [
+        "On-Hei Solomon Lo"
+      ],
+      "date": "2026-12-23",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.39908",
+      "title": "Structural characterizations and algorithmic results for the fault-tolerant power dominating set problem",
+      "authors": [
+        "José Digrazia",
+        "Mauro Lucci",
+        "Paola Tolomei"
+      ],
+      "date": "2026-12-23",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.40025",
+      "title": "Wild-matching Ramsey numbers",
+      "authors": [
+        "Nicholas Crawford",
+        "Aleyah Dawkins",
+        "Emily Heath",
+        "Owen Henderschedt",
+        "Coy Schwieder"
+      ],
+      "date": "2026-12-23",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.40225",
+      "title": "The maximum oriented diameter of bridgeless cubic graphs",
+      "authors": [
+        "Jionghua Chang",
+        "Peter Dankelmann",
+        "Sonwabile Mafunda",
+        "Yuwan Zhang"
+      ],
+      "date": "2026-12-24",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.40327",
+      "title": "Alternating Tverberg partitions with tolerance",
+      "authors": [
+        "Edgardo Roldán-Pensado"
+      ],
+      "date": "2026-12-24",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.40351",
+      "title": "Random-order entropy bounds for permanents and two conjectures of Gurvits and Samorodnitsky",
+      "authors": [
+        "The Nguyen"
+      ],
+      "date": "2026-12-24",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.40405",
+      "title": "Graded dimensions of Specht modules: formulas and coefficient properties",
+      "authors": [
+        "Byung-Hak Hwang",
+        "Jihyeug Jang",
+        "Jaeseong Oh",
+        "Se-jin Oh"
+      ],
+      "date": "2026-12-24",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.40591",
+      "title": "On the asymptotic enumeration of simple perfect squared rectangles",
+      "authors": [
+        "Xin Nie"
+      ],
+      "date": "2026-12-24",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.40746",
+      "title": "Simple cubic graphs without connected s-partitions",
+      "authors": [
+        "János Barát",
+        "Zoltán L. Blázsik",
+        "Edita Má\\vcajová",
+        "Ján Mazák"
+      ],
+      "date": "2026-12-24",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.40751",
+      "title": "Unbounded number of boundary points in pseudo-integral polygons",
+      "authors": [
+        "Aleksandr Lis"
+      ],
+      "date": "2026-12-24",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.40931",
+      "title": "Real-Rootedness via Pendant Extensions and Clique Graphs",
+      "authors": [
+        "Lale Baylar"
+      ],
+      "date": "2026-12-21",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.40963",
+      "title": "Graph bootstrap percolation on the hypercube",
+      "authors": [
+        "Pavel Zakharov",
+        "Fengxing Zhu",
+        "Maksim Zhukovskii"
+      ],
+      "date": "2026-12-24",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.41025",
+      "title": "Far-apart Erdős--Pósa Property of Tree Minors",
+      "authors": [
+        "Raj Kaul"
+      ],
+      "date": "2026-12-24",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.41061",
+      "title": "Monochromatic degenerate triangles in the max-norm plane",
+      "authors": [
+        "Arsenii Sagdeev"
+      ],
+      "date": "2026-12-24",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.41223",
+      "title": "Subcubic spanning trees with a prescribed set of odd-degree vertices",
+      "authors": [
+        "Tao Wang",
+        "Baoyindureng Wu"
+      ],
+      "date": "2026-12-24",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.41240",
+      "title": "Recursive Comparison and Canonical Forms for Invertible Subgroups of Blocking Universes",
+      "authors": [
+        "Svenja Huntemann",
+        "Tomasz Maciosowski",
+        "Rebecca Milley"
+      ],
+      "date": "2026-12-24",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.41321",
+      "title": "On graphs with maximum total k-clique isolation number",
+      "authors": [
+        "Wei Xiao",
+        "Gang Zhang"
+      ],
+      "date": "2026-12-24",
+      "paperVersion": 1
+    }
+  ],
+  "questions": [
+    {
+      "id": "2612.34065",
+      "version": 1,
+      "page": 27,
+      "section": "§6, connectivity conjecture",
+      "question": "Can every partition of a finite Euclidean point set into four or five parts with disjoint convex hulls reach every other by moving one point at a time, preserving validity?",
+      "why": "Theorem 3.7 reduces each fixed k to dimension k(k−1)/2. Search sign patterns instead of arbitrary dimensions.",
+      "test": "For affinely independent sets every partition is valid. For n=k+1 each partition has one pair and the graph is the line graph of the complete graph. This test alone cannot detect failure.",
+      "slug": "",
+      "group": "Geometry & numbers",
+      "status": "Open"
+    },
+    {
+      "id": "2612.34065",
+      "version": 1,
+      "page": 27,
+      "section": "§6, size of immovable partitions",
+      "question": "For every d>3 and k≥6, can a general-position set in dimension d have a frozen k-partition with disjoint hulls using fewer than k·2^(d−2) points?",
+      "why": "A pair of lifted parts can share the extra directions needed to stabilize a crossing.",
+      "test": "The construction uses 2+⌊(d−3)/2⌋+(k−1)(2+⌈(d−3)/2⌉) points. Exact tests check every transfer at k=6 in dimensions 4–12.",
+      "slug": "thin-lift",
+      "group": "Geometry & numbers",
+      "status": "Answer"
+    },
+    {
+      "id": "2612.34065",
+      "version": 1,
+      "page": 27,
+      "section": "§6, small point sets",
+      "question": "When is the graph of crossing-free k-partitions always connected for d≥3 and n<3·2^(d−2)−1? Moves transfer one point while keeping all hulls disjoint and parts nonempty.",
+      "why": "The size cutoff suggested by repeated doubling might fail even in general position.",
+      "test": "The universal guarantee fails for k=6 in every d≥5. At d=5 our 18-point witness is below the strict cutoff 23. This leaves a classification open.",
+      "slug": "thin-lift",
+      "group": "Geometry & numbers",
+      "status": "Partial"
+    },
+    {
+      "id": "2612.34065",
+      "version": 1,
+      "page": 27,
+      "section": "§6, minimum number of parts",
+      "question": "For fixed d≥3 what is the least k allowing a frozen crossing-free partition on some n>k points?",
+      "why": "A separating pair can block a move only if its combined hulls support an affine dependence. Use this to prune small configurations.",
+      "test": "The source bounds the threshold between four and six. With n=d+1 points in general position all hulls of disjoint parts are disjoint, so n must be at least d+2 in general position.",
+      "slug": "",
+      "group": "Geometry & numbers",
+      "status": "Open"
+    },
+    {
+      "id": "2612.34065",
+      "version": 1,
+      "page": 27,
+      "section": "§6, disconnection without isolation",
+      "question": "Can the graph of partitions into nonempty parts with pairwise disjoint convex hulls be disconnected even though each partition permits a one-point transfer?",
+      "why": "Add a free point above an isolated base configuration. Keeping it movable may preserve a separate component.",
+      "test": "Yes. A clique of k ways of placing the apex is closed. When the apex is alone, an extreme point can join it. The six-pair example has 13 points in ambient dimension four.",
+      "slug": "partition-apex",
+      "group": "Geometry & numbers",
+      "status": "Answer"
+    },
+    {
+      "id": "2612.34065",
+      "version": 1,
+      "page": 27,
+      "section": "§6, radial extension at fixed dimension",
+      "question": "If k≥6 and d=k(k−1)/2, does every larger number k′ of parts also admit a disconnected radial partition graph in dimension d? A radial partition has a common point of strict pairwise separating hyperplanes.",
+      "why": "Lift affine separators on a three-dimensional slice to homogeneous ones in four dimensions.",
+      "test": "Yes. A flat slice already works. The separate general-position lift in the linear-size note gives the stronger result for all ambient dimensions at least four.",
+      "slug": "partition-apex",
+      "group": "Geometry & numbers",
+      "status": "Answer"
+    },
+    {
+      "id": "2612.34065",
+      "version": 1,
+      "page": 28,
+      "section": "§6, radial dimension threshold",
+      "question": "For which ambient dimensions d<15 is the radial partition graph always connected for every finite set and every admissible k? Each vertex admits a common center for its pairwise strict separators.",
+      "why": "Dimension three is positive in Theorem 5.10. Check the adjacent dimension by lifting a disconnected ordinary graph.",
+      "test": "The plane works by advancing cyclic cuts. Dimension three works by Theorem 5.10, while dimensions 4–14 already fail at k=6. In dimension one the graph is empty at k≥3, so the convention about empty graphs matters.",
+      "slug": "planar-radial-cuts",
+      "group": "Geometry & numbers",
+      "status": "Answer"
+    },
+    {
+      "id": "2612.34065",
+      "version": 1,
+      "page": 28,
+      "section": "§6, radial part threshold",
+      "question": "For fixed ambient dimension, which k guarantee connectivity for all radial k-partition graphs? The center of the pairwise separators may vary between partitions.",
+      "why": "Test the nontrivial frontier at four and five parts. Theorem 5.2 controls the regime of large dimension relative to k.",
+      "test": "For d≥4 the guarantee fails throughout k≥6. The trivial k=1 graph has one vertex. For k=2 a single separating hyperplane supplies its own center.",
+      "slug": "partition-apex",
+      "group": "Geometry & numbers",
+      "status": "Partial"
+    },
+    {
+      "id": "2612.34065",
+      "version": 1,
+      "page": 28,
+      "section": "§6, radial monotonicity",
+      "question": "For fixed dimension, does the universal connectivity property for partitions admitting common-center strict separation vary monotonically with the number of parts k?",
+      "why": "A failure that can be embedded with its separators intact would persist when adding parts.",
+      "test": "Connectivity holds throughout k in dimensions two and three. For d≥4 it fails throughout k≥6. The remaining transition at four and five parts is unresolved.",
+      "slug": "partition-apex",
+      "group": "Geometry & numbers",
+      "status": "Partial"
+    },
+    {
+      "id": "2612.30858",
+      "version": 1,
+      "page": 12,
+      "section": "§6, after Conjecture 6.1",
+      "question": "For N≡3 mod 8 and 4 dividing k, explain by involution the cancellation between k times the signed overpartition count and eight times binomial(k,3) times the number of ordered positive three-square representations.",
+      "why": "Reduce the two terms to factor pairs and positive triples. Match the residual triples by the norm x²+2y².",
+      "test": "The packet involution uses different flips depending on whether an inert exponent is odd. Factor pairs are checked through N=20,003, plus 136 comparisons of the original signed counts through N=131.",
+      "slug": "missing-involution",
+      "group": "Geometry & numbers",
+      "status": "Answer"
+    },
+    {
+      "id": "2612.30438",
+      "version": 1,
+      "page": 32,
+      "section": "§12, distribution of the second-order term",
+      "question": "Does the second-order limiting law for the probability that a uniform m-subset of a long integer interval tiles the integers by translations have atoms, for m≥5?",
+      "why": "A single high-order character has a large coefficient forced by the selected prime levels. Localize it to a putative positive-measure level set.",
+      "test": "The argument gives no atoms for every m≥5. The largest relative error bound through m=1,000 is 32/45 at m=8.",
+      "slug": "tiling-profile",
+      "group": "Geometry & numbers",
+      "status": "Answer"
+    },
+    {
+      "id": "2612.30438",
+      "version": 1,
+      "page": 32,
+      "section": "§12, support of the second-order term",
+      "question": "Can the support of the second-order limiting distribution for integer tiling probabilities be described from the prime factorization of m≥5?",
+      "why": "Truncate all prime coordinates, then control the omitted tail by a product of geometric sums.",
+      "test": "The constructive covers converge to the support. Its upper box dimension is at most the sum of 1/(m−m/q−2) over prime divisors q, hence it is null for m≥7. Exact dimension remains open.",
+      "slug": "tiling-profile",
+      "group": "Geometry & numbers",
+      "status": "Partial"
+    },
+    {
+      "id": "2612.39172",
+      "version": 1,
+      "page": 6,
+      "section": "Remark 1, equation (11)",
+      "question": "When the fractional part of x differs from (√5−1)/2, is x a sum of two infinite simple continued fractions [a₀;1,a₂,1,…] and [1;b₁,1,b₃,…]?",
+      "why": "For D consisting of [0;b₁,1,b₃,…], the first fractional part is one minus an element of D whose first digit is at least two. Study the resulting difference set.",
+      "test": "Every integer x works. Use the same infinite element of D with leading digit at least two on both sides of the difference, and set a₀=x−2.",
+      "slug": "",
+      "group": "Geometry & numbers",
+      "status": "Open"
+    },
+    {
+      "id": "2612.30438",
+      "version": 1,
+      "page": 32,
+      "section": "§12, final question on truncation",
+      "question": "In the normalized tiling sum (31), group the correction by the number of positive gaps before selected prime-power levels. Does stopping after a prescribed number of nonempty gaps admit a uniform relative error bound sharp enough to isolate the next layer?",
+      "why": "Deleting one gap preserves every previously witnessed conflict. Bound the mass of possible extensions using the forced fibers of Proposition 4.2.",
+      "test": "If the one-gap contribution is L and we keep r layers, the residual beyond the first omitted layer is at most L/(r+2−L) times that layer. Exact support sums through three active gaps check the formula.",
+      "slug": "tiling-gap-tail",
+      "group": "Geometry & numbers",
+      "status": "Answer"
+    },
+    {
+      "id": "2612.40751",
+      "version": 1,
+      "page": 11,
+      "section": "After Theorem 4.10",
+      "question": "Must a rational convex polygon whose lattice-point counts under integer dilations are polynomial and which has one interior lattice point have at most nine boundary lattice points?",
+      "why": "Theorem 4.10 reduces a counterexample to boundary count 10 or 11. The source excludes triangles and denominators through 17.",
+      "test": "Pick’s equality for pseudo-integral polygons forces area 5 or 11/2. The lattice triangle with legs 3 gives the sharp nine boundary points and unique interior point (1,1).",
+      "slug": "",
+      "group": "Geometry & numbers",
+      "status": "Open"
+    },
+    {
+      "id": "2612.41061",
+      "version": 1,
+      "page": 12,
+      "section": "§4, max-norm analogues",
+      "question": "For two or three colors in the maximum-norm plane, which monochromatic triangle shapes force the presence of which other shapes in the same coloring?",
+      "why": "Start with degeneracies and exploit coordinate projections to derive implications involving arithmetic progressions.",
+      "test": "Every monochromatic horizontal progression of step a and length 1+(a+b)/a, with b a positive multiple of a, forces distances a,b,a+b by taking its first, second and last terms. General embeddings need separate work.",
+      "slug": "",
+      "group": "Geometry & numbers",
+      "status": "Open"
+    },
+    {
+      "id": "2612.32412",
+      "version": 3,
+      "page": 128,
+      "section": "§9, 3, large triangles",
+      "question": "What is the minimum final stack count on the side-n triangle of n² triangular cells joined across edges, for all large n? Each vertex starts with one token and a stack can merge into a neighboring stack at least as large.",
+      "why": "The proposed ⌈(n²+n+36)/8⌉ exceeds the other possible count by one. Track which tip defects propagate around the three sides.",
+      "test": "For n=96 the alternatives are 1,168 and 1,169. For n=99 the source already forces the upper option since 99≡3 mod 8.",
+      "slug": "",
+      "group": "Games & strategies",
+      "status": "Open"
+    },
+    {
+      "id": "2612.32412",
+      "version": 3,
+      "page": 128,
+      "section": "§9, 5, small triangles",
+      "question": "Which of the two remaining stack counts works for the unresolved small triangular boards, beginning with the 17-row triangle? Each vertex starts with one token and a stack can merge into a neighboring stack at least as large.",
+      "why": "A compact list of legal footprints of at most eight cells permits branching on one corner at a time.",
+      "test": "The triangle has 289 cells. At 41 stacks the unused capacity is 39 cells, while 42 gives 47. Each new corner constraint should be charged against the same budget.",
+      "slug": "",
+      "group": "Games & strategies",
+      "status": "Open"
+    },
+    {
+      "id": "2612.32412",
+      "version": 3,
+      "page": 129,
+      "section": "§9, 6, square-grid strips",
+      "question": "Find a human proof that the 5×26 and 5×29 square grids require 10 and 11 stacks, and explain the slope 13/38. Each vertex starts with one token and a stack can merge into a neighboring stack at least as large.",
+      "why": "Look for a periodic strip potential built from a few boundary types instead of the full transfer matrix.",
+      "test": "The target counts agree with ⌈13n/38⌉+1 at n=26,29. The volume bound from size 16 gives only 9 and 10. The numerical fit proves no lower bound.",
+      "slug": "",
+      "group": "Games & strategies",
+      "status": "Open"
+    },
+    {
+      "id": "2612.32412",
+      "version": 3,
+      "page": 129,
+      "section": "§9, 8, width nine",
+      "question": "For the axial hexagonal parallelogram HP(9,n), n≥11, is the minimum always ⌈9n/32⌉? Each vertex starts with one token and a stack can merge into a neighboring stack at least as large.",
+      "why": "A perfect board at n=32 would allow every solved residue class to propagate by adding 32 columns.",
+      "test": "At n=17 five stacks leave seven unused places. At n=32 each of nine stacks must have size 32. Solving the latter and the missing base cases 17,24,31,38,39 would suffice by Theorem 6.13.",
+      "slug": "",
+      "group": "Games & strategies",
+      "status": "Open"
+    },
+    {
+      "id": "2612.32412",
+      "version": 3,
+      "page": 129,
+      "section": "§9, 8, width ten",
+      "question": "Can the 10×22 axial parallelogram of hexagonal cells be gathered into seven stacks? Each vertex starts with one token and a stack can merge into a neighboring stack at least as large.",
+      "why": "A positive solution would close the sole pending width-ten case. Search by size deficit and the locations of saturated roots.",
+      "test": "There are only five unordered deficit patterns, the partitions of four. Every candidate has at least three size-32 stacks and no stack smaller than 28.",
+      "slug": "",
+      "group": "Games & strategies",
+      "status": "Open"
+    },
+    {
+      "id": "2612.32412",
+      "version": 3,
+      "page": 129,
+      "section": "§9, 8, width five",
+      "question": "Is the minimum for the 5×n axial parallelogram of hexagonal cells always ⌈n/6⌉ for n≥7? Each vertex starts with one token and a stack can merge into a neighboring stack at least as large.",
+      "why": "A single improving board could be repeated. Seek a lower bound averaging at most 30 cells per stack in finite strips.",
+      "test": "Capacity 32 rules out an improvement for 7≤n≤18. The first possible failure is 5×19, requiring exactly 32,32,31.",
+      "slug": "",
+      "group": "Games & strategies",
+      "status": "Open"
+    },
+    {
+      "id": "2612.32412",
+      "version": 3,
+      "page": 129,
+      "section": "§9, 10, king squares",
+      "question": "Determine the remaining square-board acquisition numbers for king adjacency, beginning with side lengths 21, 28 and 29. Each vertex starts with one token and a stack can merge into a neighboring stack at least as large.",
+      "why": "The deficit budget relative to 66 per stack can be spent only once. Prioritize squares where the budget is smallest.",
+      "test": "At side lengths 21, 28 and 29, the volume targets are 7, 12 and 13. The corresponding unused capacities are 21, 8 and 17, favoring a first search at 28.",
+      "slug": "",
+      "group": "Games & strategies",
+      "status": "Open"
+    },
+    {
+      "id": "2612.32412",
+      "version": 3,
+      "page": 129,
+      "section": "§9, 11, king tori",
+      "question": "For which king-move tori of both side lengths at least seven does the volume bound ⌈mn/66⌉ fail? Each vertex starts with one token and a stack can merge into a neighboring stack at least as large.",
+      "why": "The 14×14 case has a very small deficit, and translation fixes one candidate root.",
+      "test": "Three stacks on the 14×14 torus would have sizes 66,66,64 or 66,65,65. At least one must attain the global maximum.",
+      "slug": "",
+      "group": "Games & strategies",
+      "status": "Open"
+    },
+    {
+      "id": "2612.32412",
+      "version": 3,
+      "page": 129,
+      "section": "§9, 12, odd cylinders",
+      "question": "Determine the minimum stack count on a triangular-cell cylinder of circumference m and odd height h≥7, and find a hand lower bound at height five. Each vertex starts with one token and a stack can merge into a neighboring stack at least as large.",
+      "why": "Optimize additive weights over the row counts of all legal footprints. A matching fractional cover proves when this strategy has reached its limit.",
+      "test": "At height seven we get ⌈31m/17⌉. At five no additive cell weights attain the known slope 7/5 for m≥8. The exact higher-height values remain unresolved.",
+      "slug": "cylinder-weights",
+      "group": "Games & strategies",
+      "status": "Partial"
+    },
+    {
+      "id": "2612.33660",
+      "version": 1,
+      "page": 12,
+      "section": "Conjecture 18 (End-of-game law), Eq. (19) on p. 8",
+      "question": "In a draft of M = nR positive decreasing values v_k = a_M w(k) + f(k/M), each round assigns its n values in descending order to players in ascending order of total gain. Assume f is C¹ with integrable second derivative and the first and second differences of w are O((k+1)^(β−1)) and O((k+1)^(β−2)) for 0 ≤ β < 1. For fixed n ≥ 2, must the final gain range be O(v_(M−n) − v_(M−1)) as R grows?",
+      "why": "The hypothesis bounds differences only from above. Test a large first gap against the total correction budget of every later round, even when the regular part has negative slope.",
+      "slug": "behind-first-gap",
+      "test": "Disproved. The log profile leaves at least 1/20 of the opening lead. In 210 simulations, the two-player ratio reached 42,882.88 at R = 4,096.",
+      "group": "Games & strategies",
+      "status": "Answer"
+    },
+    {
+      "id": "2612.38048",
+      "version": 1,
+      "page": 35,
+      "section": "§7, second question, specialized to Proposition 7 on pp. 34–35",
+      "question": "Subcase of the two-trap loss question. On the metric star with six equal arms and total length one, a hidden pair of point traps cancels the reward of any connected attacked region containing either point. Otherwise its reward is its length. Is the unrestricted randomized attack value exactly 10/87, so the best single connected partition retains 29/30 of it?",
+      "why": "Proposition 7 supplies the attack. A matching defense must deter intervals away from the center as well as attacks occupying only short prefixes of several arms.",
+      "slug": "two-trap-six-arm-star",
+      "test": "Exact value 10/87. The defense was also tested on 5,050 intervals and 230,230 unordered central profiles with rational probabilities.",
+      "group": "Games & strategies",
+      "status": "Partial"
+    },
+    {
+      "id": "2612.41240",
+      "version": 1,
+      "page": 21,
+      "section": "Open Problem 4.1, literal P-freeness on p. 4",
+      "question": "Under misère play, can one recursively decide G ≥ H when comparison tests both starting players against every added P-free game of a dicot universe or another universe lacking the literal integer 1? P-free means no subposition is a previous-player win. A dicot has either moves for both players or none at every subposition.",
+      "why": "Examine a nonterminal subposition of smallest height. Its options can only be terminal, putting it among three literal forms. The comparison depends crucially on which forms are excluded.",
+      "slug": "misere-integer-free-comparison",
+      "test": "Every allowed nonterminal game contains a previous-player win. The zero-only comparison passed 65,536 ordered tests.",
+      "group": "Games & strategies",
+      "status": "Answer"
+    },
+    {
+      "id": "2612.31624",
+      "version": 2,
+      "page": 77,
+      "section": "§21.3, question 1, q = 3, and §7.14",
+      "question": "First unsettled case of fixed probes. Given the operator sequence of multiplication and division on 29 ordered inputs and all input exponent signs, can three colorings chosen in advance distinguish all feasible lists of divisor endpoints? Each coloring returns, for every division at gap i, whether the colors at i and at the last index of its right operand differ.",
+      "why": "An adaptive first response followed by two jointly chosen probes already suffices. Look for one pair that separates every residual class at once, or certify an incompatible set of required distinctions.",
+      "slug": "",
+      "test": "At n = 29 the family e₁ = e₂ = t, 3 ≤ t ≤ 29, all later eᵢ = i+1, uses every ternary address. Any fixed design must realize all 27 in this sign class.",
+      "group": "Games & strategies",
+      "status": "Open"
+    },
+    {
+      "id": "2612.31624",
+      "version": 2,
+      "page": 77,
+      "section": "§21.3, question 4, and §12.1",
+      "question": "For n ordered inputs with known multiplication and division operators and exponent signs, a probe colors the input indices in three colors and returns the parity of divisions whose gap index and right operand endpoint have different colors. If M(n) is the largest number of feasible endpoint lists for one such specification, which n require more than ceil(log₂ M(n)) adaptive probes in the worst case?",
+      "why": "The paper verifies equality through 23 inputs. At length 24, prune decision trees as soon as a child has too many candidates for the remaining binary responses.",
+      "slug": "",
+      "test": "Theorem 12.1 gives M(24) = 23,841,480, hence depth 25. A first response with more than 16,777,216 candidates rules out that probe at depth 25.",
+      "group": "Games & strategies",
+      "status": "Open"
+    },
+    {
+      "id": "2612.31624",
+      "version": 2,
+      "page": 77,
+      "section": "§21.3, question 5, and Theorem 13.2",
+      "question": "Given multiplication and division operators on n ordered inputs and their exponent signs, determine the worst-case minimum number of adaptive probes that recover the outer boundaries of each division subexpression. A probe colors boundaries 0 through n with equal colors at 0 and n and reports one bit per division telling whether its two outer boundary colors differ.",
+      "why": "Theorem 13.2 places the cost between ceil(log₂(n−1)) and 2 ceil(log₂ n). Test whether nesting permits reuse of a boundary label across several quotient observations.",
+      "slug": "",
+      "test": "At n = 3 the expressions (ab)/c and a(b/c) have the same signs (++−) and operators (×, ÷). Coloring only boundary 1 differently distinguishes the outer intervals, so this class costs exactly one probe.",
+      "group": "Games & strategies",
+      "status": "Open"
+    },
+    {
+      "id": "2612.31624",
+      "version": 2,
+      "page": 77,
+      "section": "§21.3, question 7, and §18.3",
+      "question": "For an ordered full binary tree with n leaves, each internal operation is either 1 + uv or 1 + u/v. Do the n−1 exact outputs obtained by setting leaf j to 2 and every other leaf to 1, for j = 2 through n, uniquely determine the tree and operators for every n ≥ 13?",
+      "why": "All smaller nontrivial lengths were checked. Try to recover the missing baseline via consistency of the two child responses, or construct an exact rational collision by substituting a common subtree.",
+      "slug": "",
+      "test": "An independent exact-fraction enumeration at n = 7 gave 8,448 distinct response vectors for 8,448 trees. The paper extends the check to 12.",
+      "group": "Games & strategies",
+      "status": "Open"
+    },
+    {
+      "id": "2612.33204",
+      "version": 1,
+      "page": 20,
+      "section": "Problem 8.2, specialized to 0.14:0.13 from Problem 8.1",
+      "question": "Subcase of the semilinear automaton question. Can a finite automaton with additive integer counters and semilinear final tests classify both starting outcomes on unary heaps separated by delimiters in normal-play 0.14:0.13? Either player may take a singleton. Left may also remove two and split the remainder into two nonempty heaps, while Right may instead remove two and leave zero or one heap.",
+      "why": "Left's splits produce coupled subheaps. Test candidate additive invariants against every legal replacement, then seek a proof by induction on total size.",
+      "slug": "",
+      "test": "At heap sizes 1, 2 and 3 the outcomes are first player, Right and second player. Any proposed automaton must also handle (1,1), a second-player win.",
+      "group": "Games & strategies",
+      "status": "Open"
+    },
+    {
+      "id": "2612.33204",
+      "version": 1,
+      "page": 21,
+      "section": "Problem 8.7 and §6.4, code 0.14:0.05",
+      "question": "For normal-play 0.14:0.05, is the set of heap sizes with nonzero numeric partizan game value infinite? Both players may remove two and split the remainder into two nonempty heaps. Left can also take an entire singleton, and Right can also take an entire pair.",
+      "why": "The sparse numeric cases through 100 are inconclusive. Compare the values of both options of each split against candidate dyadic bounds and exclude zero heaps from the count.",
+      "slug": "",
+      "test": "The singleton has value 1 and the pair has value −1. For size 4 the only split gives 1+1 on both sides, so the value is {2|2}, which is nonnumeric.",
+      "group": "Games & strategies",
+      "status": "Open"
+    },
+    {
+      "id": "2612.31793",
+      "version": 1,
+      "page": 12,
+      "section": "§6, standard board question",
+      "question": "Who wins LinkStones on the empty 8 × 8 square grid? Open by occupying one cell. Later turns occupy any nonempty subset of empty cells orthogonally adjacent to cells occupied before that turn. The last move wins.",
+      "why": "Reduce opening cells by square symmetries, decompose disconnected remaining regions as selective sums and store a strategy certificate for each surviving reply.",
+      "slug": "",
+      "test": "Grid symmetries give ten inequivalent openings, indexed by distances 0 ≤ i ≤ j ≤ 3 from a horizontal and vertical boundary. A corner has three legal first replies.",
+      "group": "Games & strategies",
+      "status": "Open"
+    },
+    {
+      "id": "2612.31793",
+      "version": 1,
+      "page": 12,
+      "section": "§6, higher-dimensional hypercubes, first case after Theorem 11",
+      "question": "Subcase of the higher-dimensional question. Who wins on the graph of six-bit strings adjacent at Hamming distance one? LinkStones opens at one vertex and each later turn takes any nonempty subset of vacant vertices adjacent to previously occupied vertices. The last move wins.",
+      "why": "All openings are equivalent. After an opening at zero the first reply is determined up to symmetry by its size, giving six branches to attack with the layer strategies of Theorem 11.",
+      "slug": "",
+      "test": "Opening at zero gives 63 legal replies in six orbits, with sizes 6, 15, 20, 15, 6 and 1. Theorem 11 covers dimensions only through five.",
+      "group": "Games & strategies",
+      "status": "Open"
+    },
+    {
+      "id": "2612.31793",
+      "version": 1,
+      "page": 12,
+      "section": "§6, Sprague–Grundy direction, common-neighborhood subcase",
+      "question": "Subcase of the Grundy question. In a LinkStones position after the opening, a move takes any nonempty subset of currently available vertices, meaning vacant vertices adjacent to occupied ones. Suppose the unavailable vertices have the same nonempty neighborhood among available vertices. What is the least excluded option value recursively, with terminal value zero, for all sizes of these three groups (unavailable, common neighbors, other available)?",
+      "why": "Taking a common neighbor exposes every unavailable vertex together. Taking only other available vertices preserves the shape, so a mex recurrence uses just three counts.",
+      "slug": "linkstones-common-grundy",
+      "test": "The formula jumps from 2 to 8 for three unavailable vertices and two common neighbors as the other available count changes from 2 to 3. All 6,534 qualifying states through five vertices agreed.",
+      "group": "Games & strategies",
+      "status": "Partial"
+    },
+    {
+      "id": "2612.36820",
+      "version": 1,
+      "page": 13,
+      "section": "§9, high middle-move edges, and Theorem 6.3",
+      "question": "For some fixed integers 0 < x < y < z, can infinitely many heaps n have both g(n) and g(n−y) at least two? Here g(n) is the least nonnegative integer missing among g(n−s) for legal subtractions s in {x,y,z}, starting at g(0) = 0.",
+      "why": "Theorem 6.3 forces eventual labels 3 and 2 in that order. Search a full repeated state for this pattern, or propagate the forced neighboring zeros until a conflict occurs.",
+      "slug": "",
+      "test": "Full Grundy-state repetition for all 2,300 triples with z ≤ 25 found no such edge in any periodic tail. This finite search leaves larger triples open.",
+      "group": "Games & strategies",
+      "status": "Open"
+    },
+    {
+      "id": "2612.36820",
+      "version": 1,
+      "page": 13,
+      "section": "§9, sharper preperiod bounds, specialization of Theorem 7.1",
+      "question": "Quantitative subquestion. In normal play with legal subtractions 0 < x < y < z, is the excess of the least Grundy preperiod over the least win/loss preperiod O(z) uniformly over triples? The Grundy label is the least nonnegative integer absent from the legal option labels, and losses have label zero.",
+      "why": "The reconstruction window of Theorem 7.1 can grow quadratically in z. Track the last phase discrepancy under a period shift instead of bounding every possible high run.",
+      "slug": "",
+      "test": "Among 2,300 triples with z ≤ 25 the largest observed excess divided by z was 38/23, at (9,20,23) with preperiods 126 and 88. This excludes a uniform coefficient one without additive slack.",
+      "group": "Games & strategies",
+      "status": "Open"
+    },
+    {
+      "id": "2612.38048",
+      "version": 1,
+      "page": 35,
+      "section": "§7, first question",
+      "question": "On a finite metric network with length rewards, a defender hides one point trap. The attacker earns the length of a connected region if it avoids the trap and zero otherwise. Can a polynomial-time algorithm randomize over possibly overlapping regions and guarantee a uniform fraction strictly greater than 8/(10−√2) of the unrestricted value?",
+      "why": "The sharp obstruction for a single partition suggests adding overlapping columns to its linear program. First test the sharp examples and certify the ratio with a matching defense bound.",
+      "slug": "",
+      "test": "On networks admitting a centroid the paper already guarantees 26/27. A uniform improvement must still cover networks lacking one, including the near-extremal examples of §4.",
+      "group": "Games & strategies",
+      "status": "Open"
+    },
+    {
+      "id": "2612.33660",
+      "version": 1,
+      "page": 17,
+      "section": "§IV E, unknown game length and Fig. 9",
+      "question": "For fixed n ≥ 2, one permutation of the players per round, and unknown stop R/2 < r ≤ R, score each order by the maximum of (r/R)² times gain range divided by mean gain. At stop r pick k has value f(k/(nr)), starting at zero. Does the score ratio of the base-n digit-sum order modulo n to the optimum stay bounded for f(x) = exp(−x) and (1−x)²?",
+      "why": "Compare the last two possible stops of the same order. At a quadratic profile the old squared distances change by a common term plus an even integer, constraining exact ties.",
+      "test": "Bounded for both profiles. A direct minimax check for three players and seven rounds enumerated 46,656 schedules up to relabeling, with ratios 1.9989 (exponential) and 4.1459 (quadratic).",
+      "slug": "prouhet-stopping-ratio",
+      "group": "Games & strategies",
+      "status": "Answer"
+    },
+    {
+      "id": "2612.35905",
+      "version": 1,
+      "page": 29,
+      "section": "Question 7.1",
+      "question": "For every positive k, is there a connected triangle-free graph with c = k and cc = 2k? Cops choose starts before a robber, move first, and capture by landing on him. Each side moves one edge or waits. Let c be the minimum winning count and cc the count when the robber may remove one cop by moving onto him.",
+      "why": "Try a bipartite replacement for the triangles in Construction 3.6 and check separately whether its cop strategy survives the extra steps.",
+      "test": "The four-vertex path supplies k = 1. One ordinary cop sweeps the path. A lone cop can be attacked because no vertex dominates, while the two middle vertices dominate.",
+      "slug": "",
+      "group": "Games & strategies",
+      "status": "Open"
+    },
+    {
+      "id": "2612.35905",
+      "version": 1,
+      "page": 29,
+      "section": "Question 7.2",
+      "question": "What is the least order of a connected graph with cc − c ≥ k, for k = 2 and k = 3? Cops choose starts before a robber, move first, and capture by landing on him. Each side moves one edge or waits. Let c be the minimum winning count and cc the count when the robber may remove one cop by moving onto him.",
+      "why": "Use domination and cop-number bounds to filter small graphs before solving the alternating reachability game on each survivor.",
+      "test": "Since cc ≤ 2c, at least 2k attacking-game cops are needed. The smaller part of a spanning tree bipartition dominates. This gives n ≥ 4k versus the constructions of orders 14 and 45 in §3.",
+      "slug": "",
+      "group": "Games & strategies",
+      "status": "Open"
+    },
+    {
+      "id": "2612.35905",
+      "version": 1,
+      "page": 29,
+      "section": "Question 7.3",
+      "question": "Is the set of ratios cc/c over finite connected graphs dense in [1,2]? Cops choose starts before a robber, move first, and capture by landing on him. Each side moves one edge or waits. Let c be the minimum winning count and cc the count when the robber may remove one cop by moving onto him.",
+      "why": "Seek graph products with separately controlled ordinary and attack-resistant pursuit strategies. A lower bound alone cannot prescribe an interior ratio.",
+      "test": "Complete graphs realize 1 and the four-vertex path realizes 2. The seven-cycle gives 3/2 by the cycle results cited in §1. These values leave open every interval avoiding them.",
+      "slug": "",
+      "group": "Games & strategies",
+      "status": "Open"
+    },
+    {
+      "id": "2612.31624",
+      "version": 2,
+      "page": 77,
+      "section": "§21.3, question 2, and §9.1",
+      "question": "For a pure division formula with known ordered exponent signs, let κ be the maximum number of possible positions of a shared divisor endpoint when all other endpoints are fixed, or one if no such pair moves. A probe colors indices and compares every division gap color to its right endpoint color. Can the gaps between starts left after deleting forced adjacent closures and the final edge decide whether adaptive recovery costs d or d+1, where d = ceil(log₃ κ)?",
+      "why": "Model simultaneous conflicts among several movable pairs, going beyond the four retained starts in Appendix B.",
+      "test": "The six-input alternating class of §9.2 has κ = 3 and requires two rounds. A criterion using only κ would miss its conflicts.",
+      "slug": "",
+      "group": "Games & strategies",
+      "status": "Open"
+    },
+    {
+      "id": "2612.31624",
+      "version": 2,
+      "page": 77,
+      "section": "§21.3, question 3, and §§8.5–8.6",
+      "question": "At each length n, how much can one three-color probe increase the number of nonsingleton components of a divisor recovery problem with known signs and operators? Vertices are division gaps i. Join i < j if feasible right endpoints u and v respectively can satisfy j < u < v. A probe compares each gap color with its endpoint color and restricts feasibility by the response.",
+      "why": "Enumerate candidate lists by a stack of open divisions, recompute each endpoint domain after a response, then test the crossing criterion without assuming simultaneous realization.",
+      "test": "In the seven-input example of §8.6, coloring 0111222 and response 100100 leave two independently variable pairs instead of one component. Periodically reusing colors in longer examples can permit unintended delayed closures.",
+      "slug": "",
+      "group": "Games & strategies",
+      "status": "Open"
+    },
+    {
+      "id": "2612.31624",
+      "version": 2,
+      "page": 77,
+      "section": "§21.3, question 6, first part and §8.12",
+      "question": "Given known operators and exponent signs in an ordered multiplication and division formula and a feasible target list of right endpoints, can two adaptive colorings always find exactly which divisor endpoints differ from the target? Each coloring reports for every division whether its gap and right endpoint have different colors.",
+      "why": "Only candidates with different discrepancy sets need separation. For each first response, encode a second coloring as equality and inequality constraints on the colliding pairs.",
+      "test": "With two colors per round, two fixed probes per target work on all 625 pure-division targets of lengths 2–8. At length 9 the target (7,6,5,5,6,7,9,9) defeats even adaptive binary pairs. Unrestricted colors remain open.",
+      "slug": "",
+      "group": "Games & strategies",
+      "status": "Open"
+    },
+    {
+      "id": "2612.31624",
+      "version": 2,
+      "page": 77,
+      "section": "§21.3, question 6, singleton optimization and Appendix G.15",
+      "question": "In pure division on 100 ordered inputs with signs alternating from positive for the first six and positive thereafter, double inputs 5 and 6. Among the 4,847 endpoint lists where divisor 2 stays unchanged, can two more adaptive probes each comparing every division gap color with its right endpoint color isolate more than 85 individual lists, retaining the full first response?",
+      "why": "In the large branch one variable endpoint lies above another. Bound singletons in each colored triangular array by counting empty or multiple-occupancy cells.",
+      "test": "No. The sharp maximum is 85. A new five-color construction gives 101 records with 85 singletons, independently checked on all 4,847 lists. A counting proof bounds the triangular branch.",
+      "slug": "divisor-singletons-85",
+      "group": "Games & strategies",
+      "status": "Answer"
+    },
+    {
+      "id": "2612.29788",
+      "version": 1,
+      "page": 5,
+      "section": "§3, after Definition 3.3",
+      "question": "For permutations of [n], enumerate the two marginal and joint distributions of I = raj − inv and J = raj − maj at arbitrary nonnegative parameters. Here inv counts inversions, maj sums descent positions starting at 1, and raj sums, over positions, the suffix length minus the length of a longest increasing subsequence starting at that position.",
+      "why": "Adding a new first rank leaves all old local costs unchanged. A table of longest increasing subsequence lengths above each rank can aggregate many different suffixes. The earlier denominator question concerns only the shape of a joint generating function.",
+      "slug": "rajchgot-profile-enumeration",
+      "test": "All 46,234 permutations through size eight agree with the joint transfer and both capped counts. At n = 8, exactly 4,315 have I = 2 and 3,845 have J = 2.",
+      "group": "Words & orders",
+      "status": "Answer"
+    },
+    {
+      "id": "2612.37690",
+      "version": 2,
+      "page": 11,
+      "section": "§2.2, Question 1",
+      "question": "How many distinct involutions on Dyck paths of semilength n arise by independently reordering the paths in each area–bounce class? Assign each path its parity row of jump partitions as in §§1.2–1.3, eliminate over the field of two elements with largest lexicographic partition first, and match equal pivot labels in classes (A,B) and (B,A). Count each resulting map once.",
+      "why": "Elimination dependencies always point to larger labels. Reordering the rows by their final pivot labels permits a common sequence of rank tests on both sides and avoids counting multiple orders for the same matching.",
+      "slug": "dyck-pivot-involutions",
+      "test": "Comparing every factor against literal row orders through n = 7 gives agreement. There are 8 maps at n = 5 and 196,608 at n = 6.",
+      "group": "Words & orders",
+      "status": "Answer"
+    },
+    {
+      "id": "2612.37690",
+      "version": 2,
+      "page": 11,
+      "section": "§2.2, Question 2",
+      "question": "Can one determine the jump-partition pivot label of an individual Dyck path P without examining other paths of equal area and bounce? The parity rows are those of §§1.2–1.3. In each class, process paths with more terminal NE pairs first, breaking ties by increasing lexicographic east-step heights. Cancel a used largest partition by adding its saved row modulo two until a new pivot appears.",
+      "why": "The paper shows that terminal NE pairs can be removed. For paths without this suffix, one can test whether the first differing height forces a triangular pattern of cancellations in the jump rows.",
+      "slug": "",
+      "test": "At n = 5, heights (2,3,3,5,5) have parity row {3,21} and pivot 111. Thus even restricting an answer to members of the original row fails.",
+      "group": "Words & orders",
+      "status": "Open"
+    },
+    {
+      "id": "2612.37690",
+      "version": 2,
+      "page": 12,
+      "section": "Question 3, before §3",
+      "question": "Choose the processing order freely inside each area–bounce class of Dyck paths. Is there an order in which the largest-first binary elimination of the jump-partition parity rows of §§1.2–1.4 admits both a direct label formula from a path and a direct inverse from semilength, area, bounce and label?",
+      "why": "This asks for a bidirectional rule with a free choice of order. A test is to build a candidate inverse diagram by diagram and check whether each successive square pivot minor is nonsingular.",
+      "slug": "",
+      "test": "In Table 1 both rows in each class start with partition 2. A largest-part-only rule cannot invert even with free path order.",
+      "group": "Words & orders",
+      "status": "Open"
+    },
+    {
+      "id": "2612.29990",
+      "version": 1,
+      "page": 32,
+      "section": "§7, Question 7.1",
+      "question": "Can two patterns unrelated by inverse and reverse-complement have identical cycle-avoidance counts for every size n? Cycle-containment deletes entries from disjoint cycles, drops empty cycles and relabels survivors in increasing order. Reverse-complement on [m] conjugates by i ↦ m+1−i.",
+      "why": "The paper excludes nontrivial coincidences through pattern size five. For size six, group candidates by symmetry, compare counts one host size at a time, and seek a bijection for any surviving collision.",
+      "slug": "",
+      "test": "For patterns of size six the 230 symmetry orbits give 8 distinct counts on size-seven hosts and 79 distinct count pairs through size eight. Coincidences here do not prove equivalence.",
+      "group": "Words & orders",
+      "status": "Open"
+    },
+    {
+      "id": "2612.29990",
+      "version": 1,
+      "page": 32,
+      "section": "§7, paragraph following Question 7.1",
+      "question": "How fast can the number of size-n permutations avoiding a fixed nonempty cycle pattern grow? An occurrence deletes entries from disjoint cycles, drops empty cycles and relabels the remaining letters in increasing order.",
+      "why": "The number of cycles in the pattern separates growth regimes. Condition on the size of the kth-largest cycle and try independent relative-order tests on disjoint positions.",
+      "slug": "cycle-avoidance-growth",
+      "test": "For the pattern of three fixed points, avoidance is equivalent to at most two cycles. The count is (n−1)! times one plus the harmonic number Hₙ₋₁, illustrating the logarithmic factor.",
+      "group": "Words & orders",
+      "status": "Partial"
+    },
+    {
+      "id": "2612.29990",
+      "version": 1,
+      "page": 33,
+      "section": "§7, final paragraph",
+      "question": "How can one compute the interval Möbius function for the cycle-containment poset? The order deletes entries from disjoint cycles and relabels survivors in increasing order. The Möbius function has diagonal value 1 and sums to 0 over each nontrivial interval with its lower endpoint fixed.",
+      "why": "Every element below this top is again described by its ordered cycle lengths. Check whether deleting cycles and shortening surviving ones identifies the interval with generalized subword order on compositions.",
+      "slug": "",
+      "test": "Below (1,2)(3,4), the open interval above (1)(2) consists of two incomparable elements, (1,2)(3) and (1)(2,3), so its Möbius value is 1.",
+      "group": "Words & orders",
+      "status": "Open"
+    },
+    {
+      "id": "2612.34732",
+      "version": 1,
+      "page": 6,
+      "section": "§5, Discussion",
+      "question": "For n ≥ 2, what is the shortest binary word in which every prefix is a concatenation of at most n palindromes and some contiguous factor needs exactly 2n−1 palindromes? Each part must be nonempty.",
+      "why": "The construction gives length 9n−7 for n ≥ 5. A prefix tree search can prune words whose newest prefix violates the bound. The equality condition in §5 also forces a reflected prefix to have cost n.",
+      "slug": "",
+      "test": "Prefix-pruned binary enumeration gives minimum 7 at n = 2 with 0010011 and 14 at n = 3 with 01101011001011. The general minimum remains open.",
+      "group": "Words & orders",
+      "status": "Open"
+    },
+    {
+      "id": "2612.31679",
+      "version": 2,
+      "page": 6,
+      "section": "Remark 10 and Proposition 11, statement (b)",
+      "question": "For a partition λ of n let dⱼ(λ) count chains of j successive single-corner removals from its Young diagram. Does equality of d₀ through dₙ for two partitions force the diagrams to be equal or transposes?",
+      "why": "Stanley’s identity converts the infinite descendant census into this finite vector. The paper verifies n ≤ 90. Restricting the number of corners first may lead to reconstruction from early chain counts.",
+      "slug": "",
+      "test": "Direct corner recursion gives 985 distinct vectors on the 985 transposition classes of partitions of 25. The paper goes through 90.",
+      "group": "Words & orders",
+      "status": "Open"
+    },
+    {
+      "id": "2612.29453",
+      "version": 1,
+      "page": 6,
+      "section": "§5, Further questions",
+      "question": "Can the block criterion of Theorem 4 establish exponential growth of pure threshold words for all sufficiently large even alphabet sizes n? Purity means every nonempty factor has length divided by least period at most n/(n−1), with equality permitted only at period n−1. Exponential growth means the limiting ℓth root of the length-ℓ count exceeds 1.",
+      "why": "The paper covers even n from 12 through 26. At n = 28 it proposes 29 disjoint pairs of binary blocks. Search for local edits preserving purity at joins, then verify offset synchronization and the two numerical bounds of Theorem 4.",
+      "slug": "",
+      "test": "At n = 28, Theorem 4 requires K + 1 ≥ 28(S + 26) and K > 27(L + 27), where S is the synchronizing window and L bounds cross-family overlaps. These exclude a candidate before decoding.",
+      "group": "Words & orders",
+      "status": "Open"
+    },
+    {
+      "id": "2612.37543",
+      "version": 1,
+      "page": 5,
+      "section": "Conjecture 1.5, strong Lubell bound",
+      "question": "For n ≥ 4, is the maximum sum of 1/binom(n,|X|) over a family of nonempty proper subsets X of [n] exactly 1 + 1/binom(n,2) if no third member may be incomparable with both members of a strict inclusion pair?",
+      "why": "Incomparability with equality becomes transitive. Order the resulting antichains and apply the local LYM inequality in the Boolean intervals between their cumulative unions.",
+      "test": "All 374 legal families for n = 4 and 11,479 for n = 5 were checked directly. They give 6 and 20 maximizers. Exact optimization over cut sizes agrees through n = 100.",
+      "slug": "sharp-lubell-legal",
+      "group": "Words & orders",
+      "status": "Answer"
+    },
+    {
+      "id": "2612.40351",
+      "version": 1,
+      "page": 19,
+      "section": "§11, Open problem 5",
+      "question": "For a nonnegative row a, define log R(a) as the maximum over probability vectors p on its support of Σⱼ pⱼ log aⱼ + Σⱼ pⱼ E log(p(Uⱼ)/pⱼ). Here Uⱼ is the suffix starting at j in a uniform random coordinate order. Is R pointwise smallest even at nonuniform rows among symmetric, zero-padding invariant factors N with per(A) ≤ ∏ᵢ N(Aᵢ) for every nonnegative square matrix?",
+      "why": "A row with one slightly heavier entry separates entropy loss on a complete three-row block from the loss forced by missing support edges elsewhere.",
+      "test": "At (201/200,1,1) an admissible factor attains the lower bound from a 3 by 3 matrix and is strictly below R. The factor takes the row sum outside the distinguished ray.",
+      "slug": "permanent-row-factor",
+      "group": "Words & orders",
+      "status": "Answer"
+    },
+    {
+      "id": "2612.40351",
+      "version": 1,
+      "page": 19,
+      "section": "§11, Open problem 3",
+      "question": "For odd n ≥ 3, determine the supremum of per(A)/∏ᵢⱼ(1−aᵢⱼ)^(1−aᵢⱼ) over nonnegative n by n matrices with every row summing to one, using 0⁰ = 1. The permanent sums products over permutations of columns.",
+      "why": "Even orders attain 2^(n/2) on disjoint uniform pairs. In odd order, optimize a three-row block first and test whether adjoining uniform pairs is optimal.",
+      "test": "At n = 3 the matrix with diagonal 2/3 and off-diagonal 1/6 has permanent 13/36 and denominator (1/3)(5/6)^5. Their ratio exceeds 81/32, the uniform three-row value.",
+      "slug": "",
+      "group": "Words & orders",
+      "status": "Open"
+    },
+    {
+      "id": "2612.40327",
+      "version": 1,
+      "page": 9,
+      "section": "§5, Question 1",
+      "question": "For an ordered sequence in Rᵈ whose increasing (d+1)-tuples have the same nonzero orientation, color points cyclically with r colors. Let cₜ(d,r) be the least length guaranteeing that all color hulls have a common point even after deleting any t points. Does cₜ = c₀ + rt always hold?",
+      "why": "Discarding each r-point block hit by a deletion gives the upper bound. The lower bound needs a bad initial configuration that survives prepending nearly full blocks.",
+      "test": "Theorem 3 gives cₜ(3,4) = 4t+17. Testing the formula in dimension five is harder because even c₀(5,6) lies between 41 and 46.",
+      "slug": "",
+      "group": "Words & orders",
+      "status": "Open"
+    },
+    {
+      "id": "2612.40327",
+      "version": 1,
+      "page": 9,
+      "section": "§5, Question 2",
+      "question": "For an ordered sequence in Rᵈ whose increasing (d+1)-tuples have the same nonzero orientation, color points cyclically with r colors. Is the least length guaranteeing a common point in the r convex hulls unchanged if points are restricted to (u,u²,…,uᵈ) with increasing u?",
+      "why": "On the moment curve, affine separators become low-degree polynomials. Compare feasible polynomial sign sequences against orientation-only obstructions.",
+      "test": "Corollary 3 confirms equality for r ≤ 3 or d ≤ 4. A first uncovered pair is d = 5, r = 4.",
+      "slug": "",
+      "group": "Words & orders",
+      "status": "Open"
+    },
+    {
+      "id": "2612.40327",
+      "version": 1,
+      "page": 9,
+      "section": "§5, Question 3",
+      "question": "For an ordered sequence in Rᵈ whose increasing (d+1)-tuples have the same nonzero orientation, color points cyclically with r colors. Is there an absolute C for which length at least Cdr always guarantees that the r convex hulls intersect?",
+      "why": "The existing crossing and Helly bounds are linear when one parameter is fixed. Seek a joint bound by charging sign changes to several colors at once.",
+      "test": "On the line c₀(1,r) = 2r−1, so a universal C must be at least 2. For d = 4 and r ≥ 5, Theorem 3 gives c₀ = 6r.",
+      "slug": "",
+      "group": "Words & orders",
+      "status": "Open"
+    },
+    {
+      "id": "2612.40405",
+      "version": 1,
+      "page": 2,
+      "section": "Conjecture 1, continued on p. 3",
+      "question": "In a standard Young tableau remove the largest entry repeatedly. At each step count addable minus removable cells strictly below that cell in the current diagram with the same column-minus-row residue mod e. Sum these counts for the degree. Let Gλ(q) sum q^degree over tableaux of shape λ. For e ≥ 2, d ≥ 1, is Σλ Gλ(q)² over partitions of d unimodal, and also log-concave at e = 2 when read in its occupied parity?",
+      "why": "Corner recursion computes each Gλ before convolution. Check the sum independently at q = 1 against d! using Robinson–Schensted.",
+      "test": "All 112 pairs with 2 ≤ e ≤ 8 and 1 ≤ d ≤ 16 passed the coefficient tests and the factorial sum check.",
+      "slug": "",
+      "group": "Words & orders",
+      "status": "Open"
+    },
+    {
+      "id": "2612.40405",
+      "version": 1,
+      "page": 3,
+      "section": "Conjecture 2",
+      "question": "In a standard Young tableau remove the largest entry repeatedly. At each step count addable minus removable cells strictly below that cell in the current diagram with the same column-minus-row residue mod e. Sum these counts for the degree. Let Gλ(q) sum q^degree over tableaux of shape λ. Is Gλ log-concave in the occupied parity for e = 2, and for e ≥ 3 in ordinary degrees when λ is a hook or a two-row shape (m,n) with m−n ≡ −1 mod e?",
+      "why": "The hook formula in Theorem 5.10 is a sum of three binomial factors. Test adjacent-coefficient inequalities directly before seeking a combinatorial injection.",
+      "test": "Corner recursion found no failure through size 16 in 914 shapes at e = 2 and 858 eligible shape-modulus pairs for 3 ≤ e ≤ 8.",
+      "slug": "",
+      "group": "Words & orders",
+      "status": "Open"
+    },
+    {
+      "id": "2612.38078",
+      "version": 1,
+      "page": 20,
+      "section": "§5, Concluding remarks",
+      "question": "For 3 not dividing n, explain combinatorially why aₙ = 3ⁿ(4n)! / ((2n)! n! ∏_{k=1}^n (n+3k)) is divisible by 3ⁿ. Can one exhibit the groups in the paper’s leaf-pointed enriched trees or construct an alternative counting model with visible groups of size 3ⁿ?",
+      "why": "The arithmetic divisibility is proved. The balanced-word bijection in §3 suggests looking for independent ternary choices before rooting the tree.",
+      "test": "At n = 1, 2, 4 and 5 the desired numbers of groups are 3, 21, 1,485 and 13,338. These counts alone do not give a structural explanation.",
+      "slug": "",
+      "group": "Words & orders",
+      "status": "Open"
+    },
+    {
+      "id": "2612.40591",
+      "version": 1,
+      "page": 18,
+      "section": "§5, Question 1",
+      "question": "Determine the asymptotics of pₙ, the number up to similarity including reflection of rectangles tiled by n squares of distinct sizes, with no proper tiled subrectangle using two or more squares. Is pₙ ≥ αⁿ eventually for some 1 < α < 4?",
+      "why": "Theorem 1.1 reduces the known exponential upper base below four. For a lower bound seek independent local substitutions in electrical networks that preserve distinct currents and simplicity.",
+      "test": "Figure 1.1 gives the first two simple perfect examples at order nine. Substituting a complete smaller tiled rectangle inside a square violates simplicity, so an encoding must avoid that operation.",
+      "slug": "",
+      "group": "Words & orders",
+      "status": "Open"
+    },
+    {
+      "id": "2612.33132",
+      "version": 1,
+      "page": 21,
+      "section": "Problem 7.1",
+      "question": "Which connected graphs allow two walkers, each staying or taking one edge per turn, to visit every vertex between them while always at distance at least the graph radius?",
+      "why": "The interesting failures must have radius at least three and larger than half the diameter rounded up. Start with that range and inspect which radius-separated pairs can be joined by legal moves across a small vertex cut.",
+      "slug": "",
+      "test": "On P₅ a walker at an end and one at the middle can move in parallel two steps, covering the path with separation two. Any visit to the middle caps the distance at two.",
+      "group": "Graphs",
+      "status": "Open"
+    },
+    {
+      "id": "2612.33132",
+      "version": 1,
+      "page": 21,
+      "section": "Problem 7.2",
+      "question": "Both walkers may independently wait or move one edge each turn. When is the best guaranteed separation for joint coverage of a connected graph unchanged if each walker must individually visit every vertex? When does joint coverage attain the diameter?",
+      "why": "For a fixed separation, compare the two coordinate projections of each component of legal ordered pairs. A component containing a pair and its swap suffices to upgrade joint coverage there. Examine when an asymmetric component is essential.",
+      "slug": "",
+      "test": "On P₅ the same joint walk achieves two. If both walkers must visit both ends, their order on the line must reverse, impossible at separation two since each moves at most one step.",
+      "group": "Graphs",
+      "status": "Open"
+    },
+    {
+      "id": "2612.33132",
+      "version": 1,
+      "page": 21,
+      "section": "Problem 7.3",
+      "question": "Two walkers jointly visit every vertex of a connected graph and maximize their minimum separation. Characterize when independent one-edge moves or waits give the same optimum as requiring both to move, the same as requiring exactly one to move, or a strictly larger optimum than both restrictions.",
+      "why": "Separate the obstruction to inserting a safe intermediate position from the obstruction to replacing waits by simultaneous moves. The paper's nine-vertex example gives a small instance on which to test whether the two obstructions persist after attaching trees.",
+      "slug": "",
+      "test": "For C₄, opposite vertices can advance together indefinitely at distance two. Any move of exactly one walker breaks that distance, and walking in succession achieves one.",
+      "group": "Graphs",
+      "status": "Open"
+    },
+    {
+      "id": "2612.35538",
+      "version": 1,
+      "page": 29,
+      "section": "Conjecture 8.1",
+      "question": "Among connected graphs on n ≥ 4 vertices, is the cycle the unique minimizer of the expected number of independent uniform vertex draws with replacement needed to distinguish every vertex and edge from every other by distances to the draws? Distance to an edge is the smaller endpoint distance.",
+      "why": "The paper checked orders through nine. For order ten and beyond, first use compulsory landmarks to discard expensive graphs, then count unresolved subsets exactly by size rather than simulating stopping times.",
+      "slug": "",
+      "test": "The cycle C₁₀ has mixed mean 161/36. It uniquely minimizes among the 657 unicyclic graphs of order ten and beats every connected cubic graph of that order and every graph obtained from C₁₀ by adding one to three chords.",
+      "group": "Graphs",
+      "status": "Open"
+    },
+    {
+      "id": "2612.35538",
+      "version": 1,
+      "page": 30,
+      "section": "Question 8.3",
+      "question": "On the rectangular grid P_a □ P_b, find closed forms for the expected number of independent uniform vertex draws with replacement until the distance vectors distinguish all vertices, all edges, or all vertices and edges together. Edge distance is minimum endpoint distance.",
+      "why": "Comparing the inward endpoint of a boundary edge to the edge itself forces a landmark on the outer side. Classify which equal-distance regions can still meet all four sides.",
+      "slug": "mixed-grid-landmarks",
+      "test": "On the 2 × 2 grid two opposite landmarks hit all four sides but leave the other two vertices with identical vectors. Boundary hits alone cannot characterize mixed resolution.",
+      "group": "Graphs",
+      "status": "Partial"
+    },
+    {
+      "id": "2612.35538",
+      "version": 1,
+      "page": 30,
+      "section": "Question 8.4",
+      "question": "How does adding one vertex or one edge change the expected number of uniform independent landmark draws with replacement needed to distinguish vertices, edges, or both by distance vectors? Edge distance is the nearer endpoint distance.",
+      "why": "For a new leaf, all old objects see it as a translated copy of its parent. Split landmark subsets by whether they include the leaf and test the extra comparisons involving the new edge separately.",
+      "slug": "pendant-landmark-update",
+      "test": "Attaching a leaf to a nontrivial connected graph forces that leaf in every mixed resolving set. On old objects it acts like its parent with all distances increased by one.",
+      "group": "Graphs",
+      "status": "Partial"
+    },
+    {
+      "id": "2612.35538",
+      "version": 1,
+      "page": 30,
+      "section": "Question 8.5",
+      "question": "For a nonpath tree, give sharp bounds on the expected number of independent uniform vertex draws with replacement until distances distinguish all vertices, in terms of the counts and lengths of terminal branches. Each branch runs from a leaf up to, but excluding, its first vertex of degree at least three.",
+      "why": "Keep the number of branches and their total length fixed at each branching vertex. Moving one vertex from a long branch to a short one changes only the cases with exactly one other missed branch, giving a way to compare entire stopping-time distributions.",
+      "slug": "tree-landmark-balancing",
+      "test": "For lengths (1,1,3), a single contraction to (1,2,2) increases the number of resolving pairs from 7 to 8. The center belongs to no resolving pair in either spider.",
+      "group": "Graphs",
+      "status": "Answer"
+    },
+    {
+      "id": "2612.35538",
+      "version": 1,
+      "page": 30,
+      "section": "Question 8.6",
+      "question": "For connected graphs of order n, which graphs minimize or maximize the variance of the number of independent uniform vertex draws with replacement until landmarks distinguish vertices, edges, or both by distances? Edge distance is minimum endpoint distance.",
+      "why": "Condition on the first number of distinct vertices that suffices in a random discovery order. The waiting times between discoveries are independent of that order. This separates the conditional variance from the variance of the conditional mean.",
+      "slug": "",
+      "test": "Among all 657 unicyclic graphs on ten vertices, the mixed variance ranges from 1255/432 to 7981633/63504. These are exact subset calculations for this class only.",
+      "group": "Graphs",
+      "status": "Open"
+    },
+    {
+      "id": "2612.37965",
+      "version": 1,
+      "page": 15,
+      "section": "Conjecture 2",
+      "question": "Can every bridgeless cubic graph of girth at least four with no proper three-edge-coloring have its edges colored with two colors so that adjacent vertices within each color class have different degrees there?",
+      "why": "In a cubic graph the two color-degrees sum to three. It suffices to find a spanning subgraph whose degrees differ at the ends of every original edge. Try gluing feasible degree patterns across small edge cuts.",
+      "slug": "",
+      "test": "On a cubic graph, changing from red to blue replaces each degree r by 3−r. Equal red degrees across even one edge preclude a valid coloring, regardless of its color.",
+      "group": "Graphs",
+      "status": "Open"
+    },
+    {
+      "id": "2612.39908",
+      "version": 1,
+      "page": 24,
+      "section": "Section 6, final paragraph",
+      "question": "Extend the explicit join formulas to k ≥ 2. In the join of two nonempty graphs, what is the minimum number of distinct sensors such that after any at most k failures the survivors observe every vertex? Initially observe survivors and their neighbors, then repeatedly let an observed vertex observe its unique unobserved neighbor.",
+      "why": "Any surviving sensor on each side immediately covers the join. Separate the single-side fort constraints by the number of opposite sensors and treat pairs of isolated vertices independently of the nonisolated core.",
+      "slug": "power-domination-joins",
+      "test": "Joining two independent triples gives K₃,₃. At k = 2, two sensors on each side suffice. Any three sensors could leave one survivor, and a singleton cannot force its two unobserved peers.",
+      "group": "Graphs",
+      "status": "Answer"
+    },
+    {
+      "id": "2612.39302",
+      "version": 1,
+      "page": 12,
+      "section": "Question 8.4",
+      "question": "Which graphs yield exactly ∏_B ⌈T_B(1,0)/2⌉ distinct polynomials ∑_σ x^(cycles) y^(fixed points) t^(excedances) as the vertex order varies? B runs over blocks, T_B is the Tutte polynomial, σ fixes or moves each vertex to a neighbor, and an excedance moves upward in the order.",
+      "why": "When equal-length cycles share one vertex, only one can be used at once. Count matchings after deleting each cycle to test whether its contribution can be distinguished from sums of other contributions.",
+      "slug": "hub-cycle-excedances",
+      "test": "Two squares sharing just one vertex give four order classes but only three polynomials. Swapping the squares exchanges their imbalance choices without changing the polynomial.",
+      "group": "Graphs",
+      "status": "Partial"
+    },
+    {
+      "id": "2612.39302",
+      "version": 1,
+      "page": 12,
+      "section": "Question 8.5",
+      "question": "Which vertex orders minimize and maximize the variance of the number of upward moves of a random permutation sending each vertex to itself or a neighbor, with probability proportional to x₀^(number of cycles) y₀^(number of fixed points) for fixed positive x₀,y₀? Can its minimum sharpen the lower bound on the chromatic number?",
+      "why": "Theorem 5.1 separates the variance into positive multiples of squared cycle imbalances plus a constant. On cacti, cycle orientations can be chosen independently. In graphs with overlapping cycles, first identify which local optima are simultaneously realizable.",
+      "slug": "excedance-cycle-extrema",
+      "test": "The color-word bound certifies five colors for K₅, where the paper’s bound cannot exclude three. The linked proof also classifies both extremal orders on cacti.",
+      "group": "Graphs",
+      "status": "Partial"
+    },
+    {
+      "id": "2612.33352",
+      "version": 1,
+      "page": 16,
+      "section": "Problem 2",
+      "question": "For connected graphs of order n and maximum degree d with Roman domination number above two, maximize the difference between the largest and smallest sizes of inclusion-minimal sets of missing edges whose addition lowers that number. Classify extremizers for 2 ≤ d ≤ n−3. Roman domination minimizes the sum of labels 0, 1, 2 with each zero adjacent to a two.",
+      "why": "The d = 2 case reduces to paths and cycles. Use the paper's star-forest structure to enumerate candidate purchases by their centers and reject candidates if removing any one purchase still improves the labeling.",
+      "slug": "",
+      "test": "For C₅, Γ = 4 and every single chord lowers it to three, since one endpoint then has degree three. Thus every minimal purchase has size one and the spread is zero.",
+      "group": "Graphs",
+      "status": "Open"
+    },
+    {
+      "id": "2612.33352",
+      "version": 1,
+      "page": 16,
+      "section": "Problem 4",
+      "question": "For a connected d-regular graph, bound s(d+1) minus the maximum size of the union of s closed neighborhoods sharply via adjacency eigenvalues, improving degree bounds on Roman reinforcement. Determine the equality cases for strongly regular graphs.",
+      "why": "The vector (A+I)1_S counts coverage multiplicities. Use its squared norm to bound the excess beyond the support size, then compare with the exact pairwise intersections for strongly regular graphs.",
+      "slug": "",
+      "test": "In C₅, adjacent vertices cover four vertices and nonadjacent vertices cover five, so η₂ = 1. The adjacency spectrum has extrema 2 and −(1+√5)/2.",
+      "group": "Graphs",
+      "status": "Open"
+    },
+    {
+      "id": "2612.33352",
+      "version": 1,
+      "page": 17,
+      "section": "Problem 5",
+      "question": "Roman domination minimizes the sum Γ of labels 0, 1, 2 with every zero adjacent to a two. Let C_q be the cheapest cost of adding missing edges to lower Γ by at least q, with C₀ = 0 and q ≤ Γ−2. When are the successive increments nondecreasing at unrestricted unit costs? Which permissions and prices preserve this on the finite range?",
+      "why": "Each new edge saves at most one unit of weight, while the last two target weights allow only a single vertex labeled two. Compare the last marginal cost with the average to force equality throughout.",
+      "slug": "roman-cost-increments",
+      "test": "Two disjoint triangles have Γ = 4 and costs 0, 2, 3. This failure is explained by the unit-price criterion Γ = n+1−Δ for graphs with an edge.",
+      "group": "Graphs",
+      "status": "Partial"
+    },
+    {
+      "id": "2612.40746",
+      "version": 1,
+      "page": 1,
+      "section": "Conjecture 1.1",
+      "question": "For every positive integer s, can the edges of every 3-edge-connected graph be partitioned into connected pieces of s edges, allowing a final connected piece with between one and s edges?",
+      "why": "The source gives obstructions at edge connectivity two. Replace its two-terminal cuts by three-edge cuts and track which partially completed connected pieces can pass across them, starting with cubic graphs and s = 5.",
+      "slug": "",
+      "test": "For K₄ and s = 5, deleting any one edge leaves a connected five-edge piece, with the deleted edge as the final part.",
+      "group": "Graphs",
+      "status": "Open"
+    },
+    {
+      "id": "2612.41223",
+      "version": 1,
+      "page": 12,
+      "section": "Question 4.2",
+      "question": "Suppose a graph on n ≥ 2 vertices satisfies deg(x)+deg(y) ≥ n+1 for every distinct nonadjacent pair. For each nonempty even-cardinality vertex set S, is there a spanning tree with degree one or three on S and degree two elsewhere?",
+      "why": "The paper isolates the use of an adjacent pair in Lemma 3.2 and handles independent S. Search first among graphs whose low-degree adjacent vertices form a clique, and vary how many of them lie in S.",
+      "slug": "",
+      "test": "Every graph through seven vertices passes all prescribed sets. The complement has edge degree sums at most four, so its components are paths, cycles or claws. Prüfer enumeration checks 2,352 graph and marked-set pairs up to relabeling the graph.",
+      "group": "Graphs",
+      "status": "Open"
+    },
+    {
+      "id": "2612.33132",
+      "version": 1,
+      "page": 21,
+      "section": "Problem 7.4",
+      "question": "Which connected graphs have maximum guaranteed separation exactly one for two walkers jointly visiting every vertex, under either the rule that exactly one moves along an edge each turn or the rule that both must move?",
+      "why": "At separation two the walkers must occupy a nonadjacent pair. Decompose the graph of such states by move type and look for barriers caused by common neighbors.",
+      "test": "On K₃ both rules attain one. On C₄ only the single-mover rule has optimum one. Under simultaneous moves, opposite walkers retain separation two.",
+      "slug": "",
+      "group": "Graphs",
+      "status": "Open"
+    },
+    {
+      "id": "2612.41321",
+      "version": 1,
+      "page": 13,
+      "section": "Problem 4.2",
+      "question": "For k, ℓ ≥ 2 and n > k+2, bound sharply the smallest size of D inducing no isolated vertices and leaving no k-clique outside its closed neighborhood, for ℓ-vertex-connected and ℓ-edge-connected graphs of order n.",
+      "why": "The k ≥ 3 equality family in the paper has cut edges. Analyze how many extra edges must be added between its constituents to force higher connectivity and how many choices of D then become cheaper.",
+      "test": "For k = 2, C₇ is 2-connected and needs four. Three selected vertices without isolates would have to be consecutive and leave an edge uncovered. Four consecutive vertices suffice.",
+      "slug": "",
+      "group": "Graphs",
+      "status": "Open"
+    },
+    {
+      "id": "2612.35800",
+      "version": 1,
+      "page": 21,
+      "section": "Section 6, first closing question",
+      "question": "Let τ(G) be the least k ≥ χ(G) such that for every q ≥ k, no assignment of q allowed colors per vertex gives fewer proper colorings than the common q-color palette. For which integers t ≥ 4 does τ(K₂,ₜ) differ from ⌈1 + (1−2^(−4/t))^(−1/2)⌉?",
+      "why": "Theorem 1.1 leaves only three integers per threshold crossing. Group possible lists on the large side by their intersections with the two other lists and minimize the resulting count.",
+      "test": "The crossing for q = 3 is 4 log 2 / log(4/3) ≈ 9.638. The integers in its exceptional window are 10, 11 and 12. The theorem alone does not certify a rounding failure there.",
+      "slug": "",
+      "group": "Graphs",
+      "status": "Open"
+    },
+    {
+      "id": "2612.35800",
+      "version": 1,
+      "page": 21,
+      "section": "Section 6, second closing question",
+      "question": "Let τ(G) be the first k ≥ χ(G) such that for all q ≥ k, the fewest proper colorings over all q-element lists equals the ordinary q-coloring count. If M(m) maximizes τ(G) over graphs with at most m edges, does M(m) log(m)/m converge, and to what?",
+      "why": "The paper bounds the leading constant between 2/9 and 4. Examine whether the list assignments on complete bipartite graphs can give larger constants with more than three vertices on the smaller side.",
+      "test": "Fixing that side at two cannot attain a positive limiting constant. The paper gives order √t for τ(K₂,ₜ) with m = 2t, so its normalized contribution tends to zero.",
+      "slug": "",
+      "group": "Graphs",
+      "status": "Open"
+    },
+    {
+      "id": "2612.40931",
+      "version": 1,
+      "page": 17,
+      "section": "Section 7, first direction",
+      "question": "Can the pendant-edge transform for the size-generating polynomial of sets meeting each hyperedge at most once handle unequal numbers and sizes of pendant hyperedges attached at different old vertices, with all new vertices private to their pendant edge?",
+      "why": "Keep an individual variable for each original vertex. The permitted choices of new vertices depend only on whether its attachment vertex was selected.",
+      "test": "Attaching one leaf to a three-vertex path gives 1 + 4x + 3x² + x³ at its center but 1 + 4x + 3x² at an endpoint. Keeping a variable per old vertex recovers the required distinction.",
+      "slug": "nonuniform-pendant-transform",
+      "group": "Graphs",
+      "status": "Answer"
+    },
+    {
+      "id": "2612.40931",
+      "version": 1,
+      "page": 17,
+      "section": "Section 7, third direction",
+      "question": "Which conditions preserve log-concavity or unimodality of the counts of vertex subsets meeting each hyperedge at most once, when every old vertex gains b ≥ 3 pendant hyperedges each with a ≥ 1 private new vertices?",
+      "why": "For real-rooted input, factor the output into a binomial power and terms of the form (1+ax)^b + λx. Test coefficient inequalities at the one index where the added linear term can hurt.",
+      "test": "At a = 1 and b = 3 a single such factor has coefficients 1, 3+λ, 3, 1. It is log-concave exactly for 0 ≤ λ ≤ 6 among nonnegative λ. Other factors can compensate above that range.",
+      "slug": "pendant-log-concavity",
+      "group": "Graphs",
+      "status": "Partial"
+    },
+    {
+      "id": "2612.39501",
+      "version": 1,
+      "page": 1,
+      "section": "Conjecture 1.1 (Sheehan)",
+      "question": "Can a finite simple 4-regular graph have exactly one Hamilton cycle?",
+      "why": "Fix one Hamilton cycle and enumerate the complementary spanning 2-factor up to rotations and reflections. Two-edge exchanges can eliminate many candidates before a full cycle count.",
+      "test": "On five vertices the only candidate K₅ has 4!/2 = 12 Hamilton cycles. The paper’s high-connectivity constructions do not require regularity.",
+      "slug": "",
+      "group": "Graphs",
+      "status": "Open"
+    },
+    {
+      "id": "2612.39064",
+      "version": 1,
+      "page": 20,
+      "section": "Problem 1",
+      "question": "When G and its complement are connected on n vertices, what are the sharp lower bounds for the maximum and for the sum of their second-smallest normalized Laplacian eigenvalues?",
+      "why": "The paper obtains leading constants. Optimize the integer sizes of the parts in its constructions and compare exact eigenvalues of the resulting small quotient matrices.",
+      "test": "The path P₄ is self-complementary and has normalized Laplacian eigenvalues 0, 1/2, 3/2 and 2. Both connected graphs on four vertices in such a pair must be trees, forcing P₄.",
+      "slug": "",
+      "group": "Graphs",
+      "status": "Open"
+    },
+    {
+      "id": "2612.40963",
+      "version": 1,
+      "page": 13,
+      "section": "Question 6.1",
+      "question": "For a fixed subgraph F of a hypercube with minimum degree one, activate cube edges independently with probability p and repeatedly activate the missing edge of any almost complete copy of F. As the dimension n grows, at what p does full activation have probability 1/2?",
+      "why": "For a path on four vertices, two nearby edges can trigger spreading. Count such pairs in the cube and estimate their appearance using the limited overlap of nearby pairs.",
+      "test": "For the four-vertex path, percolation is equivalent to two active edges meeting or having adjacent endpoints. Direct closure gives 60 percolating pairs out of 66 in dimension three. The linked result includes the limiting threshold for this path.",
+      "slug": "cube-p4-bootstrap",
+      "group": "Graphs",
+      "status": "Partial"
+    },
+    {
+      "id": "2612.40225",
+      "version": 1,
+      "page": 15,
+      "section": "Section 6, unnumbered conjecture",
+      "question": "Does every simple Hamiltonian graph of order n and minimum degree δ admit a strong orientation with directed diameter at most ⌊3n/(δ+1)⌋?",
+      "why": "Orient a Hamilton cycle consistently to get a first bound, then search chord orientations that shorten every long directed interval. Dense graphs need many simultaneous shortcuts.",
+      "test": "For δ = 2 the directed Hamilton cycle gives diameter at most n−1, below the proposed bound n. The paper also establishes the desired bound for bridgeless cubic graphs.",
+      "slug": "",
+      "group": "Graphs",
+      "status": "Open"
+    },
+    {
+      "id": "2612.40025",
+      "version": 1,
+      "page": 4,
+      "section": "Conjecture 2.2",
+      "question": "Let r(G;k) be the k-color Ramsey number of a fixed connected graph G with an edge. Let r_M allow every edge of a prescribed maximum matching of the host clique to count as any color. Apart from paths on two, three or four vertices, is r_M(G;k) = r(G;k)^(1+o(1)) as k grows?",
+      "why": "To build lower bounds, start from ordinary colorings and track which almost monochromatic copies could be completed by a matching. The obstruction depends on where the missing edges meet.",
+      "test": "For a star with h ≥ 3 leaves and a host of even order N, each center has one wild edge and N−2 ordinary edges. Avoidance needs N−2 ≤ k(h−2), by counting each color at that center.",
+      "slug": "",
+      "group": "Graphs",
+      "status": "Open"
+    },
+    {
+      "id": "2612.38967",
+      "version": 1,
+      "page": 8,
+      "section": "Problem 3.1",
+      "question": "For graphs of maximum degree at most k ≥ 3, determine the least number of indexed independent sets of size n forcing m distinct pairwise nonadjacent representatives from different indices, for 1 ≤ m ≤ n.",
+      "why": "For m = 4 and n = 2k the paper gives a four-set obstruction. Try augmenting a maximal rainbow triple when a fifth set is available, distinguishing representatives by how many private neighbors they block.",
+      "test": "If n > k(m−1), any m sets suffice greedily. A chosen representative excludes at most k vertices of any later independent set, counting itself only when no neighbor there is possible.",
+      "slug": "",
+      "group": "Graphs",
+      "status": "Open"
+    },
+    {
+      "id": "2612.37954",
+      "version": 1,
+      "page": 21,
+      "section": "Problem 6.1",
+      "question": "For r ≥ 4, d ≥ 3 and n ≥ d+1, what is the maximum number of spanning trees of a graph of order n and diameter d containing no r-clique, and which graphs attain it?",
+      "why": "Fix a diametral path, partition into distance layers and use the matrix-tree theorem on saturated candidates. Edges between layers two or more apart cannot occur.",
+      "test": "At n = d+1 the path already uses every vertex and every extra edge shortens it. Thus the unique candidate has one spanning tree, for all allowed r.",
+      "slug": "",
+      "group": "Graphs",
+      "status": "Open"
+    },
+    {
+      "id": "2612.37687",
+      "version": 1,
+      "page": 2,
+      "section": "Conjecture 1",
+      "question": "On the graph of t-subsets of an m-set with adjacency given by disjointness, m ≥ 2t+1, do as many pebbles as vertices always suffice to reach any specified vertex from any distribution? A move replaces two pebbles at one vertex by one at a neighbor.",
+      "why": "Exploit permutations fixing the target to group vertices by their intersection size with it. Test weighted certificates on the resulting distance layers and refine only the layers where the bound loses pebbles.",
+      "test": "At t = 1 the graph is complete. If the target is empty, placing m pebbles elsewhere forces a pair on some other vertex. One move reaches the target.",
+      "slug": "",
+      "group": "Graphs",
+      "status": "Open"
+    },
+    {
+      "id": "2612.41025",
+      "version": 1,
+      "page": 3,
+      "section": "Conjecture 4",
+      "question": "For each planar H, do a function f and a constant c exist such that every graph either contains k models of H as a minor pairwise farther than d apart, or becomes H-minor-free after deleting radius-cd balls around at most f(k) vertices?",
+      "why": "The paper handles forests. For a cyclic target, investigate whether a maximal collection of distant models can be replaced by boundedly many neighborhoods even when individual models have unbounded diameter.",
+      "test": "For H a single vertex, take a maximal set of vertices pairwise farther than d apart. If it has fewer than k members, their radius-d balls cover the graph.",
+      "slug": "",
+      "group": "Graphs",
+      "status": "Open"
+    }
+  ]
+}
