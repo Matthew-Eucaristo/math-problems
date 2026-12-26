@@ -22,7 +22,17 @@ problems/
 
 ### 26 December 2026
 
-[Open the offline reader](docs/research.html) and choose **Latest results**. The 98 notes cover 215 questions, with 89 proposed answers, 39 partial results and 87 still open here. The 342 additional series entries share an evaluation theorem.
+[Open the offline reader](docs/research.html) and select **Latest results**. The 101 notes cover 215 questions, with 91 proposed answers, 40 partial results and 84 open here. The additional 342 series entries share one theorem.
+
+- [Color an arc](docs/research.html#baxter-face-bijection) to see a free direction become a unit arc. The proposed recursive bijection works in both directions.
+- [Compare the height curves](docs/research.html#hofstadter-gaussian-rate) for three edited Hofstadter maps. The proposed uniform error is O(log²(k+2)/k) after k half-steps.
+- [Place landmarks](docs/research.html#mixed-cycle-obstructions) on three parallel paths. The strict inequality for random mixed resolution covers several classes. The full conjecture remains open here.
+
+See [the research audit](docs/research-audit.md) for the source papers, test commands and precise scope of the Lean lemmas.
+
+### Earlier on 26 December
+
+[Open the offline reader](docs/research.html) for the preceding round. Its 98 notes cover 215 questions, with 89 proposed answers, 39 partial results and 87 still open here. The 342 additional series entries share an evaluation theorem.
 
 [Reflect a cycle](docs/research.html#cycle-reflection) to see a pair of patterns with identical avoidance counts. [Split a binary word](docs/research.html#shortest-palindrome-witness) to see how a suffix can need more palindromes than every prefix. The proposed shortest length is 9n−12 for n ≥ 6.
 
@@ -30,7 +40,7 @@ The other proposed answers give a [Möbius formula for cycle intervals](problems
 
 ### Earlier updates on 26 December
 
-[Save the offline reader](docs/research.html) and open it in a browser. Its 93 notes cover work on 215 questions, with 85 proposed answers, 38 partial results and 92 questions still open here. Another 342 entries evaluate series using one shared theorem. Select **Latest results** for this round's five updates.
+[Save the offline reader](docs/research.html) and open it in a browser. Its 93 notes cover work on 215 questions, with 85 proposed answers, 38 partial results and 92 questions still open here. Another 342 entries evaluate series using one shared theorem. This earlier round covered five questions.
 
 [Cop numbers](problems/cop-spectrum/) gives a construction for every admissible pair of ordinary and attacking cop numbers. In the [odd clique product diagram](docs/research.html#odd-clique-products), select any cell to see which color is absent there and where that absence can recur. The [construction](problems/odd-clique-products/) attains the regular lower bound. These two answers are proposals for review.
 

@@ -1508,8 +1508,7 @@
       "test": "Yes. The patterns (1)(23465) and (1)(23654) are equivalent for every host size. A general bijection resolves all four ties in the finite classification, giving 226 classes of size six.",
       "group": "Words & orders",
       "status": "Answer",
-      "number": 53,
-      "recent": true
+      "number": 53
     },
     {
       "id": "2612.29990",
@@ -1535,8 +1534,7 @@
       "test": "A finite formula handles all intervals. Alternating cycles on m and m+2 labels have Möbius value m for every m ≥ 4. Increasing the gap to three gives a graph with 2m independent cycles and value −2m.",
       "group": "Words & orders",
       "status": "Answer",
-      "number": 55,
-      "recent": true
+      "number": 55
     },
     {
       "id": "2612.34732",
@@ -1549,8 +1547,7 @@
       "test": "The proposed minimum is 9n−12 for n ≥ 6, five letters shorter than the construction in the paper. The first five minima, starting at n = 1, are 1, 7, 14, 24 and 32.",
       "group": "Words & orders",
       "status": "Answer",
-      "number": 56,
-      "recent": true
+      "number": 56
     },
     {
       "id": "2612.31679",
@@ -1680,8 +1677,7 @@
       "slug": "hook-log-concavity",
       "group": "Words & orders",
       "status": "Partial",
-      "number": 66,
-      "recent": true
+      "number": 66
     },
     {
       "id": "2612.38078",
@@ -1694,8 +1690,7 @@
       "slug": "ternary-boards",
       "group": "Words & orders",
       "status": "Answer",
-      "number": 67,
-      "recent": true
+      "number": 67
     },
     {
       "id": "2612.40591",
@@ -1755,12 +1750,13 @@
       "page": 29,
       "section": "Conjecture 8.1",
       "question": "Among connected graphs on n ≥ 4 vertices, is the cycle the unique minimizer of the expected number of independent uniform vertex draws with replacement needed to distinguish every vertex and edge from every other by distances to the draws? Distance to an edge is the smaller endpoint distance.",
-      "why": "The paper checked orders through nine. For order ten and beyond, first use compulsory landmarks to discard expensive graphs, then count unresolved subsets exactly by size rather than simulating stopping times.",
-      "slug": "",
-      "test": "The cycle C₁₀ has mixed mean 161/36. It uniquely minimizes among the 657 unicyclic graphs of order ten and beats every connected cubic graph of that order and every graph obtained from C₁₀ by adding one to three chords.",
+      "why": "At a cut vertex, both components need two hits if there are no leaves. At parallel paths compare the vertex and incident edge codes, using both ends when two shortest arms tie.",
+      "slug": "mixed-cycle-obstructions",
+      "test": "The cycle strictly beats every noncycle with at most two independent cycles, every graph with a cut vertex and every union of three or more internally disjoint paths between two poles. General graphs remain open.",
       "group": "Graphs",
-      "status": "Open",
-      "number": 72
+      "status": "Partial",
+      "number": 72,
+      "recent": true
     },
     {
       "id": "2612.35538",
@@ -3272,13 +3268,14 @@
       "page": 40,
       "section": "§10, Gaussian convergence rate",
       "question": "Can the Gaussian profile convergence for the modified single-edit family be given an explicit exponent?",
-      "why": "The buffered comparison has to control both the interior estimate and the affine tails as the barrier parameters shrink.",
-      "test": "The worked three-arch example changes the limiting widths from 1:1:1 to 7:6:4. A rate test must recenter at the latter widths, since the earlier first breakpoint differs from the new one by 4/51.",
-      "slug": "",
-      "status": "Open",
+      "why": "Start a sine comparison when the grid first resolves the distance to the nearer tip. Use the same widened Gaussian with two different vertical shifts.",
+      "test": "The uniform profile error is O(log²(k+2)/k) for each fixed seed, with k measured in half-steps. This gives exponent 3/4, including the signed joins and both parities.",
+      "slug": "hofstadter-gaussian-rate",
+      "status": "Answer",
       "group": "Words & orders",
       "round": 3,
-      "number": 184
+      "number": 184,
+      "recent": true
     },
     {
       "id": "2612.24754",
@@ -3524,13 +3521,14 @@
       "page": 25,
       "section": "§6.4, faces of the Baxter complex",
       "question": "Is there a direct bijection from nonempty faces of the Baxter-tableau cubical complex Xₙ to two-colored noncrossing partitions on n+1 vertices?",
-      "why": "A free cube direction can be contracted, just as the marked zero step in a quarter-plane walk can be removed.",
-      "test": "For n = 1 the middle entries of the two Baxter tableaux are 2 and 5, so the complex is one edge with two vertices. Its three faces match two colors of a single arc plus the partition with no arc.",
-      "slug": "",
-      "status": "Open",
+      "why": "Encode the gaps by cutting a ballot word into slots. Two symmetries reduce the conversion to smaller words. Finite cancellation keeps all cube coordinates in place.",
+      "test": "A recursive bijection preserves each free position. Fixing a free direction i adds the red or blue arc from i to i+1 while leaving all other arcs unchanged.",
+      "slug": "baxter-face-bijection",
+      "status": "Answer",
       "group": "Words & orders",
       "round": 3,
-      "number": 202
+      "number": 202,
+      "recent": true
     },
     {
       "id": "2612.31246",

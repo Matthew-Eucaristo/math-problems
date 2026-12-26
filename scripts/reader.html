@@ -91,13 +91,23 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 #flipTiles div span:last-child{color:white;background:var(--green)}
 #flipTiles div:first-child span,#flipTiles .same span:last-child{background:#d2dedb;color:var(--ink)}
 #flipTiles small{font-size:16px;color:var(--muted)}
+.paperPlot{width:100%;max-width:560px;display:block;margin:14px auto 0}
+.paperPlot text{font:14px var(--mono);fill:var(--ink)}
+#archMode,#arcChoices select{width:auto;margin-left:7px}
+#archMode{margin-right:8px}
+#arcChoices{margin:12px 0}
+#arcGaps{font:15px var(--mono);background:white;border-radius:8px;padding:10px}
+#thetaBoard{position:relative;aspect-ratio:7/4;max-width:520px;margin:22px auto}
+#thetaBoard svg{width:100%;display:block}
+#thetaBoard button{position:absolute;transform:translate(-50%,-50%);width:clamp(23px,7.5vw,40px);aspect-ratio:1;border-radius:50%;padding:0;font:600 clamp(12px,3.6vw,16px) var(--mono)}
+#thetaBoard button[aria-pressed=true]{background:var(--green);border-color:var(--green)}
 </style>
 <nav><a href="#index">● &nbsp;Proof Index</a><span>Matthew Eucaristo &nbsp;/&nbsp; 26 Dec 2026</span><a href="#archive">Earlier notes ↓</a></nav>
 <main><div id="index">
 <header><div><div class="label">RESEARCH NOTES &nbsp; / &nbsp; DECEMBER 2026</div>
 <h1>@@N@@ entries<span style="color:var(--orange)">.</span></h1>
 <p>@@Q@@ questions from @@P@@ recent papers, @@EXT@@ more from earlier work, OEIS and Left to Solve, and @@I@@ empirical series identities evaluated with one shared proof. Browse @@M@@ notes, including earlier work.</p>
-<p>Read every note and save its code offline. <a href="#shortest-palindrome-witness">Split a binary word</a> or <a href="#cycle-reflection">reflect a cycle</a>. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
+<p>Read every note and save its code offline. <a href="#hofstadter-gaussian-rate">Compare Gaussian profiles</a> or <a href="#baxter-face-bijection">color an arc</a>. <a href="#mixed-cycle-obstructions">Test three paths</a>. <a href="#shortest-palindrome-witness">Split a binary word</a> or <a href="#cycle-reflection">reflect a cycle</a>. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
 <figure><div class="label">FIG. 01 &nbsp; / &nbsp; GEOMETRY</div><h3>How many points keep six parts frozen?</h3>
 <p>Each part is a group of points. In a frozen partition every transfer would make two convex hulls intersect. Compare the sizes of two constructions.</p>
 <label for="dimension">Dimension <output id="dim">5</output></label>
@@ -145,6 +155,176 @@ all('button[data-name]').forEach(b=>b.onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b.nextElementSibling.textContent],{type:'text/plain;charset=utf-8'}));
  a.download=b.dataset.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 });
+// Compare a single four-object test with all mixed codes on the same graph.
+if ($('mixed-cycle-obstructions')) {
+ const box=document.createElement('figure');
+ box.className='wordDemo';
+ box.innerHTML=`<div class="label">THREE PATHS &nbsp; / &nbsp; LENGTHS 4, 4, 6</div>
+ <h3>Can the landmarks tell every object apart?</h3>
+ <p>Choose vertices as landmarks. The local test compares vertex 1 and the three edges touching it. The full test compares all 13 vertices and 14 edges.</p>
+ <div id="thetaBoard"><svg viewBox="0 0 420 240" aria-hidden="true"></svg></div>
+ <div class="actions"><button id="thetaLocal">Pass only at 1</button><button id="thetaFull">Resolve all</button><button id="thetaClear">Clear</button></div>
+ <output id="thetaResult" aria-live="polite"></output>
+ <p>Green vertices are selected. A distance to an edge uses its nearer endpoint. Repeat draws have no effect on the codes.</p>`;
+ $('mixed-cycle-obstructions').querySelector('aside').after(box);
+ const points=[[24,120],[396,120],[94,29],[210,29],[326,29],[94,120],[210,120],[326,120],[68,176],[130,213],[210,213],[290,213],[352,176]];
+ const edges=[];
+ for(const path of [[1,3,4,5,2],[1,6,7,8,2],[1,9,10,11,12,13,2]]){
+   for(let j=1;j<path.length;j++)edges.push([path[j-1],path[j]]);
+ }
+ const board=$('thetaBoard'), picks=new Set();
+ board.querySelector('svg').innerHTML=edges.map(([a,b])=>
+  '<path stroke="#708c83" stroke-width="3" d="M'+points[a-1].join(' ')+'L'+points[b-1].join(' ')+'"/>').join('');
+ const objects=points.map((_,i)=>[i+1]).concat(edges);
+ const obs=points.map((_,i)=>{
+   const d=Array(14).fill(Infinity),queue=[i+1];
+   d[i+1]=0;
+   for(const a of queue)for(const edge of edges){
+     if(!edge.includes(a))continue;
+     const b=edge[0]+edge[1]-a;
+     if(!Number.isFinite(d[b])){d[b]=d[a]+1;queue.push(b)}
+   }
+   return objects.map(e=>Math.min(...e.map(x=>d[x])));
+ });
+ const nodes=points.map(([x,y],i)=>{
+   const btn=document.createElement('button');
+   btn.textContent=i+1;
+   btn.setAttribute('aria-label','Landmark '+(i+1));
+   btn.style.left=x/4.2+'%';
+   btn.style.top=y/2.4+'%';
+   btn.onclick=()=>{if(picks.has(i))picks.delete(i);else picks.add(i);updateTheta()};
+   board.append(btn);
+   return btn;
+ });
+ function updateTheta(){
+   nodes.forEach((btn,i)=>btn.setAttribute('aria-pressed',picks.has(i)));
+   const labels=Array.from(picks).sort((a,b)=>a-b);
+   const codes=objects.map((_,j)=>labels.map(i=>obs[i][j]).join(','));
+   const local=new Set(codes.filter((_,j)=>objects[j].includes(1))).size;
+   const total=new Set(codes).size;
+   const first=codes.findIndex((v,i)=>codes.indexOf(v)!==i);
+   const label=j=>(objects[j].length===1?'Vertex ':'Edge ')+objects[j].join('–');
+   const msg=first<0?'All codes are distinct.':label(codes.indexOf(codes[first]))+' and '+label(first).toLowerCase()+' both give ('+codes[first]+').';
+   $('thetaResult').textContent='At 1 · '+local+'/4 Overall · '+total+'/27. '+msg;
+ }
+ function markTheta(labels){
+   picks.clear();
+   for(const v of labels)picks.add(v-1);
+   updateTheta();
+ }
+ $('thetaLocal').onclick=()=>markTheta([3,6,9]);
+ $('thetaFull').onclick=()=>markTheta([8,9,13]);
+ $('thetaClear').onclick=()=>markTheta([]);
+ $('thetaLocal').click();
+}
+
+// Compare one actual word with the normalized distribution at fixed abscissas.
+if ($('hofstadter-gaussian-rate')) {
+ const box=document.createElement('figure');
+ box.className='wordDemo';
+ box.innerHTML=`<div class="label">EDITED WORDS &nbsp; / &nbsp; SEED 01</div>
+ <h3>How close is the next arch?</h3>
+ <p>The green curve is the rescaled height. The dashed curve is the limiting Gaussian profile.</p>
+ <div class="actions"><label>Map<select id="archMode"><option>A</option><option>B</option><option selected>S</option></select></label>
+ <label for="archStep">Half-step <b id="archK"></b> / 16</label></div>
+ <input type="range" min="1" max="16" value="8" id="archStep">
+ <svg viewBox="0 0 428 212" class="paperPlot" role="img" aria-label="Scaled height and limiting Gaussian profile from x zero to one">
+ <path d="M34 56H418 M34 120H418" stroke="#c5d1cf"/><path d="M34 10V184H418" fill="none" stroke="#738e85"/>
+ <g><text x="0" y="61">0.4</text><text x="0" y="125">0.2</text><text x="29" y="205">0</text><text x="213" y="205">0.5</text><text x="411" y="205">1</text></g>
+ <path id="archData" stroke="var(--green)" stroke-width="2.3" fill="none"/>
+ <path id="archLimit" stroke="var(--red)" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+ </svg>
+ <output id="archResult" aria-live="polite"></output>
+ <p>Both curves use 257 equally spaced samples. The displayed error is their largest sampled difference. Individual steps can increase it.</p>`;
+ $('hofstadter-gaussian-rate').querySelector('aside').after(box);
+ // NormalDist().pdf(NormalDist().inv_cdf(i/256)) on the left half, with endpoint zero.
+ const half=[0,0.011598053438,0.021467087478,0.030597697786,0.039221640456,0.047453156819,0.055361363732,0.062992920486,0.070381591234,0.077553016653,0.084527373479,0.091320978987,0.097947318577,0.104417735496,0.110741911595,0.116928213062,0.122983945624,0.128915547181,0.134728736020,0.140428626788,0.146019822570,0.151506488972,0.156892414398,0.162181059643,0.167375599046,0.172478954968,0.177493826874,0.182422716062,0.187267946819,0.192031684629,0.196715951933,0.201322641851,0.205853530172,0.210310285882,0.214694480465,0.219007596118,0.223251033073,0.227426116109,0.231534100398,0.235576176731,0.239553476245,0.243467074670,0.247317996188,0.251107216927,0.254835668138,0.258504239100,0.262113779758,0.265665103157,0.269158987656,0.272596178976,0.275977392079,0.279303312902,0.282574599957,0.285791885811,0.288955778465,0.292066862619,0.295125700858,0.298132834754,0.301088785889,0.303994056809,0.306849131922,0.309654478325,0.312410546588,0.315117771487,0.317776572684,0.320387355376,0.322950510895,0.325466417279,0.327935439805,0.330357931492,0.332734233578,0.335064675966,0.337349577646,0.339589247096,0.341783982656,0.343934072888,0.346039796912,0.348101424728,0.350119217513,0.352093427914,0.354024300319,0.355912071112,0.357756968923,0.359559214855,0.361319022710,0.363036599197,0.364712144132,0.366345850627,0.367937905270,0.369488488299,0.370997773764,0.372465929679,0.373893118177,0.375279495644,0.376625212854,0.377930415099,0.379195242307,0.380419829160,0.381604305200,0.382748794935,0.383853417938,0.384918288942,0.385943517925,0.386929210199,0.387875466487,0.388782383004,0.389650051521,0.390478559441,0.391267989857,0.392018421617,0.392729929380,0.393402583667,0.394036450915,0.394631593521,0.395188069890,0.395705934471,0.396185237797,0.396626026523,0.397028343454,0.397392227576,0.397717714083,0.398004834400,0.398253616206,0.398464083452,0.398636256376,0.398770151518,0.398865781732,0.398923156193,0.398942280401], target=half.concat(half.slice(0,-1).reverse());
+ const trace=values=>values.map((v,i)=>(i?'L':'M')+(34+i*1.5)+' '+(184-320*v).toFixed(4)).join('');
+ $('archLimit').setAttribute('d',trace(target));
+ function advance(word,j,mode){
+   const insert=!(j%2)&&mode!=='A', trim=mode!=='B';
+   const tapes=j%2?[word,word]:[word+(insert?'01':'1'),word.slice(0,-1)];
+   let bit=j%2;
+   const pos=[0,0],out=[];
+   for(let t=0;t<tapes[0].length+tapes[1].length;t++){
+     bit=Number(tapes[bit][pos[bit]++]);
+     out.push(bit);
+   }
+   if(insert)out.push(1);
+   const next=out.join('');
+   return trim?(j%2?'01'+next:next.slice(2)):next;
+ }
+ function plotArch(){
+   const k=Number($('archStep').value);
+   let word='01';
+   for(let j=0;j<k;j++)word=advance(word,j,$('archMode').value);
+   const h=[0],n=word.length;
+   for(const bit of word)h.push(h[h.length-1]+(bit==='0'?1:-1));
+   const values=target.map((_,i)=>{
+     const t=i*n/256,j=Math.floor(t);
+     return (h[j]+(t-j)*((h[j+1]??0)-h[j]))*Math.sqrt(k)/n;
+   });
+   const error=Math.max(...values.map((v,i)=>Math.abs(v-target[i])));
+   $('archK').textContent=k;
+   $('archData').setAttribute('d',trace(values));
+   $('archResult').textContent=n+' letters · sample error '+error.toFixed(6);
+ }
+ $('archMode').onchange=$('archStep').oninput=plotArch;
+ plotArch();
+}
+
+// Fixed zero-free examples. Changing a cube coordinate only adds one unit arc.
+if ($('baxter-face-bijection')) {
+ const box=document.createElement('figure');
+ box.className='wordDemo';
+ box.innerHTML=`<div class="label">BAXTER FACES &nbsp; / &nbsp; ARC DIAGRAM</div>
+ <h3>Fix one direction of a face</h3>
+ <p>Each star can stay free or become a red TB or blue BT. The other arcs keep their endpoints.</p>
+ <label>Free positions<select id="arcExample"><option>One</option><option>Two</option><option>Three</option></select></label>
+ <div id="arcChoices" class="actions"></div>
+ <div id="arcGaps"></div>
+ <svg viewBox="0 0 396 173" class="paperPlot" id="arcPlot" role="img" aria-label="Two-colored partition with numbered vertices"></svg>
+ <output id="arcResult" aria-live="polite"></output>`;
+ $('baxter-face-bijection').querySelector('aside').after(box);
+ const examples=[['T','BTBT','*','B'],['T','*','BTBT','*','B'],['*','*','*']];
+ function drawArcs(){
+   const base=examples[$('arcExample').selectedIndex];
+   const gaps=base.map((s,i)=>s==='*'?$('arcPos'+i).value:s);
+   const stack={r:[],b:[]}, arcs=[];
+   // The exceptional slot ACCB maps to AB, with neighbors A,B mapped to AC,CB.
+   gaps.forEach((s,i)=>{
+     const [open,close]=({T:'b-',BTBT:'rb',B:'-r','*':'--',TB:'rr',BT:'bb'})[s];
+     if(open!=='-')stack[open].push(i+1);
+     if(close!=='-')arcs.push([stack[close].pop(),i+2,close]);
+   });
+   const x=i=>18+(i-1)*360/gaps.length, red='var(--red)',blue='#215492';
+   $('arcGaps').textContent='Gaps  '+gaps.join(' · ');
+   $('arcPlot').innerHTML=arcs.map(([a,b,c])=>{
+     const top=132-0.45*(x(b)-x(a));
+     return '<path d="M'+x(a)+' 132 C'+x(a)+' '+top+' '+x(b)+' '+top+' '+x(b)+' 132" stroke="'+(c==='r'?red:blue)+'" fill="none" stroke-width="3"/>';
+   }).join('')+Array.from({length:gaps.length+1},(_,i)=>
+     '<circle cx="'+x(i+1)+'" cy="132" r="5" fill="var(--ink)"/><text text-anchor="middle" x="'+x(i+1)+'" y="157">'+(i+1)+'</text>').join('');
+   $('arcResult').textContent='Dimension '+gaps.filter(s=>s==='*').length+' · '+
+     (arcs.map(([a,b,c])=>(c==='r'?'red ':'blue ')+a+'–'+b).join(', ')||'no arcs');
+ }
+ function setupArcs(){
+   const choices=$('arcChoices');
+   choices.replaceChildren();
+   examples[$('arcExample').selectedIndex].forEach((s,i)=>{
+     if(s!=='*')return;
+     const label=document.createElement('label'),pick=document.createElement('select');
+     pick.id='arcPos'+i;
+     for(const [v,title] of [['*','Free'],['TB','Red'],['BT','Blue']])pick.add(new Option(title,v));
+     label.append('Gap '+(i+1),pick);
+     choices.append(label);
+     pick.onchange=drawArcs;
+   });
+   drawArcs();
+ }
+ $('arcExample').onchange=setupArcs;
+ setupArcs();
+}
+
 // Reflect only the eligible labels, preserving their positions in a cyclic word.
 if ($('cycle-reflection')) {
  const box=document.createElement('figure');

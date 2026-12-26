@@ -1,5 +1,92 @@
 [
   {
+    "id": "2612.35538",
+    "title": "Probabilistic metric dimension of graphs",
+    "authors": [
+      "Jesse Geneson",
+      "Haojun Lu",
+      "Kyle Worley"
+    ],
+    "date": "2026-12-20",
+    "paperVersion": 1,
+    "slug": "mixed-cycle-obstructions",
+    "name": "Why two independent cycles cannot beat a single cycle",
+    "revision": "c9e5bf114b4c367688b6450eb31ed66fe92d0dc6",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Among connected graphs on n ≥ 4 vertices, is the cycle the unique minimizer of the expected number of independent uniform vertex draws with replacement needed to distinguish every vertex and edge from every other by distances to the draws? Distance to an edge is the smaller endpoint distance.",
+    "section": "Conjecture 8.1",
+    "answer": "The cycle strictly beats every noncycle with at most two independent cycles, every graph with a cut vertex and every union of three or more internally disjoint paths between two poles. General graphs remain open.",
+    "kind": "Partial",
+    "check": "Written proof for these classes with an exact finite step. Python checks 80,086 local profiles by inclusion and exclusion, rechecks small profiles and the minima by a separate recursion, and computes 60 full graph examples.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.35538"
+    ]
+  },
+  {
+    "id": "2612.13315",
+    "title": "2-Colored Noncrossing Set Partitions and 1234-Avoiding Permutations",
+    "authors": [
+      "Seongjune Han",
+      "Anna Pun",
+      "Catherine Yan",
+      "Chenchen Zhao"
+    ],
+    "date": "2026-12-08",
+    "paperVersion": 1,
+    "slug": "baxter-face-bijection",
+    "name": "From Baxter cube faces to colored arcs",
+    "revision": "a80e9b4c570bc4891944379a7b16cf593a78e9df",
+    "files": [
+      "Cancellation.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "version": "4.37.1",
+    "question": "Is there a direct bijection from nonempty faces of the Baxter-tableau cubical complex Xₙ to two-colored noncrossing partitions on n+1 vertices?",
+    "section": "§6.4, faces of the Baxter complex",
+    "answer": "A recursive bijection preserves each free position. Fixing a free direction i adds the red or blue arc from i to i+1 while leaving all other arcs unchanged.",
+    "kind": "Proof",
+    "check": "Written bijection using Elizalde’s rectangular tableau involution. Lean verifies termination and inverse endpoints for the abstract cancellation procedure. Python compares with independent partition generation through n = 8.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.13315"
+    ]
+  },
+  {
+    "id": "2612.25513",
+    "title": "General Initial Words and Positive Perturbations of Hofstadter Recursions: Gaussian Profiles and Exact Tail Stability",
+    "authors": [
+      "Marco Mantovanelli"
+    ],
+    "date": "2026-12-03",
+    "paperVersion": 1,
+    "slug": "hofstadter-gaussian-rate",
+    "name": "A quantitative Gaussian limit for edited Hofstadter words",
+    "revision": "a80e9b4c570bc4891944379a7b16cf593a78e9df",
+    "files": [
+      "README.md",
+      "Tape.lean",
+      "verify.py"
+    ],
+    "version": "4.37.1",
+    "question": "Can the Gaussian profile convergence for the modified single-edit family be given an explicit exponent?",
+    "section": "Sections 7 and 10",
+    "answer": "The uniform profile error is O(log²(k+2)/k) for each fixed seed, with k measured in half-steps. This gives exponent 3/4, including the signed joins and both parities.",
+    "kind": "Proof",
+    "check": "Written comparison argument using the paper’s structural lemmas. Lean checks the head counts, shift bounds given the edit accounting and clock arithmetic. Python tests 1,117,672 grid identities. The asymptotic estimate is not formalized.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.25513"
+    ]
+  },
+  {
     "id": "2612.34732",
     "title": "A Sharp Bound on the Palindromic Length of Factors and Binary Extremal Words",
     "authors": [

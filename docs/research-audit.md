@@ -1,5 +1,24 @@
 # Proof Index research audit · 26 December 2026
 
+## Rates, colored arcs and random landmarks
+
+**557 entries in 101 notes.** Of 215 questions, 91 have proposed answers, 40 have partial results and 84 remain open here. Three existing questions changed status. The 342 additional series substitutions share a proof. The counts include 14 companion questions from other sources. An answer is an AI-assisted draft, with no claim of priority, peer review or acceptance.
+
+### Two proposed answers
+
+- **Q184.** [Mantovanelli, Section 10](https://arxiv.org/pdf/2612.25513v1#page=40) asks for an exponent in Gaussian convergence for the positive modified family. The paper gives a qualitative result on the edited boundary maps and a different rate for the ordinary maps. The proposed bound is O(log²(k+2)/k) in half-steps. The proof uses the signed correction in (7.5), initializes a localized version of (7.6) on a scale depending on the point and compares with two vertically shifted profiles. Constants are seed dependent. Lean checks head counts, grid algebra and clocks given the stated inputs. Direct reading and expansion by runs agree on 238 seed and rule pairs. The 1,117,672 exact grid tests include 3,510 exceptional parent uses. The proof of the rate is analytic.
+- **Q202.** [Han, Pun, Yan and Zhao, Section 6.4](https://arxiv.org/pdf/2612.13315v1#page=25) ask for a direct face bijection. We use their cube lemma and the arc encoding they attribute to Marberg. Two rules for distributing a ballot word in slots reduce to each other by recursive cancellation using [Elizalde, Theorem 2.1](https://arxiv.org/pdf/2501.07573v2#page=4). A second cancellation keeps the positions of all unit arcs and free directions. Lean checks the general finite cancellation argument. The other constructions are written proofs. Python compares every face through n = 8 against a separate set-partition generator, including 233,795 faces at n = 8 alone. There is no efficiency claim for large n.
+
+### One partial result
+
+- **Q072.** [Geneson, Lu and Worley, Conjecture 8.1](https://arxiv.org/pdf/2612.35538v1#page=29) concerns a mean under independent uniform draws. The strict comparison with the cycle holds for all noncycles of cyclomatic number at most two, graphs with a cut vertex, parallel paths and some overlapping classes. We compare with the authors’ cycle formula. Related results on minimum cardinality include [cut vertices](https://arxiv.org/pdf/2305.19620v1#page=7) and [theta graphs](https://arxiv.org/pdf/2012.08590v1#page=3). A local criterion uses 80,086 finite cases. An independent partition refinement checks the minima, all small profiles through order 12 and 60 whole graphs. The example of path lengths 4, 4 and 6 explains why examining only one pole can be insufficient. Arbitrary graphs are unresolved.
+
+### Verification and source scope
+
+Run `python3 -I -B scripts/check_research.py mixed-cycle-obstructions hofstadter-gaussian-rate baxter-face-bijection` with Lean 4.37.1 in PATH. Two Lean files cover eight declarations. None of the three full mathematical arguments has been formalized end to end. With Chromium and Playwright run `python3 -I -B scripts/check_profile_widgets.py` to compare every control state at two viewport widths. The Gaussian plot samples 257 points. The arc examples illustrate prescribed cube coordinates. The graph example checks all 8,192 landmark subsets with a separate shortest-path calculation.
+
+The six cited preprints were checked against versioned PDFs. Targeted arXiv searches included Hofstadter convergence, Baxter tableaux and walks, rectangular Narayana symmetry, probabilistic metric dimension, cut vertices and theta graphs. No search here establishes absence of prior solutions. No Left to Solve work is counted in this update.
+
 ## Five questions on words, cycle patterns, hooks and trees
 
 **557 entries in 98 notes.** Among 215 questions there are 89 proposed answers, 39 partial results and 87 open here. This update treats five existing questions from four papers. There are also 342 series evaluations by one shared theorem. Multiple checks of one result count once. The AI-assisted drafts have no claim to priority, acceptance or independent peer review.
