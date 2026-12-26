@@ -22,7 +22,11 @@ problems/
 
 ### 26 December 2026
 
-[Open the 100-question reader](docs/research.html) by saving the HTML and opening it in a browser. The new selection covers 47 papers with 18 proposed answers, 15 partial results and 67 open questions. The reader contains 28 new research notes and the earlier eleven. It embeds all proof files and supplementary checks.
+[Save the offline reader](docs/research.html) and open it in a browser. Its 83 notes cover work on 210 questions, with 73 proposed answers, 35 partial results and 102 questions still open here. Another 342 entries evaluate series using one shared theorem. Select **Latest results** for this round's ten updates.
+
+Start with [the 2,047-point Steiner system](problems/steiner-2047/README.md). In Q117 choose any pair of points from the last layer and compare the two colorings. **Check every triple** runs the full finite check inside the browser. To replay independently, run `python3 -I -B problems/steiner-2047/check_triples.py certificates/Steiner-2047-factors.bin`. The scope of an earlier negative search remains uncertain.
+
+Related notes cover [fixed doublings](problems/steiner-extensions/), [twisted lifts and products](problems/steiner-products/) and [asymptotic spread](problems/steiner-spread/). The three sequence notes address [Chebyshev rows](problems/triangle-shift/), [consecutive cubes](problems/cube-pairs/) and [automata with corrected recurrence ranges](problems/automaton-tails/).
 
 The [source audit](docs/research-audit.md) records the scope of verification, PDF fingerprints and literature queries. Run `python3 scripts/check_research.py` with Lean 4.37.1 to replay the December checks. Run `python3 scripts/build_research.py` with Pandoc to regenerate the reader from the checked sources and [question list](docs/questions.json).
 
