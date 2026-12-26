@@ -1,5 +1,31 @@
 [
   {
+    "id": "2612.41364",
+    "title": "The stability threshold for colouring reconfiguration",
+    "authors": [
+      "Wouter Cames van Batenburg"
+    ],
+    "date": "2026-12-24",
+    "paperVersion": 1,
+    "slug": "recoloring-threshold",
+    "name": "How many colors make the recoloring diameter stable?",
+    "revision": "33900dc7627d1b27bfe600171c45fe72c268a4b6",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "How can one determine the least k(G) for which every palette of size at least k(G) gives recoloring diameter n+ν(G), with ν the matching number?",
+    "section": "Section 6, individual graphs",
+    "answer": "An exact exponential algorithm suffices. Every noncomplete graph stabilizes by n colors, sharp for stars. With at least n + 1 colors the distance equals the number of changed vertices plus the minimum size of a set meeting all directed color-shift cycles.",
+    "kind": "Proof",
+    "check": "Written proofs and an exact algorithm for small graphs. Python checks 147 graph and palette cases, 1,977,363 ordered distances and 50,300 permutation tours. The planar extremal problem remains open here.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.41364"
+    ]
+  },
+  {
     "id": "2612.33132",
     "title": "Mobile spans of graphs",
     "authors": [

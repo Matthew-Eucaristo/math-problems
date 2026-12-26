@@ -71,7 +71,7 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <main><div id="index">
 <header><div><div class="label">RESEARCH NOTES &nbsp; / &nbsp; DECEMBER 2026</div>
 <h1>557 entries<span style="color:var(--orange)">.</span></h1>
-<p>201 questions from 82 recent papers, 14 more from earlier work, OEIS and Left to Solve, and 342 empirical series identities evaluated with one shared proof. Browse 88 notes, including earlier work.</p>
+<p>201 questions from 82 recent papers, 14 more from earlier work, OEIS and Left to Solve, and 342 empirical series identities evaluated with one shared proof. Browse 89 notes, including earlier work.</p>
 <p>Read every note and save its code offline. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
 <figure><div class="label">FIG. 01 &nbsp; / &nbsp; GEOMETRY</div><h3>How many points keep six parts frozen?</h3>
 <p>Each part is a group of points. In a frozen partition every transfer would make two convex hulls intersect. Compare the sizes of two constructions.</p>
@@ -81,8 +81,8 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <div class="legend">Shared directions <strong id="new"></strong></div><div class="bar"><span id="short"></span></div>
 <p><a href="#thin-lift">See the construction and proof →</a></p></figure></header>
 <div class="band"><b>Identity</b> labels one exact substitution into a common theorem. The original conjectures are Simon Plouffe’s. OEIS data and adapted formulas © OEIS Foundation, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <b>Answer</b> covers the stated question under its assumptions. <b>Partial</b> covers a subcase, bound or restriction. <b>Open</b> gives a starting test or approach. Several questions can share a note. Formal checks apply only to the named Lean statements. These AI-assisted drafts carry no claim of priority, peer review or acceptance by Left to Solve.</div>
-<div class="actions"><input id="search" type="search" aria-label="Search the questions" placeholder="Search a question, source, author or ID…"><select id="round" aria-label="Research round"><option value="">All rounds</option><option value="recent">Latest results · 9</option><option value="3">Second collection · 446</option><option value="2">First 100</option></select><select id="subject" aria-label="Filter by subject"><option value="">All subjects</option><option>Dedekind eta</option><option>Euler products</option><option>Games &amp; strategies</option><option>Geometry &amp; numbers</option><option>Graphs</option><option>Jacobi theta</option><option>Lattice points</option><option>Lattice walks</option><option>Lattices</option><option>Left to Solve</option><option>OEIS</option><option>Permutations</option><option>Ramanujan theta</option><option>Triangular numbers</option><option>Words &amp; orders</option></select></div>
-<div class="filters"><button data-filter="" aria-pressed="true">All 557</button><button data-filter="Answer">Answers 82</button><button data-filter="Partial">Partial 35</button><button data-filter="Open">Open 98</button><button data-filter="Identity">Identities 342</button><span id="matches" aria-live="polite" class="compact"></span></div>
+<div class="actions"><input id="search" type="search" aria-label="Search the questions" placeholder="Search a question, source, author or ID…"><select id="round" aria-label="Research round"><option value="">All rounds</option><option value="recent">Latest results · 10</option><option value="3">Second collection · 446</option><option value="2">First 100</option></select><select id="subject" aria-label="Filter by subject"><option value="">All subjects</option><option>Dedekind eta</option><option>Euler products</option><option>Games &amp; strategies</option><option>Geometry &amp; numbers</option><option>Graphs</option><option>Jacobi theta</option><option>Lattice points</option><option>Lattice walks</option><option>Lattices</option><option>Left to Solve</option><option>OEIS</option><option>Permutations</option><option>Ramanujan theta</option><option>Triangular numbers</option><option>Words &amp; orders</option></select></div>
+<div class="filters"><button data-filter="" aria-pressed="true">All 557</button><button data-filter="Answer">Answers 83</button><button data-filter="Partial">Partial 35</button><button data-filter="Open">Open 97</button><button data-filter="Identity">Identities 342</button><span id="matches" aria-live="polite" class="compact"></span></div>
 <p id="empty" hidden>No matches. <button id="reset">Reset filters</button></p>
 <div id="cards"><section class="card" id="q213" data-round="8" data-recent="1" data-group="Left to Solve" data-status="Answer">
 <div class="label"><a href="#q213">Q213</a><b class="Answer">Answer</b>Left to Solve</div>
@@ -119,6 +119,13 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <details><summary>Approach and source</summary><p>Order the distinct singleton counts and use the stabilizer to choose a unique ordered partition. Exact weighted composition counts allow binary search.</p>
 <p>Jukka Kohonen · Counting graded lattices of rank three that have few coatoms · 2018</p></details>
 <footer><a class="cta" href="#lattice-layers">Read argument and code →</a><a href="https://arxiv.org/pdf/1804.03679v3#page=14" target="_blank" rel="noopener noreferrer">1804.03679v3 ↗</a><span>Section 8, p. 14</span></footer></section>
+<section class="card" id="q114" data-round="3" data-recent="1" data-group="Graphs" data-status="Answer">
+<div class="label"><a href="#q114">Q114</a><b class="Answer">Answer</b>Graphs</div>
+<h3>How can one determine the least k(G) for which every palette of size at least k(G) gives recoloring diameter n+ν(G), with ν the matching number?</h3>
+<p>An exact exponential algorithm suffices. Every noncomplete graph stabilizes by n colors, sharp for stars. With at least n + 1 colors the distance equals the number of changed vertices plus the minimum size of a set meeting all directed color-shift cycles.</p>
+<details><summary>Approach and source</summary><p>Track which vertices at either endpoint share a color. For each joint partition, compute the smallest palette needed with a given move budget.</p>
+<p>The stability threshold for colouring reconfiguration<br>Wouter Cames van Batenburg · 2026-12-24</p></details>
+<footer><a class="cta" href="#recoloring-threshold">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.41364v1#page=7" target="_blank" rel="noopener noreferrer">2612.41364v1 · p. 7 ↗</a><span>§6, individual graphs</span></footer></section>
 <section class="card" id="q69" data-round="2" data-recent="1" data-group="Graphs" data-status="Answer">
 <div class="label"><a href="#q69">Q069</a><b class="Answer">Answer</b>Graphs</div>
 <h3>Which connected graphs allow two walkers, each staying or taking one edge per turn, to visit every vertex between them while always at distance at least the graph radius?</h3>
@@ -280,13 +287,6 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <details><summary>Approach and source</summary><p>This refines the linear growth estimate by tracking the entire integer function.</p>
 <p>The k-metric dimension of joins and lexicographic products of graphs<br>Murad ul Islam Khan, Sakander Hayat, Ghulam Haidar · 2026-12-18</p></details>
 <footer><a class="cta" href="#cone-adjacency-excess">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.29991v1#page=26" target="_blank" rel="noopener noreferrer">2612.29991v1 · p. 26 ↗</a><span>Remark 7.4, exact excess</span></footer></section>
-<section class="card" id="q114" data-round="3" data-recent="0" data-group="Graphs" data-status="Open">
-<div class="label"><a href="#q114">Q114</a><b class="Open">Open</b>Graphs</div>
-<h3>How can one determine the least k(G) for which every palette of size at least k(G) gives recoloring diameter n+ν(G), with ν the matching number?</h3>
-<p>The four-vertex path has diameter six at four colors by exhaustive breadth-first search. Run the same test across smaller palette sizes to locate a threshold.</p>
-<details><summary>Approach and source</summary><p>This threshold can depend on more than the largest degree.</p>
-<p>The stability threshold for colouring reconfiguration<br>Wouter Cames van Batenburg · 2026-12-24</p></details>
-<footer><a href="https://arxiv.org/pdf/2612.41364v1#page=7" target="_blank" rel="noopener noreferrer">2612.41364v1 · p. 7 ↗</a><span>§6, individual graphs</span></footer></section>
 <section class="card" id="q115" data-round="3" data-recent="0" data-group="Graphs" data-status="Open">
 <div class="label"><a href="#q115">Q115</a><b class="Open">Open</b>Graphs</div>
 <h3>What is the stability threshold for proper vertex recoloring on planar graphs of maximum degree at most Δ?</h3>
@@ -7881,6 +7881,404 @@ if __name__ == &quot;__main__&quot;:
 <a class="archive" href="#rajchgot-denominator"><span>2612.29788</span>A denominator for every pair of Rajchgot defects →</a>
 <a class="archive" href="#partition-offsets"><span>2612.35794</span>When the partition graphs stabilize →</a></div>
 </div>
+<article id="recoloring-threshold" hidden>
+<a class="back" href="#index">← Question index</a>
+<div class="label">2612.41364v1 · Section 6, individual graphs <a href="#q114">Q114</a></div>
+<h1>How many colors make the recoloring diameter stable?</h1>
+<aside><b>Verification scope</b><br>Written proofs and an exact algorithm for small graphs. Python checks 147 graph and palette cases, 1,977,363 ordered distances and 50,300 permutation tours. The planar extremal problem remains open here. <a href="#recoloring-threshold-files">Source files ↓</a></aside>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math> be a simple graph on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n\ge1</annotation></semantics></math> vertices with maximum matching size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ν</mi><annotation encoding="application/x-tex">\nu</annotation></semantics></math>. A move changes one vertex of a proper coloring and keeps it proper. Colors have names, and a palette of size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> may include unused colors. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>n</mi><mo>+</mo><mi>ν</mi></mrow><annotation encoding="application/x-tex">L=n+\nu</annotation></semantics></math>. The stability threshold <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">k(G)</annotation></semantics></math> is the first palette size from which the diameter always equals <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>. An empty or disconnected recoloring graph does not qualify.</p>
+<p><a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.41364v1#page=7">Cames van Batenburg, Section 6</a> asks about individual graphs. Here is an exact, exponential method, with a sharp bound in terms of order and a formula for all pairwise distances when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>&gt;</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">k&gt;n</annotation></semantics></math>.</p>
+<ul>
+<li>Every <strong>noncomplete</strong> graph has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">k(G)\le n</annotation></semantics></math>. Stars on at least three vertices attain equality.</li>
+<li>For the complete graph, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k(G)=n+1</annotation></semantics></math>.</li>
+<li>A single calculation on partitions of two copies of the vertex set determines <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">k(G)</annotation></semantics></math> exactly. For instance, the four-vertex path has threshold three and the four-vertex star has threshold four.</li>
+</ul>
+<p>The <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.41364v1#page=1">source theorem</a> gives the sharp degree bound <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>Δ</mi><mo>+</mo><mn>2</mn><mo>,</mo><mn>2</mn><mi>Δ</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\max(\Delta+2,2\Delta-1)</annotation></semantics></math> for positive maximum degree. One can take the smaller of the two bounds. The present method does not determine the optimum over all planar graphs of bounded maximum degree.</p>
+<h2 id="recoloring-threshold-first-compute-distances-with-a-spare-color">First compute distances with a spare color</h2>
+<p>For proper colorings <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>,</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">\alpha,\beta</annotation></semantics></math> let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math> be the vertices that change. On <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math> draw <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>→</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">u\to v</annotation></semantics></math> if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">uv</annotation></semantics></math> is an edge and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>α</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\beta(u)=\alpha(v)</annotation></semantics></math>. This is the <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2204.07928v3#page=4">color-shift digraph of Cambie, Cames van Batenburg and Cranston, Definition 4</a>, with unchanged vertices omitted. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(D)</annotation></semantics></math> be the least number of vertices meeting every directed cycle of this digraph <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>, including cycles of length two.</p>
+<p><strong>Distance formula.</strong> For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k\ge n+1</annotation></semantics></math>, <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>dist</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>α</mi><mo>,</mo><mi>β</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>U</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>+</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\operatorname{dist}(\alpha,\beta)=|U|+f(D).</annotation></semantics></math></p>
+<p>The vertices changed just once cannot contain a directed cycle. Along every arc between such vertices the head has to move before the tail. Thus the vertices of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math> changed at least twice meet all cycles. This proves the lower bound for every palette size.</p>
+<p>For the reverse bound process the strongly connected components of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> in reverse topological order. When processing one component <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>, any external neighbor blocking a final color has already moved. An external neighbor that already moved cannot block the initial color of an unprocessed vertex, by the same arc order. Unchanged neighbors cause neither type of conflict by properness. A singleton can move directly.</p>
+<p>Suppose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>C</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t=|C|&gt;1</annotation></semantics></math>. Every vertex has both an incoming and an outgoing arc in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>, so the initial and final color sets in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> coincide. Let their size be <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>. Draw one directed edge <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>→</mo><mi>β</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\alpha(v)\to\beta(v)</annotation></semantics></math> on these <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> colors for each <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">v\in C</annotation></semantics></math>. Consecutive vertices along an arc of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>C</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">D[C]</annotation></semantics></math> give consecutive edges in the color graph. Its underlying graph is therefore connected. Keep the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r-1</annotation></semantics></math> edges of a spanning tree. The corresponding vertices cannot contain a directed cycle, since such a cycle would give a closed trail of distinct tree edges. Hence <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>C</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>t</mi><mo>−</mo><mi>r</mi><mo>+</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">f(D[C])\le t-r+1.</annotation></semantics></math></p>
+<p>Outside <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">n-t</annotation></semantics></math> colors are in use. Thus at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>r</mi><mo>≥</mo><mi>t</mi><mo>−</mo><mi>r</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k-(n-t)-r\ge t-r+1</annotation></semantics></math> colors are absent both outside and from the two color sets in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>. Give distinct such temporary colors to a minimum set meeting the cycles. Move the remaining vertices to their goals in reverse topological order, then move the temporary vertices to their goals. All moves are legal. Cycles lie in single components, so the costs add to the formula.</p>
+<p><strong>Why this is at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>.</strong> We show <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>ν</mi></mrow><annotation encoding="application/x-tex">f(D)\le\nu</annotation></semantics></math> directly. Pick a color <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math> appearing on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>, and take <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> to consist of the vertices there with initial or final color <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>. The two classes are independent and disjoint. By König's theorem a vertex cover <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math> of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>S</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">G[S]</annotation></semantics></math> of size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>S</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\nu(G[S])</annotation></semantics></math> exists. Once <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math> is removed, every remaining vertex of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> has no incoming arcs or no outgoing arcs, since all its possible blockers in one direction were in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>. Recurse on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>\</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">U\setminus S</annotation></semantics></math>. The matchings used in the disjoint parts form a matching in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>.</p>
+<h2 id="recoloring-threshold-why-exactly-n-colors-suffice-on-every-noncomplete-graph">Why exactly n colors suffice on every noncomplete graph</h2>
+<p>We prove the upper bound <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math> by induction on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>. If we make the two endpoints agree on a nonempty set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> in at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>S</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>+</mo><mi>ν</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>S</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">|S|+\nu(G[S])</annotation></semantics></math> moves in total, freeze <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> and exclude its final colors everywhere else. In each application below the two remaining colorings use none of the excluded colors. We either have more colors than remaining vertices, or the remaining graph is noncomplete with equally many colors. Apply the preceding formula or induction. Reversing moves made from the second endpoint gives the required walk, since <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>S</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>ν</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo>−</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>ν</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\nu(G[S])+\nu(G-S)\le\nu(G).</annotation></semantics></math> If no vertices remain, no further steps are needed.</p>
+<h3 id="recoloring-threshold-different-sets-of-colors">Different sets of colors</h3>
+<p>After exchanging endpoints if needed, some color <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math> occurs only in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>. Put <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><msup><mi>α</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S=\alpha^{-1}(c)</annotation></semantics></math>. In <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math> give all of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> color <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>, possible since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> is independent. Freezing it succeeds if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>S</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">|S|\ge2</annotation></semantics></math> or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>−</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">G-S</annotation></semantics></math> is noncomplete.</p>
+<p>The exceptional case has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">S=\{x\}</annotation></semantics></math> and the other <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math> vertices form a clique. Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> is injective. The clique uses exactly the same <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math> colors in both colorings. In <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>β</mi><annotation encoding="application/x-tex">\beta</annotation></semantics></math>, vertex <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> shares its color with a nonneighbor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> of the clique.</p>
+<p>The changes on the clique are a permutation of its colors. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> is fixed, give <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> its final color immediately. Its old color is now free. Otherwise give <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> the initial color of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>, legal since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">xy</annotation></semantics></math> is missing. This frees the old color of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>. Use the free color to rotate every other nontrivial cycle, spending one extra move per cycle. Then finish the cycle containing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> by following predecessors into the vacated color, ending at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>. Finally give <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> its target if still needed. Each nontrivial cycle pays for one extra move by a disjoint clique edge.</p>
+<h3 id="recoloring-threshold-the-same-set-with-repeated-colors">The same set with repeated colors</h3>
+<p>Let the common set have size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&lt;</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">r&lt;n</annotation></semantics></math>. Pick a color <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math> appearing at least twice initially. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><msup><mi>α</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A=\alpha^{-1}(c)</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><msup><mi>β</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">B=\beta^{-1}(c)</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mi>A</mi><mo>∪</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">S=A\cup B</annotation></semantics></math>. The intersection consists of isolated vertices of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>S</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">G[S]</annotation></semantics></math>, with the rest bipartite. Take a minimum vertex cover <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math> of size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mi>ν</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>S</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">w=\nu(G[S])</annotation></semantics></math>.</p>
+<p>We can properly color <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math> with at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\min(2,w)</annotation></semantics></math> colors absent at both endpoints. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mi>r</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n-r\ge2</annotation></semantics></math> this follows from bipartiteness. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mi>r</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-r=1</annotation></semantics></math> each color occurs at most twice on each side. When <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">w=2</annotation></semantics></math>, both sides must have size two and be disjoint, so take the independent cover <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>. The cases <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">w\le1</annotation></semantics></math> need at most one fresh color.</p>
+<p>Use that coloring on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math> at both endpoints. Then give all of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>\</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">S\setminus W</annotation></semantics></math> color <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>. The latter vertices form an independent set, and each already has color <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math> on at least one side. The cost is at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>w</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>S</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>−</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">2w+|S|-w</annotation></semantics></math>. We exclude at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">1+\min(2,w)</annotation></semantics></math> colors, strictly fewer than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><mi>S</mi><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|S|</annotation></semantics></math>. Indeed when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>S</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">|S|=2</annotation></semantics></math> the set is independent, when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>S</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">|S|=3</annotation></semantics></math> we have <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">w\le1</annotation></semantics></math>, and larger sets lose at most three colors. There is a spare color for the remaining graph.</p>
+<h3 id="recoloring-threshold-both-endpoints-use-all-n-colors">Both endpoints use all n colors</h3>
+<p>Both are bijections. Write the permutation in cycles so that each vertex wants the initial color of its successor. With a free color a cycle of length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">s\ge2</annotation></semantics></math> costs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s+1</annotation></semantics></math> moves. Park its first vertex in the free color, move its predecessors in reverse cyclic order into their goals and finish the first vertex. The free color is restored.</p>
+<p>If any nontrivial cycle has a consecutive nonedge, move the tail of that nonedge directly to its successor's color. This opens a free color. Use it for all cycles whose consecutive pairs are edges, then finish the opened cycle by following predecessors. Any further cycle with a consecutive nonedge can be resolved directly in the same way. Each extra move is paid for by an edge of a separate cycle.</p>
+<p>Otherwise every nontrivial cycle has all its consecutive edges. Take any missing edge <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">xy</annotation></semantics></math>. In the next cases, whenever a color first becomes free, use it to process all nontrivial cycles disjoint from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,y</annotation></semantics></math> before continuing.</p>
+<ol type="1">
+<li><strong>Both fixed.</strong> Temporarily give <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> the color of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>, then restore it. The two moves fit within the two unused vertex allowances.</li>
+<li><strong>Different cycles, at least one moving.</strong> For each of their nontrivial cycles in turn, park its distinguished vertex in the <em>current</em> color of the other nonneighbor. Rotate its predecessors and finish that vertex. Sharing is legal throughout because the other vertex stays still during this rotation. Each cycle uses one extra move.</li>
+<li><strong>The same nontrivial cycle.</strong> Park <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> in the color of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>. Follow predecessors of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> until <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> has received its final color. Now park <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> in the <strong>new</strong> color of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>, releasing the old color of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>. Continue through the remaining predecessors and finish <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>. This costs two extra moves. Since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,y</annotation></semantics></math> are not consecutive, the cycle has length at least four and contains two disjoint edges.</li>
+</ol>
+<p>These matching charges concern disjoint cycles. This proves the upper bound in every case, including order two.</p>
+<h2 id="recoloring-threshold-lower-bounds-and-sharpness">Lower bounds and sharpness</h2>
+<p>For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">k\ge n</annotation></semantics></math> start with distinct colors and swap colors across a maximum matching. Make every unmatched vertex change too. With two or more unmatched vertices, derange their colors. If there is just one unmatched vertex and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>&gt;</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">k&gt;n</annotation></semantics></math>, use a fresh color. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">k=n</annotation></semantics></math> and the graph is noncomplete, arrange that the unmatched vertex is nonuniversal. Indeed if the unmatched vertex is universal, take a matched nonuniversal vertex and replace its matching edge by joining its partner to the universal vertex. The newly unmatched vertex can take the final color of a nonneighbor. The endpoints are proper and each matched pair forces an extra move. This proves the lower bound <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>. Complete graphs at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">k=n</annotation></semantics></math> have no legal moves, giving their stated threshold, including the single vertex.</p>
+<p>For a star with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">p=n-1\ge2</annotation></semantics></math> leaves use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> colors. The center changes from 1 to 2. The leaves start with every color from 2 through <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>, using 2 twice, and all want 1. If the center moves only once, both leaves starting at 2 must move twice or more. If it moves at least twice, a leaf must move before the center can make its first move, and that leaf cannot yet take 1. Either way <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n+1</annotation></semantics></math> moves do not suffice. This gives the sharp noncomplete example, also noted in the source.</p>
+<h2 id="recoloring-threshold-an-exact-algorithm-for-an-individual-graph">An exact algorithm for an individual graph</h2>
+<p>It remains to test palette sizes at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>. Define a state by a partition of two copies of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">V(G)</annotation></semantics></math> into at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> blocks. Each block is a color class across the initial and target copies together. Require each copy to be proper. Simultaneous color renaming loses no information. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r(P)</annotation></semantics></math> be the block count.</p>
+<p>For each state <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> compute the minimum palette size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h_j(P)</annotation></semantics></math> allowing a walk of length <strong>at most</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>. Use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n+1</annotation></semantics></math> as a sentinel for anything exceeding <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>, including impossibility. Initialize <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h_0(P)=r(P)</annotation></semantics></math> if the copies agree pointwise and the sentinel otherwise. A move shifts a vertex in the first copy to an existing different block or to a fresh block, respecting properness. Delete empty blocks. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> be <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r(P)</annotation></semantics></math> for an existing block and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r(P)+1</annotation></semantics></math> for a fresh one. The latter applies even if the old block disappears, since the colors before and after the move must differ. Discard moves with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>&gt;</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">b&gt;n</annotation></semantics></math>. Then <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>h</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="0.222em"></mspace><munder><mo>min</mo><mrow><mi>P</mi><mo>→</mo><mi>Q</mi></mrow></munder><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>,</mo><msub><mi>h</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">h_{j+1}(P)=\min\left(h_j(P),\ \min_{P\to Q}\max(b,h_j(Q))\right).</annotation></semantics></math> Necessity follows from the first step. For sufficiency rename the suffix colors so that its start and target agree with the joint partition after the first move. This prescribed injection on used colors extends inside any palette of the indicated size. A color that vanished can be reused.</p>
+<p>For each <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≤</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">k\le n</annotation></semantics></math> retain states with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">r(P)\le k</annotation></semantics></math>. Diameter <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math> means that this set is nonempty, all retained states satisfy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>L</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">h_L(P)\le k</annotation></semantics></math> and at least one has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mrow><mi>L</mi><mo>−</mo><mn>1</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">h_{L-1}(P)&gt;k</annotation></semantics></math>. The answer is one plus the largest failing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>, or one if none fail. This checks for diameters that are too small as well as too large. It assumes no monotonicity of exact equality. There are at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mrow><mn>2</mn><mi>n</mi></mrow></msub><annotation encoding="application/x-tex">B_{2n}</annotation></semantics></math> states, a Bell number, each with at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mn>2</mn></msup><annotation encoding="application/x-tex">n^2</annotation></semantics></math> choices per round. This is an exact finite algorithm intended for small graphs.</p>
+<h2 id="recoloring-threshold-reproduction">Reproduction</h2>
+<p>Run <code>python3 -I -B verify.py</code>. To compute a single example, run <code>from verify import threshold</code> in Python in this folder and evaluate <code>threshold(4, [(0,1), (1,2), (2,3)])</code>. Vertices are zero-based and each edge is supplied once.</p>
+<p><a href="#recoloring-threshold-verify.py">The code</a> compares both diameter tests with full labeled breadth-first search up to color symmetry of the start, on every graph up to isomorphism through four vertices for palettes 1 through <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n+1</annotation></semantics></math>. It also tests every five-vertex graph up to isomorphism at five and six colors. In total this covers 147 graph and palette cases and checks 1,977,363 ordered distances at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n+1</annotation></semantics></math> colors. An explicit implementation of the bijection case checks 50,300 permutation tours, including all permutations on six through eight vertices with one edge missing. The proofs are written, with no formal verification or claim of computational efficiency.</p>
+
+<h2 id="recoloring-threshold-files">Proof and verification files</h2>
+<p>Files embedded from revision <code>33900dc7627d1b27bfe600171c45fe72c268a4b6</code>. Save them together. Use Python 3.10+ as described above. Keep assertions enabled.</p>
+<details class="file" id="recoloring-threshold-README.md"><summary>README.md</summary><button type="button" data-name="README.md">Save file ↓</button><pre><code># How many colors make the recoloring diameter stable?
+
+Let $G$ be a simple graph on $n\ge1$ vertices with maximum matching size $\nu$. A move changes one vertex of a proper coloring and keeps it proper. Colors have names, and a palette of size $k$ may include unused colors. Write $L=n+\nu$. The stability threshold $k(G)$ is the first palette size from which the diameter always equals $L$. An empty or disconnected recoloring graph does not qualify.
+
+[Cames van Batenburg, Section 6](https://arxiv.org/pdf/2612.41364v1#page=7) asks about individual graphs. Here is an exact, exponential method, with a sharp bound in terms of order and a formula for all pairwise distances when $k&gt;n$.
+
+- Every **noncomplete** graph has $k(G)\le n$. Stars on at least three vertices attain equality.
+- For the complete graph, $k(G)=n+1$.
+- A single calculation on partitions of two copies of the vertex set determines $k(G)$ exactly. For instance, the four-vertex path has threshold three and the four-vertex star has threshold four.
+
+The [source theorem](https://arxiv.org/pdf/2612.41364v1#page=1) gives the sharp degree bound $\max(\Delta+2,2\Delta-1)$ for positive maximum degree. One can take the smaller of the two bounds. The present method does not determine the optimum over all planar graphs of bounded maximum degree.
+
+## First compute distances with a spare color
+
+For proper colorings $\alpha,\beta$ let $U$ be the vertices that change. On $U$ draw $u\to v$ if $uv$ is an edge and $\beta(u)=\alpha(v)$. This is the [color-shift digraph of Cambie, Cames van Batenburg and Cranston, Definition 4](https://arxiv.org/pdf/2204.07928v3#page=4), with unchanged vertices omitted. Let $f(D)$ be the least number of vertices meeting every directed cycle of this digraph $D$, including cycles of length two.
+
+**Distance formula.** For $k\ge n+1$,
+$$\operatorname{dist}(\alpha,\beta)=|U|+f(D).$$
+
+The vertices changed just once cannot contain a directed cycle. Along every arc between such vertices the head has to move before the tail. Thus the vertices of $U$ changed at least twice meet all cycles. This proves the lower bound for every palette size.
+
+For the reverse bound process the strongly connected components of $D$ in reverse topological order. When processing one component $C$, any external neighbor blocking a final color has already moved. An external neighbor that already moved cannot block the initial color of an unprocessed vertex, by the same arc order. Unchanged neighbors cause neither type of conflict by properness. A singleton can move directly.
+
+Suppose $t=|C|&gt;1$. Every vertex has both an incoming and an outgoing arc in $C$, so the initial and final color sets in $C$ coincide. Let their size be $r$. Draw one directed edge $\alpha(v)\to\beta(v)$ on these $r$ colors for each $v\in C$. Consecutive vertices along an arc of $D[C]$ give consecutive edges in the color graph. Its underlying graph is therefore connected. Keep the $r-1$ edges of a spanning tree. The corresponding vertices cannot contain a directed cycle, since such a cycle would give a closed trail of distinct tree edges. Hence
+$$f(D[C])\le t-r+1.$$
+
+Outside $C$ at most $n-t$ colors are in use. Thus at least $k-(n-t)-r\ge t-r+1$ colors are absent both outside and from the two color sets in $C$. Give distinct such temporary colors to a minimum set meeting the cycles. Move the remaining vertices to their goals in reverse topological order, then move the temporary vertices to their goals. All moves are legal. Cycles lie in single components, so the costs add to the formula.
+
+**Why this is at most $L$.** We show $f(D)\le\nu$ directly. Pick a color $c$ appearing on $U$, and take $S$ to consist of the vertices there with initial or final color $c$. The two classes are independent and disjoint. By König&#x27;s theorem a vertex cover $W$ of $G[S]$ of size $\nu(G[S])$ exists. Once $W$ is removed, every remaining vertex of $S$ has no incoming arcs or no outgoing arcs, since all its possible blockers in one direction were in $S$. Recurse on $U\setminus S$. The matchings used in the disjoint parts form a matching in $G$.
+
+## Why exactly n colors suffice on every noncomplete graph
+
+We prove the upper bound $L$ by induction on $n$. If we make the two endpoints agree on a nonempty set $S$ in at most $|S|+\nu(G[S])$ moves in total, freeze $S$ and exclude its final colors everywhere else. In each application below the two remaining colorings use none of the excluded colors. We either have more colors than remaining vertices, or the remaining graph is noncomplete with equally many colors. Apply the preceding formula or induction. Reversing moves made from the second endpoint gives the required walk, since
+$$\nu(G[S])+\nu(G-S)\le\nu(G).$$
+If no vertices remain, no further steps are needed.
+
+### Different sets of colors
+
+After exchanging endpoints if needed, some color $c$ occurs only in $\alpha$. Put $S=\alpha^{-1}(c)$. In $\beta$ give all of $S$ color $c$, possible since $S$ is independent. Freezing it succeeds if $|S|\ge2$ or $G-S$ is noncomplete.
+
+The exceptional case has $S=\{x\}$ and the other $n-1$ vertices form a clique. Here $\alpha$ is injective. The clique uses exactly the same $n-1$ colors in both colorings. In $\beta$, vertex $x$ shares its color with a nonneighbor $y$ of the clique.
+
+The changes on the clique are a permutation of its colors. If $y$ is fixed, give $x$ its final color immediately. Its old color is now free. Otherwise give $y$ the initial color of $x$, legal since $xy$ is missing. This frees the old color of $y$. Use the free color to rotate every other nontrivial cycle, spending one extra move per cycle. Then finish the cycle containing $y$ by following predecessors into the vacated color, ending at $y$. Finally give $x$ its target if still needed. Each nontrivial cycle pays for one extra move by a disjoint clique edge.
+
+### The same set with repeated colors
+
+Let the common set have size $r&lt;n$. Pick a color $c$ appearing at least twice initially. Write $A=\alpha^{-1}(c)$, $B=\beta^{-1}(c)$, $S=A\cup B$. The intersection consists of isolated vertices of $G[S]$, with the rest bipartite. Take a minimum vertex cover $W$ of size $w=\nu(G[S])$.
+
+We can properly color $W$ with at most $\min(2,w)$ colors absent at both endpoints. If $n-r\ge2$ this follows from bipartiteness. If $n-r=1$ each color occurs at most twice on each side. When $w=2$, both sides must have size two and be disjoint, so take the independent cover $A$. The cases $w\le1$ need at most one fresh color.
+
+Use that coloring on $W$ at both endpoints. Then give all of $S\setminus W$ color $c$. The latter vertices form an independent set, and each already has color $c$ on at least one side. The cost is at most $2w+|S|-w$. We exclude at most $1+\min(2,w)$ colors, strictly fewer than $|S|$. Indeed when $|S|=2$ the set is independent, when $|S|=3$ we have $w\le1$, and larger sets lose at most three colors. There is a spare color for the remaining graph.
+
+### Both endpoints use all n colors
+
+Both are bijections. Write the permutation in cycles so that each vertex wants the initial color of its successor. With a free color a cycle of length $s\ge2$ costs $s+1$ moves. Park its first vertex in the free color, move its predecessors in reverse cyclic order into their goals and finish the first vertex. The free color is restored.
+
+If any nontrivial cycle has a consecutive nonedge, move the tail of that nonedge directly to its successor&#x27;s color. This opens a free color. Use it for all cycles whose consecutive pairs are edges, then finish the opened cycle by following predecessors. Any further cycle with a consecutive nonedge can be resolved directly in the same way. Each extra move is paid for by an edge of a separate cycle.
+
+Otherwise every nontrivial cycle has all its consecutive edges. Take any missing edge $xy$. In the next cases, whenever a color first becomes free, use it to process all nontrivial cycles disjoint from $x,y$ before continuing.
+
+1. **Both fixed.** Temporarily give $x$ the color of $y$, then restore it. The two moves fit within the two unused vertex allowances.
+2. **Different cycles, at least one moving.** For each of their nontrivial cycles in turn, park its distinguished vertex in the *current* color of the other nonneighbor. Rotate its predecessors and finish that vertex. Sharing is legal throughout because the other vertex stays still during this rotation. Each cycle uses one extra move.
+3. **The same nontrivial cycle.** Park $x$ in the color of $y$. Follow predecessors of $x$ until $y$ has received its final color. Now park $x$ in the **new** color of $y$, releasing the old color of $y$. Continue through the remaining predecessors and finish $x$. This costs two extra moves. Since $x,y$ are not consecutive, the cycle has length at least four and contains two disjoint edges.
+
+These matching charges concern disjoint cycles. This proves the upper bound in every case, including order two.
+
+## Lower bounds and sharpness
+
+For $k\ge n$ start with distinct colors and swap colors across a maximum matching. Make every unmatched vertex change too. With two or more unmatched vertices, derange their colors. If there is just one unmatched vertex and $k&gt;n$, use a fresh color. If $k=n$ and the graph is noncomplete, arrange that the unmatched vertex is nonuniversal. Indeed if the unmatched vertex is universal, take a matched nonuniversal vertex and replace its matching edge by joining its partner to the universal vertex. The newly unmatched vertex can take the final color of a nonneighbor. The endpoints are proper and each matched pair forces an extra move. This proves the lower bound $L$. Complete graphs at $k=n$ have no legal moves, giving their stated threshold, including the single vertex.
+
+For a star with $p=n-1\ge2$ leaves use $p$ colors. The center changes from 1 to 2. The leaves start with every color from 2 through $p$, using 2 twice, and all want 1. If the center moves only once, both leaves starting at 2 must move twice or more. If it moves at least twice, a leaf must move before the center can make its first move, and that leaf cannot yet take 1. Either way $n+1$ moves do not suffice. This gives the sharp noncomplete example, also noted in the source.
+
+## An exact algorithm for an individual graph
+
+It remains to test palette sizes at most $n$. Define a state by a partition of two copies of $V(G)$ into at most $n$ blocks. Each block is a color class across the initial and target copies together. Require each copy to be proper. Simultaneous color renaming loses no information. Let $r(P)$ be the block count.
+
+For each state $P$ compute the minimum palette size $h_j(P)$ allowing a walk of length **at most** $j$. Use $n+1$ as a sentinel for anything exceeding $n$, including impossibility. Initialize $h_0(P)=r(P)$ if the copies agree pointwise and the sentinel otherwise. A move shifts a vertex in the first copy to an existing different block or to a fresh block, respecting properness. Delete empty blocks. Let $b$ be $r(P)$ for an existing block and $r(P)+1$ for a fresh one. The latter applies even if the old block disappears, since the colors before and after the move must differ. Discard moves with $b&gt;n$. Then
+$$h_{j+1}(P)=\min\left(h_j(P),\ \min_{P\to Q}\max(b,h_j(Q))\right).$$
+Necessity follows from the first step. For sufficiency rename the suffix colors so that its start and target agree with the joint partition after the first move. This prescribed injection on used colors extends inside any palette of the indicated size. A color that vanished can be reused.
+
+For each $k\le n$ retain states with $r(P)\le k$. Diameter $L$ means that this set is nonempty, all retained states satisfy $h_L(P)\le k$ and at least one has $h_{L-1}(P)&gt;k$. The answer is one plus the largest failing $k$, or one if none fail. This checks for diameters that are too small as well as too large. It assumes no monotonicity of exact equality. There are at most $B_{2n}$ states, a Bell number, each with at most $n^2$ choices per round. This is an exact finite algorithm intended for small graphs.
+
+## Reproduction
+
+Run `python3 -I -B verify.py`. To compute a single example, run `from verify import threshold` in Python in this folder and evaluate `threshold(4, [(0,1), (1,2), (2,3)])`. Vertices are zero-based and each edge is supplied once.
+
+[The code](verify.py) compares both diameter tests with full labeled breadth-first search up to color symmetry of the start, on every graph up to isomorphism through four vertices for palettes 1 through $n+1$. It also tests every five-vertex graph up to isomorphism at five and six colors. In total this covers 147 graph and palette cases and checks 1,977,363 ordered distances at $n+1$ colors. An explicit implementation of the bijection case checks 50,300 permutation tours, including all permutations on six through eight vertices with one edge missing. The proofs are written, with no formal verification or claim of computational efficiency.
+</code></pre></details><details class="file" id="recoloring-threshold-verify.py"><summary>verify.py</summary><button type="button" data-name="verify.py">Save file ↓</button><pre><code>&quot;&quot;&quot;Exact stability thresholds by color partitions, checked by labeled BFS.&quot;&quot;&quot;
+from collections import Counter
+from functools import cache
+from itertools import combinations, permutations, product
+
+
+def matching(edges):
+    if not edges:
+        return 0
+    x, y = edges[0]
+    return max(matching(edges[1:]),
+               1 + matching([e for e in edges if x not in e and y not in e]))
+
+
+def canonical(pair):
+    labels = {}
+    return tuple(labels.setdefault(v, len(labels)) for v in pair)
+
+
+def partitions(n, adj):
+    # Each block is named by its order of first occurrence on the two copies.
+    def visit(p, r):
+        if len(p) == 2*n:
+            yield p
+            return
+        i = len(p) % n
+        offset = len(p) - i
+        forbidden = {p[offset+j] for j in adj[i] if j &lt; i}
+        for c in range(min(n, r+1)):
+            if c not in forbidden:
+                yield from visit(p+(c,), max(r, c+1))
+    yield from visit((), 0)
+
+
+def budgets(n, edges):
+    &quot;&quot;&quot;Return for each k=1..n whether diam &lt;= L-1 and whether diam &lt;= L.
+
+    Both booleans are False for empty or disconnected reconfiguration graphs.
+    &quot;&quot;&quot;
+    adj = [set() for _ in range(n)]
+    for x, y in edges:
+        adj[x].add(y)
+        adj[y].add(x)
+    limit = n + matching(edges)
+    need, moves, sizes = {}, {}, {}
+    for p in partitions(n, adj):
+        r = 1+max(p)
+        sizes[p] = r
+        need[p] = r if p[:n] == p[n:] else n+1
+        moves[p] = []
+        for i in range(n):
+            forbidden = {p[j] for j in adj[i]} | {p[i]}
+            for c in range(min(n, r+1)):
+                if c not in forbidden:
+                    nxt = canonical(p[:i]+(c,)+p[i+1:])
+                    moves[p].append((max(r, c+1), nxt))
+
+    def all_reachable():
+        return [bool(active := [need[p] for p in need if sizes[p] &lt;= k])
+                and max(active) &lt;= k for k in range(1, n+1)]
+
+    short = all_reachable()
+    for length in range(1, limit+1):
+        before = need.copy()
+        for p in moves:
+            for step, q in moves[p]:
+                need[p] = min(need[p], max(step, before[q]))
+        if length == limit-1:
+            short = all_reachable()
+    return list(zip(short, all_reachable()))
+
+
+def threshold(n, edges):
+    flags = budgets(n, edges)
+    return 1+max([0]+[k for k, state in enumerate(flags, 1) if state != (False, True)])
+
+
+@cache
+def feedback(out):
+    &quot;&quot;&quot;Minimum number of vertices deleted to leave a directed acyclic graph.&quot;&quot;&quot;
+    n = len(out)
+    for size in range(n+1):
+        for s in combinations(range(n), size):
+            left = set(range(n)).difference(s)
+            while left:
+                sinks = {i for i in left if not left.intersection(out[i])}
+                if not sinks:
+                    break
+                left -= sinks
+            if not left:
+                return size
+
+
+def distance_formula(n, edges, a, b):
+    out = [[] for _ in range(n)]
+    for i, j in edges:
+        if b[i] == a[j]:
+            out[i].append(j)
+        if b[j] == a[i]:
+            out[j].append(i)
+    return sum(x != y for x, y in zip(a, b)) + feedback(tuple(map(tuple, out)))
+
+
+def direct(n, edges, k):
+    # Construct the full labeled graph. Use one BFS root per color symmetry
+    # class, retaining every target, including differently named colors.
+    states = {p for p in product(range(k), repeat=n) if all(p[i] != p[j] for i, j in edges)}
+    if not states:
+        return None, 0
+    neighbors = {}
+    for p in states:
+        row = []
+        for i in range(n):
+            for c in range(k):
+                if c != p[i] and (q := p[:i]+(c,)+p[i+1:]) in states:
+                    row.append(q)
+        neighbors[p] = row
+    diameter = pairs = 0
+    for a in states:
+        if canonical(a) != a:
+            continue
+        dist, queue = {a: 0}, [a]
+        for p in queue:
+            for b in neighbors[p]:
+                if b not in dist:
+                    dist[b] = dist[p]+1
+                    queue.append(b)
+        if len(dist) != len(states):
+            assert k &lt;= n
+            return None, 0
+        if k == n+1:
+            for b in states:
+                assert dist[b] == distance_formula(n, edges, a, b)
+            pairs += len(states)
+        diameter = max(diameter, max(dist.values()))
+    return diameter, pairs
+
+
+def graphs(n):
+    pairs = list(combinations(range(n), 2))
+    seen = set()
+    for mask in range(1 &lt;&lt; len(pairs)):
+        edges = [e for i, e in enumerate(pairs) if mask &gt;&gt; i &amp; 1]
+        if tuple(edges) in seen:
+            continue
+        for p in permutations(range(n)):
+            seen.add(tuple(sorted(tuple(sorted((p[i], p[j]))) for i, j in edges)))
+        yield edges
+
+
+def rotate(b, missing):
+    &quot;&quot;&quot;Tours for bijective endpoints, with initial color i at vertex i.&quot;&quot;&quot;
+    n = len(b)
+    a, tour, cycles = list(range(n)), [], []
+    todo = set(a)
+    while todo:
+        i = min(todo)
+        cyc = []
+        while i in todo:
+            todo.remove(i)
+            cyc.append(i)
+            i = b[i]
+        if len(cyc) &gt; 1:
+            cycles.append(cyc)
+
+    def put(i, color):
+        assert color != a[i]
+        a[i] = color
+        assert all(a[x] != a[y] or (x, y) in missing for x, y in combinations(range(n), 2))
+        tour.append(i)
+
+    def free_pass(c, spare):
+        put(c[0], spare)
+        for t in reversed(c[1:]):
+            put(t, b[t])
+        put(c[0], b[c[0]])
+
+    def start(c, i):
+        return c[c.index(i):]+c[:c.index(i)]
+
+    broken, intact = [], []
+    for c in cycles:
+        gap = next((i for i in c if tuple(sorted((i, b[i]))) in missing), None)
+        if gap is None:
+            intact.append(c)
+        else:
+            broken.append(start(c, gap))
+    if broken:
+        for c in broken:
+            put(c[0], b[c[0]])
+            while intact:
+                free_pass(intact.pop(), c[0])
+            for i in reversed(c[1:]):
+                put(i, b[i])
+    elif intact:
+        x, y = min(missing)
+        hits = [c for c in intact if x in c or y in c]
+        if not hits:
+            put(x, a[y])
+            for c in intact:
+                free_pass(c, x)
+            put(x, x)
+        else:
+            for j, c in enumerate(hits):
+                i, h = (x, y) if x in c else (y, x)
+                put(i, a[h])
+                if not j:
+                    for d in intact:
+                        if d not in hits:
+                            free_pass(d, i)
+                for v in reversed(start(c, i)[1:]):
+                    put(v, b[v])
+                    if v == h:
+                        put(i, a[h])
+                put(i, b[i])
+    assert tuple(a) == tuple(b)
+    return len(tour)
+
+
+if __name__ == &quot;__main__&quot;:
+    assert __debug__
+    tests = pairs = tours = 0
+    for n in range(1, 6):
+        every = set(combinations(range(n), 2))
+        histogram = Counter()
+        for edges in graphs(n):
+            target = n+matching(edges)
+            complete = len(edges) == len(every)
+            if n &lt;= 4:
+                flags = budgets(n, edges)
+                histogram[threshold(n, edges)] += 1
+            for k in range(1 if n &lt;= 4 else n, n+2):
+                d, checked = direct(n, edges, k)
+                pairs += checked
+                tests += 1
+                if n &lt;= 4 and k &lt;= n:
+                    assert flags[k-1] == (d is not None and d &lt; target,
+                                          d is not None and d &lt;= target)
+                if k &gt; n or (k == n and not complete):
+                    assert d == target, (n, edges, k, d, target)
+            if not complete:
+                missing = every.difference(edges)
+                for b in permutations(range(n)):
+                    assert rotate(b, missing) &lt;= target
+                    tours += 1
+        print(n, &#x27;vertices. Threshold histogram&#x27; if histogram else &#x27;vertices.&#x27;,
+              sorted(histogram.items()) if histogram else &#x27;Boundary palettes checked.&#x27;)
+    # Force the long unbroken-cycle case with a single missing edge.
+    for n in (6, 7, 8):
+        for b in permutations(range(n)):
+            assert rotate(b, {(0, 1)}) &lt;= n+n//2
+            tours += 1
+    assert threshold(4, [(0, 1), (1, 2), (2, 3)]) == 3
+    assert threshold(4, [(0, 1), (0, 2), (0, 3)]) == 4
+    print(tests, &#x27;graph/palette tests,&#x27;, pairs, &#x27;ordered distances,&#x27;, tours, &#x27;permutation tours.&#x27;)
+</code></pre></details>
+<p><a href="#index">← Back to the index</a></p></article>
 <article id="active-span-one" hidden>
 <a class="back" href="#index">← Question index</a>
 <div class="label">2612.33132v1 · Problem 7.4 <a href="#q86">Q086</a></div>

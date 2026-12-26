@@ -2313,13 +2313,14 @@
       "page": 7,
       "section": "§6, individual graphs",
       "question": "How can one determine the least k(G) for which every palette of size at least k(G) gives recoloring diameter n+ν(G), with ν the matching number?",
-      "why": "This threshold can depend on more than the largest degree.",
-      "test": "The four-vertex path has diameter six at four colors by exhaustive breadth-first search. Run the same test across smaller palette sizes to locate a threshold.",
-      "slug": "",
-      "status": "Open",
+      "why": "Track which vertices at either endpoint share a color. For each joint partition, compute the smallest palette needed with a given move budget.",
+      "test": "An exact exponential algorithm suffices. Every noncomplete graph stabilizes by n colors, sharp for stars. With at least n + 1 colors the distance equals the number of changed vertices plus the minimum size of a set meeting all directed color-shift cycles.",
+      "slug": "recoloring-threshold",
+      "status": "Answer",
       "group": "Graphs",
       "round": 3,
-      "number": 114
+      "number": 114,
+      "recent": true
     },
     {
       "id": "2612.41364",

@@ -22,9 +22,9 @@ problems/
 
 ### 26 December 2026
 
-[Save the offline reader](docs/research.html) and open it in a browser. Its 88 notes cover work on 215 questions, with 82 proposed answers, 35 partial results and 98 questions still open here. Another 342 entries evaluate series using one shared theorem. Select **Latest results** for this round's nine updates.
+[Save the offline reader](docs/research.html) and open it in a browser. Its 89 notes cover work on 215 questions, with 83 proposed answers, 35 partial results and 97 questions still open here. Another 342 entries evaluate series using one shared theorem. Select **Latest results** for this round's ten updates.
 
-Try the [two-walker diagram](docs/research.html#mobile-spans). Switch between one and two moving walkers on the four-cycle at distance two. [The structural test](problems/mobile-spans/) and [the span-one criterion](problems/active-span-one/) address four questions. The other five concern [two permutation counts](problems/confined-shifts/), [consistent comparisons](problems/fixed-arc-orders/) and [counting, gluing and indexing lattices](problems/lattice-layers/).
+Try the [two-walker diagram](docs/research.html#mobile-spans). Switch between one and two moving walkers on the four-cycle at distance two. [The structural test](problems/mobile-spans/) and [the span-one criterion](problems/active-span-one/) address four questions. For [recoloring thresholds](problems/recoloring-threshold/), the path and star on four vertices stabilize at different palette sizes. The other five concern [two permutation counts](problems/confined-shifts/), [consistent comparisons](problems/fixed-arc-orders/) and [counting, gluing and indexing lattices](problems/lattice-layers/).
 
 An earlier example is [the 2,047-point Steiner system](problems/steiner-2047/README.md). In Q117 choose any pair of points from the last layer and compare the two colorings. **Check every triple** runs the full finite check inside the browser. To replay independently, run `python3 -I -B problems/steiner-2047/check_triples.py certificates/Steiner-2047-factors.bin`. The scope of an earlier negative search remains uncertain.
 
