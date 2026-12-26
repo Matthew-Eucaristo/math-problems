@@ -1,5 +1,7 @@
 # A fixed number of comparisons gives a polynomial
 
+Left to Solve already credits proofs for [A147796 by @ivillar](https://github.com/lefttosolve2/open-math-agents/pull/30023), [A147817 by @ivillar](https://github.com/lefttosolve2/open-math-agents/pull/30153) and [A147821 by @caa1982](https://github.com/lefttosolve2/open-math-agents/pull/30158). Here we derive the counting polynomials from the combinatorial objects and treat all fixed numbers of arcs together.
+
 On $n$ labeled objects choose $k$ distinct statements $i<j$, with $i\ne j$. Count each set once if some total order satisfies it. Write $D_k(n)$ for the count. We count the statements actually chosen, without adding their transitive consequences. For instance $1<2,2<3$ is a set of two statements.
 
 Orient each chosen pair from the smaller to the larger object in the statement. A directed cycle precludes a consistent ordering. Conversely every nonempty acyclic digraph has a source, since following predecessors indefinitely would give a cycle. Repeatedly deleting a source gives the required ordering. This identifies the counts with the columns of Vladeta Jovovic's [A081064](https://oeis.org/A081064), as discussed in the entries by Petros Hadjicostas.

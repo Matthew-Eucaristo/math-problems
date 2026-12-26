@@ -1,5 +1,7 @@
 # A recurrence and a conflicting permutation interpretation
 
+Left to Solve already credits [A000382 by @landvaluetaxfan](https://github.com/lefttosolve2/open-math-agents/pull/23817) for the program recurrence. This companion also analyzes the conflicting permutation interpretation.
+
 The [A000382 entry](https://oeis.org/A000382) of N. J. A. Sloane lists $6,11,20,36,65,\ldots$ starting at $n=4$. Its comment identifies the values with one quarter of column four in Sloane's [A008305](https://oeis.org/A008305). These two prescriptions separate at $n=8$. The [Left to Solve target](https://lefttosolve.com/p/oeis-a000382) already points out the discrepancy in its Lean file, and uses the matrix program in A000382. We give both general answers.
 
 | $n$ | 4 | 5 | 6 | 7 | 8 | 9 | 10 |

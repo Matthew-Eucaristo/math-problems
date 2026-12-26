@@ -1,5 +1,7 @@
 # Gluing two lattices and selecting a lattice by number
 
+For the rank-three series, Left to Solve already credits [A322599 by @ivillar](https://github.com/lefttosolve2/open-math-agents/pull/48165). That formal target starts from the known cubic. The two questions on gluing and indexing come separately from the paper.
+
 Two questions at the end of Jukka Kohonen's [2018 paper, Section 8](https://arxiv.org/pdf/1804.03679v3#page=13) ask for the number of rank-four graded lattices with prescribed layer sizes and for an enumerator that returns the $i$th rank-three lattice. We give a finite bivariate formula for the first question and an algorithm with [working code](verify.py) for the second. Along the way we derive the series for [A322599](https://oeis.org/A322599).
 
 We count up to order isomorphism. Rank is distance from the bottom along a saturated chain. All maximal chains have the same length. The bottom and top are unique. Atoms are just above the bottom, coatoms just below the top. A lattice requires a least common upper bound (join) and a greatest common lower bound (meet) for each pair.
