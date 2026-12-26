@@ -31,6 +31,10 @@ def variance(objects, n):
             if not s:
                 break
             s = (s-1) & m
+    return state_variance(unfinished, n)
+
+
+def state_variance(unfinished, n):
     # Scale the first two raw moments by n! and (n!)^2 respectively.
     scale = factorial(n)
 
@@ -73,8 +77,37 @@ def connected(n):
                for i in range(j) if (m >> i) & 1]
 
 
+def coupon_variance(n):
+    return sum(Fraction(n*i, (n-i)**2) for i in range(n))
+
+
+def antichains(pool):
+    yield ()
+    while pool:
+        a, *pool = pool
+        for tail in antichains([b for b in pool if a & b != a and a & b != b]):
+            yield (a,)+tail
+
+
+def check_families(n):
+    # Specify an increasing family by the antichain of its minimal successes.
+    total = 0
+    bound = coupon_variance(n)
+    for basis in antichains(list(range(1, 1 << n))):
+        if not basis:
+            continue
+        unfinished = {s for s in range(1 << n) if all(s & b != b for b in basis)}
+        v = state_variance(unfinished, n)
+        sharp = len(basis) == 1 and basis[0].bit_count() >= n-1
+        assert v <= bound and (v == bound) == sharp, (n, basis)
+        total += 1
+    assert total == {2: 4, 3: 18, 4: 166, 5: 7579}[n]
+    print(n, total, 'nonconstant increasing families, maximum', bound)
+
+
 def exhaustive(n):
     best, expected = prediction(n)
+    largest = coupon_variance(n)
     found = [Counter(), Counter()]
     total = 0
     for edges in connected(n):
@@ -84,7 +117,13 @@ def exhaustive(n):
             degree[a] += 1
             degree[b] += 1
         kind = family(degree)
-        for t, objects in enumerate(tables(n, edges)):
+        vertices, links = tables(n, edges)
+        mixed = variance(vertices+links, n)
+        closed = [{i for i, d in enumerate(row) if d <= 1} for row in vertices]
+        optional = sum(not any(a <= b for j, b in enumerate(closed) if j != i)
+                       for i, a in enumerate(closed))
+        assert mixed <= largest and (mixed == largest) == (optional <= 1), (edges, mixed)
+        for t, objects in enumerate((vertices, links)):
             v = variance(objects, n)
             assert v >= best and (v == best) == (kind in expected), (edges, t, v)
             if v == best:
@@ -96,6 +135,8 @@ def exhaustive(n):
 if __name__ == '__main__':
     for n in range(2, 7):
         exhaustive(n)
+        if n <= 5:
+            check_families(n)
     for n in range(3, 81):
         for cycle in (False, True):
             edges = [(i, i+1) for i in range(n-1)] + ([(n-1, 0)] if cycle else [])
