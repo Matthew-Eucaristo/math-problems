@@ -22,7 +22,9 @@ problems/
 
 ### 27 December 2026
 
-The [homepage](https://matthew-eucaristo.github.io/math-problems/) lists all 557 entries. Its 215 questions comprise 98 answers including earlier work with attribution, 39 partial results and 78 open questions here. The remaining 342 entries evaluate different series by one theorem. The [paper notes tab](https://matthew-eucaristo.github.io/math-problems/?view=notes) counts 162 notes on 120 papers separately. These views overlap.
+The [homepage](https://matthew-eucaristo.github.io/math-problems/) lists all 559 entries. Its 217 questions comprise 100 answers including earlier work with attribution, 40 partial results and 77 open questions here. The remaining 342 entries evaluate different series by one theorem. The [paper notes tab](https://matthew-eucaristo.github.io/math-problems/?view=notes) counts 163 notes on 121 papers separately. These views overlap.
+
+[Follow two continued fractions](docs/research.html#mixed-continued-fractions). A [single argument](problems/mixed-continued-fractions/) gives proposed answers to the mixed sum and product questions of Skarka and Turek. Every positive product occurs, and the sums miss exactly one fractional part. For larger fixed digits the note gives two obstructions in the mixed case. [Lean](problems/mixed-continued-fractions/Refine.lean) checks local interval comparisons. The infinite expansion argument is written. Run `python3 scripts/check_mixed_widget.py` with Playwright and Chromium to check both diagrams against exact calculations.
 
 [Try reusing colors on a path](docs/research.html#four-pair-path). For [Q124](problems/four-pair-path/) the proposed lower bound now covers independent fibers of every size over depth-four bases containing a path on eight vertices. The [two Lean lemmas](problems/four-pair-path/Blocks.lean) verify one part of the proof. The question for general fibers remains open here.
 

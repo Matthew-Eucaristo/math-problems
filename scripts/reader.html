@@ -128,13 +128,23 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 #bagChoices button{padding:10px 0;font:600 16px var(--mono)}
 #bagChoices [aria-pressed=true],#reusePair[aria-pressed=true],#freshPair[aria-pressed=true]{background:#125847;color:white}
 #bagVerdict{font:600 15px/1.6 var(--mono)}
+#cfTrack>div{position:relative;margin-top:1.1em;padding-bottom:22px;font:14px/1.45 var(--mono)}
+#cfTrack>div:before{content:"";position:absolute;inset:auto 0 0;height:15px;background:white}
+#cfTrack i{position:absolute;bottom:0;height:15px;background:#156555}
+#cfLower i{background:#305586}
+#cfTrack #cfOverlap{padding-bottom:8px;margin:12px 0 6px}
+#cfTrack #cfOverlap:before,#cfOverlap i{height:8px}
+#cfOverlap i{background:#b54b22}
+#cfBounds{display:flex;justify-content:space-between;font:13px var(--mono)}
+#mixedCF .actions{justify-content:flex-start}
+#cfWidth{color:#873514;font:600 14px var(--mono)}
 </style>
 <nav><a href="#index">● &nbsp;Proof Index</a><span>Matthew Eucaristo &nbsp;/&nbsp; 27 Dec 2026</span><a href="#archive">Earlier notes ↓</a></nav>
 <main><div id="index">
 <header><div><div class="label">RESEARCH NOTES &nbsp; / &nbsp; DECEMBER 2026</div>
 <h1>@@N@@ entries<span style="color:var(--orange)">.</span></h1>
 <p>@@Q@@ questions from @@P@@ recent papers, @@EXT@@ more from earlier work, OEIS and Left to Solve, and @@I@@ empirical series identities evaluated with one shared proof. Browse @@M@@ notes, including earlier work.</p>
-<p>Read every note and save its code offline. <a href="#four-pair-path">Try the eight bags</a>. <a href="#ore-odd-tree">Move two branches</a>. <a href="#slow-claw-free">Play slow coloring</a>. <a href="#dice-density">Join two dice cycles</a>. <a href="#hofstadter-gaussian-rate">Compare Gaussian profiles</a> or <a href="#baxter-face-bijection">color an arc</a>. <a href="#mixed-cycle-obstructions">Test three paths</a>. <a href="#shortest-palindrome-witness">Split a binary word</a> or <a href="#cycle-reflection">reflect a cycle</a>. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
+<p>Read every note and save its code offline. <a href="#mixed-continued-fractions">Match two intervals</a>. <a href="#four-pair-path">Try the eight bags</a>. <a href="#ore-odd-tree">Move two branches</a>. <a href="#slow-claw-free">Play slow coloring</a>. <a href="#dice-density">Join two dice cycles</a>. <a href="#hofstadter-gaussian-rate">Compare Gaussian profiles</a> or <a href="#baxter-face-bijection">color an arc</a>. <a href="#mixed-cycle-obstructions">Test three paths</a>. <a href="#shortest-palindrome-witness">Split a binary word</a> or <a href="#cycle-reflection">reflect a cycle</a>. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
 <figure><div class="label">FIG. 01 &nbsp; / &nbsp; GEOMETRY</div><h3>How many points keep six parts frozen?</h3>
 <p>Each part is a group of points. In a frozen partition every transfer would make two convex hulls intersect. Compare the sizes of two constructions.</p>
 <label for="dimension">Dimension <output id="dim">5</output></label>
@@ -182,6 +192,76 @@ all('button[data-name]').forEach(b=>b.onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b.nextElementSibling.textContent],{type:'text/plain;charset=utf-8'}));
  a.download=b.dataset.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 });
+// Q013. Two finite traces. Endpoints are checked separately from exact CF matrices.
+if ($('mixed-continued-fractions')) {
+ const panel=document.createElement('figure');
+ panel.id='mixedCF';
+ panel.className='wordDemo';
+ panel.innerHTML=`<div class="label">Q013 &nbsp; / &nbsp; Mixed sum</div>
+ <h3>Keep the two intervals overlapping</h3>
+ <p>We want v − u = t. The top row shows the range of v, the lower row the range of t + u. Each row is split by a white gap. The shorter strip underneath shows the overlap of the two full ranges.</p>
+ <div class="actions"><label>Target t <select id="cfTarget"><option value="4">1/4 · periodic example</option><option value="2">1/2 · shared endpoint</option></select></label></div>
+ <div id="cfTrack"><div id="cfUpper"></div><div id="cfLower"></div><div id="cfOverlap"></div></div>
+ <div id="cfBounds"><span></span><span></span></div>
+ <p id="cfWidth"></p>
+ <div class="actions"><button id="cfPrev">← Back</button><b id="cfStep"></b><button id="cfNext">Next →</button></div>
+ <p id="cfReason" aria-live="polite"></p>
+ <p>Skip keeps the left interval. Take keeps the right one and fixes two more partial quotients. The scale changes with each step. A finite trace only illustrates the proof.</p>`;
+ $('mixed-continued-fractions').querySelector('aside').after(panel);
+ const tau=(Math.sqrt(5)-1)/2;
+ const moves={4:'IR JR IR JL IL JL IL JR IR JR',2:'IR JL jump JL JR IR IL JR'};
+ let step=0;
+ function drawCF(){
+  const target=$('cfTarget').value, actions=moves[target].split(' ');
+  const upper={digits:[],start:1},lower={digits:[],start:2};
+  let reason='The two starting ranges overlap. The aim is to keep fixing digits on both sides.';
+  for(const move of actions.slice(0,step)){
+   if(move==='jump'){
+    upper.digits.push(1);upper.start=1;lower.start=7;
+    reason='Take 1 in the top row and raise the lower digit bound to 7 in the bottom row. This moves the overlap away from 0.5.';
+   }else{
+    const top=move[0]==='I', side=top?upper:lower, take=move[1]==='R';
+    reason=(take?'Take ':'Skip ')+side.start+' in the '+(top?'top':'bottom')+' row.';
+    if(take){side.digits.push(side.start);side.start=1}
+    else side.start++;
+   }
+  }
+  if(target==='2' && step===2) reason+=' Both ranges now begin at 0.5. Always skipping would leave a finite expansion. Try the next step.';
+  if(target==='4' && step===actions.length) reason+=' These prefixes agree with the periodic solution in Section 1.';
+  function cuts(side,shift){
+   const n=side.start;
+   return [0,1/(n+1+tau),1/(n+1),1/(n+tau)].map(tail=>
+    side.digits.reduceRight((x,k)=>1/(k+1/(1+x)),tail)+shift);
+  }
+  const a=cuts(upper,0),b=cuts(lower,1/Number(target));
+  const lo=Math.min(a[0],b[0]), hi=Math.max(a[3],b[3]);
+  const left=Math.max(a[0],b[0]),right=Math.min(a[3],b[3]);
+  function bar(el,x,y){
+   const s=document.createElement('i');
+   s.style.left=(100*(x-lo)/(hi-lo))+'%';
+   s.style.width=(100*(y-x)/(hi-lo))+'%';
+   el.append(s);
+  }
+  function row(id,key,side,c){
+   const el=$(id),digits=side.digits.flatMap(n=>[n,1]);
+   el.textContent=key+' · '+(digits.length?'[0; '+digits.join(', ')+', …]':'no digits fixed')+' · next ≥ '+side.start;
+   bar(el,c[0],c[1]);bar(el,c[2],c[3]);
+  }
+  row('cfUpper','v',upper,a);row('cfLower','u + t',lower,b);
+  $('cfOverlap').replaceChildren();bar($('cfOverlap'),left,right);
+  $('cfBounds').firstChild.textContent=lo.toFixed(7);
+  $('cfBounds').lastChild.textContent=hi.toFixed(7);
+  $('cfWidth').textContent='Overlap width ≈ '+(right-left).toPrecision(6);
+  $('cfStep').textContent=step+' / '+actions.length;
+  $('cfReason').textContent=reason;
+  $('cfPrev').disabled=step===0;
+  $('cfNext').disabled=step===actions.length;
+ }
+ $('cfPrev').onclick=()=>{step--;drawCF()};
+ $('cfNext').onclick=()=>{step++;drawCF()};
+ $('cfTarget').onchange=()=>{step=0;drawCF()};
+ drawCF();
+}
 // Q124. Choose a path going once through each of eight independent bags.
 if ($('four-pair-path')) {
  const panel=document.createElement('figure');

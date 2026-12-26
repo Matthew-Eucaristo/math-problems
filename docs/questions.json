@@ -983,12 +983,13 @@
       "page": 6,
       "section": "Remark 1, equation (11)",
       "question": "When the fractional part of x differs from (√5−1)/2, is x a sum of two infinite simple continued fractions [a₀;1,a₂,1,…] and [1;b₁,1,b₃,…]?",
-      "why": "For D consisting of [0;b₁,1,b₃,…], the first fractional part is one minus an element of D whose first digit is at least two. Study the resulting difference set.",
-      "test": "Every integer x works. Use the same infinite element of D with leading digit at least two on both sides of the difference, and set a₀=x−2.",
-      "slug": "",
+      "why": "Write the fractional parts as 1−u and v. To get v−u, keep their shifted intervals overlapping and force a new digit on each side in turn.",
+      "test": "Yes. The exact difference interval is (−(1−τ), τ) for τ = (√5−1)/2. Its integer translates omit just the specified fractional part. The note includes a periodic example for 1/4.",
+      "slug": "mixed-continued-fractions",
       "group": "Geometry & numbers",
-      "status": "Open",
-      "number": 13
+      "status": "Answer",
+      "number": 13,
+      "recent": true
     },
     {
       "id": "2612.30438",
@@ -2455,8 +2456,7 @@
       "status": "Partial",
       "group": "Graphs",
       "round": 3,
-      "number": 124,
-      "recent": true
+      "number": 124
     },
     {
       "id": "2612.33736",
@@ -3737,6 +3737,36 @@
       "question": "Can one return the ith unlabeled rank-three graded lattice with a given number of atoms and coatoms on demand?",
       "why": "Order the distinct singleton counts and use the stabilizer to choose a unique ordered partition. Exact weighted composition counts allow binary search.",
       "test": "The one-based enumerator returns compressed incidence data without enumerating the preceding lattices. For fixed coatom count the number of arithmetic operations after precomputation grows at most logarithmically in the atom count."
+    },
+    {
+      "id": "2612.39172",
+      "number": 218,
+      "page": 19,
+      "section": "Section 5, second question",
+      "version": 1,
+      "group": "Geometry & numbers",
+      "question": "Is every positive real a product of two infinite simple continued fractions, one with all odd partial quotients equal to 1 and one with all even partial quotients after the integer part equal to 1?",
+      "round": 9,
+      "status": "Answer",
+      "slug": "mixed-continued-fractions",
+      "why": "Write x as (k−u)/(l−v). For rational x start at a shared origin. For irrational x first choose integers k and l so that k−xl is small.",
+      "test": "Yes, with positive factors and second integer part 0. The proposed proof gives infinitely many representations for each target.",
+      "recent": true
+    },
+    {
+      "id": "2612.39172",
+      "number": 219,
+      "page": 20,
+      "section": "Section 5, third question",
+      "version": 1,
+      "group": "Geometry & numbers",
+      "question": "For fixed integers r > 1, what can be said about sums and products of continued fractions with all partial quotients of a specified parity equal to r?",
+      "round": 9,
+      "status": "Partial",
+      "slug": "mixed-continued-fractions",
+      "why": "Compare fractional parts of reciprocals. Allow signed integer parts, which require a separate check when both factors are negative.",
+      "test": "For infinite mixed expansions with odd digits r on one side and even digits r on the other, no integer is a sum and 1/r is never a product. Other arrangements and a full classification remain open here.",
+      "recent": true
     }
   ],
   "companion": [

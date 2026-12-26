@@ -1,5 +1,48 @@
 [
   {
+    "id": "2612.39172",
+    "title": "Representing numbers as sums and products of continued fractions with special partial quotients",
+    "authors": [
+      "Richard Skarka",
+      "Ondřej Turek"
+    ],
+    "date": "2026-12-23",
+    "paperVersion": 1,
+    "slug": "mixed-continued-fractions",
+    "name": "Two alternating continued fractions, one sum and one product",
+    "revision": "906e89b91c218ce8f8d8e8421fa607daa143d143",
+    "files": [
+      "README.md",
+      "Refine.lean",
+      "verify.py"
+    ],
+    "version": "4.37.1",
+    "question": "What happens to sums and products when one expansion fixes odd digits and the other fixes even digits?",
+    "section": "Remark 1 and Section 5, questions 2–3",
+    "answer": "With fixed digit 1 the sum misses exactly one fractional part and every positive product occurs. A larger fixed digit creates obstructions.",
+    "kind": "Proof",
+    "check": "Two proposed answers using one interval argument, plus a partial result for fixed r. Three Lean lemmas check a local interval move and a denominator comparison. Python checks exact finite examples. The infinite descent and fixed-digit obstructions are written arguments for review.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.39172"
+    ],
+    "topics": [
+      [
+        "Q013 · Answer · When the fractional part of x differs from (√5−1)/2, is x a sum of two infinite simple continued fractions [a₀;1,a₂,1,…] and [1;b₁,1,b₃,…]?",
+        "Yes. The exact difference interval is (−(1−τ), τ) for τ = (√5−1)/2. Its integer translates omit just the specified fractional part. The note includes a periodic example for 1/4."
+      ],
+      [
+        "Q218 · Answer · Is every positive real a product of two infinite simple continued fractions, one with all odd partial quotients equal to 1 and one with all even partial quotients after the integer part equal to 1?",
+        "Yes, with positive factors and second integer part 0. The proposed proof gives infinitely many representations for each target."
+      ],
+      [
+        "Q219 · Partial · For fixed integers r > 1, what can be said about sums and products of continued fractions with all partial quotients of a specified parity equal to r?",
+        "For infinite mixed expansions with odd digits r on one side and even digits r on the other, no integer is a sum and 1/r is never a product. Other arrangements and a full classification remain open here."
+      ]
+    ]
+  },
+  {
     "id": "2612.31388",
     "title": "Linear Colourings and Treedepth of Graph Products",
     "authors": [

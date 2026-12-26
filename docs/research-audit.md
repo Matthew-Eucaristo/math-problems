@@ -1,5 +1,21 @@
 # Proof Index research audit · 27 December 2026
 
+## Alternating continued fractions · Q013, Q218 and Q219
+
+**Two proposed answers by one method.** The first two questions concern infinite simple continued fractions, with the odd partial quotients fixed at 1 in one expansion and the even ones fixed at 1 in the other. The integer part is indexed zero and is separate from both restrictions.
+
+* [Q013, Remark 1, p. 6](https://arxiv.org/pdf/2612.39172v1#page=6) asks for equation (11) away from the excluded fractional part. The [proposed proof](https://matthew-eucaristo.github.io/math-problems/research.html#mixed-continued-fractions) gets precisely the stated set. The first question on p. 19 repeats this problem. We count it once.
+* [Q218, p. 19](https://arxiv.org/pdf/2612.39172v1#page=19) asks for a mixed product. The second factor can have integer part zero. The proposed construction gives infinitely many representations for each positive target.
+* **Partial result.** [Q219, p. 20](https://arxiv.org/pdf/2612.39172v1#page=20) asks more generally about fixed digits $r>1$. For the mixed case with two infinite expansions, every integer is excluded as a sum, and $1/r$ is excluded as a product. The argument checks negative factors too. No classification of all attainable targets or all choices of parity is claimed.
+
+The two main proofs share a refinement argument. A split on just one side preserves overlap and strict inequalities between the next gap and the opposite length. Maintaining those inequalities alone could leave a finite expansion. Section 4 deals with coincident left endpoints. Section 5 uses a skipped right interval on the other side to force progress when only one expansion stalls. In the reader, compare the periodic example at $1/4$ with the shared endpoint at $1/2$.
+
+**Source checks.** The [authors' discussion on p. 2](https://arxiv.org/pdf/2612.39172v1#page=2) describes earlier same-parity results. [Tang, Theorems 1.1–1.2, pp. 2–3](https://arxiv.org/pdf/2507.15552v1#page=2) fixes odd partial quotients in both expansions. The versioned source PDFs matched the copies read here. SHA-256 in that order is `e5e0ba842c7870d9900ea76ad8c7b3a89c63833b10c1e408e80ad57ccacd79ba` and `b60aff73ed06fc19b78b23d4292b0c7e2e4feb7c60fff46f83bdae7e5561bc43`. Searches on arXiv for odd-order and even-order partial quotients, the authors, Cantor sets and gap lemmas are limited. No priority or upstream acceptance is asserted.
+
+**Replay.** Run `python3 -I -B scripts/check_research.py mixed-continued-fractions` with Lean 4.37.1. Three Lean lemmas cover the local move given its inequalities and the contact denominator comparison. The formulas for the intervals, the infinite descent and the two obstructions are written proofs for review. The independent matrix calculation checks 936 nodes. Exact quadratic arithmetic checks 11,072 compatible moves at 346 shifts including two near the excluded endpoints, and 583 sample scale ratios. The examples include a polynomial identity for $1/4$ and 1,600 finite checks of the exceptional negative-factor identities. With Playwright and Chromium, `python3 scripts/check_mixed_widget.py` checks both traces and their displayed lengths at two screen widths.
+
+This brings the archive to 217 questions with 100 answers including earlier work with attribution, 40 partial results and 77 open here. There are also 342 substitutions into one series theorem. The counts below are historical snapshots.
+
 ## Q124 · From two copies to arbitrarily many
 
 **Partial result.** [Fath-Tabar and Alikhani, Question 3, pp. 18–19](https://arxiv.org/pdf/2612.31388v1#page=18) ask for an exact formula with arbitrary nonempty fibers. The [new argument](https://matthew-eucaristo.github.io/math-problems/research.html#four-pair-path) gives the formula for independent fibers of every size over any base of treedepth four containing an eight-vertex path. One of two triples of spaces of color parities must form a direct sum. This gives a lower bound of $3m+1$, matching [Theorem 4.11](https://arxiv.org/pdf/2612.31388v1#page=7) in this family. A path on eight vertices has no depth-preserving subgraph in the class of [Corollary 4.12](https://arxiv.org/pdf/2612.31388v1#page=8). Additional edges within fibers can require a larger lower bound. The question remains open in general here.
