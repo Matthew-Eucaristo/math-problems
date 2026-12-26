@@ -1,5 +1,23 @@
 # Proof Index research audit · 26 December 2026
 
+## Slow coloring and a previously resolved spectral gap
+
+**Q175–Q177. One theorem, three answers.** [Mahoney and Rose, v1, p. 16](https://arxiv.org/pdf/2612.32287v1#page=16) ask about the sum-color cost of rectangles, Cartesian products and Ferrers boards. We prove equality with the chromatic sum for all claw-free graphs. The corresponding budget predicate in Lean requires a legal reply to every nonempty marking, with the bill and the next budget bounded by the present budget. Positive integer colors are represented by a schedule of independent sets. Its sum counts each vertex once for each slot up to and including the assigned one. Empty slots are allowed.
+
+The [lower bound and subgraph principle](https://arxiv.org/pdf/1507.06513v2#page=6) are standard (see also [Observation 1.4](https://arxiv.org/pdf/1507.06513v2#page=3)). The upper bound here uses two independent slots at a time. The written proof and Python use paths and cycles. The Lean proof instead reserves a vertex adjacent to an unmarked vertex and disables at most one more mark. `SlowColor.exactBudget`, `SlowColor.fullRook`, `SlowColor.cartesian` and `SlowColor.board` state the budget equivalence and the three conclusions. The hereditary converse in the note is a separate written observation.
+
+The preceding 4 by 5 computation remains archived. The new independent enumeration checks 33,868 labeled graphs through six vertices, comparing minimax and color-class partitions. All 16,113 claw-free cases agree. The 38,654 one-round tests cover every marking for the selected degree-sorted labelings. The extra 72 rectangle games use a fixed seed.
+
+**Q201. Prior work.** The [December 8 preprint of Najmias and Tetali](https://arxiv.org/pdf/2612.13484v1#page=16) poses the exact-gap conjecture. [Chen and Peres, December 13, Theorem 1.2](https://arxiv.org/pdf/2612.20487v1#page=2) resolve it, including multiplicity. A neighbor has probability 1/(2n²) under independent draws with replacement. Hence multiplying their gap 1/(2n) by 2n² gives the requested n. Their [equation (75)](https://arxiv.org/pdf/2612.20487v1#page=25) uses this scale directly. Independent entrywise checks cover both walk definitions through n = 7. Exact integer elimination checks the gaps through n = 6. This record credits the later preprint and adds no original solution to that question.
+
+### Reproduction and search scope
+
+Run `python3 -I -B scripts/check_research.py slow-claw-free dyck-exchange-normalization` using Lean 4.37.1. All eleven axiom reports use only the accepted standard axioms. With Chromium and Playwright run `python3 -I -B scripts/check_rook_widget.py`. It checks all 4,095 possible first markings and a complete game at two viewport widths.
+
+Searches on arXiv included slow coloring, claw-free graphs, Ferrers rook graphs, sum-color cost and the Dyck spectral gap. In addition to the sources above we checked the slow-coloring papers [on trees](https://arxiv.org/abs/1612.04702v3), [on sparse graphs](https://arxiv.org/abs/1801.06754v4) and [on 3k-connected graphs](https://arxiv.org/abs/2304.01368v1) for relevant terminology. The Left to Solve searches returned a different rook-polynomial question and existing Dyck problem proposals [295464](https://github.com/lefttosolve2/open-math-agents/pull/295464) and [299018](https://github.com/lefttosolve2/open-math-agents/pull/299018). No duplicate proposal was filed. These checks establish neither priority nor external acceptance.
+
+The 215 tracked questions now include 97 answered entries, 38 partial results and 80 open here. Answered entries include attributed prior results. Another 342 series evaluations use one shared theorem. There are 104 research notes.
+
 ## Almost spanning cycles in the exact dice graph
 
 **One construction, four questions.** The starting point is Vadim Genkin, [Long non-transitive cycles of dice](https://arxiv.org/abs/2612.35806v1), [definitions](https://arxiv.org/pdf/2612.35806v1#page=1), [Theorem 1.1](https://arxiv.org/pdf/2612.35806v1#page=2) and [Section 11](https://arxiv.org/pdf/2612.35806v1#page=18). The December 15 version and its precise strict-win threshold were checked against the PDF. Its SHA-256 is `59142654067b97b10c490f2ae4c88004214efa8f80104ffeefc0e416060f2374`.

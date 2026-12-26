@@ -22,9 +22,15 @@ problems/
 
 ### 26 December 2026
 
-[Join two dice cycles](docs/research.html#dice-density) and count the wins before and after swapping their destinations. One construction gives proposed answers to the two density questions in Genkin’s [Problem 11.1](https://arxiv.org/pdf/2612.35806v1#page=18). It also gives partial results on exact equality and the attainable lengths. The [argument and checks](problems/dice-density/) include two explicit cycles and seven Lean lemmas. The global proof awaits independent review.
+[Play slow coloring on a 3 by 4 board](https://matthew-eucaristo.github.io/math-problems/research.html#slow-claw-free). A single [Lean proof](problems/slow-claw-free/Strategy.lean) gives the exact sum-color cost on claw-free graphs and answers [Conjectures 3.10–3.12](https://arxiv.org/pdf/2612.32287v1#page=16) about rook boards and Cartesian products. [Read the two-slot strategy and verification instructions](problems/slow-claw-free/).
 
-Select **Latest results** in the [offline reader](docs/research.html) for Q102–Q105. The 102 notes cover 215 questions, with 93 proposed answers, 41 partial results and 81 open here. The additional 342 series entries share one theorem.
+[The Dyck exchange gap](problems/dyck-exchange-normalization/) was determined by Chen and Peres. The note relates the two random-walk conventions and checks the small matrices using integer arithmetic.
+
+Select **Latest results** in the [offline reader](docs/research.html) to find Q175–Q177 and Q201. The 104 notes cover 215 questions, including 97 answered entries, 38 partial results and 80 open here. Answered entries include prior solutions with attribution. Another 342 entries use one shared theorem for series.
+
+### Long cycles of dice
+
+[Join two dice cycles](docs/research.html#dice-density) and count the wins before and after swapping their destinations. One construction gives proposed answers to the two density questions in Genkin’s [Problem 11.1](https://arxiv.org/pdf/2612.35806v1#page=18). It also gives partial results on exact equality and the attainable lengths. The [argument and checks](problems/dice-density/) include two explicit cycles and seven Lean lemmas. The global proof awaits independent review.
 
 ### Profiles, arcs and landmarks
 

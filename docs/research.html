@@ -108,13 +108,23 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 #diceGrid .scoreWin,#diceSwap b{background:var(--green);color:white}
 #diceSwap{font:600 17px/1.9 var(--mono);letter-spacing:.04em}
 #diceSwap b{border-radius:3px;padding:1px 0}
+#rookBoard{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:430px;margin:15px auto}
+#rookBoard button{padding:9px 3px;font:700 16px var(--mono);color:var(--ink)}
+#rookBoard small{display:block;font-size:13px;margin-top:5px}
+#rookBoard [aria-pressed=true]{background:#ffe7a6;border-color:#ac7825}
+#rookBoard [data-reply=true],#rookGo:not(:disabled){background:var(--green);color:white}
+#rookBoard button:disabled{background:#dfe6e4;color:#697975;border-color:transparent}
+#rookBudget{font:600 15px var(--mono);text-align:center}
+#rookTrace{margin-top:12px}
+#rookTrace td,#rookTrace th{padding:8px 6px}
+.wordDemo button:disabled{cursor:default}
 </style>
 <nav><a href="#index">● &nbsp;Proof Index</a><span>Matthew Eucaristo &nbsp;/&nbsp; 26 Dec 2026</span><a href="#archive">Earlier notes ↓</a></nav>
 <main><div id="index">
 <header><div><div class="label">RESEARCH NOTES &nbsp; / &nbsp; DECEMBER 2026</div>
 <h1>557 entries<span style="color:var(--orange)">.</span></h1>
-<p>201 questions from 82 recent papers, 14 more from earlier work, OEIS and Left to Solve, and 342 empirical series identities evaluated with one shared proof. Browse 102 notes, including earlier work.</p>
-<p>Read every note and save its code offline. <a href="#dice-density">Join two dice cycles</a>. <a href="#hofstadter-gaussian-rate">Compare Gaussian profiles</a> or <a href="#baxter-face-bijection">color an arc</a>. <a href="#mixed-cycle-obstructions">Test three paths</a>. <a href="#shortest-palindrome-witness">Split a binary word</a> or <a href="#cycle-reflection">reflect a cycle</a>. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
+<p>201 questions from 82 recent papers, 14 more from earlier work, OEIS and Left to Solve, and 342 empirical series identities evaluated with one shared proof. Browse 104 notes, including earlier work.</p>
+<p>Read every note and save its code offline. <a href="#slow-claw-free">Play slow coloring</a>. <a href="#dice-density">Join two dice cycles</a>. <a href="#hofstadter-gaussian-rate">Compare Gaussian profiles</a> or <a href="#baxter-face-bijection">color an arc</a>. <a href="#mixed-cycle-obstructions">Test three paths</a>. <a href="#shortest-palindrome-witness">Split a binary word</a> or <a href="#cycle-reflection">reflect a cycle</a>. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
 <figure><div class="label">FIG. 01 &nbsp; / &nbsp; GEOMETRY</div><h3>How many points keep six parts frozen?</h3>
 <p>Each part is a group of points. In a frozen partition every transfer would make two convex hulls intersect. Compare the sizes of two constructions.</p>
 <label for="dimension">Dimension <output id="dim">5</output></label>
@@ -124,36 +134,36 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <p><a href="#thin-lift">See the construction and proof →</a></p></figure></header>
 <div class="band"><b>Identity</b> labels one exact substitution into a common theorem. The original conjectures are Simon Plouffe’s. OEIS data and adapted formulas © OEIS Foundation, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <b>Answer</b> covers the stated question under its assumptions. <b>Partial</b> covers a subcase, bound or restriction. <b>Open</b> gives a starting test or approach. Several questions can share a note. Formal checks apply only to the named Lean statements. These AI-assisted drafts carry no claim of priority, peer review or acceptance by Left to Solve.</div>
 <div class="actions"><input id="search" type="search" aria-label="Search the questions" placeholder="Search a question, source, author or ID…"><select id="round" aria-label="Research round"><option value="">All rounds</option><option value="recent">Latest results · 4</option><option value="3">Second collection · 446</option><option value="2">First 100</option></select><select id="subject" aria-label="Filter by subject"><option value="">All subjects</option><option>Dedekind eta</option><option>Euler products</option><option>Games &amp; strategies</option><option>Geometry &amp; numbers</option><option>Graphs</option><option>Jacobi theta</option><option>Lattice points</option><option>Lattice walks</option><option>Lattices</option><option>Left to Solve</option><option>OEIS</option><option>Permutations</option><option>Ramanujan theta</option><option>Triangular numbers</option><option>Words &amp; orders</option></select></div>
-<div class="filters"><button data-filter="" aria-pressed="true">All 557</button><button data-filter="Answer">Answers 93</button><button data-filter="Partial">Partial 41</button><button data-filter="Open">Open 81</button><button data-filter="Identity">Identities 342</button><span id="matches" aria-live="polite" class="compact"></span></div>
+<div class="filters"><button data-filter="" aria-pressed="true">All 557</button><button data-filter="Answer">Answers 97</button><button data-filter="Partial">Partial 38</button><button data-filter="Open">Open 80</button><button data-filter="Identity">Identities 342</button><span id="matches" aria-live="polite" class="compact"></span></div>
 <p id="empty" hidden>No matches. <button id="reset">Reset filters</button></p>
-<div id="cards"><section class="card" id="q102" data-round="3" data-recent="1" data-group="Graphs" data-status="Answer">
-<div class="label"><a href="#q102">Q102</a><b class="Answer">Answer</b>Graphs</div>
-<h3>Does a longest directed dice cycle cover a positive fraction of all dice for all large n, or even a fraction tending to one?</h3>
-<p>The proposed longest-cycle fraction tends to one. For every fixed A &gt; 0 the missing fraction is o(n⁻ᴬ).</p>
-<details><summary>Approach and source</summary><p>Rotate blocks of 13 ranks, then use three-way choices to tune the exact win count. Join cycles by exchanging targets.</p>
-<p>Long non-transitive cycles of dice<br>Vadim Genkin · 2026-12-15</p></details>
-<footer><a class="cta" href="#dice-density">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.35806v1#page=18" target="_blank" rel="noopener noreferrer">2612.35806v1 · p. 18 ↗</a><span>Problem 11.1, density and Conjecture 11.3 on p. 19</span></footer></section>
-<section class="card" id="q103" data-round="3" data-recent="1" data-group="Graphs" data-status="Answer">
-<div class="label"><a href="#q103">Q103</a><b class="Answer">Answer</b>Graphs</div>
-<h3>Does the largest union of disjoint directed cycles in Gₙ cover a fraction tending to one of the n-sided dice?</h3>
-<p>The maximum packing also covers a fraction tending to one.</p>
-<details><summary>Approach and source</summary><p>A single directed cycle is an admissible packing. Use the same cycle as for Q102.</p>
-<p>Long non-transitive cycles of dice<br>Vadim Genkin · 2026-12-15</p></details>
-<footer><a class="cta" href="#dice-density">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.35806v1#page=18" target="_blank" rel="noopener noreferrer">2612.35806v1 · p. 18 ↗</a><span>Problem 11.1, packing density</span></footer></section>
-<section class="card" id="q104" data-round="3" data-recent="1" data-group="Graphs" data-status="Partial">
-<div class="label"><a href="#q104">Q104</a><b class="Partial">Partial</b>Graphs</div>
-<h3>Is the circumference of Gₙ equal to the maximum number of dice covered by vertex-disjoint cycles for every n≥7?</h3>
-<p>The ratio c(n)/ν(Gₙ) approaches one faster than any inverse power. Exact equality for every n ≥ 7 remains open here.</p>
-<details><summary>Approach and source</summary><p>Compare both optima with the common upper bound given by the number of dice.</p>
-<p>Long non-transitive cycles of dice<br>Vadim Genkin · 2026-12-15</p></details>
-<footer><a class="cta" href="#dice-density">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.35806v1#page=19" target="_blank" rel="noopener noreferrer">2612.35806v1 · p. 19 ↗</a><span>Conjecture 11.2</span></footer></section>
-<section class="card" id="q105" data-round="3" data-recent="1" data-group="Graphs" data-status="Partial">
-<div class="label"><a href="#q105">Q105</a><b class="Partial">Partial</b>Graphs</div>
-<h3>Does Gₙ contain directed cycles of every length from 3 through its circumference for each n≥7?</h3>
-<p>For each fixed A &gt; 0, all lengths from 3 through ⌊(1−n⁻ᴬ)N⌋ occur for large n, where N counts all dice. The last lengths up to c(n) remain unresolved.</p>
-<details><summary>Approach and source</summary><p>Grow a connected subtree of 13-cycles and attach up to twelve cycles of length 129,999 to fill all residues.</p>
-<p>Long non-transitive cycles of dice<br>Vadim Genkin · 2026-12-15</p></details>
-<footer><a class="cta" href="#dice-density">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.35806v1#page=19" target="_blank" rel="noopener noreferrer">2612.35806v1 · p. 19 ↗</a><span>Problem 11.4</span></footer></section>
+<div id="cards"><section class="card" id="q175" data-round="3" data-recent="1" data-group="Graphs" data-status="Answer">
+<div class="label"><a href="#q175">Q175</a><span id="q136" class="alias">also Q136</span><b class="Answer">Answer</b>Graphs</div>
+<h3>Does slow coloring on every m by n rectangular rook graph with m ≤ n cost exactly m·n(n+1)/2?</h3>
+<p>Yes. On an m by n rectangle with m ≤ n the cost and chromatic sum are both m·n(n+1)/2.</p>
+<details><summary>Approach and source</summary><p>Use a cyclic row schedule. At each marking shift independent sets toward the current move, from the latest slot back to the first.</p>
+<p>Slow Coloring of Ferrers Rook Graphs<br>Thomas Mahoney, Joe Rose IV · 2026-12-19</p></details>
+<footer><a class="cta" href="#slow-claw-free">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.32287v1#page=16" target="_blank" rel="noopener noreferrer">2612.32287v1 · p. 16 ↗</a><span>Conjecture 3.10</span></footer></section>
+<section class="card" id="q176" data-round="3" data-recent="1" data-group="Graphs" data-status="Answer">
+<div class="label"><a href="#q176">Q176</a><b class="Answer">Answer</b>Graphs</div>
+<h3>Does the same slow-color cost formula hold for H □ Kₙ whenever H has m ≤ n vertices?</h3>
+<p>For every H on m ≤ n vertices, H □ Kₙ has that same cost and chromatic sum.</p>
+<details><summary>Approach and source</summary><p>The row cliques still force the lower bound, and any legal Painter strategy for the full rectangle remains legal after deleting conflicts.</p>
+<p>Slow Coloring of Ferrers Rook Graphs<br>Thomas Mahoney, Joe Rose IV · 2026-12-19</p></details>
+<footer><a class="cta" href="#slow-claw-free">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.32287v1#page=16" target="_blank" rel="noopener noreferrer">2612.32287v1 · p. 16 ↗</a><span>Conjecture 3.11</span></footer></section>
+<section class="card" id="q177" data-round="3" data-recent="1" data-group="Graphs" data-status="Answer">
+<div class="label"><a href="#q177">Q177</a><span id="q137" class="alias">also Q137</span><b class="Answer">Answer</b>Graphs</div>
+<h3>Does the slow-color minimax score equal the chromatic sum for every Ferrers rook graph?</h3>
+<p>Equality holds for every Ferrers diagram, every finite rook board and every claw-free graph.</p>
+<details><summary>Approach and source</summary><p>In a claw-free graph two independent sets induce disjoint paths and even cycles. Split their components into two slots so every marked vertex is paid for.</p>
+<p>Slow Coloring of Ferrers Rook Graphs<br>Thomas Mahoney, Joe Rose IV · 2026-12-19</p></details>
+<footer><a class="cta" href="#slow-claw-free">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.32287v1#page=16" target="_blank" rel="noopener noreferrer">2612.32287v1 · p. 16 ↗</a><span>Conjecture 3.12</span></footer></section>
+<section class="card" id="q201" data-round="3" data-recent="1" data-group="Words &amp; orders" data-status="Answer">
+<div class="label"><a href="#q201">Q201</a><b class="Answer">Answer</b>Words &amp; orders</div>
+<h3>Does the unnormalized exchange Laplacian on Catalan paths of semilength n have spectral gap exactly n for every n ≥ 2?</h3>
+<p>Previously solved by Chen and Peres, arXiv:2612.20487v1, Theorem 1.2. The unnormalized gap is n. The eigenspace has dimension one for n = 2 and two for n ≥ 3.</p>
+<details><summary>Approach and source</summary><p>A legal exchange arises from just one unordered pair and from two ordered pairs. The two walk conventions therefore use different denominators.</p>
+<p>Mixing Time of a Random Transpositions Chain on Dyck Paths<br>Gabriel Najmias, Prasad Tetali · 2026-12-08</p></details>
+<footer><a class="cta" href="#dyck-exchange-normalization">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.13484v1#page=16" target="_blank" rel="noopener noreferrer">2612.13484v1 · p. 16 ↗</a><span>§6(2), exact spectral gap</span></footer></section>
 <section class="card" id="q213" data-round="8" data-recent="0" data-group="Left to Solve" data-status="Answer">
 <div class="label"><a href="#q213">Q213</a><b class="Answer">Answer</b>Left to Solve</div>
 <h3>Which recurrence holds for the A000382 program, and does one quarter of the fourth cyclic permutation column give the same answer?</h3>
@@ -238,6 +248,34 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <details><summary>Approach and source</summary><p>The known lower exponent exceeds 1.728 and the vertex count gives 2 as an upper bound.</p>
 <p>Long non-transitive cycles of dice<br>Vadim Genkin · 2026-12-15</p></details>
 <footer><a class="cta" href="#dice-cycle-exponent">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.35806v1#page=18" target="_blank" rel="noopener noreferrer">2612.35806v1 · p. 18 ↗</a><span>Problem 11.1, first question</span></footer></section>
+<section class="card" id="q102" data-round="3" data-recent="0" data-group="Graphs" data-status="Answer">
+<div class="label"><a href="#q102">Q102</a><b class="Answer">Answer</b>Graphs</div>
+<h3>Does a longest directed dice cycle cover a positive fraction of all dice for all large n, or even a fraction tending to one?</h3>
+<p>The proposed longest-cycle fraction tends to one. For every fixed A &gt; 0 the missing fraction is o(n⁻ᴬ).</p>
+<details><summary>Approach and source</summary><p>Rotate blocks of 13 ranks, then use three-way choices to tune the exact win count. Join cycles by exchanging targets.</p>
+<p>Long non-transitive cycles of dice<br>Vadim Genkin · 2026-12-15</p></details>
+<footer><a class="cta" href="#dice-density">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.35806v1#page=18" target="_blank" rel="noopener noreferrer">2612.35806v1 · p. 18 ↗</a><span>Problem 11.1, density and Conjecture 11.3 on p. 19</span></footer></section>
+<section class="card" id="q103" data-round="3" data-recent="0" data-group="Graphs" data-status="Answer">
+<div class="label"><a href="#q103">Q103</a><b class="Answer">Answer</b>Graphs</div>
+<h3>Does the largest union of disjoint directed cycles in Gₙ cover a fraction tending to one of the n-sided dice?</h3>
+<p>The maximum packing also covers a fraction tending to one.</p>
+<details><summary>Approach and source</summary><p>A single directed cycle is an admissible packing. Use the same cycle as for Q102.</p>
+<p>Long non-transitive cycles of dice<br>Vadim Genkin · 2026-12-15</p></details>
+<footer><a class="cta" href="#dice-density">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.35806v1#page=18" target="_blank" rel="noopener noreferrer">2612.35806v1 · p. 18 ↗</a><span>Problem 11.1, packing density</span></footer></section>
+<section class="card" id="q104" data-round="3" data-recent="0" data-group="Graphs" data-status="Partial">
+<div class="label"><a href="#q104">Q104</a><b class="Partial">Partial</b>Graphs</div>
+<h3>Is the circumference of Gₙ equal to the maximum number of dice covered by vertex-disjoint cycles for every n≥7?</h3>
+<p>The ratio c(n)/ν(Gₙ) approaches one faster than any inverse power. Exact equality for every n ≥ 7 remains open here.</p>
+<details><summary>Approach and source</summary><p>Compare both optima with the common upper bound given by the number of dice.</p>
+<p>Long non-transitive cycles of dice<br>Vadim Genkin · 2026-12-15</p></details>
+<footer><a class="cta" href="#dice-density">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.35806v1#page=19" target="_blank" rel="noopener noreferrer">2612.35806v1 · p. 19 ↗</a><span>Conjecture 11.2</span></footer></section>
+<section class="card" id="q105" data-round="3" data-recent="0" data-group="Graphs" data-status="Partial">
+<div class="label"><a href="#q105">Q105</a><b class="Partial">Partial</b>Graphs</div>
+<h3>Does Gₙ contain directed cycles of every length from 3 through its circumference for each n≥7?</h3>
+<p>For each fixed A &gt; 0, all lengths from 3 through ⌊(1−n⁻ᴬ)N⌋ occur for large n, where N counts all dice. The last lengths up to c(n) remain unresolved.</p>
+<details><summary>Approach and source</summary><p>Grow a connected subtree of 13-cycles and attach up to twelve cycles of length 129,999 to fill all residues.</p>
+<p>Long non-transitive cycles of dice<br>Vadim Genkin · 2026-12-15</p></details>
+<footer><a class="cta" href="#dice-density">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.35806v1#page=19" target="_blank" rel="noopener noreferrer">2612.35806v1 · p. 19 ↗</a><span>Problem 11.4</span></footer></section>
 <section class="card" id="q106" data-round="3" data-recent="0" data-group="Graphs" data-status="Partial">
 <div class="label"><a href="#q106">Q106</a><b class="Partial">Partial</b>Graphs</div>
 <h3>What is the least minimum degree forcing a k-block for each k≥4?</h3>
@@ -707,27 +745,6 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <details><summary>Approach and source</summary><p>Condition on the number of dots shared by a prefix and the bottom strip. The conditional law then depends on a smaller overlap profile.</p>
 <p>Avoiding All Patterns Except One<br>Karolína Jediná, Vít Jelínek · 2026-12-09</p></details>
 <footer><a class="cta" href="#admissible-overlap-limits">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.14788v1#page=16" target="_blank" rel="noopener noreferrer">2612.14788v1 · p. 16 ↗</a><span>§5, concluding remarks</span></footer></section>
-<section class="card" id="q175" data-round="3" data-recent="0" data-group="Words &amp; orders" data-status="Partial">
-<div class="label"><a href="#q175">Q175</a><span id="q136" class="alias">also Q136</span><b class="Partial">Partial</b>Words &amp; orders</div>
-<h3>Does slow coloring on every m by n rectangular rook graph with m ≤ n cost exactly m·n(n+1)/2?</h3>
-<p>The full 4 by 4 and 4 by 5 boards have exact minimax costs 40 and 60. A bitset sweep covers every nonempty marking.</p>
-<details><summary>Approach and source</summary><p>For each possible response, its continuation cost serves many different choices of marked cells. Full minimax gives cost 12 on the 2 by 3 board. A proof for all sizes would need to control future losses after an unbalanced move.</p>
-<p>Slow Coloring of Ferrers Rook Graphs<br>Thomas Mahoney, Joe Rose IV · 2026-12-19</p></details>
-<footer><a class="cta" href="#ferrers-rook-four">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.32287v1#page=16" target="_blank" rel="noopener noreferrer">2612.32287v1 · p. 16 ↗</a><span>Conjecture 3.10</span></footer></section>
-<section class="card" id="q176" data-round="3" data-recent="0" data-group="Words &amp; orders" data-status="Partial">
-<div class="label"><a href="#q176">Q176</a><b class="Partial">Partial</b>Words &amp; orders</div>
-<h3>Does the same slow-color cost formula hold for H □ Kₙ whenever H has m ≤ n vertices?</h3>
-<p>The verified rectangles imply costs 40 and 60 for every four-vertex H with n = 4 and n = 5 respectively. This implication uses no separate game searches.</p>
-<details><summary>Approach and source</summary><p>Row cliques force the proposed lower bound, while completing H to a clique gives a matching upper bound whenever the rectangle case holds.</p>
-<p>Slow Coloring of Ferrers Rook Graphs<br>Thomas Mahoney, Joe Rose IV · 2026-12-19</p></details>
-<footer><a class="cta" href="#ferrers-rook-four">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.32287v1#page=16" target="_blank" rel="noopener noreferrer">2612.32287v1 · p. 16 ↗</a><span>Conjecture 3.11</span></footer></section>
-<section class="card" id="q177" data-round="3" data-recent="0" data-group="Words &amp; orders" data-status="Partial">
-<div class="label"><a href="#q177">Q177</a><span id="q137" class="alias">also Q137</span><b class="Partial">Partial</b>Words &amp; orders</div>
-<h3>Does the slow-color minimax score equal the chromatic sum for every Ferrers rook graph?</h3>
-<p>All 126 Ferrers diagrams contained in a 4 by 5 box, including the empty one, give equality under two independent score recurrences. The computation encounters 1,370 board states.</p>
-<details><summary>Approach and source</summary><p>Ferrers starting positions may leave arbitrary boards. Canonicalizing rows and columns makes the full game tree manageable in a small box. The checker finds both values equal to 10 for the Ferrers shape (3,2,1), using marked-set recursion and all-remaining-set recursion independently.</p>
-<p>Slow Coloring of Ferrers Rook Graphs<br>Thomas Mahoney, Joe Rose IV · 2026-12-19</p></details>
-<footer><a class="cta" href="#ferrers-rook-four">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.32287v1#page=16" target="_blank" rel="noopener noreferrer">2612.32287v1 · p. 16 ↗</a><span>Conjecture 3.12</span></footer></section>
 <section class="card" id="q178" data-round="3" data-recent="0" data-group="Words &amp; orders" data-status="Partial">
 <div class="label"><a href="#q178">Q178</a><b class="Partial">Partial</b>Words &amp; orders</div>
 <h3>For which lengths n is every upward-closed subset of the proper nontrivial divisors realizable as the increasing-root counts of a permutation?</h3>
@@ -889,13 +906,6 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <details><summary>Approach and source</summary><p>The known counterexamples demonstrate that a small expected frequency does not by itself control conditioning on absence.</p>
 <p>Asymptotic popularities of consecutive patterns in permutations<br>Igor Kleiner · 2026-12-02</p></details>
 <footer><a class="cta" href="#zero-popularity-growth">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.19116v2#page=27" target="_blank" rel="noopener noreferrer">2612.19116v2 · p. 27 ↗</a><span>§11, deletion of rare patterns</span></footer></section>
-<section class="card" id="q201" data-round="3" data-recent="0" data-group="Words &amp; orders" data-status="Open">
-<div class="label"><a href="#q201">Q201</a><b class="Open">Open</b>Words &amp; orders</div>
-<h3>Does the unnormalized exchange Laplacian on Catalan paths of semilength n have spectral gap exactly n for every n ≥ 2?</h3>
-<p>For n = 2 the two paths UUDD and UDUD differ by one exchange. The two-vertex Laplacian has eigenvalues 0 and 2. The paper reports numerical evidence up through n = 19.</p>
-<details><summary>Approach and source</summary><p>The explicit eigenfunction establishes the upper bound and the decomposition in the appendix reduces the missing inequality to a quotient operator.</p>
-<p>Mixing Time of a Random Transpositions Chain on Dyck Paths<br>Gabriel Najmias, Prasad Tetali · 2026-12-08</p></details>
-<footer><a href="https://arxiv.org/pdf/2612.13484v1#page=16" target="_blank" rel="noopener noreferrer">2612.13484v1 · p. 16 ↗</a><span>§6(2), exact spectral gap</span></footer></section>
 <section class="card" id="q202" data-round="3" data-recent="0" data-group="Words &amp; orders" data-status="Answer">
 <div class="label"><a href="#q202">Q202</a><b class="Answer">Answer</b>Words &amp; orders</div>
 <h3>Is there a direct bijection from nonempty faces of the Baxter-tableau cubical complex Xₙ to two-colored noncrossing partitions on n+1 vertices?</h3>
@@ -7923,6 +7933,968 @@ if __name__ == &quot;__main__&quot;:
 <a class="archive" href="#rajchgot-denominator"><span>2612.29788</span>A denominator for every pair of Rajchgot defects →</a>
 <a class="archive" href="#partition-offsets"><span>2612.35794</span>When the partition graphs stabilize →</a></div>
 </div>
+<article id="slow-claw-free" hidden>
+<a class="back" href="#index">← Question index</a>
+<div class="label">2612.32287v1 · Conjectures 3.10–3.12 <a href="#q175">Q175</a> <a href="#q176">Q176</a> <a href="#q177">Q177</a></div>
+<h1>Slow coloring costs exactly the chromatic sum on claw-free graphs</h1>
+<aside><b>Verification scope</b><br>Lean proves the equivalence of Painter budgets and color-sum budgets on claw-free graphs, the arbitrary-board case and the two exact rectangle formulas. Python compares independent minimax and partition computations on 33,868 labeled graphs through six vertices. <a href="#slow-claw-free-files">Source files ↓</a></aside>
+<p><strong>Theorem.</strong> For every finite simple claw-free graph, Painter can guarantee a total bill at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> precisely when the graph admits a proper coloring by positive integers of sum at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>. Consequently the slow-coloring value equals the chromatic sum.</p>
+<p>This gives affirmative answers to <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.32287v1#page=16">Mahoney and Rose, <em>Slow Coloring of Ferrers Rook Graphs</em>, Conjectures 3.10–3.12, p. 16</a>. The argument applies to every shape of rook board. In particular it handles the irregular shapes left after playing on a rectangle.</p>
+<h2 id="slow-claw-free-from-a-coloring-to-a-budget">From a coloring to a budget</h2>
+<p>In the <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.32287v1#page=1">game</a>, Lister marks a nonempty set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> of the uncolored vertices and earns <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><mi>M</mi><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|M|</annotation></semantics></math>. Painter colors an independent subset of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> with a fresh color. A nonempty response suffices. Passing would pay a positive amount to face the same position. The total score is minimized by Painter and maximized by Lister.</p>
+<p>Lister can mark everything every turn. A vertex colored in round <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> is then charged <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> times. The resulting coloring is proper, so the bill is at least the minimum color sum <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Σ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Sigma(G)</annotation></semantics></math>. This is the lower bound in <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/1507.06513v2#page=6">Mahoney, Puleo and West, Theorem 2.2</a>.</p>
+<p>For the upper bound, take any proper coloring. Regard its color classes as a schedule <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>C</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">C_1,\ldots,C_d</annotation></semantics></math> of independent sets with cost</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>d</mi></munderover><mi>t</mi><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>C</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+F=\sum_{t=1}^d t\,|C_t|.
+</annotation></semantics></math></p>
+<p>Here the subscripts are prospective time slots. After Lister chooses <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>, we will move marked vertices one slot earlier at a time. Those that reach slot zero are colored immediately. The remaining slots will be a valid schedule for the next round.</p>
+<h2 id="slow-claw-free-why-two-slots-suffice-at-each-step">Why two slots suffice at each step</h2>
+<p>Begin with an empty set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> beyond the last slot. Process <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mi>d</mi><mo>,</mo><mi>d</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t=d,d-1,\ldots,1</annotation></semantics></math>. At the start of a step, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> is a marked independent set that has reached slot <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> from later slots, disjoint from the untouched class <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>t</mi></msub><annotation encoding="application/x-tex">C_t</annotation></semantics></math>. These two sets may conflict with each other.</p>
+<p>Consider the graph induced by their union. It is bipartite. No vertex can have three neighbors across the bipartition, as those three independent neighbors and their common neighbor would induce a claw <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mrow><mn>1</mn><mo>,</mo><mn>3</mn></mrow></msub><annotation encoding="application/x-tex">K_{1,3}</annotation></semantics></math>. Every connected component is therefore an isolated vertex, a path or an even cycle. Its two sides differ in size by at most one.</p>
+<p>In each component let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> denote the side in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>t</mi></msub><annotation encoding="application/x-tex">C_t</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> the side in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>. Take one side for the next earlier slot, as follows.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Condition</th>
+<th>Advance to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t-1</annotation></semantics></math></th>
+<th>Leave at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>All of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> is marked and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>A</mi><mo stretchy="false" form="postfix">|</mo><mo>&gt;</mo><mo stretchy="false" form="prefix">|</mo><mi>B</mi><mo stretchy="false" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">\lvert A\rvert&gt;\lvert B\rvert</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>Otherwise</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>If some vertex of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> is unmarked, at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>A</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>−</mo><mn>1</mn><mo>≤</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>B</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">|A|-1\le |B|</annotation></semantics></math> of its vertices are marked. Thus in every case we advance <strong>at least as many vertices as the number of marks in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math></strong>. They need not be the very same vertices. Components are disjoint and nonadjacent, so the two new slots are independent. The advancing union becomes the new <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>, and the other union is the finalized class <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>t</mi></msub><annotation encoding="application/x-tex">D_t</annotation></semantics></math>.</p>
+<p>Each move of a vertex by one slot saves one unit. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>t</mi></msub><annotation encoding="application/x-tex">P_t</annotation></semantics></math> is the set advanced at step <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>, the new schedule satisfies</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>−</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>d</mi></munderover><mi>t</mi><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>D</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>d</mi></munderover><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>P</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>≥</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>d</mi></munderover><mrow><mo stretchy="true" form="prefix">|</mo><mi>M</mi><mo>∩</mo><msub><mi>C</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>M</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+F-\sum_{t=1}^d t\,|D_t|
+=\sum_{t=1}^d |P_t|
+\ge\sum_{t=1}^d |M\cap C_t|=|M|.
+</annotation></semantics></math></p>
+<p>The set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mn>1</mn></msub><annotation encoding="application/x-tex">P_1</annotation></semantics></math> in slot zero is nonempty. The first processed class containing a mark advances something, and in subsequent steps the number advanced never decreases, since in each component we take at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><mi>B</mi><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|B|</annotation></semantics></math>. Color <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mn>1</mn></msub><annotation encoding="application/x-tex">P_1</annotation></semantics></math> now. The remaining schedule costs at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>M</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">F-|M|</annotation></semantics></math>. Repeating with that schedule pays for all later moves. Starting with a minimum-sum coloring proves the theorem.</p>
+<h3 id="slow-claw-free-example-on-two-rows">Example on two rows</h3>
+<p>Start with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mn>1</mn><mo>,</mo><mi>B</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(A1,B2)</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mn>2</mn><mo>,</mo><mi>B</mi><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(A2,B3)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mn>3</mn><mo>,</mo><mi>B</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(A3,B1)</annotation></semantics></math>, costing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>6</mn><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">2+4+6=12</annotation></semantics></math>. Mark <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mn>1</mn><mo>,</mo><mi>A</mi><mn>2</mn><mo>,</mo><mi>A</mi><mn>3</mn><mo>,</mo><mi>B</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">A1,A2,A3,B2</annotation></semantics></math>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Slot processed</th>
+<th>Advance</th>
+<th>Leave</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3</td>
+<td>A3</td>
+<td>B1</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>A3</td>
+<td>A2, B3</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>A3, B2</td>
+<td>A1</td>
+</tr>
+</tbody>
+</table>
+<p>In slot 2 the two conflicts meet at A3. B3 is unmarked, so A3 continues. Painter colors A3 and B2. The remaining plan costs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">1+4+3=8</annotation></semantics></math>, leaving exactly four units to pay for the marks.</p>
+<h2 id="slow-claw-free-the-three-consequences">The three consequences</h2>
+<ul>
+<li><strong>Conjecture 3.12.</strong> A rook graph has one vertex per occupied cell, adjacent exactly along a common row or column. Every neighborhood is covered by two cliques, so it is claw-free. The theorem covers every Ferrers diagram and in fact every finite set of cells. It also applies to all line graphs by using the two endpoints of each edge.</li>
+<li><strong>Conjecture 3.10.</strong> In an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> rectangle with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≤</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">m\le n</annotation></semantics></math>, each row requires <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> distinct positive colors, giving the lower bound <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">mn(n+1)/2</annotation></semantics></math>. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">n&gt;0</annotation></semantics></math>, index from zero. Put cell <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>+</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mi>n</mi></mrow><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(i,(i+t)\bmod n)</annotation></semantics></math> in slot <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t+1</annotation></semantics></math> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>i</mi><mo>&lt;</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">0\le i&lt;m</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>&lt;</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">0\le t&lt;n</annotation></semantics></math>. Each slot contains different columns, each row sees every column once, and the bound is attained. The empty case has cost zero.</li>
+<li><strong>Conjecture 3.11.</strong> For any <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>-vertex graph <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>, the product <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mi>▫</mi><msub><mi>K</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">H\square K_n</annotation></semantics></math> retains the row cliques. Its edges are a subset of those of the rook rectangle. Painter may follow the same strategy, while the row lower bound is unchanged. This works for every graph between the row cliques and the rook rectangle. No claw-free assumption on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> is needed.</li>
+</ul>
+<p>The claw-free condition also gives a hereditary characterization. Equality holds on <strong>every induced subgraph</strong> precisely for claw-free graphs. On the claw itself the sum is five, by putting all leaves first. Lister can mark the center and two leaves for three points. Taking the center leaves three vertices and taking any subset of the marked leaves leaves at least an edge. Marking everything thereafter guarantees at least three more points.</p>
+<h2 id="slow-claw-free-what-the-code-checks">What the code checks</h2>
+<p>Run <code>lean -DwarningAsError=true Strategy.lean</code> with Lean 4.37.1 and <code>python3 -I -B verify.py</code> with Python 3.10 or later. No Mathlib or Python packages are required.</p>
+<p>The Lean model uses duplicate-free lists for the live vertices. Permutation witnesses require each move and each schedule to account for the vertices exactly once. <code>Affordable</code> quantifies over all markings and permits a smaller budget after a legal reply. <code>Colorable</code> uses a list of independent slots, charging each vertex once per slot up to its own. A positive-integer coloring and such a schedule translate into each other by grouping equal colors, retaining any empty intervening slots.</p>
+<ul>
+<li><code>SlowColor.exactBudget</code> proves the equivalence for symmetric claw-free adjacency at every budget, including the empty graph. The universal lower bound is <code>SlowColor.lister</code>.</li>
+<li><code>SlowColor.board</code> proves it for any board. <code>SlowColor.fullRook</code> and <code>SlowColor.cartesian</code> give the two rectangle thresholds with the factor two cleared. The cell list has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">mn</annotation></semantics></math> distinct entries inside the box. An arbitrary numbering of the vertices of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> gives the first coordinates. The relation on natural numbers may be extended by false outside that numbering.</li>
+<li>The Lean proof of <code>split</code> uses a second argument. When a vertex of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> is adjacent to an unmarked vertex of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>t</mi></msub><annotation encoding="application/x-tex">C_t</annotation></semantics></math>, reserve it for advancement and disable its neighbors in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>t</mi></msub><annotation encoding="application/x-tex">C_t</annotation></semantics></math>. This sacrifices at most one mark, because one neighbor is already unmarked. Recurse on the smaller <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>. If no such conflict remains, advance the marked part of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>t</mi></msub><annotation encoding="application/x-tex">C_t</annotation></semantics></math> and leave all of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> with the unmarked part. This version can leave slot zero empty. In that case <code>painter</code> restarts with the strictly cheaper schedule on the same vertices, without playing a turn.</li>
+<li>Python instead uses the path and cycle rule above. It checks all 33,868 labeled simple graphs through six vertices, including the empty graph. It computes the game by minimax and the chromatic sum by independently enumerating set partitions, placing larger classes first. They agree on all 16,113 claw-free cases. It tests 38,654 individual markings on degree-sorted labelings and 72 seeded rectangle games. The converse using the claw is a written observation.</li>
+</ul>
+<p>The three answers share one argument. This note does not establish priority.</p>
+
+<h2 id="slow-claw-free-files">Proof and verification files</h2>
+<p>Files embedded from revision <code>0627fd2ff4301dc5fbbf992373571ac8df69c297</code>. Save them together. Use Lean 4.37.1 and Python 3.10+ as described above. Keep assertions enabled.</p>
+<details class="file" id="slow-claw-free-README.md"><summary>README.md</summary><button type="button" data-name="README.md">Save file ↓</button><pre><code># Slow coloring costs exactly the chromatic sum on claw-free graphs
+
+**Theorem.** For every finite simple claw-free graph, Painter can guarantee a total bill at most $b$ precisely when the graph admits a proper coloring by positive integers of sum at most $b$. Consequently the slow-coloring value equals the chromatic sum.
+
+This gives affirmative answers to [Mahoney and Rose, *Slow Coloring of Ferrers Rook Graphs*, Conjectures 3.10–3.12, p. 16](https://arxiv.org/pdf/2612.32287v1#page=16). The argument applies to every shape of rook board. In particular it handles the irregular shapes left after playing on a rectangle.
+
+## From a coloring to a budget
+
+In the [game](https://arxiv.org/pdf/2612.32287v1#page=1), Lister marks a nonempty set $M$ of the uncolored vertices and earns $|M|$. Painter colors an independent subset of $M$ with a fresh color. A nonempty response suffices. Passing would pay a positive amount to face the same position. The total score is minimized by Painter and maximized by Lister.
+
+Lister can mark everything every turn. A vertex colored in round $i$ is then charged $i$ times. The resulting coloring is proper, so the bill is at least the minimum color sum $\Sigma(G)$. This is the lower bound in [Mahoney, Puleo and West, Theorem 2.2](https://arxiv.org/pdf/1507.06513v2#page=6).
+
+For the upper bound, take any proper coloring. Regard its color classes as a schedule $C_1,\ldots,C_d$ of independent sets with cost
+
+$$
+F=\sum_{t=1}^d t\,|C_t|.
+$$
+
+Here the subscripts are prospective time slots. After Lister chooses $M$, we will move marked vertices one slot earlier at a time. Those that reach slot zero are colored immediately. The remaining slots will be a valid schedule for the next round.
+
+## Why two slots suffice at each step
+
+Begin with an empty set $P$ beyond the last slot. Process $t=d,d-1,\ldots,1$. At the start of a step, $P$ is a marked independent set that has reached slot $t$ from later slots, disjoint from the untouched class $C_t$. These two sets may conflict with each other.
+
+Consider the graph induced by their union. It is bipartite. No vertex can have three neighbors across the bipartition, as those three independent neighbors and their common neighbor would induce a claw $K_{1,3}$. Every connected component is therefore an isolated vertex, a path or an even cycle. Its two sides differ in size by at most one.
+
+In each component let $A$ denote the side in $C_t$ and $B$ the side in $P$. Take one side for the next earlier slot, as follows.
+
+| Condition | Advance to $t-1$ | Leave at $t$ |
+| --- | --- | --- |
+| All of $A$ is marked and $\lvert A\rvert&gt;\lvert B\rvert$ | $A$ | $B$ |
+| Otherwise | $B$ | $A$ |
+
+If some vertex of $A$ is unmarked, at most $|A|-1\le |B|$ of its vertices are marked. Thus in every case we advance **at least as many vertices as the number of marks in $A$**. They need not be the very same vertices. Components are disjoint and nonadjacent, so the two new slots are independent. The advancing union becomes the new $P$, and the other union is the finalized class $D_t$.
+
+Each move of a vertex by one slot saves one unit. If $P_t$ is the set advanced at step $t$, the new schedule satisfies
+
+$$
+F-\sum_{t=1}^d t\,|D_t|
+=\sum_{t=1}^d |P_t|
+\ge\sum_{t=1}^d |M\cap C_t|=|M|.
+$$
+
+The set $P_1$ in slot zero is nonempty. The first processed class containing a mark advances something, and in subsequent steps the number advanced never decreases, since in each component we take at least $|B|$. Color $P_1$ now. The remaining schedule costs at most $F-|M|$. Repeating with that schedule pays for all later moves. Starting with a minimum-sum coloring proves the theorem.
+
+### Example on two rows
+
+Start with $(A1,B2)$, $(A2,B3)$ and $(A3,B1)$, costing $2+4+6=12$. Mark $A1,A2,A3,B2$.
+
+| Slot processed | Advance | Leave |
+| --- | --- | --- |
+| 3 | A3 | B1 |
+| 2 | A3 | A2, B3 |
+| 1 | A3, B2 | A1 |
+
+In slot 2 the two conflicts meet at A3. B3 is unmarked, so A3 continues. Painter colors A3 and B2. The remaining plan costs $1+4+3=8$, leaving exactly four units to pay for the marks.
+
+## The three consequences
+
+- **Conjecture 3.12.** A rook graph has one vertex per occupied cell, adjacent exactly along a common row or column. Every neighborhood is covered by two cliques, so it is claw-free. The theorem covers every Ferrers diagram and in fact every finite set of cells. It also applies to all line graphs by using the two endpoints of each edge.
+- **Conjecture 3.10.** In an $m$ by $n$ rectangle with $m\le n$, each row requires $n$ distinct positive colors, giving the lower bound $mn(n+1)/2$. For $n&gt;0$, index from zero. Put cell $(i,(i+t)\bmod n)$ in slot $t+1$ for $0\le i&lt;m$ and $0\le t&lt;n$. Each slot contains different columns, each row sees every column once, and the bound is attained. The empty case has cost zero.
+- **Conjecture 3.11.** For any $m$-vertex graph $H$, the product $H\square K_n$ retains the row cliques. Its edges are a subset of those of the rook rectangle. Painter may follow the same strategy, while the row lower bound is unchanged. This works for every graph between the row cliques and the rook rectangle. No claw-free assumption on $H$ is needed.
+
+The claw-free condition also gives a hereditary characterization. Equality holds on **every induced subgraph** precisely for claw-free graphs. On the claw itself the sum is five, by putting all leaves first. Lister can mark the center and two leaves for three points. Taking the center leaves three vertices and taking any subset of the marked leaves leaves at least an edge. Marking everything thereafter guarantees at least three more points.
+
+## What the code checks
+
+Run `lean -DwarningAsError=true Strategy.lean` with Lean 4.37.1 and `python3 -I -B verify.py` with Python 3.10 or later. No Mathlib or Python packages are required.
+
+The Lean model uses duplicate-free lists for the live vertices. Permutation witnesses require each move and each schedule to account for the vertices exactly once. `Affordable` quantifies over all markings and permits a smaller budget after a legal reply. `Colorable` uses a list of independent slots, charging each vertex once per slot up to its own. A positive-integer coloring and such a schedule translate into each other by grouping equal colors, retaining any empty intervening slots.
+
+- `SlowColor.exactBudget` proves the equivalence for symmetric claw-free adjacency at every budget, including the empty graph. The universal lower bound is `SlowColor.lister`.
+- `SlowColor.board` proves it for any board. `SlowColor.fullRook` and `SlowColor.cartesian` give the two rectangle thresholds with the factor two cleared. The cell list has $mn$ distinct entries inside the box. An arbitrary numbering of the vertices of $H$ gives the first coordinates. The relation on natural numbers may be extended by false outside that numbering.
+- The Lean proof of `split` uses a second argument. When a vertex of $P$ is adjacent to an unmarked vertex of $C_t$, reserve it for advancement and disable its neighbors in $C_t$. This sacrifices at most one mark, because one neighbor is already unmarked. Recurse on the smaller $P$. If no such conflict remains, advance the marked part of $C_t$ and leave all of $P$ with the unmarked part. This version can leave slot zero empty. In that case `painter` restarts with the strictly cheaper schedule on the same vertices, without playing a turn.
+- Python instead uses the path and cycle rule above. It checks all 33,868 labeled simple graphs through six vertices, including the empty graph. It computes the game by minimax and the chromatic sum by independently enumerating set partitions, placing larger classes first. They agree on all 16,113 claw-free cases. It tests 38,654 individual markings on degree-sorted labelings and 72 seeded rectangle games. The converse using the claw is a written observation.
+
+The three answers share one argument. This note does not establish priority.
+</code></pre></details><details class="file" id="slow-claw-free-Strategy.lean"><summary>Strategy.lean</summary><button type="button" data-name="Strategy.lean">Save file ↓</button><pre><code>import Std
+
+/-!
+Slow coloring on claw-free graphs. The game is expressed by the existence of
+a strategy tree for a given budget. Lists name finite vertex sets, with their
+order immaterial. Marks outside the current position are ignored.
+-/
+namespace SlowColor
+variable {V : Type} (edge : V → V → Bool)
+
+def Stable (xs : List V) : Prop :=
+  ∀ x ∈ xs, ∀ y ∈ xs, edge x y = false
+
+def Symmetric : Prop := ∀ x y, edge x y = edge y x
+
+/-- A vertex cannot have three different pairwise nonadjacent neighbors. -/
+def ClawFree : Prop :=
+  ∀ p a b c, edge p a = true → edge p b = true → edge p c = true →
+    edge a b = false → edge a c = false → edge b c = false →
+    a = b ∨ a = c ∨ b = c
+
+def Marked (m : V → Bool) (xs : List V) : Prop := ∀ x ∈ xs, m x = true
+
+def Plan (S : List (List V)) : Prop := ∀ C ∈ S, Stable edge C
+
+/-- Sum of the positive indices of all vertices&#x27; slots. -/
+def cost : List (List V) → Nat
+  | [] =&gt; 0
+  | C :: S =&gt; (C ++ S.flatten).length + cost S
+
+/-- A proper coloring by positive integers of sum at most b. -/
+def Colorable (xs : List V) (b : Nat) : Prop :=
+  ∃ S, S.flatten.Perm xs ∧ Plan edge S ∧ cost S ≤ b
+
+/-- For every legal marking, Painter has a nonempty independent reply
+    and a strategy on exactly the remaining vertices within the budget. -/
+def Affordable (xs : List V) (b : Nat) : Prop :=
+  xs = [] ∨ ∀ m : V → Bool, 0 &lt; xs.countP m →
+    ∃ I ys k, (I ++ ys).Perm xs ∧ I ≠ [] ∧ Stable edge I ∧ Marked m I ∧
+      xs.countP m + k ≤ b ∧ (∃ _ : k &lt; b, Affordable ys k)
+termination_by b
+decreasing_by assumption
+
+variable {edge}
+
+private theorem loss (cf : ClawFree edge) {C : List V}
+    (hc : Stable edge C) (nc : C.Nodup) {p a : V} (ha : a ∈ C)
+    (pa : edge p a = true) {m : V → Bool} (ma : m a = false) :
+    C.countP m ≤ C.countP (fun x =&gt; m x &amp;&amp; !edge p x) + 1 := by
+  let bad := (C.filter m).filter (edge p)
+  have uniq : ∀ x ∈ bad, ∀ y ∈ bad, x = y := by
+    intro x hx y hy
+    obtain ⟨hx, px⟩ := List.mem_filter.mp hx
+    obtain ⟨hy, py⟩ := List.mem_filter.mp hy
+    obtain ⟨xc, mx⟩ := List.mem_filter.mp hx
+    obtain ⟨yc, my⟩ := List.mem_filter.mp hy
+    rcases cf p a x y pa px py (hc a ha x xc) (hc a ha y yc) (hc x xc y yc) with h|h|h
+    · subst x; simp [ma] at mx
+    · subst y; simp [ma] at my
+    · exact h
+  have nod : bad.Nodup :=
+    List.Nodup.sublist List.filter_sublist (List.Nodup.sublist List.filter_sublist nc)
+  have small : bad.length ≤ 1 := by
+    generalize bad = Z at uniq nod ⊢
+    cases Z with
+    | nil =&gt; simp
+    | cons x xs =&gt;
+      cases xs with
+      | nil =&gt; simp
+      | cons y ys =&gt;
+        have xy := uniq x (by simp) y (by simp)
+        subst y
+        simp at nod
+  have len := (List.filter_append_perm (edge p) (C.filter m)).length_eq
+  rw [List.length_append] at len
+  change ((C.filter m).filter (edge p)).length ≤ 1 at small
+  rw [List.countP_eq_length_filter, List.countP_eq_length_filter]
+  have comb : C.filter (fun x =&gt; m x &amp;&amp; !edge p x) = (C.filter m).filter (fun x =&gt; !edge p x) := by
+    rw [List.filter_filter]
+    simp only [Bool.and_comm]
+  rw [comb]
+  omega
+
+/-- Place two independent classes into two slots. The new early slot
+    consists of marked vertices and pays for the marks in C. -/
+theorem split (symm : Symmetric edge) (cf : ClawFree edge)
+    (C P : List V) (m : V → Bool)
+    (hc : Stable edge C) (nc : C.Nodup)
+    (hp : Stable edge P) (mp : Marked m P) :
+    ∃ I D, (I ++ D).Perm (C ++ P) ∧ Stable edge I ∧ Stable edge D ∧
+      Marked m I ∧ C.countP m ≤ I.length := by
+  by_cases h : ∃ p ∈ P, ∃ a ∈ C, m a = false ∧ edge p a = true
+  · obtain ⟨p, inP, a, inC, ma, pa⟩ := h
+    obtain ⟨l, r, eq⟩ := List.mem_iff_append.mp inP
+    let tail := l ++ r
+    have perm : P.Perm (p :: tail) := eq ▸ List.perm_middle
+    have sub : ∀ x ∈ tail, x ∈ P := fun x hx =&gt; perm.mem_iff.mpr (by simp [hx])
+    let m&#x27; := fun x =&gt; m x &amp;&amp; !edge p x
+    have st : Stable edge tail := fun x hx y hy =&gt; hp x (sub x hx) y (sub y hy)
+    have mk : Marked m&#x27; tail := by
+      intro x hx
+      simp [m&#x27;, mp x (sub x hx), hp p inP x (sub x hx)]
+    have shorter : tail.length &lt; P.length := by
+      have := perm.length_eq
+      simp at this
+      omega
+    obtain ⟨I,D,bij,si,sd,mi,count⟩ := split symm cf C tail m&#x27; hc nc st mk
+    refine ⟨p :: I, D, ?_, ?_, sd, ?_, ?_⟩
+    · exact (bij.cons p).trans
+        (List.perm_middle.symm.trans (perm.symm.append_left C))
+    · intro x hx y hy
+      simp only [List.mem_cons] at hx hy
+      rcases hx with rfl|hx &lt;;&gt; rcases hy with rfl|hy
+      · exact hp _ inP _ inP
+      · simpa [m&#x27;] using (Bool.and_eq_true _ _).mp (mi y hy) |&gt;.2
+      · rw [symm]
+        simpa [m&#x27;] using (Bool.and_eq_true _ _).mp (mi x hx) |&gt;.2
+      · exact si x hx y hy
+    · intro x hx
+      rcases List.mem_cons.mp hx with h|hx
+      · exact h.symm ▸ mp p inP
+      · exact ((Bool.and_eq_true _ _).mp (mi x hx)).1
+    · have step := loss cf hc nc inC pa ma
+      change C.countP m ≤ C.countP m&#x27; + 1 at step
+      simp only [List.length_cons]
+      omega
+  · let B := C.filter (fun x =&gt; !m x)
+    refine ⟨C.filter m, B ++ P, ?_, ?_, ?_, ?_, ?_⟩
+    · rw [← List.append_assoc]
+      exact (List.filter_append_perm m C).append_right P
+    · exact fun x hx y hy =&gt; hc _ (List.mem_filter.mp hx).1 _ (List.mem_filter.mp hy).1
+    · have off : ∀ p ∈ P, ∀ a ∈ B, edge p a = false := by
+        intro p inp a ina
+        obtain ⟨ina, notm⟩ := List.mem_filter.mp ina
+        cases he : edge p a with
+        | false =&gt; rfl
+        | true =&gt; exact False.elim (h ⟨p, inp, a, ina, by simpa using notm, he⟩)
+      intro x hx y hy
+      rcases List.mem_append.mp hx with hx|hx &lt;;&gt; rcases List.mem_append.mp hy with hy|hy
+      · exact hc x (List.mem_filter.mp hx).1 y (List.mem_filter.mp hy).1
+      · rw [symm]; exact off y hy x hx
+      · exact off x hx y hy
+      · exact hp x hx y hy
+    · exact fun x hx =&gt; (List.mem_filter.mp hx).2
+    · simp only [List.countP_eq_length_filter, Nat.le_refl]
+termination_by P.length
+
+/-- Work from the last class back to the first. Slot zero is this round&#x27;s
+    response. D and T are the revised first class and remaining schedule. -/
+theorem sweep (symm : Symmetric edge) (cf : ClawFree edge) (m : V → Bool)
+    (S : List (List V)) (ok : Plan edge S) (nd : S.flatten.Nodup) :
+    ∃ I T, (I ++ T.flatten).Perm S.flatten ∧ Stable edge I ∧ Marked m I ∧
+      Plan edge T ∧ S.flatten.countP m + cost T ≤ cost S := by
+  induction S with
+  | nil =&gt; exact ⟨[], [], by simp, by simp [Stable], by simp [Marked],
+                   by simp [Plan], by simp [cost]⟩
+  | cons C S ih =&gt;
+    have nc := List.nodup_append.mp (show (C ++ S.flatten).Nodup from nd)
+    obtain ⟨P,T,b1,sp,mp,ot,h1⟩ :=
+      ih (fun D h =&gt; ok D (by simp [h])) nc.2.1
+    obtain ⟨I,D,b2,si,sd,mi,h2⟩ :=
+      split symm cf C P m (ok C (by simp)) nc.1 sp mp
+    have bij : (I ++ (D :: T).flatten).Perm (C :: S).flatten := by
+      simp only [List.flatten_cons, ← List.append_assoc]
+      apply (b2.append_right T.flatten).trans
+      rw [List.append_assoc]
+      exact b1.append_left C
+    refine ⟨I,D :: T, bij, si, mi, ?_, ?_⟩
+    · intro X h
+      rcases List.mem_cons.mp h with h|h
+      · exact h.symm ▸ sd
+      · exact ot X h
+    · have sizes := bij.length_eq
+      simp only [cost, List.flatten_cons, List.countP_append, List.length_append] at sizes ⊢
+      omega
+
+/-- Each positive-sum coloring gives a Painter budget on a claw-free graph. -/
+theorem painter (symm : Symmetric edge) (cf : ClawFree edge)
+    (b : Nat) (xs : List V) (nd : xs.Nodup) (h : Colorable edge xs b) :
+    Affordable edge xs b := by
+  induction b using Nat.strongRecOn generalizing xs with
+  | ind b ih =&gt;
+    obtain ⟨S,perm,plan,bound⟩ := h
+    rw [Affordable]
+    right
+    intro m pos
+    obtain ⟨I,T,bij,si,mi,ot,save⟩ := sweep symm cf m S plan (perm.symm.nodup nd)
+    rw [perm.countP_eq m] at save
+    have next : cost T &lt; b := by omega
+    by_cases hnil : I = []
+    · -- An empty first slot can be discarded by restarting with the cheaper
+      -- coloring of the identical graph, without playing a move.
+      subst I
+      simp only [List.nil_append] at bij
+      have cheap := ih (cost T) next xs nd ⟨T, bij.trans perm, ot, Nat.le_refl _⟩
+      rw [Affordable] at cheap
+      rcases cheap with hx|moves
+      · simp [hx] at pos
+      · obtain ⟨J,ys,k,p,ne,st,mk,hk,_,rest⟩ := moves m pos
+        exact ⟨J,ys,k,p,ne,st,mk,by omega,by omega,rest⟩
+    · have nd&#x27; := (List.nodup_append.mp ((bij.trans perm).symm.nodup nd)).2.1
+      exact ⟨I,T.flatten,cost T,bij.trans perm,hnil,si,mi,by omega,next,
+             ih (cost T) next T.flatten nd&#x27; ⟨T,List.Perm.refl _,ot,Nat.le_refl _⟩⟩
+
+/-- Lister&#x27;s all-vertices strategy, with no graph restriction. -/
+theorem lister (b : Nat) (xs : List V) (h : Affordable edge xs b) :
+    Colorable edge xs b := by
+  induction b using Nat.strongRecOn generalizing xs with
+  | ind b ih =&gt;
+    rw [Affordable] at h
+    by_cases hx : xs = []
+    · exact ⟨[], by simp [hx], by simp [Plan], by simp [cost]⟩
+    · have moves := h.resolve_left hx
+      obtain ⟨I,ys,k,perm,_,si,_,bill,lt,rest⟩ :=
+        moves (fun _ =&gt; true) (by simpa using List.length_pos_iff.mpr hx)
+      obtain ⟨T,p,ot,low⟩ := ih k lt ys rest
+      have eq : ((I :: T).flatten).Perm xs :=
+        (p.append_left I).trans perm
+      refine ⟨I :: T,eq,?_,?_⟩
+      · intro X hX
+        rcases List.mem_cons.mp hX with hX|hX
+        · exact hX.symm ▸ si
+        · exact ot X hX
+      · have len := eq.length_eq
+        simp only [List.flatten_cons] at len
+        simp only [cost, len]
+        simp at bill
+        omega
+
+/-- The entire set of achievable budgets agrees, hence so do the minima. -/
+theorem exactBudget (symm : Symmetric edge) (cf : ClawFree edge)
+    (xs : List V) (nd : xs.Nodup) (b : Nat) :
+    Affordable edge xs b ↔ Colorable edge xs b :=
+  ⟨lister b xs, painter symm cf b xs nd⟩
+
+#print axioms split
+#print axioms sweep
+#print axioms painter
+#print axioms lister
+#print axioms exactBudget
+
+
+/-- Relaxing the conflict relation never hurts Painter. -/
+theorem relax {sub : V → V → Bool} (weak : ∀ a b, edge a b = false → sub a b = false)
+    (b : Nat) (xs : List V) (h : Affordable edge xs b) :
+    Affordable sub xs b := by
+  induction b using Nat.strongRecOn generalizing xs with
+  | ind b ih =&gt;
+    rw [Affordable] at h ⊢
+    rcases h with h|moves
+    · exact Or.inl h
+    right
+    intro m pos
+    obtain ⟨I,ys,k,bij,ne,st,mk,bill,lt,rest⟩ := moves m pos
+    exact ⟨I,ys,k,bij,ne,fun a ha c hc =&gt; weak a c (st a ha c hc),
+      mk,bill,lt,ih k lt ys rest⟩
+
+abbrev Cell := Nat × Nat
+
+def rook (x y : Cell) : Bool :=
+  decide (x ≠ y ∧ (x.1 = y.1 ∨ x.2 = y.2))
+
+private theorem rookSymm : Symmetric rook := by
+  intro x y
+  simp [rook, eq_comm]
+
+theorem rookFree : ClawFree rook := by
+  unfold ClawFree
+  simp only [rook, decide_eq_true_eq, decide_eq_false_iff_not]
+  grind
+
+/-- Any finite board, with no restriction on its shape. -/
+theorem board (xs : List Cell) (nd : xs.Nodup) (b : Nat) :
+    Affordable rook xs b ↔ Colorable rook xs b :=
+  exactBudget rookSymm rookFree xs nd b
+
+private theorem full {xs ys : List V} (nd : xs.Nodup)
+    (sub : xs ⊆ ys) (len : ys.length ≤ xs.length) : ys.Perm xs := by
+  induction xs generalizing ys with
+  | nil =&gt; simp at len; simp [len]
+  | cons x xs ih =&gt;
+    obtain ⟨l,r,eq⟩ := List.mem_iff_append.mp (sub (List.mem_cons_self ..))
+    have p : ys.Perm (x :: (l ++ r)) := eq ▸ List.perm_middle
+    have ll := p.length_eq
+    obtain ⟨notin,nod⟩ := List.nodup_cons.mp nd
+    have smaller : xs ⊆ l ++ r := by
+      intro v hv
+      have mem := p.mem_iff.mp (sub (List.mem_cons_of_mem x hv))
+      rcases List.mem_cons.mp mem with h|h
+      · subst v
+        exact (notin hv).elim
+      · exact h
+    exact p.trans ((ih nod smaller (by simp only [List.length_cons] at ll len; omega)).cons x)
+
+private theorem atMost (m : Nat) (C : List Cell) (nd : C.Nodup)
+    (bound : ∀ x ∈ C, x.1 &lt; m) (rows : ∀ x ∈ C, ∀ y ∈ C, x.1 = y.1 → x = y) :
+    C.length ≤ m := by
+  have inj : (C.map Prod.fst).Nodup := by
+    apply List.pairwise_map.mpr
+    exact List.Pairwise.imp_of_mem (fun hx hy h eq =&gt; h (rows _ hx _ hy eq)) nd
+  have sub : C.map Prod.fst ⊆ List.range m := by
+    intro v hv
+    obtain ⟨x,hx,rfl⟩ := List.mem_map.mp hv
+    exact List.mem_range.mpr (bound x hx)
+  simpa using inj.length_le_of_subset sub
+
+private theorem lower (m n : Nat) (S : List (List Cell))
+    (nd : S.flatten.Nodup)
+    (bound : ∀ x ∈ S.flatten, x.1 &lt; m)
+    (rows : ∀ C ∈ S, ∀ x ∈ C, ∀ y ∈ C, x.1 = y.1 → x = y)
+    (enough : m*n ≤ S.flatten.length) :
+    m*n*(n+1) ≤ 2 * cost S := by
+  induction n generalizing S with
+  | zero =&gt; simp
+  | succ n ih =&gt;
+    cases S with
+    | nil =&gt;
+      simp [Nat.mul_succ] at enough
+      have : m = 0 := by omega
+      simp [this]
+    | cons C S =&gt;
+      have cut := List.nodup_append.mp (show (C ++ S.flatten).Nodup from nd)
+      have cap := atMost m C cut.1 (fun x hx =&gt; bound x (by simp [hx]))
+        (rows C (by simp))
+      have tail : m*n ≤ S.flatten.length := by
+        simp only [List.flatten_cons,List.length_append,Nat.mul_succ] at enough
+        omega
+      have h := ih S cut.2.1 (fun x hx =&gt; bound x (by simp [hx]))
+        (fun D hd =&gt; rows D (by simp [hd])) tail
+      rw [cost]
+      rw [List.flatten_cons] at enough
+      have arith : m*(n+1)*(n+1+1) = m*n*(n+1)+2*(m*(n+1)) := by grind
+      rw [arith]
+      omega
+
+private theorem lengths (m : Nat) (S : List (List Cell)) (sizes : ∀ C ∈ S, C.length = m) :
+    S.flatten.length = m*S.length ∧ 2*cost S = m*S.length*(S.length+1) := by
+  induction S with
+  | nil =&gt; simp [cost]
+  | cons C S ih =&gt;
+    obtain ⟨len,price⟩ := ih (fun D hd =&gt; sizes D (by simp [hd]))
+    have hc := sizes C (by simp)
+    simp only [cost, List.flatten_cons,List.length_append,List.length_cons,hc,len]
+    constructor &lt;;&gt; grind
+
+private theorem cyclic (i t n : Nat) (hi : i &lt; n) (ht : t &lt; n) :
+    (i+t)%n = if i+t &lt; n then i+t else i+t-n := by
+  split
+  · exact Nat.mod_eq_of_lt (by omega)
+  · rw [Nat.mod_eq_sub_mod (by omega)]
+    exact Nat.mod_eq_of_lt (by omega)
+
+private theorem schedule (m n : Nat) (mn : m ≤ n) (xs : List Cell)
+    (nd : xs.Nodup) (num : xs.length = m*n)
+    (inside : ∀ x ∈ xs, x.1 &lt; m ∧ x.2 &lt; n) :
+    ∃ S, S.flatten.Perm xs ∧ Plan rook S ∧ 2*cost S = m*n*(n+1) := by
+  let slot (t : Nat) := (List.range m).map fun i =&gt; (i,(i+t)%n)
+  let S := (List.range n).map slot
+  have sn : S.length = n := by simp [S]
+  have sizes : ∀ C ∈ S, C.length = m := by
+    intro C h
+    obtain ⟨t,_,rfl⟩ := List.mem_map.mp h
+    simp [slot]
+  obtain ⟨size,price⟩ := lengths m S sizes
+  rw [sn] at size price
+  refine ⟨S,full nd ?_ (by omega),?_,price⟩
+  · intro x hx
+    obtain ⟨hi,hj⟩ := inside x hx
+    let t := if x.1 ≤ x.2 then x.2-x.1 else n+x.2-x.1
+    have ht : t &lt; n := by unfold t; split &lt;;&gt; omega
+    apply List.mem_flatten.mpr
+    refine ⟨slot t, List.mem_map.mpr ⟨t, List.mem_range.mpr ht,rfl⟩,
+      List.mem_map.mpr ⟨x.1,List.mem_range.mpr hi,?_⟩⟩
+    change (x.1,(x.1+t)%n) = x
+    rw [cyclic _ _ _ (by omega) ht]
+    apply Prod.ext
+    · rfl
+    · simp only
+      unfold t
+      split &lt;;&gt; split &lt;;&gt; omega
+  · intro C h x hx y hy
+    obtain ⟨t,ht,rfl⟩ := List.mem_map.mp h
+    obtain ⟨i,hi,rfl⟩ := List.mem_map.mp hx
+    obtain ⟨j,hj,rfl⟩ := List.mem_map.mp hy
+    simp only [List.mem_range] at ht hi hj
+    simp only [rook, decide_eq_false_iff_not]
+    rintro ⟨ne,same⟩
+    change i = j ∨ (i+t)%n = (j+t)%n at same
+    have hij : i = j := by
+      rw [cyclic i t n (by omega) ht, cyclic j t n (by omega) ht] at same
+      split at same &lt;;&gt; split at same &lt;;&gt; omega
+    subst j
+    exact ne rfl
+
+/-- Every graph between the union of the row cliques and the rook graph.
+    In particular this covers all Cartesian products H □ K_n on m ≤ n rows. -/
+theorem rectangle (g : Cell → Cell → Bool)
+    (maximal : ∀ a b, rook a b = false → g a b = false)
+    (rows : ∀ a b : Cell, a.1 = b.1 → g a b = false → a = b)
+    (m n : Nat) (mn : m ≤ n) (xs : List Cell) (nd : xs.Nodup)
+    (num : xs.length = m*n) (inside : ∀ x ∈ xs, x.1 &lt; m ∧ x.2 &lt; n) (b : Nat) :
+    (Affordable g xs b ↔ m*n*(n+1) ≤ 2*b) ∧
+    (Colorable g xs b ↔ m*n*(n+1) ≤ 2*b) := by
+  have hi : m*n*(n+1) ≤ 2*b → Affordable g xs b := by
+    intro budget
+    obtain ⟨S,perm,plan,price⟩ := schedule m n mn xs nd num inside
+    exact relax maximal b xs ((board xs nd b).mpr ⟨S,perm,plan,by omega⟩)
+  have lo : Colorable g xs b → m*n*(n+1) ≤ 2*b := by
+    rintro ⟨S,p,ok,price⟩
+    have len := p.length_eq
+    have test := lower m n S (p.symm.nodup nd)
+      (fun x hx =&gt; (inside x (p.mem_iff.mp hx)).1)
+      (fun C h x hx y hy he =&gt; rows x y he (ok C h x hx y hy)) (by omega)
+    omega
+  exact ⟨⟨fun a =&gt; lo (lister b xs a),hi⟩,⟨lo,fun a =&gt; lister b xs (hi a)⟩⟩
+
+/-- Number the vertices of the first factor from zero through m-1. -/
+def productGraph (H : Nat → Nat → Bool) (a b : Cell) : Bool :=
+  decide (a ≠ b ∧ (a.1 = b.1 ∨ (a.2 = b.2 ∧ H a.1 b.1 = true)))
+
+theorem cartesian (H : Nat → Nat → Bool) (m n : Nat) (mn : m ≤ n)
+    (xs : List Cell) (nd : xs.Nodup) (num : xs.length = m*n)
+    (inside : ∀ x ∈ xs, x.1 &lt; m ∧ x.2 &lt; n) (b : Nat) :
+    (Affordable (productGraph H) xs b ↔ m*n*(n+1) ≤ 2*b) ∧
+    (Colorable (productGraph H) xs b ↔ m*n*(n+1) ≤ 2*b) := by
+  refine rectangle (productGraph H) ?_ ?_ m n mn xs nd num inside b
+  · intro a c
+    simp only [rook, productGraph, decide_eq_false_iff_not]
+    grind
+  · intro a c
+    simp only [productGraph, decide_eq_false_iff_not]
+    grind
+
+theorem fullRook (m n : Nat) (mn : m ≤ n)
+    (xs : List Cell) (nd : xs.Nodup) (num : xs.length = m*n)
+    (inside : ∀ x ∈ xs, x.1 &lt; m ∧ x.2 &lt; n) (b : Nat) :
+    (Affordable rook xs b ↔ m*n*(n+1) ≤ 2*b) ∧
+    (Colorable rook xs b ↔ m*n*(n+1) ≤ 2*b) := by
+  refine rectangle rook (fun _ _ h =&gt; h) ?_ m n mn xs nd num inside b
+  intro a c
+  simp only [rook, decide_eq_false_iff_not]
+  grind
+
+#print axioms relax
+#print axioms rookFree
+#print axioms board
+#print axioms rectangle
+#print axioms cartesian
+#print axioms fullRook
+
+end SlowColor
+</code></pre></details><details class="file" id="slow-claw-free-verify.py"><summary>verify.py</summary><button type="button" data-name="verify.py">Save file ↓</button><pre><code>&quot;&quot;&quot;Exhaustive game and chromatic sum checks, plus a component-based strategy.&quot;&quot;&quot;
+from functools import cache
+from itertools import combinations
+from random import Random
+
+
+def bits(mask):
+    while mask:
+        b = mask &amp; -mask
+        yield b.bit_length() - 1
+        mask ^= b
+
+
+def independent(adj, mask):
+    return all(not (adj[i] &amp; mask) for i in bits(mask))
+
+
+def free(adj):
+    for hood in adj:
+        for x, y, z in combinations(bits(hood), 3):
+            if not ((adj[x] &gt;&gt; y | adj[x] &gt;&gt; z | adj[y] &gt;&gt; z) &amp; 1):
+                return False
+    return True
+
+
+def partitions(n):
+    &quot;&quot;&quot;Enumerate set partitions, ordering their classes optimally by size.&quot;&quot;&quot;
+    if n == 0:
+        yield ()
+        return
+    v = 1 &lt;&lt; (n-1)
+    for parts in partitions(n-1):
+        yield (*parts, v)
+        for i, group in enumerate(parts):
+            yield (*parts[:i], group | v, *parts[i+1:])
+
+
+def price(plan):
+    return sum(t*x.bit_count() for t, x in enumerate(plan, 1))
+
+
+@cache
+def candidates(n):
+    plans = [tuple(sorted(p, key=int.bit_count, reverse=True)) for p in partitions(n)]
+    return sorted(plans, key=price)
+
+
+def best_plan(adj):
+    return next(p for p in candidates(len(adj)) if all(independent(adj, c) for c in p))
+
+
+def restrict(adj, keep):
+    names = tuple(bits(keep))
+    return tuple(sum(1 &lt;&lt; j for j, v in enumerate(names) if adj[u] &gt;&gt; v &amp; 1)
+                 for u in names)
+
+
+@cache
+def game(adj):
+    &quot;&quot;&quot;Independently evaluate every marking, including nonmaximal replies.&quot;&quot;&quot;
+    if not adj:
+        return 0
+    all_vertices = (1 &lt;&lt; len(adj)) - 1
+    cost = [10**6] * (1 &lt;&lt; len(adj))
+    for take in range(1, all_vertices+1):
+        if independent(adj, take):
+            cost[take] = game(restrict(adj, all_vertices ^ take))
+    # Subset minima: after bit i we may drop that bit from the marked set.
+    for i in range(len(adj)):
+        b = 1 &lt;&lt; i
+        for mask in range(b, all_vertices+1):
+            if mask &amp; b:
+                cost[mask] = min(cost[mask], cost[mask ^ b])
+    return max(t.bit_count()+cost[t] for t in range(1, all_vertices+1))
+
+
+def sweep(adj, slots, marks):
+    &quot;&quot;&quot;Return the current reply, revised slots, and each intermediate reply.&quot;&quot;&quot;
+    out = list(slots)
+    carry = 0
+    history = []
+    for i in range(len(slots)-1, -1, -1):
+        current = slots[i]
+        pending = current | carry
+        early = 0
+        while pending:
+            front = pending &amp; -pending
+            seen = 0
+            while front:
+                seen |= front
+                hood = 0
+                for v in bits(front):
+                    hood |= adj[v]
+                front = hood &amp; pending &amp; ~seen
+            pending ^= seen
+            a, b = current &amp; seen, carry &amp; seen
+            assert abs(a.bit_count()-b.bit_count()) &lt;= 1
+            early |= a if a.bit_count() &gt; b.bit_count() and not a &amp; ~marks else b
+        out[i] = (current | carry) ^ early
+        assert early.bit_count() &gt;= (current &amp; marks).bit_count()
+        assert not early &amp; ~marks
+        assert independent(adj, early) and independent(adj, out[i])
+        history.append(early)
+        carry = early
+    assert carry and price(slots)-price(out) == sum(x.bit_count() for x in history)
+    assert price(slots) &gt;= price(out)+marks.bit_count()
+    left = sum(slots)
+    for group in [carry, *out]:
+        assert group &amp; ~left == 0
+        left ^= group
+    assert not left
+    return carry, out, history
+
+
+def graph(n, mask):
+    adj = [0]*n
+    for i, (a, b) in enumerate(combinations(range(n), 2)):
+        if mask &gt;&gt; i &amp; 1:
+            adj[a] |= 1 &lt;&lt; b
+            adj[b] |= 1 &lt;&lt; a
+    return tuple(adj)
+
+
+def exhaustive():
+    total = cf = sweeps = 0
+    for n in range(7):
+        for data in range(1 &lt;&lt; (n*(n-1)//2)):
+            adj = graph(n, data)
+            schedule = best_plan(adj)
+            v, optimum = game(adj), price(schedule)
+            total += 1
+            assert v &gt;= optimum
+            if free(adj):
+                cf += 1
+                assert v == optimum
+                # At least one labeling of every graph has nondecreasing degrees.
+                deg = list(map(int.bit_count, adj))
+                if deg == sorted(deg):
+                    for a in range(1, 1 &lt;&lt; n):
+                        take, _, _ = sweep(adj, schedule, a)
+                        assert a.bit_count() + game(restrict(adj, ((1 &lt;&lt; n)-1) ^ take)) &lt;= v
+                        sweeps += 1
+    claw = (14, 1, 1, 1)
+    assert not free(claw) and (game(claw), price(best_plan(claw))) == (6, 5)
+    print(f&#x27;{total} labeled graphs, {cf} claw-free, {sweeps} one-round sweeps.&#x27;)
+
+
+def rectangles():
+    rng = Random(32287)
+    played = steps = 0
+    for m, n in [(1, 5), (2, 3), (4, 5), (6, 6), (6, 9), (12, 17)]:
+        adj = tuple(sum(1 &lt;&lt; j for j in range(m*n) if i != j and
+                        (i//n == j//n or i % n == j % n)) for i in range(m*n))
+        for _ in range(12):
+            slots = [sum(1 &lt;&lt; (r*n+(r+t) % n) for r in range(m)) for t in range(n)]
+            live = (1 &lt;&lt; (m*n))-1
+            cost = 0
+            while live:
+                marks = rng.getrandbits(m*n) &amp; live or (live &amp; -live)
+                take, slots, _ = sweep(adj, slots, marks)
+                assert not take &amp; ~live
+                live ^= take
+                left = live
+                for group in slots:
+                    assert group &amp; ~left == 0
+                    left ^= group
+                assert not left
+                cost += marks.bit_count()
+                steps += 1
+            assert cost &lt;= m*n*(n+1)//2
+            played += 1
+    print(f&#x27;{played} seeded rectangle games, {steps} rounds.&#x27;)
+
+
+if __name__ == &#x27;__main__&#x27;:
+    if not __debug__:
+        raise SystemExit(&#x27;Enable assertions&#x27;)
+    exhaustive()
+    rectangles()
+</code></pre></details>
+<p><a href="#index">← Back to the index</a></p></article>
+<article id="dyck-exchange-normalization" hidden>
+<a class="back" href="#index">← Question index</a>
+<div class="label">2612.13484v1 · §6(2), exact spectral gap <a href="#q201">Q201</a></div>
+<h1>The Dyck exchange gap is n by the theorem of Chen and Peres</h1>
+<aside><b>Verification scope</b><br>Prior result. This note checks the conversion and both eigenfunctions through n = 7, with independent integer certificates of the exact gap and multiplicity through n = 6. The general theorem belongs to Chen and Peres. <a href="#dyck-exchange-normalization-files">Source files ↓</a></aside>
+<p><strong>Previously solved.</strong> <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.13484v1#page=16">Najmias and Tetali, Section 6(2), p. 16</a> ask whether the unnormalized exchange Laplacian has gap <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> for every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n\ge2</annotation></semantics></math>. <strong>Yes.</strong> This follows from <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.20487v1#page=2">Yiming Chen and Yuval Peres, <em>Cutoff for random transpositions on Dyck paths</em>, Theorem 1.2, p. 2</a>. The later paper gives the lower bound in unnormalized form in <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.20487v1#page=25">equation (75), p. 25</a> and discusses equality in <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.20487v1#page=30">Section 6.6</a>. This note translates conventions and provides finite checks.</p>
+<h2 id="dyck-exchange-normalization-two-different-proposal-rules">Two different proposal rules</h2>
+<p>A Dyck word has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> up and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> down steps and all prefix heights nonnegative. Distinct words <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,y</annotation></semantics></math> are adjacent if a single exchange relates them. Write</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>L</mi><mi>n</mi></msub><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>∑</mo><mrow><mi>y</mi><mo>∼</mo><mi>x</mi></mrow></munder><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+(L_n f)(x)=\sum_{y\sim x}(f(x)-f(y)).
+</annotation></semantics></math></p>
+<p>Every neighbor differs in exactly two positions, so the unordered pair producing it is unique.</p>
+<ol type="1">
+<li><a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.13484v1#page=2">Najmias and Tetali, equation (1)</a> choose a uniformly random unordered pair of distinct positions. Their chain satisfies <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>−</mo><msub><mi>P</mi><mi>n</mi></msub><mo>=</mo><msub><mi>L</mi><mi>n</mi></msub><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mn>2</mn><mi>n</mi></mrow><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">I-P_n=L_n/\binom{2n}{2}</annotation></semantics></math>.</li>
+<li><a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.20487v1#page=1">Chen and Peres, p. 1</a> draw two positions independently with replacement. The two possible orders both give the same neighbor. Its probability is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">2/(2n)^2</annotation></semantics></math>, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>−</mo><msub><mi>K</mi><mi>n</mi></msub><mo>=</mo><msub><mi>L</mi><mi>n</mi></msub><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">I-K_n=L_n/(2n^2)</annotation></semantics></math>.</li>
+</ol>
+<p>In both rules illegal exchanges and proposals leaving the word unchanged contribute zero to the Laplacian. Chen and Peres prove that the smallest positive eigenvalue of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>−</mo><msub><mi>K</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">I-K_n</annotation></semantics></math> equals <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">1/(2n)</annotation></semantics></math>. Thus</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>gap</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>L</mi><mi>n</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><msup><mi>n</mi><mn>2</mn></msup><mo>⋅</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>n</mi></mrow></mfrac><mo>=</mo><mi>n</mi><mo>,</mo><mspace width="2.0em"></mspace><mo>gap</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>I</mi><mo>−</mo><msub><mi>P</mi><mi>n</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\operatorname{gap}(L_n)=2n^2\cdot\frac1{2n}=n,\qquad
+\operatorname{gap}(I-P_n)=\frac1{2n-1}.
+</annotation></semantics></math></p>
+<p>The eigenspace is unchanged under the positive rescaling. Writing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\omega_i=1</annotation></semantics></math> for an up-step and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math> for a down-step, the two spanning functions are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ω</mi><mn>2</mn></msub><mo>−</mo><msub><mi>ω</mi><mn>3</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(\omega_2-\omega_3)/2</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>ω</mi><mrow><mn>2</mn><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msub><mo>−</mo><msub><mi>ω</mi><mrow><mn>2</mn><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(\omega_{2n-2}-\omega_{2n-1})/2</annotation></semantics></math>. The dimension is one at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n=2</annotation></semantics></math> and two thereafter. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n=2</annotation></semantics></math>, the words UUDD and UDUD form one edge, with unnormalized gap 2. The two normalized gaps are respectively <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">1/3</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math>.</p>
+<h2 id="dyck-exchange-normalization-independent-finite-verification">Independent finite verification</h2>
+<p>Run <code>python3 -I -B verify.py</code>. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>≤</mo><mi>n</mi><mo>≤</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">2\le n\le7</annotation></semantics></math> this enumerates the paths using the positions of the up-steps, builds the Laplacian from Hamming distances, and independently executes both proposal rules using prefix heights. It verifies both matrix identities entry by entry and the two eigenvector equations with integers.</p>
+<p>Through <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">n=6</annotation></semantics></math> the script also checks the lower bound and multiplicity by fraction-free symmetric elimination. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> paths and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math> the all-ones matrix, test</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>L</mi><mi>n</mi></msub><mo>−</mo><mi>n</mi><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>n</mi><mi>J</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+N(L_n-nI)+nJ.
+</annotation></semantics></math></p>
+<p>This matrix vanishes on constants and restricts to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>L</mi><mi>n</mi></msub><mo>−</mo><mi>n</mi><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">N(L_n-nI)</annotation></semantics></math> on the orthogonal complement. A positive pivot contributes one positive direction, leaving a positive multiple of the Schur complement. Each zero pivot must have a zero remaining row. The nullity is therefore one plus the gap multiplicity if the lower bound is attained. The exact checks give nullities 2, 3, 3, 3, 3 at orders 2 through 6. The general theorem is credited to Chen and Peres. No new spectral theorem or formal verification is claimed.</p>
+
+<h2 id="dyck-exchange-normalization-files">Proof and verification files</h2>
+<p>Files embedded from revision <code>29385c089840dca3c9e16cc955693dc62eb71f9d</code>. Save them together. Use Python 3.10+ as described above. Keep assertions enabled.</p>
+<details class="file" id="dyck-exchange-normalization-README.md"><summary>README.md</summary><button type="button" data-name="README.md">Save file ↓</button><pre><code># The Dyck exchange gap is n by the theorem of Chen and Peres
+
+**Previously solved.** [Najmias and Tetali, Section 6(2), p. 16](https://arxiv.org/pdf/2612.13484v1#page=16) ask whether the unnormalized exchange Laplacian has gap $n$ for every $n\ge2$. **Yes.** This follows from [Yiming Chen and Yuval Peres, *Cutoff for random transpositions on Dyck paths*, Theorem 1.2, p. 2](https://arxiv.org/pdf/2612.20487v1#page=2). The later paper gives the lower bound in unnormalized form in [equation (75), p. 25](https://arxiv.org/pdf/2612.20487v1#page=25) and discusses equality in [Section 6.6](https://arxiv.org/pdf/2612.20487v1#page=30). This note translates conventions and provides finite checks.
+
+## Two different proposal rules
+
+A Dyck word has $n$ up and $n$ down steps and all prefix heights nonnegative. Distinct words $x,y$ are adjacent if a single exchange relates them. Write
+
+$$
+(L_n f)(x)=\sum_{y\sim x}(f(x)-f(y)).
+$$
+
+Every neighbor differs in exactly two positions, so the unordered pair producing it is unique.
+
+1. [Najmias and Tetali, equation (1)](https://arxiv.org/pdf/2612.13484v1#page=2) choose a uniformly random unordered pair of distinct positions. Their chain satisfies $I-P_n=L_n/\binom{2n}{2}$.
+2. [Chen and Peres, p. 1](https://arxiv.org/pdf/2612.20487v1#page=1) draw two positions independently with replacement. The two possible orders both give the same neighbor. Its probability is $2/(2n)^2$, so $I-K_n=L_n/(2n^2)$.
+
+In both rules illegal exchanges and proposals leaving the word unchanged contribute zero to the Laplacian. Chen and Peres prove that the smallest positive eigenvalue of $I-K_n$ equals $1/(2n)$. Thus
+
+$$
+\operatorname{gap}(L_n)=2n^2\cdot\frac1{2n}=n,\qquad
+\operatorname{gap}(I-P_n)=\frac1{2n-1}.
+$$
+
+The eigenspace is unchanged under the positive rescaling. Writing $\omega_i=1$ for an up-step and $-1$ for a down-step, the two spanning functions are $(\omega_2-\omega_3)/2$ and $(\omega_{2n-2}-\omega_{2n-1})/2$. The dimension is one at $n=2$ and two thereafter. For $n=2$, the words UUDD and UDUD form one edge, with unnormalized gap 2. The two normalized gaps are respectively $1/3$ and $1/4$.
+
+## Independent finite verification
+
+Run `python3 -I -B verify.py`. For $2\le n\le7$ this enumerates the paths using the positions of the up-steps, builds the Laplacian from Hamming distances, and independently executes both proposal rules using prefix heights. It verifies both matrix identities entry by entry and the two eigenvector equations with integers.
+
+Through $n=6$ the script also checks the lower bound and multiplicity by fraction-free symmetric elimination. With $N$ paths and $J$ the all-ones matrix, test
+
+$$
+N(L_n-nI)+nJ.
+$$
+
+This matrix vanishes on constants and restricts to $N(L_n-nI)$ on the orthogonal complement. A positive pivot contributes one positive direction, leaving a positive multiple of the Schur complement. Each zero pivot must have a zero remaining row. The nullity is therefore one plus the gap multiplicity if the lower bound is attained. The exact checks give nullities 2, 3, 3, 3, 3 at orders 2 through 6. The general theorem is credited to Chen and Peres. No new spectral theorem or formal verification is claimed.
+</code></pre></details><details class="file" id="dyck-exchange-normalization-verify.py"><summary>verify.py</summary><button type="button" data-name="verify.py">Save file ↓</button><pre><code>&quot;&quot;&quot;Check both chain conventions and certify small gaps using integer pivots.&quot;&quot;&quot;
+from itertools import combinations, product
+from math import comb
+from collections import Counter
+
+
+def paths(n):
+    for ups in combinations(range(2*n), n):
+        # The j-th up-step must occur by position 2j-1 (one-based).
+        if all(i &lt;= 2*j for j, i in enumerate(ups)):
+            yield sum(1 &lt;&lt; i for i in ups)
+
+
+def transition(x, i, j, n):
+    # Use actual prefix heights here, independently of the enumeration.
+    if (x &gt;&gt; i ^ x &gt;&gt; j) &amp; 1:
+        y = x ^ (1 &lt;&lt; i) ^ (1 &lt;&lt; j)
+        level = 0
+        for k in range(2*n):
+            level += 1 if y &gt;&gt; k &amp; 1 else -1
+            if level &lt; 0:
+                return x
+        return y
+    return x
+
+
+def psd_nullity(matrix):
+    &quot;&quot;&quot;Fraction-free symmetric elimination with a zero-row check.&quot;&quot;&quot;
+    a = [row[:] for row in matrix]
+    size, last, zeros = len(a), 1, 0
+    for k in range(size):
+        pivot = a[k][k]
+        assert pivot &gt;= 0
+        if pivot == 0:
+            assert not any(a[k][k:])
+            zeros += 1
+            continue
+        for i in range(k+1, size):
+            for j in range(i, size):
+                q, r = divmod(pivot*a[i][j] - a[k][i]*a[k][j], last)
+                assert r == 0
+                a[i][j] = q
+        last = pivot
+    return zeros
+
+
+def check(n):
+    words = list(paths(n))
+    N = len(words)
+    assert N == comb(2*n, n)//(n+1)
+    indices = range(2*n)
+    lap = []
+    for x in words:
+        undirected = Counter(transition(x, i, j, n) for i, j in combinations(indices, 2))
+        ordered = Counter(transition(x, i, j, n) for i, j in product(indices, repeat=2))
+        assert set(undirected) &lt;= set(words) and set(ordered) &lt;= set(words)
+        degree = sum((x ^ y).bit_count() == 2 for y in words)
+        row = [degree if x == y else -int((x ^ y).bit_count() == 2) for y in words]
+        for y, ell in zip(words, row):
+            assert comb(2*n, 2)*(x == y) - undirected[y] == ell
+            assert (2*n)**2*(x == y) - ordered[y] == 2*ell
+        lap.append(row)
+    left = [((x &gt;&gt; 1) &amp; 1) - ((x &gt;&gt; 2) &amp; 1) for x in words]
+    right = [((x &gt;&gt; (2*n-3)) &amp; 1) - ((x &gt;&gt; (2*n-2)) &amp; 1) for x in words]
+    for f in (left, right):
+        assert any(f) and not sum(f)
+        for row, v in zip(lap, f):
+            assert sum(a*b for a,b in zip(row, f)) == n*v
+    assert (left == right or left == [-v for v in right]) == (n == 2)
+    if n &lt;= 6:
+        centered = [[N*(x-n*(i == j))+n for j,x in enumerate(row)]
+                    for i,row in enumerate(lap)]
+        nullity = psd_nullity(centered)
+        assert nullity == 2 + (n &gt;= 3)
+        result = f&#x27;exact gap {n}, multiplicity {nullity-1}&#x27;
+    else:
+        result = &#x27;normalizations and eigenvectors only&#x27;
+    print(f&#x27;n={n}, {N} paths, {sum(lap[i][i] for i in range(N))//2} edges, {result}.&#x27;)
+
+
+if __name__ == &#x27;__main__&#x27;:
+    if not __debug__:
+        raise SystemExit(&#x27;Enable assertions&#x27;)
+    for n in range(2, 8):
+        check(n)
+</code></pre></details>
+<p><a href="#index">← Back to the index</a></p></article>
 <article id="dice-density" hidden>
 <a class="back" href="#index">← Question index</a>
 <div class="label">2612.35806v1 · Problems 11.1 and 11.4, Conjectures 11.2 and 11.3 <a href="#q102">Q102</a> <a href="#q103">Q103</a> <a href="#q104">Q104</a> <a href="#q105">Q105</a></div>
@@ -22336,10 +23308,10 @@ if __name__ == &quot;__main__&quot;:
 <p><a href="#index">← Back to the index</a></p></article>
 <article id="ferrers-rook-four" hidden>
 <a class="back" href="#index">← Question index</a>
-<div class="label">2612.32287v1 · Conjecture 3.10 <a href="#q175">Q175</a> <a href="#q176">Q176</a> <a href="#q177">Q177</a></div>
+<div class="label">2612.32287v1 · Conjecture 3.10 </div>
 <h1>Slow coloring on every Ferrers board in a 4 × 5 box</h1>
 <aside><b>Verification scope</b><br>Lean checks the lemmas identified in the note. The remaining argument is written out, with a separate Python check. <a href="#ferrers-rook-four-files">Source files ↓</a></aside>
-<p>Thomas Mahoney and Joe Rose IV prove equality for up to three rows and pose <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.32287v1#page=16">Conjectures 3.10–3.12 in <em>Slow Coloring of Ferrers Rook Graphs</em>, PDF p. 16</a>. The following is a finite extension checked by exact computation. The general conjectures remain open here.</p>
+<aside>Follow-up · <a href="#slow-claw-free">Slow coloring costs exactly the chromatic sum on claw-free graphs</a></aside><p>Thomas Mahoney and Joe Rose IV prove equality for up to three rows and pose <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.32287v1#page=16">Conjectures 3.10–3.12 in <em>Slow Coloring of Ferrers Rook Graphs</em>, PDF p. 16</a>. The following is a finite extension checked by exact computation. The general conjectures remain open here.</p>
 <table>
 <thead>
 <tr class="header">
@@ -55385,6 +56357,93 @@ all('button[data-name]').forEach(b=>b.onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b.nextElementSibling.textContent],{type:'text/plain;charset=utf-8'}));
  a.download=b.dataset.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 });
+// Two independent classes induce paths and cycles on any rook board.
+if ($('slow-claw-free')) {
+ const box=document.createElement('figure');
+ box.className='wordDemo';
+ box.innerHTML=`<div class="label">LISTER AND PAINTER &nbsp; / &nbsp; 3 × 4 BOARD</div>
+ <h3>Can you spend all 30 points?</h3>
+ <p>Mark any uncolored cells. Each mark costs one point. Painter chooses cells in different rows and columns. The small number on a cell is its planned color slot.</p>
+ <div id="rookBudget"></div>
+ <div id="rookBoard" role="group" aria-label="Mark cells"></div>
+ <p>Yellow = marked. Green with a check = Painter’s reply. A dash means already colored.</p>
+ <div class="actions"><button id="rookAll">Mark all</button><button id="rookClear">Clear marks</button><button id="rookGo">Play round</button><button id="rookReset">Restart</button></div>
+ <output id="rookReply" aria-live="polite"></output>
+ <details id="rookTrace"><summary>How the plan changes</summary>
+ <p>Start at slot 4. Each cell advanced by one slot saves one point. Cells reaching slot zero are colored now.</p>
+ <table><thead><tr><th>Slot</th><th>Advance</th><th>Leave</th></tr></thead><tbody id="rookRows"></tbody></table>
+ </details>`;
+ $('slow-claw-free').querySelector('aside').after(box);
+ const bit=i=>1<<i, cells=Array.from({length:12},(_,i)=>i);
+ const ids=mask=>cells.filter(i=>mask & bit(i));
+ const count=mask=>ids(mask).length;
+ const label=i=>'ABC'[i>>2]+(i%4+1);
+ const list=mask=>ids(mask).map(label).join(', ')||'—';
+ const neighbors=cells.map(i=>cells.reduce((m,j)=>m|((i!==j&&(i%4===j%4||(i>>2)===(j>>2)))?bit(j):0),0));
+ const price=slots=>slots.reduce((a,m,i)=>a+(i+1)*count(m),0);
+ const start=[bit(0)|bit(5)|bit(10),bit(1)|bit(6)|bit(11),bit(2)|bit(7)|bit(8),bit(3)|bit(4)|bit(9)];
+ let slots,live,marks,total;
+ function sweep(plan,marked) {
+   const next=plan.slice(), steps=[];
+   let carry=0;
+   for(let s=plan.length-1;s>=0;--s){
+     const current=plan[s], pair=current|carry;
+     let remaining=pair, advance=0;
+     while(remaining){
+       let component=0, front=remaining&-remaining;
+       while(front){
+         component|=front;
+         front=ids(front).reduce((v,i)=>v|neighbors[i],0)&remaining&~component;
+       }
+       remaining^=component;
+       const a=current&component, b=carry&component;
+       advance|=(!(a&~marked)&&count(a)>count(b))?a:b;
+     }
+     next[s]=pair^advance;
+     steps.push([s+1,advance,next[s]]);
+     carry=advance;
+   }
+   return {take:carry, next, steps};
+ }
+ const buttons=cells.map(i=>{
+   const b=document.createElement('button');
+   b.onclick=()=>{marks^=bit(i);draw()};
+   $('rookBoard').append(b);
+   return b;
+ });
+ function draw(){
+   const {take,next,steps}=sweep(slots,marks),old=price(slots),cost=price(next);
+   $('rookBudget').textContent='Scored '+total+' / 30  ·  Plan cost '+old;
+   for(const i of cells){
+     const b=buttons[i],mark=!!(marks&bit(i)),chosen=!!(take&bit(i));
+     b.disabled=!(live&bit(i));
+     const slot=slots.findIndex(m=>m&bit(i))+1;
+     b.setAttribute('aria-pressed',String(mark));
+     b.dataset.reply=String(chosen);
+     b.setAttribute('aria-label',label(i)+(b.disabled?', colored':', slot '+slot+(chosen?', Painter takes':'') ));
+     b.innerHTML=label(i)+'<small>'+(b.disabled?'—':(chosen?'✓ ':'')+slot)+'</small>';
+   }
+   $('rookGo').disabled=$('rookClear').disabled=!marks;
+   $('rookAll').disabled=!live;
+   $('rookReply').textContent=marks ? 'Take '+list(take)+'. '+count(marks)+' marks. The plan drops from '+old+' to '+cost+', saving '+(old-cost)+'.' :
+     (live?'Mark at least one cell.':'Finished with '+total+' points. Marking every live cell each round guarantees 30.');
+   $('rookRows').innerHTML=steps.map(([k,a,b])=>'<tr><td>'+k+'</td><td>'+list(a)+'</td><td>'+list(b)+'</td></tr>').join('');
+ }
+ function restart(){
+   slots=start.slice();live=(1<<12)-1;marks=15|bit(5)|bit(8);total=0;
+   draw();
+ }
+ $('rookGo').onclick=()=>{
+   if(!marks)return;
+   const {take,next}=sweep(slots,marks);
+   total+=count(marks);live^=take;slots=next;marks=0;
+   draw();
+ };
+ $('rookAll').onclick=()=>{marks=live;draw()};
+ $('rookClear').onclick=()=>{marks=0;draw()};
+ $('rookReset').onclick=restart;
+ restart();
+}
 // Compare all nine rolls and inspect the three affected letters of a splice.
 if ($('dice-density')) {
  const box=document.createElement('figure');

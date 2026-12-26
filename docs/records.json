@@ -1,5 +1,80 @@
 [
   {
+    "id": "2612.32287",
+    "title": "Slow Coloring of Ferrers Rook Graphs",
+    "authors": [
+      "Thomas Mahoney",
+      "Joe Rose IV"
+    ],
+    "date": "2026-12-19",
+    "paperVersion": 1,
+    "slug": "slow-claw-free",
+    "name": "Slow coloring costs exactly the chromatic sum on claw-free graphs",
+    "revision": "0627fd2ff4301dc5fbbf992373571ac8df69c297",
+    "files": [
+      "README.md",
+      "Strategy.lean",
+      "verify.py"
+    ],
+    "version": "4.37.1",
+    "question": "Does slow coloring on every m by n rectangular rook graph with m ≤ n cost exactly m·n(n+1)/2? Does the same slow-color cost formula hold for H □ Kₙ whenever H has m ≤ n vertices? Does the slow-color minimax score equal the chromatic sum for every Ferrers rook graph?",
+    "section": "Conjectures 3.10–3.12",
+    "answer": "Yes. On an m by n rectangle with m ≤ n the cost and chromatic sum are both m·n(n+1)/2. For every H on m ≤ n vertices, H □ Kₙ has that same cost and chromatic sum. Equality holds for every Ferrers diagram, every finite rook board and every claw-free graph.",
+    "kind": "Proof",
+    "check": "Lean proves the equivalence of Painter budgets and color-sum budgets on claw-free graphs, the arbitrary-board case and the two exact rectangle formulas. Python compares independent minimax and partition computations on 33,868 labeled graphs through six vertices.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.32287"
+    ],
+    "source": "Strategy.lean",
+    "theorem": "SlowColor.exactBudget",
+    "related": [
+      [
+        "SlowColor.fullRook",
+        "Strategy.lean",
+        "Conjecture 3.10"
+      ],
+      [
+        "SlowColor.cartesian",
+        "Strategy.lean",
+        "Conjecture 3.11"
+      ],
+      [
+        "SlowColor.board",
+        "Strategy.lean",
+        "Conjecture 3.12"
+      ]
+    ]
+  },
+  {
+    "id": "2612.13484",
+    "title": "Mixing Time of a Random Transpositions Chain on Dyck Paths",
+    "authors": [
+      "Gabriel Najmias",
+      "Prasad Tetali"
+    ],
+    "date": "2026-12-08",
+    "paperVersion": 1,
+    "slug": "dyck-exchange-normalization",
+    "name": "The Dyck exchange gap is n by the theorem of Chen and Peres",
+    "revision": "29385c089840dca3c9e16cc955693dc62eb71f9d",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Does the unnormalized exchange Laplacian on Catalan paths of semilength n have spectral gap exactly n for every n ≥ 2?",
+    "section": "§6(2), exact spectral gap",
+    "answer": "Previously solved by Chen and Peres, arXiv:2612.20487v1, Theorem 1.2. The unnormalized gap is n. The eigenspace has dimension one for n = 2 and two for n ≥ 3.",
+    "kind": "Prior result",
+    "check": "Prior result. This note checks the conversion and both eigenfunctions through n = 7, with independent integer certificates of the exact gap and multiplicity through n = 6. The general theorem belongs to Chen and Peres.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.13484"
+    ]
+  },
+  {
     "id": "2612.35806",
     "title": "Long non-transitive cycles of dice",
     "authors": [
@@ -1146,6 +1221,9 @@
     "collection": "round3",
     "sources": [
       "2612.32287"
+    ],
+    "followup": [
+      "slow-claw-free"
     ]
   },
   {

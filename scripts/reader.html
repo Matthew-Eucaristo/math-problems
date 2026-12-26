@@ -108,13 +108,23 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 #diceGrid .scoreWin,#diceSwap b{background:var(--green);color:white}
 #diceSwap{font:600 17px/1.9 var(--mono);letter-spacing:.04em}
 #diceSwap b{border-radius:3px;padding:1px 0}
+#rookBoard{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:430px;margin:15px auto}
+#rookBoard button{padding:9px 3px;font:700 16px var(--mono);color:var(--ink)}
+#rookBoard small{display:block;font-size:13px;margin-top:5px}
+#rookBoard [aria-pressed=true]{background:#ffe7a6;border-color:#ac7825}
+#rookBoard [data-reply=true],#rookGo:not(:disabled){background:var(--green);color:white}
+#rookBoard button:disabled{background:#dfe6e4;color:#697975;border-color:transparent}
+#rookBudget{font:600 15px var(--mono);text-align:center}
+#rookTrace{margin-top:12px}
+#rookTrace td,#rookTrace th{padding:8px 6px}
+.wordDemo button:disabled{cursor:default}
 </style>
 <nav><a href="#index">● &nbsp;Proof Index</a><span>Matthew Eucaristo &nbsp;/&nbsp; 26 Dec 2026</span><a href="#archive">Earlier notes ↓</a></nav>
 <main><div id="index">
 <header><div><div class="label">RESEARCH NOTES &nbsp; / &nbsp; DECEMBER 2026</div>
 <h1>@@N@@ entries<span style="color:var(--orange)">.</span></h1>
 <p>@@Q@@ questions from @@P@@ recent papers, @@EXT@@ more from earlier work, OEIS and Left to Solve, and @@I@@ empirical series identities evaluated with one shared proof. Browse @@M@@ notes, including earlier work.</p>
-<p>Read every note and save its code offline. <a href="#dice-density">Join two dice cycles</a>. <a href="#hofstadter-gaussian-rate">Compare Gaussian profiles</a> or <a href="#baxter-face-bijection">color an arc</a>. <a href="#mixed-cycle-obstructions">Test three paths</a>. <a href="#shortest-palindrome-witness">Split a binary word</a> or <a href="#cycle-reflection">reflect a cycle</a>. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
+<p>Read every note and save its code offline. <a href="#slow-claw-free">Play slow coloring</a>. <a href="#dice-density">Join two dice cycles</a>. <a href="#hofstadter-gaussian-rate">Compare Gaussian profiles</a> or <a href="#baxter-face-bijection">color an arc</a>. <a href="#mixed-cycle-obstructions">Test three paths</a>. <a href="#shortest-palindrome-witness">Split a binary word</a> or <a href="#cycle-reflection">reflect a cycle</a>. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
 <figure><div class="label">FIG. 01 &nbsp; / &nbsp; GEOMETRY</div><h3>How many points keep six parts frozen?</h3>
 <p>Each part is a group of points. In a frozen partition every transfer would make two convex hulls intersect. Compare the sizes of two constructions.</p>
 <label for="dimension">Dimension <output id="dim">5</output></label>
@@ -162,6 +172,93 @@ all('button[data-name]').forEach(b=>b.onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b.nextElementSibling.textContent],{type:'text/plain;charset=utf-8'}));
  a.download=b.dataset.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 });
+// Two independent classes induce paths and cycles on any rook board.
+if ($('slow-claw-free')) {
+ const box=document.createElement('figure');
+ box.className='wordDemo';
+ box.innerHTML=`<div class="label">LISTER AND PAINTER &nbsp; / &nbsp; 3 × 4 BOARD</div>
+ <h3>Can you spend all 30 points?</h3>
+ <p>Mark any uncolored cells. Each mark costs one point. Painter chooses cells in different rows and columns. The small number on a cell is its planned color slot.</p>
+ <div id="rookBudget"></div>
+ <div id="rookBoard" role="group" aria-label="Mark cells"></div>
+ <p>Yellow = marked. Green with a check = Painter’s reply. A dash means already colored.</p>
+ <div class="actions"><button id="rookAll">Mark all</button><button id="rookClear">Clear marks</button><button id="rookGo">Play round</button><button id="rookReset">Restart</button></div>
+ <output id="rookReply" aria-live="polite"></output>
+ <details id="rookTrace"><summary>How the plan changes</summary>
+ <p>Start at slot 4. Each cell advanced by one slot saves one point. Cells reaching slot zero are colored now.</p>
+ <table><thead><tr><th>Slot</th><th>Advance</th><th>Leave</th></tr></thead><tbody id="rookRows"></tbody></table>
+ </details>`;
+ $('slow-claw-free').querySelector('aside').after(box);
+ const bit=i=>1<<i, cells=Array.from({length:12},(_,i)=>i);
+ const ids=mask=>cells.filter(i=>mask & bit(i));
+ const count=mask=>ids(mask).length;
+ const label=i=>'ABC'[i>>2]+(i%4+1);
+ const list=mask=>ids(mask).map(label).join(', ')||'—';
+ const neighbors=cells.map(i=>cells.reduce((m,j)=>m|((i!==j&&(i%4===j%4||(i>>2)===(j>>2)))?bit(j):0),0));
+ const price=slots=>slots.reduce((a,m,i)=>a+(i+1)*count(m),0);
+ const start=[bit(0)|bit(5)|bit(10),bit(1)|bit(6)|bit(11),bit(2)|bit(7)|bit(8),bit(3)|bit(4)|bit(9)];
+ let slots,live,marks,total;
+ function sweep(plan,marked) {
+   const next=plan.slice(), steps=[];
+   let carry=0;
+   for(let s=plan.length-1;s>=0;--s){
+     const current=plan[s], pair=current|carry;
+     let remaining=pair, advance=0;
+     while(remaining){
+       let component=0, front=remaining&-remaining;
+       while(front){
+         component|=front;
+         front=ids(front).reduce((v,i)=>v|neighbors[i],0)&remaining&~component;
+       }
+       remaining^=component;
+       const a=current&component, b=carry&component;
+       advance|=(!(a&~marked)&&count(a)>count(b))?a:b;
+     }
+     next[s]=pair^advance;
+     steps.push([s+1,advance,next[s]]);
+     carry=advance;
+   }
+   return {take:carry, next, steps};
+ }
+ const buttons=cells.map(i=>{
+   const b=document.createElement('button');
+   b.onclick=()=>{marks^=bit(i);draw()};
+   $('rookBoard').append(b);
+   return b;
+ });
+ function draw(){
+   const {take,next,steps}=sweep(slots,marks),old=price(slots),cost=price(next);
+   $('rookBudget').textContent='Scored '+total+' / 30  ·  Plan cost '+old;
+   for(const i of cells){
+     const b=buttons[i],mark=!!(marks&bit(i)),chosen=!!(take&bit(i));
+     b.disabled=!(live&bit(i));
+     const slot=slots.findIndex(m=>m&bit(i))+1;
+     b.setAttribute('aria-pressed',String(mark));
+     b.dataset.reply=String(chosen);
+     b.setAttribute('aria-label',label(i)+(b.disabled?', colored':', slot '+slot+(chosen?', Painter takes':'') ));
+     b.innerHTML=label(i)+'<small>'+(b.disabled?'—':(chosen?'✓ ':'')+slot)+'</small>';
+   }
+   $('rookGo').disabled=$('rookClear').disabled=!marks;
+   $('rookAll').disabled=!live;
+   $('rookReply').textContent=marks ? 'Take '+list(take)+'. '+count(marks)+' marks. The plan drops from '+old+' to '+cost+', saving '+(old-cost)+'.' :
+     (live?'Mark at least one cell.':'Finished with '+total+' points. Marking every live cell each round guarantees 30.');
+   $('rookRows').innerHTML=steps.map(([k,a,b])=>'<tr><td>'+k+'</td><td>'+list(a)+'</td><td>'+list(b)+'</td></tr>').join('');
+ }
+ function restart(){
+   slots=start.slice();live=(1<<12)-1;marks=15|bit(5)|bit(8);total=0;
+   draw();
+ }
+ $('rookGo').onclick=()=>{
+   if(!marks)return;
+   const {take,next}=sweep(slots,marks);
+   total+=count(marks);live^=take;slots=next;marks=0;
+   draw();
+ };
+ $('rookAll').onclick=()=>{marks=live;draw()};
+ $('rookClear').onclick=()=>{marks=0;draw()};
+ $('rookReset').onclick=restart;
+ restart();
+}
 // Compare all nine rolls and inspect the three affected letters of a splice.
 if ($('dice-density')) {
  const box=document.createElement('figure');

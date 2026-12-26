@@ -2147,8 +2147,7 @@
       "status": "Answer",
       "group": "Graphs",
       "round": 3,
-      "number": 102,
-      "recent": true
+      "number": 102
     },
     {
       "id": "2612.35806",
@@ -2162,8 +2161,7 @@
       "status": "Answer",
       "group": "Graphs",
       "round": 3,
-      "number": 103,
-      "recent": true
+      "number": 103
     },
     {
       "id": "2612.35806",
@@ -2177,8 +2175,7 @@
       "status": "Partial",
       "group": "Graphs",
       "round": 3,
-      "number": 104,
-      "recent": true
+      "number": 104
     },
     {
       "id": "2612.35806",
@@ -2192,8 +2189,7 @@
       "status": "Partial",
       "group": "Graphs",
       "round": 3,
-      "number": 105,
-      "recent": true
+      "number": 105
     },
     {
       "id": "2612.22879",
@@ -3139,16 +3135,17 @@
       "page": 16,
       "section": "Conjecture 3.10",
       "question": "Does slow coloring on every m by n rectangular rook graph with m ≤ n cost exactly m·n(n+1)/2?",
-      "why": "For each possible response, its continuation cost serves many different choices of marked cells. Full minimax gives cost 12 on the 2 by 3 board. A proof for all sizes would need to control future losses after an unbalanced move.",
-      "test": "The full 4 by 4 and 4 by 5 boards have exact minimax costs 40 and 60. A bitset sweep covers every nonempty marking.",
-      "slug": "ferrers-rook-four",
-      "status": "Partial",
-      "group": "Words & orders",
+      "why": "Use a cyclic row schedule. At each marking shift independent sets toward the current move, from the latest slot back to the first.",
+      "test": "Yes. On an m by n rectangle with m ≤ n the cost and chromatic sum are both m·n(n+1)/2.",
+      "slug": "slow-claw-free",
+      "status": "Answer",
+      "group": "Graphs",
       "round": 3,
       "number": 175,
       "aliases": [
         136
-      ]
+      ],
+      "recent": true
     },
     {
       "id": "2612.32287",
@@ -3156,13 +3153,14 @@
       "page": 16,
       "section": "Conjecture 3.11",
       "question": "Does the same slow-color cost formula hold for H □ Kₙ whenever H has m ≤ n vertices?",
-      "why": "Row cliques force the proposed lower bound, while completing H to a clique gives a matching upper bound whenever the rectangle case holds.",
-      "test": "The verified rectangles imply costs 40 and 60 for every four-vertex H with n = 4 and n = 5 respectively. This implication uses no separate game searches.",
-      "slug": "ferrers-rook-four",
-      "status": "Partial",
-      "group": "Words & orders",
+      "why": "The row cliques still force the lower bound, and any legal Painter strategy for the full rectangle remains legal after deleting conflicts.",
+      "test": "For every H on m ≤ n vertices, H □ Kₙ has that same cost and chromatic sum.",
+      "slug": "slow-claw-free",
+      "status": "Answer",
+      "group": "Graphs",
       "round": 3,
-      "number": 176
+      "number": 176,
+      "recent": true
     },
     {
       "id": "2612.32287",
@@ -3170,16 +3168,17 @@
       "page": 16,
       "section": "Conjecture 3.12",
       "question": "Does the slow-color minimax score equal the chromatic sum for every Ferrers rook graph?",
-      "why": "Ferrers starting positions may leave arbitrary boards. Canonicalizing rows and columns makes the full game tree manageable in a small box. The checker finds both values equal to 10 for the Ferrers shape (3,2,1), using marked-set recursion and all-remaining-set recursion independently.",
-      "test": "All 126 Ferrers diagrams contained in a 4 by 5 box, including the empty one, give equality under two independent score recurrences. The computation encounters 1,370 board states.",
-      "slug": "ferrers-rook-four",
-      "status": "Partial",
-      "group": "Words & orders",
+      "why": "In a claw-free graph two independent sets induce disjoint paths and even cycles. Split their components into two slots so every marked vertex is paid for.",
+      "test": "Equality holds for every Ferrers diagram, every finite rook board and every claw-free graph.",
+      "slug": "slow-claw-free",
+      "status": "Answer",
+      "group": "Graphs",
       "round": 3,
       "number": 177,
       "aliases": [
         137
-      ]
+      ],
+      "recent": true
     },
     {
       "id": "2612.05879",
@@ -3509,13 +3508,14 @@
       "page": 16,
       "section": "§6(2), exact spectral gap",
       "question": "Does the unnormalized exchange Laplacian on Catalan paths of semilength n have spectral gap exactly n for every n ≥ 2?",
-      "why": "The explicit eigenfunction establishes the upper bound and the decomposition in the appendix reduces the missing inequality to a quotient operator.",
-      "test": "For n = 2 the two paths UUDD and UDUD differ by one exchange. The two-vertex Laplacian has eigenvalues 0 and 2. The paper reports numerical evidence up through n = 19.",
-      "slug": "",
-      "status": "Open",
+      "why": "A legal exchange arises from just one unordered pair and from two ordered pairs. The two walk conventions therefore use different denominators.",
+      "test": "Previously solved by Chen and Peres, arXiv:2612.20487v1, Theorem 1.2. The unnormalized gap is n. The eigenspace has dimension one for n = 2 and two for n ≥ 3.",
+      "slug": "dyck-exchange-normalization",
+      "status": "Answer",
       "group": "Words & orders",
       "round": 3,
-      "number": 201
+      "number": 201,
+      "recent": true
     },
     {
       "id": "2612.13315",
