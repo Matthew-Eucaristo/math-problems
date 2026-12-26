@@ -3,8 +3,8 @@
 **Partial answer to Q124.** In [Question 3, pp. 18–19](https://arxiv.org/pdf/2612.31388v1#page=18), Fath-Tabar and Alikhani ask when equality of linear chromatic number and treedepth survives a lexicographic substitution in the specified formula. Here is a family where the formula holds.
 
 Let $G$ have treedepth four and contain a simple path on eight vertices. Replace every vertex by $m\ge1$ independent vertices, joining consecutive fibers completely along each base edge. Then
-$$\chi_{\rm lin}(G\circ\overline K_m)=3m+1.$$
-In particular this holds on each base path $P_n$ with $8\le n\le15$. Taking $m=1$ recovers $\chi_{\rm lin}(G)=4$, so these bases satisfy the premise of the question.
+$$\chi_{\mathrm{lin}}(G\circ\overline{K}_m)=3m+1.$$
+In particular this holds on each base path $P_n$ with $8\le n\le15$. Taking $m=1$ recovers $\chi_{\mathrm{lin}}(G)=4$, so these bases satisfy the premise of the question.
 
 A coloring is **linear** if every nonempty simple path has some color occurring exactly once. Paths may have chords. The proof uses a weaker necessary condition. On every path at least one color occurs an odd number of times. This weaker condition alone already forces the lower bound.
 
@@ -42,7 +42,7 @@ The same reasoning works for unequal bag sizes. If the four pairs admit matching
 
 For paths of order up to 15, repeated midpoint deletion gives height at most four. The lower bound at $m=1$ forces height at least four from order eight onward. The path $P_8$ is outside the sufficient condition in [Corollary 4.12](https://arxiv.org/pdf/2612.31388v1#page=8). Any subgraph of a path whose connected induced subgraphs of order at least two have a dominating edge has components of order at most four, hence depth at most three.
 
-For arbitrary nonempty $H$ of order $m$ the argument only gives $3m+1$ as a lower bound here. It does not supply the additional $\chi_{\rm lin}(H)-1$ colors when $H$ has edges. The general question remains open in this note. No claim of priority is made.
+For arbitrary nonempty $H$ of order $m$ the argument only gives $3m+1$ as a lower bound here. It does not supply the additional $\chi_{\mathrm{lin}}(H)-1$ colors when $H$ has edges. The general question remains open in this note. No claim of priority is made.
 
 ## Replay
 
