@@ -35,13 +35,16 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 #netGrid span{aspect-ratio:1;display:grid;place-items:center;font:bold clamp(10px,2vw,17px) var(--mono);color:#10283e}
 #netDiagram select{padding:4px 12px}#netGrid .hole{background:#ffe0c0;color:#932806}#netGrid .overhang{outline:2px solid #bf502c}
 #netGrid .muted{opacity:.21}
+#scoreDemo{margin:18px 0;padding:20px;background:#e8efec;border-radius:12px;font:16px/1.55 system-ui}
+#scoreDemo input{width:100%;margin:.6rem 0;cursor:text}#scoreDemo output{display:block;font-weight:650;margin:8px 0}
+#heaps{display:flex;gap:6px;flex-wrap:wrap}#heaps span{background:white;border-radius:6px;padding:4px 9px;font:15px/1.5 var(--mono)}
 </style>
 <nav><a href="#index">● &nbsp;Proof Index</a><span>Matthew Eucaristo &nbsp;/&nbsp; 26 Dec 2026</span><a href="#archive">Earlier notes ↓</a></nav>
 <main><div id="index">
 <header><div><div class="label">RESEARCH NOTES &nbsp; / &nbsp; DECEMBER 2026</div>
 <h1>@@N@@ entries<span style="color:var(--orange)">.</span></h1>
 <p>@@Q@@ questions from @@P@@ recent papers, @@EXT@@ more from OEIS and Left to Solve, and @@I@@ empirical series identities evaluated with one shared proof. Browse @@M@@ notes, including earlier work.</p>
-<p>Read every note and save its code offline. <a href="#cube-net-distance">Explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
+<p>Read every note and save its code offline. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
 <figure><div class="label">FIG. 01 &nbsp; / &nbsp; GEOMETRY</div><h3>How many points keep six parts frozen?</h3>
 <p>Each part is a group of points. In a frozen partition every transfer would make two convex hulls intersect. Compare the sizes of two constructions.</p>
 <label for="dimension">Dimension <output id="dim">5</output></label>
@@ -50,7 +53,7 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <div class="legend">Shared directions <strong id="new"></strong></div><div class="bar"><span id="short"></span></div>
 <p><a href="#thin-lift">See the construction and proof →</a></p></figure></header>
 <div class="band"><b>Identity</b> labels one exact substitution into a common theorem. The original conjectures are Simon Plouffe’s. OEIS data and adapted formulas © OEIS Foundation, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <b>Answer</b> covers the stated question under its assumptions. <b>Partial</b> covers a subcase, bound or restriction. <b>Open</b> gives a starting test or approach. Several questions can share a note. Formal checks apply only to the named Lean statements. These AI-assisted drafts carry no claim of priority, peer review or acceptance by Left to Solve.</div>
-<div class="actions"><input id="search" type="search" aria-label="Search the questions" placeholder="Search a question, source, author or ID…"><select id="round" aria-label="Research round"><option value="">All rounds</option><option value="3">Latest · @@LATEST@@</option><option value="2">First 100</option></select><select id="subject" aria-label="Filter by subject"><option value="">All subjects</option>@@GROUPS@@</select></div>
+<div class="actions"><input id="search" type="search" aria-label="Search the questions" placeholder="Search a question, source, author or ID…"><select id="round" aria-label="Research round"><option value="">All rounds</option><option value="recent">Latest results · @@RECENT@@</option><option value="3">Second collection · @@LATEST@@</option><option value="2">First 100</option></select><select id="subject" aria-label="Filter by subject"><option value="">All subjects</option>@@GROUPS@@</select></div>
 <div class="filters"><button data-filter="" aria-pressed="true">All @@N@@</button><button data-filter="Answer">Answers @@Answer@@</button><button data-filter="Partial">Partial @@Partial@@</button><button data-filter="Open">Open @@Open@@</button><button data-filter="Identity">Identities @@I@@</button><span id="matches" aria-live="polite" class="compact"></span></div>
 <p id="empty" hidden>No matches. <button id="reset">Reset filters</button></p>
 <div id="cards">@@CARDS@@</div>
@@ -75,7 +78,7 @@ function filter(){
  const q=norm($('search').value).trim().split(/\s+/),group=$('subject').value;
  let count=0;
  cards.forEach((c,i)=>{
-   c.hidden=Boolean(($('round').value && c.dataset.round!==$('round').value)||(group && c.dataset.group!==group)||(status && c.dataset.status!==status)||!q.every(t=>corpus[i].includes(t)));
+   c.hidden=Boolean(($('round').value==='recent' ? c.dataset.recent!=='1' : $('round').value && c.dataset.round!==$('round').value)||(group && c.dataset.group!==group)||(status && c.dataset.status!==status)||!q.every(t=>corpus[i].includes(t)));
    if(!c.hidden)count++;
  });
  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===status)));
@@ -131,6 +134,29 @@ if(netNote){
    $('netGrid').append(cell);
  }));
  $('netChoice').onchange=()=>all('#netGrid [data-letter]').forEach(c=>c.classList.toggle('muted',Boolean($('netChoice').value&&c.dataset.letter!==$('netChoice').value)));
+}
+const scoreNote=$('octal-7631-score');
+if(scoreNote){
+ const form=document.createElement('section');form.id='scoreDemo';
+ form.innerHTML='<label for="heapInput">Heap sizes in 0.76:0.31</label><input id="heapInput" value="2, 4" maxlength="140" autocomplete="off" aria-describedby="heapHint"><div id="heapHint">Enter positive integers up to 9999 separated by commas or spaces. Clear for an empty position.</div><div id="heaps"></div><output for="heapInput" id="scoreResult" aria-live="polite"></output><button id="sample">Try another position</button>';
+ scoreNote.querySelector('aside').after(form);
+ const input=$('heapInput'),examples=['1, 1','2, 3','2, 2','4, 1','2, 4'];let next=0;
+ function score(){
+   const heaps=input.value.trim()===''?[]:input.value.trim().split(/[, ]+/);
+   $('heaps').replaceChildren();
+   if(heaps.some(h=>!/^[1-9][0-9]{0,3}$/.test(h))){
+     $('scoreResult').textContent='Check the heap sizes. Use integers from 1 through 9999.';return;
+   }
+   let K=0,N=0,B=0;
+   for(const h of heaps.map(Number)){
+     const points=h===1?0:h-3;K+=points;N+=h;B+=Number(h>1);
+     const chip=document.createElement('span');
+     chip.textContent=h+' → '+(points>0?'+':'')+points;$('heaps').append(chip);
+   }
+   const win=K>0?'Left wins':K< -1?'Right wins':N%2?'The first player wins':K===-1?'Right wins':B?'Left wins':'The second player wins';
+   $('scoreResult').textContent='K = '+K+' · N = '+N+' · B = '+B+'. '+win+'.';
+ }
+ input.oninput=score;$('sample').onclick=()=>{input.value=examples[next++%examples.length];score()};score();
 }
 function route(){
  const dest=$(location.hash.slice(1)),article=dest?.closest('article');

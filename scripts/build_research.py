@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / 'docs'
 rows = json.loads((DOCS / 'records.json').read_text())
 items = json.loads((DOCS / 'questions.json').read_text())
-notes = {r['slug']: r for r in rows if r.get('collection') in ('26dec2026', 'round2','round3')}
+notes = {r['slug']: r for r in rows if r.get('collection') in ('26dec2026', 'round2','round3','round4')}
 notes.update({r['slug']:r for r in items['companion']})
 identities = json.loads((ROOT/'problems'/'empirical-series'/'cases.json').read_text())
 terms = {x['id']:x for x in items['papers']}
@@ -17,7 +17,7 @@ questions = items['questions']
 counts = Counter(x['status'] for x in questions)
 assert set(counts) <= {'Answer','Partial','Open'}
 assert {x['slug'] for x in questions if x['slug']} == {
-    s for s,n in notes.items() if n['collection'] in ('round2','round3','external')}
+    s for s,n in notes.items() if n['collection'] in ('round2','round3','round4','external')}
 assert len({(x['id'], x['section'], x['question']) for x in questions}) == len(questions)
 
 def link(url,text):
@@ -43,7 +43,7 @@ def card(i,x):
     if slug:
         assert x['id'] in notes[slug].get('sources',[notes[slug]['id']])
         proof = f'<a class="cta" href="#{slug}">Read argument and code →</a>'
-    return f"""<section class="card" id="q{i}" data-round="{x.get('round',2)}" data-group="{e(x['group'])}" data-status="{status}">
+    return f"""<section class="card" id="q{i}" data-round="{x.get('round',2)}" data-recent="{int(bool(x.get('recent')))}" data-group="{e(x['group'])}" data-status="{status}">
 <div class="label"><a href="#q{i}">Q{i:03d}</a><b class="{status}">{status}</b>{e(x['group'])}</div>
 <h3>{e(x['question'])}</h3>
 <p>{e(x['test'])}</p>
@@ -89,12 +89,16 @@ def render(slug,r):
     refs = ' '.join(f'<a href="#q{i}">Q{i:03d}</a>' for i,x in enumerate(questions,1) if x['slug']==slug)
     label=r['id']+('v'+str(r['paperVersion']) if 'paperVersion' in r else '')
     lean=f"Lean {r['version']} and " if r.get('version') else ''
+    update = ''
+    if r.get('followup'):
+        links = [f'<a href="#{slug_id}">{e(notes[slug_id]["name"])}</a>' for slug_id in r['followup']]
+        update = '<aside>Updated classifications · ' + ' · '.join(links) + '</aside>'
     return f"""<article id="{slug}" hidden>
 <a class="back" href="#index">← Question index</a>
 <div class="label">{e(label)} · {e(r['section'])} {refs}</div>
 <h1>{e(r['name'])}</h1>
 <aside><b>Verification scope</b><br>{e(r['check'])} <a href="#{slug}-files">Source files ↓</a></aside>
-{body}
+{update}{body}
 <h2 id="{slug}-files">Proof and verification files</h2>
 <p>Files embedded from revision <code>{r['revision']}</code>. Save them together. Use {lean}Python 3.10+ as described above. Keep assertions enabled.</p>
 {''.join(sources)}
@@ -109,13 +113,14 @@ def checks():
 
 parts = {
     'CHECKS':'\n'.join(checks()),
-    'CARDS':'\n'.join([card(i,x) for i,x in sorted(enumerate(questions,1),key=lambda pair:-pair[1].get('round',2))]+[identity(r) for r in identities]),
+    'CARDS':'\n'.join([card(i,x) for i,x in sorted(enumerate(questions,1),key=lambda pair:(not pair[1].get('recent',False),-pair[1].get('round',2)))]+[identity(r) for r in identities]),
     'ARTICLES':'\n'.join(render(s,r) for s,r in notes.items()),
     'EARLIER':'\n'.join(earlier(r) for r in notes.values() if r['collection']=='26dec2026'),
     'GROUPS':''.join(f'<option>{e(name)}</option>' for name in sorted({x['group'] for x in questions+identities})),
     'N':len(questions)+len(identities),'P':len(terms),'M':len(notes),
     'Q':sum('url' not in q for q in questions),'I':len(identities),
     'EXT':sum('url' in q for q in questions),
+    'RECENT':sum(bool(q.get('recent')) for q in questions),
     'LATEST':sum(q.get('round')==3 for q in questions)+len(identities),
     'PREV':sum(r['collection']=='26dec2026' for r in notes.values()),**counts
 }

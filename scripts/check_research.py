@@ -40,7 +40,7 @@ def run():
     args=parser.parse_args()
     if not __debug__:
         raise SystemExit('Keep assertions enabled')
-    notes=[x for x in json.loads((DOCS/'records.json').read_text()) if x.get('collection') in ('round2','round3','26dec2026')]
+    notes=[x for x in json.loads((DOCS/'records.json').read_text()) if x.get('collection') in ('round2','round3','round4','26dec2026')]
     notes+=json.loads((DOCS/'questions.json').read_text())['companion']
     want=set(args.slugs)
     if want-set(x['slug'] for x in notes): parser.error('Unknown note')

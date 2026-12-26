@@ -1871,11 +1871,12 @@
       "page": 21,
       "section": "Section 6, first closing question",
       "question": "Let τ(G) be the least k ≥ χ(G) such that for every q ≥ k, no assignment of q allowed colors per vertex gives fewer proper colorings than the common q-color palette. For which integers t ≥ 4 does τ(K₂,ₜ) differ from ⌈1 + (1−2^(−4/t))^(−1/2)⌉?",
-      "why": "Theorem 1.1 leaves only three integers per threshold crossing. Group possible lists on the large side by their intersections with the two other lists and minimize the resulting count.",
-      "test": "The crossing for q = 3 is 4 log 2 / log(4/3) ≈ 9.638. The integers in its exceptional window are 10, 11 and 12. The theorem alone does not certify a rounding failure there.",
-      "slug": "",
+      "why": "The paper narrows the uncertainty to three integers per crossing. Only two missing occurrences of shared colors and a bounded imbalance of the four private-color list types need testing.",
+      "test": "The exact integer test gives exceptions 10 and 11 at the first crossing. Exhaustive enumeration checks this window independently. The proof also gives an asymptotic exception count of √T/(4√(log 2)) up to T.",
+      "slug": "bipartite-rounding-exceptions",
       "group": "Graphs",
-      "status": "Open"
+      "status": "Answer",
+      "recent": true
     },
     {
       "id": "2612.35800",
@@ -2898,12 +2899,13 @@
       "page": 19,
       "section": "Problem 8.1, 0.55:0.33",
       "question": "Does 0.55:0.33 admit a mixed budget, a finite outcome automaton, or neither?",
-      "why": "Blocks (9) and (2,2) have opposite signs and magnitudes between one and eight copies of up. Repeating them distinguishes infinitely many prefixes.",
-      "test": "Exact short-game order comparisons rule out alternative (ii). Distinguishing a mixed budget from alternative (iii) remains open.",
-      "slug": "octal-growth",
-      "status": "Partial",
+      "why": "Adding four tokens to any heap of size at least eight changes its game value by a fixed positive amount. A finite list of comparisons bounds the accumulated error for every number of copies.",
+      "test": "Alternative (iii). Two size-11 heaps are just above four copies of up. The strict error bound rules out cancellation at every candidate size, and repeated heaps distinguish arbitrarily many prefixes.",
+      "slug": "octal-four-step",
+      "status": "Answer",
       "group": "Games & strategies",
-      "round": 3
+      "round": 3,
+      "recent": true
     },
     {
       "id": "2612.33204",
@@ -2911,12 +2913,13 @@
       "page": 19,
       "section": "Problem 8.1, 0.76:0.31",
       "question": "Does 0.76:0.31 admit a mixed budget, a finite outcome automaton, or neither?",
-      "why": "Blocks (4,4) and (2,2) have opposite signs and magnitudes between one and eight copies of up. Repeating them distinguishes infinitely many prefixes.",
-      "test": "Exact short-game order comparisons rule out alternative (ii). Distinguishing a mixed budget from alternative (iii) remains open.",
-      "slug": "octal-growth",
-      "status": "Partial",
+      "why": "Every two contributes −1, every three contributes zero, and larger heaps contribute their size minus three. The score, total parity and presence of a nonsingleton decide both starters.",
+      "test": "Alternative (iii). Only even collections of singletons are second-player wins. No mixed budget or finite outcome automaton exists. Lean checks both move recurrences, and minimax agrees on all 11,732 positions through 26 tokens.",
+      "slug": "octal-7631-score",
+      "status": "Answer",
       "group": "Games & strategies",
-      "round": 3
+      "round": 3,
+      "recent": true
     },
     {
       "id": "2612.33204",
@@ -2924,12 +2927,13 @@
       "page": 19,
       "section": "Problem 8.1, 0.76:0.33",
       "question": "Does 0.76:0.33 admit a mixed budget, a finite outcome automaton, or neither?",
-      "why": "Blocks (7,7) and (2,2) have opposite signs and magnitudes between one and eight copies of up. Repeating them distinguishes infinitely many prefixes.",
-      "test": "Exact short-game order comparisons rule out alternative (ii). Distinguishing a mixed budget from alternative (iii) remains open.",
-      "slug": "octal-growth",
-      "status": "Partial",
+      "why": "Adding four tokens to any heap of size at least eight changes its game value by a fixed positive amount. A finite list of comparisons bounds the accumulated error for every number of copies.",
+      "test": "Alternative (iii). Two size-11 heaps are just below four copies of up. The strict error bound rules out cancellation at every candidate size, and repeated heaps distinguish arbitrarily many prefixes.",
+      "slug": "octal-four-step",
+      "status": "Answer",
       "group": "Games & strategies",
-      "round": 3
+      "round": 3,
+      "recent": true
     },
     {
       "id": "2612.33204",
@@ -3158,12 +3162,13 @@
       "page": 23,
       "section": "§7, pressure of 1324",
       "question": "What is the weighted avoidance pressure p₁₃₂₄(w), or how can the upper bound 2p₁₂₃(w) be sharpened?",
-      "why": "The two sides agree in leading order at large weight, while the paper shows strict inequality for small weight.",
-      "test": "In a 4 by 4 square there is just one possible choice of four rows and four columns. Forbidding the prescribed four ones gives partition function (1+w)¹⁶ − w⁴(1+w)¹². This is an exact small-size normalization check.",
-      "slug": "",
-      "status": "Open",
+      "why": "Recording four colored multiplicities in each row and column allows unique decoding. A forbidden transition among these records gives a strict improvement on both axes.",
+      "test": "Set x = √(w/(1+w)), r = x(1−x), d = (1−x)⁴, T = 1−r²+d and λ = (T+√(T²−4d))/2. The pressure is at most 2p₁₂₃(w)+2 log λ, with λ < 1 for every finite w > 0. At unit weight this gives 9.73521 as an upper bound. The exact pressure is still unknown here.",
+      "slug": "pressure-1324-recoding",
+      "status": "Answer",
       "group": "Words & orders",
-      "round": 3
+      "round": 3,
+      "recent": true
     },
     {
       "id": "2612.41305",
@@ -3398,6 +3403,20 @@
       "url": "https://oeis.org/A403386",
       "group": "Lattice walks",
       "round": 3
+    },
+    {
+      "id": "A403164",
+      "source": "Ayman Sulaiman Al Adawi · OEIS · 3 December 2026",
+      "url": "https://oeis.org/A403164",
+      "section": "Generating function",
+      "group": "Permutations",
+      "slug": "increasing-cycle-series",
+      "status": "Answer",
+      "recent": true,
+      "round": 4,
+      "question": "Does the proposed generating function count permutations avoiding 123 with every cycle increasing from its smallest element?",
+      "why": "A third three-cycle would force a 123. Split into zero, one and two three-cycles, then count the remaining symmetric blocks with Catalan series.",
+      "test": "Yes. The three contributions sum to the conjectured expression. For size six they give 20 + 12 + 1 = 33 permutations. The formula matches all 35 terms in the main OEIS entry."
     }
   ],
   "companion": [
@@ -3455,6 +3474,21 @@
       "section": "342 exact substitutions",
       "id": "OEIS",
       "check": "One shared proof uses classical analytic identities. The checker validates 342 distinct Euler products and 6,836 prefix coefficients. The decimal test is a separate sanity check."
+    },
+    {
+      "slug": "increasing-cycle-series",
+      "name": "Counting 123-avoiders whose cycles increase",
+      "revision": "05c9f015d9ee9ac93bd0b36452120d904d85a5fe",
+      "files": [
+        "Obstruction.lean",
+        "README.md",
+        "verify.py"
+      ],
+      "id": "A403164",
+      "collection": "external",
+      "section": "Increasing cycles",
+      "version": "4.37.1",
+      "check": "Lean proves the obstruction to three increasing three-cycles. Python checks the finite grids, all 35 published initial terms, small cases through size 12 and the final algebra. The enumeration is a written proof."
     }
   ]
 }

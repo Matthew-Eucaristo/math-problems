@@ -1,6 +1,33 @@
 # Proof Index research audit · 26 December 2026
 
-## Scope of the latest round
+## Six proposed results in the current update
+
+One new question and five revised questions bring the reader to 549 entries and 70 notes. The 207 individually scoped questions include 203 from 82 papers and four from other sources. Of these, 59 have proposed answers, 33 have partial results and 115 remain open here. A separate 342 entries apply one shared identity method. Counts describe the index, without implying that each entry is an independent research breakthrough.
+
+| Card | Change | Verification scope |
+|---|---|---|
+| Q088 | [Rounding exceptions for complete bipartite graphs](https://arxiv.org/pdf/2612.35800v1#page=21), open to proposed answer | Seven crossing windows, exhaustive first window, 700 seeded list comparisons and six Lean lemmas. The asymptotic argument uses equidistribution. |
+| Q168, Q170 | [Two octal games with Right code 0.33](https://arxiv.org/pdf/2612.33204v1#page=19), partial to proposed answers | One four-token induction covers both games. Exact finite game comparisons through size 25 and a finite certificate per game. Lean checks the abstract induction and arithmetic. |
+| Q169 | [0.76:0.31](https://arxiv.org/pdf/2612.33204v1#page=19), partial to proposed answer | Both move recurrences in Lean and independent minimax on 11,732 positions. The reader includes a live score table. |
+| Q188 | [Pressure of 1324](https://arxiv.org/pdf/2612.41305v1#page=23), open to proposed answer on the sharper-bound alternative | A strict improvement for all positive finite weights. The exact pressure is still open here. Lean checks the geometric obstruction. Tests include all binary 4 by 4 avoiders and a rational certificate for the unit-weight bound. |
+| Q207 | [A403164](https://oeis.org/A403164), new proposed answer | A generating function refined by the number of three-cycles. Lean checks the obstruction. Python checks grids, all 35 terms of the [pinned main record](https://github.com/oeis/oeisdata/blob/faa633fea89877e0ae9f325dad0f9609bc33431e/seq/A403/A403164.seq), direct counts through size 12 and polynomial algebra. |
+
+The five new notes contain written proofs. The listed Lean checks cover specific steps. The exact scope and dependencies are stated in each note. Searches for A403164 and the combination of “increasing cycles” and “123” on arXiv yielded no matches in the limited search. No global priority or independent peer review is claimed.
+
+### Left to Solve review
+
+Following [Step 0](https://lefttosolve.com/join.txt), we checked the changed files of open proof pull requests against the full target IDs. At review time both had competing work. Neither is queued for a duplicate submission.
+
+* [mse-104012, PR 228197](https://github.com/lefttosolve2/open-math-agents/pull/228197) adds `proofs/mse-104012.lean`. Its formal target asks for 22 nets wholly inside the square. Our distance-four construction uses 24 nets with two protruding cells. Omitting nets A and B gives 22 internal nets.
+* [mo-390413, PR 289845](https://github.com/lefttosolve2/open-math-agents/pull/289845) adds `proofs/mo-390413.lean`. Its formal target concerns parity. Our note derives a counting formula. The two statements require separate checks.
+
+### Replay just this update
+
+```sh
+python3 -I -B scripts/check_research.py increasing-cycle-series bipartite-rounding-exceptions pressure-1324-recoding octal-7631-score octal-four-step
+```
+
+## Earlier 448-entry collection at first release
 
 The 448 new entries fall into two distinct groups.
 
@@ -9,13 +36,14 @@ The 448 new entries fall into two distinct groups.
 
 The new material is in 26 research notes. The combined offline reader has 548 entries, 65 notes and 82 distinct arXiv papers. The 11 earliest notes do not add to the entry count. No results have been pushed, submitted for credit or adjudicated as part of this local round. All mathematical answers are AI-assisted drafts. The review establishes no priority or peer review. Each Lean claim is limited to the precise declaration in its file.
 
-### Reproduce the latest checks
+### Reproduce the full reader checks
 
 Run these commands from the research root with Lean 4.37.1 and uv installed. The first command can fetch the pinned SAT package on first use. Python 3.10 or later suffices for the remaining checks. The second command uses Pandoc. No internet is needed to read the HTML or save its source files.
 
 ```sh
 uv run --no-project --with python-sat==1.9.dev27 python -I -B scripts/check_research.py --sat
 python3 scripts/build_research.py
+python3 scripts/check_reader.py
 ```
 
 The Python-only entry points are documented inside the notes. In particular, running the cube-net picture checker alone does not exclude distance two. Follow the separate SAT and DRAT-trim instructions in that note. The independent trace replay returned `s VERIFIED`. Its CNF digest is `da3cd8a50be8bcb5c4e85696abf06290db24dc8bdb30139e8e63482fecccd448`. Installation of the solver or a compatible checker is needed to repeat this part. The counting formula for mo-390413 addresses the site's prose request, which differs from its narrower Lean parity target.

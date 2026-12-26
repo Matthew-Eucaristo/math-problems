@@ -7,6 +7,120 @@
     ],
     "date": "2026-12-24",
     "paperVersion": 1,
+    "slug": "pressure-1324-recoding",
+    "name": "A strict pressure improvement for 1324 at every positive weight",
+    "revision": "05c9f015d9ee9ac93bd0b36452120d904d85a5fe",
+    "files": [
+      "Forbidden.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "question": "What is the weighted avoidance pressure p₁₃₂₄(w), or how can the upper bound 2p₁₂₃(w) be sharpened?",
+    "section": "§7, pressure of 1324",
+    "answer": "Set x = √(w/(1+w)), r = x(1−x), d = (1−x)⁴, T = 1−r²+d and λ = (T+√(T²−4d))/2. The pressure is at most 2p₁₂₃(w)+2 log λ, with λ < 1 for every finite w > 0. At unit weight this gives 9.73521 as an upper bound. The exact pressure is still unknown here.",
+    "kind": "Proof",
+    "check": "Lean checks the geometric obstruction for the assumed coloring rules. Python tests the decoder and the numerical bound. Reconstruction, weighted counting and the limit are proved in writing.",
+    "version": "4.37.1",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.41305"
+    ]
+  },
+  {
+    "id": "2612.33204",
+    "title": "The Budgetary Hierarchy of Partizan Octal Games",
+    "authors": [
+      "Kai Liang"
+    ],
+    "date": "2026-12-20",
+    "paperVersion": 1,
+    "slug": "octal-7631-score",
+    "name": "A signed counter decides 0.76:0.31",
+    "revision": "05c9f015d9ee9ac93bd0b36452120d904d85a5fe",
+    "files": [
+      "README.md",
+      "Score.lean",
+      "verify.py"
+    ],
+    "question": "Does 0.76:0.31 admit a mixed budget, a finite outcome automaton, or neither?",
+    "section": "Problem 8.1, 0.76:0.31",
+    "answer": "Alternative (iii). Only even collections of singletons are second-player wins. No mixed budget or finite outcome automaton exists. Lean checks both move recurrences, and minimax agrees on all 11,732 positions through 26 tokens.",
+    "kind": "Proof",
+    "check": "Lean checks the two move recurrences for the score. Python independently computes both starters through 26 tokens. The exclusions of mixed budgets and finite automata are written arguments.",
+    "version": "4.37.1",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.33204"
+    ]
+  },
+  {
+    "id": "2612.33204",
+    "title": "The Budgetary Hierarchy of Partizan Octal Games",
+    "authors": [
+      "Kai Liang"
+    ],
+    "date": "2026-12-20",
+    "paperVersion": 1,
+    "slug": "octal-four-step",
+    "name": "Four more tokens settle two octal classifications",
+    "revision": "c195cbf9a8ef1dbd3f17b9b8c40d20e750ab85eb",
+    "files": [
+      "README.md",
+      "Shift.lean",
+      "verify.py"
+    ],
+    "question": "Which alternatives hold for 0.55:0.33 and 0.76:0.33?",
+    "section": "Problem 8.1, two pairs with the same Right code",
+    "answer": "Alternative (iii) in both games. A four-token shift and a bounded discrepancy exclude both mixed budgets and finite outcome automata.",
+    "kind": "Proof",
+    "check": "Python checks exact short-game comparisons through size 25 and the finite lists used for the bound. Lean checks the abstract induction and arithmetic. The application to game values is a written proof.",
+    "version": "4.37.1",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.33204"
+    ]
+  },
+  {
+    "id": "2612.35800",
+    "title": "List-color function thresholds for K₂,ₜ and general graphs",
+    "authors": [
+      "Xiamiao Zhao",
+      "Xuyang Yan",
+      "Mei Lu"
+    ],
+    "date": "2026-12-11",
+    "paperVersion": 1,
+    "slug": "bipartite-rounding-exceptions",
+    "name": "A bounded test for every rounding exception on K₂,ₜ",
+    "revision": "05c9f015d9ee9ac93bd0b36452120d904d85a5fe",
+    "files": [
+      "Balance.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Let τ(G) be the least k ≥ χ(G) such that for every q ≥ k, no assignment of q allowed colors per vertex gives fewer proper colorings than the common q-color palette. For which integers t ≥ 4 does τ(K₂,ₜ) differ from ⌈1 + (1−2^(−4/t))^(−1/2)⌉?",
+    "section": "Section 6, first closing question",
+    "answer": "The exact integer test gives exceptions 10 and 11 at the first crossing. Exhaustive enumeration checks this window independently. The proof also gives an asymptotic exception count of √T/(4√(log 2)) up to T.",
+    "kind": "Proof",
+    "check": "Lean checks local counting and exchange lemmas. Python checks seven crossing windows with independent exhaustion at q = 3. The uniform bounds and asymptotic count have written proofs.",
+    "version": "4.37.1",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.35800"
+    ]
+  },
+  {
+    "id": "2612.41305",
+    "title": "A quadratic bound for Stanley--Wilf limits and weighted enumeration of pattern-avoiding matrices",
+    "authors": [
+      "Reza Rastegar"
+    ],
+    "date": "2026-12-24",
+    "paperVersion": 1,
     "slug": "matrix-completion-entropy",
     "name": "A completion criterion for exact extremal entropy",
     "revision": "e625a30792c37aa494f1d1b3b79ea490e65ce912",
@@ -201,6 +315,10 @@
     "collection": "round3",
     "sources": [
       "2612.33204"
+    ],
+    "followup": [
+      "octal-7631-score",
+      "octal-four-step"
     ]
   },
   {
