@@ -1924,8 +1924,7 @@
       "test": "Yes, by a proposed extension of the Wang–Wu starting construction. Once an admissible tree exists, only nonedges inside the prescribed set need the degree-sum bound.",
       "group": "Graphs",
       "status": "Answer",
-      "number": 85,
-      "recent": true
+      "number": 85
     },
     {
       "id": "2612.33132",
@@ -2450,13 +2449,14 @@
       "page": 18,
       "section": "Question 3",
       "question": "When χlin(G)=td(G), must χlin(G ∘ H) equal order(H)(td(G)−1)+χlin(H) for every nonempty H?",
-      "why": "The paper establishes sufficiency for certain bases with dominating edges.",
-      "test": "Look for bases of treedepth at least four where deleting vertices can destroy equality. Test independent fibers first to make color reuse attractive.",
-      "slug": "",
-      "status": "Open",
+      "why": "Pair eight consecutive fibers. A nonempty selection of matched edges in each of several consecutive blocks gives a path. Its color parities cannot all vanish.",
+      "test": "Yes for independent fibers of size m over every depth-four base containing an eight-vertex path. Exactly 3m+1 colors are needed. For general fibers the parity bound can fall short of the requested value.",
+      "slug": "four-pair-path",
+      "status": "Partial",
       "group": "Graphs",
       "round": 3,
-      "number": 124
+      "number": 124,
+      "recent": true
     },
     {
       "id": "2612.33736",

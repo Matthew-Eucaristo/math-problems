@@ -20,11 +20,19 @@ problems/
 
 [Search the Proof Index](https://matthew-eucaristo.github.io/math-problems/) by DOI, arXiv ID, question or author. Browse [all Lean-verified answers](https://matthew-eucaristo.github.io/math-problems/?filter=Verified) or [newly covered papers](https://matthew-eucaristo.github.io/math-problems/?filter=New) since [the first ten verified answers](https://github.com/Matthew-Eucaristo/math-problems/tree/744cb786c4ef1737a83de08edc32fd53ec4afca8). Each verified entry identifies the question, theorem and checked source revision. Related questions have their own verification scope.
 
+### 27 December 2026
+
+The [homepage](https://matthew-eucaristo.github.io/math-problems/) lists all 557 entries. Its 215 questions comprise 98 answers including earlier work with attribution, 39 partial results and 78 open questions here. The remaining 342 entries evaluate different series by one theorem. The [paper notes tab](https://matthew-eucaristo.github.io/math-problems/?view=notes) counts 162 notes on 120 papers separately. These views overlap.
+
+[Try reusing colors on a path](docs/research.html#four-pair-path). For [Q124](problems/four-pair-path/) the proposed lower bound now covers independent fibers of every size over depth-four bases containing a path on eight vertices. The [two Lean lemmas](problems/four-pair-path/Blocks.lean) verify one part of the proof. The question for general fibers remains open here.
+
+To reproduce the website, run `python3 scripts/build_research.py` with Pandoc and `python3 scripts/check_reader.py`. Run `python3 scripts/check_homepage.py` with Playwright, Chromium and full Git history to test the filters, source links and path example.
+
 ### 26 December 2026
 
 [Move two branches in a tree](https://matthew-eucaristo.github.io/math-problems/research.html#ore-odd-tree). The [proposed answer to Q85](problems/ore-odd-tree/) extends the construction of Wang and Wu to their [nonedge degree-sum question](https://arxiv.org/pdf/2612.41223v1#page=12). The [Python constructor](problems/ore-odd-tree/verify.py) includes a Prüfer check. The [Lean file](problems/ore-odd-tree/Transfer.lean) verifies six local results. The general graph argument is written and awaits review.
 
-Select **Latest results** in the [offline reader](docs/research.html) to find Q85. Its 105 notes cover 215 questions, including 98 answered entries, 38 partial results and 79 open here. Answered entries include prior solutions with attribution. Another 342 entries use one shared theorem for series.
+At the close of this earlier round, the 105 notes in the [offline reader](docs/research.html) covered 215 questions, including 98 answered entries, 38 partial results and 79 open here. Answered entries include prior solutions with attribution. Another 342 entries use one shared theorem for series.
 
 ### Slow coloring and Dyck paths
 

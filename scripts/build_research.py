@@ -139,4 +139,8 @@ for key,val in parts.items():
     page=page.replace('@@'+key+'@@',str(val))
 assert '@@' not in page
 (DOCS/'research.html').write_text(page)
+if (DOCS/'index.js').exists():
+    # The standalone mirror only needs the reader. Keep the homepage data small.
+    series = [{k:r[k] for k in ('id','source','group','author')} for r in identities]
+    (DOCS/'series-index.json').write_text(json.dumps(series,ensure_ascii=False,indent=2)+'\n')
 print(counts, len(notes), 'embedded notes')

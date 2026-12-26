@@ -123,13 +123,18 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 #rookTrace{margin-top:12px}
 #rookTrace td,#rookTrace th{padding:8px 6px}
 .wordDemo button:disabled{cursor:default}
+#bagChoices{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;text-align:center;margin:16px 0}
+#bagChoices strong{grid-column:span 2;font:600 15px var(--mono);padding:4px;border-bottom:2px solid #648a8d}
+#bagChoices button{padding:10px 0;font:600 16px var(--mono)}
+#bagChoices [aria-pressed=true],#reusePair[aria-pressed=true],#freshPair[aria-pressed=true]{background:#125847;color:white}
+#bagVerdict{font:600 15px/1.6 var(--mono)}
 </style>
-<nav><a href="#index">● &nbsp;Proof Index</a><span>Matthew Eucaristo &nbsp;/&nbsp; 26 Dec 2026</span><a href="#archive">Earlier notes ↓</a></nav>
+<nav><a href="#index">● &nbsp;Proof Index</a><span>Matthew Eucaristo &nbsp;/&nbsp; 27 Dec 2026</span><a href="#archive">Earlier notes ↓</a></nav>
 <main><div id="index">
 <header><div><div class="label">RESEARCH NOTES &nbsp; / &nbsp; DECEMBER 2026</div>
 <h1>557 entries<span style="color:var(--orange)">.</span></h1>
-<p>201 questions from 82 recent papers, 14 more from earlier work, OEIS and Left to Solve, and 342 empirical series identities evaluated with one shared proof. Browse 105 notes, including earlier work.</p>
-<p>Read every note and save its code offline. <a href="#ore-odd-tree">Move two branches</a>. <a href="#slow-claw-free">Play slow coloring</a>. <a href="#dice-density">Join two dice cycles</a>. <a href="#hofstadter-gaussian-rate">Compare Gaussian profiles</a> or <a href="#baxter-face-bijection">color an arc</a>. <a href="#mixed-cycle-obstructions">Test three paths</a>. <a href="#shortest-palindrome-witness">Split a binary word</a> or <a href="#cycle-reflection">reflect a cycle</a>. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
+<p>201 questions from 82 recent papers, 14 more from earlier work, OEIS and Left to Solve, and 342 empirical series identities evaluated with one shared proof. Browse 106 notes, including earlier work.</p>
+<p>Read every note and save its code offline. <a href="#four-pair-path">Try the eight bags</a>. <a href="#ore-odd-tree">Move two branches</a>. <a href="#slow-claw-free">Play slow coloring</a>. <a href="#dice-density">Join two dice cycles</a>. <a href="#hofstadter-gaussian-rate">Compare Gaussian profiles</a> or <a href="#baxter-face-bijection">color an arc</a>. <a href="#mixed-cycle-obstructions">Test three paths</a>. <a href="#shortest-palindrome-witness">Split a binary word</a> or <a href="#cycle-reflection">reflect a cycle</a>. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
 <figure><div class="label">FIG. 01 &nbsp; / &nbsp; GEOMETRY</div><h3>How many points keep six parts frozen?</h3>
 <p>Each part is a group of points. In a frozen partition every transfer would make two convex hulls intersect. Compare the sizes of two constructions.</p>
 <label for="dimension">Dimension <output id="dim">5</output></label>
@@ -139,15 +144,15 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <p><a href="#thin-lift">See the construction and proof →</a></p></figure></header>
 <div class="band"><b>Identity</b> labels one exact substitution into a common theorem. The original conjectures are Simon Plouffe’s. OEIS data and adapted formulas © OEIS Foundation, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <b>Answer</b> covers the stated question under its assumptions. <b>Partial</b> covers a subcase, bound or restriction. <b>Open</b> gives a starting test or approach. Several questions can share a note. Formal checks apply only to the named Lean statements. These AI-assisted drafts carry no claim of priority, peer review or acceptance by Left to Solve.</div>
 <div class="actions"><input id="search" type="search" aria-label="Search the questions" placeholder="Search a question, source, author or ID…"><select id="round" aria-label="Research round"><option value="">All rounds</option><option value="recent">Latest results · 1</option><option value="3">Second collection · 446</option><option value="2">First 100</option></select><select id="subject" aria-label="Filter by subject"><option value="">All subjects</option><option>Dedekind eta</option><option>Euler products</option><option>Games &amp; strategies</option><option>Geometry &amp; numbers</option><option>Graphs</option><option>Jacobi theta</option><option>Lattice points</option><option>Lattice walks</option><option>Lattices</option><option>Left to Solve</option><option>OEIS</option><option>Permutations</option><option>Ramanujan theta</option><option>Triangular numbers</option><option>Words &amp; orders</option></select></div>
-<div class="filters"><button data-filter="" aria-pressed="true">All 557</button><button data-filter="Answer">Answers 98</button><button data-filter="Partial">Partial 38</button><button data-filter="Open">Open 79</button><button data-filter="Identity">Identities 342</button><span id="matches" aria-live="polite" class="compact"></span></div>
+<div class="filters"><button data-filter="" aria-pressed="true">All 557</button><button data-filter="Answer">Answers 98</button><button data-filter="Partial">Partial 39</button><button data-filter="Open">Open 78</button><button data-filter="Identity">Identities 342</button><span id="matches" aria-live="polite" class="compact"></span></div>
 <p id="empty" hidden>No matches. <button id="reset">Reset filters</button></p>
-<div id="cards"><section class="card" id="q85" data-round="2" data-recent="1" data-group="Graphs" data-status="Answer">
-<div class="label"><a href="#q85">Q085</a><b class="Answer">Answer</b>Graphs</div>
-<h3>Suppose a graph on n ≥ 2 vertices satisfies deg(x)+deg(y) ≥ n+1 for every distinct nonadjacent pair. For each nonempty even-cardinality vertex set S, is there a spanning tree with degree one or three on S and degree two elsewhere?</h3>
-<p>Yes, by a proposed extension of the Wang–Wu starting construction. Once an admissible tree exists, only nonedges inside the prescribed set need the degree-sum bound.</p>
-<details><summary>Approach and source</summary><p>If an omitted vertex cannot be inserted, count the unavailable children in a rooted tree. Two whole branches can move to a linked leaf, decreasing the number of such leaves without changing the prescribed parities.</p>
-<p>Subcubic spanning trees with a prescribed set of odd-degree vertices<br>Tao Wang, Baoyindureng Wu · 2026-12-24</p></details>
-<footer><a class="cta" href="#ore-odd-tree">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.41223v1#page=12" target="_blank" rel="noopener noreferrer">2612.41223v1 · p. 12 ↗</a><span>Question 4.2</span></footer></section>
+<div id="cards"><section class="card" id="q124" data-round="3" data-recent="1" data-group="Graphs" data-status="Partial">
+<div class="label"><a href="#q124">Q124</a><b class="Partial">Partial</b>Graphs</div>
+<h3>When χlin(G)=td(G), must χlin(G ∘ H) equal order(H)(td(G)−1)+χlin(H) for every nonempty H?</h3>
+<p>Yes for independent fibers of size m over every depth-four base containing an eight-vertex path. Exactly 3m+1 colors are needed. For general fibers the parity bound can fall short of the requested value.</p>
+<details><summary>Approach and source</summary><p>Pair eight consecutive fibers. A nonempty selection of matched edges in each of several consecutive blocks gives a path. Its color parities cannot all vanish.</p>
+<p>Linear Colourings and Treedepth of Graph Products<br>Gholam Hossein Fath-Tabar, Saeid Alikhani · 2026-12-18</p></details>
+<footer><a class="cta" href="#four-pair-path">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.31388v1#page=18" target="_blank" rel="noopener noreferrer">2612.31388v1 · p. 18 ↗</a><span>Question 3</span></footer></section>
 <section class="card" id="q213" data-round="8" data-recent="0" data-group="Left to Solve" data-status="Answer">
 <div class="label"><a href="#q213">Q213</a><b class="Answer">Answer</b>Left to Solve</div>
 <h3>Which recurrence holds for the A000382 program, and does one quarter of the fourth cyclic permutation column give the same answer?</h3>
@@ -386,13 +391,6 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <details><summary>Approach and source</summary><p>The proven ladder case permits only one factor of order two.</p>
 <p>Linear Colourings and Treedepth of Graph Products<br>Gholam Hossein Fath-Tabar, Saeid Alikhani · 2026-12-18</p></details>
 <footer><a href="https://arxiv.org/pdf/2612.31388v1#page=18" target="_blank" rel="noopener noreferrer">2612.31388v1 · p. 18 ↗</a><span>Question 2</span></footer></section>
-<section class="card" id="q124" data-round="3" data-recent="0" data-group="Graphs" data-status="Open">
-<div class="label"><a href="#q124">Q124</a><b class="Open">Open</b>Graphs</div>
-<h3>When χlin(G)=td(G), must χlin(G ∘ H) equal order(H)(td(G)−1)+χlin(H) for every nonempty H?</h3>
-<p>Look for bases of treedepth at least four where deleting vertices can destroy equality. Test independent fibers first to make color reuse attractive.</p>
-<details><summary>Approach and source</summary><p>The paper establishes sufficiency for certain bases with dominating edges.</p>
-<p>Linear Colourings and Treedepth of Graph Products<br>Gholam Hossein Fath-Tabar, Saeid Alikhani · 2026-12-18</p></details>
-<footer><a href="https://arxiv.org/pdf/2612.31388v1#page=18" target="_blank" rel="noopener noreferrer">2612.31388v1 · p. 18 ↗</a><span>Question 3</span></footer></section>
 <section class="card" id="q125" data-round="3" data-recent="0" data-group="Graphs" data-status="Open">
 <div class="label"><a href="#q125">Q125</a><b class="Open">Open</b>Graphs</div>
 <h3>Is the deterministic diagonal online Ramsey number for Kₖ versus Kₖ equal to 2^((2/3+o(1))k)?</h3>
@@ -1541,6 +1539,13 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <details><summary>Approach and source</summary><p>The source gives obstructions at edge connectivity two. Replace its two-terminal cuts by three-edge cuts and track which partially completed connected pieces can pass across them, starting with cubic graphs and s = 5.</p>
 <p>Simple cubic graphs without connected s-partitions<br>János Barát, Zoltán L. Blázsik, Edita Má\vcajová, Ján Mazák · 2026-12-24</p></details>
 <footer><a href="https://arxiv.org/pdf/2612.40746v1#page=1" target="_blank" rel="noopener noreferrer">2612.40746v1 · p. 1 ↗</a><span>Conjecture 1.1</span></footer></section>
+<section class="card" id="q85" data-round="2" data-recent="0" data-group="Graphs" data-status="Answer">
+<div class="label"><a href="#q85">Q085</a><b class="Answer">Answer</b>Graphs</div>
+<h3>Suppose a graph on n ≥ 2 vertices satisfies deg(x)+deg(y) ≥ n+1 for every distinct nonadjacent pair. For each nonempty even-cardinality vertex set S, is there a spanning tree with degree one or three on S and degree two elsewhere?</h3>
+<p>Yes, by a proposed extension of the Wang–Wu starting construction. Once an admissible tree exists, only nonedges inside the prescribed set need the degree-sum bound.</p>
+<details><summary>Approach and source</summary><p>If an omitted vertex cannot be inserted, count the unavailable children in a rooted tree. Two whole branches can move to a linked leaf, decreasing the number of such leaves without changing the prescribed parities.</p>
+<p>Subcubic spanning trees with a prescribed set of odd-degree vertices<br>Tao Wang, Baoyindureng Wu · 2026-12-24</p></details>
+<footer><a class="cta" href="#ore-odd-tree">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.41223v1#page=12" target="_blank" rel="noopener noreferrer">2612.41223v1 · p. 12 ↗</a><span>Question 4.2</span></footer></section>
 <section class="card" id="q86" data-round="2" data-recent="0" data-group="Graphs" data-status="Answer">
 <div class="label"><a href="#q86">Q086</a><b class="Answer">Answer</b>Graphs</div>
 <h3>Which connected graphs have maximum guaranteed separation exactly one for two walkers jointly visiting every vertex, under either the rule that exactly one moves along an edge each turn or the rule that both must move?</h3>
@@ -7938,6 +7943,261 @@ if __name__ == &quot;__main__&quot;:
 <a class="archive" href="#rajchgot-denominator"><span>2612.29788</span>A denominator for every pair of Rajchgot defects →</a>
 <a class="archive" href="#partition-offsets"><span>2612.35794</span>When the partition graphs stabilize →</a></div>
 </div>
+<article id="four-pair-path" hidden>
+<a class="back" href="#index">← Question index</a>
+<div class="label">2612.31388v1 · Question 3 <a href="#q124">Q124</a></div>
+<h1>Four pairs force three layers of colors</h1>
+<aside><b>Verification scope</b><br>Two Lean lemmas check the three-block and four-block implications given the parity restrictions. Python enumerates small binary spaces and matched paths. The general graph construction and dimension arguments are written proofs for review. <a href="#four-pair-path-files">Source files ↓</a></aside>
+<p><strong>Partial answer to Q124.</strong> In <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.31388v1#page=18">Question 3, pp. 18–19</a>, Fath-Tabar and Alikhani ask when equality of linear chromatic number and treedepth survives a lexicographic substitution in the specified formula. Here is a family where the formula holds.</p>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math> have treedepth four and contain a simple path on eight vertices. Replace every vertex by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m\ge1</annotation></semantics></math> independent vertices, joining consecutive fibers completely along each base edge. Then <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>χ</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo>∘</mo><msub><mover><mi>K</mi><mo accent="true">¯</mo></mover><mi>m</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>3</mn><mi>m</mi><mo>+</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\chi_{\mathrm{lin}}(G\circ\overline{K}_m)=3m+1.</annotation></semantics></math> In particular this holds on each base path <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>n</mi></msub><annotation encoding="application/x-tex">P_n</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>≤</mo><mi>n</mi><mo>≤</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">8\le n\le15</annotation></semantics></math>. Taking <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m=1</annotation></semantics></math> recovers <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>χ</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\chi_{\mathrm{lin}}(G)=4</annotation></semantics></math>, so these bases satisfy the premise of the question.</p>
+<p>A coloring is <strong>linear</strong> if every nonempty simple path has some color occurring exactly once. Paths may have chords. The proof uses a weaker necessary condition. On every path at least one color occurs an odd number of times. This weaker condition alone already forces the lower bound.</p>
+<h2 id="four-pair-path-start-with-eight-bags">Start with eight bags</h2>
+<p>Take the eight consecutive fibers of the chosen path. Ignore any additional edges. A lower bound here holds even if the fibers have internal edges, since deleting edges only removes paths. On a path base an optimal coloring looks like this for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">m=2</annotation></semantics></math>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Position</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Block</td>
+<td>A</td>
+<td>A</td>
+<td>B</td>
+<td>B</td>
+<td>C</td>
+<td>C</td>
+<td>D</td>
+<td>D</td>
+</tr>
+<tr class="even">
+<td>First copy</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>3</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td>Second copy</td>
+<td>0</td>
+<td>2</td>
+<td>0</td>
+<td>4</td>
+<td>0</td>
+<td>2</td>
+<td>0</td>
+<td>6</td>
+</tr>
+</tbody>
+</table>
+<p>The repeated palette in block C saves colors. Why can't D repeat B as well? Taking the first copy in every bag would give the path <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">0,1,0,3,0,1,0,3</annotation></semantics></math>. No color occurs once. The same obstruction works even when we must take several copies in each bag to see it.</p>
+<h2 id="four-pair-path-turn-paths-into-binary-vectors">Turn paths into binary vectors</h2>
+<p>Suppose there are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> colors. Use one binary coordinate per color and add modulo two. Match the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> vertices of each odd bag bijectively to the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> vertices in the next bag. For each matched edge record the sum of its two color unit vectors. For each of A, B, C and D take the span of its <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> edge vectors, using the same letter for the span.</p>
+<p><strong>Interval rule.</strong> Select any consecutive run of blocks, and a nonempty subset of matched edges in each selected block. Read each edge left to right, taking the edges within a block in any order. Consecutive edges in a block connect because the two bags are completely joined. Across a block boundary we go from an even bag to the next odd bag. No vertex repeats. The sum of the selected vectors therefore records exactly the color parities on a simple path and cannot be zero.</p>
+<p>The one-block rule makes each list of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> vectors independent. Thus each span has dimension <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>. Every nonzero vector in a span comes from a nonempty subset. The interval rule forbids a zero sum of nonzero vectors on any consecutive run of blocks.</p>
+<h2 id="four-pair-path-one-triple-must-be-independent">One triple must be independent</h2>
+<p>Within A, B, C a nontrivial zero sum can only use A and C with B skipped. Every other nonempty support is an interval. Such a relation requires a common nonzero vector <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>A</mi><mo>∩</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">x\in A\cap C</annotation></semantics></math>. Similarly, failure of independence in B, C, D requires <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≠</mo><mi>y</mi><mo>∈</mo><mi>B</mi><mo>∩</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">0\ne y\in B\cap D</annotation></semantics></math>.</p>
+<p>If both failures occur, choose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>x</mi><mo>,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,y,x,y</annotation></semantics></math> in order. Their sum is zero on the full interval, a contradiction. Hence either the first three or the last three spaces form a direct sum. Their combined dimension is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>m</mi></mrow><annotation encoding="application/x-tex">3m</annotation></semantics></math>. Each edge contributes two color occurrences, so every vector lies in the even-weight subspace of dimension <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k-1</annotation></semantics></math>. This proves <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>3</mn><mi>m</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k\ge 3m+1</annotation></semantics></math>.</p>
+<p>The same reasoning works for unequal bag sizes. If the four pairs admit matchings of sizes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>,</mo><mi>d</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a,b,c,d&gt;0</annotation></semantics></math>, the lower bound becomes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mi>b</mi><mo>+</mo><mi>c</mi><mo>+</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">1+b+c+\min(a,d)</annotation></semantics></math>.</p>
+<h2 id="four-pair-path-matching-upper-bound-and-limits">Matching upper bound and limits</h2>
+<p><a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.31388v1#page=7">Theorem 4.11, pp. 7–8</a> gives the upper bound. To see it directly, choose a rooted elimination forest of height four for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math>, with each base edge joining an ancestor and descendant. Use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> distinct colors per depth at depths one to three, reusing each palette across nodes at the same depth, and one last color at depth four. Along a path the shallowest base node is unique. All nodes on the path have the same ancestor at that minimum depth, since adjacent nodes are comparable. Each visited copy there has its own color on the path, except at depth four where the path must be a singleton.</p>
+<p>For paths of order up to 15, repeated midpoint deletion gives height at most four. The lower bound at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m=1</annotation></semantics></math> forces height at least four from order eight onward. The path <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mn>8</mn></msub><annotation encoding="application/x-tex">P_8</annotation></semantics></math> is outside the sufficient condition in <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.31388v1#page=8">Corollary 4.12</a>. Any subgraph of a path whose connected induced subgraphs of order at least two have a dominating edge has components of order at most four, hence depth at most three.</p>
+<p>For arbitrary nonempty <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> of order <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> the argument only gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>m</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">3m+1</annotation></semantics></math> as a lower bound here. It does not supply the additional <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>χ</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\chi_{\mathrm{lin}}(H)-1</annotation></semantics></math> colors when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> has edges. The general question remains open in this note. No claim of priority is made.</p>
+<h2 id="four-pair-path-replay">Replay</h2>
+<ul>
+<li><code>lean -DwarningAsError=true Blocks.lean</code> with Lean 4.37.1 checks <a href="#four-pair-path-Blocks.lean">two abstract lemmas</a>. The hypotheses encode the two three-block gap conditions and the four-block exclusion. The construction from a graph, dimension count and upper bound are written arguments.</li>
+<li><code>python3 -I -B verify.py</code> runs <a href="#four-pair-path-verify.py">an independent finite check</a>. It enumerates binary spaces of dimension one in ambient dimensions two and three, and of dimension two in dimensions four through six. Fixing the first two spaces as coordinate blocks is valid since their intersection is trivial and a combined basis extends to an ambient basis. The test uses all interval sums, then checks the resulting ranks. It also constructs the matched paths for the displayed coloring pattern with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">m=1,2,3,4</annotation></semantics></math>.</li>
+<li>From the repository root, <code>python3 -I -B scripts/crosschecks/path_fibers.py</code> independently enumerates all 5,048 path supports for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">m=2</annotation></semantics></math> and tests the full singleton condition. It excludes six colors and checks the seven-color example. None of the enumerations is needed for the general proof.</li>
+</ul>
+
+<h2 id="four-pair-path-files">Proof and verification files</h2>
+<p>Files embedded from revision <code>52eb6756085f91dd3a750844d3814d02634da0ef</code>. Save them together. Use Lean 4.37.1 and Python 3.10+ as described above. Keep assertions enabled.</p>
+<details class="file" id="four-pair-path-Blocks.lean"><summary>Blocks.lean</summary><button type="button" data-name="Blocks.lean">Save file ↓</button><pre><code>import Std
+
+namespace FourPairs
+
+variable {V : Type} (z : V) (add : V → V → V)
+  (A B C D : V → Prop)
+
+-- The only zero sum of three vectors has three zero terms.
+def Direct (X Y Z : V → Prop) : Prop :=
+  ∀ a b c, X a → Y b → Z c → add (add a b) c = z →
+    a = z ∧ b = z ∧ c = z
+
+-- In a zero sum, nonzero entries cannot occupy a single interval.
+-- With three positions the only surviving support is {1,3}.
+def Gap (X Y Z : V → Prop) : Prop :=
+  ∀ a b c, X a → Y b → Z c → add (add a b) c = z → b = z
+
+theorem triple (X Y Z : V → Prop)
+    (right : ∀ x, add x z = x) (cancel : ∀ x y, add x y = z ↔ x = y)
+    (gap : Gap z add X Y Z) (apart : ∀ x, X x → Z x → x = z) :
+    Direct z add X Y Z := by
+  intro a b c ha hb hc h
+  have hb0 := gap a b c ha hb hc h
+  rw [hb0, right] at h
+  have hac := (cancel a c).mp h
+  subst c
+  exact ⟨apart a ha hc, hb0, apart a ha hc⟩
+
+-- For parity vectors the last hypothesis follows by taking all four
+-- blocks with vectors x, y, x, y. Each color would occur evenly.
+theorem window
+    (right : ∀ x, add x z = x) (cancel : ∀ x y, add x y = z ↔ x = y)
+    (leftGap : Gap z add A B C) (rightGap : Gap z add B C D)
+    (four : ∀ x y, A x → B y → C x → D y → x ≠ z → y ≠ z → False) :
+    Direct z add A B C ∨ Direct z add B C D := by
+  by_cases h : ∀ x, A x → C x → x = z
+  · exact Or.inl (triple z add A B C right cancel leftGap h)
+  · apply Or.inr
+    apply triple z add B C D right cancel rightGap
+    intro y hy hd
+    apply Classical.byContradiction
+    intro hy0
+    apply h
+    intro x hx hc
+    apply Classical.byContradiction
+    intro hx0
+    exact four x y hx hy hc hd hx0 hy0
+
+#print axioms triple
+#print axioms window
+
+end FourPairs
+</code></pre></details><details class="file" id="four-pair-path-README.md"><summary>README.md</summary><button type="button" data-name="README.md">Save file ↓</button><pre><code># Four pairs force three layers of colors
+
+**Partial answer to Q124.** In [Question 3, pp. 18–19](https://arxiv.org/pdf/2612.31388v1#page=18), Fath-Tabar and Alikhani ask when equality of linear chromatic number and treedepth survives a lexicographic substitution in the specified formula. Here is a family where the formula holds.
+
+Let $G$ have treedepth four and contain a simple path on eight vertices. Replace every vertex by $m\ge1$ independent vertices, joining consecutive fibers completely along each base edge. Then
+$$\chi_{\mathrm{lin}}(G\circ\overline{K}_m)=3m+1.$$
+In particular this holds on each base path $P_n$ with $8\le n\le15$. Taking $m=1$ recovers $\chi_{\mathrm{lin}}(G)=4$, so these bases satisfy the premise of the question.
+
+A coloring is **linear** if every nonempty simple path has some color occurring exactly once. Paths may have chords. The proof uses a weaker necessary condition. On every path at least one color occurs an odd number of times. This weaker condition alone already forces the lower bound.
+
+## Start with eight bags
+
+Take the eight consecutive fibers of the chosen path. Ignore any additional edges. A lower bound here holds even if the fibers have internal edges, since deleting edges only removes paths. On a path base an optimal coloring looks like this for $m=2$.
+
+| Position | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| Block | A | A | B | B | C | C | D | D |
+| First copy | 0 | 1 | 0 | 3 | 0 | 1 | 0 | 5 |
+| Second copy | 0 | 2 | 0 | 4 | 0 | 2 | 0 | 6 |
+
+The repeated palette in block C saves colors. Why can&#x27;t D repeat B as well? Taking the first copy in every bag would give the path $0,1,0,3,0,1,0,3$. No color occurs once. The same obstruction works even when we must take several copies in each bag to see it.
+
+## Turn paths into binary vectors
+
+Suppose there are $k$ colors. Use one binary coordinate per color and add modulo two. Match the $m$ vertices of each odd bag bijectively to the $m$ vertices in the next bag. For each matched edge record the sum of its two color unit vectors. For each of A, B, C and D take the span of its $m$ edge vectors, using the same letter for the span.
+
+**Interval rule.** Select any consecutive run of blocks, and a nonempty subset of matched edges in each selected block. Read each edge left to right, taking the edges within a block in any order. Consecutive edges in a block connect because the two bags are completely joined. Across a block boundary we go from an even bag to the next odd bag. No vertex repeats. The sum of the selected vectors therefore records exactly the color parities on a simple path and cannot be zero.
+
+The one-block rule makes each list of $m$ vectors independent. Thus each span has dimension $m$. Every nonzero vector in a span comes from a nonempty subset. The interval rule forbids a zero sum of nonzero vectors on any consecutive run of blocks.
+
+## One triple must be independent
+
+Within A, B, C a nontrivial zero sum can only use A and C with B skipped. Every other nonempty support is an interval. Such a relation requires a common nonzero vector $x\in A\cap C$. Similarly, failure of independence in B, C, D requires $0\ne y\in B\cap D$.
+
+If both failures occur, choose $x,y,x,y$ in order. Their sum is zero on the full interval, a contradiction. Hence either the first three or the last three spaces form a direct sum. Their combined dimension is $3m$. Each edge contributes two color occurrences, so every vector lies in the even-weight subspace of dimension $k-1$. This proves $k\ge 3m+1$.
+
+The same reasoning works for unequal bag sizes. If the four pairs admit matchings of sizes $a,b,c,d&gt;0$, the lower bound becomes $1+b+c+\min(a,d)$.
+
+## Matching upper bound and limits
+
+[Theorem 4.11, pp. 7–8](https://arxiv.org/pdf/2612.31388v1#page=7) gives the upper bound. To see it directly, choose a rooted elimination forest of height four for $G$, with each base edge joining an ancestor and descendant. Use $m$ distinct colors per depth at depths one to three, reusing each palette across nodes at the same depth, and one last color at depth four. Along a path the shallowest base node is unique. All nodes on the path have the same ancestor at that minimum depth, since adjacent nodes are comparable. Each visited copy there has its own color on the path, except at depth four where the path must be a singleton.
+
+For paths of order up to 15, repeated midpoint deletion gives height at most four. The lower bound at $m=1$ forces height at least four from order eight onward. The path $P_8$ is outside the sufficient condition in [Corollary 4.12](https://arxiv.org/pdf/2612.31388v1#page=8). Any subgraph of a path whose connected induced subgraphs of order at least two have a dominating edge has components of order at most four, hence depth at most three.
+
+For arbitrary nonempty $H$ of order $m$ the argument only gives $3m+1$ as a lower bound here. It does not supply the additional $\chi_{\mathrm{lin}}(H)-1$ colors when $H$ has edges. The general question remains open in this note. No claim of priority is made.
+
+## Replay
+
+- `lean -DwarningAsError=true Blocks.lean` with Lean 4.37.1 checks [two abstract lemmas](Blocks.lean). The hypotheses encode the two three-block gap conditions and the four-block exclusion. The construction from a graph, dimension count and upper bound are written arguments.
+- `python3 -I -B verify.py` runs [an independent finite check](verify.py). It enumerates binary spaces of dimension one in ambient dimensions two and three, and of dimension two in dimensions four through six. Fixing the first two spaces as coordinate blocks is valid since their intersection is trivial and a combined basis extends to an ambient basis. The test uses all interval sums, then checks the resulting ranks. It also constructs the matched paths for the displayed coloring pattern with $m=1,2,3,4$.
+- From the repository root, `python3 -I -B scripts/crosschecks/path_fibers.py` independently enumerates all 5,048 path supports for $m=2$ and tests the full singleton condition. It excludes six colors and checks the seven-color example. None of the enumerations is needed for the general proof.
+</code></pre></details><details class="file" id="four-pair-path-verify.py"><summary>verify.py</summary><button type="button" data-name="verify.py">Save file ↓</button><pre><code>&quot;&quot;&quot;Test the parity obstruction without any graph coloring search.&quot;&quot;&quot;
+from itertools import combinations, product
+from operator import xor
+from functools import reduce
+
+
+def span(vectors):
+    result = {0}
+    for v in vectors:
+        result |= {u ^ v for u in result}
+    return frozenset(result)
+
+
+def allowed(blocks):
+    # Exactly the sums on intervals ending at the current block.
+    tails = set()
+    for space in blocks:
+        tails = {x ^ y for x in tails | {0} for y in space if y}
+        if 0 in tails:
+            return False
+    return True
+
+
+def enumerate_spaces(m, d):
+    # Adjacent spaces intersect trivially. After a change of basis
+    # the first two must be the first two coordinate blocks.
+    units = [1 &lt;&lt; i for i in range(d)]
+    a, b = span(units[:m]), span(units[m:2*m])
+    spaces = {span(v) for v in combinations(range(1, 1 &lt;&lt; d), m)}
+    spaces = [s for s in spaces if len(s) == 2**m]
+    valid = 0
+    for c, e in product(spaces, repeat=2):
+        if allowed([a, b, c, e]):
+            valid += 1
+            assert max(len(span(a | b | c)), len(span(b | c | e))) == 2**(3*m)
+    assert (valid == 0) == (d &lt; 3*m)
+    print(f&#x27;m={m}, d={d}, {len(spaces)**2} normalized tuples, {valid} survive&#x27;)
+
+
+def witness(m):
+    # For independent fibers the levels 0,1,0,2,0,1,0,3 use 1+3m colors.
+    blocks = [tuple((1, 1 &lt;&lt; (level*m+j+1)) for j in range(m))
+              for level in (0, 1, 0, 2)]
+    spaces = [span(a ^ b for a, b in pairs) for pairs in blocks]
+    assert all(len(s) == 1 &lt;&lt; m for s in spaces)
+    assert allowed(spaces)
+    # Realize every interval of nonempty subsets as an actual simple path.
+    count = 0
+    for start in range(4):
+        for end in range(start+1, 5):
+            for choices in product(range(1, 1 &lt;&lt; m), repeat=end-start):
+                path = [(2*i+side, j, blocks[i][j][side])
+                        for i, bits in enumerate(choices, start)
+                        for j in range(m) if bits &gt;&gt; j &amp; 1 for side in (0, 1)]
+                assert len(set(path)) == len(path)
+                assert all(abs(x[0]-y[0]) == 1 for x, y in zip(path, path[1:]))
+                assert reduce(xor, (v[2] for v in path))
+                count += 1
+    print(f&#x27;m={m}, {count} matched paths checked&#x27;)
+
+
+if __name__ == &#x27;__main__&#x27;:
+    if not __debug__:
+        raise SystemExit(&#x27;Keep assertions enabled&#x27;)
+    for sizes in [(1, 2), (1, 3), (2, 4), (2, 5), (2, 6)]:
+        enumerate_spaces(*sizes)
+    for size in range(1, 5):
+        witness(size)
+</code></pre></details>
+<p><a href="#index">← Back to the index</a></p></article>
 <article id="ore-odd-tree" hidden>
 <a class="back" href="#index">← Question index</a>
 <div class="label">2612.41223v1 · Question 4.2 <a href="#q85">Q085</a></div>
@@ -57123,6 +57383,49 @@ all('button[data-name]').forEach(b=>b.onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b.nextElementSibling.textContent],{type:'text/plain;charset=utf-8'}));
  a.download=b.dataset.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 });
+// Q124. Choose a path going once through each of eight independent bags.
+if ($('four-pair-path')) {
+ const panel=document.createElement('figure');
+ panel.className='wordDemo';
+ panel.innerHTML=`<div class="label">Eight bags · two copies each</div>
+ <h3>Can the last pair reuse the colors of B?</h3>
+ <p>Pick one vertex in each column to trace a path. The numbers are colors. A path passes the test if it has a color that appears exactly once.</p>
+ <div class="actions"><button id="reusePair" aria-pressed="false">Reuse B at D</button>
+ <button id="freshPair" aria-pressed="true">Use fresh colors</button></div>
+ <div id="bagChoices" role="group" aria-label="Choose path vertices"></div>
+ <p id="bagVerdict" aria-live="polite"></p>
+ <p>One failed path rules a coloring out. A passing path alone cannot certify it.</p>`;
+ $('four-pair-path').querySelector('aside').after(panel);
+ const selected=Array(8).fill(0);
+ const grid=$('bagChoices');
+ for (const name of 'ABCD') {
+  const label=document.createElement('strong');
+  label.textContent=name;grid.append(label);
+ }
+ let reuse=false;
+ const cells=Array.from({length:16},(_,i)=>{
+  const b=document.createElement('button');
+  b.onclick=()=>{selected[i%8]=Math.floor(i/8);draw()};
+  grid.append(b);return b;
+ });
+ function draw() {
+  const palette=[0,1,0,3,0,1,0,reuse?3:5];
+  const path=palette.map((c,i)=>c?c+selected[i]:0);
+  cells.forEach((b,i)=>{
+   const column=i%8, copy=Math.floor(i/8), base=palette[column], color=base?base+copy:0;
+   b.setAttribute('aria-label',`Bag ${column+1}, copy ${copy+1}, color ${color}`);
+   b.textContent=color;
+   b.setAttribute('aria-pressed',selected[column]===copy);
+  });
+  $('reusePair').setAttribute('aria-pressed',reuse);
+  $('freshPair').setAttribute('aria-pressed',!reuse);
+  const once=path.filter(c=>path.indexOf(c)===path.lastIndexOf(c));
+  $('bagVerdict').textContent=path.join(' → ')+(once.length?' · Appears once — '+once.join(', '):' · Fails. Every color repeats.');
+ }
+ $('reusePair').onclick=()=>{reuse=true;selected.fill(0);draw()};
+ $('freshPair').onclick=()=>{reuse=false;draw()};
+ draw();
+}
 // Three admissible trees in the order-13 example, with the same ambient graph.
 if ($('ore-odd-tree')) {
  const panel=document.createElement('figure');

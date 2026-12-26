@@ -47,10 +47,9 @@ const doi = r => "10.48550/arXiv."+r.id;
 const newlyCovered = r => r.theorem && r.edition==="December 2026";
 const narrow = matchMedia("(max-width:650px)");
 function placeholder() {
-  search.placeholder = narrow.matches ? "DOI, arXiv ID, title or author…" : "Search DOI, arXiv ID, author, title or question…";
+  search.placeholder = !onNotes ? (narrow.matches ? "Question, Q number or OEIS ID…" : "Search a question, Q number, author, arXiv ID or OEIS sequence…") : narrow.matches ? "DOI, arXiv ID, title or author…" : "Search DOI, arXiv ID, author, title or question…";
 }
 narrow.addEventListener("change",placeholder);
-placeholder();
 const clean = text => text.normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase()
   .replace(/(?:https?:\/\/)?(?:(?:www\.)?arxiv\.org\/(?:abs|pdf)\/|(?:dx\.)?doi\.org\/|arxiv:|doi:)/g," ")
   .replace(/(\d{4}\.\d{4,5})(?:v\d+)?(?:\.pdf)?/g,"$1")
@@ -64,14 +63,95 @@ function label(r) {
   else if (lean(r).length) tags.append(node("span","Lean files","tag"));
   return tags;
 }
+const entriesButton=el("#entries-view"), notesButton=el("#notes-view");
+let entries=[], category=params.get("status") || "All";
+let onNotes=params.get("view")==="notes" ||
+  (!params.has("view") && ["filter","q","sort"].some(key=>params.has(key)));
+
+function loadEntries({questions,papers},series) {
+  const sources=new Map(papers.map(r=>[r.id,r]));
+  const questionID=n=>"Q"+String(n).padStart(3,"0");
+  const byNumber=new Map(questions.flatMap(q=>[q.number,...(q.aliases||[])].map(n=>[n,"q"+q.number])));
+  entries=questions.map(q=>{
+    const paper=sources.get(q.id);
+    const byline=[q.id,q.section, paper?.authors.join(", ") || q.source].join(" · ");
+    const text=clean([q.question,byline,q.status,q.group,q.slug,q.why,q.test,paper?.title].join(" "));
+    return {id:questionID(q.number),key:byNumber.get(q.number),title:q.question,byline,text,
+      status:q.status,group:q.group,recent:q.recent,round:q.round || 2};
+  }).sort((a,b)=>Number(!!b.recent)-Number(!!a.recent) || b.round-a.round);
+  for (const r of series) entries.push({
+    id:r.id,key:r.id,status:"Identity",group:r.group,
+    title:"Sum of "+r.source+"(k) × exp(−πk) for k ≥ 0",
+    byline:"OEIS sequence by "+r.author+" · Shared evaluation theorem",
+    text:clean([r.id,r.source,r.group,r.author,"OEIS series identity empirical"].join(" "))
+  });
+  entriesButton.querySelector("span").textContent=entries.length;
+  const groups={All:"All entries",Answer:"Answers",Partial:"Partial",Open:"Open here",Identity:"Series"};
+  if(!Object.hasOwn(groups,category)) category="All";
+  for (const [status,label] of Object.entries(groups)) {
+    const count=entries.filter(e=>status==="All" || e.status===status).length;
+    const button=node("button",label+" "+count);
+    button.dataset.status=status;
+    button.onclick=()=>{category=status;update()};
+    el("#entry-filters").append(button);
+  }
+  function select() {
+    const words=clean(search.value).split(" ");
+    const q=search.value.trim().match(/^q\s*0*(\d+)$/i);
+    const selected=entries.filter(e=>(category==="All" || category===e.status) &&
+      (q ? e.key===byNumber.get(Number(q[1])) : words.every(w=>e.text.includes(w))));
+    const n=selected.length;
+    el("#count").textContent=n+" "+(n===1?"entry":"entries")+" / "+entries.length;
+    el("#clear").hidden=!search.value && category==="All";
+    for (const b of el("#entry-filters").children)
+      b.setAttribute("aria-pressed",b.dataset.status===category);
+    el("#summary").textContent=questions.length+" research questions and "+series.length+
+      " series evaluations using one theorem. Answers include prior work with attribution.";
+    const rows=selected.map(e=>{
+      const a=link(null,"research.html#"+e.key);
+      a.className="entry catalog";
+      const info=node("div",e.id,"number");
+      info.append(node("span",e.group));
+      const title=node("div",e.title,"name");
+      title.append(node("span",e.byline,"byline"));
+      const tags=node("div",null,"tags");
+      tags.append(node("span",e.status==="Identity"?"Series":e.status,"tag "+e.status));
+      if(e.recent) tags.append(node("span","Latest","tag Counterexample"));
+      a.append(info,title,tags,node("span","↗","arrow"));
+      return a;
+    });
+    const switchView=node("button","Search paper notes ↗");
+    switchView.onclick=()=>notesButton.click();
+    el("#results").replaceChildren(...(n?rows:[node("p","No matches in these entries."),switchView]));
+  }
+  return select;
+}
+
+let displayEntries;
 function update() {
-  const url = new URL(location.href);
-  for (const [k,v] of [["q",search.value],["filter",filter==="All"?"":filter],["sort",sort.value==="desc"?"":sort.value]])
-    v ? url.searchParams.set(k,v) : url.searchParams.delete(k);
+  const url=new URL(location.href);
+  const view=onNotes?"notes":(search.value || category!=="All"?"entries":"");
+  const state={view,q:search.value,status:!onNotes && category!=="All"?category:"",
+    filter:onNotes && filter!=="All"?filter:"",sort:onNotes && sort.value!=="desc"?sort.value:""};
+  for (const [key,value] of Object.entries(state))
+    value ? url.searchParams.set(key,value) : url.searchParams.delete(key);
   history.replaceState(history.state,"",url);
+  entriesButton.setAttribute("aria-pressed",!onNotes);
+  notesButton.setAttribute("aria-pressed",onNotes);
+  el("#entry-filters").hidden=onNotes;
+  el(".tools").hidden=!onNotes;
+  el("#scope").hidden=!onNotes || filter!=="Verified";
+  el("#new-scope").hidden=!onNotes || filter!=="New";
+  placeholder();
+  if(!onNotes) return displayEntries();
+  const papers=new Set(records.map(r=>r.id)).size;
+  el("#summary").textContent=records.length+" notes on "+papers+" papers. A paper can have several notes. Open a note to check the exact proof and code.";
+  if(!entries.length) el("#summary").append(" Entries unavailable. ",link("Open the offline reader ↗","research.html"));
+  showNotes();
+}
+
+function showNotes() {
   options.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.filter===filter)));
-  el("#scope").hidden=filter!=="Verified";
-  el("#new-scope").hidden=filter!=="New";
   const words = clean(search.value).split(" ");
   const target = search.value.trim().toLowerCase();
   const matches = r => r.theorem?.toLowerCase()===target || r.related?.some(([name])=>name.toLowerCase()===target);
@@ -717,7 +797,8 @@ function showRecord(article,r) {
   paper.append(node("h3","Source paper · "+displayDate(r.date)),
     node("strong",r.title.replace(/\$/g,"").replace("\\mathcal{P}","𝒫").replace("\\sqrt{m}","√m")),
     node("p",r.authors.join(", ")),link("arXiv:"+r.id,"https://arxiv.org/abs/"+r.id)," · ",
-    link(doi(r),"https://doi.org/"+doi(r)),abstract);
+    link(doi(r),"https://doi.org/"+doi(r)));
+  if (r.abstract) paper.append(abstract);
   article.append(files,paper);
 }
 function route() {
@@ -770,22 +851,34 @@ document.addEventListener("keydown",e=>{
 });
 window.addEventListener("hashchange",route);
 el("form").onsubmit=e=>e.preventDefault();
-function setup(data) {
+function setup(data,catalog) {
+  notesButton.querySelector("span").textContent=data.length;
+  if(catalog) displayEntries=loadEntries(...catalog);
+  else {
+    onNotes=true;
+    entriesButton.disabled=true;
+  }
+  entriesButton.onclick=()=>{onNotes=false;update()};
+  notesButton.onclick=()=>{onNotes=true;update()};
   records=data;
   el("#verified-count").textContent=records.filter(r=>r.theorem).length;
   el("#new-count").textContent=records.filter(newlyCovered).length;
   for(const r of data) r.text=clean([...Object.values(r),doi(r)].join(" "));
   search.oninput=sort.onchange=update;
   options.forEach(b=>b.onclick=()=>{filter=b.dataset.filter;update();});
-  el("#clear").onclick=()=>{filter="All";search.value="";sort.value="desc";update();};
+  el("#clear").onclick=()=>{category=filter="All";search.value="";sort.value="desc";update();};
   update();
   route();
 }
-fetch("records.json").then(res=>{
-  if(!res.ok) throw new Error(res.status);
-  return res.json();
-}).then(setup).catch(err=>{
+async function readData(path) {
+  const response=await fetch(path);
+  if(!response.ok) throw new Error(path+" "+response.status);
+  return response.json();
+}
+Promise.all([readData("records.json"),
+  Promise.all([readData("questions.json"),readData("series-index.json")]).catch(()=>null)
+]).then(([data,catalog])=>setup(data,catalog)).catch(err=>{
   el("#count").textContent="Archive unavailable";
-  el("#results").append(link("Browse the repository ↗",repo));
+  el("#results").append(link("Open the offline reader ↗","research.html"));
   console.error(err);
 });

@@ -123,13 +123,18 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 #rookTrace{margin-top:12px}
 #rookTrace td,#rookTrace th{padding:8px 6px}
 .wordDemo button:disabled{cursor:default}
+#bagChoices{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;text-align:center;margin:16px 0}
+#bagChoices strong{grid-column:span 2;font:600 15px var(--mono);padding:4px;border-bottom:2px solid #648a8d}
+#bagChoices button{padding:10px 0;font:600 16px var(--mono)}
+#bagChoices [aria-pressed=true],#reusePair[aria-pressed=true],#freshPair[aria-pressed=true]{background:#125847;color:white}
+#bagVerdict{font:600 15px/1.6 var(--mono)}
 </style>
-<nav><a href="#index">● &nbsp;Proof Index</a><span>Matthew Eucaristo &nbsp;/&nbsp; 26 Dec 2026</span><a href="#archive">Earlier notes ↓</a></nav>
+<nav><a href="#index">● &nbsp;Proof Index</a><span>Matthew Eucaristo &nbsp;/&nbsp; 27 Dec 2026</span><a href="#archive">Earlier notes ↓</a></nav>
 <main><div id="index">
 <header><div><div class="label">RESEARCH NOTES &nbsp; / &nbsp; DECEMBER 2026</div>
 <h1>@@N@@ entries<span style="color:var(--orange)">.</span></h1>
 <p>@@Q@@ questions from @@P@@ recent papers, @@EXT@@ more from earlier work, OEIS and Left to Solve, and @@I@@ empirical series identities evaluated with one shared proof. Browse @@M@@ notes, including earlier work.</p>
-<p>Read every note and save its code offline. <a href="#ore-odd-tree">Move two branches</a>. <a href="#slow-claw-free">Play slow coloring</a>. <a href="#dice-density">Join two dice cycles</a>. <a href="#hofstadter-gaussian-rate">Compare Gaussian profiles</a> or <a href="#baxter-face-bijection">color an arc</a>. <a href="#mixed-cycle-obstructions">Test three paths</a>. <a href="#shortest-palindrome-witness">Split a binary word</a> or <a href="#cycle-reflection">reflect a cycle</a>. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
+<p>Read every note and save its code offline. <a href="#four-pair-path">Try the eight bags</a>. <a href="#ore-odd-tree">Move two branches</a>. <a href="#slow-claw-free">Play slow coloring</a>. <a href="#dice-density">Join two dice cycles</a>. <a href="#hofstadter-gaussian-rate">Compare Gaussian profiles</a> or <a href="#baxter-face-bijection">color an arc</a>. <a href="#mixed-cycle-obstructions">Test three paths</a>. <a href="#shortest-palindrome-witness">Split a binary word</a> or <a href="#cycle-reflection">reflect a cycle</a>. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
 <figure><div class="label">FIG. 01 &nbsp; / &nbsp; GEOMETRY</div><h3>How many points keep six parts frozen?</h3>
 <p>Each part is a group of points. In a frozen partition every transfer would make two convex hulls intersect. Compare the sizes of two constructions.</p>
 <label for="dimension">Dimension <output id="dim">5</output></label>
@@ -177,6 +182,49 @@ all('button[data-name]').forEach(b=>b.onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b.nextElementSibling.textContent],{type:'text/plain;charset=utf-8'}));
  a.download=b.dataset.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 });
+// Q124. Choose a path going once through each of eight independent bags.
+if ($('four-pair-path')) {
+ const panel=document.createElement('figure');
+ panel.className='wordDemo';
+ panel.innerHTML=`<div class="label">Eight bags · two copies each</div>
+ <h3>Can the last pair reuse the colors of B?</h3>
+ <p>Pick one vertex in each column to trace a path. The numbers are colors. A path passes the test if it has a color that appears exactly once.</p>
+ <div class="actions"><button id="reusePair" aria-pressed="false">Reuse B at D</button>
+ <button id="freshPair" aria-pressed="true">Use fresh colors</button></div>
+ <div id="bagChoices" role="group" aria-label="Choose path vertices"></div>
+ <p id="bagVerdict" aria-live="polite"></p>
+ <p>One failed path rules a coloring out. A passing path alone cannot certify it.</p>`;
+ $('four-pair-path').querySelector('aside').after(panel);
+ const selected=Array(8).fill(0);
+ const grid=$('bagChoices');
+ for (const name of 'ABCD') {
+  const label=document.createElement('strong');
+  label.textContent=name;grid.append(label);
+ }
+ let reuse=false;
+ const cells=Array.from({length:16},(_,i)=>{
+  const b=document.createElement('button');
+  b.onclick=()=>{selected[i%8]=Math.floor(i/8);draw()};
+  grid.append(b);return b;
+ });
+ function draw() {
+  const palette=[0,1,0,3,0,1,0,reuse?3:5];
+  const path=palette.map((c,i)=>c?c+selected[i]:0);
+  cells.forEach((b,i)=>{
+   const column=i%8, copy=Math.floor(i/8), base=palette[column], color=base?base+copy:0;
+   b.setAttribute('aria-label',`Bag ${column+1}, copy ${copy+1}, color ${color}`);
+   b.textContent=color;
+   b.setAttribute('aria-pressed',selected[column]===copy);
+  });
+  $('reusePair').setAttribute('aria-pressed',reuse);
+  $('freshPair').setAttribute('aria-pressed',!reuse);
+  const once=path.filter(c=>path.indexOf(c)===path.lastIndexOf(c));
+  $('bagVerdict').textContent=path.join(' → ')+(once.length?' · Appears once — '+once.join(', '):' · Fails. Every color repeats.');
+ }
+ $('reusePair').onclick=()=>{reuse=true;selected.fill(0);draw()};
+ $('freshPair').onclick=()=>{reuse=false;draw()};
+ draw();
+}
 // Three admissible trees in the order-13 example, with the same ambient graph.
 if ($('ore-odd-tree')) {
  const panel=document.createElement('figure');

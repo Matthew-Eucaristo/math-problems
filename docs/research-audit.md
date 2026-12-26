@@ -1,4 +1,14 @@
-# Proof Index research audit · 26 December 2026
+# Proof Index research audit · 27 December 2026
+
+## Q124 · From two copies to arbitrarily many
+
+**Partial result.** [Fath-Tabar and Alikhani, Question 3, pp. 18–19](https://arxiv.org/pdf/2612.31388v1#page=18) ask for an exact formula with arbitrary nonempty fibers. The [new argument](https://matthew-eucaristo.github.io/math-problems/research.html#four-pair-path) gives the formula for independent fibers of every size over any base of treedepth four containing an eight-vertex path. One of two triples of spaces of color parities must form a direct sum. This gives a lower bound of $3m+1$, matching [Theorem 4.11](https://arxiv.org/pdf/2612.31388v1#page=7) in this family. A path on eight vertices has no depth-preserving subgraph in the class of [Corollary 4.12](https://arxiv.org/pdf/2612.31388v1#page=8). Additional edges within fibers can require a larger lower bound. The question remains open in general here.
+
+The versioned PDF matched the SHA-256 in the table below. Targeted arXiv searches for linear colorings with lexicographic products, blow-ups, parity and treedepth found the source paper and related work. The searches are incomplete and establish no priority.
+
+Run `python3 -I -B scripts/check_research.py four-pair-path` with Lean 4.37.1. Two Lean lemmas verify the abstract direct sum implication from the gap and four-block conditions. The path interpretation, dimension and forest arguments are written. The finite test finds zero admissible tuples among 24,025 normalized choices of four two-dimensional spaces in five dimensions and 17,664 among 423,801 choices in six. It also checks 61,556 matched paths over one to four copies. The independent 5,048-support search described below still applies. All these checks count as work on a single question.
+
+The reader now has 215 questions, including 98 with answers, 39 partial results and 78 open here. Another 342 entries use one shared series theorem. Prior solutions retain their attribution. Lean scope is stated per note.
 
 ## Prescribing every odd vertex under the nonedge degree sum
 

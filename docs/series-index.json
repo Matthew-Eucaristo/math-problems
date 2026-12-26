@@ -1,0 +1,2054 @@
+[
+  {
+    "id": "A389071",
+    "source": "A385520",
+    "group": "Euler products",
+    "author": "James Sellers, Jul 01 2025"
+  },
+  {
+    "id": "A389068",
+    "source": "A350644",
+    "group": "Euler products",
+    "author": "Michel Marcus, Jan 09 2022"
+  },
+  {
+    "id": "A389067",
+    "source": "A350643",
+    "group": "Euler products",
+    "author": "Michel Marcus, Jan 09 2022"
+  },
+  {
+    "id": "A389066",
+    "source": "A350642",
+    "group": "Euler products",
+    "author": "Michel Marcus, Jan 09 2022"
+  },
+  {
+    "id": "A389046",
+    "source": "A320070",
+    "group": "Jacobi theta",
+    "author": "Seiichi Manyama, Oct 05 2018"
+  },
+  {
+    "id": "A389045",
+    "source": "A320069",
+    "group": "Jacobi theta",
+    "author": "Seiichi Manyama, Oct 05 2018"
+  },
+  {
+    "id": "A389044",
+    "source": "A320050",
+    "group": "Ramanujan theta",
+    "author": "Seiichi Manyama, Oct 04 2018"
+  },
+  {
+    "id": "A389043",
+    "source": "A320049",
+    "group": "Ramanujan theta",
+    "author": "Seiichi Manyama, Oct 04 2018"
+  },
+  {
+    "id": "A389041",
+    "source": "A319554",
+    "group": "Jacobi theta",
+    "author": "Seiichi Manyama, Sep 22 2018"
+  },
+  {
+    "id": "A389040",
+    "source": "A319553",
+    "group": "Jacobi theta",
+    "author": "Seiichi Manyama, Sep 22 2018"
+  },
+  {
+    "id": "A389039",
+    "source": "A319552",
+    "group": "Jacobi theta",
+    "author": "Seiichi Manyama, Sep 22 2018"
+  },
+  {
+    "id": "A389038",
+    "source": "A319310",
+    "group": "Jacobi theta",
+    "author": "Seiichi Manyama, Sep 16 2018"
+  },
+  {
+    "id": "A389037",
+    "source": "A319309",
+    "group": "Jacobi theta",
+    "author": "Seiichi Manyama, Sep 16 2018"
+  },
+  {
+    "id": "A389036",
+    "source": "A319308",
+    "group": "Jacobi theta",
+    "author": "Seiichi Manyama, Sep 16 2018"
+  },
+  {
+    "id": "A389035",
+    "source": "A319307",
+    "group": "Jacobi theta",
+    "author": "Seiichi Manyama, Sep 16 2018"
+  },
+  {
+    "id": "A389031",
+    "source": "A302856",
+    "group": "Lattice points",
+    "author": "Seiichi Manyama, Apr 14 2018"
+  },
+  {
+    "id": "A389027",
+    "source": "A291124",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Aug 17 2017"
+  },
+  {
+    "id": "A389020",
+    "source": "A286346",
+    "group": "Dedekind eta",
+    "author": "Seiichi Manyama, May 08 2017"
+  },
+  {
+    "id": "A389019",
+    "source": "A284286",
+    "group": "Dedekind eta",
+    "author": "Seiichi Manyama, May 02 2017"
+  },
+  {
+    "id": "A389012",
+    "source": "A280874",
+    "group": "Euler products",
+    "author": "Vaclav Kotesovec, Jan 09 2017"
+  },
+  {
+    "id": "A389011",
+    "source": "A280822",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Jan 08 2017"
+  },
+  {
+    "id": "A389010",
+    "source": "A280666",
+    "group": "Dedekind eta",
+    "author": "Seiichi Manyama, Jan 07 2017"
+  },
+  {
+    "id": "A388966",
+    "source": "A280384",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Jan 01 2017"
+  },
+  {
+    "id": "A388965",
+    "source": "A280339",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Dec 31 2016"
+  },
+  {
+    "id": "A388964",
+    "source": "A279955",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Dec 23 2016"
+  },
+  {
+    "id": "A388962",
+    "source": "A279328",
+    "group": "Euler products",
+    "author": "Seiichi Manyama, Dec 09 2016"
+  },
+  {
+    "id": "A388961",
+    "source": "A279270",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Dec 09 2016"
+  },
+  {
+    "id": "A388960",
+    "source": "A277283",
+    "group": "Euler products",
+    "author": "Seiichi Manyama, Nov 07 2016"
+  },
+  {
+    "id": "A388958",
+    "source": "A276287",
+    "group": "Lattice points",
+    "author": "Ilya Gutkovskiy, Aug 27 2016"
+  },
+  {
+    "id": "A388957",
+    "source": "A276286",
+    "group": "Lattice points",
+    "author": "Ilya Gutkovskiy, Aug 27 2016"
+  },
+  {
+    "id": "A388956",
+    "source": "A276285",
+    "group": "Lattice points",
+    "author": "Ilya Gutkovskiy, Aug 27 2016"
+  },
+  {
+    "id": "A388954",
+    "source": "A274621",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane, Jul 03 2016"
+  },
+  {
+    "id": "A388953",
+    "source": "A274327",
+    "group": "Euler products",
+    "author": "Seiichi Manyama, Nov 07 2016"
+  },
+  {
+    "id": "A388949",
+    "source": "A271593",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Apr 10 2016"
+  },
+  {
+    "id": "A388946",
+    "source": "A264026",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Nov 01 2015"
+  },
+  {
+    "id": "A388945",
+    "source": "A263993",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Oct 31 2015"
+  },
+  {
+    "id": "A388944",
+    "source": "A263923",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Oct 29 2015"
+  },
+  {
+    "id": "A388941",
+    "source": "A263526",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Oct 19 2015"
+  },
+  {
+    "id": "A388939",
+    "source": "A262930",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Oct 04 2015"
+  },
+  {
+    "id": "A388938",
+    "source": "A262156",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Sep 13 2015"
+  },
+  {
+    "id": "A388937",
+    "source": "A262152",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Sep 13 2015"
+  },
+  {
+    "id": "A388930",
+    "source": "A261444",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Aug 18 2015"
+  },
+  {
+    "id": "A388929",
+    "source": "A261394",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Aug 17 2015"
+  },
+  {
+    "id": "A388928",
+    "source": "A261369",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Aug 16 2015"
+  },
+  {
+    "id": "A388926",
+    "source": "A261325",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Aug 14 2015"
+  },
+  {
+    "id": "A388924",
+    "source": "A261320",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Aug 14 2015"
+  },
+  {
+    "id": "A388920",
+    "source": "A260314",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Jul 22 2015"
+  },
+  {
+    "id": "A388919",
+    "source": "A260313",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Jul 22 2015"
+  },
+  {
+    "id": "A388917",
+    "source": "A260295",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Oct 07 2015"
+  },
+  {
+    "id": "A388910",
+    "source": "A260221",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Jul 19 2015"
+  },
+  {
+    "id": "A388907",
+    "source": "A260162",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Nov 09 2015"
+  },
+  {
+    "id": "A388906",
+    "source": "A260158",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Nov 09 2015"
+  },
+  {
+    "id": "A388901",
+    "source": "A259538",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Jun 30 2015"
+  },
+  {
+    "id": "A388900",
+    "source": "A259529",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Jun 29 2015"
+  },
+  {
+    "id": "A388899",
+    "source": "A259491",
+    "group": "Dedekind eta",
+    "author": "Michael Somos, Jun 28 2015"
+  },
+  {
+    "id": "A388897",
+    "source": "A258832",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Jun 11 2015"
+  },
+  {
+    "id": "A388896",
+    "source": "A258831",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Jun 11 2015"
+  },
+  {
+    "id": "A388895",
+    "source": "A258779",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Jun 09 2015"
+  },
+  {
+    "id": "A388894",
+    "source": "A258771",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Jun 09 2015"
+  },
+  {
+    "id": "A388892",
+    "source": "A258764",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Jun 09 2015"
+  },
+  {
+    "id": "A388891",
+    "source": "A258747",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Jun 09 2015"
+  },
+  {
+    "id": "A388890",
+    "source": "A258593",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Nov 06 2015"
+  },
+  {
+    "id": "A388889",
+    "source": "A258327",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, May 26 2015"
+  },
+  {
+    "id": "A388888",
+    "source": "A258292",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, May 25 2015"
+  },
+  {
+    "id": "A388886",
+    "source": "A258096",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, May 19 2015"
+  },
+  {
+    "id": "A388885",
+    "source": "A257653",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Jul 25 2015"
+  },
+  {
+    "id": "A388884",
+    "source": "A257651",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Jul 25 2015"
+  },
+  {
+    "id": "A388882",
+    "source": "A255318",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Feb 21 2015"
+  },
+  {
+    "id": "A388881",
+    "source": "A255317",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Feb 21 2015"
+  },
+  {
+    "id": "A388880",
+    "source": "A255257",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Feb 19 2015"
+  },
+  {
+    "id": "A388879",
+    "source": "A255252",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Feb 18 2015"
+  },
+  {
+    "id": "A388878",
+    "source": "A254525",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Jan 31 2015"
+  },
+  {
+    "id": "A388876",
+    "source": "A246962",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Sep 08 2014"
+  },
+  {
+    "id": "A388875",
+    "source": "A246954",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Sep 08 2014"
+  },
+  {
+    "id": "A388874",
+    "source": "A246953",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Sep 08 2014"
+  },
+  {
+    "id": "A388872",
+    "source": "A246928",
+    "group": "Lattice points",
+    "author": "Michael Somos, Sep 07 2014"
+  },
+  {
+    "id": "A388870",
+    "source": "A246926",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Sep 07 2014"
+  },
+  {
+    "id": "A388866",
+    "source": "A246833",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Sep 04 2014"
+  },
+  {
+    "id": "A388839",
+    "source": "A246752",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Sep 02 2014"
+  },
+  {
+    "id": "A388837",
+    "source": "A246631",
+    "group": "Lattice points",
+    "author": "Michael Somos, Aug 31 2014"
+  },
+  {
+    "id": "A388833",
+    "source": "A245668",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Jul 28 2014"
+  },
+  {
+    "id": "A388832",
+    "source": "A245643",
+    "group": "Dedekind eta",
+    "author": "Michael Somos, Sep 01 2014"
+  },
+  {
+    "id": "A388831",
+    "source": "A244276",
+    "group": "Dedekind eta",
+    "author": "Michael Somos, Sep 01 2014"
+  },
+  {
+    "id": "A388822",
+    "source": "A236926",
+    "group": "Lattice points",
+    "author": "N. J. A. Sloane, Feb 15 2014"
+  },
+  {
+    "id": "A388820",
+    "source": "A233006",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Dec 03 2013"
+  },
+  {
+    "id": "A388819",
+    "source": "A232772",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Nov 30 2013"
+  },
+  {
+    "id": "A388817",
+    "source": "A232166",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Nov 19 2013"
+  },
+  {
+    "id": "A388816",
+    "source": "A230442",
+    "group": "Dedekind eta",
+    "author": "Michael Somos, Oct 18 2013"
+  },
+  {
+    "id": "A388815",
+    "source": "A230280",
+    "group": "Dedekind eta",
+    "author": "Michael Somos, Oct 15 2013"
+  },
+  {
+    "id": "A388814",
+    "source": "A230278",
+    "group": "Dedekind eta",
+    "author": "Michael Somos, Oct 15 2013"
+  },
+  {
+    "id": "A388811",
+    "source": "A228834",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Sep 04 2013"
+  },
+  {
+    "id": "A388810",
+    "source": "A228831",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Sep 04 2013"
+  },
+  {
+    "id": "A388807",
+    "source": "A227696",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Sep 22 2013"
+  },
+  {
+    "id": "A388806",
+    "source": "A227695",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Sep 02 2013"
+  },
+  {
+    "id": "A388805",
+    "source": "A227398",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Sep 20 2013"
+  },
+  {
+    "id": "A388804",
+    "source": "A227317",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Sep 02 2013"
+  },
+  {
+    "id": "A388803",
+    "source": "A227175",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Jul 03 2013"
+  },
+  {
+    "id": "A388802",
+    "source": "A227033",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Jul 03 2013"
+  },
+  {
+    "id": "A388800",
+    "source": "A226635",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Aug 31 2013"
+  },
+  {
+    "id": "A388799",
+    "source": "A226622",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Aug 31 2013"
+  },
+  {
+    "id": "A388797",
+    "source": "A226289",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Jun 02 2013"
+  },
+  {
+    "id": "A388796",
+    "source": "A226255",
+    "group": "Triangular numbers",
+    "author": "N. J. A. Sloane, Jun 01 2013"
+  },
+  {
+    "id": "A388795",
+    "source": "A226254",
+    "group": "Triangular numbers",
+    "author": "N. J. A. Sloane, Jun 01 2013"
+  },
+  {
+    "id": "A388794",
+    "source": "A226253",
+    "group": "Triangular numbers",
+    "author": "N. J. A. Sloane, Jun 01 2013"
+  },
+  {
+    "id": "A388793",
+    "source": "A226252",
+    "group": "Triangular numbers",
+    "author": "N. J. A. Sloane, Jun 01 2013"
+  },
+  {
+    "id": "A388791",
+    "source": "A226192",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, May 30 2013"
+  },
+  {
+    "id": "A388781",
+    "source": "A225853",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, May 17 2013"
+  },
+  {
+    "id": "A388779",
+    "source": "A225564",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, May 17 2013"
+  },
+  {
+    "id": "A388777",
+    "source": "A224916",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Apr 19 2013"
+  },
+  {
+    "id": "A388772",
+    "source": "A215600",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Aug 16 2012"
+  },
+  {
+    "id": "A388771",
+    "source": "A215598",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Aug 16 2012"
+  },
+  {
+    "id": "A388770",
+    "source": "A215597",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Aug 16 2012"
+  },
+  {
+    "id": "A388769",
+    "source": "A215596",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Aug 16 2012"
+  },
+  {
+    "id": "A388768",
+    "source": "A215472",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Aug 12 2012"
+  },
+  {
+    "id": "A388765",
+    "source": "A213791",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Jun 20 2012"
+  },
+  {
+    "id": "A388761",
+    "source": "A213384",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Jun 10 2012"
+  },
+  {
+    "id": "A388760",
+    "source": "A213056",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Jun 03 2012"
+  },
+  {
+    "id": "A388759",
+    "source": "A213023",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Jun 03 2012"
+  },
+  {
+    "id": "A388757",
+    "source": "A213022",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Jun 03 2012"
+  },
+  {
+    "id": "A388756",
+    "source": "A212885",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, May 29 2012"
+  },
+  {
+    "id": "A388754",
+    "source": "A210063",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Mar 16 2012"
+  },
+  {
+    "id": "A388753",
+    "source": "A210030",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Mar 16 2012"
+  },
+  {
+    "id": "A388752",
+    "source": "A209942",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Mar 16 2012"
+  },
+  {
+    "id": "A388751",
+    "source": "A209941",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Mar 16 2012"
+  },
+  {
+    "id": "A388749",
+    "source": "A209939",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Mar 15 2012"
+  },
+  {
+    "id": "A388748",
+    "source": "A209676",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Mar 11 2012"
+  },
+  {
+    "id": "A388747",
+    "source": "A208978",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Mar 03 2012"
+  },
+  {
+    "id": "A388746",
+    "source": "A208845",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Mar 03 2012"
+  },
+  {
+    "id": "A388745",
+    "source": "A208589",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Feb 29 2012"
+  },
+  {
+    "id": "A388744",
+    "source": "A208451",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Feb 26 2012"
+  },
+  {
+    "id": "A388743",
+    "source": "A207541",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Feb 26 2012"
+  },
+  {
+    "id": "A388709",
+    "source": "A195861",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Sep 24 2011"
+  },
+  {
+    "id": "A388705",
+    "source": "A187150",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Mar 05 2011"
+  },
+  {
+    "id": "A388704",
+    "source": "A187149",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Mar 05 2011"
+  },
+  {
+    "id": "A388699",
+    "source": "A187053",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Mar 06 2011"
+  },
+  {
+    "id": "A388687",
+    "source": "A178902",
+    "group": "Dedekind eta",
+    "author": "Michael Somos, Jun 21 2010"
+  },
+  {
+    "id": "A388681",
+    "source": "A164273",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Aug 11 2009"
+  },
+  {
+    "id": "A388680",
+    "source": "A164271",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Aug 11 2009"
+  },
+  {
+    "id": "A388679",
+    "source": "A164270",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Aug 11 2009"
+  },
+  {
+    "id": "A388667",
+    "source": "A144558",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane, Jan 02 2009"
+  },
+  {
+    "id": "A388666",
+    "source": "A143895",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Sep 04 2008"
+  },
+  {
+    "id": "A388665",
+    "source": "A143894",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Sep 04 2008"
+  },
+  {
+    "id": "A388664",
+    "source": "A143380",
+    "group": "Dedekind eta",
+    "author": "Michael Somos, Aug 11 2008"
+  },
+  {
+    "id": "A388663",
+    "source": "A143379",
+    "group": "Dedekind eta",
+    "author": "Michael Somos, Aug 11 2008"
+  },
+  {
+    "id": "A388662",
+    "source": "A143378",
+    "group": "Dedekind eta",
+    "author": "Michael Somos, Aug 11 2008"
+  },
+  {
+    "id": "A388661",
+    "source": "A143377",
+    "group": "Dedekind eta",
+    "author": "Michael Somos, Aug 10 2008"
+  },
+  {
+    "id": "A388660",
+    "source": "A143161",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Jul 27 2008"
+  },
+  {
+    "id": "A388649",
+    "source": "A143067",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Jul 21 2008"
+  },
+  {
+    "id": "A388648",
+    "source": "A143066",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Jul 21 2008"
+  },
+  {
+    "id": "A388646",
+    "source": "A139137",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Apr 10 2008"
+  },
+  {
+    "id": "A388645",
+    "source": "A139136",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Apr 10 2008"
+  },
+  {
+    "id": "A388644",
+    "source": "A139135",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Apr 10 2008"
+  },
+  {
+    "id": "A388643",
+    "source": "A139093",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Apr 08 2008"
+  },
+  {
+    "id": "A388642",
+    "source": "A138559",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Mar 24 2008"
+  },
+  {
+    "id": "A388639",
+    "source": "A138515",
+    "group": "Dedekind eta",
+    "author": "Michael Somos, Mar 22 2008"
+  },
+  {
+    "id": "A388638",
+    "source": "A138514",
+    "group": "Dedekind eta",
+    "author": "Michael Somos, Mar 22 2008"
+  },
+  {
+    "id": "A388635",
+    "source": "A138504",
+    "group": "Dedekind eta",
+    "author": "Michael Somos, Mar 21 2008"
+  },
+  {
+    "id": "A388634",
+    "source": "A138502",
+    "group": "Dedekind eta",
+    "author": "Michael Somos, Mar 20 2008"
+  },
+  {
+    "id": "A388631",
+    "source": "A137830",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Feb 12 2008"
+  },
+  {
+    "id": "A388630",
+    "source": "A137829",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Feb 12 2008"
+  },
+  {
+    "id": "A388629",
+    "source": "A137828",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Feb 12 2008"
+  },
+  {
+    "id": "A388626",
+    "source": "A135763",
+    "group": "Jacobi theta",
+    "author": "Michael Somos, Nov 28 2007"
+  },
+  {
+    "id": "A388625",
+    "source": "A135467",
+    "group": "Dedekind eta",
+    "author": "N. J. A. Sloane, Feb 07 2008"
+  },
+  {
+    "id": "A388624",
+    "source": "A135211",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Nov 22 2007, Nov 23 2007"
+  },
+  {
+    "id": "A388621",
+    "source": "A134461",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Oct 26 2007"
+  },
+  {
+    "id": "A388620",
+    "source": "A134416",
+    "group": "Dedekind eta",
+    "author": "Michael Somos, Oct 26 2007"
+  },
+  {
+    "id": "A388619",
+    "source": "A134415",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Oct 26 2007"
+  },
+  {
+    "id": "A388617",
+    "source": "A134343",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Oct 21 2007"
+  },
+  {
+    "id": "A388615",
+    "source": "A133988",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Oct 01 2007"
+  },
+  {
+    "id": "A388614",
+    "source": "A133985",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Oct 01 2007, Oct 04 2007"
+  },
+  {
+    "id": "A388613",
+    "source": "A133692",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Sep 20 2007"
+  },
+  {
+    "id": "A388612",
+    "source": "A133690",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Sep 20 2007"
+  },
+  {
+    "id": "A388608",
+    "source": "A133089",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Sep 09 2007"
+  },
+  {
+    "id": "A388605",
+    "source": "A132977",
+    "group": "Dedekind eta",
+    "author": "Michael Somos, Sep 07 2007"
+  },
+  {
+    "id": "A388604",
+    "source": "A132974",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Sep 07 2007"
+  },
+  {
+    "id": "A388603",
+    "source": "A132973",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Sep 07 2007"
+  },
+  {
+    "id": "A388600",
+    "source": "A132969",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Sep 04 2007"
+  },
+  {
+    "id": "A388596",
+    "source": "A132002",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Aug 06 2007"
+  },
+  {
+    "id": "A388590",
+    "source": "A129576",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Apr 23 2007"
+  },
+  {
+    "id": "A388589",
+    "source": "A129449",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Apr 16 2007"
+  },
+  {
+    "id": "A388588",
+    "source": "A128713",
+    "group": "Dedekind eta",
+    "author": "Michael Somos, Mar 24 2007"
+  },
+  {
+    "id": "A388587",
+    "source": "A128712",
+    "group": "Dedekind eta",
+    "author": "Michael Somos, Mar 24 2007"
+  },
+  {
+    "id": "A388585",
+    "source": "A129451",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Apr 16 2007"
+  },
+  {
+    "id": "A388584",
+    "source": "A128591",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Mar 11 2007"
+  },
+  {
+    "id": "A388580",
+    "source": "A125095",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Nov 20 2006"
+  },
+  {
+    "id": "A388578",
+    "source": "A124863",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Nov 10 2006"
+  },
+  {
+    "id": "A388575",
+    "source": "A122865",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Sep 15 2006"
+  },
+  {
+    "id": "A388574",
+    "source": "A122856",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Sep 14 2006"
+  },
+  {
+    "id": "A388573",
+    "source": "A122854",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Sep 14 2006"
+  },
+  {
+    "id": "A388572",
+    "source": "A121613",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Aug 10 2006"
+  },
+  {
+    "id": "A388568",
+    "source": "A121361",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Jul 16 2006"
+  },
+  {
+    "id": "A388567",
+    "source": "A120030",
+    "group": "Jacobi theta",
+    "author": "Michael Somos, Jun 05 2006"
+  },
+  {
+    "id": "A388566",
+    "source": "A117410",
+    "group": "Dedekind eta",
+    "author": "Michael Somos, Mar 13 2006"
+  },
+  {
+    "id": "A388561",
+    "source": "A115110",
+    "group": "Dedekind eta",
+    "author": "Michael Somos, Mar 07 2006"
+  },
+  {
+    "id": "A388560",
+    "source": "A114855",
+    "group": "Dedekind eta",
+    "author": "Michael Somos, Jan 01 2006"
+  },
+  {
+    "id": "A388559",
+    "source": "A113973",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Nov 10 2005"
+  },
+  {
+    "id": "A388558",
+    "source": "A113660",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Nov 03 2005"
+  },
+  {
+    "id": "A388552",
+    "source": "A113407",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Oct 28 2005"
+  },
+  {
+    "id": "A388550",
+    "source": "A113277",
+    "group": "Dedekind eta",
+    "author": "Michael Somos, Oct 21 2005"
+  },
+  {
+    "id": "A388510",
+    "source": "A108494",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Jun 06 2005"
+  },
+  {
+    "id": "A388504",
+    "source": "A106508",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, May 24 2005"
+  },
+  {
+    "id": "A388503",
+    "source": "A106507",
+    "group": "Euler products",
+    "author": "Michael Somos, May 04 2005"
+  },
+  {
+    "id": "A388502",
+    "source": "A106459",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, May 02 2005"
+  },
+  {
+    "id": "A388500",
+    "source": "A105094",
+    "group": "Dedekind eta",
+    "author": "N. J. A. Sloane, Apr 07 2005"
+  },
+  {
+    "id": "A388499",
+    "source": "A103258",
+    "group": "Jacobi theta",
+    "author": "Noureddine Chair, Jan 27 2005"
+  },
+  {
+    "id": "A388491",
+    "source": "A098613",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Sep 17 2004"
+  },
+  {
+    "id": "A388487",
+    "source": "A097057",
+    "group": "Lattice points",
+    "author": "N. J. A. Sloane, Sep 15 2004"
+  },
+  {
+    "id": "A388483",
+    "source": "A096920",
+    "group": "Dedekind eta",
+    "author": "Vladeta Jovovic, Aug 18 2004"
+  },
+  {
+    "id": "A388482",
+    "source": "A096727",
+    "group": "Dedekind eta",
+    "author": "Michael Somos, Jul 06 2004"
+  },
+  {
+    "id": "A388481",
+    "source": "A093160",
+    "group": "Dedekind eta",
+    "author": "Michael Somos, Mar 26 2004, Apr 17 2007"
+  },
+  {
+    "id": "A388480",
+    "source": "A093085",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Mar 20 2004, Oct 22 2007"
+  },
+  {
+    "id": "A388475",
+    "source": "A089800",
+    "group": "Jacobi theta",
+    "author": "Eric W. Weisstein, Nov 12 2003"
+  },
+  {
+    "id": "A388474",
+    "source": "A089799",
+    "group": "Jacobi theta",
+    "author": "Eric W. Weisstein, Nov 12 2003"
+  },
+  {
+    "id": "A388473",
+    "source": "A089798",
+    "group": "Jacobi theta",
+    "author": "Eric W. Weisstein, Nov 12 2003"
+  },
+  {
+    "id": "A388471",
+    "source": "A085140",
+    "group": "Dedekind eta",
+    "author": "Michael Somos, Jun 20 2003"
+  },
+  {
+    "id": "A388470",
+    "source": "A083703",
+    "group": "Dedekind eta",
+    "author": "Michael Somos, May 04 2003"
+  },
+  {
+    "id": "A388469",
+    "source": "A083365",
+    "group": "Ramanujan theta",
+    "author": "Michael Somos, Apr 24 2003"
+  },
+  {
+    "id": "A388468",
+    "source": "A082564",
+    "group": "Dedekind eta",
+    "author": "Benoit Cloitre, May 05 2003"
+  },
+  {
+    "id": "A388467",
+    "source": "A082559",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane, May 04 2003"
+  },
+  {
+    "id": "A388466",
+    "source": "A082558",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane, May 04 2003"
+  },
+  {
+    "id": "A388465",
+    "source": "A082557",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane, May 04 2003"
+  },
+  {
+    "id": "A388464",
+    "source": "A082556",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane, May 04 2003"
+  },
+  {
+    "id": "A388457",
+    "source": "A080332",
+    "group": "Euler products",
+    "author": "Michael Somos, Feb 18 2003"
+  },
+  {
+    "id": "A388454",
+    "source": "A079006",
+    "group": "Dedekind eta",
+    "author": "Michael Somos, Dec 22 2002"
+  },
+  {
+    "id": "A388398",
+    "source": "A034933",
+    "group": "Jacobi theta",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388392",
+    "source": "A033716",
+    "group": "Lattice points",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388391",
+    "source": "A033715",
+    "group": "Lattice points",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388389",
+    "source": "A030211",
+    "group": "Dedekind eta",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388387",
+    "source": "A030204",
+    "group": "Dedekind eta",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388385",
+    "source": "A029862",
+    "group": "Dedekind eta",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388383",
+    "source": "A029844",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388382",
+    "source": "A029843",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388381",
+    "source": "A029842",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388379",
+    "source": "A029840",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388373",
+    "source": "A029552",
+    "group": "Ramanujan theta",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388371",
+    "source": "A025233",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388350",
+    "source": "A022627",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388349",
+    "source": "A022626",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388348",
+    "source": "A022625",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388347",
+    "source": "A022624",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388346",
+    "source": "A022623",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388345",
+    "source": "A022622",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388344",
+    "source": "A022621",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388343",
+    "source": "A022620",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388342",
+    "source": "A022618",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388341",
+    "source": "A022617",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388340",
+    "source": "A022616",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388339",
+    "source": "A022615",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388338",
+    "source": "A022614",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388337",
+    "source": "A022613",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388336",
+    "source": "A022612",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388335",
+    "source": "A022611",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388334",
+    "source": "A022610",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388333",
+    "source": "A022609",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388332",
+    "source": "A022608",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388331",
+    "source": "A022606",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388330",
+    "source": "A022605",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388329",
+    "source": "A022604",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388328",
+    "source": "A022602",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388327",
+    "source": "A022601",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388326",
+    "source": "A022600",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388325",
+    "source": "A022599",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388324",
+    "source": "A022598",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388323",
+    "source": "A022597",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388322",
+    "source": "A022596",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388321",
+    "source": "A022595",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388320",
+    "source": "A022594",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388319",
+    "source": "A022593",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388318",
+    "source": "A022592",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388317",
+    "source": "A022591",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388316",
+    "source": "A022590",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388315",
+    "source": "A022589",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388314",
+    "source": "A022588",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388313",
+    "source": "A022587",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388312",
+    "source": "A022586",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388311",
+    "source": "A022585",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388310",
+    "source": "A022584",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388309",
+    "source": "A022583",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388308",
+    "source": "A022582",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388307",
+    "source": "A022581",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane, Jun 14 1998"
+  },
+  {
+    "id": "A388257",
+    "source": "A022580",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388256",
+    "source": "A022579",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388255",
+    "source": "A022578",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388254",
+    "source": "A022577",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388253",
+    "source": "A022576",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388252",
+    "source": "A022575",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388251",
+    "source": "A022574",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388250",
+    "source": "A022573",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388249",
+    "source": "A022572",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388248",
+    "source": "A022571",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388247",
+    "source": "A022570",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388246",
+    "source": "A022569",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388245",
+    "source": "A022568",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388244",
+    "source": "A022567",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane, Jun 14 1998"
+  },
+  {
+    "id": "A388236",
+    "source": "A010841",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388235",
+    "source": "A010840",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388234",
+    "source": "A010839",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388233",
+    "source": "A010838",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388232",
+    "source": "A010837",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388231",
+    "source": "A010836",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388230",
+    "source": "A010835",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388229",
+    "source": "A010834",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388228",
+    "source": "A010833",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388227",
+    "source": "A010832",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388226",
+    "source": "A010831",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388225",
+    "source": "A010830",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388224",
+    "source": "A010829",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388223",
+    "source": "A010828",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388222",
+    "source": "A010827",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388221",
+    "source": "A010826",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388220",
+    "source": "A010825",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388219",
+    "source": "A010824",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388218",
+    "source": "A010823",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388217",
+    "source": "A010822",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388216",
+    "source": "A010821",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388215",
+    "source": "A010820",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388214",
+    "source": "A010819",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388212",
+    "source": "A010817",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388211",
+    "source": "A010816",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388196",
+    "source": "A008453",
+    "group": "Lattice points",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388195",
+    "source": "A008452",
+    "group": "Lattice points",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388194",
+    "source": "A008451",
+    "group": "Lattice points",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388183",
+    "source": "A007259",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388177",
+    "source": "A006950",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane, Warren D. Smith"
+  },
+  {
+    "id": "A388109",
+    "source": "A002513",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane, Simon Plouffe"
+  },
+  {
+    "id": "A388108",
+    "source": "A002512",
+    "group": "Ramanujan theta",
+    "author": "N. J. A. Sloane, Simon Plouffe"
+  },
+  {
+    "id": "A388101",
+    "source": "A002107",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388098",
+    "source": "A001939",
+    "group": "Ramanujan theta",
+    "author": "N. J. A. Sloane, Simon Plouffe"
+  },
+  {
+    "id": "A388096",
+    "source": "A001937",
+    "group": "Ramanujan theta",
+    "author": "N. J. A. Sloane, Simon Plouffe"
+  },
+  {
+    "id": "A388095",
+    "source": "A001936",
+    "group": "Dedekind eta",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388093",
+    "source": "A000739",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388092",
+    "source": "A000735",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388090",
+    "source": "A000730",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388089",
+    "source": "A000729",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388088",
+    "source": "A000728",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388087",
+    "source": "A000727",
+    "group": "Euler products",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388082",
+    "source": "A000152",
+    "group": "Lattice points",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388081",
+    "source": "A000145",
+    "group": "Lattice points",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388080",
+    "source": "A000144",
+    "group": "Lattice points",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388079",
+    "source": "A000143",
+    "group": "Lattice points",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388075",
+    "source": "A000141",
+    "group": "Lattice points",
+    "author": "N. J. A. Sloane"
+  },
+  {
+    "id": "A388074",
+    "source": "A000132",
+    "group": "Lattice points",
+    "author": "N. J. A. Sloane"
+  }
+]
