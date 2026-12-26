@@ -1,5 +1,17 @@
 # Proof Index research audit · 27 December 2026
 
+## Q18 · Two triangular boards
+
+**One question moves from open to partial.** [Hocquard, Section 9, item 5](https://arxiv.org/pdf/2612.32412v3#page=128) lists nine first targets. The [note and replay](https://matthew-eucaristo.github.io/math-problems/research.html#triangular-stacks) propose $a_t(T_{17})=42$ and $a_t(T_{22})=67$. Both lower candidates have the same loss budget of 11. Seven-row profiles and a side constraint exclude 41 on the first board. On the second, a positive footprint shared by two tips forces a local test which excludes 66. The other sizes stay open here.
+
+The upper partitions come from [Proposition 5.30 and the ancillary data](https://arxiv.org/abs/2612.32412v3). The author's capacity and corner estimates are prior work. The 24 December v3 PDF has SHA-256 `50222021e28bfb5cf129858b1fa4f77a9133236cad8900bc54262e1b249af787`. The source archive has SHA-256 `dda85fbedbfe16ae99aac5d113e91a34ec005ce76638f59ea2b3d8efbd627438`. The raw ancillary partitions `T_17_42.json` and `T_22_67.json` have SHA-256 `a92355297a204a67c05f288c2f72b303e4813a2923f49072ce159539d6e1b4be` and `0114fa6c4cf5317b0374a0aa30b4c8ccf56578b38c1b48553e1d33257a373869`. Targeted arXiv searches combined “total acquisition” with “triangular” and “lattices”. Each returned the source paper alone. Neither the direct identifier at Left to Solve nor the PR search by arXiv number supplied a matching submission target. These checks cannot establish priority.
+
+Run `python3 -I -B scripts/check_research.py triangular-stacks` with Lean 4.37.1 and g++ supporting C++20. Lean checks both assembly forests and two budget lemmas. The written reductions and exhaustive exclusions use separate code. C++ tests 880 and 36,708 final triples for $T_{17}$ and 1,216 shared-footprint cases for $T_{22}$. From the directory containing the note, run `python3 -I -B crosscheck.py` for the separate Python enumeration. Use `python3 scripts/check_stack_widget.py` with Chromium and Playwright for all 666 frames including both initial states at each width.
+
+The three-tip argument alone reaches only 12 units on $T_{23}$ and $T_{24}$, exactly the affordable loss there. The side tests on pairs of eleven-row profiles still admit candidates after four band rows. A next step is to require compatibility of all three pairs before searching the interior. No conclusion for either size follows from those partial scans.
+
+The reader now contains 110 notes and 560 entries. Of the 218 questions, 101 have answers including earlier solutions with attribution, 41 have partial results and 76 remain open here. The 342 series evaluations share a theorem.
+
 ## Q219 · A rational test and fixed even digits
 
 **One partial result updated.** [Skarka and Turek, Section 5, third question, p. 20](https://arxiv.org/pdf/2612.39172v1#page=20) asks about fixed digits $r>1$ on one parity. The [new note and example selector](https://matthew-eucaristo.github.io/math-problems/research.html#fixed-parity) give a proposed decision procedure for any rational target, either operation, either parity on each expansion and signed integer parts. A positive answer comes with eventually periodic witnesses. This extends the earlier mixed obstructions without counting the question again.

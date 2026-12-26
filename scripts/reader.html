@@ -137,6 +137,12 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 #cfOverlap i{background:#b54b22}
 #cfBounds{display:flex;justify-content:space-between;font:13px var(--mono)}
 #fixedChoices,#fixedWords{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#stackDemo{padding:14px;background:#fff;border:1px solid var(--line);border-radius:12px}
+#stackBoard{display:block;width:min(100%,610px);margin:12px auto}
+#stackStep{display:block;width:100%;accent-color:var(--green);padding:0;margin:10px 0 14px}
+.stackRow{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.stackRow button{padding:6px 10px}
+#stackDemo p{margin:8px 0 0}
 #fixedDemo select{width:100%;margin:4px 0 0;background:#fff}
 #fixedVerdict{padding:10px 0}
 #fixedWords>div{background:white;border-radius:10px;padding:12px;font-size:14px}
@@ -159,7 +165,7 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <header><div><div class="label">RESEARCH NOTES &nbsp; / &nbsp; DECEMBER 2026</div>
 <h1>@@N@@ entries<span style="color:var(--orange)">.</span></h1>
 <p>@@Q@@ questions from @@P@@ recent papers, @@EXT@@ more from earlier work, OEIS and Left to Solve, and @@I@@ empirical series identities evaluated with one shared proof. Browse @@M@@ notes, including earlier work.</p>
-<p>Read every note and save its code offline. <a href="#fixed-parity">Test a rational target</a>. <a href="#parity-bounds">Follow 32 intervals</a>. <a href="#mixed-continued-fractions">Match two intervals</a>. <a href="#four-pair-path">Try the eight bags</a>. <a href="#ore-odd-tree">Move two branches</a>. <a href="#slow-claw-free">Play slow coloring</a>. <a href="#dice-density">Join two dice cycles</a>. <a href="#hofstadter-gaussian-rate">Compare Gaussian profiles</a> or <a href="#baxter-face-bijection">color an arc</a>. <a href="#mixed-cycle-obstructions">Test three paths</a>. <a href="#shortest-palindrome-witness">Split a binary word</a> or <a href="#cycle-reflection">reflect a cycle</a>. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
+<p>Read every note and save its code offline. <a href="#triangular-stacks">Replay a triangle</a>. <a href="#fixed-parity">Test a rational target</a>. <a href="#parity-bounds">Follow 32 intervals</a>. <a href="#mixed-continued-fractions">Match two intervals</a>. <a href="#four-pair-path">Try the eight bags</a>. <a href="#ore-odd-tree">Move two branches</a>. <a href="#slow-claw-free">Play slow coloring</a>. <a href="#dice-density">Join two dice cycles</a>. <a href="#hofstadter-gaussian-rate">Compare Gaussian profiles</a> or <a href="#baxter-face-bijection">color an arc</a>. <a href="#mixed-cycle-obstructions">Test three paths</a>. <a href="#shortest-palindrome-witness">Split a binary word</a> or <a href="#cycle-reflection">reflect a cycle</a>. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
 <figure><div class="label">FIG. 01 &nbsp; / &nbsp; GEOMETRY</div><h3>How many points keep six parts frozen?</h3>
 <p>Each part is a group of points. In a frozen partition every transfer would make two convex hulls intersect. Compare the sizes of two constructions.</p>
 <label for="dimension">Dimension <output id="dim">5</output></label>
@@ -207,6 +213,91 @@ all('button[data-name]').forEach(b=>b.onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b.nextElementSibling.textContent],{type:'text/plain;charset=utf-8'}));
  a.download=b.dataset.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 });
+// Q18. Derive every frame from the checked list of directed moves.
+if ($('triangular-stacks')) {
+ const data=JSON.parse($('triangular-stacks-moves.json').querySelector('pre code').textContent);
+ const panel=document.createElement('figure');
+ panel.id='stackDemo';
+ panel.className='wordDemo';
+ panel.innerHTML=`<div class="label">Q18 &nbsp; / &nbsp; Triangle lab</div>
+ <h3>Where can the tokens go?</h3>
+ <div class="stackRow">
+ <label>Board<select id="stackSize"><option value="17">17 rows</option><option value="22">22 rows</option></select></label>
+ <label>View<select id="stackMode"><option value="moves">Replay</option><option value="tips">Proof regions</option></select></label>
+ </div>
+ <svg id="stackBoard" role="img" xmlns="http://www.w3.org/2000/svg"></svg>
+ <div id="stackControls">
+ <input type="range" min="0" id="stackStep" aria-label="Moves completed">
+ <div class="stackRow"><button id="stackFirst">Start</button><button id="stackBack">−1</button><button id="stackNext">+1</button><button id="stackEnd">Finish</button></div>
+ </div>
+ <output id="stackStatus" aria-live="polite"></output><p id="stackHelp"></p>`;
+ $('triangular-stacks').querySelector('table').after(panel);
+ const size=$('stackSize'),mode=$('stackMode'),slider=$('stackStep'),svg=$('stackBoard');
+ const colors=['#a3d9ca','#ffd1ac','#c1cff6','#f9d5df','#f2e399','#addcf4','#d6c8ee'];
+ let n,moves,groups,points,shapes,labels;
+ function drawStacks(){
+   const step=Number(slider.value), regions=mode.value==='tips';
+   $('stackControls').hidden=regions;
+   const mass=Array(n*n).fill(1);
+   for(let i=0;i<step;i++){
+     const [a,b]=moves[i];
+     mass[b]+=mass[a];mass[a]=0;
+   }
+   const [src,dst]=moves[step]||[-1,-1];
+   for(let i=0;i<mass.length;i++){
+     const [a,b,c]=points[i];
+     let fill=colors[groups[i]%colors.length],label=mass[i]||'';
+     if(regions){
+       label='';
+       if(n===17){
+         fill=a>=10?'#86ceba':b>=10?'#fbc786':c>=10?'#a9bfee':a<2?'#e98068':'#f5f4ed';
+       }else{
+         fill=a>=14?'#86ceba':b>=13?'#fbc786':c>=13?'#a9bfee':Math.max(b,c)>=10?'#e98068':'#f5f4ed';
+       }
+     }else if(i===src || i===dst)fill=i===src?'#fa7647':'#176653';
+     shapes[i].setAttribute('fill',fill);
+     labels[i].setAttribute('fill',!regions&&i===dst?'white':'#13243a');
+     labels[i].textContent=String(label);
+   }
+   $('stackFirst').disabled=$('stackBack').disabled=step===0;
+   $('stackEnd').disabled=$('stackNext').disabled=step===moves.length;
+   const info=regions?(n===17?'Three seven-row corners':'Two nine-row corners and one eight-row corner'):
+    `Move ${step} of ${moves.length} · ${n*n-step} stacks · ${n*n} tokens`;
+   $('stackStatus').textContent=info;
+   svg.setAttribute('aria-label',`Triangle with ${n} rows. ${info}`);
+   $('stackHelp').textContent=regions?(n===17?
+     'The red gap in the bottom two rows forces an extra unit of loss if both bottom corners cost three. Rotate this test to each side.':
+     'The red cells extend the two bottom corners to twelve rows each. Reserve three loss units for the green tip. A shared footprint forces the two bottom corners to cost three each in their first nine rows.'):
+     (src<0?'Each number is a final stack size. Choose Start to replay the construction. Colors group the cells feeding each stack and may repeat.':
+     `Orange cell ${src} sends ${mass[src]} to green cell ${dst}, which holds ${mass[dst]}. The new stack will hold ${mass[src]+mass[dst]}. Empty cells keep their background color.`);
+ }
+ function loadStacks(){
+   n=Number(size.value);
+   moves=data[n].flat();
+   slider.max=moves.length;slider.value=moves.length;
+   groups=[];points=[];
+   data[n].forEach((list,k)=>list.flat().forEach(i=>groups[i]=k));
+   const h=Math.sqrt(3);
+   svg.setAttribute('viewBox',`-0.1 -0.1 ${2*n+.2} ${n*h+.2}`);
+   let cells='',texts='';
+   for(let r=0;r<n;r++)for(let j=0;j<=2*r;j++){
+     const x=n-r+j,y=r*h,down=j%2;
+     points.push([n-r-1,Math.floor(j/2),r-Math.ceil(j/2)]);
+     cells+=`<polygon points="${x},${y+down*h} ${x-1},${y+(1-down)*h} ${x+1},${y+(1-down)*h}"/>`;
+     texts+=`<text x="${x}" y="${y+h*(2-down)/3+.27}"></text>`;
+   }
+   svg.innerHTML=`<g stroke="#455265" stroke-width=".032">${cells}</g><g font-size=".76" text-anchor="middle" font-weight="700">${texts}</g>`;
+   shapes=svg.querySelectorAll('polygon');labels=svg.querySelectorAll('text');
+   drawStacks();
+ }
+ size.onchange=loadStacks;
+ slider.oninput=mode.onchange=drawStacks;
+ $('stackFirst').onclick=()=>{slider.value=0;drawStacks()};
+ $('stackEnd').onclick=()=>{slider.value=slider.max;drawStacks()};
+ $('stackBack').onclick=()=>{slider.stepDown();drawStacks()};
+ $('stackNext').onclick=()=>{slider.stepUp();drawStacks()};
+ loadStacks();
+}
 // Q219. Show the signed periodic expansions returned by the offline solver.
 if ($('fixed-parity')) {
  const samples=JSON.parse($('fixed-parity-examples.json').querySelector('pre code').textContent);

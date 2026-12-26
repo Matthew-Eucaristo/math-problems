@@ -1048,12 +1048,13 @@
       "page": 128,
       "section": "§9, 5, small triangles",
       "question": "Which of the two remaining stack counts works for the unresolved small triangular boards, beginning with the 17-row triangle? Each vertex starts with one token and a stack can merge into a neighboring stack at least as large.",
-      "why": "A compact list of legal footprints of at most eight cells permits branching on one corner at a time.",
-      "test": "The triangle has 289 cells. At 41 stacks the unused capacity is 39 cells, while 42 gives 47. Each new corner constraint should be charged against the same budget.",
-      "slug": "",
+      "why": "A stack can contain at most four upward cells. The two smaller candidates each allow only eleven missing upward cells across all stacks. Charge corners and sides without double-counting shared stacks.",
+      "test": "Proposed exact minima of 42 stacks for 17 rows and 67 for 22 rows. Replay all 664 moves or inspect the corner tests. Other sizes in the question remain unresolved here.",
+      "slug": "triangular-stacks",
       "group": "Games & strategies",
-      "status": "Open",
-      "number": 18
+      "status": "Partial",
+      "number": 18,
+      "recent": true
     },
     {
       "id": "2612.32412",
@@ -3763,8 +3764,7 @@
       "status": "Partial",
       "slug": "fixed-parity",
       "why": "A finite graph reads two continued fractions. Each successful closed walk gives a periodic witness. Separate interval checks certify the exceptional products.",
-      "test": "A finite test decides every rational target. For two even restrictions each fixed digit r ≥ 3 rules out a positive rational product. At r = 2 every positive reduced rational with numerator not divisible by 8 occurs. Universality in this last case remains open here.",
-      "recent": true
+      "test": "A finite test decides every rational target. For two even restrictions each fixed digit r ≥ 3 rules out a positive rational product. At r = 2 every positive reduced rational with numerator not divisible by 8 occurs. Universality in this last case remains open here."
     },
     {
       "id": "2612.39172",

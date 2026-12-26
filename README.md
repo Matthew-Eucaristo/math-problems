@@ -22,7 +22,9 @@ problems/
 
 ### 27 December 2026
 
-The [homepage](https://matthew-eucaristo.github.io/math-problems/) lists all 560 entries. Its 218 questions comprise 101 answers including earlier work with attribution, 40 partial results and 77 open questions here. The remaining 342 entries evaluate different series by one theorem. The [paper notes tab](https://matthew-eucaristo.github.io/math-problems/?view=notes) counts 165 notes on 121 papers separately. These views overlap.
+The [homepage](https://matthew-eucaristo.github.io/math-problems/) lists all 560 entries. Its 218 questions comprise 101 answers including earlier work with attribution, 41 partial results and 76 open questions here. The remaining 342 entries evaluate different series by one theorem. The [paper notes tab](https://matthew-eucaristo.github.io/math-problems/?view=notes) counts 166 notes on 121 papers separately. These views overlap.
+
+[Replay two triangle boards](docs/research.html#triangular-stacks) to see 289 tokens gathered into 42 stacks and 484 into 67. The [Q18 note](problems/triangular-stacks/) proposes matching lower bounds. Lean checks both constructions from Hocquard’s partitions. The exclusions use a written argument, [C++](problems/triangular-stacks/exclude.cpp) and an [independent Python search](problems/triangular-stacks/crosscheck.py). Run `python3 scripts/check_stack_widget.py` for every replay frame.
 
 [Try 2/11 in Q219](docs/research.html#fixed-parity). With both even digits fixed at 2 the product is possible. With every even digit fixed at 3 it fails. The [partial result](problems/fixed-parity/) includes a [solver](problems/fixed-parity/solve.py) for individual rational targets. Run `python3 -I -B problems/fixed-parity/verify.py` for exact arithmetic checks and `python3 scripts/check_fixed_widget.py` for the 360 examples. Lean checks the local matrix bounds and determinant identities. The general graph proof is written.
 

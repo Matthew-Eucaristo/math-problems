@@ -137,6 +137,12 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 #cfOverlap i{background:#b54b22}
 #cfBounds{display:flex;justify-content:space-between;font:13px var(--mono)}
 #fixedChoices,#fixedWords{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#stackDemo{padding:14px;background:#fff;border:1px solid var(--line);border-radius:12px}
+#stackBoard{display:block;width:min(100%,610px);margin:12px auto}
+#stackStep{display:block;width:100%;accent-color:var(--green);padding:0;margin:10px 0 14px}
+.stackRow{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.stackRow button{padding:6px 10px}
+#stackDemo p{margin:8px 0 0}
 #fixedDemo select{width:100%;margin:4px 0 0;background:#fff}
 #fixedVerdict{padding:10px 0}
 #fixedWords>div{background:white;border-radius:10px;padding:12px;font-size:14px}
@@ -158,8 +164,8 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <main><div id="index">
 <header><div><div class="label">RESEARCH NOTES &nbsp; / &nbsp; DECEMBER 2026</div>
 <h1>560 entries<span style="color:var(--orange)">.</span></h1>
-<p>204 questions from 82 recent papers, 14 more from earlier work, OEIS and Left to Solve, and 342 empirical series identities evaluated with one shared proof. Browse 109 notes, including earlier work.</p>
-<p>Read every note and save its code offline. <a href="#fixed-parity">Test a rational target</a>. <a href="#parity-bounds">Follow 32 intervals</a>. <a href="#mixed-continued-fractions">Match two intervals</a>. <a href="#four-pair-path">Try the eight bags</a>. <a href="#ore-odd-tree">Move two branches</a>. <a href="#slow-claw-free">Play slow coloring</a>. <a href="#dice-density">Join two dice cycles</a>. <a href="#hofstadter-gaussian-rate">Compare Gaussian profiles</a> or <a href="#baxter-face-bijection">color an arc</a>. <a href="#mixed-cycle-obstructions">Test three paths</a>. <a href="#shortest-palindrome-witness">Split a binary word</a> or <a href="#cycle-reflection">reflect a cycle</a>. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
+<p>204 questions from 82 recent papers, 14 more from earlier work, OEIS and Left to Solve, and 342 empirical series identities evaluated with one shared proof. Browse 110 notes, including earlier work.</p>
+<p>Read every note and save its code offline. <a href="#triangular-stacks">Replay a triangle</a>. <a href="#fixed-parity">Test a rational target</a>. <a href="#parity-bounds">Follow 32 intervals</a>. <a href="#mixed-continued-fractions">Match two intervals</a>. <a href="#four-pair-path">Try the eight bags</a>. <a href="#ore-odd-tree">Move two branches</a>. <a href="#slow-claw-free">Play slow coloring</a>. <a href="#dice-density">Join two dice cycles</a>. <a href="#hofstadter-gaussian-rate">Compare Gaussian profiles</a> or <a href="#baxter-face-bijection">color an arc</a>. <a href="#mixed-cycle-obstructions">Test three paths</a>. <a href="#shortest-palindrome-witness">Split a binary word</a> or <a href="#cycle-reflection">reflect a cycle</a>. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
 <figure><div class="label">FIG. 01 &nbsp; / &nbsp; GEOMETRY</div><h3>How many points keep six parts frozen?</h3>
 <p>Each part is a group of points. In a frozen partition every transfer would make two convex hulls intersect. Compare the sizes of two constructions.</p>
 <label for="dimension">Dimension <output id="dim">5</output></label>
@@ -169,15 +175,15 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <p><a href="#thin-lift">See the construction and proof →</a></p></figure></header>
 <div class="band"><b>Identity</b> labels one exact substitution into a common theorem. The original conjectures are Simon Plouffe’s. OEIS data and adapted formulas © OEIS Foundation, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <b>Answer</b> covers the stated question under its assumptions. <b>Partial</b> covers a subcase, bound or restriction. <b>Open</b> gives a starting test or approach. Several questions can share a note. Formal checks apply only to the named Lean statements. These AI-assisted drafts carry no claim of priority, peer review or acceptance by Left to Solve.</div>
 <div class="actions"><input id="search" type="search" aria-label="Search the questions" placeholder="Search a question, source, author or ID…"><select id="round" aria-label="Research round"><option value="">All rounds</option><option value="recent">Latest results · 1</option><option value="3">Second collection · 446</option><option value="2">First 100</option></select><select id="subject" aria-label="Filter by subject"><option value="">All subjects</option><option>Dedekind eta</option><option>Euler products</option><option>Games &amp; strategies</option><option>Geometry &amp; numbers</option><option>Graphs</option><option>Jacobi theta</option><option>Lattice points</option><option>Lattice walks</option><option>Lattices</option><option>Left to Solve</option><option>OEIS</option><option>Permutations</option><option>Ramanujan theta</option><option>Triangular numbers</option><option>Words &amp; orders</option></select></div>
-<div class="filters"><button data-filter="" aria-pressed="true">All 560</button><button data-filter="Answer">Answers 101</button><button data-filter="Partial">Partial 40</button><button data-filter="Open">Open 77</button><button data-filter="Identity">Identities 342</button><span id="matches" aria-live="polite" class="compact"></span></div>
+<div class="filters"><button data-filter="" aria-pressed="true">All 560</button><button data-filter="Answer">Answers 101</button><button data-filter="Partial">Partial 41</button><button data-filter="Open">Open 76</button><button data-filter="Identity">Identities 342</button><span id="matches" aria-live="polite" class="compact"></span></div>
 <p id="empty" hidden>No matches. <button id="reset">Reset filters</button></p>
-<div id="cards"><section class="card" id="q219" data-round="9" data-recent="1" data-group="Geometry &amp; numbers" data-status="Partial">
-<div class="label"><a href="#q219">Q219</a><b class="Partial">Partial</b>Geometry &amp; numbers</div>
-<h3>For fixed integers r &gt; 1, what can be said about sums and products of continued fractions with all partial quotients of a specified parity equal to r?</h3>
-<p>A finite test decides every rational target. For two even restrictions each fixed digit r ≥ 3 rules out a positive rational product. At r = 2 every positive reduced rational with numerator not divisible by 8 occurs. Universality in this last case remains open here.</p>
-<details><summary>Approach and source</summary><p>A finite graph reads two continued fractions. Each successful closed walk gives a periodic witness. Separate interval checks certify the exceptional products.</p>
-<p>Representing numbers as sums and products of continued fractions with special partial quotients<br>Richard Skarka, Ondřej Turek · 2026-12-23</p></details>
-<footer><a class="cta" href="#fixed-parity">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.39172v1#page=20" target="_blank" rel="noopener noreferrer">2612.39172v1 · p. 20 ↗</a><span>Section 5, third question</span></footer></section>
+<div id="cards"><section class="card" id="q18" data-round="2" data-recent="1" data-group="Games &amp; strategies" data-status="Partial">
+<div class="label"><a href="#q18">Q018</a><b class="Partial">Partial</b>Games &amp; strategies</div>
+<h3>Which of the two remaining stack counts works for the unresolved small triangular boards, beginning with the 17-row triangle? Each vertex starts with one token and a stack can merge into a neighboring stack at least as large.</h3>
+<p>Proposed exact minima of 42 stacks for 17 rows and 67 for 22 rows. Replay all 664 moves or inspect the corner tests. Other sizes in the question remain unresolved here.</p>
+<details><summary>Approach and source</summary><p>A stack can contain at most four upward cells. The two smaller candidates each allow only eleven missing upward cells across all stacks. Charge corners and sides without double-counting shared stacks.</p>
+<p>How many stacks? Total acquisition on four planar lattices<br>Hervé Hocquard · 2026-12-19</p></details>
+<footer><a class="cta" href="#triangular-stacks">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.32412v3#page=128" target="_blank" rel="noopener noreferrer">2612.32412v3 · p. 128 ↗</a><span>§9, 5, small triangles</span></footer></section>
 <section class="card" id="q220" data-round="10" data-recent="0" data-group="Geometry &amp; numbers" data-status="Answer">
 <div class="label"><a href="#q220">Q220</a><b class="Answer">Answer</b>Geometry &amp; numbers</div>
 <h3>When do two infinite continued fractions with the same upper or lower bound on odd or even partial quotients represent all real sums and all nonzero products?</h3>
@@ -192,6 +198,13 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <details><summary>Approach and source</summary><p>Write x as (k−u)/(l−v). For rational x start at a shared origin. For irrational x first choose integers k and l so that k−xl is small.</p>
 <p>Representing numbers as sums and products of continued fractions with special partial quotients<br>Richard Skarka, Ondřej Turek · 2026-12-23</p></details>
 <footer><a class="cta" href="#mixed-continued-fractions">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.39172v1#page=19" target="_blank" rel="noopener noreferrer">2612.39172v1 · p. 19 ↗</a><span>Section 5, second question</span></footer></section>
+<section class="card" id="q219" data-round="9" data-recent="0" data-group="Geometry &amp; numbers" data-status="Partial">
+<div class="label"><a href="#q219">Q219</a><b class="Partial">Partial</b>Geometry &amp; numbers</div>
+<h3>For fixed integers r &gt; 1, what can be said about sums and products of continued fractions with all partial quotients of a specified parity equal to r?</h3>
+<p>A finite test decides every rational target. For two even restrictions each fixed digit r ≥ 3 rules out a positive rational product. At r = 2 every positive reduced rational with numerator not divisible by 8 occurs. Universality in this last case remains open here.</p>
+<details><summary>Approach and source</summary><p>A finite graph reads two continued fractions. Each successful closed walk gives a periodic witness. Separate interval checks certify the exceptional products.</p>
+<p>Representing numbers as sums and products of continued fractions with special partial quotients<br>Richard Skarka, Ondřej Turek · 2026-12-23</p></details>
+<footer><a class="cta" href="#fixed-parity">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.39172v1#page=20" target="_blank" rel="noopener noreferrer">2612.39172v1 · p. 20 ↗</a><span>Section 5, third question</span></footer></section>
 <section class="card" id="q213" data-round="8" data-recent="0" data-group="Left to Solve" data-status="Answer">
 <div class="label"><a href="#q213">Q213</a><b class="Answer">Answer</b>Left to Solve</div>
 <h3>Which recurrence holds for the A000382 program, and does one quarter of the fourth cyclic permutation column give the same answer?</h3>
@@ -1116,13 +1129,6 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <details><summary>Approach and source</summary><p>The proposed ⌈(n²+n+36)/8⌉ exceeds the other possible count by one. Track which tip defects propagate around the three sides.</p>
 <p>How many stacks? Total acquisition on four planar lattices<br>Hervé Hocquard · 2026-12-19</p></details>
 <footer><a href="https://arxiv.org/pdf/2612.32412v3#page=128" target="_blank" rel="noopener noreferrer">2612.32412v3 · p. 128 ↗</a><span>§9, 3, large triangles</span></footer></section>
-<section class="card" id="q18" data-round="2" data-recent="0" data-group="Games &amp; strategies" data-status="Open">
-<div class="label"><a href="#q18">Q018</a><b class="Open">Open</b>Games &amp; strategies</div>
-<h3>Which of the two remaining stack counts works for the unresolved small triangular boards, beginning with the 17-row triangle? Each vertex starts with one token and a stack can merge into a neighboring stack at least as large.</h3>
-<p>The triangle has 289 cells. At 41 stacks the unused capacity is 39 cells, while 42 gives 47. Each new corner constraint should be charged against the same budget.</p>
-<details><summary>Approach and source</summary><p>A compact list of legal footprints of at most eight cells permits branching on one corner at a time.</p>
-<p>How many stacks? Total acquisition on four planar lattices<br>Hervé Hocquard · 2026-12-19</p></details>
-<footer><a href="https://arxiv.org/pdf/2612.32412v3#page=128" target="_blank" rel="noopener noreferrer">2612.32412v3 · p. 128 ↗</a><span>§9, 5, small triangles</span></footer></section>
 <section class="card" id="q19" data-round="2" data-recent="0" data-group="Games &amp; strategies" data-status="Open">
 <div class="label"><a href="#q19">Q019</a><b class="Open">Open</b>Games &amp; strategies</div>
 <h3>Find a human proof that the 5×26 and 5×29 square grids require 10 and 11 stacks, and explain the slope 13/38. Each vertex starts with one token and a stack can merge into a neighboring stack at least as large.</h3>
@@ -7989,6 +7995,1057 @@ if __name__ == &quot;__main__&quot;:
 <a class="archive" href="#rajchgot-denominator"><span>2612.29788</span>A denominator for every pair of Rajchgot defects →</a>
 <a class="archive" href="#partition-offsets"><span>2612.35794</span>When the partition graphs stabilize →</a></div>
 </div>
+<article id="triangular-stacks" hidden>
+<a class="back" href="#index">← Question index</a>
+<div class="label">2612.32412v3 · Section 9, item 5 <a href="#q18">Q018</a></div>
+<h1>Two exact stack counts on triangular boards</h1>
+<aside><b>Verification scope</b><br>Two cases of one question. Lean checks the explicit covers and numerical budget lemmas. The exclusions use a written argument and exhaustive C++ and Python searches. The upper partitions are due to Hocquard. <a href="#triangular-stacks-files">Source files ↓</a></aside>
+<p>A board <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>n</mi></msub><annotation encoding="application/x-tex">T_n</annotation></semantics></math> has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mn>2</mn></msup><annotation encoding="application/x-tex">n^2</annotation></semantics></math> small triangular cells. Each starts with one token. A move sends an entire stack across a shared edge to a stack at least as large. How few nonempty cells can remain?</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Rows</th>
+<th style="text-align: right;">Cells</th>
+<th style="text-align: right;">Published bounds</th>
+<th style="text-align: right;">Proposed minimum</th>
+<th style="text-align: right;">Moves to reach it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">289</td>
+<td style="text-align: right;">41–42</td>
+<td style="text-align: right;"><strong>42</strong></td>
+<td style="text-align: right;">247</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">484</td>
+<td style="text-align: right;">66–67</td>
+<td style="text-align: right;"><strong>67</strong></td>
+<td style="text-align: right;">417</td>
+</tr>
+</tbody>
+</table>
+<p>These are two cases of <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.32412v3#page=128">Hervé Hocquard's question 5, p. 128</a>. See <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.32412v3#page=87">Table 16</a>. The upper bounds and the partitions attaining them are his. This note proposes computer-assisted lower bounds. The other sizes, including 21, 23, 24 and 26–29, remain undecided here. No priority or peer review is claimed.</p>
+<h2 id="triangular-stacks-why-the-same-budget-works-twice">Why the same budget works twice</h2>
+<p>An empty cell stays empty. Trace a final stack back to its original cells, called its <em>footprint</em>. The footprints partition the board. Conversely, any partition into individually attainable footprints works, since the moves in one part never need a cell of another.</p>
+<p>Each stack can receive at most three times at its final cell. Each incoming neighbor becomes empty and each move at most doubles the mass. Thus eight is the maximum size. To list every possible footprint rooted at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>, start with single cells. For a larger footprint, try every possible last move from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>. Join two disjoint smaller footprints rooted at those adjacent cells, with the one at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> no larger than the one at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>. This is exact by induction on size. Forget the root only after finishing the list.</p>
+<p>Call the number of upward cells in a footprint <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>. Every footprint has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>≤</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">u\le 4</annotation></semantics></math> by <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.32412v3#page=63">Lemma 5.8</a>, also checked during enumeration. Following the paper, charge the footprint a <strong>loss</strong> of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>−</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">4-u</annotation></semantics></math>. For example a footprint of six cells with three upward cells costs one. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> stacks the loss totals</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>4</mn><mi>k</mi><mo>−</mo><mfrac><mrow><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mn>2</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">D=4k-\frac{n(n+1)}2.</annotation></semantics></math></p>
+<p>The first candidate on each board gives exactly <strong>11</strong>. Indeed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>⋅</mo><mn>41</mn><mo>−</mo><mn>153</mn><mo>=</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">4\cdot41-153=11</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>⋅</mo><mn>66</mn><mo>−</mo><mn>253</mn><mo>=</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">4\cdot66-253=11</annotation></semantics></math>. Excluding every partition of loss at most 11 proves both lower bounds. The difficulty is avoiding a double charge when one footprint reaches two regions.</p>
+<h2 id="triangular-stacks-the-two-finite-tests">The two finite tests</h2>
+<p>Use coordinates <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a,b,c)</annotation></semantics></math> of nonnegative integers summing to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math> on upward cells and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n-2</annotation></semantics></math> on downward cells. A downward cell is adjacent to the three upward cells obtained by increasing one coordinate by one. Permuting coordinates preserves the game. The first <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> rows of tip <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> mean <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≥</mo><mi>n</mi><mo>−</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">a\ge n-h</annotation></semantics></math>. The band of width <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> along side <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">AB</annotation></semantics></math> means <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>&lt;</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">c&lt;h</annotation></semantics></math>. Other labels follow by symmetry.</p>
+<ol type="1">
+<li>A <em>tip profile</em> records the union of <strong>whole</strong> footprints meeting the tip and their total loss. Scan the tip in row order. At the first uncovered cell, branch over every footprint containing it and disjoint from the used cells. Skip a branch only if it exceeds the budget. Merge identical pairs of union and loss. All later choices see exactly the same occupied cells and remaining loss. Since losses are nonnegative, every affordable profile survives.</li>
+<li>To test an extension, require a specified set of additional cells to be covered. Pick a required uncovered cell with few available options. Try all allowed footprints covering it, always marking the entire footprint occupied. Stop successfully when all required cells are covered. A footprint that covers none of the required cells can be omitted in this test. Thus failure rules out a completion even when the rest of the board is ignored.</li>
+</ol>
+<p>Both procedures terminate because each step covers another cell or advances the scan. The programs use exact integers. There is no solver tolerance, random sampling or time cutoff.</p>
+<h2 id="triangular-stacks-seventeen-rows">Seventeen rows</h2>
+<p>Take the first seven rows at each tip. No footprint meets two of these tips or reaches the opposite three-row band from one. The catalogue checks these claims directly. There are 40 profiles of loss 3, 5,242 of loss 4 and none below 3 per tip.</p>
+<p><strong>Two tips costing three force a side payment.</strong> Take tips <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A,B</annotation></semantics></math> of loss 3. For each of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>40</mn><mn>2</mn></msup><annotation encoding="application/x-tex">40^2</annotation></semantics></math> pairs require the two-row band along <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">AB</annotation></semantics></math> to be covered using only loss-zero footprints on the cells left over. Every test fails. Hence some positive footprint outside the three profiles meets that band. The third profile cannot help there. The catalogue also checks that such an outside positive footprint misses the three-row bands on the other two sides and misses the first nine rows of the opposite tip.</p>
+<p>Order the three tip losses. If they are all 3, each side needs its own extra unit, giving at least 12. If two are 3 and the third is at least 5, their side payment again brings the total to at least 12. If at most one is 3 then the only affordable triple is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,4,4)</annotation></semantics></math>. This leaves two cases.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Tip losses</th>
+<th>Outside allowance</th>
+<th style="text-align: right;">Triples tested in C++</th>
+<th style="text-align: right;">Completions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3, 3, 4</td>
+<td>One unit on the side joining the 3s</td>
+<td style="text-align: right;">880</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>4, 4, 3</td>
+<td>Zero</td>
+<td style="text-align: right;">36,708</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>Here is how to reproduce the reduction before testing the entire board.</p>
+<ul>
+<li>Put the exceptional tip at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>. Each side joining a 3 to a 4 must admit a zero-loss extension across its first three rows. In the first case the only possible outside payment is along <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">AB</annotation></semantics></math> and it cannot reach either of those other bands.</li>
+<li>C++ first discards a loss-4 profile if it cannot extend through the ninth row using zero-loss footprints and arbitrary footprints meeting either other seven-row tip. This generous test is necessary because any outside payment misses those nine rows of the 4-tip. It leaves 980 profiles. The three-row test then leaves 1,564 ordered mixed pairs in each direction.</li>
+<li>Join the two mixed pairs on their identical <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> profile. For every resulting triple cover all remaining cells with the stated allowance. No triple works. The second program skips the ninth-row filter. It uses 3,340 mixed pairs per direction. In the zero-allowance case it also requires the third side to pass the three-row test. This is necessary because no footprint meeting the opposite seven-row tip reaches that band. It tests 1,424 and 2,938 whole-board triples respectively.</li>
+</ul>
+<h2 id="triangular-stacks-twenty-two-rows">Twenty-two rows</h2>
+<p>Every eleven-row tip costs at least four by <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.32412v3#page=79">Lemma 5.31</a>. The programs repeat the scan and find no profile of cost at most three. They also find no eight-row profile below three, and exactly eight nine-row profiles at three with none cheaper.</p>
+<p>If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>≤</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">D\le11</annotation></semantics></math>, some positive footprint <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> must meet <strong>two</strong> eleven-row tips, say <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A,B</annotation></semantics></math>, since three disjoint charges of four are too much. No positive footprint can meet all three. Also, no positive footprint can meet a nine-row tip and a different eleven-row tip. Both facts are direct tests on the catalogue.</p>
+<p>We may therefore add four disjoint charges. The first nine rows at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> cost at least three each, the first eleven at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> cost at least four, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> costs at least one. They already sum to eleven. In particular both nine-row profiles must be among the eight cheapest.</p>
+<p>Now require the first <strong>twelve</strong> rows at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>. A positive footprint meeting those required cells cannot reach the first <strong>eight</strong> rows of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>, another checked separation. Reserve three units there. After paying six for the two profiles and at least one for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>, at most one unit remains for the extension. This step allows a footprint reaching row eleven of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> to contribute to the extension.</p>
+<p>The catalogue gives 19 possible shared footprints, 16 costing one and three costing two. We even grant the latter the same extra allowance of one. For every compatible pair of profiles and shared footprint, test the required twelve-row regions. All <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>⋅</mo><mn>8</mn><mo>⋅</mo><mn>19</mn><mo>=</mo><mn>1</mn><mo>,</mo><mn>216</mn></mrow><annotation encoding="application/x-tex">8\cdot8\cdot19=1,216</annotation></semantics></math> tests fail. This excludes the smaller candidate.</p>
+<h2 id="triangular-stacks-replay-and-scope">Replay and scope</h2>
+<p>Run these commands in this directory with Python 3.10+, g++ supporting C++20 and Lean 4.37.1.</p>
+<div class="sourceCode" id="triangular-stacks-cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="triangular-stacks-cb1-1"><a href="#triangular-stacks-cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> <span class="at">-B</span> verify.py</span>
+<span id="triangular-stacks-cb1-2"><a href="#triangular-stacks-cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">lean</span> <span class="at">-DwarningAsError</span><span class="op">=</span>true Upper.lean</span>
+<span id="triangular-stacks-cb1-3"><a href="#triangular-stacks-cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> <span class="at">-B</span> crosscheck.py</span></code></pre></div>
+<ul>
+<li><a href="#triangular-stacks-verify.py">verify.py</a> checks all 664 moves, the original partitions via normalized hashes, and correspondence with the trees in <a href="#triangular-stacks-Upper.lean">Upper.lean</a>. It compiles and runs <a href="#triangular-stacks-exclude.cpp">exclude.cpp</a> in a temporary directory. Both exclusions use the full catalogue, 14,516 distinct footprints on the first board and 26,141 on the second.</li>
+<li>Lean checks two explicit covers. A leaf is one cell. A merge must be disjoint, adjacent and legal. Each board must be covered exactly once with the indicated number of trees. Two further lemmas check numerical deductions under explicit hypotheses. Catalogue completeness, the geometric reductions and the exclusions still rely on the written argument and computation.</li>
+<li><a href="#triangular-stacks-crosscheck.py">crosscheck.py</a> independently generates the catalogue. It tries all moves on connected sets of at most four cells to determine possible incoming branches. No incoming branch at the root can exceed four since it is at most half the resulting mass. Attaching these branches in all orders to each root generates every footprint. The program repeats the searches with integer masks and memoization. This slower check can take several minutes.</li>
+<li><a href="#triangular-stacks-moves.json">moves.json</a> groups directed moves by final stack. Cell <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> of row <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> has index <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>r</mi><mn>2</mn></msup><mo>+</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">r^2+j</annotation></semantics></math>, starting at zero. In the author's ancillary files <code>anc/triangular/partitions/T_17_42.json</code> and <code>T_22_67.json</code>, the triple <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[x,y,z]</annotation></semantics></math> corresponds to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo>+</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">r=x+y+z</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">j=2x+z</annotation></semantics></math>. For the hash, sort indices in each part, sort the parts lexicographically, encode as compact JSON without a final newline, then take SHA-256. The <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/abs/2612.32412v3">source deposit</a> supplies the partitions. The move orders were reconstructed here.</li>
+</ul>
+
+<h2 id="triangular-stacks-files">Proof and verification files</h2>
+<p>Files embedded from revision <code>8f33eef2f04b1058be54494a8ee567f0bb23d0c5</code>. Save them together. Use Lean 4.37.1 and Python 3.10+ as described above. Keep assertions enabled.</p>
+<details class="file" id="triangular-stacks-README.md"><summary>README.md</summary><button type="button" data-name="README.md">Save file ↓</button><pre><code># Two exact stack counts on triangular boards
+
+A board $T_n$ has $n^2$ small triangular cells. Each starts with one token. A move sends an entire stack across a shared edge to a stack at least as large. How few nonempty cells can remain?
+
+| Rows | Cells | Published bounds | Proposed minimum | Moves to reach it |
+|---:|---:|---:|---:|---:|
+| 17 | 289 | 41–42 | **42** | 247 |
+| 22 | 484 | 66–67 | **67** | 417 |
+
+These are two cases of [Hervé Hocquard&#x27;s question 5, p. 128](https://arxiv.org/pdf/2612.32412v3#page=128). See [Table 16](https://arxiv.org/pdf/2612.32412v3#page=87). The upper bounds and the partitions attaining them are his. This note proposes computer-assisted lower bounds. The other sizes, including 21, 23, 24 and 26–29, remain undecided here. No priority or peer review is claimed.
+
+## Why the same budget works twice
+
+An empty cell stays empty. Trace a final stack back to its original cells, called its *footprint*. The footprints partition the board. Conversely, any partition into individually attainable footprints works, since the moves in one part never need a cell of another.
+
+Each stack can receive at most three times at its final cell. Each incoming neighbor becomes empty and each move at most doubles the mass. Thus eight is the maximum size. To list every possible footprint rooted at $v$, start with single cells. For a larger footprint, try every possible last move from $w$ to $v$. Join two disjoint smaller footprints rooted at those adjacent cells, with the one at $w$ no larger than the one at $v$. This is exact by induction on size. Forget the root only after finishing the list.
+
+Call the number of upward cells in a footprint $u$. Every footprint has $u\le 4$ by [Lemma 5.8](https://arxiv.org/pdf/2612.32412v3#page=63), also checked during enumeration. Following the paper, charge the footprint a **loss** of $4-u$. For example a footprint of six cells with three upward cells costs one. For $k$ stacks the loss totals
+
+$$D=4k-\frac{n(n+1)}2.$$
+
+The first candidate on each board gives exactly **11**. Indeed $4\cdot41-153=11$ and $4\cdot66-253=11$. Excluding every partition of loss at most 11 proves both lower bounds. The difficulty is avoiding a double charge when one footprint reaches two regions.
+
+## The two finite tests
+
+Use coordinates $(a,b,c)$ of nonnegative integers summing to $n-1$ on upward cells and $n-2$ on downward cells. A downward cell is adjacent to the three upward cells obtained by increasing one coordinate by one. Permuting coordinates preserves the game. The first $h$ rows of tip $A$ mean $a\ge n-h$. The band of width $h$ along side $AB$ means $c&lt;h$. Other labels follow by symmetry.
+
+1. A *tip profile* records the union of **whole** footprints meeting the tip and their total loss. Scan the tip in row order. At the first uncovered cell, branch over every footprint containing it and disjoint from the used cells. Skip a branch only if it exceeds the budget. Merge identical pairs of union and loss. All later choices see exactly the same occupied cells and remaining loss. Since losses are nonnegative, every affordable profile survives.
+2. To test an extension, require a specified set of additional cells to be covered. Pick a required uncovered cell with few available options. Try all allowed footprints covering it, always marking the entire footprint occupied. Stop successfully when all required cells are covered. A footprint that covers none of the required cells can be omitted in this test. Thus failure rules out a completion even when the rest of the board is ignored.
+
+Both procedures terminate because each step covers another cell or advances the scan. The programs use exact integers. There is no solver tolerance, random sampling or time cutoff.
+
+## Seventeen rows
+
+Take the first seven rows at each tip. No footprint meets two of these tips or reaches the opposite three-row band from one. The catalogue checks these claims directly. There are 40 profiles of loss 3, 5,242 of loss 4 and none below 3 per tip.
+
+**Two tips costing three force a side payment.** Take tips $A,B$ of loss 3. For each of $40^2$ pairs require the two-row band along $AB$ to be covered using only loss-zero footprints on the cells left over. Every test fails. Hence some positive footprint outside the three profiles meets that band. The third profile cannot help there. The catalogue also checks that such an outside positive footprint misses the three-row bands on the other two sides and misses the first nine rows of the opposite tip.
+
+Order the three tip losses. If they are all 3, each side needs its own extra unit, giving at least 12. If two are 3 and the third is at least 5, their side payment again brings the total to at least 12. If at most one is 3 then the only affordable triple is $(3,4,4)$. This leaves two cases.
+
+| Tip losses | Outside allowance | Triples tested in C++ | Completions |
+|---|---|---:|---:|
+| 3, 3, 4 | One unit on the side joining the 3s | 880 | 0 |
+| 4, 4, 3 | Zero | 36,708 | 0 |
+
+Here is how to reproduce the reduction before testing the entire board.
+
+- Put the exceptional tip at $C$. Each side joining a 3 to a 4 must admit a zero-loss extension across its first three rows. In the first case the only possible outside payment is along $AB$ and it cannot reach either of those other bands.
+- C++ first discards a loss-4 profile if it cannot extend through the ninth row using zero-loss footprints and arbitrary footprints meeting either other seven-row tip. This generous test is necessary because any outside payment misses those nine rows of the 4-tip. It leaves 980 profiles. The three-row test then leaves 1,564 ordered mixed pairs in each direction.
+- Join the two mixed pairs on their identical $C$ profile. For every resulting triple cover all remaining cells with the stated allowance. No triple works. The second program skips the ninth-row filter. It uses 3,340 mixed pairs per direction. In the zero-allowance case it also requires the third side to pass the three-row test. This is necessary because no footprint meeting the opposite seven-row tip reaches that band. It tests 1,424 and 2,938 whole-board triples respectively.
+
+## Twenty-two rows
+
+Every eleven-row tip costs at least four by [Lemma 5.31](https://arxiv.org/pdf/2612.32412v3#page=79). The programs repeat the scan and find no profile of cost at most three. They also find no eight-row profile below three, and exactly eight nine-row profiles at three with none cheaper.
+
+If $D\le11$, some positive footprint $P$ must meet **two** eleven-row tips, say $A,B$, since three disjoint charges of four are too much. No positive footprint can meet all three. Also, no positive footprint can meet a nine-row tip and a different eleven-row tip. Both facts are direct tests on the catalogue.
+
+We may therefore add four disjoint charges. The first nine rows at $A$ and $B$ cost at least three each, the first eleven at $C$ cost at least four, and $P$ costs at least one. They already sum to eleven. In particular both nine-row profiles must be among the eight cheapest.
+
+Now require the first **twelve** rows at $A$ and $B$. A positive footprint meeting those required cells cannot reach the first **eight** rows of $C$, another checked separation. Reserve three units there. After paying six for the two profiles and at least one for $P$, at most one unit remains for the extension. This step allows a footprint reaching row eleven of $C$ to contribute to the extension.
+
+The catalogue gives 19 possible shared footprints, 16 costing one and three costing two. We even grant the latter the same extra allowance of one. For every compatible pair of profiles and shared footprint, test the required twelve-row regions. All $8\cdot8\cdot19=1,216$ tests fail. This excludes the smaller candidate.
+
+## Replay and scope
+
+Run these commands in this directory with Python 3.10+, g++ supporting C++20 and Lean 4.37.1.
+
+```sh
+python3 -I -B verify.py
+lean -DwarningAsError=true Upper.lean
+python3 -I -B crosscheck.py
+```
+
+- [verify.py](verify.py) checks all 664 moves, the original partitions via normalized hashes, and correspondence with the trees in [Upper.lean](Upper.lean). It compiles and runs [exclude.cpp](exclude.cpp) in a temporary directory. Both exclusions use the full catalogue, 14,516 distinct footprints on the first board and 26,141 on the second.
+- Lean checks two explicit covers. A leaf is one cell. A merge must be disjoint, adjacent and legal. Each board must be covered exactly once with the indicated number of trees. Two further lemmas check numerical deductions under explicit hypotheses. Catalogue completeness, the geometric reductions and the exclusions still rely on the written argument and computation.
+- [crosscheck.py](crosscheck.py) independently generates the catalogue. It tries all moves on connected sets of at most four cells to determine possible incoming branches. No incoming branch at the root can exceed four since it is at most half the resulting mass. Attaching these branches in all orders to each root generates every footprint. The program repeats the searches with integer masks and memoization. This slower check can take several minutes.
+- [moves.json](moves.json) groups directed moves by final stack. Cell $j$ of row $r$ has index $r^2+j$, starting at zero. In the author&#x27;s ancillary files `anc/triangular/partitions/T_17_42.json` and `T_22_67.json`, the triple $[x,y,z]$ corresponds to $r=x+y+z$ and $j=2x+z$. For the hash, sort indices in each part, sort the parts lexicographically, encode as compact JSON without a final newline, then take SHA-256. The [source deposit](https://arxiv.org/abs/2612.32412v3) supplies the partitions. The move orders were reconstructed here.
+</code></pre></details><details class="file" id="triangular-stacks-Upper.lean"><summary>Upper.lean</summary><button type="button" data-name="Upper.lean">Save file ↓</button><pre><code>import Std
+
+namespace Triangle
+
+-- A move empties the first tree into the second. Each leaf gives
+-- a zero-based row and a zero-based position in that row.
+inductive Plan where
+  | cell (r j : Nat)
+  | move (fromTree intoTree : Plan)
+open Plan
+
+structure Pile where
+  row : Nat
+  col : Nat
+  mass : Nat
+  cells : Nat
+
+def above (a b : Pile) : Bool :=
+  a.row + 1 == b.row &amp;&amp; a.col % 2 == 0 &amp;&amp; a.col + 1 == b.col
+
+def adjacent (a b : Pile) : Bool :=
+  (a.row == b.row &amp;&amp; (a.col + 1 == b.col || b.col + 1 == a.col)) ||
+    above a b || above b a
+
+def play (n : Nat) : Plan → Option Pile
+  | .cell r j =&gt;
+    if r &lt; n &amp;&amp; j ≤ 2*r then some ⟨r, j, 1, 1 &lt;&lt;&lt; (r*r+j)⟩ else none
+  | .move a b =&gt; do
+    let x ← play n a
+    let y ← play n b
+    if adjacent x y &amp;&amp; x.mass ≤ y.mass &amp;&amp; x.cells &amp;&amp;&amp; y.cells == 0 then
+      some { y with mass := x.mass + y.mass, cells := x.cells ||| y.cells }
+    else none
+
+def unionCells (n : Nat) : List Plan → Option Nat
+  | [] =&gt; some 0
+  | p :: ps =&gt; do
+    let x ← play n p
+    let rest ← unionCells n ps
+    if x.cells &amp;&amp;&amp; rest == 0 then some (x.cells ||| rest) else none
+
+def covers (n k : Nat) (ps : List Plan) : Bool :=
+  ps.length == k &amp;&amp; unionCells n ps == some ((1 &lt;&lt;&lt; (n*n)) - 1)
+
+-- Numerical reductions for the lower bounds. The geometric
+-- hypotheses and the enumeration of profiles are checked separately.
+theorem budget17 {a b c ab ac bc rest : Nat}
+    (ha : 3 ≤ a) (hab : a ≤ b) (hbc : b ≤ c)
+    (u : a = 3 → b = 3 → 1 ≤ ab)
+    (v : a = 3 → c = 3 → 1 ≤ ac)
+    (w : b = 3 → c = 3 → 1 ≤ bc)
+    (total : a + b + c + ab + ac + bc + rest ≤ 11) :
+    (a = 3 ∧ b = 3 ∧ c = 4 ∧ ab = 1 ∧ ac + bc + rest = 0) ∨
+    (a = 3 ∧ b = 4 ∧ c = 4 ∧ ab + ac + bc + rest = 0) := by omega
+
+theorem budget22 {a b c shared : Nat}
+    (ha : 3 ≤ a) (hb : 3 ≤ b) (hc : 4 ≤ c) (h : 1 ≤ shared)
+    (total : a + b + c + shared ≤ 11) :
+    a = 3 ∧ b = 3 ∧ c = 4 ∧ shared = 1 := by omega
+
+set_option maxHeartbeats 8000000
+set_option maxRecDepth 8192
+
+-- Derived from Hocquard&#x27;s two partitions, arXiv:2612.32412v3.
+
+def witness17 : List Plan := [
+  move (move (move (cell 7 5) (cell 6 4)) (move (cell 5 4) (cell 6 5))) (move (move (cell 5 6) (cell 6 7)) (move (cell 7 7) (cell 6 6))),
+  move (move (move (cell 13 4) (cell 13 5)) (move (cell 13 7) (cell 13 6))) (move (move (cell 14 9) (cell 14 8)) (move (cell 14 6) (cell 14 7))),
+  move (move (move (cell 12 19) (cell 12 20)) (move (cell 13 22) (cell 13 21))) (move (move (cell 14 22) (cell 14 21)) (move (cell 13 19) (cell 13 20))),
+  move (move (move (cell 16 23) (cell 15 22)) (move (cell 14 20) (cell 15 21))) (move (move (cell 16 22) (cell 16 21)) (move (cell 15 19) (cell 15 20))),
+  move (move (move (cell 5 9) (cell 5 8)) (move (cell 6 8) (cell 6 9))) (move (move (cell 5 10) (cell 6 11)) (move (cell 7 11) (cell 6 10))),
+  move (move (move (cell 11 0) (cell 11 1)) (move (cell 11 3) (cell 11 2))) (move (move (cell 12 1) (cell 12 2)) (move (cell 12 4) (cell 12 3))),
+  move (cell 5 2) (move (cell 5 0) (move (cell 4 0) (cell 5 1))),
+  move (cell 16 10) (move (cell 16 8) (move (cell 15 8) (cell 16 9))),
+  move (cell 12 24) (move (cell 12 22) (move (cell 11 22) (cell 12 23))),
+  move (move (move (cell 14 5) (cell 14 4)) (move (cell 15 4) (cell 15 5))) (move (move (cell 16 6) (cell 16 7)) (move (cell 15 7) (cell 15 6))),
+  move (move (move (cell 13 26) (cell 13 25)) (move (cell 13 23) (cell 13 24))) (move (move (cell 14 23) (cell 14 24)) (move (cell 14 26) (cell 14 25))),
+  move (move (move (cell 5 5) (cell 4 4)) (move (cell 3 2) (cell 4 3))) (move (move (cell 3 0) (cell 4 1)) (move (cell 5 3) (cell 4 2))),
+  move (move (move (cell 3 5) (cell 3 6)) (move (cell 4 8) (cell 4 7))) (move (move (cell 3 4) (cell 4 5)) (move (cell 5 7) (cell 4 6))),
+  move (move (move (cell 14 1) (cell 13 0)) (move (cell 12 0) (cell 13 1))) (move (move (cell 14 2) (cell 14 3)) (move (cell 13 3) (cell 13 2))),
+  move (move (move (cell 15 26) (cell 15 25)) (move (cell 15 23) (cell 15 24))) (move (move (cell 16 27) (cell 16 26)) (move (cell 16 24) (cell 16 25))),
+  move (move (move (cell 14 27) (cell 14 28)) (move (cell 15 30) (cell 15 29))) (move (move (cell 16 28) (cell 16 29)) (move (cell 15 27) (cell 15 28))),
+  move (move (move (cell 3 1) (cell 2 0)) (move (cell 1 0) (cell 2 1))) (move (move (cell 2 4) (cell 2 3)) (move (cell 3 3) (cell 2 2))),
+  move (move (move (cell 14 0) (cell 15 1)) (move (cell 15 3) (cell 15 2))) (move (move (cell 16 5) (cell 16 4)) (move (cell 16 2) (cell 16 3))),
+  move (cell 16 32) (move (cell 16 30) (cell 16 31)),
+  move (cell 1 2) (move (cell 0 0) (cell 1 1)),
+  move (cell 16 0) (move (cell 15 0) (cell 16 1)),
+  move (move (cell 10 3) (cell 10 2)) (move (cell 10 0) (move (cell 9 0) (cell 10 1))),
+  move (move (cell 8 15) (cell 7 14)) (move (move (cell 8 13) (cell 7 12)) (move (cell 6 12) (cell 7 13))),
+  move (cell 16 20) (move (move (cell 15 17) (cell 15 18)) (move (cell 16 18) (cell 16 19))),
+  move (move (move (cell 6 0) (cell 6 1)) (move (cell 6 3) (cell 6 2))) (move (move (cell 8 3) (cell 7 2)) (move (cell 7 4) (cell 7 3))),
+  move (move (cell 9 1) (cell 8 0)) (move (move (cell 7 1) (cell 7 0)) (move (cell 8 2) (cell 8 1))),
+  move (move (cell 9 6) (move (cell 8 4) (cell 9 5))) (move (move (cell 9 2) (cell 9 3)) (move (cell 10 5) (cell 9 4))),
+  move (move (cell 8 8) (move (cell 7 6) (cell 8 7))) (move (move (cell 9 8) (cell 9 7)) (move (cell 8 5) (cell 8 6))),
+  move (move (move (cell 7 9) (cell 7 10)) (move (cell 8 12) (cell 8 11))) (move (move (cell 7 8) (cell 8 9)) (move (cell 9 11) (cell 8 10))),
+  move (move (move (cell 9 9) (cell 9 10)) (move (cell 10 10) (cell 10 11))) (move (move (cell 9 12) (cell 10 13)) (move (cell 11 13) (cell 10 12))),
+  move (move (cell 15 12) (move (cell 14 10) (cell 15 11))) (move (move (cell 16 12) (cell 16 11)) (move (cell 15 9) (cell 15 10))),
+  move (move (cell 16 17) (cell 16 16)) (move (move (cell 16 13) (cell 16 14)) (move (cell 15 14) (cell 16 15))),
+  move (move (move (cell 15 13) (cell 14 12)) (move (cell 13 12) (cell 14 13))) (move (move (cell 15 16) (cell 15 15)) (move (cell 14 15) (cell 14 14))),
+  move (move (cell 13 8) (move (cell 12 8) (cell 13 9))) (move (move (cell 12 10) (cell 13 11)) (move (cell 14 11) (cell 13 10))),
+  move (move (move (cell 12 5) (cell 11 4)) (move (cell 10 4) (cell 11 5))) (move (move (cell 12 6) (cell 12 7)) (move (cell 11 7) (cell 11 6))),
+  move (move (move (cell 10 6) (cell 10 7)) (move (cell 10 9) (cell 10 8))) (move (move (cell 12 9) (cell 11 8)) (move (cell 11 10) (cell 11 9))),
+  move (move (move (cell 11 11) (cell 11 12)) (move (cell 12 14) (cell 12 13))) (move (move (cell 13 14) (cell 13 13)) (move (cell 12 11) (cell 12 12))),
+  move (move (move (cell 13 18) (cell 13 17)) (move (cell 13 15) (cell 13 16))) (move (move (cell 14 19) (cell 14 18)) (move (cell 14 16) (cell 14 17))),
+  move (move (move (cell 11 14) (cell 11 15)) (move (cell 11 17) (cell 11 16))) (move (move (cell 12 15) (cell 12 16)) (move (cell 12 18) (cell 12 17))),
+  move (move (move (cell 8 14) (cell 9 15)) (move (cell 9 13) (cell 9 14))) (move (move (cell 10 17) (cell 10 16)) (move (cell 10 14) (cell 10 15))),
+  move (move (cell 10 19) (cell 9 18)) (move (cell 9 16) (move (cell 8 16) (cell 9 17))),
+  move (move (cell 11 18) (move (cell 10 18) (cell 11 19))) (move (move (cell 10 20) (cell 11 21)) (move (cell 12 21) (cell 11 20)))]
+
+theorem checked17 : covers 17 42 witness17 = true := by decide +kernel
+
+def witness22 : List Plan := [
+  move (move (move (cell 17 14) (cell 18 15)) (move (cell 18 13) (cell 18 14))) (move (move (cell 19 17) (cell 19 16)) (move (cell 19 14) (cell 19 15))),
+  move (move (move (cell 13 21) (cell 13 22)) (move (cell 14 24) (cell 14 23))) (move (move (cell 14 20) (cell 14 21)) (move (cell 15 23) (cell 14 22))),
+  move (move (move (cell 11 5) (cell 10 4)) (move (cell 9 4) (cell 10 5))) (move (move (cell 11 8) (cell 11 7)) (move (cell 10 7) (cell 10 6))),
+  move (move (move (cell 15 22) (cell 16 23)) (move (cell 16 21) (cell 16 22))) (move (move (cell 17 25) (cell 17 24)) (move (cell 17 22) (cell 17 23))),
+  move (move (move (cell 9 9) (cell 9 10)) (move (cell 10 12) (cell 10 11))) (move (move (cell 10 8) (cell 10 9)) (move (cell 11 11) (cell 10 10))),
+  move (move (move (cell 17 9) (cell 16 8)) (move (cell 15 8) (cell 16 9))) (move (move (cell 17 12) (cell 17 11)) (move (cell 16 11) (cell 16 10))),
+  move (move (move (cell 12 23) (cell 12 24)) (move (cell 13 26) (cell 13 25))) (move (move (cell 12 22) (cell 13 23)) (move (cell 14 25) (cell 13 24))),
+  move (move (move (cell 10 1) (cell 9 0)) (move (cell 8 0) (cell 9 1))) (move (move (cell 10 2) (cell 10 3)) (move (cell 9 3) (cell 9 2))),
+  move (move (move (cell 20 18) (cell 20 17)) (move (cell 20 15) (cell 20 16))) (move (move (cell 21 19) (cell 21 18)) (move (cell 21 16) (cell 21 17))),
+  move (move (move (cell 15 25) (cell 15 24)) (move (cell 16 24) (cell 16 25))) (move (move (cell 17 26) (cell 17 27)) (move (cell 16 27) (cell 16 26))),
+  move (move (move (cell 8 8) (cell 8 7)) (move (cell 8 5) (cell 8 6))) (move (move (cell 9 5) (cell 9 6)) (move (cell 9 8) (cell 9 7))),
+  move (move (move (cell 19 13) (cell 18 12)) (move (cell 17 10) (cell 18 11))) (move (move (cell 17 8) (cell 18 9)) (move (cell 19 11) (cell 18 10))),
+  move (move (move (cell 14 5) (cell 14 4)) (move (cell 15 4) (cell 15 5))) (move (move (cell 16 6) (cell 16 7)) (move (cell 15 7) (cell 15 6))),
+  move (move (move (cell 18 26) (cell 18 25)) (move (cell 18 23) (cell 18 24))) (move (move (cell 19 23) (cell 19 24)) (move (cell 19 26) (cell 19 25))),
+  move (move (move (cell 10 15) (cell 9 14)) (move (cell 8 12) (cell 9 13))) (move (move (cell 8 10) (cell 9 11)) (move (cell 10 13) (cell 9 12))),
+  move (move (move (cell 10 19) (cell 9 18)) (move (cell 8 16) (cell 9 17))) (move (move (cell 10 16) (cell 10 17)) (move (cell 9 15) (cell 9 16))),
+  move (move (move (cell 12 1) (cell 12 0)) (move (cell 13 0) (cell 13 1))) (move (move (cell 13 4) (cell 13 3)) (move (cell 14 3) (cell 13 2))),
+  move (move (move (cell 19 22) (cell 20 23)) (move (cell 20 25) (cell 20 24))) (move (move (cell 21 23) (cell 21 24)) (move (cell 21 26) (cell 21 25))),
+  move (move (move (cell 21 15) (cell 20 14)) (move (cell 19 12) (cell 20 13))) (move (move (cell 21 14) (cell 21 13)) (move (cell 20 11) (cell 20 12))),
+  move (move (move (cell 14 27) (cell 14 26)) (move (cell 15 26) (cell 15 27))) (move (move (cell 14 28) (cell 15 29)) (move (cell 16 29) (cell 15 28))),
+  move (move (move (cell 7 0) (cell 7 1)) (move (cell 7 3) (cell 7 2))) (move (move (cell 8 1) (cell 8 2)) (move (cell 8 4) (cell 8 3))),
+  move (move (move (cell 16 5) (cell 16 4)) (move (cell 17 4) (cell 17 5))) (move (move (cell 18 6) (cell 18 7)) (move (cell 17 7) (cell 17 6))),
+  move (move (move (cell 18 30) (cell 18 29)) (move (cell 18 27) (cell 18 28))) (move (move (cell 19 27) (cell 19 28)) (move (cell 19 30) (cell 19 29))),
+  move (move (move (cell 8 11) (cell 7 10)) (move (cell 6 8) (cell 7 9))) (move (move (cell 6 6) (cell 7 7)) (move (cell 8 9) (cell 7 8))),
+  move (move (move (cell 8 15) (cell 7 14)) (move (cell 6 12) (cell 7 13))) (move (move (cell 8 14) (cell 8 13)) (move (cell 7 11) (cell 7 12))),
+  move (move (move (cell 14 1) (cell 14 0)) (move (cell 15 0) (cell 15 1))) (move (move (cell 14 2) (cell 15 3)) (move (cell 16 3) (cell 15 2))),
+  move (move (move (cell 20 26) (cell 20 27)) (move (cell 20 29) (cell 20 28))) (move (move (cell 21 27) (cell 21 28)) (move (cell 21 30) (cell 21 29))),
+  move (move (cell 17 33) (cell 16 32)) (move (cell 16 30) (move (cell 15 30) (cell 16 31))),
+  move (cell 6 2) (move (move (cell 5 1) (cell 5 0)) (move (cell 6 0) (cell 6 1))),
+  move (cell 21 12) (move (move (cell 21 9) (cell 21 10)) (move (cell 20 10) (cell 21 11))),
+  move (move (cell 19 10) (move (cell 18 8) (cell 19 9))) (move (move (cell 20 8) (cell 20 9)) (move (cell 19 7) (cell 19 8))),
+  move (move (cell 17 28) (move (cell 16 28) (cell 17 29))) (move (move (cell 17 32) (cell 17 31)) (move (cell 18 31) (cell 17 30))),
+  move (move (cell 7 6) (move (cell 7 4) (cell 7 5))) (move (move (cell 5 2) (cell 6 3)) (move (cell 6 5) (cell 6 4))),
+  move (move (move (cell 4 6) (cell 4 5)) (move (cell 4 3) (cell 4 4))) (move (move (cell 6 7) (cell 5 6)) (move (cell 5 4) (cell 5 5))),
+  move (move (move (cell 18 5) (cell 18 4)) (move (cell 19 6) (cell 19 5))) (move (move (cell 18 2) (cell 19 3)) (move (cell 20 5) (cell 19 4))),
+  move (move (move (cell 19 31) (cell 19 32)) (move (cell 18 32) (cell 19 33))) (move (move (cell 20 34) (cell 20 35)) (move (cell 19 35) (cell 19 34))),
+  move (move (move (cell 6 11) (cell 5 10)) (move (cell 4 8) (cell 5 9))) (move (move (cell 6 10) (cell 6 9)) (move (cell 5 7) (cell 5 8))),
+  move (move (move (cell 16 1) (cell 16 0)) (move (cell 17 0) (cell 17 1))) (move (move (cell 16 2) (cell 17 3)) (move (cell 18 3) (cell 17 2))),
+  move (move (move (cell 20 30) (cell 20 31)) (move (cell 20 33) (cell 20 32))) (move (move (cell 21 31) (cell 21 32)) (move (cell 21 34) (cell 21 33))),
+  move (move (cell 5 3) (cell 4 2)) (move (cell 4 0) (move (cell 3 0) (cell 4 1))),
+  move (cell 21 8) (move (move (cell 20 7) (cell 20 6)) (move (cell 21 6) (cell 21 7))),
+  move (cell 18 36) (move (move (cell 18 33) (cell 18 34)) (move (cell 17 34) (cell 18 35))),
+  move (move (move (cell 21 5) (cell 20 4)) (move (cell 19 2) (cell 20 3))) (move (move (cell 21 4) (cell 21 3)) (move (cell 20 1) (cell 20 2))),
+  move (move (move (cell 19 37) (cell 19 36)) (move (cell 20 36) (cell 20 37))) (move (move (cell 19 38) (cell 20 39)) (move (cell 21 39) (cell 20 38))),
+  move (move (move (cell 2 0) (cell 2 1)) (move (cell 2 3) (cell 2 2))) (move (move (cell 3 1) (cell 3 2)) (move (cell 3 4) (cell 3 3))),
+  move (move (cell 21 38) (cell 21 37)) (move (cell 21 35) (cell 21 36)),
+  move (move (cell 2 4) (cell 3 5)) (move (cell 4 7) (cell 3 6)),
+  move (move (cell 18 1) (cell 18 0)) (move (cell 19 0) (cell 19 1)),
+  move (cell 1 2) (move (cell 1 0) (move (cell 0 0) (cell 1 1))),
+  move (cell 21 2) (move (cell 21 0) (move (cell 20 0) (cell 21 1))),
+  move (cell 21 42) (move (cell 21 40) (move (cell 20 40) (cell 21 41))),
+  move (move (cell 11 0) (move (cell 10 0) (cell 11 1))) (move (move (cell 12 2) (cell 12 3)) (move (cell 11 3) (cell 11 2))),
+  move (move (cell 11 22) (move (cell 10 20) (cell 11 21))) (move (move (cell 10 18) (cell 11 19)) (move (cell 12 21) (cell 11 20))),
+  move (move (cell 21 22) (move (cell 21 20) (cell 21 21))) (move (move (cell 20 22) (cell 20 21)) (move (cell 20 19) (cell 20 20))),
+  move (move (move (cell 11 9) (cell 11 10)) (move (cell 12 10) (cell 12 11))) (move (move (cell 12 14) (cell 12 13)) (move (cell 13 13) (cell 12 12))),
+  move (move (move (cell 11 17) (cell 11 16)) (move (cell 10 14) (cell 11 15))) (move (move (cell 11 12) (cell 11 13)) (move (cell 12 15) (cell 11 14))),
+  move (move (cell 12 20) (move (cell 11 18) (cell 12 19))) (move (move (cell 13 20) (cell 13 19)) (move (cell 12 17) (cell 12 18))),
+  move (move (move (cell 14 10) (cell 15 11)) (move (cell 15 13) (cell 15 12))) (move (move (cell 17 13) (cell 16 12)) (move (cell 16 14) (cell 16 13))),
+  move (move (cell 14 6) (move (cell 13 6) (cell 14 7))) (move (move (cell 15 10) (cell 15 9)) (move (cell 14 9) (cell 14 8))),
+  move (move (move (cell 13 5) (cell 12 4)) (move (cell 11 4) (cell 12 5))) (move (move (cell 11 6) (cell 12 7)) (move (cell 13 7) (cell 12 6))),
+  move (move (move (cell 12 9) (cell 12 8)) (move (cell 13 8) (cell 13 9))) (move (move (cell 13 12) (cell 13 11)) (move (cell 14 11) (cell 13 10))),
+  move (move (move (cell 15 21) (cell 15 20)) (move (cell 14 18) (cell 15 19))) (move (move (cell 14 16) (cell 15 17)) (move (cell 16 19) (cell 15 18))),
+  move (move (move (cell 14 19) (cell 13 18)) (move (cell 12 16) (cell 13 17))) (move (move (cell 13 14) (cell 13 15)) (move (cell 14 17) (cell 13 16))),
+  move (move (cell 15 16) (move (cell 15 14) (cell 15 15))) (move (move (cell 14 12) (cell 14 13)) (move (cell 14 15) (cell 14 14))),
+  move (move (cell 18 22) (move (cell 18 20) (cell 18 21))) (move (move (cell 16 20) (cell 17 21)) (move (cell 17 19) (cell 17 20))),
+  move (move (move (cell 18 16) (cell 18 17)) (move (cell 18 19) (cell 18 18))) (move (move (cell 19 21) (cell 19 20)) (move (cell 19 18) (cell 19 19))),
+  move (move (move (cell 16 18) (cell 16 17)) (move (cell 16 15) (cell 16 16))) (move (move (cell 17 15) (cell 17 16)) (move (cell 17 18) (cell 17 17)))]
+
+theorem checked22 : covers 22 67 witness22 = true := by decide +kernel
+
+#print axioms budget17
+#print axioms budget22
+#print axioms checked17
+#print axioms checked22
+
+end Triangle
+</code></pre></details><details class="file" id="triangular-stacks-crosscheck.py"><summary>crosscheck.py</summary><button type="button" data-name="crosscheck.py">Save file ↓</button><pre><code>&quot;&quot;&quot;Independent exact replay. Standard Python, unbounded integer masks.&quot;&quot;&quot;
+
+from functools import lru_cache
+from itertools import product
+from math import isqrt
+
+
+def bits(m):
+    while m:
+        low = m &amp; -m
+        yield low.bit_length() - 1
+        m -= low
+
+
+def catalogue(n):
+    # Vertex (r,j) is up iff j is even. Number the rows 0,1,... .
+    nbr = [[] for _ in range(n * n)]
+    up = 0
+    for v in range(n * n):
+        r = isqrt(v)
+        j = v - r * r
+        if j % 2 == 0:
+            up |= 1 &lt;&lt; v
+            for w in (
+                ([v - 1] if j else [])
+                + ([v + 1] if j &lt; 2 * r else [])
+                + ([v + 2 * r + 2] if r + 1 &lt; n else [])
+            ):
+                nbr[v].append(w)
+                nbr[w].append(v)
+
+    # Grow from a root by attaching up to three subtrees, each of
+    # size at most 4. A child may not contain its parent.
+    def trees(v):
+        frontier = {1 &lt;&lt; v}
+        out = set(frontier)
+        for _ in range(len(nbr[v])):
+            following = set()
+            for a in frontier:
+                for w in nbr[v]:
+                    if a &gt;&gt; w &amp; 1:
+                        continue
+                    # A branch below the root has at most two children.
+                    for b in small[w]:
+                        if a &amp; b == 0 and b.bit_count() &lt;= a.bit_count():
+                            following.add(a | b)
+            frontier = following
+            out.update(frontier)
+        return out
+
+    # A subtree of size &lt;=4 needs child subtrees of sizes &lt;=2.
+    # Generate all of them by trying all legal moves on connected sets.
+    def rootable(p):
+        cells = list(bits(p))
+
+        @lru_cache(None)
+        def endpoints(weights):
+            if weights.count(0) == len(weights) - 1:
+                return {cells[next(i for i, x in enumerate(weights) if x)]}
+            out = set()
+            for i, x in enumerate(weights):
+                if not x:
+                    continue
+                for j, y in enumerate(weights):
+                    if y &gt;= x and cells[j] in nbr[cells[i]]:
+                        a = list(weights)
+                        a[i] = 0
+                        a[j] += x
+                        out.update(endpoints(tuple(a)))
+            return out
+
+        return endpoints((1,) * len(cells))
+
+    small = [set() for _ in nbr]
+    current = {1 &lt;&lt; v for v in range(n * n)}
+    for size in range(1, 5):
+        for p in current:
+            for v in rootable(p):
+                small[v].add(p)
+        if size &lt; 4:
+            current = {
+                p | 1 &lt;&lt; w
+                for p in current
+                for v in bits(p)
+                for w in nbr[v]
+                if not (p &gt;&gt; w &amp; 1)
+            }
+
+    tiles = set().union(*(trees(v) for v in range(n * n)))
+    cost = {p: 4 - (p &amp; up).bit_count() for p in tiles}
+    assert min(cost.values()) == 0
+    return cost
+
+
+def profiles(cost, h, limit):
+    # Cover the first h rows, processing each uncovered cell exactly once.
+    options = [[] for _ in range(h * h)]
+    for p, d in cost.items():
+        i = (p &amp; -p).bit_length() - 1
+        if i &lt; h * h:
+            options[i].append((p, d))
+    states = {(0, 0)}
+    for v, choices in enumerate(options):
+        new = set()
+        for p, d in states:
+            if p &gt;&gt; v &amp; 1:
+                new.add((p, d))
+            else:
+                for b, w in choices:
+                    if d + w &lt;= limit and not p &amp; b:
+                        new.add((p | b, d + w))
+        states = new
+    return states
+
+
+def tester(cost, fixed, required, exceptions=()):
+    &quot;&quot;&quot;All cells in fixed are blocked. Allow at most one exception.&quot;&quot;&quot;
+    extra = set(exceptions)
+    allowed = [
+        (p, int(p in extra))
+        for p, d in cost.items()
+        if not p &amp; fixed and p &amp; required and (not d or p in extra)
+    ]
+    scope = required
+    choices = {}
+    for p, d in allowed:
+        scope |= p
+        for v in bits(p &amp; required):
+            choices.setdefault(v, []).append((p, d))
+    order = sorted(bits(required &amp; ~fixed), key=lambda v: len(choices.get(v, ())))
+    choices = [(1 &lt;&lt; v, choices.get(v, ())) for v in order]
+
+    @lru_cache(350000)
+    def ok(free, slack):
+        if not free &amp; required:
+            return True
+        best = 100000
+        for bit, opts in choices:
+            if bit &amp; free:
+                take = []
+                for p, d in opts:
+                    if d &lt;= slack and free &amp; p == p:
+                        take.append((p, d))
+                        if len(take) == best:
+                            break
+                if not take:
+                    return False
+                if len(take) &lt; best:
+                    best = len(take)
+                    branch = take
+                    if best == 1:
+                        break
+        return any(ok(free ^ p, slack - d) for p, d in branch)
+
+    return lambda used: ok(scope &amp; ~(used | fixed), int(bool(extra)))
+
+
+def solve(n):
+    cost = catalogue(n)
+    xyz = []
+    for i in range(n):
+        for j in range(2 * i + 1):
+            xyz.append((n - 1 - i, j // 2, i - (j + 1) // 2))
+    number = {x: v for v, x in enumerate(xyz)}
+
+    def rot(mask):
+        return sum(
+            1 &lt;&lt; number[(z, x, y)] for x, y, z in map(xyz.__getitem__, bits(mask))
+        )
+
+    def tip(h):
+        return (1 &lt;&lt; (h * h)) - 1
+
+    def band(h):
+        return sum(1 &lt;&lt; v for v, (x, y, z) in enumerate(xyz) if z &lt; h)
+
+    assert all(rot(p) in cost and cost[rot(p)] == d for p, d in cost.items())
+    print(n, len(cost), &quot;tiles&quot;, flush=True)
+    if n == 22:
+        assert not profiles(cost, 8, 2) and not profiles(cost, 11, 3)
+        states = profiles(cost, 9, 3)
+        assert len(states) == 8 and all(d == 3 for p, d in states)
+        a = [p for p, d in states]
+        b = list(map(rot, a))
+        positive = {p for p, d in cost.items() if d}
+        shared = {p for p in positive if p &amp; tip(11) and p &amp; rot(tip(11))}
+        assert [sum(cost[p] == i for p in shared) for i in range(5)] == [0, 16, 3, 0, 0]
+        assert all(not p &amp; rot(rot(tip(11))) for p in shared)
+        assert all(not p &amp; rot(tip(11)) for p in positive if p &amp; tip(9))
+        req = tip(12) | rot(tip(12))
+        assert all(not p &amp; rot(rot(tip(8))) for p in positive if p &amp; req)
+        test = tester(
+            cost, tip(9) | rot(tip(9)), req, [p for p, d in cost.items() if d == 1]
+        )
+        count = 0
+        for x, y, p in product(a, b, shared):
+            if x &amp; y or (x | y) &amp; p:
+                continue
+            assert not test(x | y | p)
+            count += 1
+        print(&quot;22:&quot;, len(shared), &quot;shared,&quot;, count, &quot;failed triples&quot;, flush=True)
+        assert count == 1216
+        return
+
+    assert n == 17
+    states = profiles(cost, 7, 4)
+    a = [p for p, d in states if d == 3]
+    b = [p for p, d in states if d == 4]
+    assert len(a) == 40 and len(b) == 5242 and len(states) == 5282
+    fixed = tip(7) | rot(tip(7))
+    outside = fixed | rot(rot(tip(7)))
+    assert all(not p &amp; rot(tip(7)) for p in cost if p &amp; tip(7))
+    assert all(not p &amp; band(3) for p in cost if p &amp; rot(rot(tip(7))))
+    extra = {p for p, d in cost.items() if d and p &amp; band(2) and not p &amp; outside}
+    assert all(
+        not p &amp; (rot(band(3)) | rot(rot(band(3))) | rot(rot(tip(9)))) for p in extra
+    )
+    pair = tester(cost, fixed, band(2))
+    assert not any(pair(x | rot(y)) for x, y in product(a, a))
+    pair = tester(cost, fixed, band(3))
+    # Store both directions of every mixed pair. Each mask in the
+    # dictionaries is in the canonical orientation (tip A).
+    right = {p: [] for p in a + b}
+    left = {p: [] for p in a + b}
+    for xs, ys in [(a, b), (b, a)]:
+        for y in ys:
+            ry = rot(y)
+            for x in xs:
+                if pair(x | ry):
+                    right[x].append(y)
+                    left[y].append(x)
+        assert sum(len(right[x]) for x in xs) == 3340
+    print(&quot;17: mixed pairs per orientation&quot;, 3340, flush=True)
+    full = tip(17)
+    for single, slack in [(b, 1), (a, 0)]:
+        test = tester(
+            cost, outside, full, [p for p in extra if cost[p] == 1] if slack else ()
+        )
+        count = 0
+        for z in single:
+            # Check CA and BC in cyclic order, with z located at C.
+            at_c = rot(rot(z))
+            for x, y in product(right[z], left[z]):
+                # With zero slack the third side AB must also admit a
+                # zero extension. The C profile misses that entire band.
+                if not slack and not pair(x | rot(y)):
+                    continue
+                assert not test(at_c | x | rot(y))
+                count += 1
+        assert count == (1424 if slack else 2938)
+        print(&quot;17: extra budget&quot;, slack, &quot;rejected&quot;, count, flush=True)
+
+
+if __name__ == &quot;__main__&quot;:
+    if not __debug__:
+        raise SystemExit(&quot;Run with assertions enabled&quot;)
+    solve(22)
+    solve(17)
+</code></pre></details><details class="file" id="triangular-stacks-exclude.cpp"><summary>exclude.cpp</summary><button type="button" data-name="exclude.cpp">Save file ↓</button><pre><code>// Exact exclusions for T17 and T22. C++20. Keep assertions enabled.
+#ifdef NDEBUG
+#error Assertions are part of this check
+#endif
+#include &lt;algorithm&gt;
+#include &lt;array&gt;
+#include &lt;bitset&gt;
+#include &lt;cassert&gt;
+#include &lt;iostream&gt;
+#include &lt;map&gt;
+#include &lt;set&gt;
+#include &lt;string&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+using Mask = bitset&lt;484&gt;;
+using Cell = array&lt;int,3&gt;;
+using Shape = vector&lt;int&gt;;
+struct Tile { Mask cells; int loss; };
+struct Board {
+    int n, N;
+    vector&lt;Cell&gt; pos;
+    map&lt;Cell,int&gt; index;
+    vector&lt;Tile&gt; tiles;
+    Mask up, full;
+
+    Mask tip(int a, int rows) const {
+        Mask m;
+        for (int i=0; i&lt;N; ++i) if (pos[i][a]&gt;=n-rows) m.set(i);
+        return m;
+    }
+    Mask band(int a, int rows) const { // side opposite a
+        Mask m;
+        for (int i=0; i&lt;N; ++i) if (pos[i][a]&lt;rows) m.set(i);
+        return m;
+    }
+    Mask turn(Mask m) const {
+        Mask out;
+        for (int i=0; i&lt;N; ++i) if (m[i]) {
+            auto [x,y,z]=pos[i];
+            out.set(index.at({z,x,y}));
+        }
+        return out;
+    }
+    explicit Board(int side): n(side), N(n*n) {
+        for (int r=0; r&lt;n; ++r) for (int j=0; j&lt;=2*r; ++j) {
+            Cell c={n-1-r,j/2,r-(j+1)/2};
+            int v=int(pos.size());
+            index[c]=v;
+            pos.push_back(c);
+            full.set(v);
+            if (j%2==0) up.set(v);
+        }
+        assert(int(index.size())==N);
+        vector&lt;Shape&gt; edges(N);
+        for (int i=0; i&lt;N; ++i) if (!up[i]) {
+            for (int a=0; a&lt;3; ++a) {
+                auto c=pos[i];
+                ++c[a];
+                int j=index.at(c);
+                edges[i].push_back(j);
+                edges[j].push_back(i);
+            }
+        }
+        // Split at the last move from j to i. Each set is rooted at i.
+        vector&lt;vector&lt;set&lt;Shape&gt;&gt;&gt; rooted(9, vector&lt;set&lt;Shape&gt;&gt;(N));
+        for (int i=0; i&lt;N; ++i) rooted[1][i].insert(Shape{i});
+        for (int s=2; s&lt;=8; ++s) for (int i=0; i&lt;N; ++i)
+            for (int j:edges[i]) for (int t=1; t&lt;=s/2; ++t)
+                for (auto &amp;x:rooted[s-t][i]) for (auto &amp;y:rooted[t][j]) {
+                    Shape z(s);
+                    auto end=set_union(x.begin(),x.end(),y.begin(),y.end(),z.begin());
+                    if (end==z.end()) rooted[s][i].insert(z);
+                }
+        for (int s=8; s&gt;=1; --s) {
+            set&lt;Shape&gt; seen;
+            for (auto &amp;group:rooted[s]) for (auto &amp;p:group)
+                if (seen.insert(p).second) {
+                    Mask m;
+                    for (int i:p) m.set(i);
+                    int d=4-int((m&amp;up).count());
+                    assert(d&gt;=0);
+                    tiles.push_back({m,d});
+                }
+        }
+        cout&lt;&lt;&quot;T&quot;&lt;&lt;n&lt;&lt;&quot; distinct footprints &quot;&lt;&lt;tiles.size()&lt;&lt;endl;
+    }
+
+    // Record the whole union of footprints touching the tip. Equality
+    // of a union AND loss makes two partial partitions interchangeable.
+    vector&lt;vector&lt;Mask&gt;&gt; profiles(int rows,int limit) const {
+        int area=rows*rows;
+        vector&lt;vector&lt;Tile&gt;&gt; start(area);
+        for (auto &amp;t:tiles) for (int i=0; i&lt;area; ++i) if (t.cells[i]) {
+            start[i].push_back(t);
+            break;
+        }
+        // Exact keys even when the masks extend beyond one machine word.
+        using State=pair&lt;string,int&gt;;
+        set&lt;State&gt; states={{Mask().to_string(),0}};
+        for (int i=0; i&lt;area; ++i) {
+            set&lt;State&gt; next;
+            for (auto &amp;[key,d]:states) {
+                Mask m(key);
+                if (m[i]) next.emplace(key,d);
+                else for (auto &amp;[p,w]:start[i])
+                    if (d+w&lt;=limit &amp;&amp; (p&amp;m).none()) next.emplace((p|m).to_string(),d+w);
+            }
+            states.swap(next);
+        }
+        vector&lt;vector&lt;Mask&gt;&gt; ans(limit+1);
+        for (auto &amp;[key,d]:states) ans[d].emplace_back(key);
+        return ans;
+    }
+};
+
+// A relaxed cover of target. The footprints must be disjoint even on
+// cells outside target. Permanent occupied cells are filtered once.
+struct Search {
+    vector&lt;int&gt; order;
+    vector&lt;vector&lt;Tile&gt;&gt; opts;
+    template&lt;class Allowed&gt;
+    Search(const Board &amp;b,Mask occupied,Mask target,Allowed allowed):opts(b.N) {
+        target &amp;= ~occupied;
+        for (int i=0; i&lt;b.N; ++i) if (target[i]) order.push_back(i);
+        for (auto t:b.tiles) if ((t.cells&amp;occupied).none() &amp;&amp; allowed(t))
+            for (int i:order) if (t.cells[i]) opts[i].push_back(t);
+        sort(order.begin(),order.end(),[&amp;](int i,int j){return opts[i].size()&lt;opts[j].size();});
+    }
+    bool possible(const Mask &amp;used,int budget=0) const {
+        int best=1000000, pivot=-1;
+        for (int i:order) if (!used[i]) {
+            int count=0;
+            for (auto &amp;[p,d]:opts[i]) if (d&lt;=budget &amp;&amp; (p&amp;used).none())
+                if (++count==best) break;
+            if (!count) return false;
+            if (count&lt;best) { best=count; pivot=i; }
+        }
+        if (pivot&lt;0) return true;
+        for (auto &amp;[p,d]:opts[pivot])
+            if (d&lt;=budget &amp;&amp; (p&amp;used).none() &amp;&amp; possible(used|p,budget-d)) return true;
+        return false;
+    }
+};
+
+void check22() {
+    Board b(22);
+    assert(b.tiles.size()==26141);
+    for (auto &amp;v:b.profiles(11,3)) assert(v.empty());
+    for (auto &amp;v:b.profiles(8,2)) assert(v.empty());
+    auto lists=b.profiles(9,3);
+    for (int i=0; i&lt;3; ++i) assert(lists[i].empty());
+    assert(lists[3].size()==8);
+    auto core=b.tip(0,9)|b.tip(1,9);
+    auto req=b.tip(0,12)|b.tip(1,12);
+    Search fill(b,core,req,[](Tile t){return t.loss&lt;=1;});
+    int shared=0, tried=0;
+    for (auto [p,d]:b.tiles) if (d) {
+        if ((p&amp;b.tip(0,9)).any()) assert((p&amp;b.tip(1,11)).none());
+        if ((p&amp;req).any()) assert((p&amp;b.tip(2,8)).none());
+        if ((p&amp;b.tip(0,11)).none() || (p&amp;b.tip(1,11)).none()) continue;
+        assert((p&amp;b.tip(2,11)).none() &amp;&amp; (p&amp;core).none());
+        ++shared;
+        for (auto &amp;x:lists[3]) for (auto &amp;y:lists[3]) {
+            auto z=b.turn(y);
+            if ((x&amp;z).any() || ((x|z)&amp;p).any()) continue;
+            ++tried;
+            assert(!fill.possible(x|z|p,1)); // even granting 1 for either shared cost
+        }
+    }
+    assert(shared==19 &amp;&amp; tried==1216);
+    cout&lt;&lt;&quot;T22 shared choices &quot;&lt;&lt;shared&lt;&lt;&quot;, failed tests &quot;&lt;&lt;tried&lt;&lt;endl;
+}
+
+void check17() {
+    Board b(17);
+    assert(b.tiles.size()==14516);
+    auto lists=b.profiles(7,4);
+    for (int i=0; i&lt;3; ++i) assert(lists[i].empty());
+    auto &amp;a=lists[3], &amp;c=lists[4];
+    assert(a.size()==40 &amp;&amp; c.size()==5242);
+    auto A=b.tip(0,7), B=b.tip(1,7), C=b.tip(2,7);
+    auto AB=b.band(2,2);
+    for (auto [p,d]:b.tiles) {
+        if ((p&amp;A).any()) assert((p&amp;B).none() &amp;&amp; (p&amp;b.band(0,3)).none());
+        if (d &amp;&amp; (p&amp;(A|B|C)).none() &amp;&amp; (p&amp;AB).any())
+            assert((p&amp;(b.band(0,3)|b.band(1,3)|b.tip(2,9))).none());
+    }
+    auto zero=[](Tile t){return t.loss==0;};
+    Search pair33(b,A|B,AB,zero);
+    for (auto &amp;x:a) for (auto &amp;y:a) assert(!pair33.possible(x|b.turn(y)));
+    // Every 4-tip can extend to nine rows with only zero tiles
+    // or footprints meeting another tip (given free here).
+    Search extend(b,A,b.tip(0,9),[&amp;](Tile t){
+        return t.loss==0 || (t.cells&amp;(B|C)).any();
+    });
+    erase_if(c,[&amp;](Mask x){return !extend.possible(x,4*17*17);});
+    assert(c.size()==980);
+    Search mixed(b,A|B,b.band(2,3),zero);
+    Search all0(b,A|B|C,b.full,zero);
+    Search all1(b,A|B|C,b.full,[&amp;](Tile t){
+        return t.loss==0 || (t.loss==1 &amp;&amp; (t.cells&amp;AB).any());
+    });
+    // Put the unique cost (4 or 3) at C. For a C profile z in
+    // canonical A coordinates, test CA and BC after cyclic rotation.
+    for (bool extra:{true,false}) {
+        auto &amp;single=extra?c:a;
+        auto &amp;twins=extra?a:c;
+        int left=0, right=0, triples=0;
+        for (auto &amp;z:single) {
+            vector&lt;Mask&gt; xs,ys;
+            Mask rz=b.turn(z), atC=b.turn(rz);
+            for (auto &amp;w:twins) {
+                Mask rw=b.turn(w);
+                if (mixed.possible(z|rw)) xs.push_back(w);
+                if (mixed.possible(w|rz)) ys.push_back(rw);
+            }
+            left+=int(xs.size());
+            right+=int(ys.size());
+            for (auto &amp;x:xs) for (auto &amp;y:ys) {
+                ++triples;
+                auto used=x|y|atC;
+                if (extra) assert(!all1.possible(used,1));
+                else assert(!all0.possible(used));
+            }
+        }
+        cout&lt;&lt;&quot;T17 &quot;&lt;&lt;(extra?&quot;334&quot;:&quot;344&quot;)&lt;&lt;&quot; pairs &quot;&lt;&lt;left&lt;&lt;&quot;,&quot;&lt;&lt;right
+            &lt;&lt;&quot;, rejected triples &quot;&lt;&lt;triples&lt;&lt;endl;
+        assert(left==1564 &amp;&amp; right==1564 &amp;&amp; triples==(extra?880:36708));
+    }
+}
+
+int main() {
+    check22();
+    check17();
+}
+</code></pre></details><details class="file" id="triangular-stacks-moves.json"><summary>moves.json</summary><button type="button" data-name="moves.json">Save file ↓</button><pre><code>{&quot;17&quot;:[[[29,41],[54,40],[40,41],[31,43],[56,42],[43,42],[41,42]],
+[[173,174],[176,175],[174,175],[202,203],[205,204],[204,203],[175,203]],
+[[163,164],[188,189],[191,190],[164,190],[218,217],[217,189],[190,189]],
+[[244,245],[216,246],[279,247],[247,246],[278,277],[277,245],[246,245]],
+[[34,33],[44,45],[33,45],[35,47],[60,46],[47,46],[45,46]],
+[[121,122],[145,146],[124,123],[122,123],[148,147],[146,147],[123,147]],
+[[16,26],[25,26],[27,26]],
+[[233,265],[264,265],[266,265]],
+[[143,167],[166,167],[168,167]],
+[[201,200],[229,230],[200,230],[232,231],[262,263],[263,231],[230,231]],
+[[192,193],[219,220],[195,194],[194,193],[222,221],[220,221],[193,221]],
+[[9,17],[11,19],[28,18],[17,18],[30,20],[20,19],[19,18]],
+[[14,15],[13,21],[32,22],[21,22],[24,23],[15,23],[23,22]],
+[[144,170],[197,169],[169,170],[172,171],[198,199],[199,171],[170,171]],
+[[248,249],[280,281],[251,250],[250,249],[283,282],[282,281],[249,281]],
+[[223,224],[252,253],[284,285],[285,253],[255,254],[224,254],[254,253]],
+[[1,5],[10,4],[4,5],[12,6],[8,7],[7,6],[5,6]],
+[[196,226],[228,227],[226,227],[258,259],[261,260],[260,259],[227,259]],
+[[286,287],[288,287]],
+[[0,2],[3,2]],
+[[225,257],[256,257]],
+[[81,101],[100,101],[103,102],[102,101]],
+[[48,62],[77,61],[61,62],[79,63],[63,62]],
+[[242,243],[274,275],[243,275],[276,275]],
+[[36,37],[39,38],[37,38],[67,51],[53,52],[51,52],[38,52]],
+[[50,49],[82,64],[66,65],[49,65],[64,65]],
+[[83,84],[68,86],[105,85],[84,85],[87,86],[86,85]],
+[[69,70],[55,71],[72,71],[89,88],[88,70],[71,70]],
+[[58,59],[57,73],[92,74],[73,74],[76,75],[59,75],[75,74]],
+[[90,91],[110,111],[91,111],[93,113],[134,112],[113,112],[111,112]],
+[[234,235],[206,236],[237,236],[268,267],[267,235],[236,235]],
+[[269,270],[239,271],[270,271],[273,272],[272,271]],
+[[181,209],[238,208],[208,209],[211,210],[241,240],[240,210],[209,210]],
+[[152,178],[177,178],[154,180],[207,179],[180,179],[178,179]],
+[[104,126],[149,125],[125,126],[128,127],[150,151],[151,127],[126,127]],
+[[106,107],[109,108],[107,108],[153,129],[131,130],[129,130],[108,130]],
+[[132,133],[155,156],[158,157],[133,157],[183,182],[182,156],[157,156]],
+[[184,185],[212,213],[187,186],[186,185],[215,214],[214,213],[185,213]],
+[[135,136],[159,160],[138,137],[136,137],[162,161],[160,161],[137,161]],
+[[94,95],[78,96],[96,95],[114,115],[117,116],[116,115],[95,115]],
+[[80,98],[97,98],[119,99],[99,98]],
+[[118,140],[139,140],[120,142],[165,141],[142,141],[140,141]]],&quot;22&quot;:[[[337,338],[303,339],[339,338],[375,376],[378,377],[377,376],[338,376]],
+[[190,191],[216,217],[248,218],[217,218],[220,219],[191,219],[219,218]],
+[[85,105],[126,104],[104,105],[107,106],[129,128],[128,106],[105,106]],
+[[277,278],[247,279],[279,278],[311,312],[314,313],[313,312],[278,312]],
+[[90,91],[108,109],[132,110],[109,110],[112,111],[91,111],[111,110]],
+[[233,265],[298,264],[264,265],[267,266],[301,300],[300,266],[265,266]],
+[[167,168],[166,192],[221,193],[192,193],[195,194],[168,194],[194,193]],
+[[64,82],[101,81],[81,82],[84,83],[102,103],[103,83],[82,83]],
+[[415,416],[457,458],[418,417],[417,416],[460,459],[459,458],[416,458]],
+[[250,249],[280,281],[249,281],[283,282],[315,316],[316,282],[281,282]],
+[[69,70],[86,87],[72,71],[71,70],[89,88],[87,88],[70,88]],
+[[297,333],[299,335],[372,334],[333,334],[374,336],[336,335],[335,334]],
+[[201,200],[229,230],[200,230],[232,231],[262,263],[263,231],[230,231]],
+[[347,348],[384,385],[350,349],[349,348],[387,386],[385,386],[348,386]],
+[[74,92],[76,94],[113,93],[92,93],[115,95],[95,94],[94,93]],
+[[96,97],[80,98],[116,117],[117,97],[119,99],[99,98],[98,97]],
+[[145,144],[169,170],[144,170],[199,171],[173,172],[172,171],[170,171]],
+[[383,423],[464,465],[425,424],[423,424],[467,466],[465,466],[424,466]],
+[[411,412],[373,413],[456,414],[414,413],[455,454],[454,412],[413,412]],
+[[223,222],[251,252],[222,252],[224,254],[285,253],[254,253],[252,253]],
+[[49,50],[65,66],[52,51],[50,51],[68,67],[66,67],[51,67]],
+[[261,260],[293,294],[260,294],[296,295],[330,331],[331,295],[294,295]],
+[[351,352],[388,389],[354,353],[353,352],[391,390],[389,390],[352,390]],
+[[42,56],[44,58],[73,57],[56,57],[75,59],[59,58],[58,57]],
+[[60,61],[48,62],[79,63],[63,62],[78,77],[77,61],[62,61]],
+[[197,196],[225,226],[196,226],[198,228],[259,227],[228,227],[226,227]],
+[[426,427],[468,469],[429,428],[427,428],[471,470],[469,470],[428,470]],
+[[255,287],[286,287],[322,288],[288,287]],
+[[26,25],[36,37],[25,37],[38,37]],
+[[450,451],[410,452],[451,452],[453,452]],
+[[368,369],[332,370],[408,409],[409,369],[371,370],[370,369]],
+[[284,318],[317,318],[355,319],[321,320],[320,319],[318,319]],
+[[27,39],[41,40],[39,40],[53,54],[55,54],[54,40]],
+[[19,20],[29,30],[22,21],[21,20],[43,31],[31,30],[20,30]],
+[[326,364],[329,328],[405,365],[364,365],[367,366],[328,366],[366,365]],
+[[392,393],[356,394],[393,394],[396,395],[434,435],[435,395],[394,395]],
+[[32,33],[24,34],[47,35],[35,34],[46,45],[45,33],[34,33]],
+[[257,256],[289,290],[256,290],[258,292],[327,291],[292,291],[290,291]],
+[[430,431],[472,473],[433,432],[431,432],[475,474],[473,474],[432,474]],
+[[9,17],[16,17],[28,18],[18,17]],
+[[407,406],[447,448],[406,448],[449,448]],
+[[357,358],[323,359],[358,359],[360,359]],
+[[401,402],[363,403],[446,404],[404,403],[445,444],[444,402],[403,402]],
+[[398,397],[436,437],[397,437],[399,439],[480,438],[439,438],[437,438]],
+[[4,5],[10,11],[7,6],[5,6],[13,12],[11,12],[6,12]],
+[[476,477],[479,478],[478,477]],
+[[8,14],[23,15],[14,15]],
+[[325,324],[361,362],[324,362]],
+[[0,2],[1,2],[3,2]],
+[[400,442],[441,442],[443,442]],
+[[440,482],[481,482],[483,482]],
+[[100,122],[121,122],[124,123],[146,147],[147,123],[122,123]],
+[[118,140],[120,142],[165,141],[140,141],[143,142],[142,141]],
+[[419,420],[461,462],[422,421],[421,420],[463,462],[462,420]],
+[[130,131],[154,155],[131,155],[182,156],[158,157],[157,156],[155,156]],
+[[133,134],[114,136],[159,135],[134,135],[138,137],[137,136],[136,135]],
+[[161,162],[139,163],[164,163],[189,188],[188,162],[163,162]],
+[[206,236],[238,237],[236,237],[302,268],[270,269],[268,269],[237,269]],
+[[175,203],[202,203],[205,204],[235,234],[234,204],[203,204]],
+[[125,149],[174,148],[148,149],[127,151],[176,150],[151,150],[149,150]],
+[[153,152],[177,178],[152,178],[207,179],[181,180],[180,179],[178,179]],
+[[212,242],[214,244],[275,243],[242,243],[246,245],[245,244],[244,243]],
+[[183,184],[160,186],[213,185],[184,185],[215,187],[187,186],[186,185]],
+[[208,209],[211,210],[209,210],[239,240],[241,240],[240,210]],
+[[308,309],[276,310],[310,309],[344,345],[346,345],[345,309]],
+[[340,341],[343,342],[341,342],[379,380],[382,381],[381,380],[342,380]],
+[[271,272],[304,305],[274,273],[273,272],[307,306],[305,306],[272,306]]]}
+</code></pre></details><details class="file" id="triangular-stacks-verify.py"><summary>verify.py</summary><button type="button" data-name="verify.py">Save file ↓</button><pre><code>&quot;&quot;&quot;Replay the two upper bounds, then run the C++ exclusions.&quot;&quot;&quot;
+
+import hashlib
+import json
+import subprocess
+import tempfile
+from math import isqrt
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+# SHA-256 of sorted cell numbers in sorted footprints, encoded as compact
+# JSON. Source triples [x,y,z] map to (x+y+z)^2 + 2*x + z.
+BOARDS = {
+    17: (42, &quot;b306f472b616b76f72515381e073645d815500cf45e1a3e321cbe24918281e0d&quot;),
+    22: (67, &quot;a4d14897dd1872f60ed502e31f0dbfa658104bbf41be8385b140c7b1a2622662&quot;),
+}
+
+
+def coords(i):
+    r = isqrt(i)
+    j = i - r * r
+    return (r - (j + 1) // 2, j // 2, j % 2)
+
+
+def replay(n, groups):
+    count, digest = BOARDS[n]
+    assert len(groups) == count
+    piles = [{i} for i in range(n * n)]
+    trees = {}
+    for i in range(n * n):
+        r = isqrt(i)
+        trees[i] = f&quot;(cell {r} {i - r * r})&quot;
+    plans = []
+    for moves in groups:
+        touched = set()
+        for a, b in moves:
+            assert type(a) is type(b) is int and 0 &lt;= a &lt; n * n and 0 &lt;= b &lt; n * n
+            (x, y, d), (u, v, e) = sorted((coords(a), coords(b)), key=lambda p: p[2])
+            assert (d, e) == (0, 1) and (x - u, y - v) in {(0, 0), (1, 0), (0, 1)}
+            assert 0 &lt; len(piles[a]) &lt;= len(piles[b])
+            piles[b].update(piles[a])
+            piles[a].clear()
+            trees[b] = f&quot;(move {trees.pop(a)} {trees[b]})&quot;
+            touched.update([a, b])
+        assert touched == piles[moves[-1][1]]
+        plans.append(&quot;  &quot; + trees[moves[-1][1]][1:-1])
+    assert len(trees) == count
+    normalized = json.dumps(
+        sorted(sorted(p) for p in piles if p), separators=(&quot;,&quot;, &quot;:&quot;)
+    )
+    assert hashlib.sha256(normalized.encode()).hexdigest() == digest
+    lean = f&quot;def witness{n} : List Plan := [\n&quot; + &quot;,\n&quot;.join(plans) + &quot;]&quot;
+    assert lean in (ROOT / &quot;Upper.lean&quot;).read_text()
+    print(
+        n, &quot;rows,&quot;, sum(map(len, groups)), &quot;legal moves,&quot;, count, &quot;stacks&quot;, flush=True
+    )
+
+
+if __name__ == &quot;__main__&quot;:
+    if not __debug__:
+        raise SystemExit(&quot;Run with assertions enabled&quot;)
+    data = json.loads((ROOT / &quot;moves.json&quot;).read_text())
+    assert set(data) == {&quot;17&quot;, &quot;22&quot;}
+    for n in BOARDS:
+        replay(n, data[str(n)])
+    with tempfile.TemporaryDirectory() as folder:
+        exe = Path(folder) / &quot;exclude&quot;
+        subprocess.run(
+            [
+                &quot;g++&quot;,
+                &quot;-std=c++20&quot;,
+                &quot;-O3&quot;,
+                &quot;-march=native&quot;,
+                str(ROOT / &quot;exclude.cpp&quot;),
+                &quot;-o&quot;,
+                str(exe),
+            ],
+            check=True,
+        )
+        subprocess.run([str(exe)], check=True)
+</code></pre></details>
+<p><a href="#index">← Back to the index</a></p></article>
 <article id="fixed-parity" hidden>
 <a class="back" href="#index">← Question index</a>
 <div class="label">2612.39172v1 · Section 5, third question <a href="#q219">Q219</a></div>
@@ -60046,6 +61103,91 @@ all('button[data-name]').forEach(b=>b.onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b.nextElementSibling.textContent],{type:'text/plain;charset=utf-8'}));
  a.download=b.dataset.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 });
+// Q18. Derive every frame from the checked list of directed moves.
+if ($('triangular-stacks')) {
+ const data=JSON.parse($('triangular-stacks-moves.json').querySelector('pre code').textContent);
+ const panel=document.createElement('figure');
+ panel.id='stackDemo';
+ panel.className='wordDemo';
+ panel.innerHTML=`<div class="label">Q18 &nbsp; / &nbsp; Triangle lab</div>
+ <h3>Where can the tokens go?</h3>
+ <div class="stackRow">
+ <label>Board<select id="stackSize"><option value="17">17 rows</option><option value="22">22 rows</option></select></label>
+ <label>View<select id="stackMode"><option value="moves">Replay</option><option value="tips">Proof regions</option></select></label>
+ </div>
+ <svg id="stackBoard" role="img" xmlns="http://www.w3.org/2000/svg"></svg>
+ <div id="stackControls">
+ <input type="range" min="0" id="stackStep" aria-label="Moves completed">
+ <div class="stackRow"><button id="stackFirst">Start</button><button id="stackBack">−1</button><button id="stackNext">+1</button><button id="stackEnd">Finish</button></div>
+ </div>
+ <output id="stackStatus" aria-live="polite"></output><p id="stackHelp"></p>`;
+ $('triangular-stacks').querySelector('table').after(panel);
+ const size=$('stackSize'),mode=$('stackMode'),slider=$('stackStep'),svg=$('stackBoard');
+ const colors=['#a3d9ca','#ffd1ac','#c1cff6','#f9d5df','#f2e399','#addcf4','#d6c8ee'];
+ let n,moves,groups,points,shapes,labels;
+ function drawStacks(){
+   const step=Number(slider.value), regions=mode.value==='tips';
+   $('stackControls').hidden=regions;
+   const mass=Array(n*n).fill(1);
+   for(let i=0;i<step;i++){
+     const [a,b]=moves[i];
+     mass[b]+=mass[a];mass[a]=0;
+   }
+   const [src,dst]=moves[step]||[-1,-1];
+   for(let i=0;i<mass.length;i++){
+     const [a,b,c]=points[i];
+     let fill=colors[groups[i]%colors.length],label=mass[i]||'';
+     if(regions){
+       label='';
+       if(n===17){
+         fill=a>=10?'#86ceba':b>=10?'#fbc786':c>=10?'#a9bfee':a<2?'#e98068':'#f5f4ed';
+       }else{
+         fill=a>=14?'#86ceba':b>=13?'#fbc786':c>=13?'#a9bfee':Math.max(b,c)>=10?'#e98068':'#f5f4ed';
+       }
+     }else if(i===src || i===dst)fill=i===src?'#fa7647':'#176653';
+     shapes[i].setAttribute('fill',fill);
+     labels[i].setAttribute('fill',!regions&&i===dst?'white':'#13243a');
+     labels[i].textContent=String(label);
+   }
+   $('stackFirst').disabled=$('stackBack').disabled=step===0;
+   $('stackEnd').disabled=$('stackNext').disabled=step===moves.length;
+   const info=regions?(n===17?'Three seven-row corners':'Two nine-row corners and one eight-row corner'):
+    `Move ${step} of ${moves.length} · ${n*n-step} stacks · ${n*n} tokens`;
+   $('stackStatus').textContent=info;
+   svg.setAttribute('aria-label',`Triangle with ${n} rows. ${info}`);
+   $('stackHelp').textContent=regions?(n===17?
+     'The red gap in the bottom two rows forces an extra unit of loss if both bottom corners cost three. Rotate this test to each side.':
+     'The red cells extend the two bottom corners to twelve rows each. Reserve three loss units for the green tip. A shared footprint forces the two bottom corners to cost three each in their first nine rows.'):
+     (src<0?'Each number is a final stack size. Choose Start to replay the construction. Colors group the cells feeding each stack and may repeat.':
+     `Orange cell ${src} sends ${mass[src]} to green cell ${dst}, which holds ${mass[dst]}. The new stack will hold ${mass[src]+mass[dst]}. Empty cells keep their background color.`);
+ }
+ function loadStacks(){
+   n=Number(size.value);
+   moves=data[n].flat();
+   slider.max=moves.length;slider.value=moves.length;
+   groups=[];points=[];
+   data[n].forEach((list,k)=>list.flat().forEach(i=>groups[i]=k));
+   const h=Math.sqrt(3);
+   svg.setAttribute('viewBox',`-0.1 -0.1 ${2*n+.2} ${n*h+.2}`);
+   let cells='',texts='';
+   for(let r=0;r<n;r++)for(let j=0;j<=2*r;j++){
+     const x=n-r+j,y=r*h,down=j%2;
+     points.push([n-r-1,Math.floor(j/2),r-Math.ceil(j/2)]);
+     cells+=`<polygon points="${x},${y+down*h} ${x-1},${y+(1-down)*h} ${x+1},${y+(1-down)*h}"/>`;
+     texts+=`<text x="${x}" y="${y+h*(2-down)/3+.27}"></text>`;
+   }
+   svg.innerHTML=`<g stroke="#455265" stroke-width=".032">${cells}</g><g font-size=".76" text-anchor="middle" font-weight="700">${texts}</g>`;
+   shapes=svg.querySelectorAll('polygon');labels=svg.querySelectorAll('text');
+   drawStacks();
+ }
+ size.onchange=loadStacks;
+ slider.oninput=mode.onchange=drawStacks;
+ $('stackFirst').onclick=()=>{slider.value=0;drawStacks()};
+ $('stackEnd').onclick=()=>{slider.value=slider.max;drawStacks()};
+ $('stackBack').onclick=()=>{slider.stepDown();drawStacks()};
+ $('stackNext').onclick=()=>{slider.stepUp();drawStacks()};
+ loadStacks();
+}
 // Q219. Show the signed periodic expansions returned by the offline solver.
 if ($('fixed-parity')) {
  const samples=JSON.parse($('fixed-parity-examples.json').querySelector('pre code').textContent);
