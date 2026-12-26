@@ -22,7 +22,13 @@ problems/
 
 ### 26 December 2026
 
-[Save the offline reader](docs/research.html) and open it in a browser. Its 89 notes cover work on 215 questions, with 83 proposed answers, 35 partial results and 97 questions still open here. Another 342 entries evaluate series using one shared theorem. Select **Latest results** for this round's ten updates.
+[Save the offline reader](docs/research.html) and open it in a browser. Its 93 notes cover work on 215 questions, with 85 proposed answers, 38 partial results and 92 questions still open here. Another 342 entries evaluate series using one shared theorem. Select **Latest results** for this round's five updates.
+
+[Cop numbers](problems/cop-spectrum/) gives a construction for every admissible pair of ordinary and attacking cop numbers. In the [odd clique product diagram](docs/research.html#odd-clique-products), select any cell to see which color is absent there and where that absence can recur. The [construction](problems/odd-clique-products/) attains the regular lower bound. These two answers are proposals for review.
+
+Three results are partial. [Middle moves and periodicity](problems/high-edges/) covers pure periodicity and gives a large example with an independently certified preperiod difference. [Ternary probes](problems/probe-splitting/) separates first observations from observations with prior information. See the [research audit](docs/research-audit.md) for the limits and commands to reproduce each check.
+
+#### Earlier results
 
 Try the [two-walker diagram](docs/research.html#mobile-spans). Switch between one and two moving walkers on the four-cycle at distance two. [The structural test](problems/mobile-spans/) and [the span-one criterion](problems/active-span-one/) address four questions. For [recoloring thresholds](problems/recoloring-threshold/), the path and star on four vertices stabilize at different palette sizes. The other five concern [two permutation counts](problems/confined-shifts/), [consistent comparisons](problems/fixed-arc-orders/) and [counting, gluing and indexing lattices](problems/lattice-layers/). The five formal targets grouped in Q213–215 already have accepted proofs on Left to Solve. The notes link to those proofs and give additional derivations.
 

@@ -66,6 +66,14 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 #spanDemo svg{display:block;width:min(100%,440px);margin:auto}
 #spanDemo output{display:block;margin-top:12px;font-weight:550}
 #spanVerdict{font-weight:650}
+#missingDemo{margin:20px 0;font:16px/1.5 system-ui}
+#missingDemo select{margin-left:7px;padding:4px 9px}
+#missingGrid{display:grid;max-width:460px;margin:18px auto;gap:4px}
+#missingGrid button{aspect-ratio:1;padding:0;border-radius:7px;font:bold clamp(12px,3.4vw,17px) var(--mono)}
+#missingGrid .shared{background:#ffd9ac;border-color:#c06d2c}
+#missingGrid .aligned{background:transparent;border:1px dashed #869e96}
+#missingGrid button[aria-pressed=true]{color:white;background:var(--green);border:1px solid var(--green)}
+#missingInfo{display:block;font-weight:550}
 </style>
 <nav><a href="#index">● &nbsp;Proof Index</a><span>Matthew Eucaristo &nbsp;/&nbsp; 26 Dec 2026</span><a href="#archive">Earlier notes ↓</a></nav>
 <main><div id="index">
@@ -120,6 +128,57 @@ all('button[data-name]').forEach(b=>b.onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b.nextElementSibling.textContent],{type:'text/plain;charset=utf-8'}));
  a.download=b.dataset.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 });
+// Compute the missing labels from the marked matching in units of four columns.
+if ($('odd-clique-products')) {
+ const panel=document.createElement('figure');
+ panel.id='missingDemo';
+ panel.innerHTML=`<h3>Which color is missing?</h3>
+ <p>Each cell shows the one color absent from the vertex and its incident edges. Select a cell. Its neighbors are white. Other cells with the same missing color are orange.</p>
+ <div class="actions">
+ <label>Rows<select id="missingM"><option>5</option><option>7</option><option>9</option></select></label>
+ <label>Columns<select id="missingN"><option>5</option><option selected>7</option><option>9</option></select></label>
+ </div>
+ <div id="missingGrid"></div>
+ <output id="missingInfo" aria-live="polite"></output>
+ <p>The star is the common edge color. Try selecting the last row. No two cells in that row are adjacent.</p>`;
+ $('odd-clique-products').querySelector('aside').after(panel);
+ function drawMissing(){
+   const m=+$('missingM').value,n=+$('missingN').value,h=(m-1)/2;
+   const values=Array(m*n).fill(m),grid=$('missingGrid');
+   for(let t=0;t<h;t++){
+     const tail=(t+2*h+(h%2 ? (h-1)/2 : -h/2))%(2*h),head=(tail+h)%(2*h);
+     for(let j=0;j<n;j++){
+       const s=(j===0 || j===1 || j===n-1) ? 1 : n+1-j;
+       const a=m+1+2*(t*(n-2)+(s===1 ? 0 : s-2));
+       values[tail*n+(4*j)%n]=a;
+       values[head*n+(4*(j+2*s))%n]=a+1;
+     }
+   }
+   grid.replaceChildren();
+   grid.style.gridTemplateColumns='repeat('+n+',1fr)';
+   const label=v=>v===m?'★':String(v);
+   function choose(i){
+     let r=Math.floor(i/n),c=i%n,shared=0;
+     Array.from(grid.children).forEach((b,k)=>{
+       const same=values[k]===values[i];
+       if(same && k!==i)shared++;
+       b.className=same?'shared':(r===Math.floor(k/n)||c===k%n?'aligned':'');
+       b.setAttribute('aria-pressed',String(i===k));
+     });
+     $('missingInfo').textContent='Row '+(r+1)+', column '+(c+1)+' misses '+label(values[i])+'. All '+
+       ((m-1)*(n-1))+' neighbors see it. '+(shared ? 'The '+shared+' other cells missing it are in the same row.' : 'This is the only cell missing it.');
+   }
+   values.forEach((v,i)=>{
+     const b=document.createElement('button');
+     b.textContent=label(v);
+     b.setAttribute('aria-label','Row '+(Math.floor(i/n)+1)+', column '+(1+i%n)+', missing '+(v===m?'star':v));
+     b.onclick=()=>choose(i);
+     grid.append(b);
+   });
+   choose(values.indexOf(m+1));
+ }
+ $('missingM').onchange=drawMissing;$('missingN').onchange=drawMissing;drawMissing();
+}
 // Search ordered positions directly as an independent illustration of the split test.
 if ($('mobile-spans')) {
  const panel=document.createElement('figure');

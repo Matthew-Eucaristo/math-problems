@@ -1308,12 +1308,13 @@
       "page": 13,
       "section": "§9, high middle-move edges, and Theorem 6.3",
       "question": "For some fixed integers 0 < x < y < z, can infinitely many heaps n have both g(n) and g(n−y) at least two? Here g(n) is the least nonnegative integer missing among g(n−s) for legal subtractions s in {x,y,z}, starting at g(0) = 0.",
-      "why": "Theorem 6.3 forces eventual labels 3 and 2 in that order. Search a full repeated state for this pattern, or propagate the forced neighboring zeros until a conflict occurs.",
-      "slug": "",
-      "test": "Full Grundy-state repetition for all 2,300 triples with z ≤ 25 found no such edge in any periodic tail. This finite search leaves larger triples open.",
+      "why": "A high middle-move edge forces a one another z steps before its lower endpoint. Compare that position with the period and with the high successors.",
+      "slug": "high-edges",
+      "test": "Impossible for purely periodic games and in two period-divisibility regimes. No repeated block contained such an edge in all 2,573,000 triples through z = 250. The unrestricted case remains open.",
       "group": "Games & strategies",
-      "status": "Open",
-      "number": 38
+      "status": "Partial",
+      "number": 38,
+      "recent": true
     },
     {
       "id": "2612.36820",
@@ -1321,12 +1322,13 @@
       "page": 13,
       "section": "§9, sharper preperiod bounds, specialization of Theorem 7.1",
       "question": "Quantitative subquestion. In normal play with legal subtractions 0 < x < y < z, is the excess of the least Grundy preperiod over the least win/loss preperiod O(z) uniformly over triples? The Grundy label is the least nonnegative integer absent from the legal option labels, and losses have label zero.",
-      "why": "The reconstruction window of Theorem 7.1 can grow quadratically in z. Track the last phase discrepancy under a period shift instead of bounding every possible high run.",
-      "slug": "",
-      "test": "Among 2,300 triples with z ≤ 25 the largest observed excess divided by z was 38/23, at (9,20,23) with preperiods 126 and 88. This excludes a uniform coefficient one without additive slack.",
+      "why": "Use a future high successor when the period divides a sum containing the smallest move. For a lower bound, scale a triple with an independently checked last mismatch.",
+      "slug": "high-edges",
+      "test": "The excess is at most x + y if the period divides x + y or x + z. For arbitrary triples a uniform linear bound with additive slack needs coefficient at least 20501/8220. Existence remains open.",
       "group": "Games & strategies",
-      "status": "Open",
-      "number": 39
+      "status": "Partial",
+      "number": 39,
+      "recent": true
     },
     {
       "id": "2612.38048",
@@ -1386,12 +1388,13 @@
       "page": 29,
       "section": "Question 7.3",
       "question": "Is the set of ratios cc/c over finite connected graphs dense in [1,2]? Cops choose starts before a robber, move first, and capture by landing on him. Each side moves one edge or waits. Let c be the minimum winning count and cc the count when the robber may remove one cop by moving onto him.",
-      "why": "Seek graph products with separately controlled ordinary and attack-resistant pursuit strategies. A lower bound alone cannot prescribe an interior ratio.",
-      "test": "Complete graphs realize 1 and the four-vertex path realizes 2. The seven-cycle gives 3/2 by the cycle results cited in §1. These values leave open every interval avoiding them.",
-      "slug": "",
+      "why": "Use one class per hub. A class built from a perfect matching needs two cops against attacks. A class built from single vertices needs just one stationary guard.",
+      "test": "Every rational in [1,2] occurs. In fact every integer pair k ≤ ℓ ≤ 2k is realized by a connected graph with ordinary cop number k and attacking cop number ℓ. The construction uses O(k⁴) vertices.",
+      "slug": "cop-spectrum",
       "group": "Games & strategies",
-      "status": "Open",
-      "number": 44
+      "status": "Answer",
+      "number": 44,
+      "recent": true
     },
     {
       "id": "2612.31624",
@@ -1412,12 +1415,13 @@
       "page": 77,
       "section": "§21.3, question 3, and §§8.5–8.6",
       "question": "At each length n, how much can one three-color probe increase the number of nonsingleton components of a divisor recovery problem with known signs and operators? Vertices are division gaps i. Join i < j if feasible right endpoints u and v respectively can satisfy j < u < v. A probe compares each gap color with its endpoint color and restricts feasibility by the response.",
-      "why": "Enumerate candidate lists by a stack of open divisions, recompute each endpoint domain after a response, then test the crossing criterion without assuming simultaneous realization.",
-      "test": "In the seven-input example of §8.6, coloring 0111222 and response 100100 leave two independently variable pairs instead of one component. Periodically reusing colors in longer examples can permit unintended delayed closures.",
-      "slug": "",
+      "why": "Use a nested stack of pairs. The inner left starts alternate colors and require equality. Count how many right starts remain available to close them.",
+      "test": "One first probe creates k independent pairs on 3k inputs. The maximal increase through n = 12 is max(0, floor(n/3) minus one). With general prior restrictions the exact increase is max(0, floor((n−2)/2) minus one). Full ternary histories cannot reach that bound at even n ≥ 8.",
+      "slug": "probe-splitting",
       "group": "Games & strategies",
-      "status": "Open",
-      "number": 46
+      "status": "Partial",
+      "number": 46,
+      "recent": true
     },
     {
       "id": "2612.31624",
@@ -1716,8 +1720,7 @@
       "test": "At the radius, some component of the strong split graph must contain every original label. This condition also suffices.",
       "group": "Graphs",
       "status": "Answer",
-      "number": 69,
-      "recent": true
+      "number": 69
     },
     {
       "id": "2612.33132",
@@ -1730,8 +1733,7 @@
       "test": "At the last full threshold, a full component must have an odd cycle or have all labels on each side of its bipartition. Diameter equality requires a full component at the diameter.",
       "group": "Graphs",
       "status": "Answer",
-      "number": 70,
-      "recent": true
+      "number": 70
     },
     {
       "id": "2612.33132",
@@ -1744,8 +1746,7 @@
       "test": "Test for full components in the two restricted graphs at the optimal strong threshold. Bipartite graphs always have active equality. Geodetic graphs always have lazy equality for joint coverage.",
       "group": "Graphs",
       "status": "Answer",
-      "number": 71,
-      "recent": true
+      "number": 71
     },
     {
       "id": "2612.35538",
@@ -1940,8 +1941,7 @@
       "slug": "active-span-one",
       "group": "Graphs",
       "status": "Answer",
-      "number": 86,
-      "recent": true
+      "number": 86
     },
     {
       "id": "2612.41321",
@@ -2319,8 +2319,7 @@
       "status": "Answer",
       "group": "Graphs",
       "round": 3,
-      "number": 114,
-      "recent": true
+      "number": 114
     },
     {
       "id": "2612.41364",
@@ -2538,13 +2537,14 @@
       "page": 7,
       "section": "Concluding discussion, odd clique orders",
       "question": "What is the exact adjacent-vertex-distinguishing total chromatic number of Kₘ × Kₙ for odd m and n?",
-      "why": "Regularity forces every vertex to use the same number of incident colors.",
-      "test": "For a palette two above the degree, record the unique missing color at each vertex and test whether these labels form a proper coloring.",
-      "slug": "",
-      "status": "Open",
+      "why": "Reserve one column matching per row pair. Lift each row cycle so a lap adds four. A special transition in each cycle supplies marks that meet every cell outside one row exactly once.",
+      "test": "For odd orders at least three the exact value is (m−1)(n−1)+2. With an odd cycle as the second factor the value is 2(m−1)+2. Each color is missing only within a single row.",
+      "slug": "odd-clique-products",
+      "status": "Answer",
       "group": "Graphs",
       "round": 3,
-      "number": 130
+      "number": 130,
+      "recent": true
     },
     {
       "id": "2612.35793",
@@ -3682,7 +3682,6 @@
       "slug": "confined-shifts",
       "status": "Answer",
       "round": 8,
-      "recent": true,
       "question": "Which recurrence holds for the A000382 program, and does one quarter of the fourth cyclic permutation column give the same answer?",
       "why": "The program preserves a linear difference. For permutations, split the circular transfer into blocks by the number of positions already occupied.",
       "test": "Previously solved at Left to Solve. The program subtracts two from the sum of the previous three terms from n = 8. The permutation version subtracts one from n = 7. At index 8 the values are 65 and 66, and they stay different."
@@ -3697,7 +3696,6 @@
       "slug": "fixed-arc-orders",
       "status": "Answer",
       "round": 8,
-      "recent": true,
       "question": "For a fixed number k of consistent comparisons, what determines the shortest recurrence and the series for three, four and five comparisons?",
       "why": "Choose the non-isolated vertices of an acyclic directed graph. Disjoint arcs give the top term. Count graphs by inclusion–exclusion on sources.",
       "test": "Previously solved at Left to Solve. The degree is exactly 2k and the minimum recurrence order is 2k + 1. A common derivation gives the three numerators and also verifies the listed counting polynomials through ten arcs."
@@ -3712,7 +3710,6 @@
       "slug": "lattice-layers",
       "status": "Answer",
       "round": 8,
-      "recent": true,
       "question": "What series and recurrence count unlabeled rank-three graded lattices with four coatoms?",
       "why": "Fix a permutation of the coatoms, count invariant families of larger neighborhoods and distribute the remaining singleton counts by cycles.",
       "test": "Previously solved at Left to Solve. The proposed series holds. Taking the term at zero to be zero gives the recurrence already at index ten."
@@ -3727,7 +3724,6 @@
       "slug": "lattice-layers",
       "status": "Answer",
       "round": 8,
-      "recent": true,
       "question": "Can two rank-three lattices be glued to count rank-four graded lattices with prescribed sizes of all three internal layers?",
       "why": "Check the joins involving atoms and middle points before averaging simultaneous relabelings of the middle level.",
       "test": "Arbitrary gluing fails. Three compatibility tests in both directions give an exact bivariate series for each middle size and a leading coefficient. The rationality argument extends to any fixed interior."
@@ -3742,7 +3738,6 @@
       "slug": "lattice-layers",
       "status": "Answer",
       "round": 8,
-      "recent": true,
       "question": "Can one return the ith unlabeled rank-three graded lattice with a given number of atoms and coatoms on demand?",
       "why": "Order the distinct singleton counts and use the stabilizer to choose a unique ordered partition. Exact weighted composition counts allow binary search.",
       "test": "The one-based enumerator returns compressed incidence data without enumerating the preceding lattices. For fixed coatom count the number of arithmetic operations after precomputation grows at most logarithmically in the atom count."

@@ -1,5 +1,118 @@
 [
   {
+    "id": "2612.35905",
+    "title": "The game of Cops and Attacking Robbers: when the cops need backup",
+    "authors": [
+      "Florian Brendle",
+      "Alice Lacaze-Masmonteil",
+      "Torsten Ueckerdt"
+    ],
+    "date": "2026-12-21",
+    "paperVersion": 1,
+    "slug": "cop-spectrum",
+    "name": "Every rational ratio for cops and attacking robbers",
+    "revision": "eb0191f5ae92266d0db1aeb4ae91b48fba864584",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Is the set of ratios cc/c over finite connected graphs dense in [1,2]? Cops choose starts before a robber, move first, and capture by landing on him. Each side moves one edge or waits. Let c be the minimum winning count and cc the count when the robber may remove one cop by moving onto him.",
+    "section": "Question 7.3 and §4, interpolation",
+    "answer": "Every rational in [1,2] occurs. In fact every integer pair k ≤ ℓ ≤ 2k is realized by a connected graph with ordinary cop number k and attacking cop number ℓ. The construction uses O(k⁴) vertices.",
+    "kind": "Proof",
+    "check": "Written construction with separate escape and capture arguments. Python checks 27 graphs totaling 148,063 vertices and 897,759 edges. A fixed-point solver checks 15 small game instances. The upper endpoint was already known. Q042 and Q043 remain open here.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.35905"
+    ]
+  },
+  {
+    "id": "2612.35150",
+    "title": "A Note on Adjacent Vertex Distinguishing Total Colorings of Direct and Skew Products of Graphs",
+    "authors": [
+      "Vandita Narayan Kamat",
+      "Srinivasa Rao Kola"
+    ],
+    "date": "2026-12-21",
+    "paperVersion": 2,
+    "slug": "odd-clique-products",
+    "name": "Distinguishing adjacent vertices in products of odd cliques",
+    "revision": "e1cd19a3db46ca59ac56d2820fdb3c59593e0c2e",
+    "files": [
+      "Marks.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "version": "4.37.1",
+    "question": "What is the exact adjacent-vertex-distinguishing total chromatic number of Kₘ × Kₙ for odd m and n?",
+    "section": "Conclusion, odd clique orders",
+    "answer": "For odd orders at least three the exact value is (m−1)(n−1)+2. With an odd cycle as the second factor the value is 2(m−1)+2. Each color is missing only within a single row.",
+    "kind": "Proof",
+    "check": "Written construction for all odd orders. A separate validator checks both graph families on 134 products with 1,041,384 edges. Lean checks seven local facts about the marks, shifts and parity. The general class II questions remain open.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.35150"
+    ]
+  },
+  {
+    "id": "2612.36820",
+    "title": "Equality of Outcome and Grundy Periods in Three-Move Subtraction Games",
+    "authors": [
+      "Richard M. Low"
+    ],
+    "date": "2026-12-22",
+    "paperVersion": 1,
+    "slug": "high-edges",
+    "name": "Middle moves and the delay between two periodic tails",
+    "revision": "67ea8f249eb9f521feee00bd3fd9aaa26d280e4a",
+    "files": [
+      "README.md",
+      "scan.cpp",
+      "verify.py"
+    ],
+    "question": "For some fixed integers 0 < x < y < z, can infinitely many heaps n have both g(n) and g(n−y) at least two? Here g(n) is the least nonnegative integer missing among g(n−s) for legal subtractions s in {x,y,z}, starting at g(0) = 0. Quantitative subquestion. In normal play with legal subtractions 0 < x < y < z, is the excess of the least Grundy preperiod over the least win/loss preperiod O(z) uniformly over triples? The Grundy label is the least nonnegative integer absent from the legal option labels, and losses have label zero.",
+    "section": "`9, middle moves and preperiods",
+    "answer": "Impossible for purely periodic games and in two period-divisibility regimes. No repeated block contained such an edge in all 2,573,000 triples through z = 250. The unrestricted case remains open. The excess is at most x + y if the period divides x + y or x + z. For arbitrary triples a uniform linear bound with additive slack needs coefficient at least 20501/8220. Existence remains open.",
+    "kind": "Partial",
+    "check": "Written conditional results and exact finite computations. The C++ search compares whole states. Python checks 9,880 direct cycles and ten larger certificates with packed bit planes. No full formalization.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.36820"
+    ]
+  },
+  {
+    "id": "2612.31624",
+    "title": "Recovering divisor intervals from output-preserving changes",
+    "authors": [
+      "ChangBeom Woo"
+    ],
+    "date": "2026-12-18",
+    "paperVersion": 2,
+    "slug": "probe-splitting",
+    "name": "How many independent pairs can one three-color probe create?",
+    "revision": "18fd905b90b2d381958fde1fca36585f5562b8bb",
+    "files": [
+      "Colors.lean",
+      "README.md",
+      "search.cpp",
+      "verify.py"
+    ],
+    "version": "4.37.1",
+    "question": "At each length n, how much can one three-color probe increase the number of nonsingleton components of a divisor recovery problem with known signs and operators? Vertices are division gaps i. Join i < j if feasible right endpoints u and v respectively can satisfy j < u < v. A probe compares each gap color with its endpoint color and restricts feasibility by the response.",
+    "section": "`21.3, question 3",
+    "answer": "One first probe creates k independent pairs on 3k inputs. The maximal increase through n = 12 is max(0, floor(n/3) minus one). With general prior restrictions the exact increase is max(0, floor((n−2)/2) minus one). Full ternary histories cannot reach that bound at even n ≥ 8.",
+    "kind": "Partial",
+    "check": "First-probe bounds with an exhaustive C++ check through length 12. The unrestricted prior-set variant is solved in writing. Python tests 1,274 operator and sign classes through seven inputs. Lean checks a ternary implication and two arithmetic facts.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.31624"
+    ]
+  },
+  {
     "id": "2612.41364",
     "title": "The stability threshold for colouring reconfiguration",
     "authors": [
