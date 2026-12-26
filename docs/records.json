@@ -1,5 +1,34 @@
 [
   {
+    "id": "2612.41223",
+    "title": "Subcubic spanning trees with a prescribed set of odd-degree vertices",
+    "authors": [
+      "Tao Wang",
+      "Baoyindureng Wu"
+    ],
+    "date": "2026-12-24",
+    "paperVersion": 1,
+    "slug": "ore-odd-tree",
+    "name": "Moving two branches to prescribe the odd vertices",
+    "revision": "1a68eb45c9ab8ad02161370baa2834c1b986ea2e",
+    "files": [
+      "README.md",
+      "Transfer.lean",
+      "verify.py"
+    ],
+    "version": "4.37.1",
+    "question": "Suppose a graph on n ≥ 2 vertices satisfies deg(x)+deg(y) ≥ n+1 for every distinct nonadjacent pair. For each nonempty even-cardinality vertex set S, is there a spanning tree with degree one or three on S and degree two elsewhere?",
+    "section": "Question 4.2",
+    "answer": "Yes, by a proposed extension of the Wang–Wu starting construction. Once an admissible tree exists, only nonedges inside the prescribed set need the degree-sum bound.",
+    "kind": "Proof",
+    "check": "Written proof for review. Six Lean lemmas check the counting argument and decrease in linked leaves given the local tree data. Python constructs and checks 19,624 cases through order eight, 881 stalled configurations and 360 seeded cases. The full graph theorem is not formalized.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.41223"
+    ]
+  },
+  {
     "id": "2612.32287",
     "title": "Slow Coloring of Ferrers Rook Graphs",
     "authors": [

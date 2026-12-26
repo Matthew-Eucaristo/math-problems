@@ -1,5 +1,22 @@
 # Proof Index research audit · 26 December 2026
 
+## Prescribing every odd vertex under the nonedge degree sum
+
+**Q85, proposed answer.** [Tao Wang and Baoyindureng Wu](https://arxiv.org/abs/2612.41223v1) require a spanning tree with degrees one or three on a given nonempty even set and two off it. [Question 4.2, p. 12](https://arxiv.org/pdf/2612.41223v1#page=12) asks if the sum bound $n+1$ on nonedges suffices. We checked the [starting construction](https://arxiv.org/pdf/2612.41223v1#page=5), [rooted insertion](https://arxiv.org/pdf/2612.41223v1#page=3) and [obstruction counts](https://arxiv.org/pdf/2612.41223v1#page=8). The proposed extension moves two subtrees to a leaf whose neighbors include an omitted vertex. Each such transfer decreases the number of these leaves. The degree bound is only invoked on nonedges. Once a starting tree exists, the extension only needs the bound on nonedges inside the prescribed set.
+
+[Zheng and Wu, p. 17](https://arxiv.org/pdf/2503.17676v1#page=17) credit Liu and Wu for the all-odd, even-order result, without the degree cap in the reported statement. That special case has no separate entry here. Both versioned PDFs matched the inspected sources. SHA-256 in source order is `6208d58c07cc0be9acf37cb178b8bb9d5e46aabc54bd76e4667ee87d54e42f7a` and `5a636fd45360a3e8f9bcd76c1eecf4e5e3761a6c4bd4f433fbbacfa6bfd17c0f`.
+
+Run `python3 -I -B scripts/check_research.py ore-odd-tree` with Lean 4.37.1. The six Lean declarations check local counts, a choice between two moves given the rooted data and the drop in linked leaves. The starting tree, graph interpretation and surgeries remain written arguments. Python checked all 19,624 pairs obtained by taking one representative per eligible graph through order eight and every nonempty even set. The 1,261 instances outside Theorem 1.2 are part of that total. A separate targeted search exercised 881 stalled configurations, including 737 with a deficient omitted pair. The constructor also ran on 360 seeded inputs and special fixtures. A Prüfer round trip checks the returned trees independently. With Playwright and Chromium, `python3 -I -B scripts/check_ore_widget.py` checks all three displayed trees on desktop and mobile.
+
+Targeted arXiv searches covered subcubic spanning trees, prescribed parity, odd degree sets, Ore conditions and odd spanning trees. Left to Solve searches for the arXiv identifier and title phrases did not identify an exact target. The title fragment “prescribed set of odd” also found an unrelated problem on denominators. These are limited searches. No duplicate filing, novelty claim, peer review or upstream acceptance is implied.
+
+The index tracks 215 distinct questions with 98 answers including attributed results, 38 partial results and 79 open here. There are 105 research notes. The other 342 entries use a single series theorem.
+
+### Two open leads
+
+* [Q186, p. 17](https://arxiv.org/pdf/2612.26975v2#page=17). An increasing link across a skew cut must be decoded uniquely, and any new cross-block occurrence of the two middle inversions needs to be excluded. The paper's Example 7.1 illustrates the failure. No injection is asserted.
+* [Q124, pp. 18–19](https://arxiv.org/pdf/2612.31388v1#page=18). Run `python3 -I -B scripts/crosschecks/path_fibers.py` for two independent vertices per fiber over the eight-vertex path. All 5,048 vertex sets supporting a path were considered. A six-color search has no survivors, and a seven-color assignment passes. Sorting twins and assigning unused color names in first-use order preserves at least one representative of each possibility. An independent search by multiplicities along the base path gave the same prefix counts. This leaves general bases and arbitrary fibers open here. This exploratory check is excluded from the answer count.
+
 ## Slow coloring and a previously resolved spectral gap
 
 **Q175–Q177. One theorem, three answers.** [Mahoney and Rose, v1, p. 16](https://arxiv.org/pdf/2612.32287v1#page=16) ask about the sum-color cost of rectangles, Cartesian products and Ferrers boards. We prove equality with the chromatic sum for all claw-free graphs. The corresponding budget predicate in Lean requires a legal reply to every nonempty marking, with the bill and the next budget bounded by the present budget. Positive integer colors are represented by a schedule of independent sets. Its sum counts each vertex once for each slot up to and including the assigned one. Empty slots are allowed.

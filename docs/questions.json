@@ -1919,12 +1919,13 @@
       "page": 12,
       "section": "Question 4.2",
       "question": "Suppose a graph on n ≥ 2 vertices satisfies deg(x)+deg(y) ≥ n+1 for every distinct nonadjacent pair. For each nonempty even-cardinality vertex set S, is there a spanning tree with degree one or three on S and degree two elsewhere?",
-      "why": "The paper isolates the use of an adjacent pair in Lemma 3.2 and handles independent S. Search first among graphs whose low-degree adjacent vertices form a clique, and vary how many of them lie in S.",
-      "slug": "",
-      "test": "Every graph through seven vertices passes all prescribed sets. The complement has edge degree sums at most four, so its components are paths, cycles or claws. Prüfer enumeration checks 2,352 graph and marked-set pairs up to relabeling the graph.",
+      "why": "If an omitted vertex cannot be inserted, count the unavailable children in a rooted tree. Two whole branches can move to a linked leaf, decreasing the number of such leaves without changing the prescribed parities.",
+      "slug": "ore-odd-tree",
+      "test": "Yes, by a proposed extension of the Wang–Wu starting construction. Once an admissible tree exists, only nonedges inside the prescribed set need the degree-sum bound.",
       "group": "Graphs",
-      "status": "Open",
-      "number": 85
+      "status": "Answer",
+      "number": 85,
+      "recent": true
     },
     {
       "id": "2612.33132",
@@ -3144,8 +3145,7 @@
       "number": 175,
       "aliases": [
         136
-      ],
-      "recent": true
+      ]
     },
     {
       "id": "2612.32287",
@@ -3159,8 +3159,7 @@
       "status": "Answer",
       "group": "Graphs",
       "round": 3,
-      "number": 176,
-      "recent": true
+      "number": 176
     },
     {
       "id": "2612.32287",
@@ -3177,8 +3176,7 @@
       "number": 177,
       "aliases": [
         137
-      ],
-      "recent": true
+      ]
     },
     {
       "id": "2612.05879",
@@ -3514,8 +3512,7 @@
       "status": "Answer",
       "group": "Words & orders",
       "round": 3,
-      "number": 201,
-      "recent": true
+      "number": 201
     },
     {
       "id": "2612.13315",

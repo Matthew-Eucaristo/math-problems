@@ -108,6 +108,11 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 #diceGrid .scoreWin,#diceSwap b{background:var(--green);color:white}
 #diceSwap{font:600 17px/1.9 var(--mono);letter-spacing:.04em}
 #diceSwap b{border-radius:3px;padding:1px 0}
+#oreTree{display:block;width:100%;max-width:580px;margin:12px auto;font-family:var(--mono)}
+#oreInfo{border-top:1px solid #bdcbc4;padding-top:12px}
+#oreDetail{margin:6px 0}
+#oreSteps{gap:6px}
+#oreSteps button{font-size:14px;padding:8px}
 #rookBoard{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:430px;margin:15px auto}
 #rookBoard button{padding:9px 3px;font:700 16px var(--mono);color:var(--ink)}
 #rookBoard small{display:block;font-size:13px;margin-top:5px}
@@ -124,7 +129,7 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <header><div><div class="label">RESEARCH NOTES &nbsp; / &nbsp; DECEMBER 2026</div>
 <h1>@@N@@ entries<span style="color:var(--orange)">.</span></h1>
 <p>@@Q@@ questions from @@P@@ recent papers, @@EXT@@ more from earlier work, OEIS and Left to Solve, and @@I@@ empirical series identities evaluated with one shared proof. Browse @@M@@ notes, including earlier work.</p>
-<p>Read every note and save its code offline. <a href="#slow-claw-free">Play slow coloring</a>. <a href="#dice-density">Join two dice cycles</a>. <a href="#hofstadter-gaussian-rate">Compare Gaussian profiles</a> or <a href="#baxter-face-bijection">color an arc</a>. <a href="#mixed-cycle-obstructions">Test three paths</a>. <a href="#shortest-palindrome-witness">Split a binary word</a> or <a href="#cycle-reflection">reflect a cycle</a>. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
+<p>Read every note and save its code offline. <a href="#ore-odd-tree">Move two branches</a>. <a href="#slow-claw-free">Play slow coloring</a>. <a href="#dice-density">Join two dice cycles</a>. <a href="#hofstadter-gaussian-rate">Compare Gaussian profiles</a> or <a href="#baxter-face-bijection">color an arc</a>. <a href="#mixed-cycle-obstructions">Test three paths</a>. <a href="#shortest-palindrome-witness">Split a binary word</a> or <a href="#cycle-reflection">reflect a cycle</a>. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
 <figure><div class="label">FIG. 01 &nbsp; / &nbsp; GEOMETRY</div><h3>How many points keep six parts frozen?</h3>
 <p>Each part is a group of points. In a frozen partition every transfer would make two convex hulls intersect. Compare the sizes of two constructions.</p>
 <label for="dimension">Dimension <output id="dim">5</output></label>
@@ -172,6 +177,52 @@ all('button[data-name]').forEach(b=>b.onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b.nextElementSibling.textContent],{type:'text/plain;charset=utf-8'}));
  a.download=b.dataset.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 });
+// Three admissible trees in the order-13 example, with the same ambient graph.
+if ($('ore-odd-tree')) {
+ const panel=document.createElement('figure');
+ panel.className='wordDemo';
+ panel.innerHTML=`<div class="label">PRESCRIBED DEGREES &nbsp; / &nbsp; 13 VERTICES</div>
+ <h3>How can the tree reach 11 and 12?</h3>
+ <p>Circles must have degree 1 or 3. Squares must have degree 2. A dashed outline marks a vertex still outside the tree.</p>
+ <div id="oreSteps" class="actions" role="group" aria-label="Construction step">
+ <button>1. Start</button><button>2. Move branches</button><button>3. Finish</button></div>
+ <svg id="oreTree" viewBox="0 0 580 312" role="img"></svg>
+ <div id="oreInfo" aria-live="polite"><strong id="oreStats"></strong><p id="oreDetail"></p></div>`;
+ $('ore-odd-tree').querySelector('aside').after(panel);
+ const descriptions=[
+  'Every leaf has just one neighbor outside. At leaf 0, vertex 12 cannot enter by rerouting a single edge. The possible children 7, 8 and 9 all miss 0.',
+  'Move 1 and the subtree starting at 5 from vertex 4 to vertex 0. The degree of 0 rises from 1 to 3. The new leaf 4 sees neither 11 nor 12.',
+  'Move 1 from vertex 0 to vertex 2. Add 11 at 0 and 12 at 2. All eight circles now have odd degree. The five squares still have degree 2.'
+ ];
+ const switches=all('#oreSteps button');
+ function draw(step){
+  switches.forEach((b,i)=>b.setAttribute('aria-pressed',i===step));
+  const xy=[[78,86],[[78,230],[179,86],[401,230]][step],[502,230],[502,86],
+   ...Array.from({length:7},(_,i)=>[78+i*424/6,158]),[29,29],[551,283]];
+  const edges=[[4,0],[5,6],[6,7],[7,8],[8,9],[9,10],[10,2],[10,3]];
+  if(step===0)edges.push([4,1],[4,5]);
+  if(step===1)edges.push([0,1,true],[0,5,true]);
+  if(step===2)edges.push([0,5],[2,1,true],[0,11,true],[2,12,true]);
+  const degrees=xy.map(()=>0);
+  const lines=edges.map(([a,b,fresh])=>{
+   degrees[a]++;degrees[b]++;
+   const [x,y]=xy[a],[u,v]=xy[b];
+   return `<line data-edge="${a}-${b}" x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${fresh?'#ab3f25':'#546274'}" stroke-width="${fresh?6:3}"/>`;
+  });
+  const nodes=xy.map(([x,y],v)=>{
+   const d=degrees[v], square=v>=5&&v<=9;
+   const shape=square?'<rect x="-20" y="-20" width="40" height="40" rx="5"/>':'<circle r="22"/>';
+   return `<g transform="translate(${x},${y})" data-degree="${d}" data-vertex="${v}"><title>Vertex ${v}, ${d?'degree '+d:'outside'}</title><g stroke="${d?'#14634e':'#546274'}" stroke-width="2.5" stroke-dasharray="${d?'none':'5 4'}" fill="${d===3?'#14634e':'white'}">${shape}</g><text y="8" text-anchor="middle" fill="${d===3?'white':'#13243a'}" font-size="23" font-weight="600">${v}</text></g>`;
+  });
+  $('oreTree').innerHTML=lines.join('')+nodes.join('');
+  $('oreTree').setAttribute('aria-label',descriptions[step]);
+  const used=degrees.filter(d=>d).length, linked=step===2?0:degrees.slice(0,4).filter(d=>d===1).length;
+  $('oreStats').textContent=used+' of 13 vertices  ·  '+linked+' leaves next to an omitted vertex';
+  $('oreDetail').textContent=descriptions[step];
+ }
+ switches.forEach((b,i)=>b.onclick=()=>draw(i));
+ draw(0);
+}
 // Two independent classes induce paths and cycles on any rook board.
 if ($('slow-claw-free')) {
  const box=document.createElement('figure');

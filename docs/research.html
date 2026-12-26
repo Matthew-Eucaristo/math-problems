@@ -108,6 +108,11 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 #diceGrid .scoreWin,#diceSwap b{background:var(--green);color:white}
 #diceSwap{font:600 17px/1.9 var(--mono);letter-spacing:.04em}
 #diceSwap b{border-radius:3px;padding:1px 0}
+#oreTree{display:block;width:100%;max-width:580px;margin:12px auto;font-family:var(--mono)}
+#oreInfo{border-top:1px solid #bdcbc4;padding-top:12px}
+#oreDetail{margin:6px 0}
+#oreSteps{gap:6px}
+#oreSteps button{font-size:14px;padding:8px}
 #rookBoard{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:430px;margin:15px auto}
 #rookBoard button{padding:9px 3px;font:700 16px var(--mono);color:var(--ink)}
 #rookBoard small{display:block;font-size:13px;margin-top:5px}
@@ -123,8 +128,8 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <main><div id="index">
 <header><div><div class="label">RESEARCH NOTES &nbsp; / &nbsp; DECEMBER 2026</div>
 <h1>557 entries<span style="color:var(--orange)">.</span></h1>
-<p>201 questions from 82 recent papers, 14 more from earlier work, OEIS and Left to Solve, and 342 empirical series identities evaluated with one shared proof. Browse 104 notes, including earlier work.</p>
-<p>Read every note and save its code offline. <a href="#slow-claw-free">Play slow coloring</a>. <a href="#dice-density">Join two dice cycles</a>. <a href="#hofstadter-gaussian-rate">Compare Gaussian profiles</a> or <a href="#baxter-face-bijection">color an arc</a>. <a href="#mixed-cycle-obstructions">Test three paths</a>. <a href="#shortest-palindrome-witness">Split a binary word</a> or <a href="#cycle-reflection">reflect a cycle</a>. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
+<p>201 questions from 82 recent papers, 14 more from earlier work, OEIS and Left to Solve, and 342 empirical series identities evaluated with one shared proof. Browse 105 notes, including earlier work.</p>
+<p>Read every note and save its code offline. <a href="#ore-odd-tree">Move two branches</a>. <a href="#slow-claw-free">Play slow coloring</a>. <a href="#dice-density">Join two dice cycles</a>. <a href="#hofstadter-gaussian-rate">Compare Gaussian profiles</a> or <a href="#baxter-face-bijection">color an arc</a>. <a href="#mixed-cycle-obstructions">Test three paths</a>. <a href="#shortest-palindrome-witness">Split a binary word</a> or <a href="#cycle-reflection">reflect a cycle</a>. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
 <figure><div class="label">FIG. 01 &nbsp; / &nbsp; GEOMETRY</div><h3>How many points keep six parts frozen?</h3>
 <p>Each part is a group of points. In a frozen partition every transfer would make two convex hulls intersect. Compare the sizes of two constructions.</p>
 <label for="dimension">Dimension <output id="dim">5</output></label>
@@ -133,37 +138,16 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <div class="legend">Shared directions <strong id="new"></strong></div><div class="bar"><span id="short"></span></div>
 <p><a href="#thin-lift">See the construction and proof →</a></p></figure></header>
 <div class="band"><b>Identity</b> labels one exact substitution into a common theorem. The original conjectures are Simon Plouffe’s. OEIS data and adapted formulas © OEIS Foundation, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <b>Answer</b> covers the stated question under its assumptions. <b>Partial</b> covers a subcase, bound or restriction. <b>Open</b> gives a starting test or approach. Several questions can share a note. Formal checks apply only to the named Lean statements. These AI-assisted drafts carry no claim of priority, peer review or acceptance by Left to Solve.</div>
-<div class="actions"><input id="search" type="search" aria-label="Search the questions" placeholder="Search a question, source, author or ID…"><select id="round" aria-label="Research round"><option value="">All rounds</option><option value="recent">Latest results · 4</option><option value="3">Second collection · 446</option><option value="2">First 100</option></select><select id="subject" aria-label="Filter by subject"><option value="">All subjects</option><option>Dedekind eta</option><option>Euler products</option><option>Games &amp; strategies</option><option>Geometry &amp; numbers</option><option>Graphs</option><option>Jacobi theta</option><option>Lattice points</option><option>Lattice walks</option><option>Lattices</option><option>Left to Solve</option><option>OEIS</option><option>Permutations</option><option>Ramanujan theta</option><option>Triangular numbers</option><option>Words &amp; orders</option></select></div>
-<div class="filters"><button data-filter="" aria-pressed="true">All 557</button><button data-filter="Answer">Answers 97</button><button data-filter="Partial">Partial 38</button><button data-filter="Open">Open 80</button><button data-filter="Identity">Identities 342</button><span id="matches" aria-live="polite" class="compact"></span></div>
+<div class="actions"><input id="search" type="search" aria-label="Search the questions" placeholder="Search a question, source, author or ID…"><select id="round" aria-label="Research round"><option value="">All rounds</option><option value="recent">Latest results · 1</option><option value="3">Second collection · 446</option><option value="2">First 100</option></select><select id="subject" aria-label="Filter by subject"><option value="">All subjects</option><option>Dedekind eta</option><option>Euler products</option><option>Games &amp; strategies</option><option>Geometry &amp; numbers</option><option>Graphs</option><option>Jacobi theta</option><option>Lattice points</option><option>Lattice walks</option><option>Lattices</option><option>Left to Solve</option><option>OEIS</option><option>Permutations</option><option>Ramanujan theta</option><option>Triangular numbers</option><option>Words &amp; orders</option></select></div>
+<div class="filters"><button data-filter="" aria-pressed="true">All 557</button><button data-filter="Answer">Answers 98</button><button data-filter="Partial">Partial 38</button><button data-filter="Open">Open 79</button><button data-filter="Identity">Identities 342</button><span id="matches" aria-live="polite" class="compact"></span></div>
 <p id="empty" hidden>No matches. <button id="reset">Reset filters</button></p>
-<div id="cards"><section class="card" id="q175" data-round="3" data-recent="1" data-group="Graphs" data-status="Answer">
-<div class="label"><a href="#q175">Q175</a><span id="q136" class="alias">also Q136</span><b class="Answer">Answer</b>Graphs</div>
-<h3>Does slow coloring on every m by n rectangular rook graph with m ≤ n cost exactly m·n(n+1)/2?</h3>
-<p>Yes. On an m by n rectangle with m ≤ n the cost and chromatic sum are both m·n(n+1)/2.</p>
-<details><summary>Approach and source</summary><p>Use a cyclic row schedule. At each marking shift independent sets toward the current move, from the latest slot back to the first.</p>
-<p>Slow Coloring of Ferrers Rook Graphs<br>Thomas Mahoney, Joe Rose IV · 2026-12-19</p></details>
-<footer><a class="cta" href="#slow-claw-free">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.32287v1#page=16" target="_blank" rel="noopener noreferrer">2612.32287v1 · p. 16 ↗</a><span>Conjecture 3.10</span></footer></section>
-<section class="card" id="q176" data-round="3" data-recent="1" data-group="Graphs" data-status="Answer">
-<div class="label"><a href="#q176">Q176</a><b class="Answer">Answer</b>Graphs</div>
-<h3>Does the same slow-color cost formula hold for H □ Kₙ whenever H has m ≤ n vertices?</h3>
-<p>For every H on m ≤ n vertices, H □ Kₙ has that same cost and chromatic sum.</p>
-<details><summary>Approach and source</summary><p>The row cliques still force the lower bound, and any legal Painter strategy for the full rectangle remains legal after deleting conflicts.</p>
-<p>Slow Coloring of Ferrers Rook Graphs<br>Thomas Mahoney, Joe Rose IV · 2026-12-19</p></details>
-<footer><a class="cta" href="#slow-claw-free">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.32287v1#page=16" target="_blank" rel="noopener noreferrer">2612.32287v1 · p. 16 ↗</a><span>Conjecture 3.11</span></footer></section>
-<section class="card" id="q177" data-round="3" data-recent="1" data-group="Graphs" data-status="Answer">
-<div class="label"><a href="#q177">Q177</a><span id="q137" class="alias">also Q137</span><b class="Answer">Answer</b>Graphs</div>
-<h3>Does the slow-color minimax score equal the chromatic sum for every Ferrers rook graph?</h3>
-<p>Equality holds for every Ferrers diagram, every finite rook board and every claw-free graph.</p>
-<details><summary>Approach and source</summary><p>In a claw-free graph two independent sets induce disjoint paths and even cycles. Split their components into two slots so every marked vertex is paid for.</p>
-<p>Slow Coloring of Ferrers Rook Graphs<br>Thomas Mahoney, Joe Rose IV · 2026-12-19</p></details>
-<footer><a class="cta" href="#slow-claw-free">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.32287v1#page=16" target="_blank" rel="noopener noreferrer">2612.32287v1 · p. 16 ↗</a><span>Conjecture 3.12</span></footer></section>
-<section class="card" id="q201" data-round="3" data-recent="1" data-group="Words &amp; orders" data-status="Answer">
-<div class="label"><a href="#q201">Q201</a><b class="Answer">Answer</b>Words &amp; orders</div>
-<h3>Does the unnormalized exchange Laplacian on Catalan paths of semilength n have spectral gap exactly n for every n ≥ 2?</h3>
-<p>Previously solved by Chen and Peres, arXiv:2612.20487v1, Theorem 1.2. The unnormalized gap is n. The eigenspace has dimension one for n = 2 and two for n ≥ 3.</p>
-<details><summary>Approach and source</summary><p>A legal exchange arises from just one unordered pair and from two ordered pairs. The two walk conventions therefore use different denominators.</p>
-<p>Mixing Time of a Random Transpositions Chain on Dyck Paths<br>Gabriel Najmias, Prasad Tetali · 2026-12-08</p></details>
-<footer><a class="cta" href="#dyck-exchange-normalization">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.13484v1#page=16" target="_blank" rel="noopener noreferrer">2612.13484v1 · p. 16 ↗</a><span>§6(2), exact spectral gap</span></footer></section>
+<div id="cards"><section class="card" id="q85" data-round="2" data-recent="1" data-group="Graphs" data-status="Answer">
+<div class="label"><a href="#q85">Q085</a><b class="Answer">Answer</b>Graphs</div>
+<h3>Suppose a graph on n ≥ 2 vertices satisfies deg(x)+deg(y) ≥ n+1 for every distinct nonadjacent pair. For each nonempty even-cardinality vertex set S, is there a spanning tree with degree one or three on S and degree two elsewhere?</h3>
+<p>Yes, by a proposed extension of the Wang–Wu starting construction. Once an admissible tree exists, only nonedges inside the prescribed set need the degree-sum bound.</p>
+<details><summary>Approach and source</summary><p>If an omitted vertex cannot be inserted, count the unavailable children in a rooted tree. Two whole branches can move to a linked leaf, decreasing the number of such leaves without changing the prescribed parities.</p>
+<p>Subcubic spanning trees with a prescribed set of odd-degree vertices<br>Tao Wang, Baoyindureng Wu · 2026-12-24</p></details>
+<footer><a class="cta" href="#ore-odd-tree">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.41223v1#page=12" target="_blank" rel="noopener noreferrer">2612.41223v1 · p. 12 ↗</a><span>Question 4.2</span></footer></section>
 <section class="card" id="q213" data-round="8" data-recent="0" data-group="Left to Solve" data-status="Answer">
 <div class="label"><a href="#q213">Q213</a><b class="Answer">Answer</b>Left to Solve</div>
 <h3>Which recurrence holds for the A000382 program, and does one quarter of the fourth cyclic permutation column give the same answer?</h3>
@@ -745,6 +729,27 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <details><summary>Approach and source</summary><p>Condition on the number of dots shared by a prefix and the bottom strip. The conditional law then depends on a smaller overlap profile.</p>
 <p>Avoiding All Patterns Except One<br>Karolína Jediná, Vít Jelínek · 2026-12-09</p></details>
 <footer><a class="cta" href="#admissible-overlap-limits">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.14788v1#page=16" target="_blank" rel="noopener noreferrer">2612.14788v1 · p. 16 ↗</a><span>§5, concluding remarks</span></footer></section>
+<section class="card" id="q175" data-round="3" data-recent="0" data-group="Graphs" data-status="Answer">
+<div class="label"><a href="#q175">Q175</a><span id="q136" class="alias">also Q136</span><b class="Answer">Answer</b>Graphs</div>
+<h3>Does slow coloring on every m by n rectangular rook graph with m ≤ n cost exactly m·n(n+1)/2?</h3>
+<p>Yes. On an m by n rectangle with m ≤ n the cost and chromatic sum are both m·n(n+1)/2.</p>
+<details><summary>Approach and source</summary><p>Use a cyclic row schedule. At each marking shift independent sets toward the current move, from the latest slot back to the first.</p>
+<p>Slow Coloring of Ferrers Rook Graphs<br>Thomas Mahoney, Joe Rose IV · 2026-12-19</p></details>
+<footer><a class="cta" href="#slow-claw-free">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.32287v1#page=16" target="_blank" rel="noopener noreferrer">2612.32287v1 · p. 16 ↗</a><span>Conjecture 3.10</span></footer></section>
+<section class="card" id="q176" data-round="3" data-recent="0" data-group="Graphs" data-status="Answer">
+<div class="label"><a href="#q176">Q176</a><b class="Answer">Answer</b>Graphs</div>
+<h3>Does the same slow-color cost formula hold for H □ Kₙ whenever H has m ≤ n vertices?</h3>
+<p>For every H on m ≤ n vertices, H □ Kₙ has that same cost and chromatic sum.</p>
+<details><summary>Approach and source</summary><p>The row cliques still force the lower bound, and any legal Painter strategy for the full rectangle remains legal after deleting conflicts.</p>
+<p>Slow Coloring of Ferrers Rook Graphs<br>Thomas Mahoney, Joe Rose IV · 2026-12-19</p></details>
+<footer><a class="cta" href="#slow-claw-free">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.32287v1#page=16" target="_blank" rel="noopener noreferrer">2612.32287v1 · p. 16 ↗</a><span>Conjecture 3.11</span></footer></section>
+<section class="card" id="q177" data-round="3" data-recent="0" data-group="Graphs" data-status="Answer">
+<div class="label"><a href="#q177">Q177</a><span id="q137" class="alias">also Q137</span><b class="Answer">Answer</b>Graphs</div>
+<h3>Does the slow-color minimax score equal the chromatic sum for every Ferrers rook graph?</h3>
+<p>Equality holds for every Ferrers diagram, every finite rook board and every claw-free graph.</p>
+<details><summary>Approach and source</summary><p>In a claw-free graph two independent sets induce disjoint paths and even cycles. Split their components into two slots so every marked vertex is paid for.</p>
+<p>Slow Coloring of Ferrers Rook Graphs<br>Thomas Mahoney, Joe Rose IV · 2026-12-19</p></details>
+<footer><a class="cta" href="#slow-claw-free">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.32287v1#page=16" target="_blank" rel="noopener noreferrer">2612.32287v1 · p. 16 ↗</a><span>Conjecture 3.12</span></footer></section>
 <section class="card" id="q178" data-round="3" data-recent="0" data-group="Words &amp; orders" data-status="Partial">
 <div class="label"><a href="#q178">Q178</a><b class="Partial">Partial</b>Words &amp; orders</div>
 <h3>For which lengths n is every upward-closed subset of the proper nontrivial divisors realizable as the increasing-root counts of a permutation?</h3>
@@ -906,6 +911,13 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <details><summary>Approach and source</summary><p>The known counterexamples demonstrate that a small expected frequency does not by itself control conditioning on absence.</p>
 <p>Asymptotic popularities of consecutive patterns in permutations<br>Igor Kleiner · 2026-12-02</p></details>
 <footer><a class="cta" href="#zero-popularity-growth">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.19116v2#page=27" target="_blank" rel="noopener noreferrer">2612.19116v2 · p. 27 ↗</a><span>§11, deletion of rare patterns</span></footer></section>
+<section class="card" id="q201" data-round="3" data-recent="0" data-group="Words &amp; orders" data-status="Answer">
+<div class="label"><a href="#q201">Q201</a><b class="Answer">Answer</b>Words &amp; orders</div>
+<h3>Does the unnormalized exchange Laplacian on Catalan paths of semilength n have spectral gap exactly n for every n ≥ 2?</h3>
+<p>Previously solved by Chen and Peres, arXiv:2612.20487v1, Theorem 1.2. The unnormalized gap is n. The eigenspace has dimension one for n = 2 and two for n ≥ 3.</p>
+<details><summary>Approach and source</summary><p>A legal exchange arises from just one unordered pair and from two ordered pairs. The two walk conventions therefore use different denominators.</p>
+<p>Mixing Time of a Random Transpositions Chain on Dyck Paths<br>Gabriel Najmias, Prasad Tetali · 2026-12-08</p></details>
+<footer><a class="cta" href="#dyck-exchange-normalization">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.13484v1#page=16" target="_blank" rel="noopener noreferrer">2612.13484v1 · p. 16 ↗</a><span>§6(2), exact spectral gap</span></footer></section>
 <section class="card" id="q202" data-round="3" data-recent="0" data-group="Words &amp; orders" data-status="Answer">
 <div class="label"><a href="#q202">Q202</a><b class="Answer">Answer</b>Words &amp; orders</div>
 <h3>Is there a direct bijection from nonempty faces of the Baxter-tableau cubical complex Xₙ to two-colored noncrossing partitions on n+1 vertices?</h3>
@@ -1529,13 +1541,6 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <details><summary>Approach and source</summary><p>The source gives obstructions at edge connectivity two. Replace its two-terminal cuts by three-edge cuts and track which partially completed connected pieces can pass across them, starting with cubic graphs and s = 5.</p>
 <p>Simple cubic graphs without connected s-partitions<br>János Barát, Zoltán L. Blázsik, Edita Má\vcajová, Ján Mazák · 2026-12-24</p></details>
 <footer><a href="https://arxiv.org/pdf/2612.40746v1#page=1" target="_blank" rel="noopener noreferrer">2612.40746v1 · p. 1 ↗</a><span>Conjecture 1.1</span></footer></section>
-<section class="card" id="q85" data-round="2" data-recent="0" data-group="Graphs" data-status="Open">
-<div class="label"><a href="#q85">Q085</a><b class="Open">Open</b>Graphs</div>
-<h3>Suppose a graph on n ≥ 2 vertices satisfies deg(x)+deg(y) ≥ n+1 for every distinct nonadjacent pair. For each nonempty even-cardinality vertex set S, is there a spanning tree with degree one or three on S and degree two elsewhere?</h3>
-<p>Every graph through seven vertices passes all prescribed sets. The complement has edge degree sums at most four, so its components are paths, cycles or claws. Prüfer enumeration checks 2,352 graph and marked-set pairs up to relabeling the graph.</p>
-<details><summary>Approach and source</summary><p>The paper isolates the use of an adjacent pair in Lemma 3.2 and handles independent S. Search first among graphs whose low-degree adjacent vertices form a clique, and vary how many of them lie in S.</p>
-<p>Subcubic spanning trees with a prescribed set of odd-degree vertices<br>Tao Wang, Baoyindureng Wu · 2026-12-24</p></details>
-<footer><a href="https://arxiv.org/pdf/2612.41223v1#page=12" target="_blank" rel="noopener noreferrer">2612.41223v1 · p. 12 ↗</a><span>Question 4.2</span></footer></section>
 <section class="card" id="q86" data-round="2" data-recent="0" data-group="Graphs" data-status="Answer">
 <div class="label"><a href="#q86">Q086</a><b class="Answer">Answer</b>Graphs</div>
 <h3>Which connected graphs have maximum guaranteed separation exactly one for two walkers jointly visiting every vertex, under either the rule that exactly one moves along an edge each turn or the rule that both must move?</h3>
@@ -7933,6 +7938,767 @@ if __name__ == &quot;__main__&quot;:
 <a class="archive" href="#rajchgot-denominator"><span>2612.29788</span>A denominator for every pair of Rajchgot defects →</a>
 <a class="archive" href="#partition-offsets"><span>2612.35794</span>When the partition graphs stabilize →</a></div>
 </div>
+<article id="ore-odd-tree" hidden>
+<a class="back" href="#index">← Question index</a>
+<div class="label">2612.41223v1 · Question 4.2 <a href="#q85">Q085</a></div>
+<h1>Moving two branches to prescribe the odd vertices</h1>
+<aside><b>Verification scope</b><br>Written proof for review. Six Lean lemmas check the counting argument and decrease in linked leaves given the local tree data. Python constructs and checks 19,624 cases through order eight, 881 stalled configurations and 360 seeded cases. The full graph theorem is not formalized. <a href="#ore-odd-tree-files">Source files ↓</a></aside>
+<p><strong>Proposed answer to <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.41223v1#page=12">Wang and Wu, Question 4.2</a>. Yes.</strong> Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math> be a finite simple undirected graph on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n\ge2</annotation></semantics></math> vertices. Suppose every nonedge <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">xy</annotation></semantics></math> between distinct vertices satisfies</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>G</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>d</mi><mi>G</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mi>n</mi><mo>+</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">d_G(x)+d_G(y)\ge n+1.</annotation></semantics></math></p>
+<p>For every nonempty even-sized <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>⊆</mo><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S\subseteq V(G)</annotation></semantics></math> there is a spanning tree with degrees <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math> on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> and degree <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math> everywhere else.</p>
+<p>Here is the useful move. A leaf that sees an omitted vertex would be a good place to grow the tree. If all attempts to grow there fail, find a degree-three vertex that sees no omitted vertex. Move both its child subtrees to the leaf. The two vertices exchange their degrees, so the prescription still holds. The number of leaves seeing an omitted vertex goes down by one. The counting argument below finds a place to make this move.</p>
+<h2 id="ore-odd-tree-what-the-proof-uses">What the proof uses</h2>
+<p>Call a tree <strong>admissible</strong> if it contains at least two vertices, covers <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>\</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">W=V(G)\setminus S</annotation></semantics></math>, and satisfies the required degrees at every vertex it contains. We use <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.41223v1#page=5">Wang and Wu, Proposition 2.4, pp. 5–7</a> for the starting tree. Their <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.41223v1#page=2">Theorem 1.2</a> additionally assumes the degree sum on all pairs in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>. The starting construction only needs it on nonedges, as detailed below. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n=2</annotation></semantics></math> the hypothesis forces an edge and the result is immediate.</p>
+<p>The extension argument needs even less. <strong>Given any admissible tree, it suffices to impose the degree sum on nonadjacent pairs inside <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>.</strong> In particular, this weaker condition suffices if there is a path with two distinct ends in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> and internal vertex set exactly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>.</p>
+<p>We use the rooted insertion from <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.41223v1#page=3">Lemma 2.1</a> and the counts underlying <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.41223v1#page=8">Lemma 3.1 and (7)</a>. The two-child transfer below bypasses the adjacent-pair estimate (9). For context, <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2503.17676v1#page=17">Zheng and Wu, p. 17</a> already report a result of Liu and Wu on an all-odd spanning tree for even order. Here we require a subcubic tree and allow arbitrary prescribed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>.</p>
+<h2 id="ore-odd-tree-1-try-to-add-two-leaves">1. Try to add two leaves</h2>
+<p>Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>G</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>\</mo><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">R=V(G)\setminus V(T)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>R</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">r=|R|</annotation></semantics></math>. Since every tree has an even number of odd-degree vertices and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><mi>S</mi><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|S|</annotation></semantics></math> is even, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> is even. Assume <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">r\ge2</annotation></semantics></math>. Define <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>X</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>N</mi><mi>G</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∩</mo><mi>X</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">d_X(v)=|N_G(v)\cap X|</annotation></semantics></math> for any vertex set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>. For an omitted vertex <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> put</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mi>y</mi></msub><mo>=</mo><msub><mi>N</mi><mi>G</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∩</mo><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>b</mi><mi>y</mi></msub><mo>=</mo><munder><mo>∑</mo><mrow><mi>v</mi><mo>∈</mo><msub><mi>B</mi><mi>y</mi></msub></mrow></munder><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>−</mo><msub><mi>d</mi><mi>T</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">B_y=N_G(y)\cap V(T),\qquad b_y=\sum_{v\in B_y}(2-d_T(v)).</annotation></semantics></math></p>
+<p>With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math> the leaves and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> the degree-three vertices, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>y</mi></msub><mo>=</mo><msub><mi>d</mi><mi>L</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>d</mi><mi>C</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">b_y=d_L(y)-d_C(y)</annotation></semantics></math>.</p>
+<p>To add <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> and increase the old degree of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>∈</mo><mi>S</mi><mo>∩</mo><mi>V</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">a\in S\cap V(T)</annotation></semantics></math> by one, use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">ay</annotation></semantics></math> if present. Otherwise root the tree at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>. If some <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><msub><mi>B</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">v\in B_y</annotation></semantics></math> has a child <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> adjacent to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>, replace <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mi>w</mi></mrow><annotation encoding="application/x-tex">vw</annotation></semantics></math> by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>w</mi></mrow><annotation encoding="application/x-tex">aw</annotation></semantics></math> and add <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">vy</annotation></semantics></math>. The detached subtree at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> rejoins the root. Only <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> gains degree among the old vertices.</p>
+<p>If this fails, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">ay</annotation></semantics></math> is a nonedge. The children of all vertices of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>y</mi></msub><annotation encoding="application/x-tex">B_y</annotation></semantics></math> are distinct, all miss <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>, and there are</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>D</mi><mi>y</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><munder><mo>∑</mo><mrow><mi>v</mi><mo>∈</mo><msub><mi>B</mi><mi>y</mi></msub></mrow></munder><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>d</mi><mi>T</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>d</mi><mi>G</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>d</mi><mi>R</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>b</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">|D_y|=\sum_{v\in B_y}(d_T(v)-1)=d_G(y)-d_R(y)-b_y</annotation></semantics></math></p>
+<p>of them. They and the vertices of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> adjacent to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math> occupy disjoint places among the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mi>r</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-r-1</annotation></semantics></math> non-root vertices. Thus</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>R</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>d</mi><mi>R</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>b</mi><mi>y</mi></msub><mo>≥</mo><mi>r</mi><mo>+</mo><mn>2</mn><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">d_R(a)+d_R(y)+b_y\ge r+2. \qquad (1)</annotation></semantics></math></p>
+<p>Here we used the degree sum <strong>only on the nonedge <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">ay</annotation></semantics></math></strong>. The calculation also holds at an intermediate tree with a leaf already inserted, using its current omitted set and degrees.</p>
+<p>Call a leaf linked if it has an omitted neighbor. Try the following extensions.</p>
+<ul>
+<li>If a leaf sees two omitted vertices, attach both there.</li>
+<li>If no leaf is linked, pick any leaf and add any two distinct omitted vertices successively there by the insertion rule. For the first, the left side of (1) is at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r-1</annotation></semantics></math> because <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>y</mi></msub><mo>≤</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b_y\le0</annotation></semantics></math>. For the second, the root still has no omitted neighbor, and only the new leaf can contribute positively. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mi>′</mi><mo>=</mo><mi>r</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r&#39;=r-1</annotation></semantics></math> the left side is at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mi>′</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">(r&#39;-1)+1</annotation></semantics></math>. Both insertions succeed.</li>
+<li>Otherwise each linked leaf <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> sees exactly one omitted vertex <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>. Try inserting any <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>∈</mo><mi>R</mi><mo>\</mo><mo stretchy="false" form="prefix">{</mo><mi>z</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">y\in R\setminus\{z\}</annotation></semantics></math> at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> first, then attach <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> directly. Try every such choice.</li>
+</ul>
+<p>Suppose all attempts fail. Every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>∈</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">y\in R</annotation></semantics></math> must have a leaf neighbor. Indeed, if one has none, choose any linked leaf <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>. Its neighbor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> differs from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>, and the left side of (1) is at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">1+(r-1)+0</annotation></semantics></math>. Now each <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> can be tested at a leaf linked to a different omitted vertex. Hence</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>y</mi></msub><mo>≥</mo><mi>r</mi><mo>+</mo><mn>1</mn><mo>−</mo><msub><mi>d</mi><mi>R</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mn>2</mn><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>∈</mo><mi>R</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">b_y\ge r+1-d_R(y)\ge 2\qquad(y\in R). \qquad (2)</annotation></semantics></math></p>
+<h2 id="ore-odd-tree-2-count-two-kinds-of-unavailable-vertices">2. Count two kinds of unavailable vertices</h2>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mn>0</mn></msub><annotation encoding="application/x-tex">C_0</annotation></semantics></math> consist of vertices in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> with no neighbor in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>. Since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>L</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>C</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">|L|=|C|+2</annotation></semantics></math> and each leaf meets at most one vertex of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mrow><mi>x</mi><mo>∈</mo><mi>R</mi></mrow></munder><msub><mi>b</mi><mi>x</mi></msub><mo>≤</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>L</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>C</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>C</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>C</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>+</mo><mn>2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\sum_{x\in R} b_x
+\le |L|-(|C|-|C_0|)=|C_0|+2.</annotation></semantics></math></p>
+<p>Fix any linked leaf <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>, its omitted neighbor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>, and any <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>∈</mo><mi>R</mi><mo>\</mo><mo stretchy="false" form="prefix">{</mo><mi>z</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">y\in R\setminus\{z\}</annotation></semantics></math>. By (2) we have <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>C</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>≥</mo><msub><mi>b</mi><mi>y</mi></msub><mo>+</mo><msub><mi>b</mi><mi>z</mi></msub><mo>−</mo><mn>2</mn><mo>≥</mo><msub><mi>b</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">|C_0|\ge b_y+b_z-2\ge b_y</annotation></semantics></math>.</p>
+<p>Root at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> again. The root has exactly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>G</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d_G(a)-1</annotation></semantics></math> neighbors in the tree's vertex set. The number of non-root vertices it misses <strong>outside</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>y</mi></msub><annotation encoding="application/x-tex">D_y</annotation></semantics></math> is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><mi>n</mi><mo>−</mo><mi>r</mi><mo>−</mo><msub><mi>d</mi><mi>G</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>D</mi><mi>y</mi></msub><mo stretchy="true" form="postfix">|</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mi>n</mi><mo>−</mo><mi>r</mi><mo>−</mo><msub><mi>d</mi><mi>G</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>d</mi><mi>G</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>d</mi><mi>R</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>b</mi><mi>y</mi></msub></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>≤</mo><msub><mi>b</mi><mi>y</mi></msub><mo>+</mo><msub><mi>d</mi><mi>R</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>r</mi><mo>−</mo><mn>1</mn></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mo>≤</mo><msub><mi>b</mi><mi>y</mi></msub><mo>−</mo><mn>2</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+n-r-d_G(a)-|D_y|
+&amp;=n-r-d_G(a)-d_G(y)+d_R(y)+b_y\\
+&amp;\le b_y+d_R(y)-r-1\\
+&amp;\le b_y-2 .
+\end{aligned}
+</annotation></semantics></math></p>
+<p>For each <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>∈</mo><msub><mi>C</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">c\in C_0</annotation></semantics></math>, take its two children. These pairs are disjoint. Every one of their vertices lies outside <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>y</mi></msub><annotation encoding="application/x-tex">D_y</annotation></semantics></math> since it has a unique parent and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>∉</mo><msub><mi>B</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">c\notin B_y</annotation></semantics></math>. If every pair had a member missing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>, there would be at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>C</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">|</mo></mrow><mo>≥</mo><msub><mi>b</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">|C_0|\ge b_y</annotation></semantics></math> misses outside <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>y</mi></msub><annotation encoding="application/x-tex">D_y</annotation></semantics></math>. This contradicts the bound <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>b</mi><mi>y</mi></msub><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">b_y-2</annotation></semantics></math>. In fact at least two pairs are fully adjacent to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>.</p>
+<h2 id="ore-odd-tree-3-transfer-and-finish">3. Transfer and finish</h2>
+<p>Choose such a pair <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>,</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p,q</annotation></semantics></math> with parent <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>. Replace <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>p</mi><mo>,</mo><mi>c</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">cp,cq</annotation></semantics></math> by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>p</mi><mo>,</mo><mi>a</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">ap,aq</annotation></semantics></math>. The root is outside both detached subtrees, so this reconnects three components into a tree. Neither new edge was a tree edge. Only <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math> change degrees, from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math> and from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>, respectively. Both lie in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>.</p>
+<p>The omitted set stays fixed. We lose the linked leaf <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> and gain an unlinked leaf <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>. Repeat. With each move either <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> goes down by two or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> stays fixed and the number of linked leaves goes down by one. This proves termination at a spanning tree. The extension never needs to compare degrees of adjacent vertices, even when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> is a clique.</p>
+<p>The proof gives a polynomial algorithm. For example, there are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n^2)</annotation></semantics></math> iterations including transfers. A straightforward scan tests <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n^2)</annotation></semantics></math> pairs per iteration with a rooted traversal for each. This suffices without optimizing the running time.</p>
+<h2 id="ore-odd-tree-why-the-cited-starting-construction-applies">Why the cited starting construction applies</h2>
+<p>Here is a guide to checking the dependency under the weaker hypothesis.</p>
+<ol type="1">
+<li><a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.41223v1#page=4">Lemma 2.2, p. 4</a> reduces a path cover of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>W</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">G[W]</annotation></semantics></math> by concatenations and edge exchanges. At termination ends on different paths are nonadjacent. Only such ends are compared to derive (2) of the paper. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">t\ge2</annotation></semantics></math> paths, the two sets of neighbors in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> have intersection of size at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t+1</annotation></semantics></math>.</li>
+<li>For a single path, Lemma 2.3 attaches two distinct vertices of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>, changing the path if needed. The connectivity argument compares vertices in different components after deletion. Both cycle closures use the degree bound only when the ends are nonadjacent. In the auxiliary closure both ends are old vertices of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>. For empty <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math> one edge suffices.</li>
+<li>For several paths, Proposition 2.4 joins three marked ends from different components through one vertex of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> whenever possible. With two or three components left, it uses pair connectors and fills the remaining marks with distinct leaves. These choices use the path-end bounds, set counts and actual edges. A connector still of degree two is raised to three by Lemma 2.1, whose only degree comparison is on a nonedge. This completes the dependency check. The authors also identify the first use on an adjacent pair in <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.41223v1#page=12">`4.2</a>.</li>
+</ol>
+<h2 id="ore-odd-tree-a-transfer-you-can-trace">A transfer you can trace</h2>
+<p>Use vertices <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">0,\ldots,12</annotation></semantics></math>. Make a tree from the path <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>9</mn><mo>,</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">4,5,6,7,8,9,10</annotation></semantics></math>, with leaves <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0,1</annotation></semantics></math> at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">2,3</annotation></semantics></math> at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math>. Mark the leaves, both ends of the path, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>11</mn><mo>,</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">11,12</annotation></semantics></math> as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>.</p>
+<p>In the ambient graph join <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>11</mn><annotation encoding="application/x-tex">11</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">0,1,6,7,8,12</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>12</mn><annotation encoding="application/x-tex">12</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">2,3,6,7,8,11</annotation></semantics></math>. Among <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">0,\ldots,10</annotation></semantics></math> use every edge except those from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{0,1\}</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>7</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>9</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{7,8,9\}</annotation></semantics></math> and from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{2,3\}</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>5</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>7</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{5,6,7\}</annotation></semantics></math>. Every nonedge has degree sum at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>14</mn><annotation encoding="application/x-tex">14</annotation></semantics></math>, but the adjacent pair <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>11</mn><mo>,</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">11,12</annotation></semantics></math> has sum <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>12</mn><annotation encoding="application/x-tex">12</annotation></semantics></math>.</p>
+<p>Root at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math> and try to insert <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>12</mn><annotation encoding="application/x-tex">12</annotation></semantics></math>. Its neighbors' children are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">7,8,9</annotation></semantics></math>, precisely the three old vertices missed by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>. All four linked leaves have this obstruction by symmetry. Move children <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">1,5</annotation></semantics></math> from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>. Now replace edge <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{0,1\}</annotation></semantics></math> by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{2,1\}</annotation></semantics></math>, join <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>11</mn><annotation encoding="application/x-tex">11</annotation></semantics></math> and join <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>12</mn><annotation encoding="application/x-tex">12</annotation></semantics></math>. This gives the requested tree.</p>
+<h2 id="ore-odd-tree-reproduction-and-scope">Reproduction and scope</h2>
+<p>Run <code>python3 -I -B verify.py</code> with Python 3.10 or later. The <a href="#ore-odd-tree-verify.py">constructor</a> accepts a simple undirected adjacency dictionary on <code>range(n)</code> and a set <code>S</code>. Its function <code>solve(G, S)</code> returns a tree. The checker peels leaves after each move, then independently encodes and decodes the final tree by a Prüfer word. Vertices of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> must occur zero or twice, and all others once.</p>
+<ul>
+<li>Through order eight the program tests 19,624 graph and set pairs, including 1,261 outside Theorem 1.2. It takes one representative per graph isomorphism class and <strong>every</strong> nonempty even subset on each representative. It generates complements by vertex addition, retaining endpoint degree sums at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">n-3</annotation></semantics></math> on each edge. This bound is hereditary with the final <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> fixed. Refining vertex colors and minimizing over within-class orders removes isomorphic copies.</li>
+<li>A separate search subdivides the five edges of a tree with four leaves and two branch vertices. It assigns the four leaves in pairs to two omitted vertices and varies the omitted neighborhoods of up to five subdivision vertices. It deletes all edges that would allow a one-edge insertion at a linked leaf. Among 97,995 assignments it tests 881 surviving graphs with the required tree and degree sums. Of these, 737 have a deficient adjacent omitted pair. Every run uses a transfer and finishes. These are test configurations, with possible isomorphisms.</li>
+<li>The order-13 example, connector correction, two successive insertions at an unlinked leaf and 360 seeded instances through order 46 are also checked.</li>
+</ul>
+<p>Run <code>lean -DwarningAsError=true Transfer.lean</code> with Lean 4.37.1. The <a href="#ore-odd-tree-Transfer.lean">six declarations</a> check the incidence inequalities, the choice of a rerouting edge or a complete pair of children given the rooted partition and counts, and the decrease in linked leaves given the exchange. The passage from graphs to this partition, validity of the tree operations, starting construction and general theorem remain written mathematics. This proposal needs independent mathematical review.</p>
+
+<h2 id="ore-odd-tree-files">Proof and verification files</h2>
+<p>Files embedded from revision <code>1a68eb45c9ab8ad02161370baa2834c1b986ea2e</code>. Save them together. Use Lean 4.37.1 and Python 3.10+ as described above. Keep assertions enabled.</p>
+<details class="file" id="ore-odd-tree-README.md"><summary>README.md</summary><button type="button" data-name="README.md">Save file ↓</button><pre><code># Moving two branches to prescribe the odd vertices
+
+**Proposed answer to [Wang and Wu, Question 4.2](https://arxiv.org/pdf/2612.41223v1#page=12). Yes.** Let $G$ be a finite simple undirected graph on $n\ge2$ vertices. Suppose every nonedge $xy$ between distinct vertices satisfies
+
+$$d_G(x)+d_G(y)\ge n+1.$$
+
+For every nonempty even-sized $S\subseteq V(G)$ there is a spanning tree with degrees $1$ or $3$ on $S$ and degree $2$ everywhere else.
+
+Here is the useful move. A leaf that sees an omitted vertex would be a good place to grow the tree. If all attempts to grow there fail, find a degree-three vertex that sees no omitted vertex. Move both its child subtrees to the leaf. The two vertices exchange their degrees, so the prescription still holds. The number of leaves seeing an omitted vertex goes down by one. The counting argument below finds a place to make this move.
+
+## What the proof uses
+
+Call a tree **admissible** if it contains at least two vertices, covers $W=V(G)\setminus S$, and satisfies the required degrees at every vertex it contains. We use [Wang and Wu, Proposition 2.4, pp. 5–7](https://arxiv.org/pdf/2612.41223v1#page=5) for the starting tree. Their [Theorem 1.2](https://arxiv.org/pdf/2612.41223v1#page=2) additionally assumes the degree sum on all pairs in $S$. The starting construction only needs it on nonedges, as detailed below. For $n=2$ the hypothesis forces an edge and the result is immediate.
+
+The extension argument needs even less. **Given any admissible tree, it suffices to impose the degree sum on nonadjacent pairs inside $S$.** In particular, this weaker condition suffices if there is a path with two distinct ends in $S$ and internal vertex set exactly $W$.
+
+We use the rooted insertion from [Lemma 2.1](https://arxiv.org/pdf/2612.41223v1#page=3) and the counts underlying [Lemma 3.1 and (7)](https://arxiv.org/pdf/2612.41223v1#page=8). The two-child transfer below bypasses the adjacent-pair estimate (9). For context, [Zheng and Wu, p. 17](https://arxiv.org/pdf/2503.17676v1#page=17) already report a result of Liu and Wu on an all-odd spanning tree for even order. Here we require a subcubic tree and allow arbitrary prescribed $S$.
+
+## 1. Try to add two leaves
+
+Write $R=V(G)\setminus V(T)$ and $r=|R|$. Since every tree has an even number of odd-degree vertices and $|S|$ is even, $r$ is even. Assume $r\ge2$. Define $d_X(v)=|N_G(v)\cap X|$ for any vertex set $X$. For an omitted vertex $y$ put
+
+$$B_y=N_G(y)\cap V(T),\qquad b_y=\sum_{v\in B_y}(2-d_T(v)).$$
+
+With $L$ the leaves and $C$ the degree-three vertices, $b_y=d_L(y)-d_C(y)$.
+
+To add $y$ and increase the old degree of $a\in S\cap V(T)$ by one, use $ay$ if present. Otherwise root the tree at $a$. If some $v\in B_y$ has a child $w$ adjacent to $a$, replace $vw$ by $aw$ and add $vy$. The detached subtree at $w$ rejoins the root. Only $a$ gains degree among the old vertices.
+
+If this fails, $ay$ is a nonedge. The children of all vertices of $B_y$ are distinct, all miss $a$, and there are
+
+$$|D_y|=\sum_{v\in B_y}(d_T(v)-1)=d_G(y)-d_R(y)-b_y$$
+
+of them. They and the vertices of $T$ adjacent to $a$ in $G$ occupy disjoint places among the $n-r-1$ non-root vertices. Thus
+
+$$d_R(a)+d_R(y)+b_y\ge r+2. \qquad (1)$$
+
+Here we used the degree sum **only on the nonedge $ay$**. The calculation also holds at an intermediate tree with a leaf already inserted, using its current omitted set and degrees.
+
+Call a leaf linked if it has an omitted neighbor. Try the following extensions.
+
+* If a leaf sees two omitted vertices, attach both there.
+* If no leaf is linked, pick any leaf and add any two distinct omitted vertices successively there by the insertion rule. For the first, the left side of (1) is at most $r-1$ because $b_y\le0$. For the second, the root still has no omitted neighbor, and only the new leaf can contribute positively. With $r&#x27;=r-1$ the left side is at most $(r&#x27;-1)+1$. Both insertions succeed.
+* Otherwise each linked leaf $a$ sees exactly one omitted vertex $z$. Try inserting any $y\in R\setminus\{z\}$ at $a$ first, then attach $z$ directly. Try every such choice.
+
+Suppose all attempts fail. Every $y\in R$ must have a leaf neighbor. Indeed, if one has none, choose any linked leaf $a$. Its neighbor $z$ differs from $y$, and the left side of (1) is at most $1+(r-1)+0$. Now each $y$ can be tested at a leaf linked to a different omitted vertex. Hence
+
+$$b_y\ge r+1-d_R(y)\ge 2\qquad(y\in R). \qquad (2)$$
+
+## 2. Count two kinds of unavailable vertices
+
+Let $C_0$ consist of vertices in $C$ with no neighbor in $R$. Since $|L|=|C|+2$ and each leaf meets at most one vertex of $R$,
+
+$$\sum_{x\in R} b_x
+\le |L|-(|C|-|C_0|)=|C_0|+2.$$
+
+Fix any linked leaf $a$, its omitted neighbor $z$, and any $y\in R\setminus\{z\}$. By (2) we have $|C_0|\ge b_y+b_z-2\ge b_y$.
+
+Root at $a$ again. The root has exactly $d_G(a)-1$ neighbors in the tree&#x27;s vertex set. The number of non-root vertices it misses **outside** $D_y$ is
+
+$$
+\begin{aligned}
+ n-r-d_G(a)-|D_y|
+ &amp;=n-r-d_G(a)-d_G(y)+d_R(y)+b_y\\
+ &amp;\le b_y+d_R(y)-r-1\\
+ &amp;\le b_y-2 .
+\end{aligned}
+$$
+
+For each $c\in C_0$, take its two children. These pairs are disjoint. Every one of their vertices lies outside $D_y$ since it has a unique parent and $c\notin B_y$. If every pair had a member missing $a$, there would be at least $|C_0|\ge b_y$ misses outside $D_y$. This contradicts the bound $b_y-2$. In fact at least two pairs are fully adjacent to $a$.
+
+## 3. Transfer and finish
+
+Choose such a pair $p,q$ with parent $c$. Replace $cp,cq$ by $ap,aq$. The root is outside both detached subtrees, so this reconnects three components into a tree. Neither new edge was a tree edge. Only $a$ and $c$ change degrees, from $1$ to $3$ and from $3$ to $1$, respectively. Both lie in $S$.
+
+The omitted set stays fixed. We lose the linked leaf $a$ and gain an unlinked leaf $c$. Repeat. With each move either $r$ goes down by two or $r$ stays fixed and the number of linked leaves goes down by one. This proves termination at a spanning tree. The extension never needs to compare degrees of adjacent vertices, even when $R$ is a clique.
+
+The proof gives a polynomial algorithm. For example, there are $O(n^2)$ iterations including transfers. A straightforward scan tests $O(n^2)$ pairs per iteration with a rooted traversal for each. This suffices without optimizing the running time.
+
+## Why the cited starting construction applies
+
+Here is a guide to checking the dependency under the weaker hypothesis.
+
+1. [Lemma 2.2, p. 4](https://arxiv.org/pdf/2612.41223v1#page=4) reduces a path cover of $G[W]$ by concatenations and edge exchanges. At termination ends on different paths are nonadjacent. Only such ends are compared to derive (2) of the paper. For $t\ge2$ paths, the two sets of neighbors in $S$ have intersection of size at least $t+1$.
+2. For a single path, Lemma 2.3 attaches two distinct vertices of $S$, changing the path if needed. The connectivity argument compares vertices in different components after deletion. Both cycle closures use the degree bound only when the ends are nonadjacent. In the auxiliary closure both ends are old vertices of $W$. For empty $W$ one edge suffices.
+3. For several paths, Proposition 2.4 joins three marked ends from different components through one vertex of $S$ whenever possible. With two or three components left, it uses pair connectors and fills the remaining marks with distinct leaves. These choices use the path-end bounds, set counts and actual edges. A connector still of degree two is raised to three by Lemma 2.1, whose only degree comparison is on a nonedge. This completes the dependency check. The authors also identify the first use on an adjacent pair in [`4.2](https://arxiv.org/pdf/2612.41223v1#page=12).
+
+## A transfer you can trace
+
+Use vertices $0,\ldots,12$. Make a tree from the path $4,5,6,7,8,9,10$, with leaves $0,1$ at $4$ and $2,3$ at $10$. Mark the leaves, both ends of the path, and $11,12$ as $S$.
+
+In the ambient graph join $11$ to $0,1,6,7,8,12$ and $12$ to $2,3,6,7,8,11$. Among $0,\ldots,10$ use every edge except those from $\{0,1\}$ to $\{7,8,9\}$ and from $\{2,3\}$ to $\{5,6,7\}$. Every nonedge has degree sum at least $14$, but the adjacent pair $11,12$ has sum $12$.
+
+Root at $0$ and try to insert $12$. Its neighbors&#x27; children are $7,8,9$, precisely the three old vertices missed by $0$. All four linked leaves have this obstruction by symmetry. Move children $1,5$ from $4$ to $0$. Now replace edge $\{0,1\}$ by $\{2,1\}$, join $0$ to $11$ and join $2$ to $12$. This gives the requested tree.
+
+## Reproduction and scope
+
+Run `python3 -I -B verify.py` with Python 3.10 or later. The [constructor](verify.py) accepts a simple undirected adjacency dictionary on `range(n)` and a set `S`. Its function `solve(G, S)` returns a tree. The checker peels leaves after each move, then independently encodes and decodes the final tree by a Prüfer word. Vertices of $S$ must occur zero or twice, and all others once.
+
+* Through order eight the program tests 19,624 graph and set pairs, including 1,261 outside Theorem 1.2. It takes one representative per graph isomorphism class and **every** nonempty even subset on each representative. It generates complements by vertex addition, retaining endpoint degree sums at most $n-3$ on each edge. This bound is hereditary with the final $n$ fixed. Refining vertex colors and minimizing over within-class orders removes isomorphic copies.
+* A separate search subdivides the five edges of a tree with four leaves and two branch vertices. It assigns the four leaves in pairs to two omitted vertices and varies the omitted neighborhoods of up to five subdivision vertices. It deletes all edges that would allow a one-edge insertion at a linked leaf. Among 97,995 assignments it tests 881 surviving graphs with the required tree and degree sums. Of these, 737 have a deficient adjacent omitted pair. Every run uses a transfer and finishes. These are test configurations, with possible isomorphisms.
+* The order-13 example, connector correction, two successive insertions at an unlinked leaf and 360 seeded instances through order 46 are also checked.
+
+Run `lean -DwarningAsError=true Transfer.lean` with Lean 4.37.1. The [six declarations](Transfer.lean) check the incidence inequalities, the choice of a rerouting edge or a complete pair of children given the rooted partition and counts, and the decrease in linked leaves given the exchange. The passage from graphs to this partition, validity of the tree operations, starting construction and general theorem remain written mathematics. This proposal needs independent mathematical review.
+</code></pre></details><details class="file" id="ore-odd-tree-Transfer.lean"><summary>Transfer.lean</summary><button type="button" data-name="Transfer.lean">Save file ↓</button><pre><code>import Std
+
+/-!
+Local counting for the prescribed odd set problem.
+A rooted tree is supplied through its partition of non-root vertices into
+children. The derivation of these data and the tree surgeries are on paper.
+-/
+namespace BranchTransfer
+variable {V : Type}
+
+/-- At most one omitted neighbor per leaf. Every branch outside the
+    unlinked set contributes at least one incidence. The other omitted
+    vertices have nonnegative balance. -/
+theorem manyBranches {leaves branches free leafInc branchInc by&#x27; bz : Nat}
+    (tree : leaves = branches + 2) (one : leafInc ≤ leaves)
+    (seen : branches ≤ free + branchInc)
+    (bal : by&#x27; + bz + branchInc ≤ leafInc) (second : 2 ≤ bz) :
+    by&#x27; ≤ free := by omega
+
+/-- Missing every child of a neighbor of y consumes most of the root&#x27;s
+    nonneighbors. Here da and dy are ambient degrees, ry counts neighbors
+    of y outside the tree, and r counts all omitted vertices. -/
+theorem spare {n r da dy ry b miss child : Nat}
+    (ore : n + 1 ≤ da + dy) (simple : ry &lt; r)
+    (root : miss + da + r = n)
+    (childCount : child + b + ry = dy) (blocked : child ≤ miss) :
+    2 ≤ b ∧ miss + 2 ≤ child + b := by omega
+
+theorem blockedPairs (adj : V → Bool) (ps : List (V × V))
+    (bad : ∀ p ∈ ps, ¬ (adj p.1 = true ∧ adj p.2 = true)) :
+    ps.length ≤ (ps.flatMap fun p =&gt; [p.1, p.2]).countP (fun w =&gt; !adj w) := by
+  induction ps with
+  | nil =&gt; simp
+  | cons p tail ih =&gt;
+    have h := bad p (by simp)
+    have t := ih (fun q hq =&gt; bad q (by simp [hq]))
+    simp only [List.length_cons, List.flatMap_cons, List.countP_append,
+      List.countP_cons, List.countP_nil]
+    cases hx : adj p.1 &lt;;&gt; cases hy : adj p.2 &lt;;&gt; simp_all only [Bool.not_true,
+      Bool.not_false, Bool.false_eq_true, ↓reduceIte, and_self, not_true_eq_false] &lt;;&gt; omega
+
+theorem fullyMissing (adj : V → Bool) (xs : List V)
+    (h : ∀ x ∈ xs, adj x ≠ true) :
+    xs.countP (fun x =&gt; !adj x) = xs.length := by
+  induction xs with
+  | nil =&gt; rfl
+  | cons x xs ih =&gt;
+    have hn : adj x = false := by
+      cases hx : adj x
+      · rfl
+      · exact False.elim (h x (by simp) hx)
+    simp [hn, ih (fun v hv =&gt; h v (by simp [hv]))]
+
+/-- The child partition gives either a rerouting edge or two transferable
+    siblings. Each pair is the pair of children of one unlinked branch. -/
+theorem choice (adj : V → Bool) (nonroot D rest : List V) (pairs : List (V × V))
+    {n r da dy ry b : Nat}
+    (ore : n + 1 ≤ da + dy) (simple : ry &lt; r)
+    (root : nonroot.countP (fun x =&gt; !adj x) + da + r = n)
+    (childCount : D.length + b + ry = dy)
+    (parts : nonroot.Perm (D ++ (pairs.flatMap fun p =&gt; [p.1, p.2]) ++ rest))
+    (enough : b ≤ pairs.length) :
+    (∃ x ∈ D, adj x = true) ∨
+    (∃ p ∈ pairs, adj p.1 = true ∧ adj p.2 = true) := by
+  by_cases ok : ∃ x ∈ D, adj x = true
+  · exact .inl ok
+  right
+  have h := fullyMissing adj D (fun x hx a =&gt; ok ⟨x, hx, a⟩)
+  have count := List.Perm.countP_eq (fun x =&gt; !adj x) parts
+  rw [List.countP_append, List.countP_append, h] at count
+  have limit := (spare ore simple root childCount (by omega)).2
+  apply Classical.byContradiction
+  intro fail
+  have many := blockedPairs adj pairs (fun p hp a =&gt; fail ⟨p, hp, a⟩)
+  omega
+
+/-- Transfer exchanges the two roles while keeping the omitted set fixed. -/
+theorem drops (linked : V → Bool) (before after tail : List V) (a c : V)
+    (old : before.Perm (a :: tail)) (new : after.Perm (c :: tail))
+    (ha : linked a = true) (hc : linked c = false) :
+    after.countP linked + 1 = before.countP linked := by
+  rw [List.Perm.countP_eq linked old, List.Perm.countP_eq linked new]
+  simp [ha, hc]
+
+end BranchTransfer
+
+#print axioms BranchTransfer.manyBranches
+#print axioms BranchTransfer.spare
+#print axioms BranchTransfer.blockedPairs
+#print axioms BranchTransfer.fullyMissing
+#print axioms BranchTransfer.choice
+#print axioms BranchTransfer.drops
+</code></pre></details><details class="file" id="ore-odd-tree-verify.py"><summary>verify.py</summary><button type="button" data-name="verify.py">Save file ↓</button><pre><code>&quot;&quot;&quot;Construct prescribed subcubic trees under the nonedge condition.
+
+Use solve(G, S) with an adjacency dictionary of integer sets on range(n).
+The result is an adjacency dictionary. Run this file with assertions enabled.
+&quot;&quot;&quot;
+from collections import Counter
+from itertools import combinations, permutations, product
+from random import Random
+
+
+def edge(T, a, b):
+    assert a != b and b not in T.get(a, ())
+    T.setdefault(a, set()).add(b)
+    T.setdefault(b, set()).add(a)
+
+
+def cut(T, a, b):
+    T[a].remove(b)
+    T[b].remove(a)
+
+
+def chain(T, path):
+    for a, b in zip(path, path[1:]):
+        edge(T, a, b)
+
+
+def unique_pair(G, a, b, S):
+    return next(((x, y) for x in sorted(G[a] &amp; S)
+                 for y in sorted(G[b] &amp; S) if x != y), None)
+
+
+def close(G, path):
+    &quot;&quot;&quot;Close a Hamilton path given adjacent ends or sufficient degree sum.&quot;&quot;&quot;
+    if path[0] in G[path[-1]]:
+        return path
+    for i in range(1, len(path)):
+        if path[i] in G[path[0]] and path[i-1] in G[path[-1]]:
+            return path[:i] + path[i:][::-1]
+    raise AssertionError(&quot;cycle closure&quot;)
+
+
+def one_path(G, S, path):
+    &quot;&quot;&quot;Wang and Wu, Lemma 2.3. A path through every unmarked vertex.&quot;&quot;&quot;
+    if not path:
+        return [0, min(G[0])]
+    a, b = path[0], path[-1]
+    ends = unique_pair(G, a, b, S)
+    if ends:
+        return [ends[0], *path, ends[1]]
+    if len(path) &gt;= 3:
+        path = close(G, path)
+        for i, v in enumerate(path):
+            ends = unique_pair(G, v, path[i-1], S)
+            if ends:
+                return [ends[0], *path[i:], *path[:i], ends[1]]
+    i, j, ends = next((i, j, e) for i, j in combinations(range(len(path)), 2)
+                      if (e := unique_pair(G, path[i], path[j], S)))
+    if len(path) == 2:
+        return [ends[0], *path, ends[1]]
+    # Break the edges to the two successors and pass through an auxiliary vertex.
+    H = {v: adj.copy() for v, adj in G.items()}
+    edge(H, path[i], -1)
+    edge(H, path[j], -1)
+    P = path[i+1:j+1] + [-1] + path[:i+1][::-1] + path[j+1:][::-1]
+    C = close(H, P)
+    m = C.index(-1)
+    W = C[m+1:] + C[:m]
+    if W[0] != path[i]:
+        W.reverse()
+    assert (W[0], W[-1]) == (path[i], path[j])
+    return [ends[0], *W, ends[1]]
+
+
+def reduce_cover(G, paths):
+    &quot;&quot;&quot;One improvement from Lemma 2.2. Return None at a stable cover.&quot;&quot;&quot;
+    for i, j in permutations(range(len(paths)), 2):
+        for A in (paths[i], paths[i][::-1]):
+            for B in (paths[j], paths[j][::-1]):
+                u, v = A[0], B[0]
+                rest = [p for k, p in enumerate(paths) if k not in (i, j)]
+                if u in G[v]:
+                    return rest + [A[::-1] + B]
+                for k in range(1, len(A)-1):
+                    if A[k+1] in G[u] and A[k] in G[v]:
+                        return rest + [A[k+1:][::-1] + A[:k+1] + B]
+                for m, C in enumerate(rest):
+                    for P in (C, C[::-1]):
+                        for k in range(len(P)-1):
+                            if P[k] in G[u] and P[k+1] in G[v]:
+                                return rest[:m] + rest[m+1:] + [
+                                    P[:k+1] + A, B[::-1] + P[k+1:]]
+    return None
+
+
+def children(T, root):
+    order = [root]
+    parent = {root: None}
+    sons = {v: [] for v in T}
+    for v in order:
+        for w in sorted(T[v]):
+            if w != parent[v]:
+                assert w not in parent
+                parent[w] = v
+                sons[v].append(w)
+                order.append(w)
+    assert len(order) == len(T)
+    return sons
+
+
+def insert(G, T, p, y):
+    &quot;&quot;&quot;Try to add y as a leaf and increase only p&#x27;s old degree by one.&quot;&quot;&quot;
+    assert y not in T
+    if p in G[y]:
+        edge(T, p, y)
+        return True
+    sons = children(T, p)
+    for v in sorted(G[y] &amp; T.keys()):
+        for q in sons[v]:
+            if q in G[p]:
+                cut(T, v, q)
+                edge(T, p, q)
+                edge(T, v, y)
+                return True
+    return False
+
+
+def seed(G, S, stats):
+    &quot;&quot;&quot;Wang and Wu, Proposition 2.4, with a simple exhaustive merger search.&quot;&quot;&quot;
+    paths = [[v] for v in G if v not in S]
+    while (new := reduce_cover(G, paths)) is not None:
+        paths = new
+    T = {}
+    if len(paths) &lt; 2:
+        stats[&#x27;path&#x27;] += 1
+        chain(T, one_path(G, S, paths[0] if paths else []))
+        return T
+    stats[&#x27;cover&#x27;] += 1
+    marks = []
+    for P in paths:
+        chain(T, P)
+        marks.append([P[0], P[-1]])
+    free = S.copy()
+    while len(marks) &gt;= 3:
+        choice = next(((I, triple, min(N))
+                       for I in combinations(range(len(marks)), 3)
+                       for triple in product(*(marks[i] for i in I))
+                       if (N := free.intersection(*(G[v] for v in triple)))), None)
+        if not choice:
+            break
+        I, triple, c = choice
+        free.remove(c)
+        merged = []
+        for i, u in zip(I, triple):
+            edge(T, c, u)
+            marks[i].remove(u)
+            merged.extend(marks[i])
+        marks = [M for i, M in enumerate(marks) if i not in I] + [merged]
+        stats[&#x27;triple&#x27;] += 1
+    assert 1 &lt;= len(marks) &lt;= 3
+    pairs = [(marks[0].pop(), M.pop()) for M in marks[1:]]
+    while True:
+        choice = next(((i, p, min(G[p] &amp; free))
+                       for i, (a, b) in enumerate(pairs)
+                       for p in sorted(G[a] &amp; G[b] &amp; free) if G[p] &amp; free), None)
+        if not choice:
+            break
+        i, p, x = choice
+        a, b = pairs.pop(i)
+        chain(T, [a, p, b])
+        edge(T, p, x)
+        free -= {p, x}
+    pending = []
+    for a, b in pairs:
+        p = min(G[a] &amp; G[b] &amp; free)
+        free.remove(p)
+        chain(T, [a, p, b])
+        pending.append(p)
+    for u in sorted(sum(marks, []), key=lambda v: (len(G[v] &amp; S), v)):
+        x = min(G[u] &amp; free)
+        edge(T, u, x)
+        free.remove(x)
+    for p in pending:
+        z = min(free)
+        free.remove(z)
+        if not insert(G, T, p, z):
+            raise AssertionError(&quot;connector insertion&quot;)
+        stats[&#x27;connector&#x27;] += 1
+    return T
+
+
+def check(G, S, T):
+    &quot;&quot;&quot;Independently peel leaves. Check the vertex set, edges and degrees.&quot;&quot;&quot;
+    assert G.keys() - S &lt;= T.keys() &lt;= G.keys() and len(T) &gt;= 2
+    for a, adj in T.items():
+        assert adj &lt;= G[a] and all(a in T[b] for b in adj)
+        assert len(adj) in ((1, 3) if a in S else (2,))
+    H = {v: N.copy() for v, N in T.items()}
+    stack = [v for v, N in H.items() if len(N) == 1]
+    while len(H) &gt; 1:
+        v = stack.pop()
+        u, = H.pop(v)
+        H[u].remove(v)
+        if len(H[u]) == 1:
+            stack.append(u)
+    assert list(H.values()) == [set()]
+
+
+def finish(G, S, T, stats):
+    &quot;&quot;&quot;Only the current leaves, branches and omitted vertices are needed.&quot;&quot;&quot;
+    while True:
+        check(G, S, T)
+        R = G.keys() - T.keys()
+        if not R:
+            return T
+        assert len(R) &gt;= 2 and len(R) % 2 == 0
+        L = sorted(a for a in T if len(T[a]) == 1)
+        linked = [a for a in L if G[a] &amp; R]
+        if not linked:
+            y, z = sorted(R)[:2]
+            if not (insert(G, T, L[0], y) and insert(G, T, L[0], z)):
+                raise AssertionError(&quot;two insertions&quot;)
+            stats[&#x27;unlinked&#x27;] += 1
+            continue
+        # Try the direct and one-edge insertion at every linked leaf.
+        found = False
+        for a in linked:
+            z = min(R &amp; G[a])
+            for y in sorted(R - {z}):
+                if insert(G, T, a, y):
+                    edge(T, a, z)
+                    stats[&#x27;grow&#x27;] += 1
+                    found = True
+                    break
+            if found:
+                break
+        if found:
+            continue
+        # Every leaf sees at most one omitted vertex. If an omitted vertex has
+        # no leaf neighbor, the preceding insertion scan must have succeeded.
+        assert all(len(G[a] &amp; R) == 1 for a in linked)
+        assert all(G[y].intersection(L) for y in R)
+        a = linked[0]
+        sons = children(T, a)
+        c = next(v for v in sorted(T) if len(T[v]) == 3 and
+                 not G[v] &amp; R and all(w in G[a] for w in sons[v]))
+        p, q = sons[c]
+        for w in (p, q):
+            cut(T, c, w)
+            edge(T, a, w)
+        assert sum(len(N) == 1 and bool(G[v] &amp; R) for v, N in T.items()) == len(linked)-1
+        stats[&#x27;transfer&#x27;] += 1
+
+
+def ore(G):
+    return all(v in G[u] or len(G[u]) + len(G[v]) &gt;= len(G)+1
+               for u, v in combinations(G, 2))
+
+
+def solve(G, S, stats=None):
+    S = set(S)
+    if stats is None:
+        stats = Counter()
+    assert G.keys() == set(range(len(G))) and len(G) &gt;= 2
+    assert all(u not in N and all(u in G[v] for v in N) for u, N in G.items())
+    assert S and S &lt;= G.keys() and len(S) % 2 == 0 and ore(G)
+    return finish(G, S, seed(G, S, stats), stats)
+
+
+def example():
+    # Path 4--5--6--7--8--9--10 with two leaves at either end.
+    T = {}
+    chain(T, list(range(4, 11)))
+    for i in range(4):
+        edge(T, i, 4 if i &lt; 2 else 10)
+    G = {v: set(range(13)) - {v} for v in range(13)}
+    for y, A in [(11, {0, 1}), (12, {2, 3})]:
+        for v in set(range(11)) - A - {6, 7, 8}:
+            cut(G, v, y)
+    for u, blocked in [(0, (7, 8, 9)), (1, (7, 8, 9)),
+                       (2, (5, 6, 7)), (3, (5, 6, 7))]:
+        for v in blocked:
+            cut(G, u, v)
+    return G, {0, 1, 2, 3, 4, 10, 11, 12}, T
+
+
+def key(H):
+    &quot;&quot;&quot;Exact isomorphism key. Refine colors, then try all in-class orders.&quot;&quot;&quot;
+    colors = [len(N) for N in H]
+    while True:
+        labels = [(c, tuple(sorted(colors[w] for w in N))) for c, N in zip(colors, H)]
+        ids = {v: i for i, v in enumerate(sorted(set(labels)))}
+        refined = list(map(ids.get, labels))
+        if refined == colors:
+            break
+        colors = refined
+    blocks = [[v for v, t in enumerate(colors) if t == c] for c in range(len(ids))]
+    # A block of twins needs no permutations.
+    def twins(B):
+        return all(H[u]-{v} == H[v]-{u} for u, v in combinations(B, 2))
+    def encode(order):
+        return tuple(j in H[i] for i, j in combinations(order, 2))
+    return min(encode(sum(groups, ())) for groups in product(
+        *[([tuple(B)] if twins(B) else permutations(B)) for B in blocks]))
+
+
+def representatives(n):
+    &quot;&quot;&quot;Grow complements with endpoint degree sums at most n-3 on edges.&quot;&quot;&quot;
+    level = [[]]
+    for i in range(n):
+        new = {}
+        for H in level:
+            for size in range(min(i, max(0, n-4)) + 1):
+                for N in combinations(range(i), size):
+                    K = [A.copy() for A in H] + [set(N)]
+                    for a in N:
+                        K[a].add(i)
+                    if all(len(K[a])+len(K[b]) &lt;= n-3 for a in N for b in K[a]):
+                        new[key(K)] = K
+        level = list(new.values())
+    for H in level:
+        yield {i: set(range(n)) - {i} - N for i, N in enumerate(H)}
+
+
+def cross_check(G, S, T):
+    &quot;&quot;&quot;Verify independently by stripping and decoding the Prüfer word.&quot;&quot;&quot;
+    # Use a flat edge list. Check each decoded edge against the input graph.
+    n = len(G)
+    edges = {tuple(sorted((v, w))) for v in T for w in T[v]}
+    left = set(range(n))
+    word = []
+    for _ in range(n-2):
+        counts = Counter(v for e in edges for v in e)
+        x = min(v for v in left if counts[v] == 1)
+        e = next(e for e in edges if x in e)
+        word.append(sum(e)-x)
+        left.remove(x)
+        edges.remove(e)
+    assert edges == {tuple(sorted(left))}
+    counts = Counter(word)
+    assert max(counts.values(), default=0) &lt;= 2
+    assert {i for i in range(n) if counts[i] != 1} == S
+    left = set(range(n))
+    for y in word:
+        x = min(v for v in left if not counts[v])
+        assert x in G[y] and x in T[y] and y in T[x]
+        counts[y] -= 1
+        left.remove(x)
+    x, y = left
+    assert x in G[y] and x in T[y] and y in T[x]
+
+
+
+def stalled():
+    &quot;&quot;&quot;All four-leaf shapes through 11 tree vertices, two omitted vertices.
+
+    Enumerate saturated ambient graphs where every one-edge leaf insertion
+    fails, with one omitted neighbor per leaf and balance two on either side.
+    Omitted vertices see no branching vertices. Permitting their mutual edge
+    only helps the degree condition and does not change the insertion tests.
+    &quot;&quot;&quot;
+    possible = passed = exceptional = 0
+    for m in range(6):
+        # Each edge of a double star gets a chain of subdivision vertices.
+        for bars in combinations(range(m+4), 4):
+            ends = (-1, *bars, m+4)
+            sizes = [b-a-1 for a, b in zip(ends, ends[1:])]
+            if sizes[0] &gt; sizes[1] or sizes[2] &gt; sizes[3] or sizes[:2] &gt; sizes[2:4]:
+                continue
+            T = {}
+            start = 6
+            for (a, b), length in zip([(0,4), (1,4), (2,5), (3,5), (4,5)], sizes):
+                chain(T, [a, *range(start, start+length), b])
+                start += length
+            y, z = start, start+1
+            V = set(range(start+2))
+            S = set(range(6)) | {y, z}
+            # Independently compute children via unique paths to the four roots.
+            parent = {}
+            for u in range(4):
+                dist = {u: 0}
+                for d in range(len(T)):
+                    for v in T:
+                        if v not in dist and any(dist.get(w) == d for w in T[v]):
+                            dist[v] = d+1
+                for v in T.keys() - {u}:
+                    parent[u, v], = (w for w in T[v] if dist[w] &lt; dist[v])
+            for mate in (1, 2, 3):
+                A = {0, mate}
+                B = set(range(4)) - A
+                for pattern in product(range(4), repeat=m):
+                    possible += 1
+                    Y = A | {i for i, bits in enumerate(pattern, 6) if bits &amp; 1}
+                    Z = B | {i for i, bits in enumerate(pattern, 6) if bits &amp; 2}
+                    G = {v: V - {v} for v in V}
+                    for v in T.keys() - Y:
+                        cut(G, y, v)
+                    for v in T.keys() - Z:
+                        cut(G, z, v)
+                    for (u, x), p in parent.items():
+                        if p in (Z if u in A else Y) and x in G[u]:
+                            cut(G, u, x)
+                    if not ore(G) or any(not T[v] &lt;= G[v] for v in T):
+                        continue
+                    stats = Counter()
+                    result = finish(G, S, {v: N.copy() for v, N in T.items()}, stats)
+                    cross_check(G, S, result)
+                    assert stats[&#x27;transfer&#x27;] and stats[&#x27;grow&#x27;] == 1
+                    exceptional += len(Y)+len(Z)+2 &lt; len(V)+1
+                    passed += 1
+    print(possible, &#x27;assignments,&#x27;, passed, &#x27;stalled tests passed,&#x27;,
+          exceptional, &#x27;with a deficient omitted pair.&#x27;)
+    assert exceptional &gt; 0
+
+
+def special_cases():
+    G = {i: set(range(10)) - {i} for i in range(10)}
+    for a, b in product(range(3), range(3, 6)):
+        cut(G, a, b)
+    for a, b in combinations(range(6, 10), 2):
+        cut(G, a, b)
+    S = set(range(6, 10))
+    stats = Counter()
+    cross_check(G, S, solve(G, S, stats))
+    assert stats[&#x27;connector&#x27;] == 1
+    G = {i: set(range(9)) - {i} for i in range(9)}
+    for a, b in product(range(4), (6, 7)):
+        cut(G, a, b)
+    T = {}
+    for a, b in [(0, 4), (1, 4), (4, 8), (8, 5), (5, 2), (5, 3)]:
+        edge(T, a, b)
+    assert ore(G)
+    S = set(G)-{8}
+    cross_check(G, S, finish(G, S, T, stats))
+    assert stats[&#x27;unlinked&#x27;] == 1
+    print(&#x27;Connector correction and two insertions at an unlinked leaf passed.&#x27;)
+
+
+def run():
+    special_cases()
+    stalled()
+    G, S, T = example()
+    assert ore(G) and 12 in G[11] and len(G[11])+len(G[12]) == 12
+    data = Counter()
+    cross_check(G, S, finish(G, S, T, data))
+    assert data == {&#x27;transfer&#x27;: 1, &#x27;grow&#x27;: 1}
+    print(&#x27;Order 13 example passed. One transfer, then one extension.&#x27;)
+    stats = Counter()
+    total = outside = 0
+    for n in range(2, 9):
+        reps = cases = 0
+        for G in representatives(n):
+            reps += 1
+            for k in range(2, n+1, 2):
+                for group in combinations(G, k):
+                    S = set(group)
+                    cross_check(G, S, solve(G, S, stats))
+                    outside += any(len(G[a])+len(G[b]) &lt; n+1
+                                   for a, b in combinations(S, 2))
+                    cases += 1
+        total += cases
+        print(&#x27;order&#x27;, n, &#x27;graphs&#x27;, reps, &#x27;sets&#x27;, cases)
+    print(total, &#x27;cases, including&#x27;, outside, &#x27;outside Theorem 1.2.&#x27;)
+    rng = Random(41223)
+    for i in range(360):
+        n = rng.randrange(9, 47)
+        G = {v: set(range(n)) - {v} for v in range(n)}
+        if i % 3:
+            E = list(combinations(G, 2))
+            rng.shuffle(E)
+            if i % 3 == 1:
+                E.sort(key=lambda e: min(e))
+            for a, b in E:
+                cut(G, a, b)
+                if any(len(G[v]) + len(G[w]) &lt; n+1
+                       for v in (a, b) for w in G.keys() - G[v] - {v}):
+                    edge(G, a, b)
+        else:
+            # An independent set just below half the order stresses the cover.
+            for a, b in combinations(range((n-1)//2), 2):
+                cut(G, a, b)
+        S = (set(range((n-1)//2, n)) if not i % 3 else
+             set(rng.sample(range(n), 2*rng.randint(1, n//2))))
+        if len(S) % 2:
+            S.add(0)
+        cross_check(G, S, solve(G, S, stats))
+    print(&#x27;360 seeded cases passed.&#x27;, sorted(stats.items()))
+
+
+if __name__ == &#x27;__main__&#x27;:
+    if not __debug__:
+        raise SystemExit(&#x27;Keep assertions enabled&#x27;)
+    run()
+</code></pre></details>
+<p><a href="#index">← Back to the index</a></p></article>
 <article id="slow-claw-free" hidden>
 <a class="back" href="#index">← Question index</a>
 <div class="label">2612.32287v1 · Conjectures 3.10–3.12 <a href="#q175">Q175</a> <a href="#q176">Q176</a> <a href="#q177">Q177</a></div>
@@ -56357,6 +57123,52 @@ all('button[data-name]').forEach(b=>b.onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b.nextElementSibling.textContent],{type:'text/plain;charset=utf-8'}));
  a.download=b.dataset.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 });
+// Three admissible trees in the order-13 example, with the same ambient graph.
+if ($('ore-odd-tree')) {
+ const panel=document.createElement('figure');
+ panel.className='wordDemo';
+ panel.innerHTML=`<div class="label">PRESCRIBED DEGREES &nbsp; / &nbsp; 13 VERTICES</div>
+ <h3>How can the tree reach 11 and 12?</h3>
+ <p>Circles must have degree 1 or 3. Squares must have degree 2. A dashed outline marks a vertex still outside the tree.</p>
+ <div id="oreSteps" class="actions" role="group" aria-label="Construction step">
+ <button>1. Start</button><button>2. Move branches</button><button>3. Finish</button></div>
+ <svg id="oreTree" viewBox="0 0 580 312" role="img"></svg>
+ <div id="oreInfo" aria-live="polite"><strong id="oreStats"></strong><p id="oreDetail"></p></div>`;
+ $('ore-odd-tree').querySelector('aside').after(panel);
+ const descriptions=[
+  'Every leaf has just one neighbor outside. At leaf 0, vertex 12 cannot enter by rerouting a single edge. The possible children 7, 8 and 9 all miss 0.',
+  'Move 1 and the subtree starting at 5 from vertex 4 to vertex 0. The degree of 0 rises from 1 to 3. The new leaf 4 sees neither 11 nor 12.',
+  'Move 1 from vertex 0 to vertex 2. Add 11 at 0 and 12 at 2. All eight circles now have odd degree. The five squares still have degree 2.'
+ ];
+ const switches=all('#oreSteps button');
+ function draw(step){
+  switches.forEach((b,i)=>b.setAttribute('aria-pressed',i===step));
+  const xy=[[78,86],[[78,230],[179,86],[401,230]][step],[502,230],[502,86],
+   ...Array.from({length:7},(_,i)=>[78+i*424/6,158]),[29,29],[551,283]];
+  const edges=[[4,0],[5,6],[6,7],[7,8],[8,9],[9,10],[10,2],[10,3]];
+  if(step===0)edges.push([4,1],[4,5]);
+  if(step===1)edges.push([0,1,true],[0,5,true]);
+  if(step===2)edges.push([0,5],[2,1,true],[0,11,true],[2,12,true]);
+  const degrees=xy.map(()=>0);
+  const lines=edges.map(([a,b,fresh])=>{
+   degrees[a]++;degrees[b]++;
+   const [x,y]=xy[a],[u,v]=xy[b];
+   return `<line data-edge="${a}-${b}" x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${fresh?'#ab3f25':'#546274'}" stroke-width="${fresh?6:3}"/>`;
+  });
+  const nodes=xy.map(([x,y],v)=>{
+   const d=degrees[v], square=v>=5&&v<=9;
+   const shape=square?'<rect x="-20" y="-20" width="40" height="40" rx="5"/>':'<circle r="22"/>';
+   return `<g transform="translate(${x},${y})" data-degree="${d}" data-vertex="${v}"><title>Vertex ${v}, ${d?'degree '+d:'outside'}</title><g stroke="${d?'#14634e':'#546274'}" stroke-width="2.5" stroke-dasharray="${d?'none':'5 4'}" fill="${d===3?'#14634e':'white'}">${shape}</g><text y="8" text-anchor="middle" fill="${d===3?'white':'#13243a'}" font-size="23" font-weight="600">${v}</text></g>`;
+  });
+  $('oreTree').innerHTML=lines.join('')+nodes.join('');
+  $('oreTree').setAttribute('aria-label',descriptions[step]);
+  const used=degrees.filter(d=>d).length, linked=step===2?0:degrees.slice(0,4).filter(d=>d===1).length;
+  $('oreStats').textContent=used+' of 13 vertices  ·  '+linked+' leaves next to an omitted vertex';
+  $('oreDetail').textContent=descriptions[step];
+ }
+ switches.forEach((b,i)=>b.onclick=()=>draw(i));
+ draw(0);
+}
 // Two independent classes induce paths and cycles on any rook board.
 if ($('slow-claw-free')) {
  const box=document.createElement('figure');

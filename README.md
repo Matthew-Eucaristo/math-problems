@@ -22,11 +22,15 @@ problems/
 
 ### 26 December 2026
 
+[Move two branches in a tree](https://matthew-eucaristo.github.io/math-problems/research.html#ore-odd-tree). The [proposed answer to Q85](problems/ore-odd-tree/) extends the construction of Wang and Wu to their [nonedge degree-sum question](https://arxiv.org/pdf/2612.41223v1#page=12). The [Python constructor](problems/ore-odd-tree/verify.py) includes a Prüfer check. The [Lean file](problems/ore-odd-tree/Transfer.lean) verifies six local results. The general graph argument is written and awaits review.
+
+Select **Latest results** in the [offline reader](docs/research.html) to find Q85. Its 105 notes cover 215 questions, including 98 answered entries, 38 partial results and 79 open here. Answered entries include prior solutions with attribution. Another 342 entries use one shared theorem for series.
+
+### Slow coloring and Dyck paths
+
 [Play slow coloring on a 3 by 4 board](https://matthew-eucaristo.github.io/math-problems/research.html#slow-claw-free). A single [Lean proof](problems/slow-claw-free/Strategy.lean) gives the exact sum-color cost on claw-free graphs and answers [Conjectures 3.10–3.12](https://arxiv.org/pdf/2612.32287v1#page=16) about rook boards and Cartesian products. [Read the two-slot strategy and verification instructions](problems/slow-claw-free/).
 
 [The Dyck exchange gap](problems/dyck-exchange-normalization/) was determined by Chen and Peres. The note relates the two random-walk conventions and checks the small matrices using integer arithmetic.
-
-Select **Latest results** in the [offline reader](docs/research.html) to find Q175–Q177 and Q201. The 104 notes cover 215 questions, including 97 answered entries, 38 partial results and 80 open here. Answered entries include prior solutions with attribution. Another 342 entries use one shared theorem for series.
 
 ### Long cycles of dice
 
