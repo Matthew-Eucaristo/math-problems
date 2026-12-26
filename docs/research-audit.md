@@ -1,5 +1,26 @@
 # Proof Index research audit · 26 December 2026
 
+## Five questions on words, cycle patterns, hooks and trees
+
+**557 entries in 98 notes.** Among 215 questions there are 89 proposed answers, 39 partial results and 87 open here. This update treats five existing questions from four papers. There are also 342 series evaluations by one shared theorem. Multiple checks of one result count once. The AI-assisted drafts have no claim to priority, acceptance or independent peer review.
+
+### Four proposed answers
+
+- **Q053.** [Elizalde, Quail and Rombach, Question 7.1](https://arxiv.org/pdf/2612.29990v1#page=32) asks for a nontrivial pair. A local involution exchanges (1)(23465) and (1)(23654) on every fixed partition into cycle supports. The theorem applies to any involution prefix and single-cycle tail. A separate computation gives 226 classes at size six. Upward insertion checks all 18 representatives still tied after size nine. The optional size-seven run from 1,388 symmetry orbits leaves one unexplained pair. Equal counts through 13 in that experiment are insufficient for a new equivalence.
+- **Q055.** The [same paper, final paragraph](https://arxiv.org/pdf/2612.29990v1#page=33) suggests studying the poset. We formulate a computational question, give an occurrence-cover formula and describe three families of open intervals. This is one question. The word formula for consecutive supports specializes [McNamara and Sagan, Theorem 1.1](https://arxiv.org/abs/1107.5070v2). Compare [Smith, Theorems 5.2 and 5.3](https://arxiv.org/abs/1705.08676v2) on general pattern posets. A second implementation checks all 15,371 intervals through size six including the empty object and diagonal. A general topological classification is beyond this result.
+- **Q056.** [Khaziev, Section 5](https://arxiv.org/pdf/2612.34732v1#page=6) asks for the minimum binary witness length. We obtain 1, 7, 14, 24, 32 and then 9n−12 for every n ≥ 6. We use Saarela's inequality quoted on page 1. The single-word bound in [Ravsky, Theorem 1](https://arxiv.org/pdf/1004.1278v1#page=2) is rechecked and strengthened for nested prefixes. Exact tables repeat after six letters with a shift of two. A second implementation closes two bounds on normalized states. The two exceptional exclusions check 8 and 200 pairs. The finite comparisons are necessary parts of the proposed proof.
+- **Q067.** [Oshima, Otsuki and Murakami, Section 5](https://arxiv.org/pdf/2612.38078v1#page=20) allow an alternative combinatorial model. The arithmetic divisibility is already known. Our board uses a size-dependent gcd procedure and a reversible insertion code. Three-color choices survive independently when three does not divide n. A degree histogram divisibility obstruction shows that grouping the original enriched trees would have to change some histograms. Local rules for such a grouping remain open. The reader includes exact board checks and an independent tree generating function calculation.
+
+### One partial result
+
+**Q066.** [Hwang, Jang, Oh and Oh, Conjecture 2](https://arxiv.org/pdf/2612.40405v1#page=3) has several cases. We use Theorem 5.10 and the transpose relation to settle the hook assertion at e ≥ 3 via a three-weight sampling inequality. The key step pairs deficit groups at the boundaries with different even groups. The 1,428 small rows are checked by Lean kernel reduction with a written digit interpretation and twice by Python. A corner recurrence checks 17,150 pairs of hooks and moduli. The other assertions remain open here.
+
+### Scope of verification
+
+Run `python3 -I -B scripts/check_research.py cycle-reflection cycle-mobius shortest-palindrome-witness ternary-boards hook-log-concavity` with Python 3.10+, g++ with C++20 and Lean 4.37.1. Lean checks only the named local reflection, sampling base cases and board arithmetic. The two longer experiments are listed in the cycle-reflection note. Rebuild with `python3 scripts/build_research.py` and Pandoc, then run `python3 -I -B scripts/check_reader.py` and, with Playwright and Chromium, `python3 -I -B scripts/check_word_widgets.py`. The latter checks the four pairs in both directions and every prefix displayed for the 18 binary examples at desktop and phone widths.
+
+We checked versioned PDFs and searched arXiv for cycle-containment, circular pattern equivalences, general permutation and pattern posets, binary palindromic decomposition, A347855, Specht modules and log-concavity for sampling without replacement. The search was limited. In particular, a missing search result cannot rule out an existing proof. These paper results are separate from Left to Solve submissions.
+
 ## A spectrum of cop numbers, odd products, middle moves and three-color probes
 
 **557 entries in 93 notes.** There are 215 questions, including 201 from 82 recent papers and 14 from other sources. This update revisits five existing questions in four notes. Q044 and Q130 have proposed answers. Q038, Q039 and Q046 have partial results. The cumulative counts are 85 proposed answers, 38 partial results and 92 open here. Another 342 entries are substitutions in one series theorem. Earlier sections below are dated snapshots of coverage.

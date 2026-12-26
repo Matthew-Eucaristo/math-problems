@@ -22,6 +22,14 @@ problems/
 
 ### 26 December 2026
 
+[Open the offline reader](docs/research.html) and choose **Latest results**. The 98 notes cover 215 questions, with 89 proposed answers, 39 partial results and 87 still open here. The 342 additional series entries share an evaluation theorem.
+
+[Reflect a cycle](docs/research.html#cycle-reflection) to see a pair of patterns with identical avoidance counts. [Split a binary word](docs/research.html#shortest-palindrome-witness) to see how a suffix can need more palindromes than every prefix. The proposed shortest length is 9n−12 for n ≥ 6.
+
+The other proposed answers give a [Möbius formula for cycle intervals](problems/cycle-mobius/) and a [board model for A347855](problems/ternary-boards/). The [hook inequality](problems/hook-log-concavity/) addresses one part of a broader conjecture. The [research audit](docs/research-audit.md) describes the sources, finite computations and limits of formal verification.
+
+### Earlier updates on 26 December
+
 [Save the offline reader](docs/research.html) and open it in a browser. Its 93 notes cover work on 215 questions, with 85 proposed answers, 38 partial results and 92 questions still open here. Another 342 entries evaluate series using one shared theorem. Select **Latest results** for this round's five updates.
 
 [Cop numbers](problems/cop-spectrum/) gives a construction for every admissible pair of ordinary and attacking cop numbers. In the [odd clique product diagram](docs/research.html#odd-clique-products), select any cell to see which color is absent there and where that absence can recur. The [construction](problems/odd-clique-products/) attains the regular lower bound. These two answers are proposals for review.

@@ -1,5 +1,154 @@
 [
   {
+    "id": "2612.34732",
+    "title": "A Sharp Bound on the Palindromic Length of Factors and Binary Extremal Words",
+    "authors": [
+      "Georgii Khaziev"
+    ],
+    "date": "2026-12-21",
+    "paperVersion": 1,
+    "slug": "shortest-palindrome-witness",
+    "name": "The shortest binary witnesses for the prefix bound",
+    "revision": "847e6fa88d35ab381518bf98a7ab214735147582",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "For n ≥ 2, what is the shortest binary word in which every prefix is a concatenation of at most n palindromes and some contiguous factor needs exactly 2n−1 palindromes? Each part must be nonempty.",
+    "section": "§5, Discussion",
+    "answer": "The proposed minimum is 9n−12 for n ≥ 6, five letters shorter than the construction in the paper. The first five minima, starting at n = 1, are 1, 7, 14, 24 and 32.",
+    "kind": "Proof",
+    "check": "Computer-assisted proof with exact finite table comparisons. A separate state calculation certifies both length bounds. The explicit constructions are also tested through n = 60. No formalization.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.34732"
+    ]
+  },
+  {
+    "id": "2612.29990",
+    "title": "Cycle-avoidance in permutations",
+    "authors": [
+      "Sergi Elizalde",
+      "Jeremy Quail",
+      "Puck Rombach"
+    ],
+    "date": "2026-12-18",
+    "paperVersion": 1,
+    "slug": "cycle-reflection",
+    "name": "A local reflection answers the cycle-Wilf question",
+    "revision": "f34ebbf224c729e0c16f8fc2d3b0bfe2a3361af8",
+    "files": [
+      "README.md",
+      "Reflect.lean",
+      "circular.cpp",
+      "delete.cpp",
+      "insert.cpp",
+      "seven.py",
+      "verify.py"
+    ],
+    "version": "4.37.1",
+    "question": "Can two patterns unrelated by inverse and reverse-complement have identical cycle-avoidance counts for every size n? Cycle-containment deletes entries from disjoint cycles, drops empty cycles and relabels survivors in increasing order. Reverse-complement on [m] conjugates by i ↦ m+1−i.",
+    "section": "§7, Question 7.1",
+    "answer": "Yes. The patterns (1)(23465) and (1)(23654) are equivalent for every host size. A general bijection resolves all four ties in the finite classification, giving 226 classes of size six.",
+    "kind": "Proof",
+    "check": "The all-size pair is proved in writing. Lean checks the rank transformation and match equivalence at fixed cutoffs. Two C++20 searches check the size-six ties. One size-seven pair remains experimental.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.29990"
+    ]
+  },
+  {
+    "id": "2612.29990",
+    "title": "Cycle-avoidance in permutations",
+    "authors": [
+      "Sergi Elizalde",
+      "Jeremy Quail",
+      "Puck Rombach"
+    ],
+    "date": "2026-12-18",
+    "paperVersion": 1,
+    "slug": "cycle-mobius",
+    "name": "Möbius values and the shape of cycle intervals",
+    "revision": "daa3e4f437c63d37644b3dc39173125f5dc3a994",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "How can one compute the interval Möbius function for the cycle-containment poset? The order deletes entries from disjoint cycles and relabels survivors in increasing order. The Möbius function has diagonal value 1 and sums to 0 over each nontrivial interval with its lower endpoint fixed.",
+    "section": "§7, final paragraph",
+    "answer": "A finite formula handles all intervals. Alternating cycles on m and m+2 labels have Möbius value m for every m ≥ 4. Increasing the gap to three gives a graph with 2m independent cycles and value −2m.",
+    "kind": "Proof",
+    "check": "The paper suggests a direction. We answer the computational question formulated here. General topology remains open. Python checks all 15,371 intervals through size six by two methods and 4,183 by word alignment as well.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.29990"
+    ]
+  },
+  {
+    "id": "2612.40405",
+    "title": "Graded dimensions of Specht modules: formulas and coefficient properties",
+    "authors": [
+      "Byung-Hak Hwang",
+      "Jihyeug Jang",
+      "Jaeseong Oh",
+      "Se-jin Oh"
+    ],
+    "date": "2026-12-24",
+    "paperVersion": 1,
+    "slug": "hook-log-concavity",
+    "name": "Log-concavity for hooks by splitting two samples",
+    "revision": "260ddc6d31dd9381b34225e3ecddd0fd1fb4f139",
+    "files": [
+      "README.md",
+      "Small.lean",
+      "verify.py"
+    ],
+    "version": "4.37.1",
+    "question": "In a standard Young tableau remove the largest entry repeatedly. At each step count addable minus removable cells strictly below that cell in the current diagram with the same column-minus-row residue mod e. Sum these counts for the degree. Let Gλ(q) sum q^degree over tableaux of shape λ. Is Gλ log-concave in the occupied parity for e = 2, and for e ≥ 3 in ordinary degrees when λ is a hook or a two-row shape (m,n) with m−n ≡ −1 mod e?",
+    "section": "Conjecture 2",
+    "answer": "The hook assertion holds for all e ≥ 3 by a three-weight sampling inequality. The distinguished two-row case and arbitrary shapes at e = 2 remain unresolved here.",
+    "kind": "Partial",
+    "check": "Written proof for hooks using Theorem 5.10. Lean evaluates the packed inequalities for all 1,428 small rows. Python also checks those rows twice and compares 17,150 hook and modulus pairs to a separate corner recursion.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.40405"
+    ]
+  },
+  {
+    "id": "2612.38078",
+    "title": "A Combinatorial Realisation of a Gamma-Ratio Sequence: OEIS A347855",
+    "authors": [
+      "Hisanori Oshima",
+      "Saki Otsuki",
+      "Yuya Murakami"
+    ],
+    "date": "2026-12-23",
+    "paperVersion": 1,
+    "slug": "ternary-boards",
+    "name": "Three colors per column for A347855",
+    "revision": "30e4dfed99e1b12f24f89b024c31a6b8d68aa4db",
+    "files": [
+      "Board.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "version": "4.37.1",
+    "question": "For 3 not dividing n, explain combinatorially why aₙ = 3ⁿ(4n)! / ((2n)! n! ∏_{k=1}^n (n+3k)) is divisible by 3ⁿ. Can one exhibit the groups in the paper’s leaf-pointed enriched trees or construct an alternative counting model with visible groups of size 3ⁿ?",
+    "section": "§5, Concluding remarks",
+    "answer": "An alternative board model gives n independent three-way choices when 3 does not divide n. From n = 4 on, a grouping on the original trees at those sizes must mix outdegree histograms.",
+    "kind": "Proof",
+    "check": "Written bijection and histogram obstruction. The gcd rule depends on n. The original local tree grouping is unresolved. Python checks board counts through 300 and tree counts through 80. Lean checks six arithmetic lemmas.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.38078"
+    ]
+  },
+  {
     "id": "2612.35905",
     "title": "The game of Cops and Attacking Robbers: when the cops need backup",
     "authors": [

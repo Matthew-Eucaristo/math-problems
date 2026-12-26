@@ -74,13 +74,30 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 #missingGrid .aligned{background:transparent;border:1px dashed #869e96}
 #missingGrid button[aria-pressed=true]{color:white;background:var(--green);border:1px solid var(--green)}
 #missingInfo{display:block;font-weight:550}
+.wordDemo{font:16px/1.5 system-ui,sans-serif;margin:24px 0}
+.wordDemo output{display:block;margin-top:12px;font-weight:600}
+.wordDemo .label{margin:6px 0}
+#palWord{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0 14px;align-items:center}
+#palWord span,#palWord b{border-radius:5px;padding:3px 6px;font:600 15px/1.4 var(--mono);background:var(--green);color:white;letter-spacing:.04em}
+#palWord span:nth-child(odd){background:#275180}
+#palWord b{background:white;color:var(--ink);word-break:break-all}
+#palTrace{width:100%;display:block;margin-top:8px}
+#palTrace path{fill:none;stroke-linejoin:round;stroke-linecap:round;stroke:var(--green);stroke-width:2}
+#palTrace text{font:13px var(--mono);fill:var(--ink)}
+.wordDemo select{padding:6px 10px;margin-left:8px}
+#flipTiles{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:12px 0 4px}
+#flipTiles div{text-align:center;min-width:0;font:600 19px/1.55 var(--mono)}
+#flipTiles span{display:block;border-radius:6px;padding:5px 0;background:white}
+#flipTiles div span:last-child{color:white;background:var(--green)}
+#flipTiles div:first-child span,#flipTiles .same span:last-child{background:#d2dedb;color:var(--ink)}
+#flipTiles small{font-size:16px;color:var(--muted)}
 </style>
 <nav><a href="#index">● &nbsp;Proof Index</a><span>Matthew Eucaristo &nbsp;/&nbsp; 26 Dec 2026</span><a href="#archive">Earlier notes ↓</a></nav>
 <main><div id="index">
 <header><div><div class="label">RESEARCH NOTES &nbsp; / &nbsp; DECEMBER 2026</div>
 <h1>@@N@@ entries<span style="color:var(--orange)">.</span></h1>
 <p>@@Q@@ questions from @@P@@ recent papers, @@EXT@@ more from earlier work, OEIS and Left to Solve, and @@I@@ empirical series identities evaluated with one shared proof. Browse @@M@@ notes, including earlier work.</p>
-<p>Read every note and save its code offline. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
+<p>Read every note and save its code offline. <a href="#shortest-palindrome-witness">Split a binary word</a> or <a href="#cycle-reflection">reflect a cycle</a>. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
 <figure><div class="label">FIG. 01 &nbsp; / &nbsp; GEOMETRY</div><h3>How many points keep six parts frozen?</h3>
 <p>Each part is a group of points. In a frozen partition every transfer would make two convex hulls intersect. Compare the sizes of two constructions.</p>
 <label for="dimension">Dimension <output id="dim">5</output></label>
@@ -128,6 +145,107 @@ all('button[data-name]').forEach(b=>b.onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b.nextElementSibling.textContent],{type:'text/plain;charset=utf-8'}));
  a.download=b.dataset.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 });
+// Reflect only the eligible labels, preserving their positions in a cyclic word.
+if ($('cycle-reflection')) {
+ const box=document.createElement('figure');
+ box.className='wordDemo';
+ box.id='flipDemo';
+ box.innerHTML=`<h3>Keep the positions, reverse the eligible ranks</h3>
+ <p>The other cycle is (2,8). Its minimum, 2, supplies the singleton. In the displayed cycle we keep 1 fixed and reflect the five labels above 2.</p>
+ <div class="actions"><label>Starting pattern<select id="flipStart"></select></label>
+ <button id="flipStep">Reflect again</button></div>
+ <div id="flipTiles"></div>
+ <output id="flipResult" aria-live="polite"></output>
+ <p>Drop 1 and 8. Renumber the six remaining labels from 1 to 6. Read the long cycle from its new minimum. A cycle may be rotated without changing it.</p>`;
+ $('cycle-reflection').querySelector('aside').after(box);
+ for(const s of ['23465','23546','23645','24536']){
+   $('flipStart').add(new Option('(1)('+s+')',s));
+ }
+ let current;
+ function pattern(w){
+   const a=w.slice(1).map(x=>x-1),i=a.indexOf(2);
+   return '(1)('+a.slice(i).concat(a.slice(0,i)).join('')+')';
+ }
+ function mirrorStep(){
+   const top=current, bottom=top.map(x=>x>2?10-x:x);
+   $('flipTiles').innerHTML=top.map((x,i)=>
+     '<div class="'+(x===bottom[i]?'same':'')+'"><span>'+x+'</span><small>↓</small><span>'+bottom[i]+'</span></div>').join('');
+   $('flipResult').textContent=pattern(top)+' → '+pattern(bottom);
+   current=bottom;
+ }
+ function startFlip(){
+   current=[1,...Array.from($('flipStart').value,x=>1+Number(x))];
+   mirrorStep();
+ }
+ $('flipStep').onclick=mirrorStep;
+ $('flipStart').onchange=startFlip;
+ startFlip();
+}
+
+// Exact shortest palindrome cuts for all prefixes, with predecessor pointers.
+if ($('shortest-palindrome-witness')) {
+ const box=document.createElement('figure');
+ box.className='wordDemo';
+ box.id='palDemo';
+ box.innerHTML=`<h3>How can a suffix cost more than every prefix?</h3>
+ <p>The white block is the initial word x. Each colored block is one palindrome in a shortest factorization of the suffix y.</p>
+ <label for="palSize">Prefix bound n = <b id="palN"></b></label>
+ <input id="palSize" type="range" min="1" max="18" value="6">
+ <div id="palWord"></div>
+ <output id="palResult" aria-live="polite"></output>
+ <svg id="palTrace" viewBox="0 0 400 116" role="img" aria-label="Minimum palindrome count of each prefix. The dashed line marks the bound."></svg>
+ <label for="palCut">Prefix length <b id="palLength"></b></label>
+ <input id="palCut" type="range" min="0" value="0">
+ <output id="palDetail" aria-live="polite"></output>`;
+ $('shortest-palindrome-witness').querySelector('aside').after(box);
+ const reverse=w=>Array.from(w).reverse().join('');
+ function instance(n){
+   if(n<6)return [null,['','0'],['0','010011'],['011','01011001011'],
+     ['001101','001011000100101100'],['11010011','010110010110010001110100']][n];
+   const t=Math.floor(n/2)-3;
+   const x=n%2?'001101'.repeat(t+1)+'001110100':'1101000'+'110100'.repeat(t)+'11101';
+   const z=n%2?'101100'.repeat(t+2)+'01011':'10001011'+'100101'.repeat(t)+'10001011';
+   return [x,(n%2?'0110':'00')+reverse(x)+z];
+ }
+ function partition(w){
+   const d=[0],pred=[];
+   for(let j=1;j<=w.length;j++){
+     d.push(Infinity);
+     for(let i=0;i<j;i++){
+       const s=w.slice(i,j);
+       if(d[i]+1<d[j] && s===reverse(s)){d[j]=d[i]+1;pred[j]=i}
+     }
+   }
+   const parts=[];
+   for(let j=w.length;j;j=pred[j])parts.unshift(w.slice(pred[j],j));
+   return {d,parts};
+ }
+ function drawWord(){
+   const n=+$('palSize').value,[x,y]=instance(n),w=x+y;
+   const {d}=partition(w),{parts}=partition(y),size=w.length;
+   $('palN').textContent=n;
+   $('palWord').innerHTML=(x?'<b>'+x+'</b>':'')+parts.map(s=>'<span>'+s+'</span>').join('');
+   $('palResult').textContent='The '+size+'-letter word has maximum prefix cost '+Math.max(...d)+
+     '. Its final '+y.length+' letters need '+parts.length+' palindromes.';
+   const X=i=>28+360*i/size,Y=a=>100-82*a/n;
+   $('palTrace').innerHTML='<line x1="28" y1="18" x2="388" y2="18" stroke="#516c70" stroke-dasharray="4 4"/>'+
+     '<text x="2" y="22">'+n+'</text><text x="2" y="104">0</text><path d="M'+
+     d.map((a,i)=>X(i)+','+Y(a)).join(' L')+'"/><circle id="palDot" r="5" stroke="white" fill="#ab3f25"/>';
+   function selectPrefix(){
+     const i=+$('palCut').value;
+     $('palLength').textContent=i+' of '+size;
+     $('palDot').setAttribute('cx',X(i));$('palDot').setAttribute('cy',Y(d[i]));
+     $('palDetail').textContent=i?'Minimum '+d[i]+' · '+partition(w.slice(0,i)).parts.join(' | '):'The empty prefix costs zero.';
+   }
+   $('palCut').max=size;
+   $('palCut').value=d.indexOf(Math.max(...d));
+   $('palCut').oninput=selectPrefix;
+   selectPrefix();
+ }
+ $('palSize').oninput=drawWord;
+ drawWord();
+}
+
 // Compute the missing labels from the marked matching in units of four columns.
 if ($('odd-clique-products')) {
  const panel=document.createElement('figure');

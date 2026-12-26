@@ -1313,8 +1313,7 @@
       "test": "Impossible for purely periodic games and in two period-divisibility regimes. No repeated block contained such an edge in all 2,573,000 triples through z = 250. The unrestricted case remains open.",
       "group": "Games & strategies",
       "status": "Partial",
-      "number": 38,
-      "recent": true
+      "number": 38
     },
     {
       "id": "2612.36820",
@@ -1327,8 +1326,7 @@
       "test": "The excess is at most x + y if the period divides x + y or x + z. For arbitrary triples a uniform linear bound with additive slack needs coefficient at least 20501/8220. Existence remains open.",
       "group": "Games & strategies",
       "status": "Partial",
-      "number": 39,
-      "recent": true
+      "number": 39
     },
     {
       "id": "2612.38048",
@@ -1393,8 +1391,7 @@
       "slug": "cop-spectrum",
       "group": "Games & strategies",
       "status": "Answer",
-      "number": 44,
-      "recent": true
+      "number": 44
     },
     {
       "id": "2612.31624",
@@ -1420,8 +1417,7 @@
       "slug": "probe-splitting",
       "group": "Games & strategies",
       "status": "Partial",
-      "number": 46,
-      "recent": true
+      "number": 46
     },
     {
       "id": "2612.31624",
@@ -1507,12 +1503,13 @@
       "page": 32,
       "section": "§7, Question 7.1",
       "question": "Can two patterns unrelated by inverse and reverse-complement have identical cycle-avoidance counts for every size n? Cycle-containment deletes entries from disjoint cycles, drops empty cycles and relabels survivors in increasing order. Reverse-complement on [m] conjugates by i ↦ m+1−i.",
-      "why": "The paper excludes nontrivial coincidences through pattern size five. For size six, group candidates by symmetry, compare counts one host size at a time, and seek a bijection for any surviving collision.",
-      "slug": "",
-      "test": "For patterns of size six the 230 symmetry orbits give 8 distinct counts on size-seven hosts and 79 distinct count pairs through size eight. Coincidences here do not prove equivalence.",
+      "why": "In each cycle reverse the ranks of the labels greater than the smallest outside label. This involution preserves all cycle supports.",
+      "slug": "cycle-reflection",
+      "test": "Yes. The patterns (1)(23465) and (1)(23654) are equivalent for every host size. A general bijection resolves all four ties in the finite classification, giving 226 classes of size six.",
       "group": "Words & orders",
-      "status": "Open",
-      "number": 53
+      "status": "Answer",
+      "number": 53,
+      "recent": true
     },
     {
       "id": "2612.29990",
@@ -1533,12 +1530,13 @@
       "page": 33,
       "section": "§7, final paragraph",
       "question": "How can one compute the interval Möbius function for the cycle-containment poset? The order deletes entries from disjoint cycles and relabels survivors in increasing order. The Möbius function has diagonal value 1 and sums to 0 over each nontrivial interval with its lower endpoint fixed.",
-      "why": "Every element below this top is again described by its ordered cycle lengths. Check whether deleting cycles and shortening surviving ones identifies the interval with generalized subword order on compositions.",
-      "slug": "",
-      "test": "Below (1,2)(3,4), the open interval above (1)(2) consists of two incomparable elements, (1,2)(3) and (1)(2,3), so its Möbius value is 1.",
+      "why": "Group subsets by their induced cycle patterns and correct the signed occurrence counts by inclusion-exclusion over covering families.",
+      "slug": "cycle-mobius",
+      "test": "A finite formula handles all intervals. Alternating cycles on m and m+2 labels have Möbius value m for every m ≥ 4. Increasing the gap to three gives a graph with 2m independent cycles and value −2m.",
       "group": "Words & orders",
-      "status": "Open",
-      "number": 55
+      "status": "Answer",
+      "number": 55,
+      "recent": true
     },
     {
       "id": "2612.34732",
@@ -1546,12 +1544,13 @@
       "page": 6,
       "section": "§5, Discussion",
       "question": "For n ≥ 2, what is the shortest binary word in which every prefix is a concatenation of at most n palindromes and some contiguous factor needs exactly 2n−1 palindromes? Each part must be nonempty.",
-      "why": "The construction gives length 9n−7 for n ≥ 5. A prefix tree search can prune words whose newest prefix violates the bound. The equality condition in §5 also forces a reflected prefix to have cost n.",
-      "slug": "",
-      "test": "Prefix-pruned binary enumeration gives minimum 7 at n = 2 with 0010011 and 14 at n = 3 with 01101011001011. The general minimum remains open.",
+      "why": "Use the binary cost bound separately on the factor and its preceding prefix. A finite-state obstruction rules out simultaneous maxima at two nested lengths.",
+      "slug": "shortest-palindrome-witness",
+      "test": "The proposed minimum is 9n−12 for n ≥ 6, five letters shorter than the construction in the paper. The first five minima, starting at n = 1, are 1, 7, 14, 24 and 32.",
       "group": "Words & orders",
-      "status": "Open",
-      "number": 56
+      "status": "Answer",
+      "number": 56,
+      "recent": true
     },
     {
       "id": "2612.31679",
@@ -1676,12 +1675,13 @@
       "page": 3,
       "section": "Conjecture 2",
       "question": "In a standard Young tableau remove the largest entry repeatedly. At each step count addable minus removable cells strictly below that cell in the current diagram with the same column-minus-row residue mod e. Sum these counts for the degree. Let Gλ(q) sum q^degree over tableaux of shape λ. Is Gλ log-concave in the occupied parity for e = 2, and for e ≥ 3 in ordinary degrees when λ is a hook or a two-row shape (m,n) with m−n ≡ −1 mod e?",
-      "why": "The hook formula in Theorem 5.10 is a sum of three binomial factors. Test adjacent-coefficient inequalities directly before seeking a combinatorial injection.",
-      "test": "Corner recursion found no failure through size 16 in 914 shapes at e = 2 and 858 eligible shape-modulus pairs for 3 ≤ e ≤ 8.",
-      "slug": "",
+      "why": "Count ordered pairs of samples using zeros and two signs. Pair each potentially negative boundary contribution with a different even group.",
+      "test": "The hook assertion holds for all e ≥ 3 by a three-weight sampling inequality. The distinguished two-row case and arbitrary shapes at e = 2 remain unresolved here.",
+      "slug": "hook-log-concavity",
       "group": "Words & orders",
-      "status": "Open",
-      "number": 66
+      "status": "Partial",
+      "number": 66,
+      "recent": true
     },
     {
       "id": "2612.38078",
@@ -1689,12 +1689,13 @@
       "page": 20,
       "section": "§5, Concluding remarks",
       "question": "For 3 not dividing n, explain combinatorially why aₙ = 3ⁿ(4n)! / ((2n)! n! ∏_{k=1}^n (n+3k)) is divisible by 3ⁿ. Can one exhibit the groups in the paper’s leaf-pointed enriched trees or construct an alternative counting model with visible groups of size 3ⁿ?",
-      "why": "The arithmetic divisibility is proved. The balanced-word bijection in §3 suggests looking for independent ternary choices before rooting the tree.",
-      "test": "At n = 1, 2, 4 and 5 the desired numbers of groups are 3, 21, 1,485 and 13,338. These counts alone do not give a structural explanation.",
-      "slug": "",
+      "why": "Insert numbered cards into gaps by reading digits from token positions on a board. At the specified sizes the last n columns remain free.",
+      "test": "An alternative board model gives n independent three-way choices when 3 does not divide n. From n = 4 on, a grouping on the original trees at those sizes must mix outdegree histograms.",
+      "slug": "ternary-boards",
       "group": "Words & orders",
-      "status": "Open",
-      "number": 67
+      "status": "Answer",
+      "number": 67,
+      "recent": true
     },
     {
       "id": "2612.40591",
@@ -2543,8 +2544,7 @@
       "status": "Answer",
       "group": "Graphs",
       "round": 3,
-      "number": 130,
-      "recent": true
+      "number": 130
     },
     {
       "id": "2612.35793",
