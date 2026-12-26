@@ -6963,6 +6963,8 @@ if __name__ == &quot;__main__&quot;:
 
 Each cited proof directory contains its own standalone checker. Running each
 in an isolated interpreter also keeps caches local to the corresponding proof.
+Run this aggregate check from the unpacked archive. To use a single example
+in isolation, save its verify.py from the corresponding article instead.
 &quot;&quot;&quot;
 from pathlib import Path
 import subprocess
@@ -6980,10 +6982,12 @@ CHECKS = (
 )
 
 def main():
-    root = Path(__file__).resolve().parents[2] / &quot;problems&quot;
+    root = Path(__file__).resolve().parents[2]
+    if (root / &quot;problems&quot;).is_dir():
+        root = root / &quot;problems&quot;
     for paper, slug in CHECKS:
         print(f&quot;Checking {slug} ({paper})&quot;, flush=True)
-        subprocess.run([sys.executable, &quot;-I&quot;, &quot;verify.py&quot;], cwd=root / slug, check=True)
+        subprocess.run([sys.executable, &quot;-I&quot;, &quot;-B&quot;, &quot;verify.py&quot;], cwd=root / slug, check=True)
     print(f&quot;Passed {len(CHECKS)} local Python verifiers.&quot;)
 
 if __name__ == &quot;__main__&quot;:
