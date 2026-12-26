@@ -59,7 +59,8 @@ function label(r) {
   const tags = node("div",null,"tags");
   tags.append(node("span",r.kind,"tag "+r.kind));
   if (r.theorem) tags.append(node("span","✓ Lean verified","tag Verified"));
-  else if (r.check) tags.append(node("span","Lean lemmas","tag Checked"));
+  else if (r.check && lean(r).length) tags.append(node("span","Lean lemmas","tag Checked"));
+  else if (r.check) tags.append(node("span","Written argument","tag"));
   else if (lean(r).length) tags.append(node("span","Lean files","tag"));
   return tags;
 }
@@ -78,7 +79,7 @@ function update() {
   const selected = records.filter(r=>
     (filter==="All" || filter===r.kind || (filter==="Verified" && r.theorem) ||
       (filter==="New" && newlyCovered(r)) || (filter==="Lean" && lean(r).length) ||
-      (filter==="Checked" && r.check)) &&
+      (filter==="Checked" && (r.theorem || (r.check && lean(r).length)))) &&
     (byTheorem ? matches(r) : words.every(w=>r.text.includes(w))));
   if(sort.value==="alpha") selected.sort((a,b)=>a.name.localeCompare(b.name));
   if(sort.value==="asc") selected.reverse();

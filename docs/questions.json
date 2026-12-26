@@ -1763,25 +1763,27 @@
       "page": 30,
       "section": "Question 8.3",
       "question": "On the rectangular grid P_a □ P_b, find closed forms for the expected number of independent uniform vertex draws with replacement until the distance vectors distinguish all vertices, all edges, or all vertices and edges together. Edge distance is minimum endpoint distance.",
-      "why": "Comparing the inward endpoint of a boundary edge to the edge itself forces a landmark on the outer side. Classify which equal-distance regions can still meet all four sides.",
-      "slug": "mixed-grid-landmarks",
-      "test": "On the 2 × 2 grid two opposite landmarks hit all four sides but leave the other two vertices with identical vectors. Boundary hits alone cannot characterize mixed resolution.",
+      "why": "Treat each edge as a midpoint. A collision forces a diagonal separation or confinement to an interior line. Count the compressed landmark arrays and then restore their empty rows and columns.",
+      "slug": "grid-landmark-profiles",
+      "test": "Finite coefficient formulas give all three means. On a genuine rectangle the vertex and edge processes agree draw for draw. On an N × N square the means divided by N tend to 11/12 for either single type and 25/12 for mixed resolution.",
       "group": "Graphs",
-      "status": "Partial",
-      "number": 73
+      "status": "Answer",
+      "number": 73,
+      "recent": true
     },
     {
       "id": "2612.35538",
       "version": 1,
       "page": 30,
       "section": "Question 8.4",
-      "question": "How does adding one vertex or one edge change the expected number of uniform independent landmark draws with replacement needed to distinguish vertices, edges, or both by distance vectors? Edge distance is the nearer endpoint distance.",
-      "why": "For a new leaf, all old objects see it as a translated copy of its parent. Split landmark subsets by whether they include the leaf and test the extra comparisons involving the new edge separately.",
-      "slug": "pendant-landmark-update",
-      "test": "Attaching a leaf to a nontrivial connected graph forces that leaf in every mixed resolving set. On old objects it acts like its parent with all distances increased by one.",
+      "question": "How does adding one vertex, adding one edge or deleting a bridge change the expected number of uniform independent draws with replacement to distinguish vertices, edges or both? Edge distance is the nearer endpoint distance.",
+      "why": "Keep the sets of vertices that distinguish each pair. Reuse unchanged tests after the edit and sum the effect of changed tests by inclusion–exclusion.",
+      "slug": "landmark-edits",
+      "test": "An exact, potentially exponential update covers all three edits. Two different restorations of a six-vertex graph lower all three means. Adding a universal vertex to a path or cycle raises each by order n log n.",
       "group": "Graphs",
-      "status": "Partial",
-      "number": 74
+      "status": "Answer",
+      "number": 74,
+      "recent": true
     },
     {
       "id": "2612.35538",
@@ -1802,12 +1804,13 @@
       "page": 30,
       "section": "Question 8.6",
       "question": "For connected graphs of order n, which graphs minimize or maximize the variance of the number of independent uniform vertex draws with replacement until landmarks distinguish vertices, edges, or both by distances? Edge distance is minimum endpoint distance.",
-      "why": "Condition on the first number of distinct vertices that suffices in a random discovery order. The waiting times between discoveries are independent of that order. This separates the conditional variance from the variance of the conditional mean.",
-      "slug": "",
-      "test": "Among all 657 unicyclic graphs on ten vertices, the mixed variance ranges from 1255/432 to 7981633/63504. These are exact subset calculations for this class only.",
+      "why": "Separate the waiting times for new landmarks from their discovery order. At a branching vertex, ties among four nearby vertices force many pairs of landmarks to fail.",
+      "slug": "minimum-landmark-variance",
+      "test": "For both single types the path minimizes at orders 2, 4, 6, 8 and 10. At order 3 the path and cycle tie. The cycle wins at every other order. Maxima and the mixed case remain open here.",
       "group": "Graphs",
-      "status": "Open",
-      "number": 76
+      "status": "Partial",
+      "number": 76,
+      "recent": true
     },
     {
       "id": "2612.37965",
@@ -3441,8 +3444,7 @@
       "status": "Partial",
       "group": "Words & orders",
       "round": 3,
-      "number": 196,
-      "recent": true
+      "number": 196
     },
     {
       "id": "2612.03228",
@@ -3456,8 +3458,7 @@
       "status": "Answer",
       "group": "Words & orders",
       "round": 3,
-      "number": 197,
-      "recent": true
+      "number": 197
     },
     {
       "id": "2612.19116",
@@ -3471,8 +3472,7 @@
       "status": "Answer",
       "group": "Words & orders",
       "round": 3,
-      "number": 198,
-      "recent": true
+      "number": 198
     },
     {
       "id": "2612.19116",
@@ -3486,8 +3486,7 @@
       "status": "Answer",
       "group": "Words & orders",
       "round": 3,
-      "number": 199,
-      "recent": true
+      "number": 199
     },
     {
       "id": "2612.19116",
@@ -3610,7 +3609,6 @@
       "group": "Left to Solve",
       "slug": "greedy-orbit-test",
       "status": "Partial",
-      "recent": true,
       "round": 5,
       "question": "Does the short greedy rule for a(a(n)) = n a(n) always work and give the lexicographically first positive sequence? Is every free gap at most two?",
       "why": "A free choice creates an infinite chain. A Fibonacci determinant bounds the first possible collision, allowing exact tests of disjointness for entire chains.",

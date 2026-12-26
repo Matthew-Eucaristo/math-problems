@@ -1,6 +1,39 @@
 # Proof Index research audit · 26 December 2026
 
-## Five questions covered by three new notes
+## Three graph questions revisited
+
+**548 entries and 76 notes.** The reader has 206 distinct questions, with 64 proposed answers, 34 partial results and 108 open here. Of these, 201 come from 82 papers and five from other sources. Another 342 entries evaluate identities by one shared theorem. The three updates are refinements to existing questions. Earlier release counts below refer to their respective snapshots.
+
+The starting point for all three is [Geneson, Lu and Worley, *Probabilistic metric dimension of graphs*, v1, p. 30](https://arxiv.org/pdf/2612.35538v1#page=30). The source counts independent uniform draws **with** replacement. The objects are vertices, edges or both, and edge distance is the minimum endpoint distance. We used the definitions on pp. 3–4, the waiting-time decomposition on pp. 6–8, the path and cycle profiles and the disjoint-component convention in Section 5. SHA-256 of the inspected PDF is `a9badc613ea9cef40f0206a5159e0b0613bd28268286a4f94060583a4962a5f5`.
+
+| Card | Result and scope | Evidence |
+|---|---|---|
+| **Q073** | Proposed finite coefficient formulas for all three rectangular-grid profiles. Vertex and edge sets coincide for both dimensions at least two. The earlier mixed formula is retained. On a large square the two scales for the means are 11/12 and 25/12 times the side length. | Breadth-first distances give exactly the predicted minimal tests on all 36 rectangles with 2 ≤ a ≤ b ≤ 9. Exhaustive subset counts agree on eight rectangles including 4 × 5 and on paths of orders 1–6. Lean checks seven local midpoint and distance-difference lemmas. |
+| **Q074** | Proposed exact signed update under an edge or vertex insertion and bridge deletion. It uses the old distance matrix and can take exponential time. Restoring a graph in two ways gives simultaneous decreases. A universal vertex can increase all three expectations by order n log n. | 755 edits across the connected labeled graphs of orders 2–4, each in three models. Independent distance searches and first-step recursions, two further decreases and 16 cone tests. The fan and wheel limit law and update are written proofs. |
+| **Q076** | Partial result. All minimizers for vertices alone and edges alone, including the tie at three and the even-order transition at twelve. Mixed variance and the maxima remain open here. A lower bound from the first two discoveries gives no analogous upper bound on later fluctuations. | Exact first-step moments on connected graphs through order six, with repeated isomorphism types, and paths and cycles through order 80. Lean checks six local ties, inequalities and polynomial identities. |
+
+The counts and probability proofs are mathematical drafts. Lean checks only the named declarations in the two files. No novelty, peer review or upstream acceptance is claimed. The index now distinguishes written arguments with computational checks from entries that actually contain Lean files. Two older notes have direct links to their replacements.
+
+### Source scope and next targets
+
+The vertex part of Q073 overlaps earlier geometric tests. Compare [Andersen, Grigorious and Miller, Theorem 3](https://arxiv.org/pdf/1409.4510v1#page=10) and [Huang, Theorem 3.4](https://arxiv.org/pdf/2609.35896v2#page=6). The latter studies minimal sets, while the stopping rule uses all successful subsets. A limited arXiv search for “probabilistic metric dimension” returned the source. Searches for resolving sets on grid graphs and edge metric dimension on wheels found related work. Searches combining variance with metric dimension and landmarks and combining the probabilistic phrase with cone gave no further matches. These queries can miss results.
+
+The definition in the Melançon–Reutenauer reference for Q173 could not be verified at the Journal of Integer Sequences host (HTTP 403). The coincidence example stays under its original restricted claim. A search by title and one for “Christoffel-Lyndon” did not recover the definition.
+
+Under [Left to Solve Step 0](https://lefttosolve.com/join.txt) open [PR 315929](https://github.com/lefttosolve2/open-math-agents/pull/315929) and [PR 263750](https://github.com/lefttosolve2/open-math-agents/pull/263750) touch the exact proof files for mse-69325 and mo-248003 respectively. We skipped both. For [mo-390539](https://lefttosolve.com/p/mo-390539) the [root declaration](https://github.com/lefttosolve2/open-math-agents/blob/main/statements/mo-390539.lean) asks for nonexistence for every k greater than two of a single integer-valued function working at all positive multiples N of k. At N = k there is only one increasing tuple and one color. At k = 3, N = 6 there are ten colors. Related PRs 331279, 345717 and 347372 touch reduction steps. The original MathOverflow page, its answers endpoint and the wiki were inaccessible (HTTP 403), so the source and prior-work checks are incomplete. No contribution or lease was initiated.
+
+### Reproduce this update
+
+Use Python 3.10+, Pandoc and Lean 4.37.1. The last test additionally uses Playwright with Chromium and runs offline. It checks five presets, 461 landmark selections and 48 variance comparisons.
+
+```sh
+python3 -I -B scripts/check_research.py grid-landmark-profiles landmark-edits minimum-landmark-variance
+python3 scripts/build_research.py
+python3 -I -B scripts/check_reader.py
+python3 scripts/check_landmark_widgets.py
+```
+
+## Previous release · five questions covered by three notes
 
 The reader now contains **548 entries and 73 notes**. There are 201 questions from 82 papers and five from other sources. Of those 206, 62 have proposed answers, 35 have partial results and 109 remain open here. A further 342 identities use one common theorem. These are counts of entries in the reader. They do not measure priority or independent discovery.
 

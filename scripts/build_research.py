@@ -16,8 +16,12 @@ terms = {x['id']:x for x in items['papers']}
 questions = items['questions']
 counts = Counter(x['status'] for x in questions)
 assert set(counts) <= {'Answer','Partial','Open'}
-assert {x['slug'] for x in questions if x['slug']} == {
-    s for s,n in notes.items() if n['collection'] in ('round2','round3','round4','external')}
+current = {x['slug'] for x in questions if x['slug']}
+indexed = {s for s,n in notes.items() if n['collection'] in ('round2','round3','round4','external')}
+assert current <= indexed
+for old in indexed - current:
+    targets = notes[old].get('followup', [])
+    assert targets and set(targets) <= current, f'Missing current article for {old}'
 assert len({(x['id'], x['section']) for x in questions}) == len(questions), 'Duplicate source question'
 numbered = [(x['number'], x) for x in questions]
 numbers = [i for i, _ in numbered] + [n for x in questions for n in x.get('aliases', [])]
@@ -96,7 +100,7 @@ def render(slug,r):
     update = ''
     if r.get('followup'):
         links = [f'<a href="#{slug_id}">{e(notes[slug_id]["name"])}</a>' for slug_id in r['followup']]
-        update = '<aside>Updated classifications · ' + ' · '.join(links) + '</aside>'
+        update = '<aside>Follow-up · ' + ' · '.join(links) + '</aside>'
     return f"""<article id="{slug}" hidden>
 <a class="back" href="#index">← Question index</a>
 <div class="label">{e(label)} · {e(r['section'])} {refs}</div>

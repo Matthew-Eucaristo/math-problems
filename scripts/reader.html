@@ -45,13 +45,21 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 #deficitDemo{margin:20px 0;font:16px/1.5 system-ui}
 #deficitPlot{display:block;width:100%;font:14px var(--mono);margin:8px 0}
 #deficitStats{font-weight:600}
+#gridDemo,#varianceDemo{margin:20px 0;font:16px/1.5 system-ui}
+#gridCells{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:312px;margin:18px auto}
+#gridCells button{position:relative;padding:0;aspect-ratio:1;font-size:22px}
+#gridCells button[aria-pressed=true]{background:var(--green);color:white}
+#gridCells .cutRow:after,#gridCells .cutCol:before{content:"";position:absolute;pointer-events:none}
+#gridCells .cutRow:after{bottom:-5px;left:0;right:0;border-bottom:2px dashed var(--red)}
+#gridCells .cutCol:before{right:-5px;top:0;bottom:0;border-right:2px dashed var(--red)}
+#varianceDemo .bar{margin-bottom:14px}
 </style>
 <nav><a href="#index">● &nbsp;Proof Index</a><span>Matthew Eucaristo &nbsp;/&nbsp; 26 Dec 2026</span><a href="#archive">Earlier notes ↓</a></nav>
 <main><div id="index">
 <header><div><div class="label">RESEARCH NOTES &nbsp; / &nbsp; DECEMBER 2026</div>
 <h1>@@N@@ entries<span style="color:var(--orange)">.</span></h1>
 <p>@@Q@@ questions from @@P@@ recent papers, @@EXT@@ more from OEIS and Left to Solve, and @@I@@ empirical series identities evaluated with one shared proof. Browse @@M@@ notes, including earlier work.</p>
-<p>Read every note and save its code offline. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
+<p>Read every note and save its code offline. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
 <figure><div class="label">FIG. 01 &nbsp; / &nbsp; GEOMETRY</div><h3>How many points keep six parts frozen?</h3>
 <p>Each part is a group of points. In a frozen partition every transfer would make two convex hulls intersect. Compare the sizes of two constructions.</p>
 <label for="dimension">Dimension <output id="dim">5</output></label>
@@ -243,6 +251,87 @@ if(deficitNote){
    $('deficitStats').textContent=summary;
  }
  $('sizeClass').onchange=distribution;distribution();
+}
+const gridNote=$('grid-landmark-profiles');
+if(gridNote){
+ const demo=document.createElement('figure');
+ demo.id='gridDemo';
+ demo.innerHTML='<h3>Which objects look identical?</h3><p>Toggle any landmark. The reports below come directly from distances to the selected cells. A dashed cross marks a diagonal separation.</p><div class="actions"><label for="gridPreset">Start with</label><select id="gridPreset"><option>Opposite corners</option><option>Top corners</option><option>Interior row</option><option>Three corners</option><option>Empty grid</option><option disabled>Custom</option></select></div><div id="gridCells" role="group" aria-label="Four rows of five possible landmarks"></div><output id="gridResult" aria-live="polite"></output>';
+ gridNote.querySelector('aside').after(demo);
+ const cells=Array.from({length:20},(_,i)=>i), edges=[], selected=new Set();
+ const x=i=>Math.floor(i/5),y=i=>i%5;
+ const dist=(i,j)=>Math.abs(x(i)-x(j))+Math.abs(y(i)-y(j));
+ const coord=i=>'('+(x(i)+1)+', '+(y(i)+1)+')';
+ const label=o=>o.map(coord).join('–');
+ const points=cells.map(i=>[i]);
+ for(const i of cells){
+   for(const j of cells)if(i<j && dist(i,j)===1)edges.push([i,j]);
+   const button=document.createElement('button');
+   button.type='button';
+   button.setAttribute('aria-label','Landmark '+coord(i));
+   button.onclick=()=>{
+     if(selected.has(i))selected.delete(i);else selected.add(i);
+     $('gridPreset').selectedIndex=5;
+     draw();
+   };
+   $('gridCells').append(button);
+ }
+ function draw(){
+   const marks=Array.from(selected).sort((a,b)=>a-b);
+   const code=obj=>marks.map(i=>Math.min(...obj.map(j=>dist(i,j)))).join(', ');
+   const vs=points.map(code),es=edges.map(code);
+   const v=new Set(vs).size,e=new Set(es).size,m=new Set(vs.concat(es)).size;
+   let explanation='',row=-1,col=-1;
+   if(marks.length){
+     outer:for(let r=0;r<3;r++)for(let c=0;c<4;c++){
+       if(new Set(marks.map(i=>(x(i)<=r)===(y(i)<=c))).size===1){
+         row=r;col=c;break outer;
+       }
+     }
+   }
+   const objects=points.concat(edges),codes=vs.concat(es);
+   if(!marks.length)explanation='Select a landmark to begin.';
+   else if(row>=0)explanation='A diagonal cut works after row '+(row+1)+' and column '+(col+1)+'.';
+   else if(v!==20)explanation='All marks lie on one interior line.';
+   else if(m!==51)explanation='Both single types are resolved. A boundary side is still empty.';
+   else explanation='All four sides are represented and there is no diagonal cut. Every report is unique.';
+   if(marks.length && m<51){
+     const j=codes.findIndex((s,i)=>codes.indexOf(s)<i),i=codes.indexOf(codes[j]);
+     explanation+=' '+label(objects[i])+' and '+label(objects[j])+' both report ['+codes[j]+'].';
+   }
+   Array.from($('gridCells').children).forEach((b,i)=>{
+     b.setAttribute('aria-pressed',String(selected.has(i)));
+     b.classList.toggle('cutRow',x(i)===row);
+     b.classList.toggle('cutCol',y(i)===col);
+     b.textContent=selected.has(i)?'●':'·';
+   });
+   const out=$('gridResult');
+   const title=document.createElement('strong');
+   title.textContent='Distinct reports · vertices '+v+'/20 · edges '+e+'/31 · mixed '+m+'/51';
+   out.replaceChildren(title,document.createElement('br'),explanation);
+ }
+ $('gridPreset').onchange=()=>{
+   selected.clear();
+   for(const i of [[0,19],[0,4],[5,9],[0,4,19],[]][$('gridPreset').selectedIndex])selected.add(i);
+   draw();
+ };
+ $('gridPreset').onchange();
+}
+const varianceNote=$('minimum-landmark-variance');
+if(varianceNote){
+ const demo=document.createElement('figure');
+ demo.id='varianceDemo';
+ demo.innerHTML='<h3>Where the minimum changes</h3><label for="varianceN">Number of vertices · <output id="varianceOrder"></output></label><input type="range" min="3" max="50" value="12" id="varianceN"><div class="legend">Path <b id="pathValue"></b></div><div class="bar old"><span></span></div><div class="legend">Cycle <b id="cycleValue"></b></div><div class="bar"><span></span></div><output id="varianceWinner" aria-live="polite"></output>';
+ varianceNote.querySelector('aside').after(demo);
+ function compare(){
+   const n=Number($('varianceN').value),p=3*(n-2)/(n-1)**2,c=n%2?n/(n-1)**2:2*n/(n-2)**2;
+   $('varianceOrder').textContent=String(n);
+   $('pathValue').textContent=p.toFixed(5);
+   $('cycleValue').textContent=c.toFixed(5);
+   demo.querySelectorAll('.bar span').forEach((b,i)=>b.style.width=100*[p,c][i]/Math.max(p,c)+'%');
+   $('varianceWinner').textContent=(n===3?'Both tie.':(p<c?'The path':'The cycle')+' has the smaller variance.')+' Bars are relative to the larger value at this order.';
+ }
+ $('varianceN').oninput=compare;compare();
 }
 function route(){
  const target=$(location.hash.slice(1));

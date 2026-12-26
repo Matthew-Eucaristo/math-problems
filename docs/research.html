@@ -45,13 +45,21 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 #deficitDemo{margin:20px 0;font:16px/1.5 system-ui}
 #deficitPlot{display:block;width:100%;font:14px var(--mono);margin:8px 0}
 #deficitStats{font-weight:600}
+#gridDemo,#varianceDemo{margin:20px 0;font:16px/1.5 system-ui}
+#gridCells{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:312px;margin:18px auto}
+#gridCells button{position:relative;padding:0;aspect-ratio:1;font-size:22px}
+#gridCells button[aria-pressed=true]{background:var(--green);color:white}
+#gridCells .cutRow:after,#gridCells .cutCol:before{content:"";position:absolute;pointer-events:none}
+#gridCells .cutRow:after{bottom:-5px;left:0;right:0;border-bottom:2px dashed var(--red)}
+#gridCells .cutCol:before{right:-5px;top:0;bottom:0;border-right:2px dashed var(--red)}
+#varianceDemo .bar{margin-bottom:14px}
 </style>
 <nav><a href="#index">● &nbsp;Proof Index</a><span>Matthew Eucaristo &nbsp;/&nbsp; 26 Dec 2026</span><a href="#archive">Earlier notes ↓</a></nav>
 <main><div id="index">
 <header><div><div class="label">RESEARCH NOTES &nbsp; / &nbsp; DECEMBER 2026</div>
 <h1>548 entries<span style="color:var(--orange)">.</span></h1>
-<p>201 questions from 82 recent papers, 5 more from OEIS and Left to Solve, and 342 empirical series identities evaluated with one shared proof. Browse 73 notes, including earlier work.</p>
-<p>Read every note and save its code offline. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
+<p>201 questions from 82 recent papers, 5 more from OEIS and Left to Solve, and 342 empirical series identities evaluated with one shared proof. Browse 76 notes, including earlier work.</p>
+<p>Read every note and save its code offline. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
 <figure><div class="label">FIG. 01 &nbsp; / &nbsp; GEOMETRY</div><h3>How many points keep six parts frozen?</h3>
 <p>Each part is a group of points. In a frozen partition every transfer would make two convex hulls intersect. Compare the sizes of two constructions.</p>
 <label for="dimension">Dimension <output id="dim">5</output></label>
@@ -60,44 +68,37 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <div class="legend">Shared directions <strong id="new"></strong></div><div class="bar"><span id="short"></span></div>
 <p><a href="#thin-lift">See the construction and proof →</a></p></figure></header>
 <div class="band"><b>Identity</b> labels one exact substitution into a common theorem. The original conjectures are Simon Plouffe’s. OEIS data and adapted formulas © OEIS Foundation, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <b>Answer</b> covers the stated question under its assumptions. <b>Partial</b> covers a subcase, bound or restriction. <b>Open</b> gives a starting test or approach. Several questions can share a note. Formal checks apply only to the named Lean statements. These AI-assisted drafts carry no claim of priority, peer review or acceptance by Left to Solve.</div>
-<div class="actions"><input id="search" type="search" aria-label="Search the questions" placeholder="Search a question, source, author or ID…"><select id="round" aria-label="Research round"><option value="">All rounds</option><option value="recent">Latest results · 5</option><option value="3">Second collection · 446</option><option value="2">First 100</option></select><select id="subject" aria-label="Filter by subject"><option value="">All subjects</option><option>Dedekind eta</option><option>Euler products</option><option>Games &amp; strategies</option><option>Geometry &amp; numbers</option><option>Graphs</option><option>Jacobi theta</option><option>Lattice points</option><option>Lattice walks</option><option>Left to Solve</option><option>Permutations</option><option>Ramanujan theta</option><option>Triangular numbers</option><option>Words &amp; orders</option></select></div>
-<div class="filters"><button data-filter="" aria-pressed="true">All 548</button><button data-filter="Answer">Answers 62</button><button data-filter="Partial">Partial 35</button><button data-filter="Open">Open 109</button><button data-filter="Identity">Identities 342</button><span id="matches" aria-live="polite" class="compact"></span></div>
+<div class="actions"><input id="search" type="search" aria-label="Search the questions" placeholder="Search a question, source, author or ID…"><select id="round" aria-label="Research round"><option value="">All rounds</option><option value="recent">Latest results · 3</option><option value="3">Second collection · 446</option><option value="2">First 100</option></select><select id="subject" aria-label="Filter by subject"><option value="">All subjects</option><option>Dedekind eta</option><option>Euler products</option><option>Games &amp; strategies</option><option>Geometry &amp; numbers</option><option>Graphs</option><option>Jacobi theta</option><option>Lattice points</option><option>Lattice walks</option><option>Left to Solve</option><option>Permutations</option><option>Ramanujan theta</option><option>Triangular numbers</option><option>Words &amp; orders</option></select></div>
+<div class="filters"><button data-filter="" aria-pressed="true">All 548</button><button data-filter="Answer">Answers 64</button><button data-filter="Partial">Partial 34</button><button data-filter="Open">Open 108</button><button data-filter="Identity">Identities 342</button><span id="matches" aria-live="polite" class="compact"></span></div>
 <p id="empty" hidden>No matches. <button id="reset">Reset filters</button></p>
-<div id="cards"><section class="card" id="q208" data-round="5" data-recent="1" data-group="Left to Solve" data-status="Partial">
+<div id="cards"><section class="card" id="q73" data-round="2" data-recent="1" data-group="Graphs" data-status="Answer">
+<div class="label"><a href="#q73">Q073</a><b class="Answer">Answer</b>Graphs</div>
+<h3>On the rectangular grid P_a □ P_b, find closed forms for the expected number of independent uniform vertex draws with replacement until the distance vectors distinguish all vertices, all edges, or all vertices and edges together. Edge distance is minimum endpoint distance.</h3>
+<p>Finite coefficient formulas give all three means. On a genuine rectangle the vertex and edge processes agree draw for draw. On an N × N square the means divided by N tend to 11/12 for either single type and 25/12 for mixed resolution.</p>
+<details><summary>Approach and source</summary><p>Treat each edge as a midpoint. A collision forces a diagonal separation or confinement to an interior line. Count the compressed landmark arrays and then restore their empty rows and columns.</p>
+<p>Probabilistic metric dimension of graphs<br>Jesse Geneson, Haojun Lu, Kyle Worley · 2026-12-20</p></details>
+<footer><a class="cta" href="#grid-landmark-profiles">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.35538v1#page=30" target="_blank" rel="noopener noreferrer">2612.35538v1 · p. 30 ↗</a><span>Question 8.3</span></footer></section>
+<section class="card" id="q74" data-round="2" data-recent="1" data-group="Graphs" data-status="Answer">
+<div class="label"><a href="#q74">Q074</a><b class="Answer">Answer</b>Graphs</div>
+<h3>How does adding one vertex, adding one edge or deleting a bridge change the expected number of uniform independent draws with replacement to distinguish vertices, edges or both? Edge distance is the nearer endpoint distance.</h3>
+<p>An exact, potentially exponential update covers all three edits. Two different restorations of a six-vertex graph lower all three means. Adding a universal vertex to a path or cycle raises each by order n log n.</p>
+<details><summary>Approach and source</summary><p>Keep the sets of vertices that distinguish each pair. Reuse unchanged tests after the edit and sum the effect of changed tests by inclusion–exclusion.</p>
+<p>Probabilistic metric dimension of graphs<br>Jesse Geneson, Haojun Lu, Kyle Worley · 2026-12-20</p></details>
+<footer><a class="cta" href="#landmark-edits">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.35538v1#page=30" target="_blank" rel="noopener noreferrer">2612.35538v1 · p. 30 ↗</a><span>Question 8.4</span></footer></section>
+<section class="card" id="q76" data-round="2" data-recent="1" data-group="Graphs" data-status="Partial">
+<div class="label"><a href="#q76">Q076</a><b class="Partial">Partial</b>Graphs</div>
+<h3>For connected graphs of order n, which graphs minimize or maximize the variance of the number of independent uniform vertex draws with replacement until landmarks distinguish vertices, edges, or both by distances? Edge distance is minimum endpoint distance.</h3>
+<p>For both single types the path minimizes at orders 2, 4, 6, 8 and 10. At order 3 the path and cycle tie. The cycle wins at every other order. Maxima and the mixed case remain open here.</p>
+<details><summary>Approach and source</summary><p>Separate the waiting times for new landmarks from their discovery order. At a branching vertex, ties among four nearby vertices force many pairs of landmarks to fail.</p>
+<p>Probabilistic metric dimension of graphs<br>Jesse Geneson, Haojun Lu, Kyle Worley · 2026-12-20</p></details>
+<footer><a class="cta" href="#minimum-landmark-variance">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.35538v1#page=30" target="_blank" rel="noopener noreferrer">2612.35538v1 · p. 30 ↗</a><span>Question 8.6</span></footer></section>
+<section class="card" id="q208" data-round="5" data-recent="0" data-group="Left to Solve" data-status="Partial">
 <div class="label"><a href="#q208">Q208</a><b class="Partial">Partial</b>Left to Solve</div>
 <h3>Does the short greedy rule for a(a(n)) = n a(n) always work and give the lexicographically first positive sequence? Is every free gap at most two?</h3>
 <p>A stronger algorithm always constructs the lexicographic minimum. The first 100,000 positions of the original rule are certified extendible. Keeping only its short check for all future steps is still conjectural.</p>
 <details><summary>Approach and source</summary><p>A free choice creates an infinite chain. A Fibonacci determinant bounds the first possible collision, allowing exact tests of disjointness for entire chains.</p>
 <p>Thomas Scheuerle · OEIS A381464 · Left to Solve</p></details>
 <footer><a class="cta" href="#greedy-orbit-test">Read argument and code →</a><a href="https://lefttosolve.com/p/oeis-a381464" target="_blank" rel="noopener noreferrer">oeis-a381464 ↗</a><span>A381464, greedy rule</span></footer></section>
-<section class="card" id="q196" data-round="3" data-recent="1" data-group="Words &amp; orders" data-status="Partial">
-<div class="label"><a href="#q196">Q196</a><b class="Partial">Partial</b>Words &amp; orders</div>
-<h3>Can the two double sums for length-n inversion sequences avoiding 102 and 000, with or without rank fixed, be simplified to closed forms?</h3>
-<p>Each double sum reduces to a single power sum with 2n + 4 terms for n ≥ 3, evaluated exactly through n = 60. A sum-free simplification remains open here.</p>
-<details><summary>Approach and source</summary><p>Mark the vertical slots in a path, sum over the number of blocks with a quadratic recurrence, then average a Laurent polynomial over the roots of unity.</p>
-<p>(102,000)-avoiding inversion sequences: Bijections with 4-ary trees and refined enumeration<br>Soon-Yi Kang, Sangwook Kim, Seonkyung Kim, Seunghyun Seo · 2026-12-02</p></details>
-<footer><a class="cta" href="#inversion-rotations">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.03228v1#page=11" target="_blank" rel="noopener noreferrer">2612.03228v1 · p. 11 ↗</a><span>Remark 4.4, closed forms</span></footer></section>
-<section class="card" id="q197" data-round="3" data-recent="1" data-group="Words &amp; orders" data-status="Answer">
-<div class="label"><a href="#q197">Q197</a><b class="Answer">Answer</b>Words &amp; orders</div>
-<h3>Are there bijective proofs of Theorem 4.1 and Corollary 4.3 for inversion sequences refined by length and number of distinct entries?</h3>
-<p>A rotation bijection and two reversible cancellations give both formulas. The independent enumeration checks every inversion sequence through length nine.</p>
-<details><summary>Approach and source</summary><p>Place a north step first and a dummy UD step last. The two required zero drops in the final block explain the two subtractions in the formulas.</p>
-<p>(102,000)-avoiding inversion sequences: Bijections with 4-ary trees and refined enumeration<br>Soon-Yi Kang, Sangwook Kim, Seonkyung Kim, Seunghyun Seo · 2026-12-02</p></details>
-<footer><a class="cta" href="#inversion-rotations">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.03228v1#page=11" target="_blank" rel="noopener noreferrer">2612.03228v1 · p. 11 ↗</a><span>Remark 4.4, bijective proof</span></footer></section>
-<section class="card" id="q198" data-round="3" data-recent="1" data-group="Words &amp; orders" data-status="Answer">
-<div class="label"><a href="#q198">Q198</a><b class="Answer">Answer</b>Words &amp; orders</div>
-<h3>Can one obtain a multiplicative asymptotic for the number of Class 10 permutations avoiding consecutive 123, 132 and 312?</h3>
-<p>A proposed multiplicative equivalent uses a positive constant from the limiting population laws. Equivalently, multiply the central refined count by √(π/2) times the saddle scale. The factor reflects the parity constraint.</p>
-<details><summary>Approach and source</summary><p>Remove a moving pole from the generating function. The remaining coefficients have an interpretation using two branching processes with immigration.</p>
-<p>Asymptotic popularities of consecutive patterns in permutations<br>Igor Kleiner · 2026-12-02</p></details>
-<footer><a class="cta" href="#class-ten-deficit">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.19116v2#page=27" target="_blank" rel="noopener noreferrer">2612.19116v2 · p. 27 ↗</a><span>§11, multiplicative enumeration</span></footer></section>
-<section class="card" id="q199" data-round="3" data-recent="1" data-group="Words &amp; orders" data-status="Answer">
-<div class="label"><a href="#q199">Q199</a><b class="Answer">Answer</b>Words &amp; orders</div>
-<h3>What is the distribution of the centered ascent deficit in Class 10?</h3>
-<p>Let x log(2x) = n and σ² = 2x²/(n+x). The proposed limit for (Dₙ−x)/σ is standard normal, with convergence of every fixed absolute moment. The same limit holds after subtracting the exact mean.</p>
-<details><summary>Approach and source</summary><p>After normalization, the branching populations converge in mean square to continuous laws. Their distribution functions vary negligibly across the central window.</p>
-<p>Asymptotic popularities of consecutive patterns in permutations<br>Igor Kleiner · 2026-12-02</p></details>
-<footer><a class="cta" href="#class-ten-deficit">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.19116v2#page=27" target="_blank" rel="noopener noreferrer">2612.19116v2 · p. 27 ↗</a><span>§11, central fluctuations</span></footer></section>
 <section class="card" id="q207" data-round="4" data-recent="0" data-group="Permutations" data-status="Answer">
 <div class="label"><a href="#q207">Q207</a><b class="Answer">Answer</b>Permutations</div>
 <h3>Does the proposed generating function count permutations avoiding 123 with every cycle increasing from its smallest element?</h3>
@@ -756,6 +757,34 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <details><summary>Approach and source</summary><p>A polynomial-size parent record need not keep the number of distinct successor states small.</p>
 <p>The growth and enumeration of triangular norms on finite chains<br>Amir Saki, Usef Faghihi · 2026-12-01</p></details>
 <footer><a href="https://arxiv.org/pdf/2612.01228v2#page=9" target="_blank" rel="noopener noreferrer">2612.01228v2 · p. 9 ↗</a><span>§7, counting complexity</span></footer></section>
+<section class="card" id="q196" data-round="3" data-recent="0" data-group="Words &amp; orders" data-status="Partial">
+<div class="label"><a href="#q196">Q196</a><b class="Partial">Partial</b>Words &amp; orders</div>
+<h3>Can the two double sums for length-n inversion sequences avoiding 102 and 000, with or without rank fixed, be simplified to closed forms?</h3>
+<p>Each double sum reduces to a single power sum with 2n + 4 terms for n ≥ 3, evaluated exactly through n = 60. A sum-free simplification remains open here.</p>
+<details><summary>Approach and source</summary><p>Mark the vertical slots in a path, sum over the number of blocks with a quadratic recurrence, then average a Laurent polynomial over the roots of unity.</p>
+<p>(102,000)-avoiding inversion sequences: Bijections with 4-ary trees and refined enumeration<br>Soon-Yi Kang, Sangwook Kim, Seonkyung Kim, Seunghyun Seo · 2026-12-02</p></details>
+<footer><a class="cta" href="#inversion-rotations">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.03228v1#page=11" target="_blank" rel="noopener noreferrer">2612.03228v1 · p. 11 ↗</a><span>Remark 4.4, closed forms</span></footer></section>
+<section class="card" id="q197" data-round="3" data-recent="0" data-group="Words &amp; orders" data-status="Answer">
+<div class="label"><a href="#q197">Q197</a><b class="Answer">Answer</b>Words &amp; orders</div>
+<h3>Are there bijective proofs of Theorem 4.1 and Corollary 4.3 for inversion sequences refined by length and number of distinct entries?</h3>
+<p>A rotation bijection and two reversible cancellations give both formulas. The independent enumeration checks every inversion sequence through length nine.</p>
+<details><summary>Approach and source</summary><p>Place a north step first and a dummy UD step last. The two required zero drops in the final block explain the two subtractions in the formulas.</p>
+<p>(102,000)-avoiding inversion sequences: Bijections with 4-ary trees and refined enumeration<br>Soon-Yi Kang, Sangwook Kim, Seonkyung Kim, Seunghyun Seo · 2026-12-02</p></details>
+<footer><a class="cta" href="#inversion-rotations">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.03228v1#page=11" target="_blank" rel="noopener noreferrer">2612.03228v1 · p. 11 ↗</a><span>Remark 4.4, bijective proof</span></footer></section>
+<section class="card" id="q198" data-round="3" data-recent="0" data-group="Words &amp; orders" data-status="Answer">
+<div class="label"><a href="#q198">Q198</a><b class="Answer">Answer</b>Words &amp; orders</div>
+<h3>Can one obtain a multiplicative asymptotic for the number of Class 10 permutations avoiding consecutive 123, 132 and 312?</h3>
+<p>A proposed multiplicative equivalent uses a positive constant from the limiting population laws. Equivalently, multiply the central refined count by √(π/2) times the saddle scale. The factor reflects the parity constraint.</p>
+<details><summary>Approach and source</summary><p>Remove a moving pole from the generating function. The remaining coefficients have an interpretation using two branching processes with immigration.</p>
+<p>Asymptotic popularities of consecutive patterns in permutations<br>Igor Kleiner · 2026-12-02</p></details>
+<footer><a class="cta" href="#class-ten-deficit">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.19116v2#page=27" target="_blank" rel="noopener noreferrer">2612.19116v2 · p. 27 ↗</a><span>§11, multiplicative enumeration</span></footer></section>
+<section class="card" id="q199" data-round="3" data-recent="0" data-group="Words &amp; orders" data-status="Answer">
+<div class="label"><a href="#q199">Q199</a><b class="Answer">Answer</b>Words &amp; orders</div>
+<h3>What is the distribution of the centered ascent deficit in Class 10?</h3>
+<p>Let x log(2x) = n and σ² = 2x²/(n+x). The proposed limit for (Dₙ−x)/σ is standard normal, with convergence of every fixed absolute moment. The same limit holds after subtracting the exact mean.</p>
+<details><summary>Approach and source</summary><p>After normalization, the branching populations converge in mean square to continuous laws. Their distribution functions vary negligibly across the central window.</p>
+<p>Asymptotic popularities of consecutive patterns in permutations<br>Igor Kleiner · 2026-12-02</p></details>
+<footer><a class="cta" href="#class-ten-deficit">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.19116v2#page=27" target="_blank" rel="noopener noreferrer">2612.19116v2 · p. 27 ↗</a><span>§11, central fluctuations</span></footer></section>
 <section class="card" id="q200" data-round="3" data-recent="0" data-group="Words &amp; orders" data-status="Answer">
 <div class="label"><a href="#q200">Q200</a><b class="Answer">Answer</b>Words &amp; orders</div>
 <h3>Which additional growth or structural hypotheses ensure that deleting a consecutive pattern of zero limiting popularity preserves all other limiting popularities?</h3>
@@ -1309,20 +1338,6 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <details><summary>Approach and source</summary><p>The paper checked orders through nine. For order ten and beyond, first use compulsory landmarks to discard expensive graphs, then count unresolved subsets exactly by size rather than simulating stopping times.</p>
 <p>Probabilistic metric dimension of graphs<br>Jesse Geneson, Haojun Lu, Kyle Worley · 2026-12-20</p></details>
 <footer><a href="https://arxiv.org/pdf/2612.35538v1#page=29" target="_blank" rel="noopener noreferrer">2612.35538v1 · p. 29 ↗</a><span>Conjecture 8.1</span></footer></section>
-<section class="card" id="q73" data-round="2" data-recent="0" data-group="Graphs" data-status="Partial">
-<div class="label"><a href="#q73">Q073</a><b class="Partial">Partial</b>Graphs</div>
-<h3>On the rectangular grid P_a □ P_b, find closed forms for the expected number of independent uniform vertex draws with replacement until the distance vectors distinguish all vertices, all edges, or all vertices and edges together. Edge distance is minimum endpoint distance.</h3>
-<p>On the 2 × 2 grid two opposite landmarks hit all four sides but leave the other two vertices with identical vectors. Boundary hits alone cannot characterize mixed resolution.</p>
-<details><summary>Approach and source</summary><p>Comparing the inward endpoint of a boundary edge to the edge itself forces a landmark on the outer side. Classify which equal-distance regions can still meet all four sides.</p>
-<p>Probabilistic metric dimension of graphs<br>Jesse Geneson, Haojun Lu, Kyle Worley · 2026-12-20</p></details>
-<footer><a class="cta" href="#mixed-grid-landmarks">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.35538v1#page=30" target="_blank" rel="noopener noreferrer">2612.35538v1 · p. 30 ↗</a><span>Question 8.3</span></footer></section>
-<section class="card" id="q74" data-round="2" data-recent="0" data-group="Graphs" data-status="Partial">
-<div class="label"><a href="#q74">Q074</a><b class="Partial">Partial</b>Graphs</div>
-<h3>How does adding one vertex or one edge change the expected number of uniform independent landmark draws with replacement needed to distinguish vertices, edges, or both by distance vectors? Edge distance is the nearer endpoint distance.</h3>
-<p>Attaching a leaf to a nontrivial connected graph forces that leaf in every mixed resolving set. On old objects it acts like its parent with all distances increased by one.</p>
-<details><summary>Approach and source</summary><p>For a new leaf, all old objects see it as a translated copy of its parent. Split landmark subsets by whether they include the leaf and test the extra comparisons involving the new edge separately.</p>
-<p>Probabilistic metric dimension of graphs<br>Jesse Geneson, Haojun Lu, Kyle Worley · 2026-12-20</p></details>
-<footer><a class="cta" href="#pendant-landmark-update">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.35538v1#page=30" target="_blank" rel="noopener noreferrer">2612.35538v1 · p. 30 ↗</a><span>Question 8.4</span></footer></section>
 <section class="card" id="q75" data-round="2" data-recent="0" data-group="Graphs" data-status="Answer">
 <div class="label"><a href="#q75">Q075</a><b class="Answer">Answer</b>Graphs</div>
 <h3>For a nonpath tree, give sharp bounds on the expected number of independent uniform vertex draws with replacement until distances distinguish all vertices, in terms of the counts and lengths of terminal branches. Each branch runs from a leaf up to, but excluding, its first vertex of degree at least three.</h3>
@@ -1330,13 +1345,6 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <details><summary>Approach and source</summary><p>Keep the number of branches and their total length fixed at each branching vertex. Moving one vertex from a long branch to a short one changes only the cases with exactly one other missed branch, giving a way to compare entire stopping-time distributions.</p>
 <p>Probabilistic metric dimension of graphs<br>Jesse Geneson, Haojun Lu, Kyle Worley · 2026-12-20</p></details>
 <footer><a class="cta" href="#tree-landmark-balancing">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.35538v1#page=30" target="_blank" rel="noopener noreferrer">2612.35538v1 · p. 30 ↗</a><span>Question 8.5</span></footer></section>
-<section class="card" id="q76" data-round="2" data-recent="0" data-group="Graphs" data-status="Open">
-<div class="label"><a href="#q76">Q076</a><b class="Open">Open</b>Graphs</div>
-<h3>For connected graphs of order n, which graphs minimize or maximize the variance of the number of independent uniform vertex draws with replacement until landmarks distinguish vertices, edges, or both by distances? Edge distance is minimum endpoint distance.</h3>
-<p>Among all 657 unicyclic graphs on ten vertices, the mixed variance ranges from 1255/432 to 7981633/63504. These are exact subset calculations for this class only.</p>
-<details><summary>Approach and source</summary><p>Condition on the first number of distinct vertices that suffices in a random discovery order. The waiting times between discoveries are independent of that order. This separates the conditional variance from the variance of the conditional mean.</p>
-<p>Probabilistic metric dimension of graphs<br>Jesse Geneson, Haojun Lu, Kyle Worley · 2026-12-20</p></details>
-<footer><a href="https://arxiv.org/pdf/2612.35538v1#page=30" target="_blank" rel="noopener noreferrer">2612.35538v1 · p. 30 ↗</a><span>Question 8.6</span></footer></section>
 <section class="card" id="q77" data-round="2" data-recent="0" data-group="Graphs" data-status="Open">
 <div class="label"><a href="#q77">Q077</a><b class="Open">Open</b>Graphs</div>
 <h3>Can every bridgeless cubic graph of girth at least four with no proper three-edge-coloring have its edges colored with two colors so that adjacent vertices within each color class have different degrees there?</h3>
@@ -7797,6 +7805,1067 @@ if __name__ == &quot;__main__&quot;:
 <a class="archive" href="#rajchgot-denominator"><span>2612.29788</span>A denominator for every pair of Rajchgot defects →</a>
 <a class="archive" href="#partition-offsets"><span>2612.35794</span>When the partition graphs stabilize →</a></div>
 </div>
+<article id="grid-landmark-profiles" hidden>
+<a class="back" href="#index">← Question index</a>
+<div class="label">2612.35538v1 · Question 8.3, all three grid profiles <a href="#q73">Q073</a></div>
+<h1>Three stopping rules for rectangular grids</h1>
+<aside><b>Verification scope</b><br>Lean checks seven local arithmetic lemmas. Python compares minimal distinguishing sets on 36 rectangles and subset counts on eight rectangles and six paths. The global characterization, count and limits are written proofs. <a href="#grid-landmark-profiles-files">Source files ↓</a></aside>
+<p><a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.35538v1#page=30">Geneson, Lu and Worley, Question 8.3, p. 30</a> asks for closed forms for the probabilistic dimensions of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>a</mi></msub><mi>▫</mi><msub><mi>P</mi><mi>b</mi></msub></mrow><annotation encoding="application/x-tex">P_a\square P_b</annotation></semantics></math>. Draw vertices independently and uniformly with replacement. A landmark reports its distance to each vertex and its smaller endpoint distance to each edge. Stop when the chosen objects have distinct vectors of reports.</p>
+<p><strong>Answer proposed here.</strong> The vertex and edge processes stop on exactly the same draw, for every draw sequence on a genuine rectangle. Their common profile and the mixed profile follow from one finite coefficient formula. On an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>×</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">N\times N</annotation></semantics></math> square the means divided by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> tend to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>11</mn><mi>/</mi><mn>12</mn></mrow><annotation encoding="application/x-tex">11/12</annotation></semantics></math> for either single type and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>25</mn><mi>/</mi><mn>12</mn></mrow><annotation encoding="application/x-tex">25/12</annotation></semantics></math> for mixed resolution.</p>
+<p>For context, <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/1409.4510v1#page=10">Andersen, Grigorious and Miller, Theorem 3</a> study locally resolved neighborhoods. <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2609.35896v2#page=6">Huang, Theorem 3.4</a> reduces vertex tests with specified opposite-side landmarks to diagonal pairs and studies <strong>minimal</strong> resolving sets. The stopping problem needs counts of <strong>all</strong> resolving sets. We extend the <a href="#mixed-grid-landmarks">earlier mixed count</a> and give the argument for all three variants below.</p>
+<h2 id="grid-landmark-profiles-which-sets-work">Which sets work?</h2>
+<p>Use integer coordinates <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">1\le x\le a</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>y</mi><mo>≤</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">1\le y\le b</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">a,b\ge2</annotation></semantics></math>. Cut the array after row <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> and column <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>, both interior cuts between lines. A <strong>diagonal separation</strong> means that every landmark lies in a pair of opposite quadrants. Either of those quadrants may be empty.</p>
+<ul>
+<li>A set resolves the vertices if and only if it resolves the edges. Both require no diagonal separation and no confinement of the entire set to a single interior row or a single interior column.</li>
+<li>For mixed resolution require no diagonal separation and a landmark on every side.</li>
+</ul>
+<p>For instance, mark both ends of the top row. For a vertex the difference of the two reports determines its column and their sum then determines its row. These marks resolve edges too. They miss the bottom side, so an upward edge there agrees with its upper endpoint at both marks.</p>
+<h3 id="grid-landmark-profiles-a-common-obstruction-for-vertices-and-edges">A common obstruction for vertices and edges</h3>
+<p>Suppose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≤</mo><mi>i</mi></mrow><annotation encoding="application/x-tex">x\le i</annotation></semantics></math> exactly when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>&gt;</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">y&gt;j</annotation></semantics></math> for every landmark. The vertices <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(i,j)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>+</mo><mn>1</mn><mo>,</mo><mi>j</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(i+1,j+1)</annotation></semantics></math> always give equal distances. Reflecting the array covers the other orientation. When all landmarks are in row <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math> strictly between the boundaries, use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>−</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(c-1,1)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>+</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(c+1,1)</annotation></semantics></math> instead. The column case follows by transposition. In each case the two vertices have a common neighbor. Joining each vertex to that neighbor gives two distinct edges with identical reports, by taking the minimum with the same third distance.</p>
+<h3 id="grid-landmark-profiles-why-this-list-suffices">Why this list suffices</h3>
+<p>Represent vertices by their positions and edges by their midpoints. The distance to an edge is the Manhattan distance to its midpoint minus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>, since no integer coordinate lies strictly between consecutive integers. Thus a collision within one type gives two distinct centers <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>U</mi><mo>,</mo><mi>V</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(u,v),(U,V)</annotation></semantics></math> whose Manhattan distances agree at every landmark. After reflections and interchanging the axes assume <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mi>U</mi><mo>−</mo><mi>u</mi><mo>≥</mo><mi>B</mi><mo>=</mo><mi>V</mi><mo>−</mo><mi>v</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A=U-u\ge B=V-v\ge0</annotation></semantics></math>, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A&gt;0</annotation></semantics></math>.</p>
+<p>Put <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo>−</mo><mi>u</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo>−</mo><mi>U</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">f(x)=|x-u|-|x-U|</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo>−</mo><mi>v</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo>−</mo><mi>V</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">g(y)=|y-v|-|y-V|</annotation></semantics></math>. Each landmark satisfies <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(x)+g(y)=0</annotation></semantics></math>. Both functions are nondecreasing. The first is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>x</mi><mo>−</mo><mi>u</mi><mo>−</mo><mi>U</mi></mrow><annotation encoding="application/x-tex">2x-u-U</annotation></semantics></math> clipped to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mi>A</mi><mo>,</mo><mi>A</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-A,A]</annotation></semantics></math>, and the second has range in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mi>B</mi><mo>,</mo><mi>B</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-B,B]</annotation></semantics></math>.</p>
+<ul>
+<li>If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A=B</annotation></semantics></math>, then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≤</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">x\le u</annotation></semantics></math> exactly when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">f(x)=-A</annotation></semantics></math>, equivalently <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">g(y)=B</annotation></semantics></math>, or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>≥</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">y\ge V</annotation></semantics></math>. Cut after <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mi>u</mi><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor u\rfloor</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌈</mo><mi>V</mi><mo stretchy="false" form="postfix">⌉</mo><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\lceil V\rceil-1</annotation></semantics></math>. Both cuts are internal.</li>
+<li>If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>&gt;</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A&gt;B</annotation></semantics></math>, then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>A</mi><mo>&lt;</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&lt;</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">-A&lt;f(x)&lt;A</annotation></semantics></math>, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mi>U</mi></mrow><annotation encoding="application/x-tex">u&lt;x&lt;U</annotation></semantics></math>. If all first coordinates agree, we have an interior row. Otherwise <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&lt;</mo><mi>x</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">x&lt;x&#39;</annotation></semantics></math> at two landmarks forces <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&lt;</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(x)&lt;f(x&#39;)</annotation></semantics></math>, hence <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mi>′</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g(y)&gt;g(y&#39;)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>&gt;</mo><mi>y</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">y&gt;y&#39;</annotation></semantics></math>. Cut after the smallest occupied row and after the largest column used in the other occupied rows. These are internal cuts and separate the set diagonally.</li>
+</ul>
+<p>The empty set admits every cut. This completes the test for each single type.</p>
+<p>For mixed resolution, missing a side makes a perpendicular boundary edge indistinguishable from its inner endpoint. Conversely, hitting all sides rules out confinement and ensures that each endpoint of every edge is the nearer endpoint for some landmark. On a checkerboard, distance parity tells whether a destination has the landmark's color. A vertex matching the edge at every landmark would therefore have to share both endpoint colors. This proves the mixed criterion.</p>
+<h2 id="grid-landmark-profiles-counting-the-sets">Counting the sets</h2>
+<p>Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mi>a</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">n=ab</annotation></semantics></math>. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>k</mi></msub><annotation encoding="application/x-tex">R_k</annotation></semantics></math> count successful <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-subsets in the chosen variant. The required closed form is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mi>M</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></munderover><mfrac><mi>n</mi><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mfrac><msub><mi>R</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mi>k</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbb E M=\sum_{k=0}^{n-1}\frac{n}{n-k}\left(1-\frac{R_k}{\binom nk}\right).</annotation></semantics></math></p>
+<p>Indeed the first <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> distinct draws give a uniform subset, and if it fails, the mean wait to the next new vertex is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">n/(n-k)</annotation></semantics></math>. Here are finite formulas for every coefficient.</p>
+<p>In a set without a diagonal separation, some pair of opposite sides must both be hit. Otherwise an empty boundary row and empty boundary column can be cut off together, leaving all marks in one quadrant. Once an opposite pair is hit, a diagonal separation would have to use <strong>both</strong> occupied quadrants. Thus deleting empty rows and columns preserves the existence of such a cut in both directions. A cut with both quadrants occupied descends to internal cuts, and cuts of the compressed array lift through the gaps.</p>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mrow><mi>r</mi><mi>s</mi><mo>,</mo><mi>k</mi></mrow></msub><annotation encoding="application/x-tex">C_{rs,k}</annotation></semantics></math> count compressed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>×</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">r\times s</annotation></semantics></math> arrays with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> ones, no empty lines and no diagonal separation. Define</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>r</mi><mo>=</mo><mn>1</mn></mrow><mi>a</mi></munderover><munderover><mo>∑</mo><mrow><mi>s</mi><mo>=</mo><mn>1</mn></mrow><mi>b</mi></munderover><msup><mi>u</mi><mi>r</mi></msup><msup><mi>v</mi><mi>s</mi></msup><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mi>r</mi></munderover><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mi>s</mi></munderover><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>r</mi><mo>+</mo><mi>s</mi><mo>−</mo><mi>i</mi><mo>−</mo><mi>j</mi></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>r</mi><mi>i</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>s</mi><mi>j</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>z</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>i</mi><mi>j</mi></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">A=\sum_{r=1}^a\sum_{s=1}^b u^r v^s
+\sum_{i=0}^r\sum_{j=0}^s(-1)^{r+s-i-j}\binom ri\binom sj(1+z)^{ij}.</annotation></semantics></math></p>
+<p>Then</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>r</mi><mi>s</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>u</mi><mi>r</mi></msup><msup><mi>v</mi><mi>s</mi></msup><msup><mi>z</mi><mi>k</mi></msup><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><munderover><mo>∑</mo><mrow><mi>h</mi><mo>=</mo><mn>1</mn></mrow><mrow><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></munderover><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>h</mi><mo>−</mo><mn>1</mn></mrow></msup><msup><mi>A</mi><mi>h</mi></msup><mo>−</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">C_{rs,k}=[u^rv^sz^k]\left(2\sum_{h=1}^{\min(a,b)}(-1)^{h-1}A^h-A\right).</annotation></semantics></math></p>
+<p>The inner sum for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> excludes empty lines by inclusion–exclusion. Call the upper-left and lower-right orientation direct. All direct cuts of an array counted by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> are strictly ordered in both coordinates. Two cuts with equal row split and unequal column splits would leave intervening columns empty. With increasing row splits and nonincreasing column splits the intervening rows would be empty. Cutting at every direct cut therefore gives a unique sequence of directly indecomposable blocks, and conversely any such sequence fits together. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> counts the blocks then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mi>D</mi><mo>+</mo><msup><mi>D</mi><mn>2</mn></msup><mo>+</mo><mi>⋯</mi></mrow><annotation encoding="application/x-tex">A=D+D^2+\cdots</annotation></semantics></math> in the retained degrees, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mi>A</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>A</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D=A/(1+A)</annotation></semantics></math>. Both orientations cannot occur since a top-row mark would put the direct column split strictly to the right of the reflected split, and a bottom-row mark would force the reverse. Reflection preserves counts. Thus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>D</mi><mo>−</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">2D-A</annotation></semantics></math> counts arrays avoiding both orientations, giving the displayed coefficient.</p>
+<p>For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>,</mo><mi>s</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">r,s\ge2</annotation></semantics></math> let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>r</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>a</mi><mo>−</mo><mn>2</mn></mrow><mrow><mi>r</mi><mo>−</mo><mn>2</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">X_r=\binom{a-2}{r-2}</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>s</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>b</mi><mo>−</mo><mn>2</mn></mrow><mrow><mi>s</mi><mo>−</mo><mn>2</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Y_s=\binom{b-2}{s-2}</annotation></semantics></math>. Restoring rows and columns gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>R</mi><mi>k</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow></msubsup><mo>=</mo><munderover><mo>∑</mo><mrow><mi>r</mi><mo>=</mo><mn>2</mn></mrow><mi>a</mi></munderover><munderover><mo>∑</mo><mrow><mi>s</mi><mo>=</mo><mn>2</mn></mrow><mi>b</mi></munderover><msub><mi>C</mi><mrow><mi>r</mi><mi>s</mi><mo>,</mo><mi>k</mi></mrow></msub><msub><mi>X</mi><mi>r</mi></msub><msub><mi>Y</mi><mi>s</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">R_k^{\mathrm{mixed}}=\sum_{r=2}^a\sum_{s=2}^b C_{rs,k}X_rY_s,</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>R</mi><mi>k</mi><mrow><mi mathvariant="normal">v</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">x</mi></mrow></msubsup><mo>=</mo><msubsup><mi>R</mi><mi>k</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">e</mi></mrow></msubsup><mo>=</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>a</mi><mo>−</mo><mn>2</mn></mrow><mrow><mi>k</mi><mo>−</mo><mn>2</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>b</mi><mo>−</mo><mn>2</mn></mrow><mrow><mi>k</mi><mo>−</mo><mn>2</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><munderover><mo>∑</mo><mrow><mi>r</mi><mo>=</mo><mn>2</mn></mrow><mi>a</mi></munderover><munderover><mo>∑</mo><mrow><mi>s</mi><mo>=</mo><mn>2</mn></mrow><mi>b</mi></munderover><msub><mi>C</mi><mrow><mi>r</mi><mi>s</mi><mo>,</mo><mi>k</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mi>r</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>b</mi><mi>s</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>a</mi><mi>r</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>Y</mi><mi>s</mi></msub><mo>−</mo><msub><mi>X</mi><mi>r</mi></msub><msub><mi>Y</mi><mi>s</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">R_k^{\mathrm{vertex}}=R_k^{\mathrm{edge}}=
+2\binom{a-2}{k-2}+2\binom{b-2}{k-2}
++\sum_{r=2}^a\sum_{s=2}^b C_{rs,k}
+\left(X_r\binom bs+\binom ar Y_s-X_rY_s\right).</annotation></semantics></math></p>
+<p>Out-of-range binomials vanish. The parentheses count the union of the two ways to hit an opposite pair. The extra terms count a single boundary row or column with both ends marked. In that case no diagonal cut can use both quadrants. Interior single lines fail the test.</p>
+<p>For a path of order <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">n\ge3</annotation></semantics></math>, the two single-type means are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>n</mi><mo>−</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(2n-3)/(n-1)</annotation></semantics></math> since each endpoint alone and every pair suffice, while mixed resolution needs both endpoints and has mean <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>n</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">3n/2</annotation></semantics></math> (Propositions 4.2–4.3 of the source). At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n=2</annotation></semantics></math> the three means in vertex, edge and mixed order are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">1,0,3</annotation></semantics></math>. At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n=1</annotation></semantics></math> all vanish.</p>
+<h2 id="grid-landmark-profiles-a-large-square">A large square</h2>
+<p>Fix <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t&gt;0</annotation></semantics></math> and take <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mo stretchy="false" form="prefix">⌊</mo><mi>t</mi><mi>N</mi><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">m=\lfloor tN\rfloor</annotation></semantics></math> draws. The events that individual sides have been missed converge jointly to independent events of probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi></mrow></msup><annotation encoding="application/x-tex">e^{-t}</annotation></semantics></math>. Indeed any <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> sides have union size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mi>N</mi><mo>+</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">hN+O(1)</annotation></semantics></math>, so their joint miss probability tends to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><mi>h</mi><mi>t</mi></mrow></msup><annotation encoding="application/x-tex">e^{-ht}</annotation></semantics></math>. Confinement to any line has probability at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mi>N</mi><mrow><mn>1</mn><mo>−</mo><mi>m</mi></mrow></msup></mrow><annotation encoding="application/x-tex">2N^{1-m}</annotation></semantics></math>.</p>
+<p>A diagonal separation with both quadrants occupied has vanishing probability too. By reflections take the two allowed quadrants to have sizes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mi>j</mi></mrow><annotation encoding="application/x-tex">ij</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>−</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>N</mi><mo>−</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(N-i)(N-j)</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>+</mo><mi>j</mi><mo>≤</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">i+j\le N</annotation></semantics></math>. The forbidden fraction is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>+</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>N</mi><mo>−</mo><mn>2</mn><mi>i</mi><mi>j</mi><mi>/</mi><msup><mi>N</mi><mn>2</mn></msup><mo>≥</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>+</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">q=(i+j)/N-2ij/N^2\ge(i+j)/(2N)</annotation></semantics></math>. Allowing any one of the draws to witness occupancy of the first quadrant bounds the probability for this cut by</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mfrac><mrow><mi>i</mi><mi>j</mi></mrow><msup><mi>N</mi><mn>2</mn></msup></mfrac><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>≤</mo><mfrac><mi>t</mi><mi>N</mi></mfrac><mi>i</mi><mi>j</mi><mspace width="0.167em"></mspace><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>+</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">m\frac{ij}{N^2}(1-q)^{m-1}
+\le \frac{t}{N}ij\,e^{-t(i+j)/4}</annotation></semantics></math></p>
+<p>for large <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>. The double series converges and there are at most four orientations. Once an opposite pair is hit, this covers every possible separation.</p>
+<p>Thus the limiting survival probabilities at scale <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi></mrow></msup><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>t</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><annotation encoding="application/x-tex">(2e^{-t}-e^{-2t})^2</annotation></semantics></math> for either single type and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">1-(1-e^{-t})^4</annotation></semantics></math> for mixed. The limits pass to means. A block of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> draws succeeds even for mixed resolution with probability bounded below by a positive constant for all sufficiently large <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>, by the limit at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t=1</annotation></semantics></math>. Independent blocks give a uniform geometric tail. Integrating the two survival functions gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>11</mn><mi>/</mi><mn>12</mn></mrow><annotation encoding="application/x-tex">11/12</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>25</mn><mi>/</mi><mn>12</mn></mrow><annotation encoding="application/x-tex">25/12</annotation></semantics></math> respectively.</p>
+<h2 id="grid-landmark-profiles-checks">Checks</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Grid</th>
+<th style="text-align: right;">Vertex or edge sets</th>
+<th style="text-align: right;">Mixed sets</th>
+<th style="text-align: right;">Vertex or edge mean</th>
+<th style="text-align: right;">Mixed mean</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2 × 2</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">13/3</td>
+</tr>
+<tr class="even">
+<td>3 × 3</td>
+<td style="text-align: right;">394</td>
+<td style="text-align: right;">282</td>
+<td style="text-align: right;">1271/280</td>
+<td style="text-align: right;">1819/280</td>
+</tr>
+<tr class="odd">
+<td>4 × 5</td>
+<td style="text-align: right;">1,010,260</td>
+<td style="text-align: right;">855,250</td>
+<td style="text-align: right;">4181927/684684</td>
+<td style="text-align: right;">56215021/5819814</td>
+</tr>
+</tbody>
+</table>
+<p><a href="#grid-landmark-profiles-verify.py">verify.py</a> builds the grid graph and runs breadth-first search independently of the geometry. For each pair of objects it records the set of distinguishing landmarks. Keeping inclusion-minimal sets gives the exact tests every successful set must hit. It compares them with the geometric tests for every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>≤</mo><mi>a</mi><mo>≤</mo><mi>b</mi><mo>≤</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">2\le a\le b\le9</annotation></semantics></math> and compares all subset counts by size on eight rectangles and six paths. <a href="#grid-landmark-profiles-Separation.lean">Separation.lean</a> checks the midpoint arithmetic, extremes, monotonicity and both offset cases at individual landmarks in doubled coordinates. The global argument, counts and limits are written proofs.</p>
+<div class="sourceCode" id="grid-landmark-profiles-cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="grid-landmark-profiles-cb1-1"><a href="#grid-landmark-profiles-cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> <span class="at">-B</span> verify.py</span>
+<span id="grid-landmark-profiles-cb1-2"><a href="#grid-landmark-profiles-cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">lean</span> <span class="at">-DwarningAsError</span><span class="op">=</span>true Separation.lean</span></code></pre></div>
+
+<h2 id="grid-landmark-profiles-files">Proof and verification files</h2>
+<p>Files embedded from revision <code>2de31d3aeca4c7ee411ae1c99a12d09b57bfc895</code>. Save them together. Use Lean 4.37.1 and Python 3.10+ as described above. Keep assertions enabled.</p>
+<details class="file" id="grid-landmark-profiles-README.md"><summary>README.md</summary><button type="button" data-name="README.md">Save file ↓</button><pre><code># Three stopping rules for rectangular grids
+
+[Geneson, Lu and Worley, Question 8.3, p. 30](https://arxiv.org/pdf/2612.35538v1#page=30) asks for closed forms for the probabilistic dimensions of $P_a\square P_b$. Draw vertices independently and uniformly with replacement. A landmark reports its distance to each vertex and its smaller endpoint distance to each edge. Stop when the chosen objects have distinct vectors of reports.
+
+**Answer proposed here.** The vertex and edge processes stop on exactly the same draw, for every draw sequence on a genuine rectangle. Their common profile and the mixed profile follow from one finite coefficient formula. On an $N\times N$ square the means divided by $N$ tend to $11/12$ for either single type and $25/12$ for mixed resolution.
+
+For context, [Andersen, Grigorious and Miller, Theorem 3](https://arxiv.org/pdf/1409.4510v1#page=10) study locally resolved neighborhoods. [Huang, Theorem 3.4](https://arxiv.org/pdf/2609.35896v2#page=6) reduces vertex tests with specified opposite-side landmarks to diagonal pairs and studies **minimal** resolving sets. The stopping problem needs counts of **all** resolving sets. We extend the [earlier mixed count](../mixed-grid-landmarks/README.md) and give the argument for all three variants below.
+
+## Which sets work?
+
+Use integer coordinates $1\le x\le a$, $1\le y\le b$ with $a,b\ge2$. Cut the array after row $i$ and column $j$, both interior cuts between lines. A **diagonal separation** means that every landmark lies in a pair of opposite quadrants. Either of those quadrants may be empty.
+
+* A set resolves the vertices if and only if it resolves the edges. Both require no diagonal separation and no confinement of the entire set to a single interior row or a single interior column.
+* For mixed resolution require no diagonal separation and a landmark on every side.
+
+For instance, mark both ends of the top row. For a vertex the difference of the two reports determines its column and their sum then determines its row. These marks resolve edges too. They miss the bottom side, so an upward edge there agrees with its upper endpoint at both marks.
+
+### A common obstruction for vertices and edges
+
+Suppose $x\le i$ exactly when $y&gt;j$ for every landmark. The vertices $(i,j)$ and $(i+1,j+1)$ always give equal distances. Reflecting the array covers the other orientation. When all landmarks are in row $c$ strictly between the boundaries, use $(c-1,1)$ and $(c+1,1)$ instead. The column case follows by transposition. In each case the two vertices have a common neighbor. Joining each vertex to that neighbor gives two distinct edges with identical reports, by taking the minimum with the same third distance.
+
+### Why this list suffices
+
+Represent vertices by their positions and edges by their midpoints. The distance to an edge is the Manhattan distance to its midpoint minus $1/2$, since no integer coordinate lies strictly between consecutive integers. Thus a collision within one type gives two distinct centers $(u,v),(U,V)$ whose Manhattan distances agree at every landmark. After reflections and interchanging the axes assume $A=U-u\ge B=V-v\ge0$, with $A&gt;0$.
+
+Put $f(x)=|x-u|-|x-U|$ and $g(y)=|y-v|-|y-V|$. Each landmark satisfies $f(x)+g(y)=0$. Both functions are nondecreasing. The first is $2x-u-U$ clipped to $[-A,A]$, and the second has range in $[-B,B]$.
+
+* If $A=B$, then $x\le u$ exactly when $f(x)=-A$, equivalently $g(y)=B$, or $y\ge V$. Cut after $\lfloor u\rfloor$ and $\lceil V\rceil-1$. Both cuts are internal.
+* If $A&gt;B$, then $-A&lt;f(x)&lt;A$, so $u&lt;x&lt;U$. If all first coordinates agree, we have an interior row. Otherwise $x&lt;x&#x27;$ at two landmarks forces $f(x)&lt;f(x&#x27;)$, hence $g(y)&gt;g(y&#x27;)$ and $y&gt;y&#x27;$. Cut after the smallest occupied row and after the largest column used in the other occupied rows. These are internal cuts and separate the set diagonally.
+
+The empty set admits every cut. This completes the test for each single type.
+
+For mixed resolution, missing a side makes a perpendicular boundary edge indistinguishable from its inner endpoint. Conversely, hitting all sides rules out confinement and ensures that each endpoint of every edge is the nearer endpoint for some landmark. On a checkerboard, distance parity tells whether a destination has the landmark&#x27;s color. A vertex matching the edge at every landmark would therefore have to share both endpoint colors. This proves the mixed criterion.
+
+## Counting the sets
+
+Write $n=ab$. Let $R_k$ count successful $k$-subsets in the chosen variant. The required closed form is
+
+$$\mathbb E M=\sum_{k=0}^{n-1}\frac{n}{n-k}\left(1-\frac{R_k}{\binom nk}\right).$$
+
+Indeed the first $k$ distinct draws give a uniform subset, and if it fails, the mean wait to the next new vertex is $n/(n-k)$. Here are finite formulas for every coefficient.
+
+In a set without a diagonal separation, some pair of opposite sides must both be hit. Otherwise an empty boundary row and empty boundary column can be cut off together, leaving all marks in one quadrant. Once an opposite pair is hit, a diagonal separation would have to use **both** occupied quadrants. Thus deleting empty rows and columns preserves the existence of such a cut in both directions. A cut with both quadrants occupied descends to internal cuts, and cuts of the compressed array lift through the gaps.
+
+Let $C_{rs,k}$ count compressed $r\times s$ arrays with $k$ ones, no empty lines and no diagonal separation. Define
+
+$$A=\sum_{r=1}^a\sum_{s=1}^b u^r v^s
+\sum_{i=0}^r\sum_{j=0}^s(-1)^{r+s-i-j}\binom ri\binom sj(1+z)^{ij}.$$
+
+Then
+
+$$C_{rs,k}=[u^rv^sz^k]\left(2\sum_{h=1}^{\min(a,b)}(-1)^{h-1}A^h-A\right).$$
+
+The inner sum for $A$ excludes empty lines by inclusion–exclusion. Call the upper-left and lower-right orientation direct. All direct cuts of an array counted by $A$ are strictly ordered in both coordinates. Two cuts with equal row split and unequal column splits would leave intervening columns empty. With increasing row splits and nonincreasing column splits the intervening rows would be empty. Cutting at every direct cut therefore gives a unique sequence of directly indecomposable blocks, and conversely any such sequence fits together. If $D$ counts the blocks then $A=D+D^2+\cdots$ in the retained degrees, so $D=A/(1+A)$. Both orientations cannot occur since a top-row mark would put the direct column split strictly to the right of the reflected split, and a bottom-row mark would force the reverse. Reflection preserves counts. Thus $2D-A$ counts arrays avoiding both orientations, giving the displayed coefficient.
+
+For $r,s\ge2$ let $X_r=\binom{a-2}{r-2}$ and $Y_s=\binom{b-2}{s-2}$. Restoring rows and columns gives
+
+$$R_k^{\mathrm{mixed}}=\sum_{r=2}^a\sum_{s=2}^b C_{rs,k}X_rY_s,$$
+
+$$R_k^{\mathrm{vertex}}=R_k^{\mathrm{edge}}=
+2\binom{a-2}{k-2}+2\binom{b-2}{k-2}
++\sum_{r=2}^a\sum_{s=2}^b C_{rs,k}
+\left(X_r\binom bs+\binom ar Y_s-X_rY_s\right).$$
+
+Out-of-range binomials vanish. The parentheses count the union of the two ways to hit an opposite pair. The extra terms count a single boundary row or column with both ends marked. In that case no diagonal cut can use both quadrants. Interior single lines fail the test.
+
+For a path of order $n\ge3$, the two single-type means are $(2n-3)/(n-1)$ since each endpoint alone and every pair suffice, while mixed resolution needs both endpoints and has mean $3n/2$ (Propositions 4.2–4.3 of the source). At $n=2$ the three means in vertex, edge and mixed order are $1,0,3$. At $n=1$ all vanish.
+
+## A large square
+
+Fix $t&gt;0$ and take $m=\lfloor tN\rfloor$ draws. The events that individual sides have been missed converge jointly to independent events of probability $e^{-t}$. Indeed any $h$ sides have union size $hN+O(1)$, so their joint miss probability tends to $e^{-ht}$. Confinement to any line has probability at most $2N^{1-m}$.
+
+A diagonal separation with both quadrants occupied has vanishing probability too. By reflections take the two allowed quadrants to have sizes $ij$ and $(N-i)(N-j)$ with $i+j\le N$. The forbidden fraction is
+$q=(i+j)/N-2ij/N^2\ge(i+j)/(2N)$.
+Allowing any one of the draws to witness occupancy of the first quadrant bounds the probability for this cut by
+
+$$m\frac{ij}{N^2}(1-q)^{m-1}
+\le \frac{t}{N}ij\,e^{-t(i+j)/4}$$
+
+for large $N$. The double series converges and there are at most four orientations. Once an opposite pair is hit, this covers every possible separation.
+
+Thus the limiting survival probabilities at scale $N$ are $(2e^{-t}-e^{-2t})^2$ for either single type and $1-(1-e^{-t})^4$ for mixed. The limits pass to means. A block of $N$ draws succeeds even for mixed resolution with probability bounded below by a positive constant for all sufficiently large $N$, by the limit at $t=1$. Independent blocks give a uniform geometric tail. Integrating the two survival functions gives $11/12$ and $25/12$ respectively.
+
+## Checks
+
+| Grid | Vertex or edge sets | Mixed sets | Vertex or edge mean | Mixed mean |
+|---|---:|---:|---:|---:|
+| 2 × 2 | 9 | 5 | 3 | 13/3 |
+| 3 × 3 | 394 | 282 | 1271/280 | 1819/280 |
+| 4 × 5 | 1,010,260 | 855,250 | 4181927/684684 | 56215021/5819814 |
+
+[verify.py](verify.py) builds the grid graph and runs breadth-first search independently of the geometry. For each pair of objects it records the set of distinguishing landmarks. Keeping inclusion-minimal sets gives the exact tests every successful set must hit. It compares them with the geometric tests for every $2\le a\le b\le9$ and compares all subset counts by size on eight rectangles and six paths. [Separation.lean](Separation.lean) checks the midpoint arithmetic, extremes, monotonicity and both offset cases at individual landmarks in doubled coordinates. The global argument, counts and limits are written proofs.
+
+```sh
+python3 -I -B verify.py
+lean -DwarningAsError=true Separation.lean
+```
+</code></pre></details><details class="file" id="grid-landmark-profiles-Separation.lean"><summary>Separation.lean</summary><button type="button" data-name="Separation.lean">Save file ↓</button><pre><code>import Std
+
+namespace Rectangle
+
+-- Work in doubled coordinates, so a midpoint may have an odd coordinate.
+def gap (x u : Int) := if x ≤ u then u-x else x-u
+def delta (x u w : Int) := gap x u - gap x w
+
+theorem midpoint (x i : Int) :
+    gap (2*x) (2*i+1) = 2 * min (gap x i) (gap x (i+1)) + 1 := by
+  unfold gap
+  omega
+
+theorem extremes (x u w : Int) (h : u &lt; w) :
+    (delta x u w = u-w ↔ x ≤ u) ∧ (delta x u w = w-u ↔ w ≤ x) := by
+  unfold delta gap
+  omega
+
+theorem bounds (x u w : Int) (h : u ≤ w) :
+    u-w ≤ delta x u w ∧ delta x u w ≤ w-u := by
+  unfold delta gap
+  omega
+
+theorem monotone (x y u w : Int) (h : u ≤ w) (hxy : x ≤ y) :
+    delta x u w ≤ delta y u w := by
+  unfold delta gap
+  omega
+
+theorem equalOffsets (x y u v w z : Int) (h : u &lt; w) (eq : w-u = z-v)
+    (p : delta x u w + delta y v z = 0) : x ≤ u ↔ z ≤ y := by
+  rw [← (extremes x u w h).1, ← (extremes y v z (by omega)).2]
+  omega
+
+theorem unequalOffsets (x y u v w z : Int) (h : v ≤ z) (lt : z-v &lt; w-u)
+    (p : delta x u w + delta y v z = 0) :
+    u &lt; x ∧ x &lt; w ∧ delta x u w = 2*x-u-w := by
+  have lim := bounds y v z h
+  unfold delta gap at p ⊢
+  omega
+
+theorem reversedOrder (x y r s u v w z : Int) (h : v ≤ z) (lt : z-v &lt; w-u)
+    (p : delta x u w + delta y v z = 0) (q : delta r u w + delta s v z = 0)
+    (hx : x &lt; r) : s &lt; y := by
+  have f := unequalOffsets x y u v w z h lt p
+  have g := unequalOffsets r s u v w z h lt q
+  by_cases hs : y ≤ s
+  · have := monotone y s v z h hs
+    omega
+  · omega
+
+#print axioms midpoint
+#print axioms extremes
+#print axioms bounds
+#print axioms monotone
+#print axioms equalOffsets
+#print axioms unequalOffsets
+#print axioms reversedOrder
+end Rectangle
+</code></pre></details><details class="file" id="grid-landmark-profiles-verify.py"><summary>verify.py</summary><button type="button" data-name="verify.py">Save file ↓</button><pre><code>&quot;&quot;&quot;Exact block counts vs distances from graph search, including every subset on small grids.&quot;&quot;&quot;
+from collections import deque
+from fractions import Fraction
+from functools import cache
+from itertools import combinations, product
+from math import comb
+
+
+@cache
+def full(r, s, k):
+    return sum((-1)**(r+s-i-j)*comb(r, i)*comb(s, j)*comb(i*j, k)
+               for i in range(r+1) for j in range(s+1))
+
+
+@cache
+def indecomposable(r, s, k):
+    if k &lt; max(r, s) or k &gt; r*s:
+        return 0
+    return full(r, s, k) - sum(
+        indecomposable(i, j, t)*full(r-i, s-j, k-t)
+        for i in range(1, r) for j in range(1, s) for t in range(1, k))
+
+
+def counts(a, b, k):
+    if min(a, b) == 1:
+        n = a*b
+        v = comb(n, k) if n == 1 or k &gt;= 2 else (2 if k == 1 else 0)
+        e = comb(n, k) if n &lt;= 2 else v
+        m = comb(n, k) if n == 1 else (comb(n-2, k-2) if k &gt;= 2 else 0)
+        return v, e, m
+    v = 2*(comb(a-2, k-2)+comb(b-2, k-2)) if k &gt;= 2 else 0
+    m = 0
+    for r, s in product(range(2, a+1), range(2, b+1)):
+        c = 2*indecomposable(r, s, k)-full(r, s, k)
+        x, y = comb(a-2, r-2), comb(b-2, s-2)
+        v += c*(x*comb(b, s)+y*comb(a, r)-x*y)
+        m += c*x*y
+    return v, v, m
+
+
+def minimal(family):
+    result = set()
+    for x in sorted(set(family), key=int.bit_count):
+        if all(x &amp; y != y for y in result):
+            result.add(x)
+    return result
+
+
+def geometric(a, b):
+    cells = list(product(range(a), range(b)))
+    def mask(f):
+        return sum(1 &lt;&lt; k for k, p in enumerate(cells) if f(*p))
+
+    whole = (1 &lt;&lt; len(cells))-1
+    cuts = set()
+    for i, j in product(range(1, a), range(1, b)):
+        x = mask(lambda r, s: (r &lt; i) == (s &lt; j))
+        cuts.update([x, whole ^ x])
+    outside, sides = set(), set()
+    for d, t in enumerate((a, b)):
+        for h in range(t):
+            line = mask(lambda *p: p[d] == h)
+            if 0 &lt; h &lt; t-1:
+                outside.add(whole ^ line)
+            else:
+                sides.add(line)
+    v = minimal(cuts | outside)
+    return v, v, minimal(cuts | sides)
+
+
+def direct(a, b):
+    n = a*b
+    adj = [set() for _ in range(n)]
+    for i in range(n):
+        for j in (i+1 if i % b != b-1 else n, i+b):
+            if j &lt; n:
+                adj[i].add(j)
+                adj[j].add(i)
+    vertices = []
+    for i in range(n):
+        d = [n]*n
+        d[i] = 0
+        queue = deque([i])
+        while queue:
+            j = queue.popleft()
+            for k in adj[j]:
+                if d[k] == n:
+                    d[k] = d[j]+1
+                    queue.append(k)
+        vertices.append(d)
+    edges = [[min(x, y) for x, y in zip(vertices[i], vertices[j])]
+             for i in range(n) for j in adj[i] if i &lt; j]
+    return tuple(minimal(sum(1 &lt;&lt; j for j, (x, y) in enumerate(zip(p, q)) if x != y)
+                         for p, q in combinations(objects, 2))
+                 for objects in (vertices, edges, vertices+edges))
+
+
+def check(a, b):
+    n = a*b
+    masks = direct(a, b)
+    if min(a, b) &gt; 1:
+        assert masks == geometric(a, b), (a, b)
+    if n &gt; 20:
+        return
+    target = list(zip(*(counts(a, b, k) for k in range(n+1))))
+    means = []
+    for clauses, profile in zip(masks, target):
+        # For each clause enumerate all its violating subsets, including zero.
+        bad = bytearray(1 &lt;&lt; n)
+        for c in clauses:
+            remaining = ((1 &lt;&lt; n)-1) ^ c
+            subset = remaining
+            while True:
+                bad[subset] = 1
+                if not subset:
+                    break
+                subset = (subset-1) &amp; remaining
+        actual = [0]*(n+1)
+        for s, failure in enumerate(bad):
+            if not failure:
+                actual[s.bit_count()] += 1
+        assert tuple(actual) == profile, (a, b, profile, actual)
+        means.append(sum(Fraction(n, n-k)*(1-Fraction(actual[k], comb(n, k)))
+                         for k in range(n)))
+    print(f&#x27;{a} x {b}&#x27;, &#x27;totals&#x27;, *map(sum, target), &#x27;means&#x27;, *means)
+
+
+if __name__ == &#x27;__main__&#x27;:
+    for a, b in [(1, n) for n in range(1, 7)]+[(2, 2), (2, 3), (2, 8), (3, 3),
+                                              (3, 4), (3, 6), (4, 4), (4, 5)]:
+        check(a, b)
+    for a in range(2, 10):
+        for b in range(a, 10):
+            assert direct(a, b) == geometric(a, b), (a, b)
+    print(&#x27;All 36 rectangles with 2 &lt;= a &lt;= b &lt;= 9 pass both minimal-mask tests.&#x27;)
+</code></pre></details>
+<p><a href="#index">← Back to the index</a></p></article>
+<article id="landmark-edits" hidden>
+<a class="back" href="#index">← Question index</a>
+<div class="label">2612.35538v1 · Question 8.4, graph edits and cones <a href="#q74">Q074</a></div>
+<h1>Updating the landmark process after a graph edit</h1>
+<aside><b>Verification scope</b><br>Written proofs with Python checks. All 755 edits from connected labeled graphs of orders two through four are checked in each model. The limiting distribution for fans and wheels is a mathematical argument. <a href="#landmark-edits-files">Source files ↓</a></aside>
+<p><a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.35538v1#page=30">Geneson, Lu and Worley, Question 8.4</a> asks how local graph operations change the three expectations. Here is an exact update using the old distance matrix, the edit and unions of sets of distinguishing vertices. It applies to adding an edge, adding a vertex with any prescribed nonempty neighborhood, and deleting a bridge. It can take exponential time. We also give simultaneous decreases and a family where a single added vertex increases <strong>each</strong> expectation by order <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>log</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">n\log n</annotation></semantics></math>, the largest possible order of growth.</p>
+<h2 id="landmark-edits-a-decrease-in-two-ways">A decrease in two ways</h2>
+<p>Take a triangle on 1, 2, 3, a square in cyclic order 1, 2, 5, 4, and a leaf 0 attached to 1. Call this six-vertex graph <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>.</p>
+<pre class="text"><code>    3
+   / \
+0—1———2
+  |   |
+  4———5</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>Graph before or after</th>
+<th style="text-align: right;">Vertex mean</th>
+<th style="text-align: right;">Edge mean</th>
+<th style="text-align: right;">Mixed mean</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Delete vertex 5 from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math></td>
+<td style="text-align: right;">15/4</td>
+<td style="text-align: right;">65/12</td>
+<td style="text-align: right;">125/12</td>
+</tr>
+<tr class="even">
+<td>Delete only edge 45 from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math></td>
+<td style="text-align: right;">19/5</td>
+<td style="text-align: right;">59/10</td>
+<td style="text-align: right;">25/2</td>
+</tr>
+<tr class="odd">
+<td>Restore <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math></td>
+<td style="text-align: right;">7/2</td>
+<td style="text-align: right;">27/5</td>
+<td style="text-align: right;">101/10</td>
+</tr>
+</tbody>
+</table>
+<p>Either restoration lowers all three means, even though new objects must be distinguished. A new route can make old comparisons easier. In particular, among vertices 0 and 4, which were leaves at the same parent in the middle row, landmark 5 now sees 4 at distance one and 0 at distance three.</p>
+<h2 id="landmark-edits-the-update">The update</h2>
+<p>Let the old and new vertex counts be <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>,</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">n,N</annotation></semantics></math>. Use the same model on each graph. Its objects are either the vertices, the edges, or their union. Report the distance to a vertex and the smaller endpoint distance to an edge. Each draw is independent and uniform, with replacement.</p>
+<p>For any two objects, call the set of vertices giving different reports a <strong>test</strong>. A successful set of marks hits every test. Keep just the distinct inclusion-minimal tests since hitting a subset guarantees hitting its superset. All tests are nonempty since the zero-distance sets of distinct objects differ.</p>
+<p>Compute new distances from the old matrix <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> as follows.</p>
+<ul>
+<li>For a new edge <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">uv</annotation></semantics></math>, take the minimum of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">d(x,y)</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>1</mn><mo>+</mo><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">d(x,u)+1+d(v,y)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>1</mn><mo>+</mo><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">d(x,v)+1+d(u,y)</annotation></semantics></math>.</li>
+<li>For a new vertex <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> adjacent to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>, set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>+</mo><msub><mo>min</mo><mrow><mi>u</mi><mo>∈</mo><mi>U</mi></mrow></msub><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r(x)=1+\min_{u\in U}d(x,u)</annotation></semantics></math>. Its distances to old vertices are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r(x)</annotation></semantics></math>, and the new old-to-old distance is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\min(d(x,y),r(x)+r(y))</annotation></semantics></math>.</li>
+<li>For deletion of a bridge <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">uv</annotation></semantics></math>, split the vertices by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&lt;</mo><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">d(x,u)&lt;d(x,v)</annotation></semantics></math> versus the reverse strict inequality. Keep within-part distances and set cross distances to infinity, as in <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.35538v1#page=18">Section 5</a>.</li>
+</ul>
+<p>A shortest path uses a new edge or vertex at most once. Conversely every candidate length is realized by a walk, enough for the upper bound. A bridge separates its endpoints and cannot be used on a shortest path within one part. These observations prove the rules. In particular, after deletion we still compare objects across different components.</p>
+<p>View old tests as subsets of the new vertex universe, so the added vertex belongs to no old test. Write the two reduced test families as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>∪</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">C\cup A</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>∪</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">C\cup B</annotation></semantics></math>, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> their intersection. For a family <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math> define a table on vertex subsets</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>F</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>∑</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mrow><mi>J</mi><mo>⊆</mo><mi>F</mi></mrow></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mrow><mo>⋃</mo><mi>J</mi><mo>=</mo><mi>S</mi></mrow></mtd></mtr></mtable></munder><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>J</mi><mo stretchy="true" form="postfix">|</mo></mrow></msup><mo>,</mo><mspace width="2.0em"></mspace><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><munder><mo>∑</mo><mrow><mi>S</mi><mo>≠</mo><mi>⌀</mi></mrow></munder><mfrac><mrow><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>S</mi><mo stretchy="true" form="postfix">|</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">c_F(S)=\sum_{\substack{J\subseteq F\\\bigcup J=S}}(-1)^{|J|},\qquad
+L(c)=-\sum_{S\ne\varnothing}\frac{c(S)}{|S|}.</annotation></semantics></math></p>
+<p>Start with coefficient one at the empty set. To append a test <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>, keep the old entries and, for every old entry <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">c(S)</annotation></semantics></math>, add <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>c</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">-c(S)</annotation></semantics></math> at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>∪</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">S\cup D</annotation></semantics></math>. This is the split into subfamilies omitting or including <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>. Delete zero coefficients. Build <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mi>C</mi></msub><annotation encoding="application/x-tex">c_C</annotation></semantics></math> once and extend two copies with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>. When the old mean is cached, only the new branch needs extending from the common table.</p>
+<p>Writing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>,</mo><mi>m</mi><mi>′</mi></mrow><annotation encoding="application/x-tex">m,m&#39;</annotation></semantics></math> for the old and new means, the signed update is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>′</mi><mo>−</mo><mi>m</mi><mo>=</mo><mfrac><mrow><mi>N</mi><mo>−</mo><mi>n</mi></mrow><mi>n</mi></mfrac><mi>m</mi><mo>+</mo><mi>N</mi><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>c</mi><mrow><mi>C</mi><mo>∪</mo><mi>B</mi></mrow></msub><mo>−</mo><msub><mi>c</mi><mrow><mi>C</mi><mo>∪</mo><mi>A</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">m&#39;-m=\frac{N-n}{n}m+
+N L\left(c_{C\cup B}-c_{C\cup A}\right).</annotation></semantics></math></p>
+<p>In fact a process on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> vertices with tests <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math> succeeds by draw <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> with probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>S</mi></msub><msub><mi>c</mi><mi>F</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>S</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>/</mi><mi>N</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>t</mi></msup></mrow><annotation encoding="application/x-tex">\sum_S c_F(S)(1-|S|/N)^t</annotation></semantics></math>. This is inclusion–exclusion on the missed tests, with the zeroth power interpreted as one. The empty union contributes one. Summing failure probabilities over <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t\ge0</annotation></semantics></math> gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mi>L</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>c</mi><mi>F</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">N L(c_F)</annotation></semantics></math>. Applying this identity with each graph's own order proves the update. In the vertex insertion case the first term accounts for dilution of the old draws. The second term accounts for changed tests, including the new landmark's information.</p>
+<p>This is a general formula, with no guarantee that only a few tests change. For a pendant insertion the <a href="#pendant-landmark-update">specialized leaf rule</a> gives a simpler probabilistic explanation.</p>
+<h2 id="landmark-edits-a-large-increase-from-one-vertex">A large increase from one vertex</h2>
+<p>Add a universal vertex <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> to a base graph of order <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>, forming its cone. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Δ</mi><annotation encoding="application/x-tex">\Delta</annotation></semantics></math> be the maximum base degree. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>&gt;</mo><mn>2</mn><mi>Δ</mi></mrow><annotation encoding="application/x-tex">n&gt;2\Delta</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">n\ge3</annotation></semantics></math>, the edge and mixed means of the cone are exactly</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>e</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>n</mi></msub><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>m</mi><mi>m</mi></msub><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>H</mi><mi>n</mi></msub><mo>,</mo></mrow><annotation encoding="application/x-tex">m_e=(n+1)(H_n-1),\qquad m_m=(n+1)H_n,</annotation></semantics></math></p>
+<p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>n</mi></msub><mo>=</mo><msubsup><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></msubsup><mn>1</mn><mi>/</mi><mi>j</mi></mrow><annotation encoding="application/x-tex">H_n=\sum_{j=1}^n 1/j</annotation></semantics></math>.</p>
+<p>The spokes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mi>i</mi><mo>,</mo><mi>w</mi><mi>j</mi></mrow><annotation encoding="application/x-tex">wi,wj</annotation></semantics></math> can be distinguished only by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>,</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">i,j</annotation></semantics></math>. All but one base vertex must therefore be drawn to resolve edges. This suffices. Zero reports identify the marked endpoints of each edge. Two distinct base edges cannot have the same marked endpoints with only one vertex missing, since a missing endpoint is then determined. The only possible confusion with a spoke is a base edge with one endpoint missing. Some marked base vertex lies outside the union of its endpoint closed neighborhoods, whose size is at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>Δ</mi></mrow><annotation encoding="application/x-tex">2\Delta</annotation></semantics></math> by adjacency. There the base edge has distance two and the spoke has distance one.</p>
+<p>For mixed resolution the objects <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mi>i</mi></mrow><annotation encoding="application/x-tex">wi</annotation></semantics></math> force <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> for each base vertex. Once all are present, zero reports distinguish everything except potentially <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mi>i</mi></mrow><annotation encoding="application/x-tex">wi</annotation></semantics></math>. Some base landmark outside the closed neighborhood of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> separates them. Collecting all but one or all of the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> base vertices gives the displayed means.</p>
+<h3 id="landmark-edits-vertex-landmarks-on-fans-and-wheels">Vertex landmarks on fans and wheels</h3>
+<p>Let the base be <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>n</mi></msub><annotation encoding="application/x-tex">P_n</annotation></semantics></math> or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>n</mi></msub><annotation encoding="application/x-tex">C_n</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> the vertex stopping time in the cone. We obtain</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Pr</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mn>3</mn><mi>T</mi></mrow><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo>−</mo><mo>log</mo><mi>n</mi><mo>≤</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.222em"></mspace><mo>→</mo><mspace width="0.222em"></mspace><msup><mi>e</mi><mrow><mi>−</mi><msup><mi>e</mi><mrow><mi>−</mi><mi>s</mi></mrow></msup></mrow></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>s</mi></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">\Pr\left(\frac{3T}{n+1}-\log n\le s\right)
+\ \longrightarrow\ e^{-e^{-s}}(1+e^{-s}),</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mi>T</mi><mo>=</mo><mfrac><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><mn>3</mn></mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mi>n</mi><mo>+</mo><mi>γ</mi><mo>−</mo><mn>1</mn><mo>+</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">\mathbb E T=\frac{n+1}{3}\left(\log n+\gamma-1+o(1)\right),</annotation></semantics></math></p>
+<p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math> is Euler's constant. Thus all three means jump by order <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>log</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">n\log n</annotation></semantics></math>. Before insertion the vertex and edge means are bounded and the mixed mean is at most linear by Sections 4.1 and 4.3 of the source. No larger order of increase is possible since collecting every vertex always suffices.</p>
+<p>Here is a proof of the limit with its expectation. Give every cone vertex an independent rate-one Poisson process. The successive labels are independent uniform draws and the gaps are independent of the labels with mean <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">1/(n+1)</annotation></semantics></math>. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math> for the continuous stopping time. At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mi>n</mi><mo>+</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">t=(\log n+s)/3</annotation></semantics></math> each base vertex is still absent independently with probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">q=e^{-t}</annotation></semantics></math>.</p>
+<p>Call a base vertex dark if its entire closed base neighborhood is absent. Any two dark vertices give identical reports, since every drawn base landmark has distance two to each, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> has distance one to both. The number <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> of dark degree-two vertices converges to a Poisson variable with mean <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>s</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\lambda=e^{-s}</annotation></semantics></math>.</p>
+<p>Indeed for fixed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>, the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>th factorial moment sums over ordered distinct centers. Disjoint triples contribute <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mi>k</mi></msup><mo>+</mo><msub><mi>O</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>q</mi><mrow><mn>3</mn><mi>k</mi></mrow></msup><mo>→</mo><msup><mi>λ</mi><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">(n^k+O_k(n^{k-1}))q^{3k}\to\lambda^k</annotation></semantics></math>. Group overlapping triples into <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>&lt;</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">h&lt;k</annotation></semantics></math> connected components under intersection. There are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>O</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mi>h</mi></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O_k(n^h)</annotation></semantics></math> choices since each group has bounded span, and the union size is at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>h</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">3h+1</annotation></semantics></math>. Each such contribution is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>O</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mi>h</mi></msup><msup><mi>q</mi><mrow><mn>3</mn><mi>h</mi><mo>+</mo><mn>1</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O_k(n^hq^{3h+1})=o(1)</annotation></semantics></math>. This gives Poisson convergence by factorial moments. The path ends contribute at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mi>q</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">2q^2</annotation></semantics></math> in probability.</p>
+<p>Conversely, a colliding pair of base vertices at base distance at least three must both be dark. Their closed neighborhoods are disjoint, and any mark in either would distinguish them. Two degree-two vertices at distance one or two have four distinguishing base marks for all sufficiently large <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>. For consecutive centers these are the centers and their two outer neighbors. At distance two they are the centers and their two nonshared neighbors. Endpoints create only boundedly many exceptional close pairs with at least the two centers distinguishing. Confusion of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> with a base vertex requires all marks outside its closed base neighborhood to be absent. Hence the probability of any of these extra failures is at most</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>n</mi><msup><mi>q</mi><mn>4</mn></msup><mo>+</mo><mn>4</mn><msup><mi>q</mi><mn>2</mn></msup><mo>+</mo><mi>n</mi><msup><mi>q</mi><mrow><mi>n</mi><mo>−</mo><mn>3</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">2nq^4+4q^2+nq^{n-3}.</annotation></semantics></math></p>
+<p>It tends to zero. Thus success has limiting probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Pr</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo>Poisson</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Pr(\operatorname{Poisson}(\lambda)\le1)</annotation></semantics></math>.</p>
+<p>For the expectation, put <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><mn>3</mn><mi>τ</mi><mo>−</mo><mo>log</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">Y=3\tau-\log n</annotation></semantics></math>. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">s\ge0</annotation></semantics></math> the right tail is bounded by the extra failures above plus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><msup><mi>q</mi><mn>3</mn></msup><mo>+</mo><mn>2</mn><msup><mi>q</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">nq^3+2q^2</annotation></semantics></math> for the presence of any dark vertex. This is at most a constant times <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mi>−</mi><mn>2</mn><mi>s</mi><mi>/</mi><mn>3</mn></mrow></msup><annotation encoding="application/x-tex">e^{-2s/3}</annotation></semantics></math> for large <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>. For the left tail use time <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mi>n</mi><mo>−</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">(\log n-s)/3</annotation></semantics></math> when nonnegative. At least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">n/4</annotation></semantics></math> disjoint degree-two triples can be selected for large <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>. The number missed has binomial law with mean at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mi>s</mi></msup><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">e^s/4</annotation></semantics></math>. Success requires at most one miss. Using <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Pr</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo>≤</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mn>2</mn><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">[</mo><msup><mn>2</mn><mrow><mi>−</mi><mi>X</mi></mrow></msup><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">\Pr(X\le1)\le 2\mathbb E[2^{-X}]</annotation></semantics></math> gives an upper bound <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>exp</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><msup><mi>e</mi><mi>s</mi></msup><mi>/</mi><mn>8</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2\exp(-e^s/8)</annotation></semantics></math>. At negative time the left tail vanishes. The two bounds permit taking means in the limit.</p>
+<p>The limiting law is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mo>log</mo><mi>Z</mi></mrow><annotation encoding="application/x-tex">-\log Z</annotation></semantics></math> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math> with density <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><msup><mi>e</mi><mrow><mi>−</mi><mi>z</mi></mrow></msup></mrow><annotation encoding="application/x-tex">z e^{-z}</annotation></semantics></math> on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">z&gt;0</annotation></semantics></math>. Its mean is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>Γ</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>γ</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-\Gamma&#39;(2)=\gamma-1</annotation></semantics></math> by the gamma recurrence. Finally <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mi>T</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>𝔼</mi><mi>τ</mi></mrow><annotation encoding="application/x-tex">\mathbb E T=(n+1)\mathbb E\tau</annotation></semantics></math> by conditioning on the label sequence. The mean squared difference between <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T/(n+1)</annotation></semantics></math> is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mi>T</mi><mi>/</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mi>n</mi><mi>/</mi><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbb E T/(n+1)^2=O(\log n/n)</annotation></semantics></math> by the independent exponential gaps. This transfers the distributional limit to the draw count.</p>
+<h2 id="landmark-edits-checks">Checks</h2>
+<p>Run <code>python3 -I -B verify.py</code>. <a href="#landmark-edits-verify.py">The script</a> tests all 755 edits of the three specified kinds from connected labeled graphs of orders two through four, with all three models. It compares edited distances to fresh breadth-first searches and signed updates to independent first-step recursions on sets of marks. It also checks both six-vertex examples, and checks the edge and mixed cone criteria directly for both base families through order twelve. The limit law and the general update are written arguments.</p>
+
+<h2 id="landmark-edits-files">Proof and verification files</h2>
+<p>Files embedded from revision <code>2de31d3aeca4c7ee411ae1c99a12d09b57bfc895</code>. Save them together. Use Python 3.10+ as described above. Keep assertions enabled.</p>
+<details class="file" id="landmark-edits-README.md"><summary>README.md</summary><button type="button" data-name="README.md">Save file ↓</button><pre><code># Updating the landmark process after a graph edit
+
+[Geneson, Lu and Worley, Question 8.4](https://arxiv.org/pdf/2612.35538v1#page=30) asks how local graph operations change the three expectations. Here is an exact update using the old distance matrix, the edit and unions of sets of distinguishing vertices. It applies to adding an edge, adding a vertex with any prescribed nonempty neighborhood, and deleting a bridge. It can take exponential time. We also give simultaneous decreases and a family where a single added vertex increases **each** expectation by order $n\log n$, the largest possible order of growth.
+
+## A decrease in two ways
+
+Take a triangle on 1, 2, 3, a square in cyclic order 1, 2, 5, 4, and a leaf 0 attached to 1. Call this six-vertex graph $H$.
+
+```text
+    3
+   / \
+0—1———2
+  |   |
+  4———5
+```
+
+| Graph before or after | Vertex mean | Edge mean | Mixed mean |
+|---|---:|---:|---:|
+| Delete vertex 5 from $H$ | 15/4 | 65/12 | 125/12 |
+| Delete only edge 45 from $H$ | 19/5 | 59/10 | 25/2 |
+| Restore $H$ | 7/2 | 27/5 | 101/10 |
+
+Either restoration lowers all three means, even though new objects must be distinguished. A new route can make old comparisons easier. In particular, among vertices 0 and 4, which were leaves at the same parent in the middle row, landmark 5 now sees 4 at distance one and 0 at distance three.
+
+## The update
+
+Let the old and new vertex counts be $n,N$. Use the same model on each graph. Its objects are either the vertices, the edges, or their union. Report the distance to a vertex and the smaller endpoint distance to an edge. Each draw is independent and uniform, with replacement.
+
+For any two objects, call the set of vertices giving different reports a **test**. A successful set of marks hits every test. Keep just the distinct inclusion-minimal tests since hitting a subset guarantees hitting its superset. All tests are nonempty since the zero-distance sets of distinct objects differ.
+
+Compute new distances from the old matrix $d$ as follows.
+
+* For a new edge $uv$, take the minimum of $d(x,y)$, $d(x,u)+1+d(v,y)$ and $d(x,v)+1+d(u,y)$.
+* For a new vertex $w$ adjacent to $U$, set $r(x)=1+\min_{u\in U}d(x,u)$. Its distances to old vertices are $r(x)$, and the new old-to-old distance is $\min(d(x,y),r(x)+r(y))$.
+* For deletion of a bridge $uv$, split the vertices by $d(x,u)&lt;d(x,v)$ versus the reverse strict inequality. Keep within-part distances and set cross distances to infinity, as in [Section 5](https://arxiv.org/pdf/2612.35538v1#page=18).
+
+A shortest path uses a new edge or vertex at most once. Conversely every candidate length is realized by a walk, enough for the upper bound. A bridge separates its endpoints and cannot be used on a shortest path within one part. These observations prove the rules. In particular, after deletion we still compare objects across different components.
+
+View old tests as subsets of the new vertex universe, so the added vertex belongs to no old test. Write the two reduced test families as $C\cup A$ and $C\cup B$, with $C$ their intersection. For a family $F$ define a table on vertex subsets
+
+$$c_F(S)=\sum_{\substack{J\subseteq F\\\bigcup J=S}}(-1)^{|J|},\qquad
+L(c)=-\sum_{S\ne\varnothing}\frac{c(S)}{|S|}.$$
+
+Start with coefficient one at the empty set. To append a test $D$, keep the old entries and, for every old entry $c(S)$, add $-c(S)$ at $S\cup D$. This is the split into subfamilies omitting or including $D$. Delete zero coefficients. Build $c_C$ once and extend two copies with $A$ and $B$. When the old mean is cached, only the new branch needs extending from the common table.
+
+Writing $m,m&#x27;$ for the old and new means, the signed update is
+
+$$m&#x27;-m=\frac{N-n}{n}m+
+N L\left(c_{C\cup B}-c_{C\cup A}\right).$$
+
+In fact a process on $N$ vertices with tests $F$ succeeds by draw $t$ with probability $\sum_S c_F(S)(1-|S|/N)^t$. This is inclusion–exclusion on the missed tests, with the zeroth power interpreted as one. The empty union contributes one. Summing failure probabilities over $t\ge0$ gives $N L(c_F)$. Applying this identity with each graph&#x27;s own order proves the update. In the vertex insertion case the first term accounts for dilution of the old draws. The second term accounts for changed tests, including the new landmark&#x27;s information.
+
+This is a general formula, with no guarantee that only a few tests change. For a pendant insertion the [specialized leaf rule](../pendant-landmark-update/README.md) gives a simpler probabilistic explanation.
+
+## A large increase from one vertex
+
+Add a universal vertex $w$ to a base graph of order $n$, forming its cone. Let $\Delta$ be the maximum base degree. If $n&gt;2\Delta$ and $n\ge3$, the edge and mixed means of the cone are exactly
+
+$$m_e=(n+1)(H_n-1),\qquad m_m=(n+1)H_n,$$
+
+where $H_n=\sum_{j=1}^n 1/j$.
+
+The spokes $wi,wj$ can be distinguished only by $i,j$. All but one base vertex must therefore be drawn to resolve edges. This suffices. Zero reports identify the marked endpoints of each edge. Two distinct base edges cannot have the same marked endpoints with only one vertex missing, since a missing endpoint is then determined. The only possible confusion with a spoke is a base edge with one endpoint missing. Some marked base vertex lies outside the union of its endpoint closed neighborhoods, whose size is at most $2\Delta$ by adjacency. There the base edge has distance two and the spoke has distance one.
+
+For mixed resolution the objects $w$ and $wi$ force $i$ for each base vertex. Once all are present, zero reports distinguish everything except potentially $i$ and $wi$. Some base landmark outside the closed neighborhood of $i$ separates them. Collecting all but one or all of the $n$ base vertices gives the displayed means.
+
+### Vertex landmarks on fans and wheels
+
+Let the base be $P_n$ or $C_n$ and $T$ the vertex stopping time in the cone. We obtain
+
+$$\Pr\left(\frac{3T}{n+1}-\log n\le s\right)
+\ \longrightarrow\ e^{-e^{-s}}(1+e^{-s}),$$
+
+$$\mathbb E T=\frac{n+1}{3}\left(\log n+\gamma-1+o(1)\right),$$
+
+where $\gamma$ is Euler&#x27;s constant. Thus all three means jump by order $n\log n$. Before insertion the vertex and edge means are bounded and the mixed mean is at most linear by Sections 4.1 and 4.3 of the source. No larger order of increase is possible since collecting every vertex always suffices.
+
+Here is a proof of the limit with its expectation. Give every cone vertex an independent rate-one Poisson process. The successive labels are independent uniform draws and the gaps are independent of the labels with mean $1/(n+1)$. Write $\tau$ for the continuous stopping time. At $t=(\log n+s)/3$ each base vertex is still absent independently with probability $q=e^{-t}$.
+
+Call a base vertex dark if its entire closed base neighborhood is absent. Any two dark vertices give identical reports, since every drawn base landmark has distance two to each, and $w$ has distance one to both. The number $D$ of dark degree-two vertices converges to a Poisson variable with mean $\lambda=e^{-s}$.
+
+Indeed for fixed $k$, the $k$th factorial moment sums over ordered distinct centers. Disjoint triples contribute $(n^k+O_k(n^{k-1}))q^{3k}\to\lambda^k$. Group overlapping triples into $h&lt;k$ connected components under intersection. There are $O_k(n^h)$ choices since each group has bounded span, and the union size is at least $3h+1$. Each such contribution is $O_k(n^hq^{3h+1})=o(1)$. This gives Poisson convergence by factorial moments. The path ends contribute at most $2q^2$ in probability.
+
+Conversely, a colliding pair of base vertices at base distance at least three must both be dark. Their closed neighborhoods are disjoint, and any mark in either would distinguish them. Two degree-two vertices at distance one or two have four distinguishing base marks for all sufficiently large $n$. For consecutive centers these are the centers and their two outer neighbors. At distance two they are the centers and their two nonshared neighbors. Endpoints create only boundedly many exceptional close pairs with at least the two centers distinguishing. Confusion of $w$ with a base vertex requires all marks outside its closed base neighborhood to be absent. Hence the probability of any of these extra failures is at most
+
+$$2nq^4+4q^2+nq^{n-3}.$$
+
+It tends to zero. Thus success has limiting probability $\Pr(\operatorname{Poisson}(\lambda)\le1)$.
+
+For the expectation, put $Y=3\tau-\log n$. For $s\ge0$ the right tail is bounded by the extra failures above plus $nq^3+2q^2$ for the presence of any dark vertex. This is at most a constant times $e^{-2s/3}$ for large $n$. For the left tail use time $(\log n-s)/3$ when nonnegative. At least $n/4$ disjoint degree-two triples can be selected for large $n$. The number missed has binomial law with mean at least $e^s/4$. Success requires at most one miss. Using $\Pr(X\le1)\le 2\mathbb E[2^{-X}]$ gives an upper bound $2\exp(-e^s/8)$. At negative time the left tail vanishes. The two bounds permit taking means in the limit.
+
+The limiting law is $-\log Z$ for $Z$ with density $z e^{-z}$ on $z&gt;0$. Its mean is $-\Gamma&#x27;(2)=\gamma-1$ by the gamma recurrence. Finally $\mathbb E T=(n+1)\mathbb E\tau$ by conditioning on the label sequence. The mean squared difference between $\tau$ and $T/(n+1)$ is $\mathbb E T/(n+1)^2=O(\log n/n)$ by the independent exponential gaps. This transfers the distributional limit to the draw count.
+
+## Checks
+
+Run `python3 -I -B verify.py`. [The script](verify.py) tests all 755 edits of the three specified kinds from connected labeled graphs of orders two through four, with all three models. It compares edited distances to fresh breadth-first searches and signed updates to independent first-step recursions on sets of marks. It also checks both six-vertex examples, and checks the edge and mixed cone criteria directly for both base families through order twelve. The limit law and the general update are written arguments.
+</code></pre></details><details class="file" id="landmark-edits-verify.py"><summary>verify.py</summary><button type="button" data-name="verify.py">Save file ↓</button><pre><code>&quot;&quot;&quot;Check distance edits and signed union updates against fresh distances and stopping recursions.&quot;&quot;&quot;
+from collections import Counter, defaultdict, deque
+from fractions import Fraction
+from functools import cache
+from itertools import combinations
+from math import inf
+
+
+def distances(n, edges):
+    adj = [set() for _ in range(n)]
+    for a, b in edges:
+        adj[a].add(b)
+        adj[b].add(a)
+    mat = []
+    for s in range(n):
+        row = [inf]*n
+        row[s] = 0
+        queue = deque([s])
+        while queue:
+            x = queue.popleft()
+            for y in adj[x]:
+                if row[y] == inf:
+                    queue.append(y)
+                    row[y] = row[x]+1
+        mat.append(row)
+    return mat
+
+
+def update(mat, op, arg):
+    n = len(mat)
+    if op == &#x27;vertex&#x27;:
+        r = [1 + min(row[x] for x in arg) for row in mat]
+        return [[min(d, r[i]+r[j]) for j, d in enumerate(row)] + [r[i]]
+                for i, row in enumerate(mat)] + [r+[0]]
+    a, b = arg
+    if op == &#x27;edge&#x27;:
+        return [[min(d, row[a]+1+mat[b][j], row[b]+1+mat[a][j]) for j, d in enumerate(row)]
+                for row in mat]
+    assert op == &#x27;bridge&#x27;
+    side = [row[a] &lt; row[b] for row in mat]
+    return [[d if side[i] == side[j] else inf for j, d in enumerate(row)]
+            for i, row in enumerate(mat)]
+
+
+def constraints(mat, edges):
+    rim = [[min(x, y) for x, y in zip(mat[i], mat[j])] for i, j in edges]
+    for objects in (mat, rim, mat+rim):
+        masks = {sum(1 &lt;&lt; i for i, (x, y) in enumerate(zip(u, v)) if x != y)
+                 for u, v in combinations(objects, 2)}
+        yield {s for s in masks if not any(t != s and t &amp; s == t for t in masks)}
+
+
+def extend(coeff, family):
+    coeff = coeff.copy()
+    for m in sorted(family):
+        for u, value in list(coeff.items()):
+            coeff[u | m] -= value
+        coeff = Counter({k: v for k, v in coeff.items() if v})
+    return coeff
+
+
+def normalized(coeff):
+    return sum((Fraction(-x, m.bit_count()) for m, x in coeff.items() if m), Fraction())
+
+
+def direct(mat, edges):
+    # Integer signatures of objects indexed by landmarks, independent of the masks.
+    objects = [(i,) for i in range(len(mat))] + sorted(edges)
+    reports = [[min(row[i] for i in obj) for obj in objects] for row in mat]
+    n = len(mat)
+    for idx in (range(n), range(n, len(objects)), range(len(objects))):
+        @cache
+        def wait(S):
+            if len({tuple(reports[i][j] for i in S) for j in idx}) == len(idx):
+                return Fraction()
+            return (n+sum(wait(S | {i}) for i in range(n) if i not in S))/(n-len(S))
+        yield wait(frozenset())
+
+
+def check(mat, edges, op, arg):
+    if op == &#x27;vertex&#x27;:
+        new_edges = edges | {(i, len(mat)) for i in arg}
+    elif op == &#x27;edge&#x27;:
+        new_edges = edges | {arg}
+    else:
+        new_edges = edges-{arg}
+    new = update(mat, op, arg)
+    assert new == distances(len(new), new_edges)
+    for typ, (before, after, m, t) in enumerate(zip(
+            constraints(mat, edges), constraints(new, new_edges),
+            direct(mat, edges), direct(new, new_edges))):
+        shared = extend(Counter({0: 1}), before &amp; after)
+        old = normalized(extend(shared, before-after))
+        add = normalized(extend(shared, after-before))
+        assert m == len(mat)*old
+        predicted = Fraction(len(new), len(mat))*m+len(new)*(add-old)
+        assert predicted == t
+        sign = &#x27;+&#x27; if t &gt; m else &#x27;-&#x27; if t &lt; m else &#x27;=&#x27;
+        signs[op, typ][sign] += 1
+        examples.setdefault((op, typ, sign), (sorted(edges), arg, str(m), str(t)))
+
+
+def subsets(items):
+    return (set(p) for i in range(len(items)+1) for p in combinations(items, i))
+
+
+def cones():
+    for n in range(5, 13):
+        for cycle in [False, True]:
+            base = {(i, i+1) for i in range(n-1)}
+            if cycle:
+                base.add((0, n-1))
+            edges = base | {(i, n) for i in range(n)}
+            mat = distances(n+1, edges)
+            v, e, m = constraints(mat, edges)
+            assert e == {(1 &lt;&lt; i)+(1 &lt;&lt; j) for i, j in combinations(range(n), 2)}
+            assert m == {1 &lt;&lt; i for i in range(n)}
+            h = sum(Fraction(1, j) for j in range(1, n+1))
+            if n &gt;= 10:
+                # The direct recursion is exponential. Check these via mask coefficients.
+                edge, mixed = ((n+1)*normalized(extend(Counter({0: 1}), c))
+                               for c in (e, m))
+            else:
+                vertex, edge, mixed = direct(mat, edges)
+            assert edge == (n+1)*(h-1) and mixed == (n+1)*h
+            if n &lt; 10:
+                assert vertex == (n+1)*normalized(extend(Counter({0: 1}), v))
+    print(&#x27;Both cone families pass, base orders 5 through 12.&#x27;)
+
+
+if __name__ == &#x27;__main__&#x27;:
+    signs = defaultdict(Counter)
+    examples = {}
+    total = 0
+    for n in range(2, 5):
+        pairs = set(combinations(range(n), 2))
+        for edges in subsets(pairs):
+            mat = distances(n, edges)
+            if inf in mat[0]:
+                continue
+            for pair in pairs-edges:
+                check(mat, edges, &#x27;edge&#x27;, pair)
+                total += 1
+            for pair in edges:
+                if inf in distances(n, edges-{pair})[0]:
+                    check(mat, edges, &#x27;bridge&#x27;, pair)
+                    total += 1
+            for nbrs in subsets(range(n)):
+                if nbrs:
+                    check(mat, edges, &#x27;vertex&#x27;, tuple(sorted(nbrs)))
+                    total += 1
+    print(total, &#x27;edits in three models&#x27;)
+    for key, counter in sorted(signs.items()):
+        print(key, counter, examples.get((*key, &#x27;-&#x27;)))
+    # Two ways to reach the same triangle and square with a pendant edge.
+    base = {(0, 1), (1, 2), (1, 3), (1, 4), (2, 3)}
+    bigger = base | {(2, 5)}
+    final = bigger | {(4, 5)}
+    for graph, n, expected in [(base, 5, (&#x27;15/4&#x27;, &#x27;65/12&#x27;, &#x27;125/12&#x27;)),
+                               (bigger, 6, (&#x27;19/5&#x27;, &#x27;59/10&#x27;, &#x27;25/2&#x27;)),
+                               (final, 6, (&#x27;7/2&#x27;, &#x27;27/5&#x27;, &#x27;101/10&#x27;))]:
+        assert tuple(map(str, direct(distances(n, graph), graph))) == expected
+    check(distances(5, base), base, &#x27;vertex&#x27;, (2, 4))
+    check(distances(6, bigger), bigger, &#x27;edge&#x27;, (4, 5))
+    print(&#x27;Both edits decrease all three means.&#x27;)
+    cones()
+</code></pre></details>
+<p><a href="#index">← Back to the index</a></p></article>
+<article id="minimum-landmark-variance" hidden>
+<a class="back" href="#index">← Question index</a>
+<div class="label">2612.35538v1 · Question 8.6, minima for vertices and edges <a href="#q76">Q076</a></div>
+<h1>When a cycle beats a path for variance</h1>
+<aside><b>Verification scope</b><br>Written classification for two minima. Lean checks local distance ties, a counting bound and polynomial identities. Independent first-step recursions check connected graphs through order six and paths and cycles through 80. <a href="#minimum-landmark-variance-files">Source files ↓</a></aside>
+<p><a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.35538v1#page=30">Geneson, Lu and Worley, Question 8.6</a> asks for extremizers of the variance of the number of independent uniform vertex draws with replacement until all objects are distinguished by their distances. We determine the <strong>minimum</strong> and all minimizers for vertices and, separately, for edges. Edge distance is the smaller endpoint distance. The maxima and mixed problem remain open here.</p>
+<h2 id="minimum-landmark-variance-proposed-classification">Proposed classification</h2>
+<p>For connected simple graphs of order <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n\ge2</annotation></semantics></math> the answer is the same in both models. Graphs are listed up to isomorphism.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Order</th>
+<th>Minimizers</th>
+<th>Minimum variance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2</td>
+<td>Path</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>Path and cycle</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">3/4</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>Odd, at least 5</td>
+<td>Cycle</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>/</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">n/(n-1)^2</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td>4, 6, 8, 10</td>
+<td>Path</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">3(n-2)/(n-1)^2</annotation></semantics></math></td>
+</tr>
+<tr class="odd">
+<td>Even, at least 12</td>
+<td>Cycle</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>n</mi><mi>/</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">2n/(n-2)^2</annotation></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p>For example, at order 10 a path has variance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi>/</mi><mn>27</mn></mrow><annotation encoding="application/x-tex">8/27</annotation></semantics></math> and a cycle has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi>/</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">5/16</annotation></semantics></math>. At order 12 the order reverses, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>30</mn><mi>/</mi><mn>121</mn></mrow><annotation encoding="application/x-tex">30/121</annotation></semantics></math> for the path and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi>/</mi><mn>25</mn></mrow><annotation encoding="application/x-tex">6/25</annotation></semantics></math> for the cycle. The source proves that paths always minimize the mean in these two models.</p>
+<h2 id="minimum-landmark-variance-first-two-discoveries">First two discoveries</h2>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math> be the number of <strong>distinct</strong> sampled vertices when the process stops. In the source's <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.35538v1#page=8">Section 3.4</a>, the waiting time <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>i</mi></msub><annotation encoding="application/x-tex">T_i</annotation></semantics></math> after <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> discoveries up to and including the next new one is geometric. Its mean and variance are</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mi>i</mi></msub><mo>=</mo><mfrac><mi>n</mi><mrow><mi>n</mi><mo>−</mo><mi>i</mi></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>v</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><mi>n</mi><mi>i</mi></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\mu_i=\frac{n}{n-i},\qquad v_i=\frac{ni}{(n-i)^2}.</annotation></semantics></math></p>
+<p>The waits are mutually independent and independent of the discovery order, since conditional on a new draw its identity is uniform among unseen vertices regardless of the wait. Thus, writing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> for the total number of draws,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Var</mo><mi>M</mi><mo>=</mo><mi>𝔼</mi><munder><mo>∑</mo><mrow><mi>i</mi><mo>&lt;</mo><mi>J</mi></mrow></munder><msub><mi>v</mi><mi>i</mi></msub><mo>+</mo><mo>Var</mo><mrow><mo stretchy="true" form="prefix">(</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>&lt;</mo><mi>J</mi></mrow></munder><msub><mi>μ</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\operatorname{Var} M =
+\mathbb E \sum_{i&lt;J} v_i + \operatorname{Var}\left(\sum_{i&lt;J}\mu_i\right).</annotation></semantics></math></p>
+<p>Consider a nonpath with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">n\ge3</annotation></semantics></math>. No singleton resolves. For vertices a successful singleton would have at most one vertex at each distance, forcing a path. For edges a breadth-first tree would have at most one edge leaving each distance layer towards the next, again forcing one vertex per layer and a path.</p>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mo>Pr</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>J</mi><mo>&gt;</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p=\Pr(J&gt;2)</annotation></semantics></math>, the fraction of unordered vertex pairs failing to resolve in the chosen model. The first term above is at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>1</mn></msub><mo>+</mo><mi>p</mi><msub><mi>v</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">v_1+p v_2</annotation></semantics></math>. In the second, the inner sum equals <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><msub><mi>μ</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">1+\mu_1</annotation></semantics></math> on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">J=2</annotation></semantics></math> and is at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><msub><mi>μ</mi><mn>1</mn></msub><mo>+</mo><msub><mi>μ</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">1+\mu_1+\mu_2</annotation></semantics></math> otherwise. Conditioning on these two groups gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>Var</mo><mi>M</mi><mspace width="0.222em"></mspace><mo>≥</mo><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mi>n</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac><mo>+</mo><mfrac><mrow><mn>2</mn><mi>n</mi><mi>p</mi><mo>+</mo><msup><mi>n</mi><mn>2</mn></msup><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\operatorname{Var} M\ \ge B(p)=
+\frac n{(n-1)^2}+\frac{2np+n^2p(1-p)}{(n-2)^2}.</annotation></semantics></math></p>
+<p>This also holds when one group is empty. Equality holds if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>≤</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">J\le3</annotation></semantics></math> almost surely. A useful factorization is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mfrac><mrow><mn>2</mn><mi>n</mi></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac><mo>=</mo><mfrac><mrow><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>p</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">B(p)-\frac{2n}{(n-2)^2}=
+\frac{n((n-1)p-1)(n(n-1)(1-p)+n-2)}{(n-1)^2(n-2)^2}.</annotation></semantics></math></p>
+<p>Thus just <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">n/2</annotation></semantics></math> failing pairs suffice to reach the even cycle's variance. The bound is strict when there are more. This comparison avoids assuming that an ordering by mean gives an ordering by variance.</p>
+<h2 id="minimum-landmark-variance-a-branching-vertex-forces-failures">A branching vertex forces failures</h2>
+<p>Every connected graph other than a path or a cycle has a vertex <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> with three distinct neighbors <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">a,b,c</annotation></semantics></math>.</p>
+<p><strong>Edges.</strong> From any landmark <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≠</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">x\ne v</annotation></semantics></math>, the distances to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mi>a</mi><mo>,</mo><mi>v</mi><mi>b</mi><mo>,</mo><mi>v</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">va,vb,vc</annotation></semantics></math> take at most two values, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d(x,v)-1</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">d(x,v)</annotation></semantics></math>. From <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> they all vanish. Thus every pair containing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> fails, giving at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math> pairs.</p>
+<p><strong>Vertices.</strong> Assign each <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≠</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">x\ne v</annotation></semantics></math> to one of the six pairs among <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>,</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">v,a,b,c</annotation></semantics></math> that it fails to distinguish. This is possible since the four distances take only three possible values. If the assigned pair is among the neighbors, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo>,</mo><mi>v</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{x,v\}</annotation></semantics></math> fails as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> also ties those neighbors. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> be the number of such assignments. Partition the remaining landmarks according to which of the three pairs involving <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> they are assigned to, with class sizes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>,</mo><mi>s</mi><mo>,</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">r,s,t</annotation></semantics></math>. Any two in the same class fail together. These failures are all distinct and exclude <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>. Hence the total is at least</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>r</mi><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>s</mi><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>t</mi><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.222em"></mspace><mo>≥</mo><mspace width="0.222em"></mspace><mi>d</mi><mo>+</mo><mi>r</mi><mo>+</mo><mi>s</mi><mo>+</mo><mi>t</mi><mo>−</mo><mn>3</mn><mo>=</mo><mi>n</mi><mo>−</mo><mn>4</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">d+\binom r2+\binom s2+\binom t2
+\ \ge\ d+r+s+t-3=n-4.</annotation></semantics></math></p>
+<p>There is always at least one failure, even at order four. In the subgraph on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">a,b,c</annotation></semantics></math>, some vertex has degree zero or two since three odd degrees are impossible. From that neighbor the other two are equally distant, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> ties them as well.</p>
+<h2 id="minimum-landmark-variance-finishing-the-comparison">Finishing the comparison</h2>
+<p>The path and cycle profiles are given in <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.35538v1#page=9">Sections 4.1–4.3</a> and their variances in Corollary 3.6. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">n\ge3</annotation></semantics></math> the path stops at the first discovery with probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">2/n</annotation></semantics></math> and otherwise at the second. An odd cycle stops at the second, an even cycle at the second unless the pair is antipodal, in which case it stops at the third. These give the three formulas in the table. At order two the vertex process needs one draw and the single edge needs none.</p>
+<ul>
+<li>On odd orders the odd cycle attains <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mn>1</mn></msub><annotation encoding="application/x-tex">v_1</annotation></semantics></math>. Any branching graph has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p&gt;0</annotation></semantics></math> and strictly exceeds it. The path ties only at three.</li>
+<li>On even orders <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">n\ge8</annotation></semantics></math>, branching graphs have at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>4</mn><mo>≥</mo><mi>n</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">n-4\ge n/2</annotation></semantics></math> failures, strictly more for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>&gt;</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">n&gt;8</annotation></semantics></math>. At eight, the path already beats the cycle.</li>
+<li>At four and six, respectively, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>≥</mo><mn>1</mn><mi>/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">p\ge1/6</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>≥</mo><mn>2</mn><mi>/</mi><mn>15</mn></mrow><annotation encoding="application/x-tex">p\ge2/15</annotation></semantics></math>. The concave quadratic <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> takes its minimum on either interval up to 1 at an endpoint. The two lower-end values are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">4/3</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">3/5</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">B(1)</annotation></semantics></math> is larger in each case. Both bounds strictly exceed the corresponding path variance.</li>
+</ul>
+<p>Finally comparing the path to the even cycle reduces to the sign of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><mo>−</mo><mn>2</mn><mi>n</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">3(n-2)^3-2n(n-1)^2</annotation></semantics></math>. This is negative at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">4,6,8,10</annotation></semantics></math>. Writing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>12</mn><mo>+</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">n=12+m</annotation></semantics></math> gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>m</mi><mn>3</mn></msup><mo>+</mo><mn>22</mn><msup><mi>m</mi><mn>2</mn></msup><mo>+</mo><mn>130</mn><mi>m</mi><mo>+</mo><mn>96</mn></mrow><annotation encoding="application/x-tex">m^3+22m^2+130m+96</annotation></semantics></math>, positive for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">m\ge0</annotation></semantics></math>. This proves all equality claims.</p>
+<h2 id="minimum-landmark-variance-independent-checks">Independent checks</h2>
+<p><a href="#minimum-landmark-variance-verify.py">verify.py</a> enumerates connected graphs through order six, allowing repeated isomorphism types. Every connected graph has an ordering in which each vertex after the first has a neighbor earlier in the order. There are 9,765 such labeled encodings at order six. The code builds distances by shortest-path relaxation. At each unresolved set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> marks it computes remaining first and second raw moments <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A,B</annotation></semantics></math> by conditioning on <strong>one more draw</strong>, including the chance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">k/n</annotation></semantics></math> of staying put.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>n</mi><mo>+</mo><munder><mo>∑</mo><mrow><mi>x</mi><mo>∉</mo><mi>S</mi></mrow></munder><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo stretchy="false" form="postfix">}</mo><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">(n-k) A(S)=n+\sum_{x\notin S}A(S\cup\{x\}),</annotation></semantics></math> <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><munder><mo>∑</mo><mrow><mi>x</mi><mo>∉</mo><mi>S</mi></mrow></munder><mi>B</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo stretchy="false" form="postfix">}</mo><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">(n-k) B(S)=n(2A(S)-1)+\sum_{x\notin S}B(S\cup\{x\}).</annotation></semantics></math></p>
+<p>Both moments vanish on success. These recursions give exact variances without using the discovery decomposition. They also check paths and cycles through order 80. <a href="#minimum-landmark-variance-Bounds.lean">Bounds.lean</a> checks the local distance pigeonhole steps, the class-size inequality, the cleared polynomial identity with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mi>L</mi><mi>/</mi><mi>D</mi></mrow><annotation encoding="application/x-tex">p=L/D</annotation></semantics></math> and the crossover expansion. The graph and probability arguments are written proofs.</p>
+<div class="sourceCode" id="minimum-landmark-variance-cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="minimum-landmark-variance-cb1-1"><a href="#minimum-landmark-variance-cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> <span class="at">-B</span> verify.py</span>
+<span id="minimum-landmark-variance-cb1-2"><a href="#minimum-landmark-variance-cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">lean</span> <span class="at">-DwarningAsError</span><span class="op">=</span>true Bounds.lean</span></code></pre></div>
+
+<h2 id="minimum-landmark-variance-files">Proof and verification files</h2>
+<p>Files embedded from revision <code>2671d65100b83678d0bdee74a4f88c4b8e469f16</code>. Save them together. Use Lean 4.37.1 and Python 3.10+ as described above. Keep assertions enabled.</p>
+<details class="file" id="minimum-landmark-variance-Bounds.lean"><summary>Bounds.lean</summary><button type="button" data-name="Bounds.lean">Save file ↓</button><pre><code>import Std
+
+namespace LandmarkVariance
+
+-- Three neighbors at distances within one of the center.
+theorem unavoidableTie (x a b c : Int)
+    (ha : x-1 ≤ a ∧ a ≤ x+1) (hb : x-1 ≤ b ∧ b ≤ x+1)
+    (hc : x-1 ≤ c ∧ c ≤ x+1) :
+    a = b ∨ a = c ∨ b = c ∨ x = a ∨ x = b ∨ x = c := by
+  omega
+
+theorem incidentTie (x a b c : Int)
+    (ha : x-1 ≤ a) (hb : x-1 ≤ b) (hc : x-1 ≤ c) :
+    min x a = min x b ∨ min x a = min x c ∨ min x b = min x c := by
+  omega
+
+-- Numbers in the three center-neighbor classes and in the union of the others.
+def pairs (x : Nat) := x*(x-1)/2
+
+theorem classBound (x : Nat) : x ≤ pairs x + 1 := by
+  unfold pairs
+  by_cases h : 2 ≤ x
+  · have e := Nat.mul_le_mul_right (x-1) h
+    omega
+  · omega
+
+theorem count (a b c d n : Nat) (h : a+b+c+d+1 = n) :
+    n ≤ d + pairs a + pairs b + pairs c + 4 := by
+  have := classBound a
+  have := classBound b
+  have := classBound c
+  omega
+
+-- Multiply the comparison B(p) - V_cycle by (n-1)^2 (n-2)^2 D^2 / n.
+-- Write p=L/D. The first factor is zero at p=1/(n-1).
+theorem comparison (n L D : Int) :
+    (n-2)^2*D^2 + (2*L*D + n*L*(D-L) - 2*D^2)*(n-1)^2 =
+    ((n-1)*L-D) * (n*(n-1)*(D-L) + (n-2)*D) := by
+  grind
+
+theorem crossover (m : Int) :
+    3*((m+12)-2)^3 - 2*(m+12)*((m+12)-1)^2 =
+      m^3 + 22*m^2 + 130*m + 96 := by
+  grind
+
+#print axioms unavoidableTie
+#print axioms incidentTie
+#print axioms classBound
+#print axioms count
+#print axioms comparison
+#print axioms crossover
+end LandmarkVariance
+</code></pre></details><details class="file" id="minimum-landmark-variance-README.md"><summary>README.md</summary><button type="button" data-name="README.md">Save file ↓</button><pre><code># When a cycle beats a path for variance
+
+[Geneson, Lu and Worley, Question 8.6](https://arxiv.org/pdf/2612.35538v1#page=30) asks for extremizers of the variance of the number of independent uniform vertex draws with replacement until all objects are distinguished by their distances. We determine the **minimum** and all minimizers for vertices and, separately, for edges. Edge distance is the smaller endpoint distance. The maxima and mixed problem remain open here.
+
+## Proposed classification
+
+For connected simple graphs of order $n\ge2$ the answer is the same in both models. Graphs are listed up to isomorphism.
+
+| Order | Minimizers | Minimum variance |
+|---|---|---|
+| 2 | Path | 0 |
+| 3 | Path and cycle | $3/4$ |
+| Odd, at least 5 | Cycle | $n/(n-1)^2$ |
+| 4, 6, 8, 10 | Path | $3(n-2)/(n-1)^2$ |
+| Even, at least 12 | Cycle | $2n/(n-2)^2$ |
+
+For example, at order 10 a path has variance $8/27$ and a cycle has $5/16$. At order 12 the order reverses, with $30/121$ for the path and $6/25$ for the cycle. The source proves that paths always minimize the mean in these two models.
+
+## First two discoveries
+
+Let $J$ be the number of **distinct** sampled vertices when the process stops. In the source&#x27;s [Section 3.4](https://arxiv.org/pdf/2612.35538v1#page=8), the waiting time $T_i$ after $i$ discoveries up to and including the next new one is geometric. Its mean and variance are
+
+$$\mu_i=\frac{n}{n-i},\qquad v_i=\frac{ni}{(n-i)^2}.$$
+
+The waits are mutually independent and independent of the discovery order, since conditional on a new draw its identity is uniform among unseen vertices regardless of the wait. Thus, writing $M$ for the total number of draws,
+
+$$\operatorname{Var} M =
+\mathbb E \sum_{i&lt;J} v_i + \operatorname{Var}\left(\sum_{i&lt;J}\mu_i\right).$$
+
+Consider a nonpath with $n\ge3$. No singleton resolves. For vertices a successful singleton would have at most one vertex at each distance, forcing a path. For edges a breadth-first tree would have at most one edge leaving each distance layer towards the next, again forcing one vertex per layer and a path.
+
+Let $p=\Pr(J&gt;2)$, the fraction of unordered vertex pairs failing to resolve in the chosen model. The first term above is at least $v_1+p v_2$. In the second, the inner sum equals $1+\mu_1$ on $J=2$ and is at least $1+\mu_1+\mu_2$ otherwise. Conditioning on these two groups gives
+
+$$\operatorname{Var} M\ \ge B(p)=
+\frac n{(n-1)^2}+\frac{2np+n^2p(1-p)}{(n-2)^2}.$$
+
+This also holds when one group is empty. Equality holds if $J\le3$ almost surely. A useful factorization is
+
+$$B(p)-\frac{2n}{(n-2)^2}=
+\frac{n((n-1)p-1)(n(n-1)(1-p)+n-2)}{(n-1)^2(n-2)^2}.$$
+
+Thus just $n/2$ failing pairs suffice to reach the even cycle&#x27;s variance. The bound is strict when there are more. This comparison avoids assuming that an ordering by mean gives an ordering by variance.
+
+## A branching vertex forces failures
+
+Every connected graph other than a path or a cycle has a vertex $v$ with three distinct neighbors $a,b,c$.
+
+**Edges.** From any landmark $x\ne v$, the distances to $va,vb,vc$ take at most two values, $d(x,v)-1$ and $d(x,v)$. From $v$ they all vanish. Thus every pair containing $v$ fails, giving at least $n-1$ pairs.
+
+**Vertices.** Assign each $x\ne v$ to one of the six pairs among $v,a,b,c$ that it fails to distinguish. This is possible since the four distances take only three possible values. If the assigned pair is among the neighbors, $\{x,v\}$ fails as $v$ also ties those neighbors. Let $d$ be the number of such assignments. Partition the remaining landmarks according to which of the three pairs involving $v$ they are assigned to, with class sizes $r,s,t$. Any two in the same class fail together. These failures are all distinct and exclude $v$. Hence the total is at least
+
+$$d+\binom r2+\binom s2+\binom t2
+\ \ge\ d+r+s+t-3=n-4.$$
+
+There is always at least one failure, even at order four. In the subgraph on $a,b,c$, some vertex has degree zero or two since three odd degrees are impossible. From that neighbor the other two are equally distant, and $v$ ties them as well.
+
+## Finishing the comparison
+
+The path and cycle profiles are given in [Sections 4.1–4.3](https://arxiv.org/pdf/2612.35538v1#page=9) and their variances in Corollary 3.6. For $n\ge3$ the path stops at the first discovery with probability $2/n$ and otherwise at the second. An odd cycle stops at the second, an even cycle at the second unless the pair is antipodal, in which case it stops at the third. These give the three formulas in the table. At order two the vertex process needs one draw and the single edge needs none.
+
+* On odd orders the odd cycle attains $v_1$. Any branching graph has $p&gt;0$ and strictly exceeds it. The path ties only at three.
+* On even orders $n\ge8$, branching graphs have at least $n-4\ge n/2$ failures, strictly more for $n&gt;8$. At eight, the path already beats the cycle.
+* At four and six, respectively, $p\ge1/6$ and $p\ge2/15$. The concave quadratic $B$ takes its minimum on either interval up to 1 at an endpoint. The two lower-end values are $4/3$ and $3/5$, and $B(1)$ is larger in each case. Both bounds strictly exceed the corresponding path variance.
+
+Finally comparing the path to the even cycle reduces to the sign of $3(n-2)^3-2n(n-1)^2$. This is negative at $4,6,8,10$. Writing $n=12+m$ gives $m^3+22m^2+130m+96$, positive for $m\ge0$. This proves all equality claims.
+
+## Independent checks
+
+[verify.py](verify.py) enumerates connected graphs through order six, allowing repeated isomorphism types. Every connected graph has an ordering in which each vertex after the first has a neighbor earlier in the order. There are 9,765 such labeled encodings at order six. The code builds distances by shortest-path relaxation. At each unresolved set $S$ with $k$ marks it computes remaining first and second raw moments $A,B$ by conditioning on **one more draw**, including the chance $k/n$ of staying put.
+
+$$(n-k) A(S)=n+\sum_{x\notin S}A(S\cup\{x\}),$$
+$$(n-k) B(S)=n(2A(S)-1)+\sum_{x\notin S}B(S\cup\{x\}).$$
+
+Both moments vanish on success. These recursions give exact variances without using the discovery decomposition. They also check paths and cycles through order 80. [Bounds.lean](Bounds.lean) checks the local distance pigeonhole steps, the class-size inequality, the cleared polynomial identity with $p=L/D$ and the crossover expansion. The graph and probability arguments are written proofs.
+
+```sh
+python3 -I -B verify.py
+lean -DwarningAsError=true Bounds.lean
+```
+</code></pre></details><details class="file" id="minimum-landmark-variance-verify.py"><summary>verify.py</summary><button type="button" data-name="verify.py">Save file ↓</button><pre><code>&quot;&quot;&quot;Exact first-step equations with repeated draws. Python standard library only.&quot;&quot;&quot;
+from collections import Counter
+from fractions import Fraction
+from functools import cache
+from itertools import combinations, product
+from math import factorial
+
+
+def tables(n, edges):
+    mat = [[0 if x == y else n for y in range(n)] for x in range(n)]
+    for x, y in edges:
+        mat[x][y] = mat[y][x] = 1
+    for j, row in enumerate(mat):
+        for i in range(n):
+            if mat[i] is not row:
+                d = mat[i][j]
+                mat[i] = [min(z, d+x) for z, x in zip(mat[i], row)]
+    assert max(map(max, mat)) &lt; n
+    return mat, [[min(x, y) for x, y in zip(mat[i], mat[j])] for i, j in edges]
+
+
+def variance(objects, n):
+    # Every subset of an equalizer is an unfinished state.
+    maximal = {sum(1 &lt;&lt; i for i in range(n) if a[i] == b[i])
+               for a, b in combinations(objects, 2)}
+    unfinished = set()
+    for m in maximal:
+        s = m
+        while True:
+            unfinished.add(s)
+            if not s:
+                break
+            s = (s-1) &amp; m
+    # Scale the first two raw moments by n! and (n!)^2 respectively.
+    scale = factorial(n)
+
+    @cache
+    def moments(s):
+        if s not in unfinished:
+            return 0, 0
+        k = s.bit_count()
+        successors = [moments(s | (1 &lt;&lt; i)) for i in range(n) if not (s &gt;&gt; i) &amp; 1]
+        mean, remainder = divmod(n*scale+sum(x for x, _ in successors), n-k)
+        assert not remainder
+        raw, remainder = divmod(n*scale*(2*mean-scale)+sum(y for _, y in successors), n-k)
+        assert not remainder
+        return mean, raw
+
+    mean, raw = moments(0)
+    return Fraction(raw-mean**2, scale**2)
+
+
+def family(deg):
+    if max(deg) &lt;= 2:
+        return &#x27;cycle&#x27; if min(deg) == 2 else &#x27;path&#x27;
+    return &#x27;branch&#x27;
+
+
+def prediction(n):
+    if n &lt;= 2:
+        return Fraction(0), {&#x27;path&#x27;}
+    path = Fraction(3*(n-2), (n-1)**2)
+    cycle = Fraction(n, (n-1)**2) if n % 2 else Fraction(2*n, (n-2)**2)
+    return min(path, cycle), {k for v, k in [(path, &#x27;path&#x27;), (cycle, &#x27;cycle&#x27;)]
+                             if v == min(path, cycle)}
+
+
+def connected(n):
+    # Order the vertices starting at a root, with every later vertex having
+    # a neighbor earlier in the order. This covers every connected graph.
+    for choices in product(*(range(1, 1 &lt;&lt; j) for j in range(1, n))):
+        yield [(i, j) for j, m in enumerate(choices, 1)
+               for i in range(j) if (m &gt;&gt; i) &amp; 1]
+
+
+def exhaustive(n):
+    best, expected = prediction(n)
+    found = [Counter(), Counter()]
+    total = 0
+    for edges in connected(n):
+        total += 1
+        degree = [0]*n
+        for a, b in edges:
+            degree[a] += 1
+            degree[b] += 1
+        kind = family(degree)
+        for t, objects in enumerate(tables(n, edges)):
+            v = variance(objects, n)
+            assert v &gt;= best and (v == best) == (kind in expected), (edges, t, v)
+            if v == best:
+                found[t][kind] += 1
+    assert all(set(x) == expected for x in found)
+    print(n, total, &#x27;ordered encodings, minimum&#x27;, best, *sorted(expected))
+
+
+if __name__ == &#x27;__main__&#x27;:
+    for n in range(2, 7):
+        exhaustive(n)
+    for n in range(3, 81):
+        for cycle in (False, True):
+            edges = [(i, i+1) for i in range(n-1)] + ([(n-1, 0)] if cycle else [])
+            target = (Fraction(3*(n-2), (n-1)**2) if not cycle else
+                      Fraction(n, (n-1)**2) if n % 2 else Fraction(2*n, (n-2)**2))
+            for objects in tables(n, edges):
+                assert variance(objects, n) == target
+            winner = (n == 3 or (cycle == (n % 2 == 1 or n &gt;= 12)))
+            assert (target == prediction(n)[0]) == winner
+    print(&#x27;Path and cycle formulas agree with both first-step recursions up to order 80.&#x27;)
+</code></pre></details>
+<p><a href="#index">← Back to the index</a></p></article>
 <article id="class-ten-deficit" hidden>
 <a class="back" href="#index">← Question index</a>
 <div class="label">2612.19116v2 · §11, enumeration and fluctuations <a href="#q198">Q198</a> <a href="#q199">Q199</a></div>
@@ -11604,7 +12673,7 @@ if __name__ == &quot;__main__&quot;:
 <div class="label">2612.33204v1 · Problem 8.1, 0.31:0.17 <a href="#q159">Q159</a> <a href="#q160">Q160</a> <a href="#q161">Q161</a> <a href="#q162">Q162</a> <a href="#q163">Q163</a> <a href="#q164">Q164</a> <a href="#q165">Q165</a> <a href="#q166">Q166</a> <a href="#q167">Q167</a> <a href="#q171">Q171</a></div>
 <h1>Thirteen nonregular octal outcome languages and seven classifications</h1>
 <aside><b>Verification scope</b><br>Lean checks the lemmas identified in the note. The remaining argument is written out, with a separate Python check. <a href="#octal-growth-files">Source files ↓</a></aside>
-<aside>Updated classifications · <a href="#octal-7631-score">A signed counter decides 0.76:0.31</a> · <a href="#octal-four-step">Four more tokens settle two octal classifications</a></aside><p>Kai Liang, <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.33204v1#page=19">Problem 8.1, pp.19–20</a>, asks which of three alternatives holds for each listed pair. The following <strong>thirteen pairs have no outcome DFA</strong>. For seven we also exclude mixed budgets, proving alternative (iii). For the last six alternative (i) versus (iii) remains open here.</p>
+<aside>Follow-up · <a href="#octal-7631-score">A signed counter decides 0.76:0.31</a> · <a href="#octal-four-step">Four more tokens settle two octal classifications</a></aside><p>Kai Liang, <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.33204v1#page=19">Problem 8.1, pp.19–20</a>, asks which of three alternatives holds for each listed pair. The following <strong>thirteen pairs have no outcome DFA</strong>. For seven we also exclude mixed budgets, proving alternative (iii). For the last six alternative (i) versus (iii) remains open here.</p>
 <p>In normal play, a digit in place <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> gives permission to remove <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> tokens, leaving zero, one or two positive heaps according to bits 1, 2 and 4. Codes on opposite sides of the colon specify Left and Right, respectively. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">G(h)</annotation></semantics></math> be the short-game value of a size-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> heap and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mo>↑</mo><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>∣</mo><mi>*</mi><mo stretchy="false" form="postfix">}</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">U=\uparrow=\{0\mid *\}&gt;0</annotation></semantics></math>.</p>
 <h2 id="octal-growth-finite-certificates-imply-an-infinite-state-requirement">Finite certificates imply an infinite state requirement</h2>
 <p>In each row the blocks list heap sizes. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> be the sum of the positive block and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>Y</mi></mrow><annotation encoding="application/x-tex">-Y</annotation></semantics></math> that of the negative block. Exact finite comparisons give</p>
@@ -19914,10 +20983,10 @@ if __name__ == &quot;__main__&quot;:
 <p><a href="#index">← Back to the index</a></p></article>
 <article id="mixed-grid-landmarks" hidden>
 <a class="back" href="#index">← Question index</a>
-<div class="label">2612.35538v1 · Question 8.3 <a href="#q73">Q073</a></div>
+<div class="label">2612.35538v1 · Question 8.3 </div>
 <h1>A closed count for mixed landmarks on rectangular grids</h1>
 <aside><b>Verification scope</b><br>Lean checks the steps identified in the note. The note identifies the written steps and describes the separate Python checks. <a href="#mixed-grid-landmarks-files">Source files ↓</a></aside>
-<p><a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.35538v1#page=30">Question 8.3 of arXiv:2612.35538v1, p. 30</a> asks about probabilistic dimensions of grids. This formula solves the <strong>mixed</strong> version for all rectangular grids. The vertex-only and edge-only counts are outside its scope.</p>
+<aside>Follow-up · <a href="#grid-landmark-profiles">Three stopping rules for rectangular grids</a></aside><p><a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.35538v1#page=30">Question 8.3 of arXiv:2612.35538v1, p. 30</a> asks about probabilistic dimensions of grids. This formula solves the <strong>mixed</strong> version for all rectangular grids. The vertex-only and edge-only counts are outside its scope.</p>
 <p>Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><msub><mi>P</mi><mi>a</mi></msub><mi>▫</mi><msub><mi>P</mi><mi>b</mi></msub></mrow><annotation encoding="application/x-tex">G=P_a\square P_b</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">a,b\ge2</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mi>a</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">n=ab</annotation></semantics></math>. Landmarks are drawn uniformly and independently with replacement. Each gives distances to all vertices and edges, an edge having the smaller of its endpoint distances. Stop when all these objects have distinct vectors.</p>
 <h2 id="mixed-grid-landmarks-geometric-test">Geometric test</h2>
 <p>Put ones at the landmark positions in the rectangular array and zeros elsewhere. The set resolves precisely when it satisfies both conditions.</p>
@@ -20176,10 +21245,10 @@ if __name__ == &#x27;__main__&#x27;:
 <p><a href="#index">← Back to the index</a></p></article>
 <article id="pendant-landmark-update" hidden>
 <a class="back" href="#index">← Question index</a>
-<div class="label">2612.35538v1 · Question 8.4 <a href="#q74">Q074</a></div>
+<div class="label">2612.35538v1 · Question 8.4 </div>
 <h1>What a new leaf costs in random landmarks</h1>
 <aside><b>Verification scope</b><br>Lean checks the identities stated in the verification section. The note identifies the written steps and describes the separate Python checks. <a href="#pendant-landmark-update-files">Source files ↓</a></aside>
-<p><a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.35538v1#page=30">Question 8.4 of arXiv:2612.35538v1, p. 30</a> asks for changes under local graph operations. This answer treats <strong>adding one pendant vertex</strong> in the vertex, edge and mixed models. It does not treat arbitrary new edges or bridge deletions.</p>
+<aside>Follow-up · <a href="#landmark-edits">Updating the landmark process after a graph edit</a></aside><p><a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.35538v1#page=30">Question 8.4 of arXiv:2612.35538v1, p. 30</a> asks for changes under local graph operations. This answer treats <strong>adding one pendant vertex</strong> in the vertex, edge and mixed models. It does not treat arbitrary new edges or bridge deletions.</p>
 <p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math> be connected of order <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n\ge2</annotation></semantics></math>, and attach a new leaf <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math> to form <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>. Draw landmarks independently and uniformly with replacement. For each object, a landmark records its distance to the vertex or the smaller distance to the two endpoints of an edge. Stop when all objects in the chosen model have distinct distance vectors.</p>
 <h2 id="pendant-landmark-update-the-mixed-model-has-a-simple-update">The mixed model has a simple update</h2>
 <p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> be the mixed stopping time in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>u</mi></msub><annotation encoding="application/x-tex">p_u</annotation></semantics></math> the probability that <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math> has <strong>not</strong> been drawn by time <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>. Then</p>
@@ -44334,6 +45403,87 @@ if(deficitNote){
    $('deficitStats').textContent=summary;
  }
  $('sizeClass').onchange=distribution;distribution();
+}
+const gridNote=$('grid-landmark-profiles');
+if(gridNote){
+ const demo=document.createElement('figure');
+ demo.id='gridDemo';
+ demo.innerHTML='<h3>Which objects look identical?</h3><p>Toggle any landmark. The reports below come directly from distances to the selected cells. A dashed cross marks a diagonal separation.</p><div class="actions"><label for="gridPreset">Start with</label><select id="gridPreset"><option>Opposite corners</option><option>Top corners</option><option>Interior row</option><option>Three corners</option><option>Empty grid</option><option disabled>Custom</option></select></div><div id="gridCells" role="group" aria-label="Four rows of five possible landmarks"></div><output id="gridResult" aria-live="polite"></output>';
+ gridNote.querySelector('aside').after(demo);
+ const cells=Array.from({length:20},(_,i)=>i), edges=[], selected=new Set();
+ const x=i=>Math.floor(i/5),y=i=>i%5;
+ const dist=(i,j)=>Math.abs(x(i)-x(j))+Math.abs(y(i)-y(j));
+ const coord=i=>'('+(x(i)+1)+', '+(y(i)+1)+')';
+ const label=o=>o.map(coord).join('–');
+ const points=cells.map(i=>[i]);
+ for(const i of cells){
+   for(const j of cells)if(i<j && dist(i,j)===1)edges.push([i,j]);
+   const button=document.createElement('button');
+   button.type='button';
+   button.setAttribute('aria-label','Landmark '+coord(i));
+   button.onclick=()=>{
+     if(selected.has(i))selected.delete(i);else selected.add(i);
+     $('gridPreset').selectedIndex=5;
+     draw();
+   };
+   $('gridCells').append(button);
+ }
+ function draw(){
+   const marks=Array.from(selected).sort((a,b)=>a-b);
+   const code=obj=>marks.map(i=>Math.min(...obj.map(j=>dist(i,j)))).join(', ');
+   const vs=points.map(code),es=edges.map(code);
+   const v=new Set(vs).size,e=new Set(es).size,m=new Set(vs.concat(es)).size;
+   let explanation='',row=-1,col=-1;
+   if(marks.length){
+     outer:for(let r=0;r<3;r++)for(let c=0;c<4;c++){
+       if(new Set(marks.map(i=>(x(i)<=r)===(y(i)<=c))).size===1){
+         row=r;col=c;break outer;
+       }
+     }
+   }
+   const objects=points.concat(edges),codes=vs.concat(es);
+   if(!marks.length)explanation='Select a landmark to begin.';
+   else if(row>=0)explanation='A diagonal cut works after row '+(row+1)+' and column '+(col+1)+'.';
+   else if(v!==20)explanation='All marks lie on one interior line.';
+   else if(m!==51)explanation='Both single types are resolved. A boundary side is still empty.';
+   else explanation='All four sides are represented and there is no diagonal cut. Every report is unique.';
+   if(marks.length && m<51){
+     const j=codes.findIndex((s,i)=>codes.indexOf(s)<i),i=codes.indexOf(codes[j]);
+     explanation+=' '+label(objects[i])+' and '+label(objects[j])+' both report ['+codes[j]+'].';
+   }
+   Array.from($('gridCells').children).forEach((b,i)=>{
+     b.setAttribute('aria-pressed',String(selected.has(i)));
+     b.classList.toggle('cutRow',x(i)===row);
+     b.classList.toggle('cutCol',y(i)===col);
+     b.textContent=selected.has(i)?'●':'·';
+   });
+   const out=$('gridResult');
+   const title=document.createElement('strong');
+   title.textContent='Distinct reports · vertices '+v+'/20 · edges '+e+'/31 · mixed '+m+'/51';
+   out.replaceChildren(title,document.createElement('br'),explanation);
+ }
+ $('gridPreset').onchange=()=>{
+   selected.clear();
+   for(const i of [[0,19],[0,4],[5,9],[0,4,19],[]][$('gridPreset').selectedIndex])selected.add(i);
+   draw();
+ };
+ $('gridPreset').onchange();
+}
+const varianceNote=$('minimum-landmark-variance');
+if(varianceNote){
+ const demo=document.createElement('figure');
+ demo.id='varianceDemo';
+ demo.innerHTML='<h3>Where the minimum changes</h3><label for="varianceN">Number of vertices · <output id="varianceOrder"></output></label><input type="range" min="3" max="50" value="12" id="varianceN"><div class="legend">Path <b id="pathValue"></b></div><div class="bar old"><span></span></div><div class="legend">Cycle <b id="cycleValue"></b></div><div class="bar"><span></span></div><output id="varianceWinner" aria-live="polite"></output>';
+ varianceNote.querySelector('aside').after(demo);
+ function compare(){
+   const n=Number($('varianceN').value),p=3*(n-2)/(n-1)**2,c=n%2?n/(n-1)**2:2*n/(n-2)**2;
+   $('varianceOrder').textContent=String(n);
+   $('pathValue').textContent=p.toFixed(5);
+   $('cycleValue').textContent=c.toFixed(5);
+   demo.querySelectorAll('.bar span').forEach((b,i)=>b.style.width=100*[p,c][i]/Math.max(p,c)+'%');
+   $('varianceWinner').textContent=(n===3?'Both tie.':(p<c?'The path':'The cycle')+' has the smaller variance.')+' Bars are relative to the larger value at this order.';
+ }
+ $('varianceN').oninput=compare;compare();
 }
 function route(){
  const target=$(location.hash.slice(1));

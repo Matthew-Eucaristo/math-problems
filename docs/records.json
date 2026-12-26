@@ -1,5 +1,93 @@
 [
   {
+    "id": "2612.35538",
+    "title": "Probabilistic metric dimension of graphs",
+    "authors": [
+      "Jesse Geneson",
+      "Haojun Lu",
+      "Kyle Worley"
+    ],
+    "date": "2026-12-20",
+    "paperVersion": 1,
+    "slug": "grid-landmark-profiles",
+    "name": "Three stopping rules for rectangular grids",
+    "revision": "2de31d3aeca4c7ee411ae1c99a12d09b57bfc895",
+    "files": [
+      "README.md",
+      "Separation.lean",
+      "verify.py"
+    ],
+    "version": "4.37.1",
+    "question": "On the rectangular grid P_a □ P_b, find closed forms for the expected number of independent uniform vertex draws with replacement until the distance vectors distinguish all vertices, all edges, or all vertices and edges together. Edge distance is minimum endpoint distance.",
+    "section": "Question 8.3, all three grid profiles",
+    "answer": "Finite coefficient formulas give all three means. On a genuine rectangle the vertex and edge processes agree draw for draw. On an N × N square the means divided by N tend to 11/12 for either single type and 25/12 for mixed resolution.",
+    "kind": "Proof",
+    "check": "Lean checks seven local arithmetic lemmas. Python compares minimal distinguishing sets on 36 rectangles and subset counts on eight rectangles and six paths. The global characterization, count and limits are written proofs.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.35538"
+    ]
+  },
+  {
+    "id": "2612.35538",
+    "title": "Probabilistic metric dimension of graphs",
+    "authors": [
+      "Jesse Geneson",
+      "Haojun Lu",
+      "Kyle Worley"
+    ],
+    "date": "2026-12-20",
+    "paperVersion": 1,
+    "slug": "landmark-edits",
+    "name": "Updating the landmark process after a graph edit",
+    "revision": "2de31d3aeca4c7ee411ae1c99a12d09b57bfc895",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "How does adding one vertex, adding one edge or deleting a bridge change the expected number of uniform independent draws with replacement to distinguish vertices, edges or both? Edge distance is the nearer endpoint distance.",
+    "section": "Question 8.4, graph edits and cones",
+    "answer": "An exact, potentially exponential update covers all three edits. Two different restorations of a six-vertex graph lower all three means. Adding a universal vertex to a path or cycle raises each by order n log n.",
+    "kind": "Proof",
+    "check": "Written proofs with Python checks. All 755 edits from connected labeled graphs of orders two through four are checked in each model. The limiting distribution for fans and wheels is a mathematical argument.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.35538"
+    ]
+  },
+  {
+    "id": "2612.35538",
+    "title": "Probabilistic metric dimension of graphs",
+    "authors": [
+      "Jesse Geneson",
+      "Haojun Lu",
+      "Kyle Worley"
+    ],
+    "date": "2026-12-20",
+    "paperVersion": 1,
+    "slug": "minimum-landmark-variance",
+    "name": "When a cycle beats a path for variance",
+    "revision": "2671d65100b83678d0bdee74a4f88c4b8e469f16",
+    "files": [
+      "Bounds.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "version": "4.37.1",
+    "question": "For connected graphs of order n, which graphs minimize or maximize the variance of the number of independent uniform vertex draws with replacement until landmarks distinguish vertices, edges, or both by distances? Edge distance is minimum endpoint distance.",
+    "section": "Question 8.6, minima for vertices and edges",
+    "answer": "For both single types the path minimizes at orders 2, 4, 6, 8 and 10. At order 3 the path and cycle tie. The cycle wins at every other order. Maxima and the mixed case remain open here.",
+    "kind": "Partial",
+    "check": "Written classification for two minima. Lean checks local distance ties, a counting bound and polynomial identities. Independent first-step recursions check connected graphs through order six and paths and cycles through 80.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.35538"
+    ]
+  },
+  {
     "id": "2612.19116",
     "title": "Asymptotic popularities of consecutive patterns in permutations",
     "authors": [
@@ -1256,7 +1344,7 @@
     "name": "A closed count for mixed landmarks on rectangular grids",
     "question": "On the rectangular grid P_a □ P_b, find closed forms for the expected number of independent uniform vertex draws with replacement until the distance vectors distinguish all vertices, all edges, or all vertices and edges together. Edge distance is minimum endpoint distance.",
     "section": "Question 8.3",
-    "answer": "A compressed landmark matrix and boundary tests give an exact mixed resolving-time calculation for rectangular grids.",
+    "answer": "A compressed landmark matrix and boundary tests give an exact mixed resolving-time calculation for rectangular grids. See the follow-up for the general formula.",
     "kind": "Partial",
     "check": "Lean checks the steps identified in the note. The note identifies the written steps and describes the separate Python checks.",
     "version": "4.37.1",
@@ -1267,7 +1355,10 @@
       "verify.py"
     ],
     "edition": "December 2026",
-    "collection": "round2"
+    "collection": "round2",
+    "followup": [
+      "grid-landmark-profiles"
+    ]
   },
   {
     "id": "2612.35538",
@@ -1284,7 +1375,7 @@
     "name": "What a new leaf costs in random landmarks",
     "question": "How does adding one vertex or one edge change the expected number of uniform independent landmark draws with replacement needed to distinguish vertices, edges, or both by distance vectors? Edge distance is the nearer endpoint distance.",
     "section": "Question 8.4",
-    "answer": "The one-leaf update handles vertex, edge and mixed resolving times separately. Arbitrary edge changes remain open.",
+    "answer": "The one-leaf update handles vertex, edge and mixed resolving times separately. See the follow-up for the general formula.",
     "kind": "Partial",
     "check": "Lean checks the identities stated in the verification section. The note identifies the written steps and describes the separate Python checks.",
     "version": "4.37.1",
@@ -1295,7 +1386,10 @@
       "verify.py"
     ],
     "edition": "December 2026",
-    "collection": "round2"
+    "collection": "round2",
+    "followup": [
+      "landmark-edits"
+    ]
   },
   {
     "id": "2612.35538",
