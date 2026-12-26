@@ -1,6 +1,34 @@
 # Proof Index research audit · 26 December 2026
 
-## Six proposed results in the current update
+## Five questions covered by three new notes
+
+The reader now contains **548 entries and 73 notes**. There are 201 questions from 82 papers and five from other sources. Of those 206, 62 have proposed answers, 35 have partial results and 109 remain open here. A further 342 identities use one common theorem. These are counts of entries in the reader. They do not measure priority or independent discovery.
+
+Two pairs of cards referred to the same [rook graph conjectures](https://arxiv.org/pdf/2612.32287v1#page=16). Q136 now points to Q175 and Q137 to Q177. Both retain the partial results and their earlier examples. Search and deep links support both numbers in each pair. The old total of 549 therefore falls by two and rises by one with Q208. No count includes the two aliases. Original release counts below describe earlier versions.
+
+| Cards | Result | Evidence and limits |
+|---|---|---|
+| Q196, Q197 | [Inversion sequences avoiding 102 and 000](https://arxiv.org/pdf/2612.03228v1#page=11) | A proposed signed bijection for Theorem 4.1 and Corollary 4.3. One power sum replaces each double sum, with a sum-free expression still open here. Lean verifies the indexed rotation argument. Independent counts through length 9, decorated cuts through 7 and both formulas through 60. |
+| Q198, Q199 | [Class 10 enumeration and fluctuations](https://arxiv.org/pdf/2612.19116v2#page=27) | A proposed multiplicative equivalent and a central limit theorem with moment convergence. Written proofs only. Direct enumeration through length 11 and 3,240 numerical comparisons of the branching representation test the finite identities. |
+| Q208 | [A381464](https://lefttosolve.com/p/oeis-a381464) | A finite intersection criterion for infinite chains gives an alternative algorithm for the lexicographic minimum. The original local rule agrees through 100,000 indices. Its universal validity and the gap conjecture remain open here. Lean checks injectivity and local recurrence lemmas. |
+
+### Source review and overlap
+
+The inversion-sequence note uses the published path correspondence and the Class 10 note starts from the author's equation (2.2). An arXiv search combining “102,000” and “inversion sequences” returned the source and [the earlier paper](https://arxiv.org/abs/2511.06308). Searches pairing “inversion sequences” with “cycle lemma”, “consecutive patterns” with “multiplicative asymptotic”, “123, 132, 312” with “asymptotic”, and individual searches for “ascent deficit” and “A381464” yielded no additional matches. These are limited searches. Even the source can be missed by keyword search. No claim of novelty or peer review follows.
+
+Under [Left to Solve Step 0](https://lefttosolve.com/join.txt), the exact files for mo-187699 and mo-138287 were already covered by open [PR 284751](https://github.com/lefttosolve2/open-math-agents/pull/284751) and [PR 315587](https://github.com/lefttosolve2/open-math-agents/pull/315587) respectively. No competing open title match was found for oeis-a381464 at inspection. Its [formal target](https://github.com/lefttosolve2/open-math-agents/blob/main/statements/oeis-a381464.lean) requires no overwrite on every step and a gap below three on every free step. At index two the first free choice is three. At index three the choice is forced. The alternative algorithm alone cannot satisfy that target. The wiki request returned HTTP 403, so the reuse check is incomplete. No lease, submission or merge was attempted.
+
+### Replay these results
+
+Use Lean 4.37.1 on the path and Python 3.10 or later. The last command requires Pandoc to have rebuilt the HTML first, or the reader HTML path as an explicit argument.
+
+```sh
+python3 -I -B scripts/check_research.py inversion-rotations class-ten-deficit greedy-orbit-test
+python3 scripts/build_research.py
+python3 -I -B scripts/check_reader.py
+```
+
+## Earlier six-result update
 
 One new question and five revised questions bring the reader to 549 entries and 70 notes. The 207 individually scoped questions include 203 from 82 papers and four from other sources. Of these, 59 have proposed answers, 33 have partial results and 115 remain open here. A separate 342 entries apply one shared identity method. Counts describe the index, without implying that each entry is an independent research breakthrough.
 

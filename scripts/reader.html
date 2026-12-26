@@ -38,13 +38,20 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 #scoreDemo{margin:18px 0;padding:20px;background:#e8efec;border-radius:12px;font:16px/1.55 system-ui}
 #scoreDemo input{width:100%;margin:.6rem 0;cursor:text}#scoreDemo output{display:block;font-weight:650;margin:8px 0}
 #heaps{display:flex;gap:6px;flex-wrap:wrap}#heaps span{background:white;border-radius:6px;padding:4px 9px;font:15px/1.5 var(--mono)}
+#rotationDemo{margin:20px 0;font:16px/1.5 system-ui}
+#rotationDemo svg{display:block;max-width:460px;width:100%;margin:auto;font:14px var(--mono)}
+#rotationDemo button[aria-pressed=true]{background:#14634e;color:white}
+#rotationDemo output{display:block;font-weight:600}
+#deficitDemo{margin:20px 0;font:16px/1.5 system-ui}
+#deficitPlot{display:block;width:100%;font:14px var(--mono);margin:8px 0}
+#deficitStats{font-weight:600}
 </style>
 <nav><a href="#index">● &nbsp;Proof Index</a><span>Matthew Eucaristo &nbsp;/&nbsp; 26 Dec 2026</span><a href="#archive">Earlier notes ↓</a></nav>
 <main><div id="index">
 <header><div><div class="label">RESEARCH NOTES &nbsp; / &nbsp; DECEMBER 2026</div>
 <h1>@@N@@ entries<span style="color:var(--orange)">.</span></h1>
 <p>@@Q@@ questions from @@P@@ recent papers, @@EXT@@ more from OEIS and Left to Solve, and @@I@@ empirical series identities evaluated with one shared proof. Browse @@M@@ notes, including earlier work.</p>
-<p>Read every note and save its code offline. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
+<p>Read every note and save its code offline. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
 <figure><div class="label">FIG. 01 &nbsp; / &nbsp; GEOMETRY</div><h3>How many points keep six parts frozen?</h3>
 <p>Each part is a group of points. In a frozen partition every transfer would make two convex hulls intersect. Compare the sizes of two constructions.</p>
 <label for="dimension">Dimension <output id="dim">5</output></label>
@@ -158,8 +165,88 @@ if(scoreNote){
  }
  input.oninput=score;$('sample').onclick=()=>{input.value=examples[next++%examples.length];score()};score();
 }
+const rotationNote=$('inversion-rotations');
+if(rotationNote){
+ const demo=document.createElement('figure');
+ demo.id='rotationDemo';
+ demo.innerHTML='<h3>Four ways to cut one walk</h3><p>Choose where to start. A valid rotation must stay strictly above the baseline after each step.</p><div class="actions" id="cuts" role="group" aria-label="Starting cut"></div><svg viewBox="0 0 360 162" role="img" aria-label="Prefix heights" id="walk"></svg><output aria-live="polite" id="cutInfo"></output>';
+ rotationNote.querySelector('aside').after(demo);
+ const steps=[1,-1,1,1];
+ function rotate(i){
+   const word=steps.slice(i).concat(steps.slice(0,i));
+   const h=[0];
+   for(const dh of word)h.push(h[h.length-1]+dh);
+   const good=Math.min(...h.slice(1))>0;
+   const points=h.map((v,j)=>[30+75*j,112-30*v]);
+   let svg='<path d="M14 112H346" stroke="#627682" stroke-dasharray="4 3"/>';
+   svg+='<polyline fill="none" stroke="'+(good?'#14634e':'#ab3f25')+'" stroke-width="3" points="'+points.map(p=>p.join(',')).join(' ')+'"/>';
+   for(const [j,[x,y]] of points.entries()){
+     const bad=j>0 && h[j]<=0;
+     svg+='<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+(bad?'#ab3f25':'#13243a')+'"/><text x="'+x+'" y="'+(y-10)+'" text-anchor="middle">'+h[j]+'</text>';
+   }
+   $('walk').innerHTML=svg;
+   $('walk').setAttribute('aria-label','Heights '+h.join(', '));
+   $('cutInfo').textContent=good?'Positive. Cut '+i+' starts after the last visit to its level.':'Rejected. Prefix '+(1+h.slice(1).findIndex(v=>v<=0))+' reaches height zero or lower.';
+   all('#cuts button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
+ }
+ steps.forEach((_,i)=>{
+   const button=document.createElement('button');
+   button.textContent='Cut '+i;
+   button.onclick=()=>rotate(i);
+   $('cuts').append(button);
+ });
+ rotate(3);
+}
+const deficitNote=$('class-ten-deficit');
+if(deficitNote){
+ const demo=document.createElement('figure');
+ demo.id='deficitDemo';
+ demo.innerHTML='<h3>How close is the normal approximation?</h3><label for="sizeClass">Permutation length</label><select id="sizeClass"><option>60</option><option>120</option><option selected>240</option></select><svg viewBox="0 0 500 250" role="img" id="deficitPlot"></svg><p>Green bars give probabilities from the recurrence. The orange line gives the normal approximation on the same parity lattice. Only the central range is displayed.</p><output aria-live="polite" id="deficitStats"></output>';
+ deficitNote.querySelector('aside').after(demo);
+ function distribution(){
+   const n=Number($('sizeClass').value);
+   let row=Array(n/2+1).fill(1);
+   const weights=[1];
+   for(let d=1;d<=n;d++){
+     const out=Array(Math.floor((n-d)/2)+1).fill(0);
+     for(let j=0;j<out.length;j++){
+       let factor=1;
+       for(let h=j;h<out.length;h++){
+         out[h]+=row[j]*factor;
+         factor*=(h+j+d)/(h+1-j);
+       }
+     }
+     row=out;
+     if(d%2===0)weights.push(row[row.length-1]);
+   }
+   const count=weights.reduce((v,w)=>v+w,0);
+   let center=n/Math.log(n);
+   for(let i=0;i<12;i++)center-=(center*Math.log(2*center)-n)/(1+Math.log(2*center));
+   const scale=center*Math.sqrt(2/(n+center));
+   const mean=weights.reduce((s,w,i)=>s+2*i*w/count,0);
+   const sd=Math.sqrt(weights.reduce((s,w,i)=>s+(2*i-mean)**2*w/count,0));
+   const values=weights.map((w,i)=>[2*i,w/count,Math.sqrt(2/Math.PI)*Math.exp(-0.5*((2*i-center)/scale)**2)/scale]).filter(([d])=>Math.abs(d-center)<=4*scale);
+   const peak=Math.max(...values.map(([,p,q])=>Math.max(p,q)));
+   const dx=438/values.length;
+   let svg='<path d="M52 200H490" stroke="#627682"/>';
+   const points=[];
+   for(const [i,[d,p,q]] of values.entries()){
+     const x=52+(i+0.5)*dx, h=165*p/peak;
+     svg+='<rect x="'+(x-dx*.32)+'" y="'+(200-h)+'" width="'+(dx*.64)+'" height="'+h+'" fill="#14634e"><title>Deficit '+d+' · '+(p*100).toFixed(3)+'%</title></rect>';
+     if(i%2===0)svg+='<text x="'+x+'" y="221" text-anchor="middle">'+d+'</text>';
+     points.push(x+','+(200-165*q/peak));
+   }
+   svg+='<polyline points="'+points.join(' ')+'" fill="none" stroke="#db552a" stroke-width="3"/><text x="45" y="40" text-anchor="end">'+Math.round(100*peak)+'%</text><text x="45" y="203" text-anchor="end">0</text><text x="270" y="244" text-anchor="middle">Ascent deficit</text>';
+   $('deficitPlot').innerHTML=svg;
+   const summary='Mean '+mean.toFixed(4)+' and standard deviation '+sd.toFixed(4)+'. The predicted center is '+center.toFixed(4)+' and the scale is '+scale.toFixed(4)+'.';
+   $('deficitPlot').setAttribute('aria-label',summary);
+   $('deficitStats').textContent=summary;
+ }
+ $('sizeClass').onchange=distribution;distribution();
+}
 function route(){
- const dest=$(location.hash.slice(1)),article=dest?.closest('article');
+ const target=$(location.hash.slice(1));
+ const dest=target?.closest('.card') || target,article=dest?.closest('article');
  if(article && !$('index').hidden)scrollY0=window.scrollY;
  $('index').hidden=Boolean(article);
  articles.forEach(a=>a.hidden=a!==article);

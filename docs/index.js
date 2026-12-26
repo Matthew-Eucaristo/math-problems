@@ -686,7 +686,7 @@ function showRecord(article,r) {
     "No Lean verification is recorded for this note. See the full argument for assumptions, checks and remaining questions.")));
   if (r.revision) {
     const record=node("p",null,"number");
-    record.append("Lean "+r.version+" · ",embedded ? "Checked revision "+revision.slice(0,7) : link("Checked revision "+revision.slice(0,7)+" ↗",repo+"/commit/"+revision));
+    record.append(r.version ? "Lean "+r.version+" · " : "",embedded ? "Checked revision "+revision.slice(0,7) : link("Checked revision "+revision.slice(0,7)+" ↗",repo+"/commit/"+revision));
     article.append(record);
   }
   for (const file of lean(r).sort((a,b)=>Number(b===r.source)-Number(a===r.source))) {

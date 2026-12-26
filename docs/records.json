@@ -1,5 +1,62 @@
 [
   {
+    "id": "2612.19116",
+    "title": "Asymptotic popularities of consecutive patterns in permutations",
+    "authors": [
+      "Igor Kleiner"
+    ],
+    "date": "2026-12-02",
+    "paperVersion": 2,
+    "slug": "class-ten-deficit",
+    "name": "A multiplicative count and Gaussian fluctuations for Class 10",
+    "revision": "315c1dd26334308a9f8850ebad65d39b7bcaa5d4",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Can one obtain a multiplicative equivalent for Class 10 and the distribution of its centered ascent deficit?",
+    "section": "§11, enumeration and fluctuations",
+    "answer": "A proposed multiplicative equivalent uses a positive constant from the limiting population laws. Equivalently, multiply the central refined count by √(π/2) times the saddle scale. The factor reflects the parity constraint. Let x log(2x) = n and σ² = 2x²/(n+x). The proposed limit for (Dₙ−x)/σ is standard normal, with convergence of every fixed absolute moment. The same limit holds after subtracting the exact mean.",
+    "kind": "Proof",
+    "check": "Written proof. Python compares direct enumeration through length 11 and 3,240 coefficients with a separate branching calculation. The limit theorem has no Lean certification.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.19116"
+    ]
+  },
+  {
+    "id": "2612.03228",
+    "title": "(102,000)-avoiding inversion sequences: Bijections with 4-ary trees and refined enumeration",
+    "authors": [
+      "Soon-Yi Kang",
+      "Sangwook Kim",
+      "Seonkyung Kim",
+      "Seunghyun Seo"
+    ],
+    "date": "2026-12-02",
+    "paperVersion": 1,
+    "slug": "inversion-rotations",
+    "name": "Rotate the blocks, then remove the last two drops",
+    "revision": "3e8cc9f43cf69ef0691283e4d1f999931fb3c742",
+    "files": [
+      "README.md",
+      "Rotation.lean",
+      "verify.py"
+    ],
+    "version": "4.37.1",
+    "question": "Are there bijective proofs of Theorem 4.1 and Corollary 4.3 for inversion sequences refined by length and number of distinct entries?",
+    "section": "Remark 4.4, bijective proof and power sums",
+    "answer": "A rotation bijection and two reversible cancellations give both formulas. The independent enumeration checks every inversion sequence through length nine. Each double sum reduces to a single power sum with 2n + 4 terms for n ≥ 3, evaluated exactly through n = 60. A sum-free simplification remains open here.",
+    "kind": "Proof",
+    "check": "Lean checks the bijection between levels and indexed cuts. The H-path mapping is cited, and the signed cancellations and power sums are written arguments. Python checks direct enumeration, rotations and both formulas.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.03228"
+    ]
+  },
+  {
     "id": "2612.41305",
     "title": "A quadratic bound for Stanley--Wilf limits and weighted enumeration of pattern-avoiding matrices",
     "authors": [

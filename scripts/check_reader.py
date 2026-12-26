@@ -15,6 +15,7 @@ class Index(HTMLParser):
         self.links = set()
         self.files = {}
         self.cards = {}
+        self.aliases = {}
         self.card_links = {}
         self.card = None
         self.file = None
@@ -29,6 +30,8 @@ class Index(HTMLParser):
             self.card = a['id']
             self.cards[self.card] = a['data-status']
             self.card_links[self.card] = set()
+        if tag == 'span' and a.get('class') == 'alias':
+            self.aliases[a['id']] = self.card
         if tag == 'a':
             url = a['href']
             self.links.add(url)
@@ -85,8 +88,10 @@ def main():
         assert path.read_text(encoding='utf-8') == reader.files[key], path
 
     cards = {}
-    for i, q in enumerate(items['questions'], 1):
-        key = f'q{i}'
+    aliases = {}
+    for q in items['questions']:
+        key = f"q{q['number']}"
+        aliases.update({f'q{i}': key for i in q.get('aliases', [])})
         cards[key] = q['status']
         url = q.get('url') or f"https://arxiv.org/pdf/{q['id']}v{q['version']}#page={q['page']}"
         assert url in reader.card_links[key], key
@@ -96,6 +101,7 @@ def main():
         key = r['id']
         cards[key] = 'Identity'
         assert {'https://oeis.org/'+key, '#empirical-series'} <= reader.card_links[key], key
+    assert aliases == reader.aliases, 'An old question link has changed destination'
     assert cards == reader.cards, 'Question, status or identity mismatch'
     print(f'{len(cards)} cards, {len(fragments)} internal targets, '
           f'{len(sources)} embedded files verified against local sources.')

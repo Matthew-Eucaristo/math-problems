@@ -18,7 +18,10 @@ counts = Counter(x['status'] for x in questions)
 assert set(counts) <= {'Answer','Partial','Open'}
 assert {x['slug'] for x in questions if x['slug']} == {
     s for s,n in notes.items() if n['collection'] in ('round2','round3','round4','external')}
-assert len({(x['id'], x['section'], x['question']) for x in questions}) == len(questions)
+assert len({(x['id'], x['section']) for x in questions}) == len(questions), 'Duplicate source question'
+numbered = [(x['number'], x) for x in questions]
+numbers = [i for i, _ in numbered] + [n for x in questions for n in x.get('aliases', [])]
+assert len(numbers) == len(set(numbers)) and all(isinstance(i, int) and i > 0 for i in numbers)
 
 def link(url,text):
     return f'<a href="{e(url)}" target="_blank" rel="noopener noreferrer">{e(text)} ↗</a>'
@@ -43,8 +46,9 @@ def card(i,x):
     if slug:
         assert x['id'] in notes[slug].get('sources',[notes[slug]['id']])
         proof = f'<a class="cta" href="#{slug}">Read argument and code →</a>'
+    aliases = ''.join(f'<span id="q{n}" class="alias">also Q{n:03d}</span>' for n in x.get('aliases', []))
     return f"""<section class="card" id="q{i}" data-round="{x.get('round',2)}" data-recent="{int(bool(x.get('recent')))}" data-group="{e(x['group'])}" data-status="{status}">
-<div class="label"><a href="#q{i}">Q{i:03d}</a><b class="{status}">{status}</b>{e(x['group'])}</div>
+<div class="label"><a href="#q{i}">Q{i:03d}</a>{aliases}<b class="{status}">{status}</b>{e(x['group'])}</div>
 <h3>{e(x['question'])}</h3>
 <p>{e(x['test'])}</p>
 <details><summary>Approach and source</summary><p>{e(x['why'])}</p>
@@ -86,7 +90,7 @@ def render(slug,r):
         ref = slug + '-' + f
         body = body.replace(f'href="{f}"',f'href="#{ref}"')
         sources.append(f'<details class="file" id="{ref}"><summary>{e(f)}</summary><button type="button" data-name="{e(f)}">Save file ↓</button><pre><code>{e(src)}</code></pre></details>')
-    refs = ' '.join(f'<a href="#q{i}">Q{i:03d}</a>' for i,x in enumerate(questions,1) if x['slug']==slug)
+    refs = ' '.join(f'<a href="#q{i}">Q{i:03d}</a>' for i,x in numbered if x['slug']==slug)
     label=r['id']+('v'+str(r['paperVersion']) if 'paperVersion' in r else '')
     lean=f"Lean {r['version']} and " if r.get('version') else ''
     update = ''
@@ -113,7 +117,7 @@ def checks():
 
 parts = {
     'CHECKS':'\n'.join(checks()),
-    'CARDS':'\n'.join([card(i,x) for i,x in sorted(enumerate(questions,1),key=lambda pair:(not pair[1].get('recent',False),-pair[1].get('round',2)))]+[identity(r) for r in identities]),
+    'CARDS':'\n'.join([card(i,x) for i,x in sorted(numbered,key=lambda pair:(not pair[1].get('recent',False),-pair[1].get('round',2)))]+[identity(r) for r in identities]),
     'ARTICLES':'\n'.join(render(s,r) for s,r in notes.items()),
     'EARLIER':'\n'.join(earlier(r) for r in notes.values() if r['collection']=='26dec2026'),
     'GROUPS':''.join(f'<option>{e(name)}</option>' for name in sorted({x['group'] for x in questions+identities})),

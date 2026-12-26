@@ -831,7 +831,8 @@
       "test": "For affinely independent sets every partition is valid. For n=k+1 each partition has one pair and the graph is the line graph of the complete graph. This test alone cannot detect failure.",
       "slug": "",
       "group": "Geometry & numbers",
-      "status": "Open"
+      "status": "Open",
+      "number": 1
     },
     {
       "id": "2612.34065",
@@ -843,7 +844,8 @@
       "test": "The construction uses 2+⌊(d−3)/2⌋+(k−1)(2+⌈(d−3)/2⌉) points. Exact tests check every transfer at k=6 in dimensions 4–12.",
       "slug": "thin-lift",
       "group": "Geometry & numbers",
-      "status": "Answer"
+      "status": "Answer",
+      "number": 2
     },
     {
       "id": "2612.34065",
@@ -855,7 +857,8 @@
       "test": "The universal guarantee fails for k=6 in every d≥5. At d=5 our 18-point witness is below the strict cutoff 23. This leaves a classification open.",
       "slug": "thin-lift",
       "group": "Geometry & numbers",
-      "status": "Partial"
+      "status": "Partial",
+      "number": 3
     },
     {
       "id": "2612.34065",
@@ -867,7 +870,8 @@
       "test": "The source bounds the threshold between four and six. With n=d+1 points in general position all hulls of disjoint parts are disjoint, so n must be at least d+2 in general position.",
       "slug": "",
       "group": "Geometry & numbers",
-      "status": "Open"
+      "status": "Open",
+      "number": 4
     },
     {
       "id": "2612.34065",
@@ -879,7 +883,8 @@
       "test": "Yes. A clique of k ways of placing the apex is closed. When the apex is alone, an extreme point can join it. The six-pair example has 13 points in ambient dimension four.",
       "slug": "partition-apex",
       "group": "Geometry & numbers",
-      "status": "Answer"
+      "status": "Answer",
+      "number": 5
     },
     {
       "id": "2612.34065",
@@ -891,7 +896,8 @@
       "test": "Yes. A flat slice already works. The separate general-position lift in the linear-size note gives the stronger result for all ambient dimensions at least four.",
       "slug": "partition-apex",
       "group": "Geometry & numbers",
-      "status": "Answer"
+      "status": "Answer",
+      "number": 6
     },
     {
       "id": "2612.34065",
@@ -903,7 +909,8 @@
       "test": "The plane works by advancing cyclic cuts. Dimension three works by Theorem 5.10, while dimensions 4–14 already fail at k=6. In dimension one the graph is empty at k≥3, so the convention about empty graphs matters.",
       "slug": "planar-radial-cuts",
       "group": "Geometry & numbers",
-      "status": "Answer"
+      "status": "Answer",
+      "number": 7
     },
     {
       "id": "2612.34065",
@@ -915,7 +922,8 @@
       "test": "For d≥4 the guarantee fails throughout k≥6. The trivial k=1 graph has one vertex. For k=2 a single separating hyperplane supplies its own center.",
       "slug": "partition-apex",
       "group": "Geometry & numbers",
-      "status": "Partial"
+      "status": "Partial",
+      "number": 8
     },
     {
       "id": "2612.34065",
@@ -927,7 +935,8 @@
       "test": "Connectivity holds throughout k in dimensions two and three. For d≥4 it fails throughout k≥6. The remaining transition at four and five parts is unresolved.",
       "slug": "partition-apex",
       "group": "Geometry & numbers",
-      "status": "Partial"
+      "status": "Partial",
+      "number": 9
     },
     {
       "id": "2612.30858",
@@ -939,7 +948,8 @@
       "test": "The packet involution uses different flips depending on whether an inert exponent is odd. Factor pairs are checked through N=20,003, plus 136 comparisons of the original signed counts through N=131.",
       "slug": "missing-involution",
       "group": "Geometry & numbers",
-      "status": "Answer"
+      "status": "Answer",
+      "number": 10
     },
     {
       "id": "2612.30438",
@@ -951,7 +961,8 @@
       "test": "The argument gives no atoms for every m≥5. The largest relative error bound through m=1,000 is 32/45 at m=8.",
       "slug": "tiling-profile",
       "group": "Geometry & numbers",
-      "status": "Answer"
+      "status": "Answer",
+      "number": 11
     },
     {
       "id": "2612.30438",
@@ -963,7 +974,8 @@
       "test": "The constructive covers converge to the support. Its upper box dimension is at most the sum of 1/(m−m/q−2) over prime divisors q, hence it is null for m≥7. Exact dimension remains open.",
       "slug": "tiling-profile",
       "group": "Geometry & numbers",
-      "status": "Partial"
+      "status": "Partial",
+      "number": 12
     },
     {
       "id": "2612.39172",
@@ -975,7 +987,8 @@
       "test": "Every integer x works. Use the same infinite element of D with leading digit at least two on both sides of the difference, and set a₀=x−2.",
       "slug": "",
       "group": "Geometry & numbers",
-      "status": "Open"
+      "status": "Open",
+      "number": 13
     },
     {
       "id": "2612.30438",
@@ -987,7 +1000,8 @@
       "test": "If the one-gap contribution is L and we keep r layers, the residual beyond the first omitted layer is at most L/(r+2−L) times that layer. Exact support sums through three active gaps check the formula.",
       "slug": "tiling-gap-tail",
       "group": "Geometry & numbers",
-      "status": "Answer"
+      "status": "Answer",
+      "number": 14
     },
     {
       "id": "2612.40751",
@@ -999,7 +1013,8 @@
       "test": "Pick’s equality for pseudo-integral polygons forces area 5 or 11/2. The lattice triangle with legs 3 gives the sharp nine boundary points and unique interior point (1,1).",
       "slug": "",
       "group": "Geometry & numbers",
-      "status": "Open"
+      "status": "Open",
+      "number": 15
     },
     {
       "id": "2612.41061",
@@ -1011,7 +1026,8 @@
       "test": "Every monochromatic horizontal progression of step a and length 1+(a+b)/a, with b a positive multiple of a, forces distances a,b,a+b by taking its first, second and last terms. General embeddings need separate work.",
       "slug": "",
       "group": "Geometry & numbers",
-      "status": "Open"
+      "status": "Open",
+      "number": 16
     },
     {
       "id": "2612.32412",
@@ -1023,7 +1039,8 @@
       "test": "For n=96 the alternatives are 1,168 and 1,169. For n=99 the source already forces the upper option since 99≡3 mod 8.",
       "slug": "",
       "group": "Games & strategies",
-      "status": "Open"
+      "status": "Open",
+      "number": 17
     },
     {
       "id": "2612.32412",
@@ -1035,7 +1052,8 @@
       "test": "The triangle has 289 cells. At 41 stacks the unused capacity is 39 cells, while 42 gives 47. Each new corner constraint should be charged against the same budget.",
       "slug": "",
       "group": "Games & strategies",
-      "status": "Open"
+      "status": "Open",
+      "number": 18
     },
     {
       "id": "2612.32412",
@@ -1047,7 +1065,8 @@
       "test": "The target counts agree with ⌈13n/38⌉+1 at n=26,29. The volume bound from size 16 gives only 9 and 10. The numerical fit proves no lower bound.",
       "slug": "",
       "group": "Games & strategies",
-      "status": "Open"
+      "status": "Open",
+      "number": 19
     },
     {
       "id": "2612.32412",
@@ -1059,7 +1078,8 @@
       "test": "At n=17 five stacks leave seven unused places. At n=32 each of nine stacks must have size 32. Solving the latter and the missing base cases 17,24,31,38,39 would suffice by Theorem 6.13.",
       "slug": "",
       "group": "Games & strategies",
-      "status": "Open"
+      "status": "Open",
+      "number": 20
     },
     {
       "id": "2612.32412",
@@ -1071,7 +1091,8 @@
       "test": "There are only five unordered deficit patterns, the partitions of four. Every candidate has at least three size-32 stacks and no stack smaller than 28.",
       "slug": "",
       "group": "Games & strategies",
-      "status": "Open"
+      "status": "Open",
+      "number": 21
     },
     {
       "id": "2612.32412",
@@ -1083,7 +1104,8 @@
       "test": "Capacity 32 rules out an improvement for 7≤n≤18. The first possible failure is 5×19, requiring exactly 32,32,31.",
       "slug": "",
       "group": "Games & strategies",
-      "status": "Open"
+      "status": "Open",
+      "number": 22
     },
     {
       "id": "2612.32412",
@@ -1095,7 +1117,8 @@
       "test": "At side lengths 21, 28 and 29, the volume targets are 7, 12 and 13. The corresponding unused capacities are 21, 8 and 17, favoring a first search at 28.",
       "slug": "",
       "group": "Games & strategies",
-      "status": "Open"
+      "status": "Open",
+      "number": 23
     },
     {
       "id": "2612.32412",
@@ -1107,7 +1130,8 @@
       "test": "Three stacks on the 14×14 torus would have sizes 66,66,64 or 66,65,65. At least one must attain the global maximum.",
       "slug": "",
       "group": "Games & strategies",
-      "status": "Open"
+      "status": "Open",
+      "number": 24
     },
     {
       "id": "2612.32412",
@@ -1119,7 +1143,8 @@
       "test": "At height seven we get ⌈31m/17⌉. At five no additive cell weights attain the known slope 7/5 for m≥8. The exact higher-height values remain unresolved.",
       "slug": "cylinder-weights",
       "group": "Games & strategies",
-      "status": "Partial"
+      "status": "Partial",
+      "number": 25
     },
     {
       "id": "2612.33660",
@@ -1131,7 +1156,8 @@
       "slug": "behind-first-gap",
       "test": "Disproved. The log profile leaves at least 1/20 of the opening lead. In 210 simulations, the two-player ratio reached 42,882.88 at R = 4,096.",
       "group": "Games & strategies",
-      "status": "Answer"
+      "status": "Answer",
+      "number": 26
     },
     {
       "id": "2612.38048",
@@ -1143,7 +1169,8 @@
       "slug": "two-trap-six-arm-star",
       "test": "Exact value 10/87. The defense was also tested on 5,050 intervals and 230,230 unordered central profiles with rational probabilities.",
       "group": "Games & strategies",
-      "status": "Partial"
+      "status": "Partial",
+      "number": 27
     },
     {
       "id": "2612.41240",
@@ -1155,7 +1182,8 @@
       "slug": "misere-integer-free-comparison",
       "test": "Every allowed nonterminal game contains a previous-player win. The zero-only comparison passed 65,536 ordered tests.",
       "group": "Games & strategies",
-      "status": "Answer"
+      "status": "Answer",
+      "number": 28
     },
     {
       "id": "2612.31624",
@@ -1167,7 +1195,8 @@
       "slug": "",
       "test": "At n = 29 the family e₁ = e₂ = t, 3 ≤ t ≤ 29, all later eᵢ = i+1, uses every ternary address. Any fixed design must realize all 27 in this sign class.",
       "group": "Games & strategies",
-      "status": "Open"
+      "status": "Open",
+      "number": 29
     },
     {
       "id": "2612.31624",
@@ -1179,7 +1208,8 @@
       "slug": "",
       "test": "Theorem 12.1 gives M(24) = 23,841,480, hence depth 25. A first response with more than 16,777,216 candidates rules out that probe at depth 25.",
       "group": "Games & strategies",
-      "status": "Open"
+      "status": "Open",
+      "number": 30
     },
     {
       "id": "2612.31624",
@@ -1191,7 +1221,8 @@
       "slug": "",
       "test": "At n = 3 the expressions (ab)/c and a(b/c) have the same signs (++−) and operators (×, ÷). Coloring only boundary 1 differently distinguishes the outer intervals, so this class costs exactly one probe.",
       "group": "Games & strategies",
-      "status": "Open"
+      "status": "Open",
+      "number": 31
     },
     {
       "id": "2612.31624",
@@ -1203,7 +1234,8 @@
       "slug": "",
       "test": "An independent exact-fraction enumeration at n = 7 gave 8,448 distinct response vectors for 8,448 trees. The paper extends the check to 12.",
       "group": "Games & strategies",
-      "status": "Open"
+      "status": "Open",
+      "number": 32
     },
     {
       "id": "2612.33204",
@@ -1215,7 +1247,8 @@
       "slug": "",
       "test": "At heap sizes 1, 2 and 3 the outcomes are first player, Right and second player. Any proposed automaton must also handle (1,1), a second-player win.",
       "group": "Games & strategies",
-      "status": "Open"
+      "status": "Open",
+      "number": 33
     },
     {
       "id": "2612.33204",
@@ -1227,7 +1260,8 @@
       "slug": "",
       "test": "The singleton has value 1 and the pair has value −1. For size 4 the only split gives 1+1 on both sides, so the value is {2|2}, which is nonnumeric.",
       "group": "Games & strategies",
-      "status": "Open"
+      "status": "Open",
+      "number": 34
     },
     {
       "id": "2612.31793",
@@ -1239,7 +1273,8 @@
       "slug": "",
       "test": "Grid symmetries give ten inequivalent openings, indexed by distances 0 ≤ i ≤ j ≤ 3 from a horizontal and vertical boundary. A corner has three legal first replies.",
       "group": "Games & strategies",
-      "status": "Open"
+      "status": "Open",
+      "number": 35
     },
     {
       "id": "2612.31793",
@@ -1251,7 +1286,8 @@
       "slug": "",
       "test": "Opening at zero gives 63 legal replies in six orbits, with sizes 6, 15, 20, 15, 6 and 1. Theorem 11 covers dimensions only through five.",
       "group": "Games & strategies",
-      "status": "Open"
+      "status": "Open",
+      "number": 36
     },
     {
       "id": "2612.31793",
@@ -1263,7 +1299,8 @@
       "slug": "linkstones-common-grundy",
       "test": "The formula jumps from 2 to 8 for three unavailable vertices and two common neighbors as the other available count changes from 2 to 3. All 6,534 qualifying states through five vertices agreed.",
       "group": "Games & strategies",
-      "status": "Partial"
+      "status": "Partial",
+      "number": 37
     },
     {
       "id": "2612.36820",
@@ -1275,7 +1312,8 @@
       "slug": "",
       "test": "Full Grundy-state repetition for all 2,300 triples with z ≤ 25 found no such edge in any periodic tail. This finite search leaves larger triples open.",
       "group": "Games & strategies",
-      "status": "Open"
+      "status": "Open",
+      "number": 38
     },
     {
       "id": "2612.36820",
@@ -1287,7 +1325,8 @@
       "slug": "",
       "test": "Among 2,300 triples with z ≤ 25 the largest observed excess divided by z was 38/23, at (9,20,23) with preperiods 126 and 88. This excludes a uniform coefficient one without additive slack.",
       "group": "Games & strategies",
-      "status": "Open"
+      "status": "Open",
+      "number": 39
     },
     {
       "id": "2612.38048",
@@ -1299,7 +1338,8 @@
       "slug": "",
       "test": "On networks admitting a centroid the paper already guarantees 26/27. A uniform improvement must still cover networks lacking one, including the near-extremal examples of §4.",
       "group": "Games & strategies",
-      "status": "Open"
+      "status": "Open",
+      "number": 40
     },
     {
       "id": "2612.33660",
@@ -1311,7 +1351,8 @@
       "test": "Bounded for both profiles. A direct minimax check for three players and seven rounds enumerated 46,656 schedules up to relabeling, with ratios 1.9989 (exponential) and 4.1459 (quadratic).",
       "slug": "prouhet-stopping-ratio",
       "group": "Games & strategies",
-      "status": "Answer"
+      "status": "Answer",
+      "number": 41
     },
     {
       "id": "2612.35905",
@@ -1323,7 +1364,8 @@
       "test": "The four-vertex path supplies k = 1. One ordinary cop sweeps the path. A lone cop can be attacked because no vertex dominates, while the two middle vertices dominate.",
       "slug": "",
       "group": "Games & strategies",
-      "status": "Open"
+      "status": "Open",
+      "number": 42
     },
     {
       "id": "2612.35905",
@@ -1335,7 +1377,8 @@
       "test": "Since cc ≤ 2c, at least 2k attacking-game cops are needed. The smaller part of a spanning tree bipartition dominates. This gives n ≥ 4k versus the constructions of orders 14 and 45 in §3.",
       "slug": "",
       "group": "Games & strategies",
-      "status": "Open"
+      "status": "Open",
+      "number": 43
     },
     {
       "id": "2612.35905",
@@ -1347,7 +1390,8 @@
       "test": "Complete graphs realize 1 and the four-vertex path realizes 2. The seven-cycle gives 3/2 by the cycle results cited in §1. These values leave open every interval avoiding them.",
       "slug": "",
       "group": "Games & strategies",
-      "status": "Open"
+      "status": "Open",
+      "number": 44
     },
     {
       "id": "2612.31624",
@@ -1359,7 +1403,8 @@
       "test": "The six-input alternating class of §9.2 has κ = 3 and requires two rounds. A criterion using only κ would miss its conflicts.",
       "slug": "",
       "group": "Games & strategies",
-      "status": "Open"
+      "status": "Open",
+      "number": 45
     },
     {
       "id": "2612.31624",
@@ -1371,7 +1416,8 @@
       "test": "In the seven-input example of §8.6, coloring 0111222 and response 100100 leave two independently variable pairs instead of one component. Periodically reusing colors in longer examples can permit unintended delayed closures.",
       "slug": "",
       "group": "Games & strategies",
-      "status": "Open"
+      "status": "Open",
+      "number": 46
     },
     {
       "id": "2612.31624",
@@ -1383,7 +1429,8 @@
       "test": "With two colors per round, two fixed probes per target work on all 625 pure-division targets of lengths 2–8. At length 9 the target (7,6,5,5,6,7,9,9) defeats even adaptive binary pairs. Unrestricted colors remain open.",
       "slug": "",
       "group": "Games & strategies",
-      "status": "Open"
+      "status": "Open",
+      "number": 47
     },
     {
       "id": "2612.31624",
@@ -1395,7 +1442,8 @@
       "test": "No. The sharp maximum is 85. A new five-color construction gives 101 records with 85 singletons, independently checked on all 4,847 lists. A counting proof bounds the triangular branch.",
       "slug": "divisor-singletons-85",
       "group": "Games & strategies",
-      "status": "Answer"
+      "status": "Answer",
+      "number": 48
     },
     {
       "id": "2612.29788",
@@ -1407,7 +1455,8 @@
       "slug": "rajchgot-profile-enumeration",
       "test": "All 46,234 permutations through size eight agree with the joint transfer and both capped counts. At n = 8, exactly 4,315 have I = 2 and 3,845 have J = 2.",
       "group": "Words & orders",
-      "status": "Answer"
+      "status": "Answer",
+      "number": 49
     },
     {
       "id": "2612.37690",
@@ -1419,7 +1468,8 @@
       "slug": "dyck-pivot-involutions",
       "test": "Comparing every factor against literal row orders through n = 7 gives agreement. There are 8 maps at n = 5 and 196,608 at n = 6.",
       "group": "Words & orders",
-      "status": "Answer"
+      "status": "Answer",
+      "number": 50
     },
     {
       "id": "2612.37690",
@@ -1431,7 +1481,8 @@
       "slug": "",
       "test": "At n = 5, heights (2,3,3,5,5) have parity row {3,21} and pivot 111. Thus even restricting an answer to members of the original row fails.",
       "group": "Words & orders",
-      "status": "Open"
+      "status": "Open",
+      "number": 51
     },
     {
       "id": "2612.37690",
@@ -1443,7 +1494,8 @@
       "slug": "",
       "test": "In Table 1 both rows in each class start with partition 2. A largest-part-only rule cannot invert even with free path order.",
       "group": "Words & orders",
-      "status": "Open"
+      "status": "Open",
+      "number": 52
     },
     {
       "id": "2612.29990",
@@ -1455,7 +1507,8 @@
       "slug": "",
       "test": "For patterns of size six the 230 symmetry orbits give 8 distinct counts on size-seven hosts and 79 distinct count pairs through size eight. Coincidences here do not prove equivalence.",
       "group": "Words & orders",
-      "status": "Open"
+      "status": "Open",
+      "number": 53
     },
     {
       "id": "2612.29990",
@@ -1467,7 +1520,8 @@
       "slug": "cycle-avoidance-growth",
       "test": "For the pattern of three fixed points, avoidance is equivalent to at most two cycles. The count is (n−1)! times one plus the harmonic number Hₙ₋₁, illustrating the logarithmic factor.",
       "group": "Words & orders",
-      "status": "Partial"
+      "status": "Partial",
+      "number": 54
     },
     {
       "id": "2612.29990",
@@ -1479,7 +1533,8 @@
       "slug": "",
       "test": "Below (1,2)(3,4), the open interval above (1)(2) consists of two incomparable elements, (1,2)(3) and (1)(2,3), so its Möbius value is 1.",
       "group": "Words & orders",
-      "status": "Open"
+      "status": "Open",
+      "number": 55
     },
     {
       "id": "2612.34732",
@@ -1491,7 +1546,8 @@
       "slug": "",
       "test": "Prefix-pruned binary enumeration gives minimum 7 at n = 2 with 0010011 and 14 at n = 3 with 01101011001011. The general minimum remains open.",
       "group": "Words & orders",
-      "status": "Open"
+      "status": "Open",
+      "number": 56
     },
     {
       "id": "2612.31679",
@@ -1503,7 +1559,8 @@
       "slug": "",
       "test": "Direct corner recursion gives 985 distinct vectors on the 985 transposition classes of partitions of 25. The paper goes through 90.",
       "group": "Words & orders",
-      "status": "Open"
+      "status": "Open",
+      "number": 57
     },
     {
       "id": "2612.29453",
@@ -1515,7 +1572,8 @@
       "slug": "",
       "test": "At n = 28, Theorem 4 requires K + 1 ≥ 28(S + 26) and K > 27(L + 27), where S is the synchronizing window and L bounds cross-family overlaps. These exclude a candidate before decoding.",
       "group": "Words & orders",
-      "status": "Open"
+      "status": "Open",
+      "number": 58
     },
     {
       "id": "2612.37543",
@@ -1527,7 +1585,8 @@
       "test": "All 374 legal families for n = 4 and 11,479 for n = 5 were checked directly. They give 6 and 20 maximizers. Exact optimization over cut sizes agrees through n = 100.",
       "slug": "sharp-lubell-legal",
       "group": "Words & orders",
-      "status": "Answer"
+      "status": "Answer",
+      "number": 59
     },
     {
       "id": "2612.40351",
@@ -1539,7 +1598,8 @@
       "test": "At (201/200,1,1) an admissible factor attains the lower bound from a 3 by 3 matrix and is strictly below R. The factor takes the row sum outside the distinguished ray.",
       "slug": "permanent-row-factor",
       "group": "Words & orders",
-      "status": "Answer"
+      "status": "Answer",
+      "number": 60
     },
     {
       "id": "2612.40351",
@@ -1551,7 +1611,8 @@
       "test": "At n = 3 the matrix with diagonal 2/3 and off-diagonal 1/6 has permanent 13/36 and denominator (1/3)(5/6)^5. Their ratio exceeds 81/32, the uniform three-row value.",
       "slug": "",
       "group": "Words & orders",
-      "status": "Open"
+      "status": "Open",
+      "number": 61
     },
     {
       "id": "2612.40327",
@@ -1563,7 +1624,8 @@
       "test": "Theorem 3 gives cₜ(3,4) = 4t+17. Testing the formula in dimension five is harder because even c₀(5,6) lies between 41 and 46.",
       "slug": "",
       "group": "Words & orders",
-      "status": "Open"
+      "status": "Open",
+      "number": 62
     },
     {
       "id": "2612.40327",
@@ -1575,7 +1637,8 @@
       "test": "Corollary 3 confirms equality for r ≤ 3 or d ≤ 4. A first uncovered pair is d = 5, r = 4.",
       "slug": "",
       "group": "Words & orders",
-      "status": "Open"
+      "status": "Open",
+      "number": 63
     },
     {
       "id": "2612.40327",
@@ -1587,7 +1650,8 @@
       "test": "On the line c₀(1,r) = 2r−1, so a universal C must be at least 2. For d = 4 and r ≥ 5, Theorem 3 gives c₀ = 6r.",
       "slug": "",
       "group": "Words & orders",
-      "status": "Open"
+      "status": "Open",
+      "number": 64
     },
     {
       "id": "2612.40405",
@@ -1599,7 +1663,8 @@
       "test": "All 112 pairs with 2 ≤ e ≤ 8 and 1 ≤ d ≤ 16 passed the coefficient tests and the factorial sum check.",
       "slug": "",
       "group": "Words & orders",
-      "status": "Open"
+      "status": "Open",
+      "number": 65
     },
     {
       "id": "2612.40405",
@@ -1611,7 +1676,8 @@
       "test": "Corner recursion found no failure through size 16 in 914 shapes at e = 2 and 858 eligible shape-modulus pairs for 3 ≤ e ≤ 8.",
       "slug": "",
       "group": "Words & orders",
-      "status": "Open"
+      "status": "Open",
+      "number": 66
     },
     {
       "id": "2612.38078",
@@ -1623,7 +1689,8 @@
       "test": "At n = 1, 2, 4 and 5 the desired numbers of groups are 3, 21, 1,485 and 13,338. These counts alone do not give a structural explanation.",
       "slug": "",
       "group": "Words & orders",
-      "status": "Open"
+      "status": "Open",
+      "number": 67
     },
     {
       "id": "2612.40591",
@@ -1635,7 +1702,8 @@
       "test": "Figure 1.1 gives the first two simple perfect examples at order nine. Substituting a complete smaller tiled rectangle inside a square violates simplicity, so an encoding must avoid that operation.",
       "slug": "",
       "group": "Words & orders",
-      "status": "Open"
+      "status": "Open",
+      "number": 68
     },
     {
       "id": "2612.33132",
@@ -1647,7 +1715,8 @@
       "slug": "",
       "test": "On P₅ a walker at an end and one at the middle can move in parallel two steps, covering the path with separation two. Any visit to the middle caps the distance at two.",
       "group": "Graphs",
-      "status": "Open"
+      "status": "Open",
+      "number": 69
     },
     {
       "id": "2612.33132",
@@ -1659,7 +1728,8 @@
       "slug": "",
       "test": "On P₅ the same joint walk achieves two. If both walkers must visit both ends, their order on the line must reverse, impossible at separation two since each moves at most one step.",
       "group": "Graphs",
-      "status": "Open"
+      "status": "Open",
+      "number": 70
     },
     {
       "id": "2612.33132",
@@ -1671,7 +1741,8 @@
       "slug": "",
       "test": "For C₄, opposite vertices can advance together indefinitely at distance two. Any move of exactly one walker breaks that distance, and walking in succession achieves one.",
       "group": "Graphs",
-      "status": "Open"
+      "status": "Open",
+      "number": 71
     },
     {
       "id": "2612.35538",
@@ -1683,7 +1754,8 @@
       "slug": "",
       "test": "The cycle C₁₀ has mixed mean 161/36. It uniquely minimizes among the 657 unicyclic graphs of order ten and beats every connected cubic graph of that order and every graph obtained from C₁₀ by adding one to three chords.",
       "group": "Graphs",
-      "status": "Open"
+      "status": "Open",
+      "number": 72
     },
     {
       "id": "2612.35538",
@@ -1695,7 +1767,8 @@
       "slug": "mixed-grid-landmarks",
       "test": "On the 2 × 2 grid two opposite landmarks hit all four sides but leave the other two vertices with identical vectors. Boundary hits alone cannot characterize mixed resolution.",
       "group": "Graphs",
-      "status": "Partial"
+      "status": "Partial",
+      "number": 73
     },
     {
       "id": "2612.35538",
@@ -1707,7 +1780,8 @@
       "slug": "pendant-landmark-update",
       "test": "Attaching a leaf to a nontrivial connected graph forces that leaf in every mixed resolving set. On old objects it acts like its parent with all distances increased by one.",
       "group": "Graphs",
-      "status": "Partial"
+      "status": "Partial",
+      "number": 74
     },
     {
       "id": "2612.35538",
@@ -1719,7 +1793,8 @@
       "slug": "tree-landmark-balancing",
       "test": "For lengths (1,1,3), a single contraction to (1,2,2) increases the number of resolving pairs from 7 to 8. The center belongs to no resolving pair in either spider.",
       "group": "Graphs",
-      "status": "Answer"
+      "status": "Answer",
+      "number": 75
     },
     {
       "id": "2612.35538",
@@ -1731,7 +1806,8 @@
       "slug": "",
       "test": "Among all 657 unicyclic graphs on ten vertices, the mixed variance ranges from 1255/432 to 7981633/63504. These are exact subset calculations for this class only.",
       "group": "Graphs",
-      "status": "Open"
+      "status": "Open",
+      "number": 76
     },
     {
       "id": "2612.37965",
@@ -1743,7 +1819,8 @@
       "slug": "",
       "test": "On a cubic graph, changing from red to blue replaces each degree r by 3−r. Equal red degrees across even one edge preclude a valid coloring, regardless of its color.",
       "group": "Graphs",
-      "status": "Open"
+      "status": "Open",
+      "number": 77
     },
     {
       "id": "2612.39908",
@@ -1755,7 +1832,8 @@
       "slug": "power-domination-joins",
       "test": "Joining two independent triples gives K₃,₃. At k = 2, two sensors on each side suffice. Any three sensors could leave one survivor, and a singleton cannot force its two unobserved peers.",
       "group": "Graphs",
-      "status": "Answer"
+      "status": "Answer",
+      "number": 78
     },
     {
       "id": "2612.39302",
@@ -1767,7 +1845,8 @@
       "slug": "hub-cycle-excedances",
       "test": "Two squares sharing just one vertex give four order classes but only three polynomials. Swapping the squares exchanges their imbalance choices without changing the polynomial.",
       "group": "Graphs",
-      "status": "Partial"
+      "status": "Partial",
+      "number": 79
     },
     {
       "id": "2612.39302",
@@ -1779,7 +1858,8 @@
       "slug": "excedance-cycle-extrema",
       "test": "The color-word bound certifies five colors for K₅, where the paper’s bound cannot exclude three. The linked proof also classifies both extremal orders on cacti.",
       "group": "Graphs",
-      "status": "Partial"
+      "status": "Partial",
+      "number": 80
     },
     {
       "id": "2612.33352",
@@ -1791,7 +1871,8 @@
       "slug": "",
       "test": "For C₅, Γ = 4 and every single chord lowers it to three, since one endpoint then has degree three. Thus every minimal purchase has size one and the spread is zero.",
       "group": "Graphs",
-      "status": "Open"
+      "status": "Open",
+      "number": 81
     },
     {
       "id": "2612.33352",
@@ -1803,7 +1884,8 @@
       "slug": "",
       "test": "In C₅, adjacent vertices cover four vertices and nonadjacent vertices cover five, so η₂ = 1. The adjacency spectrum has extrema 2 and −(1+√5)/2.",
       "group": "Graphs",
-      "status": "Open"
+      "status": "Open",
+      "number": 82
     },
     {
       "id": "2612.33352",
@@ -1815,7 +1897,8 @@
       "slug": "roman-cost-increments",
       "test": "Two disjoint triangles have Γ = 4 and costs 0, 2, 3. This failure is explained by the unit-price criterion Γ = n+1−Δ for graphs with an edge.",
       "group": "Graphs",
-      "status": "Partial"
+      "status": "Partial",
+      "number": 83
     },
     {
       "id": "2612.40746",
@@ -1827,7 +1910,8 @@
       "slug": "",
       "test": "For K₄ and s = 5, deleting any one edge leaves a connected five-edge piece, with the deleted edge as the final part.",
       "group": "Graphs",
-      "status": "Open"
+      "status": "Open",
+      "number": 84
     },
     {
       "id": "2612.41223",
@@ -1839,7 +1923,8 @@
       "slug": "",
       "test": "Every graph through seven vertices passes all prescribed sets. The complement has edge degree sums at most four, so its components are paths, cycles or claws. Prüfer enumeration checks 2,352 graph and marked-set pairs up to relabeling the graph.",
       "group": "Graphs",
-      "status": "Open"
+      "status": "Open",
+      "number": 85
     },
     {
       "id": "2612.33132",
@@ -1851,7 +1936,8 @@
       "test": "On K₃ both rules attain one. On C₄ only the single-mover rule has optimum one. Under simultaneous moves, opposite walkers retain separation two.",
       "slug": "",
       "group": "Graphs",
-      "status": "Open"
+      "status": "Open",
+      "number": 86
     },
     {
       "id": "2612.41321",
@@ -1863,7 +1949,8 @@
       "test": "For k = 2, C₇ is 2-connected and needs four. Three selected vertices without isolates would have to be consecutive and leave an edge uncovered. Four consecutive vertices suffice.",
       "slug": "",
       "group": "Graphs",
-      "status": "Open"
+      "status": "Open",
+      "number": 87
     },
     {
       "id": "2612.35800",
@@ -1876,7 +1963,7 @@
       "slug": "bipartite-rounding-exceptions",
       "group": "Graphs",
       "status": "Answer",
-      "recent": true
+      "number": 88
     },
     {
       "id": "2612.35800",
@@ -1888,7 +1975,8 @@
       "test": "Fixing that side at two cannot attain a positive limiting constant. The paper gives order √t for τ(K₂,ₜ) with m = 2t, so its normalized contribution tends to zero.",
       "slug": "",
       "group": "Graphs",
-      "status": "Open"
+      "status": "Open",
+      "number": 89
     },
     {
       "id": "2612.40931",
@@ -1900,7 +1988,8 @@
       "test": "Attaching one leaf to a three-vertex path gives 1 + 4x + 3x² + x³ at its center but 1 + 4x + 3x² at an endpoint. Keeping a variable per old vertex recovers the required distinction.",
       "slug": "nonuniform-pendant-transform",
       "group": "Graphs",
-      "status": "Answer"
+      "status": "Answer",
+      "number": 90
     },
     {
       "id": "2612.40931",
@@ -1912,7 +2001,8 @@
       "test": "At a = 1 and b = 3 a single such factor has coefficients 1, 3+λ, 3, 1. It is log-concave exactly for 0 ≤ λ ≤ 6 among nonnegative λ. Other factors can compensate above that range.",
       "slug": "pendant-log-concavity",
       "group": "Graphs",
-      "status": "Partial"
+      "status": "Partial",
+      "number": 91
     },
     {
       "id": "2612.39501",
@@ -1924,7 +2014,8 @@
       "test": "On five vertices the only candidate K₅ has 4!/2 = 12 Hamilton cycles. The paper’s high-connectivity constructions do not require regularity.",
       "slug": "",
       "group": "Graphs",
-      "status": "Open"
+      "status": "Open",
+      "number": 92
     },
     {
       "id": "2612.39064",
@@ -1936,7 +2027,8 @@
       "test": "The path P₄ is self-complementary and has normalized Laplacian eigenvalues 0, 1/2, 3/2 and 2. Both connected graphs on four vertices in such a pair must be trees, forcing P₄.",
       "slug": "",
       "group": "Graphs",
-      "status": "Open"
+      "status": "Open",
+      "number": 93
     },
     {
       "id": "2612.40963",
@@ -1948,7 +2040,8 @@
       "test": "For the four-vertex path, percolation is equivalent to two active edges meeting or having adjacent endpoints. Direct closure gives 60 percolating pairs out of 66 in dimension three. The linked result includes the limiting threshold for this path.",
       "slug": "cube-p4-bootstrap",
       "group": "Graphs",
-      "status": "Partial"
+      "status": "Partial",
+      "number": 94
     },
     {
       "id": "2612.40225",
@@ -1960,7 +2053,8 @@
       "test": "For δ = 2 the directed Hamilton cycle gives diameter at most n−1, below the proposed bound n. The paper also establishes the desired bound for bridgeless cubic graphs.",
       "slug": "",
       "group": "Graphs",
-      "status": "Open"
+      "status": "Open",
+      "number": 95
     },
     {
       "id": "2612.40025",
@@ -1972,7 +2066,8 @@
       "test": "For a star with h ≥ 3 leaves and a host of even order N, each center has one wild edge and N−2 ordinary edges. Avoidance needs N−2 ≤ k(h−2), by counting each color at that center.",
       "slug": "",
       "group": "Graphs",
-      "status": "Open"
+      "status": "Open",
+      "number": 96
     },
     {
       "id": "2612.38967",
@@ -1984,7 +2079,8 @@
       "test": "If n > k(m−1), any m sets suffice greedily. A chosen representative excludes at most k vertices of any later independent set, counting itself only when no neighbor there is possible.",
       "slug": "",
       "group": "Graphs",
-      "status": "Open"
+      "status": "Open",
+      "number": 97
     },
     {
       "id": "2612.37954",
@@ -1996,7 +2092,8 @@
       "test": "At n = d+1 the path already uses every vertex and every extra edge shortens it. Thus the unique candidate has one spanning tree, for all allowed r.",
       "slug": "",
       "group": "Graphs",
-      "status": "Open"
+      "status": "Open",
+      "number": 98
     },
     {
       "id": "2612.37687",
@@ -2008,7 +2105,8 @@
       "test": "At t = 1 the graph is complete. If the target is empty, placing m pebbles elsewhere forces a pair on some other vertex. One move reaches the target.",
       "slug": "",
       "group": "Graphs",
-      "status": "Open"
+      "status": "Open",
+      "number": 99
     },
     {
       "id": "2612.41025",
@@ -2020,7 +2118,8 @@
       "test": "For H a single vertex, take a maximal set of vertices pairwise farther than d apart. If it has fewer than k members, their radius-d balls cover the graph.",
       "slug": "",
       "group": "Graphs",
-      "status": "Open"
+      "status": "Open",
+      "number": 100
     },
     {
       "id": "2612.35806",
@@ -2033,7 +2132,8 @@
       "slug": "dice-cycle-exponent",
       "status": "Answer",
       "group": "Graphs",
-      "round": 3
+      "round": 3,
+      "number": 101
     },
     {
       "id": "2612.35806",
@@ -2046,7 +2146,8 @@
       "slug": "",
       "status": "Open",
       "group": "Graphs",
-      "round": 3
+      "round": 3,
+      "number": 102
     },
     {
       "id": "2612.35806",
@@ -2059,7 +2160,8 @@
       "slug": "",
       "status": "Open",
       "group": "Graphs",
-      "round": 3
+      "round": 3,
+      "number": 103
     },
     {
       "id": "2612.35806",
@@ -2072,7 +2174,8 @@
       "slug": "",
       "status": "Open",
       "group": "Graphs",
-      "round": 3
+      "round": 3,
+      "number": 104
     },
     {
       "id": "2612.35806",
@@ -2085,7 +2188,8 @@
       "slug": "dice-cycle-exponent",
       "status": "Partial",
       "group": "Graphs",
-      "round": 3
+      "round": 3,
+      "number": 105
     },
     {
       "id": "2612.22879",
@@ -2098,7 +2202,8 @@
       "slug": "four-block-minimum-degree",
       "status": "Partial",
       "group": "Graphs",
-      "round": 3
+      "round": 3,
+      "number": 106
     },
     {
       "id": "2612.22879",
@@ -2111,7 +2216,8 @@
       "slug": "four-block-minimum-degree",
       "status": "Partial",
       "group": "Graphs",
-      "round": 3
+      "round": 3,
+      "number": 107
     },
     {
       "id": "2612.31667",
@@ -2124,7 +2230,8 @@
       "slug": "invariant-tree-maximizers",
       "status": "Answer",
       "group": "Graphs",
-      "round": 3
+      "round": 3,
+      "number": 108
     },
     {
       "id": "2612.31391",
@@ -2137,7 +2244,8 @@
       "slug": "tree-sigma-extrema",
       "status": "Answer",
       "group": "Graphs",
-      "round": 3
+      "round": 3,
+      "number": 109
     },
     {
       "id": "2612.31391",
@@ -2150,7 +2258,8 @@
       "slug": "tree-sigma-extrema",
       "status": "Answer",
       "group": "Graphs",
-      "round": 3
+      "round": 3,
+      "number": 110
     },
     {
       "id": "2612.29991",
@@ -2163,7 +2272,8 @@
       "slug": "cone-adjacency-excess",
       "status": "Answer",
       "group": "Graphs",
-      "round": 3
+      "round": 3,
+      "number": 111
     },
     {
       "id": "2612.29991",
@@ -2176,7 +2286,8 @@
       "slug": "cone-adjacency-excess",
       "status": "Answer",
       "group": "Graphs",
-      "round": 3
+      "round": 3,
+      "number": 112
     },
     {
       "id": "2612.29991",
@@ -2189,7 +2300,8 @@
       "slug": "cone-adjacency-excess",
       "status": "Answer",
       "group": "Graphs",
-      "round": 3
+      "round": 3,
+      "number": 113
     },
     {
       "id": "2612.41364",
@@ -2202,7 +2314,8 @@
       "slug": "",
       "status": "Open",
       "group": "Graphs",
-      "round": 3
+      "round": 3,
+      "number": 114
     },
     {
       "id": "2612.41364",
@@ -2215,7 +2328,8 @@
       "slug": "",
       "status": "Open",
       "group": "Graphs",
-      "round": 3
+      "round": 3,
+      "number": 115
     },
     {
       "id": "2612.30869",
@@ -2228,7 +2342,8 @@
       "slug": "",
       "status": "Open",
       "group": "Graphs",
-      "round": 3
+      "round": 3,
+      "number": 116
     },
     {
       "id": "2612.30869",
@@ -2241,7 +2356,8 @@
       "slug": "",
       "status": "Open",
       "group": "Graphs",
-      "round": 3
+      "round": 3,
+      "number": 117
     },
     {
       "id": "2612.30869",
@@ -2254,7 +2370,8 @@
       "slug": "",
       "status": "Open",
       "group": "Graphs",
-      "round": 3
+      "round": 3,
+      "number": 118
     },
     {
       "id": "2612.30869",
@@ -2267,7 +2384,8 @@
       "slug": "",
       "status": "Open",
       "group": "Graphs",
-      "round": 3
+      "round": 3,
+      "number": 119
     },
     {
       "id": "2612.30869",
@@ -2280,7 +2398,8 @@
       "slug": "",
       "status": "Open",
       "group": "Graphs",
-      "round": 3
+      "round": 3,
+      "number": 120
     },
     {
       "id": "2612.30869",
@@ -2293,7 +2412,8 @@
       "slug": "",
       "status": "Open",
       "group": "Graphs",
-      "round": 3
+      "round": 3,
+      "number": 121
     },
     {
       "id": "2612.31388",
@@ -2306,7 +2426,8 @@
       "slug": "",
       "status": "Open",
       "group": "Graphs",
-      "round": 3
+      "round": 3,
+      "number": 122
     },
     {
       "id": "2612.31388",
@@ -2319,7 +2440,8 @@
       "slug": "",
       "status": "Open",
       "group": "Graphs",
-      "round": 3
+      "round": 3,
+      "number": 123
     },
     {
       "id": "2612.31388",
@@ -2332,7 +2454,8 @@
       "slug": "",
       "status": "Open",
       "group": "Graphs",
-      "round": 3
+      "round": 3,
+      "number": 124
     },
     {
       "id": "2612.33736",
@@ -2345,7 +2468,8 @@
       "slug": "",
       "status": "Open",
       "group": "Graphs",
-      "round": 3
+      "round": 3,
+      "number": 125
     },
     {
       "id": "2612.33736",
@@ -2358,7 +2482,8 @@
       "slug": "",
       "status": "Open",
       "group": "Graphs",
-      "round": 3
+      "round": 3,
+      "number": 126
     },
     {
       "id": "2612.33736",
@@ -2371,7 +2496,8 @@
       "slug": "",
       "status": "Open",
       "group": "Graphs",
-      "round": 3
+      "round": 3,
+      "number": 127
     },
     {
       "id": "2612.35150",
@@ -2384,7 +2510,8 @@
       "slug": "",
       "status": "Open",
       "group": "Graphs",
-      "round": 3
+      "round": 3,
+      "number": 128
     },
     {
       "id": "2612.35150",
@@ -2397,7 +2524,8 @@
       "slug": "",
       "status": "Open",
       "group": "Graphs",
-      "round": 3
+      "round": 3,
+      "number": 129
     },
     {
       "id": "2612.35150",
@@ -2410,7 +2538,8 @@
       "slug": "",
       "status": "Open",
       "group": "Graphs",
-      "round": 3
+      "round": 3,
+      "number": 130
     },
     {
       "id": "2612.35793",
@@ -2423,7 +2552,8 @@
       "slug": "",
       "status": "Open",
       "group": "Graphs",
-      "round": 3
+      "round": 3,
+      "number": 131
     },
     {
       "id": "2612.35793",
@@ -2436,7 +2566,8 @@
       "slug": "",
       "status": "Open",
       "group": "Graphs",
-      "round": 3
+      "round": 3,
+      "number": 132
     },
     {
       "id": "2612.31272",
@@ -2449,7 +2580,8 @@
       "slug": "",
       "status": "Open",
       "group": "Graphs",
-      "round": 3
+      "round": 3,
+      "number": 133
     },
     {
       "id": "2612.31272",
@@ -2462,7 +2594,8 @@
       "slug": "",
       "status": "Open",
       "group": "Graphs",
-      "round": 3
+      "round": 3,
+      "number": 134
     },
     {
       "id": "2612.35698",
@@ -2475,33 +2608,8 @@
       "slug": "",
       "status": "Open",
       "group": "Graphs",
-      "round": 3
-    },
-    {
-      "id": "2612.32287",
-      "version": 1,
-      "page": 16,
-      "section": "Conjecture 3.10",
-      "question": "Does optimal slow coloring on the m by n rook graph, n≥m, cost exactly m n(n+1)/2?",
-      "why": "In each round Painter may choose a matching of marked cells.",
-      "test": "Full minimax gives cost 12 on the 2 by 3 board. A proof for all sizes would need to control future losses after an unbalanced move.",
-      "slug": "",
-      "status": "Open",
-      "group": "Graphs",
-      "round": 3
-    },
-    {
-      "id": "2612.32287",
-      "version": 1,
-      "page": 16,
-      "section": "Conjecture 3.12",
-      "question": "Is the slow-coloring value of every Ferrers rook graph equal to its minimum proper color sum?",
-      "why": "The source handles three rows. Unequal row lengths can change which maximum matchings are safe.",
-      "test": "The checker finds both values equal to 10 for the Ferrers shape (3,2,1), using marked-set recursion and all-remaining-set recursion independently.",
-      "slug": "",
-      "status": "Open",
-      "group": "Graphs",
-      "round": 3
+      "round": 3,
+      "number": 135
     },
     {
       "id": "2612.37885",
@@ -2514,7 +2622,8 @@
       "slug": "",
       "status": "Open",
       "group": "Graphs",
-      "round": 3
+      "round": 3,
+      "number": 138
     },
     {
       "id": "2612.36828",
@@ -2527,7 +2636,8 @@
       "slug": "",
       "status": "Open",
       "group": "Graphs",
-      "round": 3
+      "round": 3,
+      "number": 139
     },
     {
       "id": "2612.39530",
@@ -2540,7 +2650,8 @@
       "slug": "",
       "status": "Open",
       "group": "Graphs",
-      "round": 3
+      "round": 3,
+      "number": 140
     },
     {
       "id": "2612.39958",
@@ -2553,7 +2664,8 @@
       "slug": "wildfire-queue",
       "status": "Answer",
       "group": "Games & strategies",
-      "round": 3
+      "round": 3,
+      "number": 141
     },
     {
       "id": "2612.39958",
@@ -2566,7 +2678,8 @@
       "slug": "wildfire-layers",
       "status": "Answer",
       "group": "Games & strategies",
-      "round": 3
+      "round": 3,
+      "number": 142
     },
     {
       "id": "2612.39905",
@@ -2579,7 +2692,8 @@
       "slug": "wildfire-trees",
       "status": "Answer",
       "group": "Games & strategies",
-      "round": 3
+      "round": 3,
+      "number": 143
     },
     {
       "id": "2612.39905",
@@ -2592,7 +2706,8 @@
       "slug": "wildfire-queue",
       "status": "Partial",
       "group": "Games & strategies",
-      "round": 3
+      "round": 3,
+      "number": 144
     },
     {
       "id": "2612.39958",
@@ -2605,7 +2720,8 @@
       "slug": "wildfire-trees",
       "status": "Partial",
       "group": "Games & strategies",
-      "round": 3
+      "round": 3,
+      "number": 145
     },
     {
       "id": "2612.31793",
@@ -2618,7 +2734,8 @@
       "slug": "linkstones-blocks",
       "status": "Answer",
       "group": "Games & strategies",
-      "round": 3
+      "round": 3,
+      "number": 146
     },
     {
       "id": "2612.31793",
@@ -2631,7 +2748,8 @@
       "slug": "linkstones-blocks",
       "status": "Partial",
       "group": "Games & strategies",
-      "round": 3
+      "round": 3,
+      "number": 147
     },
     {
       "id": "2612.33204",
@@ -2644,7 +2762,8 @@
       "slug": "octal-inert-singleton",
       "status": "Answer",
       "group": "Games & strategies",
-      "round": 3
+      "round": 3,
+      "number": 148
     },
     {
       "id": "2612.33204",
@@ -2657,7 +2776,8 @@
       "slug": "octal-inert-singleton",
       "status": "Answer",
       "group": "Games & strategies",
-      "round": 3
+      "round": 3,
+      "number": 149
     },
     {
       "id": "2612.33204",
@@ -2670,7 +2790,8 @@
       "slug": "octal-inert-singleton",
       "status": "Answer",
       "group": "Games & strategies",
-      "round": 3
+      "round": 3,
+      "number": 150
     },
     {
       "id": "2612.33204",
@@ -2683,7 +2804,8 @@
       "slug": "octal-inert-singleton",
       "status": "Answer",
       "group": "Games & strategies",
-      "round": 3
+      "round": 3,
+      "number": 151
     },
     {
       "id": "2612.33204",
@@ -2696,7 +2818,8 @@
       "slug": "octal-inert-singleton",
       "status": "Answer",
       "group": "Games & strategies",
-      "round": 3
+      "round": 3,
+      "number": 152
     },
     {
       "id": "2612.33204",
@@ -2709,7 +2832,8 @@
       "slug": "octal-semilinear",
       "status": "Partial",
       "group": "Games & strategies",
-      "round": 3
+      "round": 3,
+      "number": 153
     },
     {
       "id": "2612.33204",
@@ -2722,7 +2846,8 @@
       "slug": "octal-semilinear",
       "status": "Partial",
       "group": "Games & strategies",
-      "round": 3
+      "round": 3,
+      "number": 154
     },
     {
       "id": "2612.33204",
@@ -2735,7 +2860,8 @@
       "slug": "octal-semilinear",
       "status": "Answer",
       "group": "Games & strategies",
-      "round": 3
+      "round": 3,
+      "number": 155
     },
     {
       "id": "2612.33204",
@@ -2748,7 +2874,8 @@
       "slug": "octal-up-tail",
       "status": "Answer",
       "group": "Games & strategies",
-      "round": 3
+      "round": 3,
+      "number": 156
     },
     {
       "id": "2612.33204",
@@ -2761,7 +2888,8 @@
       "slug": "octal-up-tail",
       "status": "Answer",
       "group": "Games & strategies",
-      "round": 3
+      "round": 3,
+      "number": 157
     },
     {
       "id": "2612.33204",
@@ -2774,7 +2902,8 @@
       "slug": "octal-up-tail",
       "status": "Answer",
       "group": "Games & strategies",
-      "round": 3
+      "round": 3,
+      "number": 158
     },
     {
       "id": "2612.33204",
@@ -2787,7 +2916,8 @@
       "slug": "octal-growth",
       "status": "Answer",
       "group": "Games & strategies",
-      "round": 3
+      "round": 3,
+      "number": 159
     },
     {
       "id": "2612.33204",
@@ -2800,7 +2930,8 @@
       "slug": "octal-growth",
       "status": "Answer",
       "group": "Games & strategies",
-      "round": 3
+      "round": 3,
+      "number": 160
     },
     {
       "id": "2612.33204",
@@ -2813,7 +2944,8 @@
       "slug": "octal-growth",
       "status": "Answer",
       "group": "Games & strategies",
-      "round": 3
+      "round": 3,
+      "number": 161
     },
     {
       "id": "2612.33204",
@@ -2826,7 +2958,8 @@
       "slug": "octal-growth",
       "status": "Answer",
       "group": "Games & strategies",
-      "round": 3
+      "round": 3,
+      "number": 162
     },
     {
       "id": "2612.33204",
@@ -2839,7 +2972,8 @@
       "slug": "octal-growth",
       "status": "Answer",
       "group": "Games & strategies",
-      "round": 3
+      "round": 3,
+      "number": 163
     },
     {
       "id": "2612.33204",
@@ -2852,7 +2986,8 @@
       "slug": "octal-growth",
       "status": "Answer",
       "group": "Games & strategies",
-      "round": 3
+      "round": 3,
+      "number": 164
     },
     {
       "id": "2612.33204",
@@ -2865,7 +3000,8 @@
       "slug": "octal-growth",
       "status": "Answer",
       "group": "Games & strategies",
-      "round": 3
+      "round": 3,
+      "number": 165
     },
     {
       "id": "2612.33204",
@@ -2878,7 +3014,8 @@
       "slug": "octal-growth",
       "status": "Partial",
       "group": "Games & strategies",
-      "round": 3
+      "round": 3,
+      "number": 166
     },
     {
       "id": "2612.33204",
@@ -2891,7 +3028,8 @@
       "slug": "octal-growth",
       "status": "Partial",
       "group": "Games & strategies",
-      "round": 3
+      "round": 3,
+      "number": 167
     },
     {
       "id": "2612.33204",
@@ -2905,7 +3043,7 @@
       "status": "Answer",
       "group": "Games & strategies",
       "round": 3,
-      "recent": true
+      "number": 168
     },
     {
       "id": "2612.33204",
@@ -2919,7 +3057,7 @@
       "status": "Answer",
       "group": "Games & strategies",
       "round": 3,
-      "recent": true
+      "number": 169
     },
     {
       "id": "2612.33204",
@@ -2933,7 +3071,7 @@
       "status": "Answer",
       "group": "Games & strategies",
       "round": 3,
-      "recent": true
+      "number": 170
     },
     {
       "id": "2612.33204",
@@ -2946,7 +3084,8 @@
       "slug": "octal-growth",
       "status": "Partial",
       "group": "Games & strategies",
-      "round": 3
+      "round": 3,
+      "number": 171
     },
     {
       "id": "2612.37639",
@@ -2959,7 +3098,8 @@
       "slug": "clustering-forest-arcs",
       "status": "Answer",
       "group": "Words & orders",
-      "round": 3
+      "round": 3,
+      "number": 172
     },
     {
       "id": "2612.37639",
@@ -2972,7 +3112,8 @@
       "slug": "lyndon-coincidence-family",
       "status": "Partial",
       "group": "Words & orders",
-      "round": 3
+      "round": 3,
+      "number": 173
     },
     {
       "id": "2612.14788",
@@ -2985,7 +3126,8 @@
       "slug": "admissible-overlap-limits",
       "status": "Answer",
       "group": "Words & orders",
-      "round": 3
+      "round": 3,
+      "number": 174
     },
     {
       "id": "2612.32287",
@@ -2993,12 +3135,16 @@
       "page": 16,
       "section": "Conjecture 3.10",
       "question": "Does slow coloring on every m by n rectangular rook graph with m ≤ n cost exactly m·n(n+1)/2?",
-      "why": "For each possible response, its continuation cost serves many different choices of marked cells.",
+      "why": "For each possible response, its continuation cost serves many different choices of marked cells. Full minimax gives cost 12 on the 2 by 3 board. A proof for all sizes would need to control future losses after an unbalanced move.",
       "test": "The full 4 by 4 and 4 by 5 boards have exact minimax costs 40 and 60. A bitset sweep covers every nonempty marking.",
       "slug": "ferrers-rook-four",
       "status": "Partial",
       "group": "Words & orders",
-      "round": 3
+      "round": 3,
+      "number": 175,
+      "aliases": [
+        136
+      ]
     },
     {
       "id": "2612.32287",
@@ -3011,7 +3157,8 @@
       "slug": "ferrers-rook-four",
       "status": "Partial",
       "group": "Words & orders",
-      "round": 3
+      "round": 3,
+      "number": 176
     },
     {
       "id": "2612.32287",
@@ -3019,12 +3166,16 @@
       "page": 16,
       "section": "Conjecture 3.12",
       "question": "Does the slow-color minimax score equal the chromatic sum for every Ferrers rook graph?",
-      "why": "Ferrers starting positions may leave arbitrary boards. Canonicalizing rows and columns makes the full game tree manageable in a small box.",
+      "why": "Ferrers starting positions may leave arbitrary boards. Canonicalizing rows and columns makes the full game tree manageable in a small box. The checker finds both values equal to 10 for the Ferrers shape (3,2,1), using marked-set recursion and all-remaining-set recursion independently.",
       "test": "All 126 Ferrers diagrams contained in a 4 by 5 box, including the empty one, give equality under two independent score recurrences. The computation encounters 1,370 board states.",
       "slug": "ferrers-rook-four",
       "status": "Partial",
       "group": "Words & orders",
-      "round": 3
+      "round": 3,
+      "number": 177,
+      "aliases": [
+        137
+      ]
     },
     {
       "id": "2612.05879",
@@ -3037,7 +3188,8 @@
       "slug": "prime-strip-profiles",
       "status": "Partial",
       "group": "Words & orders",
-      "round": 3
+      "round": 3,
+      "number": 178
     },
     {
       "id": "2612.05879",
@@ -3050,7 +3202,8 @@
       "slug": "two-chain-root-obstruction",
       "status": "Partial",
       "group": "Words & orders",
-      "round": 3
+      "round": 3,
+      "number": 179
     },
     {
       "id": "2612.05879",
@@ -3063,7 +3216,8 @@
       "slug": "",
       "status": "Open",
       "group": "Words & orders",
-      "round": 3
+      "round": 3,
+      "number": 180
     },
     {
       "id": "2612.05879",
@@ -3076,7 +3230,8 @@
       "slug": "",
       "status": "Open",
       "group": "Words & orders",
-      "round": 3
+      "round": 3,
+      "number": 181
     },
     {
       "id": "2612.05879",
@@ -3089,7 +3244,8 @@
       "slug": "two-chain-root-obstruction",
       "status": "Partial",
       "group": "Words & orders",
-      "round": 3
+      "round": 3,
+      "number": 182
     },
     {
       "id": "2612.25513",
@@ -3102,7 +3258,8 @@
       "slug": "hofstadter-stability-components",
       "status": "Answer",
       "group": "Words & orders",
-      "round": 3
+      "round": 3,
+      "number": 183
     },
     {
       "id": "2612.25513",
@@ -3115,7 +3272,8 @@
       "slug": "",
       "status": "Open",
       "group": "Words & orders",
-      "round": 3
+      "round": 3,
+      "number": 184
     },
     {
       "id": "2612.24754",
@@ -3128,7 +3286,8 @@
       "slug": "",
       "status": "Open",
       "group": "Words & orders",
-      "round": 3
+      "round": 3,
+      "number": 185
     },
     {
       "id": "2612.26975",
@@ -3141,7 +3300,8 @@
       "slug": "",
       "status": "Open",
       "group": "Words & orders",
-      "round": 3
+      "round": 3,
+      "number": 186
     },
     {
       "id": "2612.41305",
@@ -3154,7 +3314,8 @@
       "slug": "",
       "status": "Open",
       "group": "Words & orders",
-      "round": 3
+      "round": 3,
+      "number": 187
     },
     {
       "id": "2612.41305",
@@ -3168,7 +3329,7 @@
       "status": "Answer",
       "group": "Words & orders",
       "round": 3,
-      "recent": true
+      "number": 188
     },
     {
       "id": "2612.41305",
@@ -3181,7 +3342,8 @@
       "slug": "matrix-completion-entropy",
       "status": "Answer",
       "group": "Words & orders",
-      "round": 3
+      "round": 3,
+      "number": 189
     },
     {
       "id": "2612.39016",
@@ -3194,7 +3356,8 @@
       "slug": "",
       "status": "Open",
       "group": "Words & orders",
-      "round": 3
+      "round": 3,
+      "number": 190
     },
     {
       "id": "2612.19942",
@@ -3207,7 +3370,8 @@
       "slug": "",
       "status": "Open",
       "group": "Words & orders",
-      "round": 3
+      "round": 3,
+      "number": 191
     },
     {
       "id": "2612.15624",
@@ -3220,7 +3384,8 @@
       "slug": "",
       "status": "Open",
       "group": "Words & orders",
-      "round": 3
+      "round": 3,
+      "number": 192
     },
     {
       "id": "2612.15624",
@@ -3233,7 +3398,8 @@
       "slug": "",
       "status": "Open",
       "group": "Words & orders",
-      "round": 3
+      "round": 3,
+      "number": 193
     },
     {
       "id": "2612.01228",
@@ -3246,7 +3412,8 @@
       "slug": "",
       "status": "Open",
       "group": "Words & orders",
-      "round": 3
+      "round": 3,
+      "number": 194
     },
     {
       "id": "2612.01228",
@@ -3259,7 +3426,8 @@
       "slug": "",
       "status": "Open",
       "group": "Words & orders",
-      "round": 3
+      "round": 3,
+      "number": 195
     },
     {
       "id": "2612.03228",
@@ -3267,12 +3435,14 @@
       "page": 11,
       "section": "Remark 4.4, closed forms",
       "question": "Can the two double sums for length-n inversion sequences avoiding 102 and 000, with or without rank fixed, be simplified to closed forms?",
-      "why": "Specializing the variable for distinct entries to one before extracting coefficients leaves one algebraic generating function.",
-      "test": "Direct enumeration gives total counts 1, 2, 5, 14, 40, 121 at lengths one through six. A simplification must preserve the first departure from the Catalan sequence at length five.",
-      "slug": "",
-      "status": "Open",
+      "why": "Mark the vertical slots in a path, sum over the number of blocks with a quadratic recurrence, then average a Laurent polynomial over the roots of unity.",
+      "test": "Each double sum reduces to a single power sum with 2n + 4 terms for n ≥ 3, evaluated exactly through n = 60. A sum-free simplification remains open here.",
+      "slug": "inversion-rotations",
+      "status": "Partial",
       "group": "Words & orders",
-      "round": 3
+      "round": 3,
+      "number": 196,
+      "recent": true
     },
     {
       "id": "2612.03228",
@@ -3280,12 +3450,14 @@
       "page": 11,
       "section": "Remark 4.4, bijective proof",
       "question": "Are there bijective proofs of Theorem 4.1 and Corollary 4.3 for inversion sequences refined by length and number of distinct entries?",
-      "why": "The difference of neighboring binomial coefficients suggests a reflection argument compatible with the rank statistic.",
-      "test": "With n distinct entries the inversion constraints force the sequence 0,1,…,n−1. The single term in Corollary 4.3 is then one, providing the diagonal boundary for a recursive bijection.",
-      "slug": "",
-      "status": "Open",
+      "why": "Place a north step first and a dummy UD step last. The two required zero drops in the final block explain the two subtractions in the formulas.",
+      "test": "A rotation bijection and two reversible cancellations give both formulas. The independent enumeration checks every inversion sequence through length nine.",
+      "slug": "inversion-rotations",
+      "status": "Answer",
       "group": "Words & orders",
-      "round": 3
+      "round": 3,
+      "number": 197,
+      "recent": true
     },
     {
       "id": "2612.19116",
@@ -3293,12 +3465,14 @@
       "page": 27,
       "section": "§11, multiplicative enumeration",
       "question": "Can one obtain a multiplicative asymptotic for the number of Class 10 permutations avoiding consecutive 123, 132 and 312?",
-      "why": "Theorem 1 controls the logarithm. The error there can still produce a large multiplicative factor after exponentiation.",
-      "test": "Exact counts through length seven are 1, 2, 3, 6, 13, 29 and 72. Separating the counts by ascent deficit exposes the saddle location needed for a multiplicative estimate.",
-      "slug": "",
-      "status": "Open",
+      "why": "Remove a moving pole from the generating function. The remaining coefficients have an interpretation using two branching processes with immigration.",
+      "test": "A proposed multiplicative equivalent uses a positive constant from the limiting population laws. Equivalently, multiply the central refined count by √(π/2) times the saddle scale. The factor reflects the parity constraint.",
+      "slug": "class-ten-deficit",
+      "status": "Answer",
       "group": "Words & orders",
-      "round": 3
+      "round": 3,
+      "number": 198,
+      "recent": true
     },
     {
       "id": "2612.19116",
@@ -3306,12 +3480,14 @@
       "page": 27,
       "section": "§11, central fluctuations",
       "question": "What is the distribution of the centered ascent deficit in Class 10?",
-      "why": "The large-deviation theorem locates the deficit near n/log n but does not establish a central limit theorem.",
-      "test": "Since Dₙ = n−2Hₙ, the deficit lies in one parity class. The curvature of (x−1−log x)/2 at x = 1 is 1/2, suggesting a candidate fluctuation scale √(2n)/log n. A large-deviation principle alone cannot justify it.",
-      "slug": "",
-      "status": "Open",
+      "why": "After normalization, the branching populations converge in mean square to continuous laws. Their distribution functions vary negligibly across the central window.",
+      "test": "Let x log(2x) = n and σ² = 2x²/(n+x). The proposed limit for (Dₙ−x)/σ is standard normal, with convergence of every fixed absolute moment. The same limit holds after subtracting the exact mean.",
+      "slug": "class-ten-deficit",
+      "status": "Answer",
       "group": "Words & orders",
-      "round": 3
+      "round": 3,
+      "number": 199,
+      "recent": true
     },
     {
       "id": "2612.19116",
@@ -3324,7 +3500,8 @@
       "slug": "zero-popularity-growth",
       "status": "Answer",
       "group": "Words & orders",
-      "round": 3
+      "round": 3,
+      "number": 200
     },
     {
       "id": "2612.13484",
@@ -3337,7 +3514,8 @@
       "slug": "",
       "status": "Open",
       "group": "Words & orders",
-      "round": 3
+      "round": 3,
+      "number": 201
     },
     {
       "id": "2612.13315",
@@ -3350,7 +3528,8 @@
       "slug": "",
       "status": "Open",
       "group": "Words & orders",
-      "round": 3
+      "round": 3,
+      "number": 202
     },
     {
       "id": "2612.31246",
@@ -3363,7 +3542,8 @@
       "slug": "",
       "status": "Open",
       "group": "Words & orders",
-      "round": 3
+      "round": 3,
+      "number": 203
     },
     {
       "id": "mse-104012",
@@ -3376,7 +3556,8 @@
       "status": "Answer",
       "url": "https://lefttosolve.com/p/mse-104012",
       "group": "Left to Solve",
-      "round": 3
+      "round": 3,
+      "number": 204
     },
     {
       "id": "mo-390413",
@@ -3389,7 +3570,8 @@
       "status": "Answer",
       "url": "https://lefttosolve.com/p/mo-390413",
       "group": "Left to Solve",
-      "round": 3
+      "round": 3,
+      "number": 205
     },
     {
       "id": "A403386",
@@ -3402,7 +3584,8 @@
       "status": "Answer",
       "url": "https://oeis.org/A403386",
       "group": "Lattice walks",
-      "round": 3
+      "round": 3,
+      "number": 206
     },
     {
       "id": "A403164",
@@ -3412,11 +3595,26 @@
       "group": "Permutations",
       "slug": "increasing-cycle-series",
       "status": "Answer",
-      "recent": true,
       "round": 4,
       "question": "Does the proposed generating function count permutations avoiding 123 with every cycle increasing from its smallest element?",
       "why": "A third three-cycle would force a 123. Split into zero, one and two three-cycles, then count the remaining symmetric blocks with Catalan series.",
-      "test": "Yes. The three contributions sum to the conjectured expression. For size six they give 20 + 12 + 1 = 33 permutations. The formula matches all 35 terms in the main OEIS entry."
+      "test": "Yes. The three contributions sum to the conjectured expression. For size six they give 20 + 12 + 1 = 33 permutations. The formula matches all 35 terms in the main OEIS entry.",
+      "number": 207
+    },
+    {
+      "id": "oeis-a381464",
+      "number": 208,
+      "source": "Thomas Scheuerle · OEIS A381464 · Left to Solve",
+      "url": "https://lefttosolve.com/p/oeis-a381464",
+      "section": "A381464, greedy rule",
+      "group": "Left to Solve",
+      "slug": "greedy-orbit-test",
+      "status": "Partial",
+      "recent": true,
+      "round": 5,
+      "question": "Does the short greedy rule for a(a(n)) = n a(n) always work and give the lexicographically first positive sequence? Is every free gap at most two?",
+      "why": "A free choice creates an infinite chain. A Fibonacci determinant bounds the first possible collision, allowing exact tests of disjointness for entire chains.",
+      "test": "A stronger algorithm always constructs the lexicographic minimum. The first 100,000 positions of the original rule are certified extendible. Keeping only its short check for all future steps is still conjectural."
     }
   ],
   "companion": [
@@ -3489,6 +3687,21 @@
       "section": "Increasing cycles",
       "version": "4.37.1",
       "check": "Lean proves the obstruction to three increasing three-cycles. Python checks the finite grids, all 35 published initial terms, small cases through size 12 and the final algebra. The enumeration is a written proof."
+    },
+    {
+      "slug": "greedy-orbit-test",
+      "name": "A finite collision test for the infinite chains of A381464",
+      "revision": "3e8cc9f43cf69ef0691283e4d1f999931fb3c742",
+      "files": [
+        "Collision.lean",
+        "README.md",
+        "verify.py"
+      ],
+      "version": "4.37.1",
+      "id": "oeis-a381464",
+      "collection": "external",
+      "section": "Infinite chains and lexicographic order",
+      "check": "Partial result. Lean checks the recurrence determinant, a coordinate bound and injectivity. Python certifies the first 100,000 choices using disjoint infinite chains. The original shortcut and unrestricted gap claim remain open here."
     }
   ]
 }
