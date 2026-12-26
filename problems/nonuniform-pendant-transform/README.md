@@ -35,7 +35,7 @@ These entries count zero and exactly one selected child. Two or more would viola
 
 $$A_v=P_v\prod_{e}(Z_e+O_e),\qquad B_v=z_v\prod_e Z_e.$$
 
-The subtrees interact only through the parent edge, proving the recurrence inductively. The answer is $A_{\rm root}+B_{\rm root}$. At fixed numerical activities this needs linear many additions and multiplications in the size of the incidence tree and its pendant data. For coefficient arrays, the cost of polynomial multiplication must also be included.
+The subtrees interact only through the parent edge, proving the recurrence inductively. The answer is $A_{\mathrm{root}}+B_{\mathrm{root}}$. At fixed numerical activities this needs linear many additions and multiplications in the size of the incidence tree and its pendant data. For coefficient arrays, the cost of polynomial multiplication must also be included.
 
 ## Checks
 
