@@ -6,7 +6,7 @@ $$
 n=(2+r)+(k-1)(2+s)
 $$
 
-points in $\mathbb R^d$ with an isolated vertex in the graph of partitions into $k$ nonempty parts with pairwise disjoint convex hulls. Edges move a single point. For $k=6$ the first sizes in dimensions $4,5,6,7$ are $17,18,23,24$. From dimension five on, even $n<3\cdot 2^{d-2}-1$ does not guarantee connectivity.
+points in $\mathbb R^d$ with an isolated vertex in the graph of partitions into $k$ nonempty parts with pairwise disjoint convex hulls. Edges move a single point. For $k=6$ the first sizes in dimensions $4,5,6,7$ are $17,18,23,24$. From dimension five on, even $n<3\cdot 2^{d-2}-1$ does not guarantee connectivity, already for six parts.
 
 ## Keep one endpoint thin
 
@@ -41,6 +41,16 @@ There are solutions tending to zero. Indeed, take a fixed linear right inverse f
 The combined affine span of the intersecting sets has all $m$ vertical directions by the pair condition. Its projection contains the endpoints of two skew lines, so its dimension is $d$. The equations for a crossing have two separate weight-sum rows and $d$ difference rows. Their rank is $d+2$ because the within-side directions span $\mathbb R^d$ when the two affine hulls meet and together span it. Fix all nonpivot coefficients at their positive values and solve for a nonsingular pivot block. Small perturbations preserve strict positivity. The original disjoint compact hulls also remain disjoint. Intersect these finitely many open conditions and choose a general-position perturbation there. Sorting along a generic direction supplies a second partition with singletons, hence disconnection.
 
 The choice of dimensions minimizes total size **within this pair-spanning construction**. The two smallest dimensions must sum to at least $m$, and each other one is at least the second smallest. A global minimum over all constructions remains unknown.
+
+## Even with a common radial center
+
+For $d\ge4$ one can also keep the disconnected example in **general position** for the radial graph of Definition 5.1. Require the projections onto the first three coordinates to be pairwise distinct as points, while keeping the projected hulls of different parts disjoint. This is possible because the original projected segments have positive separation and the extra distinctness condition is dense. The perturbation above can meet both requirements.
+
+Choose another partition by cutting a generic projected order into $k-1$ singletons and a remaining part. Both partitions admit strict pairwise separators $a\cdot x=c$ in projection. For the first extra coordinate $y_1$ replace each separator by
+$$
+a\cdot x-c(1-y_1/T)=0.
+$$
+These hyperplanes all contain the point with $x=0$, $y_1=T$ and the remaining coordinates zero. For sufficiently large common $T$ all signs on the finitely many relevant points are preserved. Thus the frozen vertex and a second vertex coexist even with this fixed center, and also in the graph allowing the center to vary. Isolation holds because ordinary transfers are already impossible. Small changes of the center are allowed by shifting each hyperplane parallel to itself, preserving all strict signs.
 
 ## Independent checks
 

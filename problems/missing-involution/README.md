@@ -17,8 +17,8 @@ Make one token for each unordered factorization $uv=N$, and one for each positiv
 4. For each split prime choose once and for all a factor $\pi_p$ of norm $p$. With $i_p=v_p(u), j_p=v_p(v)$ send a remaining pair to $(|x|,|y|,|y|)$ where
 $$
  x+y\sqrt{-2}
- =\prod_{p\ {\rm inert}}p^{i_p}
-  \prod_{p\ {\rm split}}\pi_p^{i_p}\bar\pi_p^{j_p}.
+ =\prod_{p\ {\mathrm{inert}}}p^{i_p}
+  \prod_{p\ {\mathrm{split}}}\pi_p^{i_p}\bar\pi_p^{j_p}.
 $$
 Send the triple back by factoring $x+y\sqrt{-2}$ and reading the exponents. Exchanging the two factors conjugates the product. Units and conjugation account for all sign choices. Neither coordinate vanishes because $N$ is odd and nonsquare. Thus the fourth rule is a bijection in both directions and the combined map is a fixed-point-free involution.
 

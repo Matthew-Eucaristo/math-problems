@@ -11,7 +11,7 @@ In a nonpath tree $T$ draw vertices independently and uniformly with replacement
 
 For every integer $j\ge0$,
 
-$$\Pr(M_{\rm fast}>j)\le\Pr(M_T>j)\le\Pr(M_{\rm slow}>j).$$
+$$\Pr(M_{\mathrm{fast}}>j)\le\Pr(M_T>j)\le\Pr(M_{\mathrm{slow}}>j).$$
 
 The same bounds hold for the expectations. Equality of expectations at either end requires the indicated local shape at each $v$ with $m_v\ge3$. With two branches, **any** split of their fixed total has exactly the same distribution. Thus the inequalities also hold when the connecting part varies with the order and the specified local data fixed.
 

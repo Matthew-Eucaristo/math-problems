@@ -15,11 +15,17 @@ In the second step choose a **vertex** of the donor's hull. This qualification m
 
 The $k$ ways of adding $z$ to $P$ form a complete component. A first change of any base label would induce a legal move of $P$ since every donor still has its other old point. This is impossible. Labels simply follow the parts along the path. A different vertex exists by sorting the old points by a generic linear functional, isolating the first $k-1$ as singletons, keeping the rest together and adding $z$ to that last part. This proves disconnection. The construction embeds unchanged in higher dimension.
 
+## An arbitrarily large minimum degree
+
+Add $t$ free points whose last $t$ coordinates are the distinct standard basis vectors, and give all old points zero in those coordinates. Different parts have disjoint sets of possible positive coordinates, so their hulls can only intersect in the old base. All assignments of the free points to the $k$ frozen pairs form a component, with adjacency exactly a change of one coordinate in a word of length $t$ over $k$ letters. Every assignment still has a base pair in each part.
+
+At any vertex, at most $k-1$ free points can be singleton parts because the base is nonempty. Each remaining free point can transfer to any other part. Distinct such transfers have distinct results: the pairs whose common-part relation changes are all pairs between the moving point and the rest of the source or destination. There are at least two of them, with a unique common endpoint. Therefore for $t\ge k$ the minimum degree is at least $(t-k+1)(k-1)$, while disconnection persists. This extension uses growing dimension.
+
 ## A dimension shift for the radial question
 
 In Definition 5.1 the graph $G_k^\circ(S)$ is induced by partitions admitting a common point of strict separating hyperplanes. Here take **only** a finite base $B\subset\mathbb R^m$, embedded as $(x,1)$ in $\mathbb R^{m+1}$. Each affine separator $a\cdot x=c$ becomes $a\cdot x-ct=0$. All lifted separators contain the origin and keep the same strict signs on the slice. Conversely ordinary hulls in that slice correspond exactly to the original hulls. Hence the entire graph, with every edge, is preserved even for the fixed center $0$.
 
-Apply this to Theorem 4.6 with $m=3$. For each $k\ge6$, **every ambient dimension at least four** admits a disconnected radial graph. In particular failure persists at every larger $k$ in the same dimension, answering the extension question on p. 27. Together with Theorem 5.10 this settles the universal threshold among ambient dimensions $d\ge3$ when all $k$ are allowed. The statement here only classifies $d\ge3$. This argument uses a flat configuration and makes no claim about full-dimensional general position, or the cases $k=4,5$ in higher dimensions.
+Apply this to Theorem 4.6 with $m=3$. For each $k\ge6$, **every ambient dimension at least four** admits a disconnected radial graph. In particular failure persists at every larger $k$ in the same dimension, answering the extension question on p. 27. Together with Theorem 5.10 this settles the universal threshold among ambient dimensions $d\ge3$ when all $k$ are allowed. The statement here only classifies $d\ge3$. The slice argument uses a flat configuration. The companion note on linear-size lifts gives a general-position radial construction. The cases $k=4,5$ in higher dimensions remain separate.
 
 ## Reproduce
 

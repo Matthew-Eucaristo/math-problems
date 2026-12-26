@@ -1,6 +1,6 @@
 # No atoms in the second-order tiling profile
 
-Xu, Hu, Wang, Wang and Zhu ask about atoms and support in [§12, p. 32 of *Exact Tiling Probabilities for Arbitrary Cardinalities*](https://arxiv.org/pdf/2612.30438v1#page=32). **The limiting law in Theorem 8.3 is atomless for every $m\ge5$.** We also give finite covers converging to its support and a dimension bound. In particular the support is a compact perfect null set for $m\ge7$. We do not determine the exact dimension or decide whether the support at six has interior.
+Xu, Hu, Wang, Wang and Zhu ask about atoms and support in [§12, p. 32 of *Exact Tiling Probabilities for Arbitrary Cardinalities*](https://arxiv.org/pdf/2612.30438v1#page=32). **The limiting law in Theorem 8.3 is atomless for every $m\ge5$.** We also give finite covers converging to its support and a dimension bound. In particular the support is a compact perfect null set for $m=5$ and $m\ge7$. We do not determine the exact dimension or decide whether the support at six has interior.
 
 One oscillation on each finite quotient has a guaranteed nonzero coefficient. After rescaling, this oscillation can still be detected on any fixed positive-measure subset. A flat portion of the profile would make it disappear there.
 
@@ -80,7 +80,7 @@ The sum is the full geometric product minus a finite sum. These covers converge 
 $$
  \min\left(1,\ \sum_{q\mid m}\frac1{m-m/q-2}\right).
 $$
-For $7\le m\le11$ direct substitution gives a strict bound below one. For $m\ge12$ use $\log_2 m<m/2-2$ and the fact that there are at most $\log_2 m$ primes. This proves the null-set claim.
+For $m=5$ the bound is $1/2$. For $7\le m\le11$ direct substitution gives a strict bound below one. For $m\ge12$ use $\log_2 m<m/2-2$ and the fact that there are at most $\log_2 m$ primes. This proves the null-set claim.
 
 ## Reproduction
 
