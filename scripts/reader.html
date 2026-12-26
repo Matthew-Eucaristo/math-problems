@@ -25,13 +25,23 @@ math[display=inline]{max-width:100%;vertical-align:middle;overflow:auto;display:
 table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:8px 12px;text-align:left}article li{margin-bottom:9px}
 .file{margin:8px 0;padding:12px 14px;background:white;border:1px solid var(--line);border-radius:7px}.file summary{color:var(--ink);font-family:var(--mono)}.file button{margin-top:10px}#archive{padding:18px 0 60px}.card:target,.file:target{border-color:var(--orange)}
 @media(max-width:760px){header,#cards{grid-template-columns:1fr;gap:12px}header{padding:25px 0 10px}.actions{gap:8px}.actions select{width:100%}.card,figure{padding:18px}.filters button{font-size:14px;padding:6px 9px}article{font-size:17px}.archive span{display:block}h2{font-size:30px}nav{gap:5px}.card h3{font-size:17px}}
+.formula{padding:12px 16px;background:#f1f4f5;line-height:1.6;font:14px/1.55 var(--mono);margin:8px 0 18px;border-radius:6px;overflow-wrap:anywhere}
+.Identity{background:#ede7f9;color:#553889}
+#round{max-width:100%}#cards>section{min-width:0}.card:target{outline:3px solid var(--green)}
+#pairDemo{font:16px/1.5 system-ui;margin-block:20px;background:#e8efec;border-radius:12px;padding:18px}
+#pairDemo svg{display:block;width:100%;height:auto}#pairDemo select{padding:5px 10px}
+#netDiagram{margin:20px 0;padding:18px;font:15px/1.6 system-ui}
+#netGrid{display:grid;grid-template-columns:repeat(14,1fr);max-width:520px;margin:auto}
+#netGrid span{aspect-ratio:1;display:grid;place-items:center;font:bold clamp(10px,2vw,17px) var(--mono);color:#10283e}
+#netDiagram select{padding:4px 12px}#netGrid .hole{background:#ffe0c0;color:#932806}#netGrid .overhang{outline:2px solid #bf502c}
+#netGrid .muted{opacity:.21}
 </style>
 <nav><a href="#index">● &nbsp;Proof Index</a><span>Matthew Eucaristo &nbsp;/&nbsp; 26 Dec 2026</span><a href="#archive">Earlier notes ↓</a></nav>
 <main><div id="index">
 <header><div><div class="label">RESEARCH NOTES &nbsp; / &nbsp; DECEMBER 2026</div>
-<h1>@@N@@ questions<span style="color:var(--orange)">.</span></h1>
-<p>@@P@@ recent papers, @@M@@ new research notes. Follow each question to its original page, inspect the argument and save the exact code used for checking.</p>
-<p>All notes and source files work offline. Paper links need an internet connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
+<h1>@@N@@ entries<span style="color:var(--orange)">.</span></h1>
+<p>@@Q@@ questions from @@P@@ recent papers, @@EXT@@ more from OEIS and Left to Solve, and @@I@@ empirical series identities evaluated with one shared proof. Browse @@M@@ notes, including earlier work.</p>
+<p>Read every note and save its code offline. <a href="#cube-net-distance">Explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
 <figure><div class="label">FIG. 01 &nbsp; / &nbsp; GEOMETRY</div><h3>How many points keep six parts frozen?</h3>
 <p>Each part is a group of points. In a frozen partition every transfer would make two convex hulls intersect. Compare the sizes of two constructions.</p>
 <label for="dimension">Dimension <output id="dim">5</output></label>
@@ -39,9 +49,9 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <div class="legend">Repeated doubling <strong id="old"></strong></div><div class="bar old"><span style="width:100%"></span></div>
 <div class="legend">Shared directions <strong id="new"></strong></div><div class="bar"><span id="short"></span></div>
 <p><a href="#thin-lift">See the construction and proof →</a></p></figure></header>
-<div class="band"><b>Answer</b> covers the stated question under its assumptions. <b>Partial</b> covers a subcase, bound or restriction. <b>Open</b> gives a starting test or approach. Several questions can share a note. Formal checks apply only to the named Lean statements. These AI-assisted drafts carry no claim of priority, peer review or acceptance by Left to Solve.</div>
-<div class="actions"><input id="search" type="search" aria-label="Search the questions" placeholder="Search a question, paper, author or arXiv ID…"><select id="subject" aria-label="Filter by subject"><option value="">All subjects</option>@@GROUPS@@</select></div>
-<div class="filters"><button data-filter="" aria-pressed="true">All @@N@@</button><button data-filter="Answer">Answers @@Answer@@</button><button data-filter="Partial">Partial @@Partial@@</button><button data-filter="Open">Open @@Open@@</button><span id="matches" aria-live="polite" class="compact"></span></div>
+<div class="band"><b>Identity</b> labels one exact substitution into a common theorem. The original conjectures are Simon Plouffe’s. OEIS data and adapted formulas © OEIS Foundation, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <b>Answer</b> covers the stated question under its assumptions. <b>Partial</b> covers a subcase, bound or restriction. <b>Open</b> gives a starting test or approach. Several questions can share a note. Formal checks apply only to the named Lean statements. These AI-assisted drafts carry no claim of priority, peer review or acceptance by Left to Solve.</div>
+<div class="actions"><input id="search" type="search" aria-label="Search the questions" placeholder="Search a question, source, author or ID…"><select id="round" aria-label="Research round"><option value="">All rounds</option><option value="3">Latest · @@LATEST@@</option><option value="2">First 100</option></select><select id="subject" aria-label="Filter by subject"><option value="">All subjects</option>@@GROUPS@@</select></div>
+<div class="filters"><button data-filter="" aria-pressed="true">All @@N@@</button><button data-filter="Answer">Answers @@Answer@@</button><button data-filter="Partial">Partial @@Partial@@</button><button data-filter="Open">Open @@Open@@</button><button data-filter="Identity">Identities @@I@@</button><span id="matches" aria-live="polite" class="compact"></span></div>
 <p id="empty" hidden>No matches. <button id="reset">Reset filters</button></p>
 <div id="cards">@@CARDS@@</div>
 <section id="checks"><h2>Finite checks on open questions</h2>
@@ -65,19 +75,63 @@ function filter(){
  const q=norm($('search').value).trim().split(/\s+/),group=$('subject').value;
  let count=0;
  cards.forEach((c,i)=>{
-   c.hidden=Boolean((group && c.dataset.group!==group)||(status && c.dataset.status!==status)||!q.every(t=>corpus[i].includes(t)));
+   c.hidden=Boolean(($('round').value && c.dataset.round!==$('round').value)||(group && c.dataset.group!==group)||(status && c.dataset.status!==status)||!q.every(t=>corpus[i].includes(t)));
    if(!c.hidden)count++;
  });
  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===status)));
  $('matches').textContent=count+' shown';$('empty').hidden=count>0;
 }
-function reset(){status='';$('search').value='';$('subject').value='';filter()}
+function reset(){status='';$('round').value='';$('search').value='';$('subject').value='';filter()}
 buttons.forEach(b=>b.onclick=()=>{status=b.dataset.filter;filter()});
-$('search').oninput=filter;$('subject').onchange=filter;$('reset').onclick=reset;filter();
+$('search').oninput=filter;$('subject').onchange=filter;$('round').onchange=filter;$('reset').onclick=reset;filter();
 all('button[data-name]').forEach(b=>b.onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b.nextElementSibling.textContent],{type:'text/plain;charset=utf-8'}));
  a.download=b.dataset.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 });
+// Enumerate matchings by the first uncovered point, independently of the sum formula.
+const pairNote=$('distinct-pair-differences');
+if(pairNote){
+ const demo=document.createElement('div'); demo.id='pairDemo';
+ demo.innerHTML='<label>Number of pairs &nbsp; <select id="pairCount"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label><svg viewBox="0 0 560 182" role="img" aria-label="Matching on numbered points"></svg><label for="example">Matching <output id="exampleLabel"></output></label><input id="example" type="range" min="1" value="1"><p id="lengths"></p>';
+ pairNote.querySelector('aside').after(demo);
+ let examples=[],n;
+ function draw(){
+   const index=Number($('example').value),p=examples[index-1],x=i=>20+520*(i-1)/(n-1);
+   $('exampleLabel').textContent=index+' of '+examples.length;
+   $('lengths').textContent='All lengths differ. In order of left endpoint they are '+p.map(([i,j])=>j-i).join(', ')+'.';
+   demo.querySelector('svg').innerHTML=p.map(([i,j],k)=>'<path d="M '+x(i)+' 151 Q '+(x(i)+x(j))/2+' '+(151-(x(j)-x(i))*.54)+' '+x(j)+' 151" fill="none" stroke="'+['#14634e','#a13c22','#7653a0','#2b68a8','#a47100','#55313f'][k]+'" stroke-width="3"/>').join('')+
+   Array.from({length:n},(_,i)=>'<circle cx="'+x(i+1)+'" cy="151" r="5" fill="#13243a"/><text x="'+x(i+1)+'" y="177" text-anchor="middle">'+(i+1)+'</text>').join('');
+ }
+ function rebuild(){
+   n=2*Number($('pairCount').value);examples=[];
+   function visit(free,p,used){
+     if(!free.length){examples.push(p);return}
+     const [a,...rest]=free;
+     for(const b of rest)if(!used.includes(b-a))visit(rest.filter(v=>v!==b),[...p,[a,b]],[...used,b-a]);
+   }
+   visit(Array.from({length:n},(_,i)=>i+1),[],[]);
+   $('example').max=examples.length;$('example').value=1;draw();
+ }
+ $('pairCount').onchange=rebuild;$('example').oninput=draw;rebuild();
+}
+const netNote=$('cube-net-distance');
+if(netNote){
+ const ascii=netNote.querySelector('pre code'),rows=ascii.textContent.trim().split('\n');
+ const diagram=document.createElement('figure');diagram.id='netDiagram';
+ diagram.innerHTML='<div id="netGrid" role="img" aria-label="24 labeled cube nets. Two holes and two exterior squares are marked."></div><figcaption><label>Highlight a piece &nbsp; <select id="netChoice"><option value="">All 24</option></select></label><p>The two crosses mark holes. Orange outlines mark the two protruding squares. Each letter covers six cells.</p></figcaption>';
+ ascii.parentElement.replaceWith(diagram);
+ for(const c of 'ABCDEFGHIJKLMNOPQRSTUVWX') $('netChoice').add(new Option(c,c));
+ rows.forEach((s,i)=>Array.from(s).forEach((c,j)=>{
+   const cell=document.createElement('span'),inner=i>0&&i<13&&j>0&&j<13;
+   if(c!=='.'){
+     cell.textContent=c;cell.dataset.letter=c;
+     cell.style.background='hsl('+((c.charCodeAt(0)-65)*137.5%360)+' 55% 78%)';
+     if(!inner)cell.className='overhang';
+   }else if(inner){cell.textContent='×';cell.className='hole'}
+   $('netGrid').append(cell);
+ }));
+ $('netChoice').onchange=()=>all('#netGrid [data-letter]').forEach(c=>c.classList.toggle('muted',Boolean($('netChoice').value&&c.dataset.letter!==$('netChoice').value)));
+}
 function route(){
  const dest=$(location.hash.slice(1)),article=dest?.closest('article');
  if(article && !$('index').hidden)scrollY0=window.scrollY;

@@ -36,10 +36,12 @@ def check_lean(folder, path, cache):
 def run():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('slugs',nargs='*',help='Only check these notes. Default is the entire reader.')
+    parser.add_argument('--sat',action='store_true',help='Also run the separate python-sat distance-two exclusion')
     args=parser.parse_args()
     if not __debug__:
         raise SystemExit('Keep assertions enabled')
-    notes=[x for x in json.loads((DOCS/'records.json').read_text()) if x.get('collection') in ('round2','26dec2026')]
+    notes=[x for x in json.loads((DOCS/'records.json').read_text()) if x.get('collection') in ('round2','round3','26dec2026')]
+    notes+=json.loads((DOCS/'questions.json').read_text())['companion']
     want=set(args.slugs)
     if want-set(x['slug'] for x in notes): parser.error('Unknown note')
     version=subprocess.check_output(['lean','--version'],text=True)
@@ -59,6 +61,13 @@ def run():
                 total+=check_lean(d,f,Path(t))
                 count+=1
         subprocess.run([sys.executable,'-I','-B','verify.py'],cwd=d,check=True)
+        if 'lower.py' in x['files']:
+            if args.sat:
+                subprocess.run([sys.executable,'-I','-B','lower.py'],cwd=d,check=True)
+            else:
+                print('Skipped distance-two SAT exclusion. Use --sat with python-sat installed.')
+        if 'decimal_check.py' in x['files']:
+            subprocess.run([sys.executable,'-I','-B','decimal_check.py'],cwd=d,check=True)
     if not want:
         for f in sorted((ROOT/'scripts/checks').glob('*.py')):
             print('Checking',f.name,flush=True)

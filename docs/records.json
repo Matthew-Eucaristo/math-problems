@@ -1,5 +1,639 @@
 [
   {
+    "id": "2612.41305",
+    "title": "A quadratic bound for Stanley--Wilf limits and weighted enumeration of pattern-avoiding matrices",
+    "authors": [
+      "Reza Rastegar"
+    ],
+    "date": "2026-12-24",
+    "paperVersion": 1,
+    "slug": "matrix-completion-entropy",
+    "name": "A completion criterion for exact extremal entropy",
+    "revision": "e625a30792c37aa494f1d1b3b79ea490e65ce912",
+    "files": [
+      "Diagonal.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "question": "When does the exponential growth rate of exact extremal avoiding matrices exist and equal the large-weight entropy?",
+    "section": "§7, exact extremizers",
+    "answer": "If every avoiding matrix extends by adding ones to a maximum matrix, each extremizer covers at most a small binomial tail of near-extremizers. This gives a sufficient condition, also stable under weight-preserving enumeration equivalences.",
+    "kind": "Proof",
+    "check": "Lean checks the lemmas identified in the note. The remaining argument is written out, with a separate Python check.",
+    "version": "4.37.1",
+    "edition": "December 2026",
+    "collection": "round3",
+    "sources": [
+      "2612.41305"
+    ]
+  },
+  {
+    "id": "2612.39958",
+    "title": "Approximating Wildfires with Graph Burning",
+    "authors": [
+      "Arianne Nantel",
+      "Erin Meger"
+    ],
+    "date": "2026-12-23",
+    "paperVersion": 1,
+    "slug": "wildfire-layers",
+    "name": "A triangle at the end of a path can delay ignition the longest",
+    "revision": "e625a30792c37aa494f1d1b3b79ea490e65ce912",
+    "files": [
+      "Layers.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "question": "At fixed order and positive drying rate, what is the greatest completion time of a connected planar graph over sources and initial data?",
+    "section": "§6, sharp planar bounds",
+    "answer": "At rate 1/20 and n ≥ 4 the sharp time is 11(n−2)+4, even over all connected graphs. The proof covers every positive rate up to one.",
+    "kind": "Proof",
+    "check": "Lean checks the lemmas identified in the note. The remaining argument is written out, with a separate Python check.",
+    "version": "4.37.1",
+    "edition": "December 2026",
+    "collection": "round3",
+    "sources": [
+      "2612.39958"
+    ]
+  },
+  {
+    "id": "2612.39958",
+    "title": "Approximating Wildfires with Graph Burning",
+    "authors": [
+      "Arianne Nantel",
+      "Erin Meger"
+    ],
+    "date": "2026-12-23",
+    "paperVersion": 1,
+    "slug": "wildfire-queue",
+    "name": "Computing every ignition time without visiting every tick",
+    "revision": "e625a30792c37aa494f1d1b3b79ea490e65ce912",
+    "files": [
+      "Events.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Can one compute the wildfire completion time exactly and bound the running time?",
+    "section": "§6, exact deterministic computation",
+    "answer": "The event queue takes O((n+m) log(2+n)) arithmetic operations per source. All dates agree with synchronous simulation on simple graphs through order five for four data sets.",
+    "kind": "Proof",
+    "check": "Lean checks the lemmas identified in the note. The remaining argument is written out, with a separate Python check.",
+    "version": "4.37.1",
+    "edition": "December 2026",
+    "collection": "round3",
+    "sources": [
+      "2612.39905",
+      "2612.39958"
+    ]
+  },
+  {
+    "id": "2612.39905",
+    "title": "Effects of Density Changes on a Novel Graph Burning Algorithm",
+    "authors": [
+      "Arianne Nantel",
+      "Arda Utku",
+      "Erin Meger"
+    ],
+    "date": "2026-12-23",
+    "paperVersion": 1,
+    "slug": "wildfire-trees",
+    "name": "The cost of a path depends on where its branches sit",
+    "revision": "e625a30792c37aa494f1d1b3b79ea490e65ce912",
+    "files": [
+      "README.md",
+      "Trees.lean",
+      "verify.py"
+    ],
+    "question": "How much can graph structure sharpen a general completion-time bound?",
+    "section": "§4, structure-dependent bounds",
+    "answer": "The maximum path sum of local delays gives the exact tree time. All root answers take two tree passes, checked on all labeled trees through order six.",
+    "kind": "Proof",
+    "check": "Lean checks the lemmas identified in the note. The remaining argument is written out, with a separate Python check.",
+    "version": "4.37.1",
+    "edition": "December 2026",
+    "collection": "round3",
+    "sources": [
+      "2612.39905",
+      "2612.39958"
+    ]
+  },
+  {
+    "id": "2612.37639",
+    "title": "Standard factorization of clustering words",
+    "authors": [
+      "Myles Dugas",
+      "Mélodie Lapointe"
+    ],
+    "date": "2026-12-22",
+    "paperVersion": 1,
+    "slug": "clustering-forest-arcs",
+    "name": "Generating all roots of the clustering forest",
+    "revision": "e625a30792c37aa494f1d1b3b79ea490e65ce912",
+    "files": [
+      "Arcs.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "question": "How can one generate all the clustering Lyndon words at the roots of the standard-factorization forest?",
+    "section": "§5, roots of the forest",
+    "answer": "Keep the single cycles whose two arcs from rank zero to rank one and back each contain a block end. Direct enumeration gives 2, 4, 8, 6, 16, 14, 22, 16 roots on exactly three letters at lengths 3 through 10.",
+    "kind": "Proof",
+    "check": "Lean checks the lemmas identified in the note. The remaining argument is written out, with a separate Python check.",
+    "version": "4.37.1",
+    "edition": "December 2026",
+    "collection": "round3",
+    "sources": [
+      "2612.37639"
+    ]
+  },
+  {
+    "id": "2612.37639",
+    "title": "Standard factorization of clustering words",
+    "authors": [
+      "Myles Dugas",
+      "Mélodie Lapointe"
+    ],
+    "date": "2026-12-22",
+    "paperVersion": 1,
+    "slug": "lyndon-coincidence-family",
+    "name": "Coincident Lyndon cuts do not force clustering",
+    "revision": "e625a30792c37aa494f1d1b3b79ea490e65ce912",
+    "files": [
+      "Cuts.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Must every Christoffel–Lyndon word be clustering?",
+    "section": "§4, final paragraph",
+    "answer": "The word acbacc has coincident cuts throughout its Lyndon factors and its rotation last column is cbccaa. This rules out an argument from coincidence alone. Checking the full definition in reference [11] remains essential.",
+    "kind": "Partial",
+    "check": "Lean checks the lemmas identified in the note. The remaining argument is written out, with a separate Python check.",
+    "version": "4.37.1",
+    "edition": "December 2026",
+    "collection": "round3",
+    "sources": [
+      "2612.37639"
+    ]
+  },
+  {
+    "id": "2612.33204",
+    "title": "The Budgetary Hierarchy of Partizan Octal Games",
+    "authors": [
+      "Kai Liang"
+    ],
+    "date": "2026-12-20",
+    "paperVersion": 1,
+    "slug": "octal-growth",
+    "name": "Thirteen nonregular octal outcome languages and seven classifications",
+    "revision": "e625a30792c37aa494f1d1b3b79ea490e65ce912",
+    "files": [
+      "Growth.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Does 0.31:0.17 admit a mixed budget, a finite outcome automaton, or neither?",
+    "section": "Problem 8.1, 0.31:0.17",
+    "answer": "Alternative (iii). The single-heap outcome is R from size 11. The finite prefix and tail together exclude one sign needed for a mixed budget.",
+    "kind": "Proof",
+    "check": "Lean checks the lemmas identified in the note. The remaining argument is written out, with a separate Python check.",
+    "version": "4.37.1",
+    "edition": "December 2026",
+    "collection": "round3",
+    "sources": [
+      "2612.33204"
+    ]
+  },
+  {
+    "id": "2612.33204",
+    "title": "The Budgetary Hierarchy of Partizan Octal Games",
+    "authors": [
+      "Kai Liang"
+    ],
+    "date": "2026-12-20",
+    "paperVersion": 1,
+    "slug": "octal-inert-singleton",
+    "name": "Five unresolved partizan codes have regular outcomes",
+    "revision": "e625a30792c37aa494f1d1b3b79ea490e65ce912",
+    "files": [
+      "Period.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Does 0.42:0.4 admit a mixed budget, a regular outcome language, or neither?",
+    "section": "Problem 8.1, 0.42:0.4",
+    "answer": "Alternative (ii). The common game 0.4 has a Grundy period of 34 starting at 54. The recurrence is checked through 177, then proved to continue by induction.",
+    "kind": "Proof",
+    "check": "Lean checks the lemmas identified in the note. The remaining argument is written out, with a separate Python check.",
+    "version": "4.37.1",
+    "edition": "December 2026",
+    "collection": "round3",
+    "sources": [
+      "2612.33204"
+    ]
+  },
+  {
+    "id": "2612.33204",
+    "title": "The Budgetary Hierarchy of Partizan Octal Games",
+    "authors": [
+      "Kai Liang"
+    ],
+    "date": "2026-12-20",
+    "paperVersion": 1,
+    "slug": "octal-semilinear",
+    "name": "A semilinear automaton gives no extra power for impartial octal outcomes",
+    "revision": "e625a30792c37aa494f1d1b3b79ea490e65ce912",
+    "files": [
+      "Collision.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Does semilinear automaton recognition allow more outcome languages than finite automata for impartial two-digit octal games?",
+    "section": "Problem 8.2, regular boundary for impartial codes",
+    "answer": "The collision proof forces bounded values. Each fiber is then ultimately periodic, so a finite automaton suffices. The argument extends to all impartial rules with at most two smaller heaps per move.",
+    "kind": "Proof",
+    "check": "Lean checks the lemmas identified in the note. The remaining argument is written out, with a separate Python check.",
+    "version": "4.37.1",
+    "edition": "December 2026",
+    "collection": "round3",
+    "sources": [
+      "2612.33204"
+    ]
+  },
+  {
+    "id": "2612.33204",
+    "title": "The Budgetary Hierarchy of Partizan Octal Games",
+    "authors": [
+      "Kai Liang"
+    ],
+    "date": "2026-12-20",
+    "paperVersion": 1,
+    "slug": "octal-up-tail",
+    "name": "A common infinitesimal tail resolves three octal games",
+    "revision": "e625a30792c37aa494f1d1b3b79ea490e65ce912",
+    "files": [
+      "README.md",
+      "Tail.lean",
+      "verify.py"
+    ],
+    "question": "Is the proposed infinitesimal formula for 0.72:0.31 valid for all heap sizes?",
+    "section": "§6.3 and Problem 8.7, 0.72:0.31",
+    "answer": "Size two has value minus up. For every h ≥ 4 the value is (h−4) copies of up plus star, with star included exactly for odd h. Exactly the even sizes belong to the up support.",
+    "kind": "Proof",
+    "check": "Lean checks the lemmas identified in the note. The remaining argument is written out, with a separate Python check.",
+    "version": "4.37.1",
+    "edition": "December 2026",
+    "collection": "round3",
+    "sources": [
+      "2612.33204"
+    ]
+  },
+  {
+    "id": "2612.32287",
+    "title": "Slow Coloring of Ferrers Rook Graphs",
+    "authors": [
+      "Thomas Mahoney",
+      "Joe Rose IV"
+    ],
+    "date": "2026-12-19",
+    "paperVersion": 1,
+    "slug": "ferrers-rook-four",
+    "name": "Slow coloring on every Ferrers board in a 4 × 5 box",
+    "revision": "e625a30792c37aa494f1d1b3b79ea490e65ce912",
+    "files": [
+      "First.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Does slow coloring on every m by n rectangular rook graph with m ≤ n cost exactly m·n(n+1)/2?",
+    "section": "Conjecture 3.10",
+    "answer": "The full 4 by 4 and 4 by 5 boards have exact minimax costs 40 and 60. A bitset sweep covers every nonempty marking.",
+    "kind": "Partial",
+    "check": "Lean checks the lemmas identified in the note. The remaining argument is written out, with a separate Python check.",
+    "version": "4.37.1",
+    "edition": "December 2026",
+    "collection": "round3",
+    "sources": [
+      "2612.32287"
+    ]
+  },
+  {
+    "id": "2612.31793",
+    "title": "A New Combinatorial Game, LinkStones: Definition and Properties",
+    "authors": [
+      "Hiromi Oginuma",
+      "Masato Shinoda"
+    ],
+    "date": "2026-12-19",
+    "paperVersion": 1,
+    "slug": "linkstones-blocks",
+    "name": "When can the second player win LinkStones on a tree of cliques?",
+    "revision": "e625a30792c37aa494f1d1b3b79ea490e65ce912",
+    "files": [
+      "Blocks.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Can the perfect matching criterion for LinkStones on trees extend to another graph class?",
+    "section": "§6, extension of Theorem 12",
+    "answer": "On block graphs the second player wins exactly with a cover by blocks each having two private vertices. All 4,447 labeled block graphs of order six pass direct minimax.",
+    "kind": "Proof",
+    "check": "Lean checks the lemmas identified in the note. The remaining argument is written out, with a separate Python check.",
+    "version": "4.37.1",
+    "edition": "December 2026",
+    "collection": "round3",
+    "sources": [
+      "2612.31793"
+    ]
+  },
+  {
+    "id": "2612.29991",
+    "title": "The k-metric dimension of joins and lexicographic products of graphs",
+    "authors": [
+      "Murad ul Islam Khan",
+      "Sakander Hayat",
+      "Ghulam Haidar"
+    ],
+    "date": "2026-12-18",
+    "paperVersion": 1,
+    "slug": "cone-adjacency-excess",
+    "name": "Exact excess at four and the linear slopes for joining a vertex",
+    "revision": "e625a30792c37aa494f1d1b3b79ea490e65ce912",
+    "files": [
+      "Packing.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Can an eleven-vertex H have a feasible 4-adjacency generator after joining a universal vertex and an increase in 4-adjacency dimension greater than four?",
+    "section": "Remark 7.4, smallest counterexample",
+    "answer": "No. Repairing deficient traces shows an excess of five requires a basis of at least eight, hence order at least twelve.",
+    "kind": "Proof",
+    "check": "Lean checks the lemmas identified in the note. The remaining argument is written out, with a separate Python check.",
+    "version": "4.37.1",
+    "edition": "December 2026",
+    "collection": "round3",
+    "sources": [
+      "2612.29991"
+    ]
+  },
+  {
+    "id": "2612.31667",
+    "title": "Counting Invariant Spanning Trees of Symmetric Graphs",
+    "authors": [
+      "Adriana Ortiz-Aquino",
+      "Malcolm Gabbard"
+    ],
+    "date": "2026-12-18",
+    "paperVersion": 1,
+    "slug": "invariant-tree-maximizers",
+    "name": "A five-vertex exception for invariant spanning trees",
+    "revision": "e625a30792c37aa494f1d1b3b79ea490e65ce912",
+    "files": [
+      "Bounds.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "question": "For n≥5, must every graph maximizing the number of invariant spanning trees among connected graphs with nontrivial automorphisms have just one transposition generating its group?",
+    "section": "Conjecture 1",
+    "answer": "At n=5 a universal vertex joined to P₄ beats all graphs of the proposed type. Orbit bounds and finite checks prove the corrected condition for n≥6.",
+    "kind": "Counterexample",
+    "check": "Lean checks the lemmas identified in the note. The remaining argument is written out, with a separate Python check.",
+    "version": "4.37.1",
+    "edition": "December 2026",
+    "collection": "round3",
+    "sources": [
+      "2612.31667"
+    ]
+  },
+  {
+    "id": "2612.31391",
+    "title": "Sharp Bounds for the Reduced Sigma Index of Trees",
+    "authors": [
+      "Jasem Hamoud"
+    ],
+    "date": "2026-12-18",
+    "paperVersion": 1,
+    "slug": "tree-sigma-extrema",
+    "name": "Sharp tree Sigma bounds and extremal trees",
+    "revision": "e625a30792c37aa494f1d1b3b79ea490e65ce912",
+    "files": [
+      "README.md",
+      "Sigma.lean",
+      "verify.py"
+    ],
+    "question": "What sharp upper bound for the sum of squared degree differences over tree edges follows from the order and maximum degree?",
+    "section": "§7, upper bound",
+    "answer": "An exact recurrence gives all values. A linear bound is attained at n≡1 mod Δ. Prüfer enumeration checks all orders through ten.",
+    "kind": "Proof",
+    "check": "Lean checks the lemmas identified in the note. The remaining argument is written out, with a separate Python check.",
+    "version": "4.37.1",
+    "edition": "December 2026",
+    "collection": "round3",
+    "sources": [
+      "2612.31391"
+    ]
+  },
+  {
+    "id": "2612.35806",
+    "title": "Long non-transitive cycles of dice",
+    "authors": [
+      "Vadim Genkin"
+    ],
+    "date": "2026-12-15",
+    "paperVersion": 1,
+    "slug": "dice-cycle-exponent",
+    "name": "The exponential growth rate of non-transitive dice cycles is two",
+    "revision": "e625a30792c37aa494f1d1b3b79ea490e65ce912",
+    "files": [
+      "Correction.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Does log₂ c(n)/n converge for the longest cycle length in Genkin’s minimal-advantage dice graph?",
+    "section": "Problem 11.1, first question",
+    "answer": "Independent adjustments for color pairs give every length up to 4^(n−O(n^(2/3) log n)), so the limit is 2. Lean checks the arithmetic and Python constructs complete examples.",
+    "kind": "Proof",
+    "check": "Lean checks the lemmas identified in the note. The remaining argument is written out, with a separate Python check.",
+    "version": "4.37.1",
+    "edition": "December 2026",
+    "collection": "round3",
+    "sources": [
+      "2612.35806"
+    ]
+  },
+  {
+    "id": "2612.22879",
+    "title": "A sharp edge bound for graphs without k-blocks",
+    "authors": [
+      "Joseph Devine"
+    ],
+    "date": "2026-12-14",
+    "paperVersion": 1,
+    "slug": "four-block-minimum-degree",
+    "name": "Minimum degree four forces a connected 4-inseparable set",
+    "revision": "e625a30792c37aa494f1d1b3b79ea490e65ce912",
+    "files": [
+      "Corners.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "question": "What is the least minimum degree forcing a k-block for each k≥4?",
+    "section": "Problem 7.1",
+    "answer": "The smallest-side argument gives δ₄=4. The checker exhausts minimum-degree-four graphs through order seven. Larger k remain open here.",
+    "kind": "Partial",
+    "check": "Lean checks the lemmas identified in the note. The remaining argument is written out, with a separate Python check.",
+    "version": "4.37.1",
+    "edition": "December 2026",
+    "collection": "round3",
+    "sources": [
+      "2612.22879"
+    ]
+  },
+  {
+    "id": "2612.14788",
+    "title": "Avoiding All Patterns Except One",
+    "authors": [
+      "Karolína Jediná",
+      "Vít Jelínek"
+    ],
+    "date": "2026-12-09",
+    "paperVersion": 1,
+    "slug": "admissible-overlap-limits",
+    "name": "How likely is a prescribed admissible-overlap set?",
+    "revision": "e625a30792c37aa494f1d1b3b79ea490e65ce912",
+    "files": [
+      "README.md",
+      "Tail.lean",
+      "verify.py"
+    ],
+    "question": "What fraction of permutations have admissible overlaps precisely {0,1,n}, or a fixed set X with n appended, as n grows?",
+    "section": "§5, concluding remarks",
+    "answer": "A first-extra-overlap recurrence gives all finite values. The limiting series has a factorial error bound and gives about 0.427218619920270 for X = {0,1}. All profiles were checked through size eight.",
+    "kind": "Proof",
+    "check": "Lean checks the lemmas identified in the note. The remaining argument is written out, with a separate Python check.",
+    "version": "4.37.1",
+    "edition": "December 2026",
+    "collection": "round3",
+    "sources": [
+      "2612.14788"
+    ]
+  },
+  {
+    "id": "2612.25513",
+    "title": "General Initial Words and Positive Perturbations of Hofstadter Recursions: Gaussian Profiles and Exact Tail Stability",
+    "authors": [
+      "Marco Mantovanelli"
+    ],
+    "date": "2026-12-03",
+    "paperVersion": 1,
+    "slug": "hofstadter-stability-components",
+    "name": "The only free coordinates are the never-read ones",
+    "revision": "e625a30792c37aa494f1d1b3b79ea490e65ce912",
+    "files": [
+      "Monotone.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Is every unpinned bipartite component isolated in the canonical prefix graph for Hofstadter delays 3 and 6?",
+    "section": "§10, finite graph criterion",
+    "answer": "The six residue formulas give two monotone maps reversing the sign of a finitely supported integer function. Both functions vanish, leaving only the 12M−3 never-read positions free. Direct graph construction agrees for every seed through length 16.",
+    "kind": "Proof",
+    "check": "Lean checks the lemmas identified in the note. The remaining argument is written out, with a separate Python check.",
+    "version": "4.37.1",
+    "edition": "December 2026",
+    "collection": "round3",
+    "sources": [
+      "2612.25513"
+    ]
+  },
+  {
+    "id": "2612.05879",
+    "title": "Equitable Increasing Decompositions of Permutations",
+    "authors": [
+      "Mathilde Bouvel",
+      "Guillaume Fertin",
+      "Stéphane Vialette"
+    ],
+    "date": "2026-12-03",
+    "paperVersion": 1,
+    "slug": "prime-strip-profiles",
+    "name": "Realizing every increasing-root profile at lengths pᵃq",
+    "revision": "e625a30792c37aa494f1d1b3b79ea490e65ce912",
+    "files": [
+      "Bridges.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "question": "For which lengths n is every upward-closed subset of the proper nontrivial divisors realizable as the increasing-root counts of a permutation?",
+    "section": "§5.2, realizable profiles",
+    "answer": "A construction by redistributed value intervals realizes every profile for all such lengths with p and q distinct primes. A separate assignment search checks every construction at 6, 10, 12, 18 and 20.",
+    "kind": "Partial",
+    "check": "Lean checks the lemmas identified in the note. The remaining argument is written out, with a separate Python check.",
+    "version": "4.37.1",
+    "edition": "December 2026",
+    "collection": "round3",
+    "sources": [
+      "2612.05879"
+    ]
+  },
+  {
+    "id": "2612.05879",
+    "title": "Equitable Increasing Decompositions of Permutations",
+    "authors": [
+      "Mathilde Bouvel",
+      "Guillaume Fertin",
+      "Stéphane Vialette"
+    ],
+    "date": "2026-12-03",
+    "paperVersion": 1,
+    "slug": "two-chain-root-obstruction",
+    "name": "The unique obstruction to pairing two odd increasing chains",
+    "revision": "e625a30792c37aa494f1d1b3b79ea490e65ce912",
+    "files": [
+      "Parity.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Can one characterize the permutations realizing specified profiles, including the unique examples with a 2-root but no p-root at lengths 2p?",
+    "section": "§5.2, structure of witnesses",
+    "answer": "For odd m ≥ 3, a permutation on 2m entries with a 2-root but no m-root must be two increasing length-m blocks in descending value order. The converse holds as well.",
+    "kind": "Partial",
+    "check": "Lean checks the lemmas identified in the note. The remaining argument is written out, with a separate Python check.",
+    "version": "4.37.1",
+    "edition": "December 2026",
+    "collection": "round3",
+    "sources": [
+      "2612.05879"
+    ]
+  },
+  {
+    "id": "2612.19116",
+    "title": "Asymptotic popularities of consecutive patterns in permutations",
+    "authors": [
+      "Igor Kleiner"
+    ],
+    "date": "2026-12-02",
+    "paperVersion": 2,
+    "slug": "zero-popularity-growth",
+    "name": "A growth criterion for deleting rare consecutive patterns",
+    "revision": "e625a30792c37aa494f1d1b3b79ea490e65ce912",
+    "files": [
+      "Blocks.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Which additional growth or structural hypotheses ensure that deleting a consecutive pattern of zero limiting popularity preserves all other limiting popularities?",
+    "section": "§11, deletion of rare patterns",
+    "answer": "At positive factorial-normalized growth, a disjoint-window estimate proves that simultaneous deletion of any fixed collection of zero-popularity patterns preserves growth. Differentiability of the original normalized log moment functions then preserves all other limits.",
+    "kind": "Proof",
+    "check": "Lean checks the lemmas identified in the note. The remaining argument is written out, with a separate Python check.",
+    "version": "4.37.1",
+    "edition": "December 2026",
+    "collection": "round3",
+    "sources": [
+      "2612.19116"
+    ]
+  },
+  {
     "id": "2612.41240",
     "title": "Recursive Comparison and Canonical Forms for Invertible Subgroups of Blocking Universes",
     "authors": [

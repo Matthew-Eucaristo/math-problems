@@ -474,6 +474,350 @@
       ],
       "date": "2026-12-24",
       "paperVersion": 1
+    },
+    {
+      "id": "2612.01228",
+      "title": "The growth and enumeration of triangular norms on finite chains",
+      "authors": [
+        "Amir Saki",
+        "Usef Faghihi"
+      ],
+      "date": "2026-12-01",
+      "paperVersion": 2
+    },
+    {
+      "id": "2612.03228",
+      "title": "(102,000)-avoiding inversion sequences: Bijections with 4-ary trees and refined enumeration",
+      "authors": [
+        "Soon-Yi Kang",
+        "Sangwook Kim",
+        "Seonkyung Kim",
+        "Seunghyun Seo"
+      ],
+      "date": "2026-12-02",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.05879",
+      "title": "Equitable Increasing Decompositions of Permutations",
+      "authors": [
+        "Mathilde Bouvel",
+        "Guillaume Fertin",
+        "Stéphane Vialette"
+      ],
+      "date": "2026-12-03",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.13315",
+      "title": "2-Colored Noncrossing Set Partitions and 1234-Avoiding Permutations",
+      "authors": [
+        "Seongjune Han",
+        "Anna Pun",
+        "Catherine Yan",
+        "Chenchen Zhao"
+      ],
+      "date": "2026-12-08",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.13484",
+      "title": "Mixing Time of a Random Transpositions Chain on Dyck Paths",
+      "authors": [
+        "Gabriel Najmias",
+        "Prasad Tetali"
+      ],
+      "date": "2026-12-08",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.14788",
+      "title": "Avoiding All Patterns Except One",
+      "authors": [
+        "Karolína Jediná",
+        "Vít Jelínek"
+      ],
+      "date": "2026-12-09",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.15624",
+      "title": "Binary words avoiding the fourth Zimin pattern: the exact threshold f(4,2)=18615",
+      "authors": [
+        "Mikhail Gruznov"
+      ],
+      "date": "2026-12-09",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.19116",
+      "title": "Asymptotic popularities of consecutive patterns in permutations",
+      "authors": [
+        "Igor Kleiner"
+      ],
+      "date": "2026-12-02",
+      "paperVersion": 2
+    },
+    {
+      "id": "2612.19942",
+      "title": "Order-two orbits and orthomesy on alternating sign matrices and totally symmetric self-complementary plane partitions",
+      "authors": [
+        "Cade Gibson",
+        "Jessica Striker"
+      ],
+      "date": "2026-12-12",
+      "paperVersion": 2
+    },
+    {
+      "id": "2612.22879",
+      "title": "A sharp edge bound for graphs without k-blocks",
+      "authors": [
+        "Joseph Devine"
+      ],
+      "date": "2026-12-14",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.24754",
+      "title": "Enumeration of rich words",
+      "authors": [
+        "Daniel Gabrić"
+      ],
+      "date": "2026-12-15",
+      "paperVersion": 2
+    },
+    {
+      "id": "2612.25513",
+      "title": "General Initial Words and Positive Perturbations of Hofstadter Recursions: Gaussian Profiles and Exact Tail Stability",
+      "authors": [
+        "Marco Mantovanelli"
+      ],
+      "date": "2026-12-03",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.26975",
+      "title": "Skew blocks and the generating function for 1324-avoiding permutations",
+      "authors": [
+        "Miklós Bóna"
+      ],
+      "date": "2026-12-16",
+      "paperVersion": 2
+    },
+    {
+      "id": "2612.29991",
+      "title": "The k-metric dimension of joins and lexicographic products of graphs",
+      "authors": [
+        "Murad ul Islam Khan",
+        "Sakander Hayat",
+        "Ghulam Haidar"
+      ],
+      "date": "2026-12-18",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.30869",
+      "title": "On the Chromatic Spectrum and the Difference Between the Chromatic Numbers of Voloshin Triple Systems",
+      "authors": [
+        "Mario Gionfriddo",
+        "Vitaly Voloshin"
+      ],
+      "date": "2026-12-18",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.31246",
+      "title": "On extending (co)switching to d-complete posets",
+      "authors": [
+        "Kelsey Brown",
+        "Maria Gillespie"
+      ],
+      "date": "2026-12-18",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.31272",
+      "title": "Acyclic and star colorings of hypercubes, grids and tori",
+      "authors": [
+        "Alaittin Kırtışoğlu"
+      ],
+      "date": "2026-12-18",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.31388",
+      "title": "Linear Colourings and Treedepth of Graph Products",
+      "authors": [
+        "Gholam Hossein Fath-Tabar",
+        "Saeid Alikhani"
+      ],
+      "date": "2026-12-18",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.31391",
+      "title": "Sharp Bounds for the Reduced Sigma Index of Trees",
+      "authors": [
+        "Jasem Hamoud"
+      ],
+      "date": "2026-12-18",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.31667",
+      "title": "Counting Invariant Spanning Trees of Symmetric Graphs",
+      "authors": [
+        "Adriana Ortiz-Aquino",
+        "Malcolm Gabbard"
+      ],
+      "date": "2026-12-18",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.32287",
+      "title": "Slow Coloring of Ferrers Rook Graphs",
+      "authors": [
+        "Thomas Mahoney",
+        "Joe Rose IV"
+      ],
+      "date": "2026-12-19",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.33736",
+      "title": "The Cost of a Clique",
+      "authors": [
+        "Himaghna Roy Choudhury",
+        "Vivaan Rao"
+      ],
+      "date": "2026-12-20",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.35150",
+      "title": "A Note on Adjacent Vertex Distinguishing Total Colorings of Direct and Skew Products of Graphs",
+      "authors": [
+        "Vandita Narayan Kamat",
+        "Srinivasa Rao Kola"
+      ],
+      "date": "2026-12-21",
+      "paperVersion": 2
+    },
+    {
+      "id": "2612.35698",
+      "title": "Unimodality of Domination Polynomials of Trees with Small Domination Gaps",
+      "authors": [
+        "Matthew Schaller"
+      ],
+      "date": "2026-12-21",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.35793",
+      "title": "2-Quasi-bisections of Cubic Graphs with Oddness Four",
+      "authors": [
+        "Jiaying Liao",
+        "Siyan Liu"
+      ],
+      "date": "2026-12-09",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.35806",
+      "title": "Long non-transitive cycles of dice",
+      "authors": [
+        "Vadim Genkin"
+      ],
+      "date": "2026-12-15",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.36828",
+      "title": "Induced minors, tree-independence number, and even-hole-free layered wheels",
+      "authors": [
+        "Amir Nikabadi",
+        "Paweł Rzążewski"
+      ],
+      "date": "2026-12-22",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.37639",
+      "title": "Standard factorization of clustering words",
+      "authors": [
+        "Myles Dugas",
+        "Mélodie Lapointe"
+      ],
+      "date": "2026-12-22",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.37885",
+      "title": "Improved Bounds for Spanning Tree Embeddings and Tree-Wheel Ramsey Numbers",
+      "authors": [
+        "Sayan Gupta"
+      ],
+      "date": "2026-12-22",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.39016",
+      "title": "Unimodality of the hypersimplex",
+      "authors": [
+        "Karim Adiprasito",
+        "Mingzhi Zhang"
+      ],
+      "date": "2026-12-23",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.39530",
+      "title": "Brooks' theorem for signed subcubic graphs",
+      "authors": [
+        "Chenxing Li",
+        "Zhouningxin Wang"
+      ],
+      "date": "2026-12-23",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.39905",
+      "title": "Effects of Density Changes on a Novel Graph Burning Algorithm",
+      "authors": [
+        "Arianne Nantel",
+        "Arda Utku",
+        "Erin Meger"
+      ],
+      "date": "2026-12-23",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.39958",
+      "title": "Approximating Wildfires with Graph Burning",
+      "authors": [
+        "Arianne Nantel",
+        "Erin Meger"
+      ],
+      "date": "2026-12-23",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.41305",
+      "title": "A quadratic bound for Stanley--Wilf limits and weighted enumeration of pattern-avoiding matrices",
+      "authors": [
+        "Reza Rastegar"
+      ],
+      "date": "2026-12-24",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.41364",
+      "title": "The stability threshold for colouring reconfiguration",
+      "authors": [
+        "Wouter Cames van Batenburg"
+      ],
+      "date": "2026-12-24",
+      "paperVersion": 1
     }
   ],
   "questions": [
@@ -1676,6 +2020,1441 @@
       "slug": "",
       "group": "Graphs",
       "status": "Open"
+    },
+    {
+      "id": "2612.35806",
+      "version": 1,
+      "page": 18,
+      "section": "Problem 11.1, first question",
+      "question": "Does log₂ c(n)/n converge for the longest cycle length in Genkin’s minimal-advantage dice graph?",
+      "why": "The known lower exponent exceeds 1.728 and the vertex count gives 2 as an upper bound.",
+      "test": "Independent adjustments for color pairs give every length up to 4^(n−O(n^(2/3) log n)), so the limit is 2. Lean checks the arithmetic and Python constructs complete examples.",
+      "slug": "dice-cycle-exponent",
+      "status": "Answer",
+      "group": "Graphs",
+      "round": 3
+    },
+    {
+      "id": "2612.35806",
+      "version": 1,
+      "page": 18,
+      "section": "Problem 11.1, density and Conjecture 11.3 on p. 19",
+      "question": "Does a longest directed dice cycle cover a positive fraction of all dice for all large n, or even a fraction tending to one?",
+      "why": "A sharp exponential growth rate allows substantial losses in the fraction covered.",
+      "test": "Track the number of base dice per block. The helper construction loses a subexponential factor and does not establish positive density.",
+      "slug": "",
+      "status": "Open",
+      "group": "Graphs",
+      "round": 3
+    },
+    {
+      "id": "2612.35806",
+      "version": 1,
+      "page": 18,
+      "section": "Problem 11.1, packing density",
+      "question": "Does the largest union of disjoint directed cycles in Gₙ cover a fraction tending to one of the n-sided dice?",
+      "why": "Packing permits several cycles and admits an assignment formulation.",
+      "test": "Look for a partial permutation with few missing vertices using the exact win counts. An assignment dual can certify an upper bound.",
+      "slug": "",
+      "status": "Open",
+      "group": "Graphs",
+      "round": 3
+    },
+    {
+      "id": "2612.35806",
+      "version": 1,
+      "page": 19,
+      "section": "Conjecture 11.2",
+      "question": "Is the circumference of Gₙ equal to the maximum number of dice covered by vertex-disjoint cycles for every n≥7?",
+      "why": "An optimal cycle assignment may separate into many components.",
+      "test": "Try switching two arcs of an optimal assignment to merge cycles while retaining the prescribed win counts. Failure for one assignment cannot disprove the conjecture.",
+      "slug": "",
+      "status": "Open",
+      "group": "Graphs",
+      "round": 3
+    },
+    {
+      "id": "2612.35806",
+      "version": 1,
+      "page": 19,
+      "section": "Problem 11.4",
+      "question": "Does Gₙ contain directed cycles of every length from 3 through its circumference for each n≥7?",
+      "why": "The previous consecutive range is linear in n.",
+      "test": "The construction proves an initial interval reaching 4^(n−O(n^(2/3) log n)) for large n. It leaves the lengths near the actual maximum unresolved.",
+      "slug": "dice-cycle-exponent",
+      "status": "Partial",
+      "group": "Graphs",
+      "round": 3
+    },
+    {
+      "id": "2612.22879",
+      "version": 1,
+      "page": 18,
+      "section": "Problem 7.1",
+      "question": "What is the least minimum degree forcing a k-block for each k≥4?",
+      "why": "This asks for a set of at least k vertices no two separated by fewer than k other vertices.",
+      "test": "The smallest-side argument gives δ₄=4. The checker exhausts minimum-degree-four graphs through order seven. Larger k remain open here.",
+      "slug": "four-block-minimum-degree",
+      "status": "Partial",
+      "group": "Graphs",
+      "round": 3
+    },
+    {
+      "id": "2612.22879",
+      "version": 1,
+      "page": 18,
+      "section": "Problem 7.2",
+      "question": "Does every minimum- or average-degree bound forcing a k-block also guarantee a connected induced k-inseparable set of size at least k?",
+      "why": "Connecting paths for inseparability may run outside the set.",
+      "test": "The proof for minimum degree four and k=4 produces a connected set. It does not treat the average-degree threshold or general k.",
+      "slug": "four-block-minimum-degree",
+      "status": "Partial",
+      "group": "Graphs",
+      "round": 3
+    },
+    {
+      "id": "2612.31667",
+      "version": 1,
+      "page": 11,
+      "section": "Conjecture 1",
+      "question": "For n≥5, must every graph maximizing the number of invariant spanning trees among connected graphs with nontrivial automorphisms have just one transposition generating its group?",
+      "why": "The tree must be fixed setwise by the full automorphism group.",
+      "test": "At n=5 a universal vertex joined to P₄ beats all graphs of the proposed type. Orbit bounds and finite checks prove the corrected condition for n≥6.",
+      "slug": "invariant-tree-maximizers",
+      "status": "Answer",
+      "group": "Graphs",
+      "round": 3
+    },
+    {
+      "id": "2612.31391",
+      "version": 1,
+      "page": 8,
+      "section": "§7, upper bound",
+      "question": "What sharp upper bound for the sum of squared degree differences over tree edges follows from the order and maximum degree?",
+      "why": "Knowing the degree sequence alone leaves the placement of edges unresolved.",
+      "test": "An exact recurrence gives all values. A linear bound is attained at n≡1 mod Δ. Prüfer enumeration checks all orders through ten.",
+      "slug": "tree-sigma-extrema",
+      "status": "Answer",
+      "group": "Graphs",
+      "round": 3
+    },
+    {
+      "id": "2612.31391",
+      "version": 1,
+      "page": 8,
+      "section": "§7, extremizers for Theorem 4.3",
+      "question": "Which trees minimize the Sigma index at fixed order n and leaf count ℓ?",
+      "why": "A fixed leaf count restricts the total excess of branch degrees over two.",
+      "test": "An exact recurrence generates all minimizers. For ℓ≥3 and n≥2ℓ−2 the minimum is 2ℓ+2 max(0,3ℓ−2−n) with explicit subdivision rules.",
+      "slug": "tree-sigma-extrema",
+      "status": "Answer",
+      "group": "Graphs",
+      "round": 3
+    },
+    {
+      "id": "2612.29991",
+      "version": 1,
+      "page": 26,
+      "section": "Remark 7.4, smallest counterexample",
+      "question": "Can an eleven-vertex H have a feasible 4-adjacency generator after joining a universal vertex and an increase in 4-adjacency dimension greater than four?",
+      "why": "The paper narrows the smallest possible example to order eleven or twelve.",
+      "test": "No. Repairing deficient traces shows an excess of five requires a basis of at least eight, hence order at least twelve.",
+      "slug": "cone-adjacency-excess",
+      "status": "Answer",
+      "group": "Graphs",
+      "round": 3
+    },
+    {
+      "id": "2612.29991",
+      "version": 1,
+      "page": 26,
+      "section": "Remark 7.4, linear bounds",
+      "question": "For k=4 and 5, can the k-adjacency dimension after joining a universal vertex be bounded by (k−1)/(k−2) times its old value plus a constant?",
+      "why": "The paper’s example forces this slope.",
+      "test": "Yes. Charge disjoint deficient traces to the basis and use a common repair for intersecting traces at k=5. Lean checks the local inequalities.",
+      "slug": "cone-adjacency-excess",
+      "status": "Answer",
+      "group": "Graphs",
+      "round": 3
+    },
+    {
+      "id": "2612.29991",
+      "version": 1,
+      "page": 26,
+      "section": "Remark 7.4, exact excess",
+      "question": "What is the maximum increase E₄(s) in 4-adjacency dimension after joining a universal vertex when the original dimension is at most s and the join is feasible?",
+      "why": "This refines the linear growth estimate by tracking the entire integer function.",
+      "test": "The repair bound and the paper’s constructions give 1+⌊s/2⌋ for s≥8. A finite basis enumeration checks the remaining feasible sizes.",
+      "slug": "cone-adjacency-excess",
+      "status": "Answer",
+      "group": "Graphs",
+      "round": 3
+    },
+    {
+      "id": "2612.41364",
+      "version": 1,
+      "page": 7,
+      "section": "§6, individual graphs",
+      "question": "How can one determine the least k(G) for which every palette of size at least k(G) gives recoloring diameter n+ν(G), with ν the matching number?",
+      "why": "This threshold can depend on more than the largest degree.",
+      "test": "The four-vertex path has diameter six at four colors by exhaustive breadth-first search. Run the same test across smaller palette sizes to locate a threshold.",
+      "slug": "",
+      "status": "Open",
+      "group": "Graphs",
+      "round": 3
+    },
+    {
+      "id": "2612.41364",
+      "version": 1,
+      "page": 7,
+      "section": "§6, planar graphs",
+      "question": "What is the stability threshold for proper vertex recoloring on planar graphs of maximum degree at most Δ?",
+      "why": "The permutation constructions for unrestricted graphs may violate planarity.",
+      "test": "The four-cycle has recoloring diameter six with both three and four colors. To sharpen the general bound, track which large conflict patterns can be planar.",
+      "slug": "",
+      "status": "Open",
+      "group": "Graphs",
+      "round": 3
+    },
+    {
+      "id": "2612.30869",
+      "version": 1,
+      "page": 9,
+      "section": "Problem 1",
+      "question": "Which 1-factorizations used to double a Voloshin triple system preserve its minimum number of colors?",
+      "why": "Every triple must receive exactly two colors, sharply restricting each new perfect matching.",
+      "test": "Fix an old minimum coloring. In its matching, an old vertex of color c permits either a monochromatic edge of a different color or an edge with exactly one endpoint of color c.",
+      "slug": "",
+      "status": "Open",
+      "group": "Graphs",
+      "round": 3
+    },
+    {
+      "id": "2612.30869",
+      "version": 1,
+      "page": 10,
+      "section": "Problem 2",
+      "question": "Does every system obtained by repeated doubling from the three-point triple have exactly one feasible color count h at order 2ʰ−1?",
+      "why": "The gap-free theorem leaves open whether the interval collapses.",
+      "test": "Exact restricted-growth enumeration in the checker gives only three colors for the doubled seven-point system.",
+      "slug": "",
+      "status": "Open",
+      "group": "Graphs",
+      "round": 3
+    },
+    {
+      "id": "2612.30869",
+      "version": 1,
+      "page": 10,
+      "section": "Problem 3",
+      "question": "Under what conditions does doubling remove existing gaps in a Voloshin triple system’s feasible color counts?",
+      "why": "The extension of each old coloring can be studied separately.",
+      "test": "Track which counts extend with no new color, then compare their union with the always available one-new-color extensions.",
+      "slug": "",
+      "status": "Open",
+      "group": "Graphs",
+      "round": 3
+    },
+    {
+      "id": "2612.30869",
+      "version": 1,
+      "page": 10,
+      "section": "Problem 4",
+      "question": "Which other constructions of Voloshin triple systems preserve gap-free spectra?",
+      "why": "Consecutive feasible counts in the inputs need not certify extremality after combining systems.",
+      "test": "For a candidate construction prove an interval of attainable counts and independently bound both endpoints using restrictions to the input subsystems.",
+      "slug": "",
+      "status": "Open",
+      "group": "Graphs",
+      "round": 3
+    },
+    {
+      "id": "2612.30869",
+      "version": 1,
+      "page": 10,
+      "section": "Problem 5",
+      "question": "What are the exact feasible sets of Steiner-loop products, and when does the sumset inclusion become equality?",
+      "why": "Product colorings can introduce color counts beyond those obtained by adding factor counts.",
+      "test": "Restrict a coloring to each factor and then compare cross-factor triples with the color patterns allowed within factors.",
+      "slug": "",
+      "status": "Open",
+      "group": "Graphs",
+      "round": 3
+    },
+    {
+      "id": "2612.30869",
+      "version": 1,
+      "page": 10,
+      "section": "Problem 6",
+      "question": "What are the sharp asymptotic constants for the maximum feasible color-count spread D(v) and the least order attaining spread at least d?",
+      "why": "The constructions establish logarithmic spread along a sequence of orders.",
+      "test": "Track both parameters under repeated products. An improvement for one small factor could sharpen the asymptotic construction.",
+      "slug": "",
+      "status": "Open",
+      "group": "Graphs",
+      "round": 3
+    },
+    {
+      "id": "2612.31388",
+      "version": 1,
+      "page": 18,
+      "section": "Question 1",
+      "question": "Determine the linear chromatic number of every rectangular grid. Does it always equal treedepth?",
+      "why": "Each simple path must contain a color appearing just once.",
+      "test": "The checker finds linear chromatic number and treedepth both three on 2×2 and both four on 2×3. Larger grids require pruning equivalent boundary states.",
+      "slug": "",
+      "status": "Open",
+      "group": "Graphs",
+      "round": 3
+    },
+    {
+      "id": "2612.31388",
+      "version": 1,
+      "page": 18,
+      "section": "Question 2",
+      "question": "For nonempty trees T and U, does td(T □ U) ≤ 2χlin(T □ U)−1 hold?",
+      "why": "The proven ladder case permits only one factor of order two.",
+      "test": "Beyond ladders try pairs of branching trees. Use long simple paths to lower-bound the linear coloring number before testing a separating vertex.",
+      "slug": "",
+      "status": "Open",
+      "group": "Graphs",
+      "round": 3
+    },
+    {
+      "id": "2612.31388",
+      "version": 1,
+      "page": 18,
+      "section": "Question 3",
+      "question": "When χlin(G)=td(G), must χlin(G ∘ H) equal order(H)(td(G)−1)+χlin(H) for every nonempty H?",
+      "why": "The paper establishes sufficiency for certain bases with dominating edges.",
+      "test": "Look for bases of treedepth at least four where deleting vertices can destroy equality. Test independent fibers first to make color reuse attractive.",
+      "slug": "",
+      "status": "Open",
+      "group": "Graphs",
+      "round": 3
+    },
+    {
+      "id": "2612.33736",
+      "version": 1,
+      "page": 60,
+      "section": "Question 22.1",
+      "question": "Is the deterministic diagonal online Ramsey number for Kₖ versus Kₖ equal to 2^((2/3+o(1))k)?",
+      "why": "A matching upper bound would identify the leading exponent.",
+      "test": "Separate the number of exposed vertices from the number of queried edges in a builder strategy. Charge each discarded candidate only once.",
+      "slug": "",
+      "status": "Open",
+      "group": "Graphs",
+      "round": 3
+    },
+    {
+      "id": "2612.33736",
+      "version": 1,
+      "page": 60,
+      "section": "Question 22.2",
+      "question": "For b=1/p≥2, does the median budget for finding a Kₖ by adaptive random-edge queries satisfy f(Kₖ,p)≥k^(−C)b^θₖ with one absolute C, using θₖ from equation (1.5)?",
+      "why": "A bound with a constant depending on the polynomial range of b is already known.",
+      "test": "Inspect loss terms involving log b in the sparse lower bound. These are the terms that cannot be absorbed uniformly into powers of k.",
+      "slug": "",
+      "status": "Open",
+      "group": "Graphs",
+      "round": 3
+    },
+    {
+      "id": "2612.33736",
+      "version": 1,
+      "page": 60,
+      "section": "Question 22.3",
+      "question": "For fixed k≥10, what is the optimal success probability for finding a random Kₖ between query budgets b⁶ and b^θₖ, where b=1/p?",
+      "why": "The known multiplier law fails sufficiently far below threshold in some residue classes.",
+      "test": "Compare budget exponents at which alternative probing policies exchange dominance, starting with k=11 and 12.",
+      "slug": "",
+      "status": "Open",
+      "group": "Graphs",
+      "round": 3
+    },
+    {
+      "id": "2612.35150",
+      "version": 2,
+      "page": 7,
+      "section": "Concluding discussion, total coloring",
+      "question": "Does the Δ+2 total coloring bound hold for a direct product whose two factors each need maximum degree plus one edge colors?",
+      "why": "The coloring must separate incident and adjacent objects, including both ends of each edge.",
+      "test": "Try a common vertex palette across layers, then inspect the edge lists left in each matched pair of layers.",
+      "slug": "",
+      "status": "Open",
+      "group": "Graphs",
+      "round": 3
+    },
+    {
+      "id": "2612.35150",
+      "version": 2,
+      "page": 7,
+      "section": "Concluding discussion, distinguishing totals",
+      "question": "Does the Δ+3 adjacent-vertex-distinguishing total coloring bound hold for direct products when both factors are class II?",
+      "why": "Ordinary total coloring need not distinguish incident color sets at adjacent vertices.",
+      "test": "Track missing colors at the product vertices. An edge recoloring must preserve properness and keep the two endpoint signatures distinct from those of all neighbors.",
+      "slug": "",
+      "status": "Open",
+      "group": "Graphs",
+      "round": 3
+    },
+    {
+      "id": "2612.35150",
+      "version": 2,
+      "page": 7,
+      "section": "Concluding discussion, odd clique orders",
+      "question": "What is the exact adjacent-vertex-distinguishing total chromatic number of Kₘ × Kₙ for odd m and n?",
+      "why": "Regularity forces every vertex to use the same number of incident colors.",
+      "test": "For a palette two above the degree, record the unique missing color at each vertex and test whether these labels form a proper coloring.",
+      "slug": "",
+      "status": "Open",
+      "group": "Graphs",
+      "round": 3
+    },
+    {
+      "id": "2612.35793",
+      "version": 1,
+      "page": 1,
+      "section": "Conjecture 1.1",
+      "question": "Does every bridgeless cubic graph except Petersen admit equal black and white classes with monochromatic components of order at most two?",
+      "why": "The two classes must each induce a matching plus isolated vertices.",
+      "test": "The checker confirms the Petersen obstruction by exhausting balanced splits and also checks the cubic four-vertex complete graph.",
+      "slug": "",
+      "status": "Open",
+      "group": "Graphs",
+      "round": 3
+    },
+    {
+      "id": "2612.35793",
+      "version": 1,
+      "page": 1,
+      "section": "Conjecture 1.2",
+      "question": "Does every cubic graph admit a two-color split with monochromatic components of order at most two and class sizes differing by at most two?",
+      "why": "The allowance of two extra vertices in one class can sidestep parity obstructions to exact balance.",
+      "test": "The checker finds a split with difference two for Petersen. The paper handles bridgeless cubic graphs of oddness four.",
+      "slug": "",
+      "status": "Open",
+      "group": "Graphs",
+      "round": 3
+    },
+    {
+      "id": "2612.31272",
+      "version": 1,
+      "page": 9,
+      "section": "Conjecture 5.1(i)",
+      "question": "Does every d-dimensional hypercube with d≥3 have an acyclic coloring with at most ⌈d/2⌉+2 colors?",
+      "why": "Each pair of color classes must induce a forest.",
+      "test": "When extending to the next pair of dimensions, maintain the connected components for every pair of colors and reject insertions closing a cycle.",
+      "slug": "",
+      "status": "Open",
+      "group": "Graphs",
+      "round": 3
+    },
+    {
+      "id": "2612.31272",
+      "version": 1,
+      "page": 9,
+      "section": "Conjecture 5.1(ii)",
+      "question": "Does every d-dimensional hypercube with d≥3 have a star coloring with at most ⌈d/2⌉+3 colors?",
+      "why": "Every two-color path on four distinct vertices is forbidden.",
+      "test": "A search can reject a partial coloring as soon as it creates an alternating three-edge path. Coordinate symmetries reduce the possible first layers.",
+      "slug": "",
+      "status": "Open",
+      "group": "Graphs",
+      "round": 3
+    },
+    {
+      "id": "2612.35698",
+      "version": 1,
+      "page": 1,
+      "section": "Introduction, arbitrary gap",
+      "question": "Are the domination polynomial coefficients of every tree unimodal?",
+      "why": "Theorem 1.1 covers gaps at most eight between minimum and maximum sizes of minimal dominating sets.",
+      "test": "A double star with three leaves per hub has positive coefficients 1, 6, 17, 26, 22, 8, 1 in ascending degree. A counterexample search needs larger gaps.",
+      "slug": "",
+      "status": "Open",
+      "group": "Graphs",
+      "round": 3
+    },
+    {
+      "id": "2612.32287",
+      "version": 1,
+      "page": 16,
+      "section": "Conjecture 3.10",
+      "question": "Does optimal slow coloring on the m by n rook graph, n≥m, cost exactly m n(n+1)/2?",
+      "why": "In each round Painter may choose a matching of marked cells.",
+      "test": "Full minimax gives cost 12 on the 2 by 3 board. A proof for all sizes would need to control future losses after an unbalanced move.",
+      "slug": "",
+      "status": "Open",
+      "group": "Graphs",
+      "round": 3
+    },
+    {
+      "id": "2612.32287",
+      "version": 1,
+      "page": 16,
+      "section": "Conjecture 3.12",
+      "question": "Is the slow-coloring value of every Ferrers rook graph equal to its minimum proper color sum?",
+      "why": "The source handles three rows. Unequal row lengths can change which maximum matchings are safe.",
+      "test": "The checker finds both values equal to 10 for the Ferrers shape (3,2,1), using marked-set recursion and all-remaining-set recursion independently.",
+      "slug": "",
+      "status": "Open",
+      "group": "Graphs",
+      "round": 3
+    },
+    {
+      "id": "2612.37885",
+      "version": 1,
+      "page": 2,
+      "section": "Conjecture 1",
+      "question": "For m≥2 and n≥2m+1, does every n-vertex tree of maximum degree at most n−2m+2 satisfy R(T,W₂ₘ)=2n−1?",
+      "why": "The source proves a sufficient order condition quadratic in m.",
+      "test": "Investigate trees just below the current order threshold with most leaves at a single vertex. Their complements must avoid the target wheel.",
+      "slug": "",
+      "status": "Open",
+      "group": "Graphs",
+      "round": 3
+    },
+    {
+      "id": "2612.36828",
+      "version": 1,
+      "page": 26,
+      "section": "Question 6.5",
+      "question": "Does any even-hole-free layered wheel in Sintiari and Trotignon’s Construction 3.6 contain K₃,₃ as an induced minor?",
+      "why": "The paper proves a planarity statement for a related construction with cyclic layers.",
+      "test": "Compare the possible connected branch sets near the endpoints of path layers with those permitted in the cyclic-layer proof.",
+      "slug": "",
+      "status": "Open",
+      "group": "Graphs",
+      "round": 3
+    },
+    {
+      "id": "2612.39530",
+      "version": 1,
+      "page": 19,
+      "section": "Problem 4.1",
+      "question": "For every odd Δ>3, are there finitely many signed graphs of maximum degree Δ that are circularly Δ-critical, up to switching isomorphism?",
+      "why": "Criticality means that deleting any vertex or edge restores a circular Δ-coloring.",
+      "test": "Normalize the signs on a spanning tree before testing the remaining edge signs. Verify both kinds of deletion for each candidate.",
+      "slug": "",
+      "status": "Open",
+      "group": "Graphs",
+      "round": 3
+    },
+    {
+      "id": "2612.39958",
+      "version": 1,
+      "page": 6,
+      "section": "§6, exact deterministic computation",
+      "question": "Can one compute the wildfire completion time exactly and bound the running time?",
+      "why": "A forecast changes only when a new neighbor ignites. Batch ties before updating anyone’s exposure.",
+      "test": "The event queue takes O((n+m) log(2+n)) arithmetic operations per source. All dates agree with synchronous simulation on simple graphs through order five for four data sets.",
+      "slug": "wildfire-queue",
+      "status": "Answer",
+      "group": "Games & strategies",
+      "round": 3
+    },
+    {
+      "id": "2612.39958",
+      "version": 1,
+      "page": 6,
+      "section": "§6, sharp planar bounds",
+      "question": "At fixed order and positive drying rate, what is the greatest completion time of a connected planar graph over sources and initial data?",
+      "why": "Two adjacent distance layers control how many neighbors can still be unburned. A terminal triangle can cost more time than an extra path edge.",
+      "test": "At rate 1/20 and n ≥ 4 the sharp time is 11(n−2)+4, even over all connected graphs. The proof covers every positive rate up to one.",
+      "slug": "wildfire-layers",
+      "status": "Answer",
+      "group": "Games & strategies",
+      "round": 3
+    },
+    {
+      "id": "2612.39905",
+      "version": 1,
+      "page": 4,
+      "section": "§4, structure-dependent bounds",
+      "question": "How much can graph structure sharpen a general completion-time bound?",
+      "why": "On a tree a vertex can only start drying from its parent if nonsource drynesses are below one.",
+      "test": "The maximum path sum of local delays gives the exact tree time. All root answers take two tree passes, checked on all labeled trees through order six.",
+      "slug": "wildfire-trees",
+      "status": "Answer",
+      "group": "Games & strategies",
+      "round": 3
+    },
+    {
+      "id": "2612.39905",
+      "version": 1,
+      "page": 4,
+      "section": "§4, edge-dependent rates",
+      "question": "How can the model incorporate different drying rates on individual edges?",
+      "why": "Summing rates on active edges keeps the model local while allowing different drying speeds.",
+      "test": "The exact event algorithm handles arbitrary nonnegative rational edge rates and detects stalled vertices. Coupling the rates to a capacity-constrained flow remains outside this result.",
+      "slug": "wildfire-queue",
+      "status": "Partial",
+      "group": "Games & strategies",
+      "round": 3
+    },
+    {
+      "id": "2612.39958",
+      "version": 1,
+      "page": 6,
+      "section": "Table 6 and discussion, unexplained variation",
+      "question": "What graph feature can affect completion time beyond density, clustering and eccentricity?",
+      "why": "Concentrating high-degree internal vertices on the same route raises a weighted path length without changing the degree sequence.",
+      "test": "Two trees with 6m+3 vertices and identical summary statistics take 30m+1 and 26m+1 ticks at rate 1/20. This gives a mechanism, leaving statistical attribution in the simulated data open.",
+      "slug": "wildfire-trees",
+      "status": "Partial",
+      "group": "Games & strategies",
+      "round": 3
+    },
+    {
+      "id": "2612.31793",
+      "version": 1,
+      "page": 12,
+      "section": "§6, extension of Theorem 12",
+      "question": "Can the perfect matching criterion for LinkStones on trees extend to another graph class?",
+      "why": "For cliques joined at cut vertices, every sibling in a block becomes available together. The incidence tree separates the remaining play.",
+      "test": "On block graphs the second player wins exactly with a cover by blocks each having two private vertices. All 4,447 labeled block graphs of order six pass direct minimax.",
+      "slug": "linkstones-blocks",
+      "status": "Answer",
+      "group": "Games & strategies",
+      "round": 3
+    },
+    {
+      "id": "2612.31793",
+      "version": 1,
+      "page": 12,
+      "section": "§6, strong solutions",
+      "question": "Can one give a winning move from every winning reachable position of LinkStones?",
+      "why": "Messages on the incidence tree identify which frontier branches can be won independently.",
+      "test": "For a block graph, fill every frontier vertex sending a winning message to its parent block. If none send one, the nonempty occupied position loses. General graphs remain open.",
+      "slug": "linkstones-blocks",
+      "status": "Partial",
+      "group": "Games & strategies",
+      "round": 3
+    },
+    {
+      "id": "2612.33204",
+      "version": 1,
+      "page": 19,
+      "section": "Problem 8.1, 0.42:0.4",
+      "question": "Does 0.42:0.4 admit a mixed budget, a regular outcome language, or neither?",
+      "why": "Removing an inert singleton from the result of a common split duplicates the extra move available to Left.",
+      "test": "Alternative (ii). The common game 0.4 has a Grundy period of 34 starting at 54. The recurrence is checked through 177, then proved to continue by induction.",
+      "slug": "octal-inert-singleton",
+      "status": "Answer",
+      "group": "Games & strategies",
+      "round": 3
+    },
+    {
+      "id": "2612.33204",
+      "version": 1,
+      "page": 19,
+      "section": "Problem 8.1, 0.43:0.41",
+      "question": "Does 0.43:0.41 admit a mixed budget, a regular outcome language, or neither?",
+      "why": "Removing an inert singleton from the result of a common split duplicates the extra move available to Left.",
+      "test": "Alternative (ii). The common game 0.41 has a Grundy period of 34 starting at 34. The recurrence is checked through 137, then proved to continue by induction.",
+      "slug": "octal-inert-singleton",
+      "status": "Answer",
+      "group": "Games & strategies",
+      "round": 3
+    },
+    {
+      "id": "2612.33204",
+      "version": 1,
+      "page": 19,
+      "section": "Problem 8.1, 0.46:0.44",
+      "question": "Does 0.46:0.44 admit a mixed budget, a regular outcome language, or neither?",
+      "why": "Removing an inert singleton from the result of a common split duplicates the extra move available to Left.",
+      "test": "Alternative (ii). The common game 0.44 has a Grundy period of 24 starting at 143. The recurrence is checked through 335, then proved to continue by induction.",
+      "slug": "octal-inert-singleton",
+      "status": "Answer",
+      "group": "Games & strategies",
+      "round": 3
+    },
+    {
+      "id": "2612.33204",
+      "version": 1,
+      "page": 19,
+      "section": "Problem 8.1, 0.47:0.45",
+      "question": "Does 0.47:0.45 admit a mixed budget, a regular outcome language, or neither?",
+      "why": "Removing an inert singleton from the result of a common split duplicates the extra move available to Left.",
+      "test": "Alternative (ii). The common game 0.45 has a Grundy period of 20 starting at 498. The recurrence is checked through 1037, then proved to continue by induction.",
+      "slug": "octal-inert-singleton",
+      "status": "Answer",
+      "group": "Games & strategies",
+      "round": 3
+    },
+    {
+      "id": "2612.33204",
+      "version": 1,
+      "page": 19,
+      "section": "Problem 8.1, 4.6:4.4",
+      "question": "Does 4.6:4.4 admit a mixed budget, a regular outcome language, or neither?",
+      "why": "Removing an inert singleton from the result of a common split duplicates the extra move available to Left.",
+      "test": "Alternative (ii). The common game 4.4 has a Grundy period of 12 starting at 72. The recurrence is checked through 169, then proved to continue by induction.",
+      "slug": "octal-inert-singleton",
+      "status": "Answer",
+      "group": "Games & strategies",
+      "round": 3
+    },
+    {
+      "id": "2612.33204",
+      "version": 1,
+      "page": 19,
+      "section": "Problem 8.1, triangular block starting at 0.6",
+      "question": "Which of the three classifications holds for the six distinct pairs among 0.6, 0.61, 0.62 and 0.63?",
+      "why": "All six reduce to the same impartial game 0.6. This rules out mixed budgets and reduces both recognition questions to one periodicity question.",
+      "test": "There are 31 distinct Grundy values through size 1024. No period up to 256 works on sizes 513–1024. Eventual periodicity remains undecided.",
+      "slug": "octal-semilinear",
+      "status": "Partial",
+      "group": "Games & strategies",
+      "round": 3
+    },
+    {
+      "id": "2612.33204",
+      "version": 1,
+      "page": 19,
+      "section": "Problem 8.1, triangular block starting at 0.64",
+      "question": "Which of the three classifications holds for the six distinct pairs among 0.64, 0.65, 0.66 and 0.67?",
+      "why": "All six reduce to the same impartial game 0.64. This rules out mixed budgets and reduces both recognition questions to one periodicity question.",
+      "test": "There are 94 distinct Grundy values through size 1024. No period up to 256 works on sizes 513–1024. Eventual periodicity remains undecided.",
+      "slug": "octal-semilinear",
+      "status": "Partial",
+      "group": "Games & strategies",
+      "round": 3
+    },
+    {
+      "id": "2612.33204",
+      "version": 1,
+      "page": 20,
+      "section": "Problem 8.2, regular boundary for impartial codes",
+      "question": "Does semilinear automaton recognition allow more outcome languages than finite automata for impartial two-digit octal games?",
+      "why": "Unbounded Grundy values would represent every nonnegative integer by two heaps. A semilinear graph would have to encode three independent indices in two coordinates while preserving xor.",
+      "test": "The collision proof forces bounded values. Each fiber is then ultimately periodic, so a finite automaton suffices. The argument extends to all impartial rules with at most two smaller heaps per move.",
+      "slug": "octal-semilinear",
+      "status": "Answer",
+      "group": "Games & strategies",
+      "round": 3
+    },
+    {
+      "id": "2612.33204",
+      "version": 1,
+      "page": 15,
+      "section": "§6.3 and Problem 8.7, 0.72:0.31",
+      "question": "Is the proposed infinitesimal formula for 0.72:0.31 valid for all heap sizes?",
+      "why": "Both parity classes can be treated together as multiples of up plus star. A shared Right option makes the induction work.",
+      "test": "Size two has value minus up. For every h ≥ 4 the value is (h−4) copies of up plus star, with star included exactly for odd h. Exactly the even sizes belong to the up support.",
+      "slug": "octal-up-tail",
+      "status": "Answer",
+      "group": "Games & strategies",
+      "round": 3
+    },
+    {
+      "id": "2612.33204",
+      "version": 1,
+      "page": 19,
+      "section": "Problems 8.1–8.2, 0.53:0.31",
+      "question": "Which alternative holds for 0.53:0.31, and can a semilinear automaton recognize its outcomes?",
+      "why": "From heap size 4 onward each extra token adds the same infinitesimal game. Small exceptional heaps need only finite control for the outcome test.",
+      "test": "Alternative (iii). Pairs of twos cancel heaps of size 6 exactly at equal counts. No mixed budget is possible. A signed counter and finite control decide all positions.",
+      "slug": "octal-up-tail",
+      "status": "Answer",
+      "group": "Games & strategies",
+      "round": 3
+    },
+    {
+      "id": "2612.33204",
+      "version": 1,
+      "page": 19,
+      "section": "Problems 8.1–8.2, 0.55:0.31",
+      "question": "Which alternative holds for 0.55:0.31, and can a semilinear automaton recognize its outcomes?",
+      "why": "From heap size 5 onward each extra token adds the same infinitesimal game. Small exceptional heaps need only finite control for the outcome test.",
+      "test": "Alternative (iii). Pairs of twos cancel heaps of size 7 exactly at equal counts. No mixed budget is possible. A signed counter and finite control decide all positions.",
+      "slug": "octal-up-tail",
+      "status": "Answer",
+      "group": "Games & strategies",
+      "round": 3
+    },
+    {
+      "id": "2612.33204",
+      "version": 1,
+      "page": 19,
+      "section": "Problem 8.1, 0.31:0.17",
+      "question": "Does 0.31:0.17 admit a mixed budget, a finite outcome automaton, or neither?",
+      "why": "Blocks (2,2) and (5,5) have opposite signs and magnitudes between one and eight copies of up. Repeating them distinguishes infinitely many prefixes.",
+      "test": "Alternative (iii). The single-heap outcome is R from size 11. The finite prefix and tail together exclude one sign needed for a mixed budget.",
+      "slug": "octal-growth",
+      "status": "Answer",
+      "group": "Games & strategies",
+      "round": 3
+    },
+    {
+      "id": "2612.33204",
+      "version": 1,
+      "page": 19,
+      "section": "Problem 8.1, 0.53:0.33",
+      "question": "Does 0.53:0.33 admit a mixed budget, a finite outcome automaton, or neither?",
+      "why": "Blocks (7) and (2,2) have opposite signs and magnitudes between one and eight copies of up. Repeating them distinguishes infinitely many prefixes.",
+      "test": "Alternative (iii). The single-heap outcome is L from size 7. The finite prefix and tail together exclude one sign needed for a mixed budget.",
+      "slug": "octal-growth",
+      "status": "Answer",
+      "group": "Games & strategies",
+      "round": 3
+    },
+    {
+      "id": "2612.33204",
+      "version": 1,
+      "page": 19,
+      "section": "Problem 8.1, 0.54:0.32",
+      "question": "Does 0.54:0.32 admit a mixed budget, a finite outcome automaton, or neither?",
+      "why": "Blocks (10) and (3,3) have opposite signs and magnitudes between one and eight copies of up. Repeating them distinguishes infinitely many prefixes.",
+      "test": "Alternative (iii). The single-heap outcome is L from size 10. The finite prefix and tail together exclude one sign needed for a mixed budget.",
+      "slug": "octal-growth",
+      "status": "Answer",
+      "group": "Games & strategies",
+      "round": 3
+    },
+    {
+      "id": "2612.33204",
+      "version": 1,
+      "page": 19,
+      "section": "Problem 8.1, 0.55:0.17",
+      "question": "Does 0.55:0.17 admit a mixed budget, a finite outcome automaton, or neither?",
+      "why": "Blocks (3) and (4,4) have opposite signs and magnitudes between one and eight copies of up. Repeating them distinguishes infinitely many prefixes.",
+      "test": "Alternative (iii). The single-heap outcome is L from size 21. The finite prefix and tail together exclude one sign needed for a mixed budget.",
+      "slug": "octal-growth",
+      "status": "Answer",
+      "group": "Games & strategies",
+      "round": 3
+    },
+    {
+      "id": "2612.33204",
+      "version": 1,
+      "page": 19,
+      "section": "Problem 8.1, 0.57:0.31",
+      "question": "Does 0.57:0.31 admit a mixed budget, a finite outcome automaton, or neither?",
+      "why": "Blocks (5) and (2,2) have opposite signs and magnitudes between one and eight copies of up. Repeating them distinguishes infinitely many prefixes.",
+      "test": "Alternative (iii). The single-heap outcome is L from size 3. The finite prefix and tail together exclude one sign needed for a mixed budget.",
+      "slug": "octal-growth",
+      "status": "Answer",
+      "group": "Games & strategies",
+      "round": 3
+    },
+    {
+      "id": "2612.33204",
+      "version": 1,
+      "page": 19,
+      "section": "Problem 8.1, 0.72:0.55",
+      "question": "Does 0.72:0.55 admit a mixed budget, a finite outcome automaton, or neither?",
+      "why": "Blocks (3,3) and (2,2) have opposite signs and magnitudes between one and eight copies of up. Repeating them distinguishes infinitely many prefixes.",
+      "test": "Alternative (iii). The single-heap outcome is R from size 16. The finite prefix and tail together exclude one sign needed for a mixed budget.",
+      "slug": "octal-growth",
+      "status": "Answer",
+      "group": "Games & strategies",
+      "round": 3
+    },
+    {
+      "id": "2612.33204",
+      "version": 1,
+      "page": 19,
+      "section": "Problem 8.1, 0.74:0.32",
+      "question": "Does 0.74:0.32 admit a mixed budget, a finite outcome automaton, or neither?",
+      "why": "Blocks (7,7) and (3,3) have opposite signs and magnitudes between one and eight copies of up. Repeating them distinguishes infinitely many prefixes.",
+      "test": "Alternative (iii). The single-heap outcome is L from size 5. The finite prefix and tail together exclude one sign needed for a mixed budget.",
+      "slug": "octal-growth",
+      "status": "Answer",
+      "group": "Games & strategies",
+      "round": 3
+    },
+    {
+      "id": "2612.33204",
+      "version": 1,
+      "page": 19,
+      "section": "Problem 8.1, 0.35:0.33",
+      "question": "Does 0.35:0.33 admit a mixed budget, a finite outcome automaton, or neither?",
+      "why": "Blocks (10,10) and (5,5) have opposite signs and magnitudes between one and eight copies of up. Repeating them distinguishes infinitely many prefixes.",
+      "test": "Exact short-game order comparisons rule out alternative (ii). Distinguishing a mixed budget from alternative (iii) remains open.",
+      "slug": "octal-growth",
+      "status": "Partial",
+      "group": "Games & strategies",
+      "round": 3
+    },
+    {
+      "id": "2612.33204",
+      "version": 1,
+      "page": 19,
+      "section": "Problem 8.1, 0.51:0.17",
+      "question": "Does 0.51:0.17 admit a mixed budget, a finite outcome automaton, or neither?",
+      "why": "Blocks (3) and (4,4) have opposite signs and magnitudes between one and eight copies of up. Repeating them distinguishes infinitely many prefixes.",
+      "test": "Exact short-game order comparisons rule out alternative (ii). Distinguishing a mixed budget from alternative (iii) remains open.",
+      "slug": "octal-growth",
+      "status": "Partial",
+      "group": "Games & strategies",
+      "round": 3
+    },
+    {
+      "id": "2612.33204",
+      "version": 1,
+      "page": 19,
+      "section": "Problem 8.1, 0.55:0.33",
+      "question": "Does 0.55:0.33 admit a mixed budget, a finite outcome automaton, or neither?",
+      "why": "Blocks (9) and (2,2) have opposite signs and magnitudes between one and eight copies of up. Repeating them distinguishes infinitely many prefixes.",
+      "test": "Exact short-game order comparisons rule out alternative (ii). Distinguishing a mixed budget from alternative (iii) remains open.",
+      "slug": "octal-growth",
+      "status": "Partial",
+      "group": "Games & strategies",
+      "round": 3
+    },
+    {
+      "id": "2612.33204",
+      "version": 1,
+      "page": 19,
+      "section": "Problem 8.1, 0.76:0.31",
+      "question": "Does 0.76:0.31 admit a mixed budget, a finite outcome automaton, or neither?",
+      "why": "Blocks (4,4) and (2,2) have opposite signs and magnitudes between one and eight copies of up. Repeating them distinguishes infinitely many prefixes.",
+      "test": "Exact short-game order comparisons rule out alternative (ii). Distinguishing a mixed budget from alternative (iii) remains open.",
+      "slug": "octal-growth",
+      "status": "Partial",
+      "group": "Games & strategies",
+      "round": 3
+    },
+    {
+      "id": "2612.33204",
+      "version": 1,
+      "page": 19,
+      "section": "Problem 8.1, 0.76:0.33",
+      "question": "Does 0.76:0.33 admit a mixed budget, a finite outcome automaton, or neither?",
+      "why": "Blocks (7,7) and (2,2) have opposite signs and magnitudes between one and eight copies of up. Repeating them distinguishes infinitely many prefixes.",
+      "test": "Exact short-game order comparisons rule out alternative (ii). Distinguishing a mixed budget from alternative (iii) remains open.",
+      "slug": "octal-growth",
+      "status": "Partial",
+      "group": "Games & strategies",
+      "round": 3
+    },
+    {
+      "id": "2612.33204",
+      "version": 1,
+      "page": 19,
+      "section": "Problem 8.1, 0.76:0.55",
+      "question": "Does 0.76:0.55 admit a mixed budget, a finite outcome automaton, or neither?",
+      "why": "Blocks (3,3) and (2,2) have opposite signs and magnitudes between one and eight copies of up. Repeating them distinguishes infinitely many prefixes.",
+      "test": "Exact short-game order comparisons rule out alternative (ii). Distinguishing a mixed budget from alternative (iii) remains open.",
+      "slug": "octal-growth",
+      "status": "Partial",
+      "group": "Games & strategies",
+      "round": 3
+    },
+    {
+      "id": "2612.37639",
+      "version": 1,
+      "page": 13,
+      "section": "§5, roots of the forest",
+      "question": "How can one generate all the clustering Lyndon words at the roots of the standard-factorization forest?",
+      "why": "The last column consists of contiguous letter blocks. Stable occurrence matching encodes a whole rotation table by a single permutation.",
+      "test": "Keep the single cycles whose two arcs from rank zero to rank one and back each contain a block end. Direct enumeration gives 2, 4, 8, 6, 16, 14, 22, 16 roots on exactly three letters at lengths 3 through 10.",
+      "slug": "clustering-forest-arcs",
+      "status": "Answer",
+      "group": "Words & orders",
+      "round": 3
+    },
+    {
+      "id": "2612.37639",
+      "version": 1,
+      "page": 10,
+      "section": "§4, final paragraph",
+      "question": "Must every Christoffel–Lyndon word be clustering?",
+      "why": "Test the coincidence of left and right standard cuts first, including at smaller Lyndon factors.",
+      "test": "The word acbacc has coincident cuts throughout its Lyndon factors and its rotation last column is cbccaa. This rules out an argument from coincidence alone. Checking the full definition in reference [11] remains essential.",
+      "slug": "lyndon-coincidence-family",
+      "status": "Partial",
+      "group": "Words & orders",
+      "round": 3
+    },
+    {
+      "id": "2612.14788",
+      "version": 1,
+      "page": 16,
+      "section": "§5, concluding remarks",
+      "question": "What fraction of permutations have admissible overlaps precisely {0,1,n}, or a fixed set X with n appended, as n grows?",
+      "why": "Condition on the number of dots shared by a prefix and the bottom strip. The conditional law then depends on a smaller overlap profile.",
+      "test": "A first-extra-overlap recurrence gives all finite values. The limiting series has a factorial error bound and gives about 0.427218619920270 for X = {0,1}. All profiles were checked through size eight.",
+      "slug": "admissible-overlap-limits",
+      "status": "Answer",
+      "group": "Words & orders",
+      "round": 3
+    },
+    {
+      "id": "2612.32287",
+      "version": 1,
+      "page": 16,
+      "section": "Conjecture 3.10",
+      "question": "Does slow coloring on every m by n rectangular rook graph with m ≤ n cost exactly m·n(n+1)/2?",
+      "why": "For each possible response, its continuation cost serves many different choices of marked cells.",
+      "test": "The full 4 by 4 and 4 by 5 boards have exact minimax costs 40 and 60. A bitset sweep covers every nonempty marking.",
+      "slug": "ferrers-rook-four",
+      "status": "Partial",
+      "group": "Words & orders",
+      "round": 3
+    },
+    {
+      "id": "2612.32287",
+      "version": 1,
+      "page": 16,
+      "section": "Conjecture 3.11",
+      "question": "Does the same slow-color cost formula hold for H □ Kₙ whenever H has m ≤ n vertices?",
+      "why": "Row cliques force the proposed lower bound, while completing H to a clique gives a matching upper bound whenever the rectangle case holds.",
+      "test": "The verified rectangles imply costs 40 and 60 for every four-vertex H with n = 4 and n = 5 respectively. This implication uses no separate game searches.",
+      "slug": "ferrers-rook-four",
+      "status": "Partial",
+      "group": "Words & orders",
+      "round": 3
+    },
+    {
+      "id": "2612.32287",
+      "version": 1,
+      "page": 16,
+      "section": "Conjecture 3.12",
+      "question": "Does the slow-color minimax score equal the chromatic sum for every Ferrers rook graph?",
+      "why": "Ferrers starting positions may leave arbitrary boards. Canonicalizing rows and columns makes the full game tree manageable in a small box.",
+      "test": "All 126 Ferrers diagrams contained in a 4 by 5 box, including the empty one, give equality under two independent score recurrences. The computation encounters 1,370 board states.",
+      "slug": "ferrers-rook-four",
+      "status": "Partial",
+      "group": "Words & orders",
+      "round": 3
+    },
+    {
+      "id": "2612.05879",
+      "version": 1,
+      "page": 33,
+      "section": "§5.2, realizable profiles",
+      "question": "For which lengths n is every upward-closed subset of the proper nontrivial divisors realizable as the increasing-root counts of a permutation?",
+      "why": "With n = pᵃq the divisor lattice is covered by two chains. Every target has at most two minimal counts.",
+      "test": "A construction by redistributed value intervals realizes every profile for all such lengths with p and q distinct primes. A separate assignment search checks every construction at 6, 10, 12, 18 and 20.",
+      "slug": "prime-strip-profiles",
+      "status": "Partial",
+      "group": "Words & orders",
+      "round": 3
+    },
+    {
+      "id": "2612.05879",
+      "version": 1,
+      "page": 33,
+      "section": "§5.2, structure of witnesses",
+      "question": "Can one characterize the permutations realizing specified profiles, including the unique examples with a 2-root but no p-root at lengths 2p?",
+      "why": "One cross-chain increasing pair can correct two odd chain lengths at once.",
+      "test": "For odd m ≥ 3, a permutation on 2m entries with a 2-root but no m-root must be two increasing length-m blocks in descending value order. The converse holds as well.",
+      "slug": "two-chain-root-obstruction",
+      "status": "Partial",
+      "group": "Words & orders",
+      "round": 3
+    },
+    {
+      "id": "2612.05879",
+      "version": 1,
+      "page": 32,
+      "section": "§5.1, parameterized universal recognition",
+      "question": "Is the universal increasing-root problem fixed-parameter tractable in the largest prime factor of n?",
+      "why": "The extremal-divisor criterion reduces the universal condition to prime root counts. The variable exponent in the known algorithm is the obstacle.",
+      "test": "At n = 2ᵃ the only test is a two-chain decomposition with equal sizes. Each connected component of the inversion graph has at most two proper two-color orientations, so subset sums suffice in this subfamily.",
+      "slug": "",
+      "status": "Open",
+      "group": "Words & orders",
+      "round": 3
+    },
+    {
+      "id": "2612.05879",
+      "version": 1,
+      "page": 35,
+      "section": "§6, recognition on Av(321)",
+      "question": "Is equitable increasing-root recognition on 321-avoiding permutations polynomial-time solvable, or NP-complete?",
+      "why": "The inversion graph is bipartite. The difficult choices are color classes using vertices from both sides.",
+      "test": "For an inversion graph that is complete bipartite, each color class stays on one side, so feasibility is exactly divisibility of both part sizes by the required class size. This leaves sparse cross edges as the next case.",
+      "slug": "",
+      "status": "Open",
+      "group": "Words & orders",
+      "round": 3
+    },
+    {
+      "id": "2612.05879",
+      "version": 1,
+      "page": 36,
+      "section": "§6, multiplicity",
+      "question": "Which efficiently recognizable increasing-root problems also allow efficient counting of the unordered equal-length decompositions?",
+      "why": "Even for a fixed root pattern, a permutation may support more than one partition.",
+      "test": "For two color classes one coefficient of the product over bipartite components counts all ordered choices. Dividing by two forgets orientation. Brute assignment checks verify the multiplicities through length six.",
+      "slug": "two-chain-root-obstruction",
+      "status": "Partial",
+      "group": "Words & orders",
+      "round": 3
+    },
+    {
+      "id": "2612.25513",
+      "version": 1,
+      "page": 40,
+      "section": "§10, finite graph criterion",
+      "question": "Is every unpinned bipartite component isolated in the canonical prefix graph for Hofstadter delays 3 and 6?",
+      "why": "A component with an edge would permit a coordinated change of prefix values without changing the generated tail.",
+      "test": "The six residue formulas give two monotone maps reversing the sign of a finitely supported integer function. Both functions vanish, leaving only the 12M−3 never-read positions free. Direct graph construction agrees for every seed through length 16.",
+      "slug": "hofstadter-stability-components",
+      "status": "Answer",
+      "group": "Words & orders",
+      "round": 3
+    },
+    {
+      "id": "2612.25513",
+      "version": 1,
+      "page": 40,
+      "section": "§10, Gaussian convergence rate",
+      "question": "Can the Gaussian profile convergence for the modified single-edit family be given an explicit exponent?",
+      "why": "The buffered comparison has to control both the interior estimate and the affine tails as the barrier parameters shrink.",
+      "test": "The worked three-arch example changes the limiting widths from 1:1:1 to 7:6:4. A rate test must recenter at the latter widths, since the earlier first breakpoint differs from the new one by 4/51.",
+      "slug": "",
+      "status": "Open",
+      "group": "Words & orders",
+      "round": 3
+    },
+    {
+      "id": "2612.24754",
+      "version": 2,
+      "page": 21,
+      "section": "§7, rich words",
+      "question": "Does log Rₖ(n) divided by n^(2/3) converge for the number of rich words over each fixed alphabet of size k ≥ 2?",
+      "why": "The paper bounds this ratio above and below away from zero. Ordinary subadditivity only operates at the linear scale.",
+      "test": "A direct palindromic-factor search counts 2, 4, 8, 16, 32, 64, 128 and 252 binary rich words in lengths one through eight. The first failure of unrestricted doubling is already visible.",
+      "slug": "",
+      "status": "Open",
+      "group": "Words & orders",
+      "round": 3
+    },
+    {
+      "id": "2612.26975",
+      "version": 2,
+      "page": 17,
+      "section": "§7, the pattern 132546",
+      "question": "Can all length-n avoiders of 132546 be injected into skew-indecomposable avoiders of length n+c with a fixed positive c?",
+      "why": "An injection would bound the generating function at its convergence radius and prove nonrationality. Example 7.1 obstructs the earlier staircase construction.",
+      "test": "Through input length seven the necessary cardinality inequality for c = 1 holds by direct enumeration. A successful construction must still work when the middle pattern 2143 splits as a direct sum.",
+      "slug": "",
+      "status": "Open",
+      "group": "Words & orders",
+      "round": 3
+    },
+    {
+      "id": "2612.41305",
+      "version": 1,
+      "page": 23,
+      "section": "§7, universal coefficient",
+      "question": "Is the supremum of L(π)/cπ² strictly below 2 for the Stanley–Wilf and Füredi–Hajnal limits?",
+      "why": "The occupancy comparison in Theorem 1.1 gives an upper bound below 2.456. Corollary 5.3 narrows the patterns requiring attention.",
+      "test": "For the monotone length-k patterns, L = (k−1)² and c = 2(k−1), so the ratio stays exactly 1/4. Growing pattern size alone cannot force proximity to 2.",
+      "slug": "",
+      "status": "Open",
+      "group": "Words & orders",
+      "round": 3
+    },
+    {
+      "id": "2612.41305",
+      "version": 1,
+      "page": 23,
+      "section": "§7, pressure of 1324",
+      "question": "What is the weighted avoidance pressure p₁₃₂₄(w), or how can the upper bound 2p₁₂₃(w) be sharpened?",
+      "why": "The two sides agree in leading order at large weight, while the paper shows strict inequality for small weight.",
+      "test": "In a 4 by 4 square there is just one possible choice of four rows and four columns. Forbidding the prescribed four ones gives partition function (1+w)¹⁶ − w⁴(1+w)¹². This is an exact small-size normalization check.",
+      "slug": "",
+      "status": "Open",
+      "group": "Words & orders",
+      "round": 3
+    },
+    {
+      "id": "2612.41305",
+      "version": 1,
+      "page": 23,
+      "section": "§7, exact extremizers",
+      "question": "When does the exponential growth rate of exact extremal avoiding matrices exist and equal the large-weight entropy?",
+      "why": "Theorem 1.4 takes the matrix-size limit before the relative deficit goes to zero. A completion argument can compare the two counts.",
+      "test": "If every avoiding matrix extends by adding ones to a maximum matrix, each extremizer covers at most a small binomial tail of near-extremizers. This gives a sufficient condition, also stable under weight-preserving enumeration equivalences.",
+      "slug": "matrix-completion-entropy",
+      "status": "Answer",
+      "group": "Words & orders",
+      "round": 3
+    },
+    {
+      "id": "2612.39016",
+      "version": 1,
+      "page": 14,
+      "section": "Question before §6",
+      "question": "Is there a conceptual computer-free proof of unimodality of every hypersimplex h*-vector, perhaps via the alcove triangulation?",
+      "why": "Theorem I already establishes unimodality. A uniform proof would explain why the lower-rank correction terms preserve the peak.",
+      "test": "At rank one the hypersimplex is a unimodular simplex, so its h*-vector is just (1). Complementing all coordinates handles the opposite rank. These endpoint cases need no computation.",
+      "slug": "",
+      "status": "Open",
+      "group": "Words & orders",
+      "round": 3
+    },
+    {
+      "id": "2612.19942",
+      "version": 2,
+      "page": 10,
+      "section": "§4, orthomesy",
+      "question": "Which superpromotion orbits of order ideals in the alternating-sign-matrix poset have the global mean cardinality?",
+      "why": "Dual complementation pairs orbit averages around the global mean. A classification must also handle distinct paired orbits.",
+      "test": "The reported n = 7 data give 10,383 + 55 orthomesic orbits and 944 exceptional ones. The latter have to split equally above and below the mean by the duality, hence 472 in each direction.",
+      "slug": "",
+      "status": "Open",
+      "group": "Words & orders",
+      "round": 3
+    },
+    {
+      "id": "2612.15624",
+      "version": 1,
+      "page": 20,
+      "section": "§7.4, extremal words",
+      "question": "How many binary Z₄-free words have maximal length 18,614, and what do they share?",
+      "why": "The length theorem controls the optimum, while the loss budgets of §7 constrain the possible paths of all maximizers.",
+      "test": "The count is even since exchanging zeros and ones preserves avoidance and fixes no nonempty word. Reversal gives an additional symmetry because the Zimin pattern is palindromic, but the two operations may agree on a word.",
+      "slug": "",
+      "status": "Open",
+      "group": "Words & orders",
+      "round": 3
+    },
+    {
+      "id": "2612.15624",
+      "version": 1,
+      "page": 20,
+      "section": "§7.4, parameter extension",
+      "question": "Can the finite reduction for Zimin avoidance be made practical for other parameters, in particular f(4,3)?",
+      "why": "The input to the block construction is the list of words avoiding the preceding Zimin pattern. The ternary list is the initial bottleneck.",
+      "test": "Every word on three letters of length below seven is Z₃-free. At length seven the only possible realization uses single-letter images and has form abacaba, eliminating exactly 27 words from the 2,187 candidates.",
+      "slug": "",
+      "status": "Open",
+      "group": "Words & orders",
+      "round": 3
+    },
+    {
+      "id": "2612.01228",
+      "version": 2,
+      "page": 9,
+      "section": "§7, triple-zero proportion",
+      "question": "Does the proportion of finite-chain t-norms whose triple products below the identity vanish converge, and to what limit?",
+      "why": "The two counts share their quadratic logarithmic growth rate. Their ratio depends on lower-order terms.",
+      "test": "At n = 4 the symmetric-plane-partition formula in Theorem 3.2 gives two tables satisfying the condition. Appendix A gives six tables in total, so the proportion is one third.",
+      "slug": "",
+      "status": "Open",
+      "group": "Words & orders",
+      "round": 3
+    },
+    {
+      "id": "2612.01228",
+      "version": 2,
+      "page": 9,
+      "section": "§7, counting complexity",
+      "question": "Can the number of all t-norms on a chain of size n be computed in polynomial time?",
+      "why": "A polynomial-size parent record need not keep the number of distinct successor states small.",
+      "test": "Each unordered pair below the identity has at most n possible products. Thus the output itself has O(n² log n) bits. A negative result would need a stronger obstruction than output length.",
+      "slug": "",
+      "status": "Open",
+      "group": "Words & orders",
+      "round": 3
+    },
+    {
+      "id": "2612.03228",
+      "version": 1,
+      "page": 11,
+      "section": "Remark 4.4, closed forms",
+      "question": "Can the two double sums for length-n inversion sequences avoiding 102 and 000, with or without rank fixed, be simplified to closed forms?",
+      "why": "Specializing the variable for distinct entries to one before extracting coefficients leaves one algebraic generating function.",
+      "test": "Direct enumeration gives total counts 1, 2, 5, 14, 40, 121 at lengths one through six. A simplification must preserve the first departure from the Catalan sequence at length five.",
+      "slug": "",
+      "status": "Open",
+      "group": "Words & orders",
+      "round": 3
+    },
+    {
+      "id": "2612.03228",
+      "version": 1,
+      "page": 11,
+      "section": "Remark 4.4, bijective proof",
+      "question": "Are there bijective proofs of Theorem 4.1 and Corollary 4.3 for inversion sequences refined by length and number of distinct entries?",
+      "why": "The difference of neighboring binomial coefficients suggests a reflection argument compatible with the rank statistic.",
+      "test": "With n distinct entries the inversion constraints force the sequence 0,1,…,n−1. The single term in Corollary 4.3 is then one, providing the diagonal boundary for a recursive bijection.",
+      "slug": "",
+      "status": "Open",
+      "group": "Words & orders",
+      "round": 3
+    },
+    {
+      "id": "2612.19116",
+      "version": 2,
+      "page": 27,
+      "section": "§11, multiplicative enumeration",
+      "question": "Can one obtain a multiplicative asymptotic for the number of Class 10 permutations avoiding consecutive 123, 132 and 312?",
+      "why": "Theorem 1 controls the logarithm. The error there can still produce a large multiplicative factor after exponentiation.",
+      "test": "Exact counts through length seven are 1, 2, 3, 6, 13, 29 and 72. Separating the counts by ascent deficit exposes the saddle location needed for a multiplicative estimate.",
+      "slug": "",
+      "status": "Open",
+      "group": "Words & orders",
+      "round": 3
+    },
+    {
+      "id": "2612.19116",
+      "version": 2,
+      "page": 27,
+      "section": "§11, central fluctuations",
+      "question": "What is the distribution of the centered ascent deficit in Class 10?",
+      "why": "The large-deviation theorem locates the deficit near n/log n but does not establish a central limit theorem.",
+      "test": "Since Dₙ = n−2Hₙ, the deficit lies in one parity class. The curvature of (x−1−log x)/2 at x = 1 is 1/2, suggesting a candidate fluctuation scale √(2n)/log n. A large-deviation principle alone cannot justify it.",
+      "slug": "",
+      "status": "Open",
+      "group": "Words & orders",
+      "round": 3
+    },
+    {
+      "id": "2612.19116",
+      "version": 2,
+      "page": 27,
+      "section": "§11, deletion of rare patterns",
+      "question": "Which additional growth or structural hypotheses ensure that deleting a consecutive pattern of zero limiting popularity preserves all other limiting popularities?",
+      "why": "The known counterexamples demonstrate that a small expected frequency does not by itself control conditioning on absence.",
+      "test": "At positive factorial-normalized growth, a disjoint-window estimate proves that simultaneous deletion of any fixed collection of zero-popularity patterns preserves growth. Differentiability of the original normalized log moment functions then preserves all other limits.",
+      "slug": "zero-popularity-growth",
+      "status": "Answer",
+      "group": "Words & orders",
+      "round": 3
+    },
+    {
+      "id": "2612.13484",
+      "version": 1,
+      "page": 16,
+      "section": "§6(2), exact spectral gap",
+      "question": "Does the unnormalized exchange Laplacian on Catalan paths of semilength n have spectral gap exactly n for every n ≥ 2?",
+      "why": "The explicit eigenfunction establishes the upper bound and the decomposition in the appendix reduces the missing inequality to a quotient operator.",
+      "test": "For n = 2 the two paths UUDD and UDUD differ by one exchange. The two-vertex Laplacian has eigenvalues 0 and 2. The paper reports numerical evidence up through n = 19.",
+      "slug": "",
+      "status": "Open",
+      "group": "Words & orders",
+      "round": 3
+    },
+    {
+      "id": "2612.13315",
+      "version": 1,
+      "page": 25,
+      "section": "§6.4, faces of the Baxter complex",
+      "question": "Is there a direct bijection from nonempty faces of the Baxter-tableau cubical complex Xₙ to two-colored noncrossing partitions on n+1 vertices?",
+      "why": "A free cube direction can be contracted, just as the marked zero step in a quarter-plane walk can be removed.",
+      "test": "For n = 1 the middle entries of the two Baxter tableaux are 2 and 5, so the complex is one edge with two vertices. Its three faces match two colors of a single arc plus the partition with no arc.",
+      "slug": "",
+      "status": "Open",
+      "group": "Words & orders",
+      "round": 3
+    },
+    {
+      "id": "2612.31246",
+      "version": 1,
+      "page": 23,
+      "section": "§7, future work",
+      "question": "Can the definitions of ballot tableaux, semistandardness and coswitching be extended coherently to all d-complete posets?",
+      "why": "A proposed local rule must respect restrictions to smaller shapes as well as the type A and type B rules.",
+      "test": "On a single chain, strict increasing fillings with fixed distinct labels are unique. Any extension preserving those labels is forced there. A first branching interval is needed to distinguish candidate rules.",
+      "slug": "",
+      "status": "Open",
+      "group": "Words & orders",
+      "round": 3
+    },
+    {
+      "id": "mse-104012",
+      "slug": "cube-net-distance",
+      "source": "Math Stack Exchange 104012 · square grid, repeats allowed",
+      "section": "Left to Solve",
+      "question": "How close can nonoverlapping cube nets get to a 12 × 12 square?",
+      "why": "Count holes and protrusions separately. Fewer than four edits require a perfect tiling or one hole and one protrusion. A symmetry reduction makes the latter a Boolean satisfiability problem.",
+      "test": "The minimum is four. Twenty-four nets leave two holes and protrude twice. The lower bound uses exhaustive search and an independently checked unsatisfiability certificate.",
+      "status": "Answer",
+      "url": "https://lefttosolve.com/p/mse-104012",
+      "group": "Left to Solve",
+      "round": 3
+    },
+    {
+      "id": "mo-390413",
+      "slug": "distinct-pair-differences",
+      "source": "MathOverflow 390413 · counting question",
+      "section": "Left to Solve",
+      "question": "How many perfect matchings on 1 through 2m have pairwise distinct differences?",
+      "why": "Within each subset, choose at most one edge of each length. Cancel all choices that leave a point unused.",
+      "test": "An inclusion–exclusion formula gives the exact count. For 14 points the two independent computations both give 8,397. Try the interactive diagram.",
+      "status": "Answer",
+      "url": "https://lefttosolve.com/p/mo-390413",
+      "group": "Left to Solve",
+      "round": 3
+    },
+    {
+      "id": "A403386",
+      "slug": "rolling-cube",
+      "source": "Erik Bryant · OEIS · 8 December 2026",
+      "section": "Lattice walks",
+      "question": "Among closed lattice walks of length 2n, what fraction restore the orientation of a rolling cube?",
+      "why": "At a fixed displacement, set aside groups of twelve words realizing all twelve possible rotations. Only walks avoiding every such group can give an imbalance.",
+      "test": "The fraction tends to 1/12 with relative error O(0.84ⁿ). The 14-step computation finds 16,400,296 complete groups.",
+      "status": "Answer",
+      "url": "https://oeis.org/A403386",
+      "group": "Lattice walks",
+      "round": 3
+    }
+  ],
+  "companion": [
+    {
+      "slug": "cube-net-distance",
+      "name": "The closest cube-net cover misses two squares",
+      "revision": "d4f6d21b0db5590fd956132f8f05df0939dd6d91",
+      "files": [
+        "README.md",
+        "lower.py",
+        "verify.py"
+      ],
+      "collection": "external",
+      "section": "Left to Solve",
+      "check": "Run verify.py for the picture and perfect-cover exclusion. Run lower.py with python-sat for the distance-two obstruction. DRAT-trim independently verified the trace.",
+      "id": "mse-104012"
+    },
+    {
+      "slug": "distinct-pair-differences",
+      "name": "Counting pairs with distinct differences",
+      "revision": "24a34d5ba8655a0a67066a81abc9d085b3272c3c",
+      "files": [
+        "README.md",
+        "verify.py"
+      ],
+      "collection": "external",
+      "section": "Left to Solve",
+      "check": "The cancellation is a written proof. Python compares the formula with a separate recursion through 14 points. The formal parity target at Left to Solve is a different statement.",
+      "id": "mo-390413"
+    },
+    {
+      "slug": "rolling-cube",
+      "name": "A rolling cube loses its memory exponentially fast",
+      "revision": "24a34d5ba8655a0a67066a81abc9d085b3272c3c",
+      "files": [
+        "README.md",
+        "verify.py"
+      ],
+      "collection": "external",
+      "section": "Lattice walks",
+      "check": "Python counts displacements and orientations exactly. The argument for every length and the error bound are written proofs.",
+      "id": "A403386"
+    },
+    {
+      "slug": "empirical-series",
+      "name": "One evaluation theorem for 342 empirical series",
+      "revision": "24a34d5ba8655a0a67066a81abc9d085b3272c3c",
+      "files": [
+        "README.md",
+        "cases.json",
+        "decimal_check.py",
+        "verify.py"
+      ],
+      "collection": "identities",
+      "section": "342 exact substitutions",
+      "id": "OEIS",
+      "check": "One shared proof uses classical analytic identities. The checker validates 342 distinct Euler products and 6,836 prefix coefficients. The decimal test is a separate sanity check."
     }
   ]
 }

@@ -640,7 +640,7 @@ function mexView() {
 function showRecord(article,r) {
   const path="/problems/"+r.slug+"/";
   const revision=r.revision || "main";
-  const embedded=["round2","26dec2026"].includes(r.collection);
+  const embedded=["round2","round3","26dec2026"].includes(r.collection);
   const note="research.html#"+r.slug;
   const source=embedded ? note+"-" : repo+"/blob/"+revision+path;
   const meta=node("div",r.section,"meta");

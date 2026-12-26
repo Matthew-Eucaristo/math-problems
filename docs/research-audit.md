@@ -1,16 +1,90 @@
-# Research audit · 26 December 2026
+# Proof Index research audit · 26 December 2026
+
+## Scope of the latest round
+
+The 448 new entries fall into two distinct groups.
+
+* **342 empirical series evaluations.** These are different pairs of OEIS records, with different formal Euler products. One written theorem and 342 exact substitutions cover this family. Each card shows its sources, product and reduced value. Several follow immediately from classical identities. The count measures verified instances of a common argument. It cannot measure originality.
+* **106 other questions.** There are 103 questions from 37 December papers, two from Left to Solve and one OEIS conjecture about rolling a cube. The proposed answers cover 35 questions, 21 have partial results and 50 remain open here. The 35 include answers to explicitly scoped questions. Some are separate published game codes, some ask for sufficient conditions, and some ask for a particular family or bound. Multiple cards can share one argument. The open cards give a proposed approach or small check. They carry no solution claim.
+
+The new material is in 26 research notes. The combined offline reader has 548 entries, 65 notes and 82 distinct arXiv papers. The 11 earliest notes do not add to the entry count. No results have been pushed, submitted for credit or adjudicated as part of this local round. All mathematical answers are AI-assisted drafts. The review establishes no priority or peer review. Each Lean claim is limited to the precise declaration in its file.
+
+### Reproduce the latest checks
+
+Run these commands from the research root with Lean 4.37.1 and uv installed. The first command can fetch the pinned SAT package on first use. Python 3.10 or later suffices for the remaining checks. The second command uses Pandoc. No internet is needed to read the HTML or save its source files.
+
+```sh
+uv run --no-project --with python-sat==1.9.dev27 python -I -B scripts/check_research.py --sat
+python3 scripts/build_research.py
+```
+
+The Python-only entry points are documented inside the notes. In particular, running the cube-net picture checker alone does not exclude distance two. Follow the separate SAT and DRAT-trim instructions in that note. The independent trace replay returned `s VERIFIED`. Its CNF digest is `da3cd8a50be8bcb5c4e85696abf06290db24dc8bdb30139e8e63482fecccd448`. Installation of the solver or a compatible checker is needed to repeat this part. The counting formula for mo-390413 addresses the site's prose request, which differs from its narrower Lean parity target.
+
+### Source and duplication checks
+
+The [OEIS export](https://github.com/oeis/oeisdata/tree/faa633fea89877e0ae9f325dad0f9609bc33431e) is dated 25 December 2026. The empirical-series verifier was run against all 684 referenced records. It checks the title, formula, sequence, offsets, digit prefix and attribution. The data and adaptations are credited to the OEIS Foundation and contributors under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The author of the empirical predictions is Simon Plouffe. This is a 2025 family still marked empirical in the 2026 snapshot. The independent numerical check uses 52 leading digits at both 85 and 112 decimal digits of working precision.
+
+The search screened 4,641 distinct entries from overlapping easy and combinatorics lists. A preliminary pass removed claimed, pending and solved entries, then checked for proof files in the local upstream tree. The records for [mse-104012](https://lefttosolve.com/p/mse-104012) and [mo-390413](https://lefttosolve.com/p/mo-390413) had no listed solution at inspection time. The listed state can change. No automated claims or external submissions were made.
+
+The four local Left to Solve catalogs were screened by source identifier. No direct references were found to the 37 arXiv IDs, A403386 or the 342 target constant IDs. The pinned [upstream tree](https://github.com/LeftToSolve2/open-math-agents/tree/23706e414b68842922ef41e7ed186f6f23bfc6ed) had no matching proof file under those 342 target IDs. Six coefficient-sequence IDs did have proofs. The corresponding question texts for A001936, A002107, A006950, A030204, A079006 and A255257 concerned other properties. Search can miss equivalent formulations, other venues and later work.
+
+### Source PDFs used for the 103 questions
+
+The title and version refer to the PDF used. The author list for 2612.39905 includes Arda Utku from its title page. The spelling of Alaittin Kırtışoğlu in 2612.31272 also follows the title page. Card pages count from one including front matter. The search log in the delivery package records limited arXiv keyword queries for notes with answers or partial results. A title search does not establish priority.
+
+| Paper | Cards | PDF SHA-256 |
+|---|---:|---|
+| [2612.01228v2](https://arxiv.org/pdf/2612.01228v2) | 2 | `9822aced55528fb83a4cb16438b7fbfcebf0a2c8fef43f28539e96d604b0fdae` |
+| [2612.03228v1](https://arxiv.org/pdf/2612.03228v1) | 2 | `e7e1944dd5b59fe4b14994413351473c5d39735fd666e166dc378da9a3ce2b57` |
+| [2612.05879v1](https://arxiv.org/pdf/2612.05879v1) | 5 | `76d9a5b76fb02e8ff28ece430cb2e650f038f1fb54fbfa6d87ff56290177b672` |
+| [2612.13315v1](https://arxiv.org/pdf/2612.13315v1) | 1 | `1e88b4bbe1402dcd864c92765b0fce80bc1812055cdc763c232014cceba4e2e7` |
+| [2612.13484v1](https://arxiv.org/pdf/2612.13484v1) | 1 | `6ecf849dd19348e0b9bfeff85644f3488fdaae41e756070a1c9f5f9a957c99fe` |
+| [2612.14788v1](https://arxiv.org/pdf/2612.14788v1) | 1 | `6526a498452d6a86ab51c6c5b9f180906986d69e7dfb93745285f65a691670d7` |
+| [2612.15624v1](https://arxiv.org/pdf/2612.15624v1) | 2 | `365ad06af196c849821e9bb6c74f43102ed3470c0324c7c9fff3d07ff5fa514d` |
+| [2612.19116v2](https://arxiv.org/pdf/2612.19116v2) | 3 | `cf0196be23002d1e7be54c0decdca9f35beb269110d1df163873a4a9f654c697` |
+| [2612.19942v2](https://arxiv.org/pdf/2612.19942v2) | 1 | `5b21c9142131ff9d7fd578d23f45d70fe028a482407618ba406975ecfdd492a7` |
+| [2612.22879v1](https://arxiv.org/pdf/2612.22879v1) | 2 | `e6dd16bbb06275983f8be32084e3ac9e5b789b61188f10bbdc374fc8d1eaf4de` |
+| [2612.24754v2](https://arxiv.org/pdf/2612.24754v2) | 1 | `e68bc9cfec004a2bbf821863d46d1a7d17d14f922585566c9f926fa85df73f64` |
+| [2612.25513v1](https://arxiv.org/pdf/2612.25513v1) | 2 | `93f62ed0d8a5b8bea3cd45830a11d5ba9947562d62d4536182fe1130e3372fea` |
+| [2612.26975v2](https://arxiv.org/pdf/2612.26975v2) | 1 | `b07782c6fab9a9e2c123ebad64d9fb02a6b8d994ff4d6d57b461fe45a18c2650` |
+| [2612.29991v1](https://arxiv.org/pdf/2612.29991v1) | 3 | `589ad6074fd9152cd8419a4e8d43c589b6d82cd901a800bcabdb20e434d8af55` |
+| [2612.30869v1](https://arxiv.org/pdf/2612.30869v1) | 6 | `d2b38d1f7849c206f747b9d8e62de2eb811672cee9e9a793757d2b8298e6b00a` |
+| [2612.31246v1](https://arxiv.org/pdf/2612.31246v1) | 1 | `d8b479b653ba245da00f53571e0266cb8371a5f74abf9b28d66d4e5d3ce91d82` |
+| [2612.31272v1](https://arxiv.org/pdf/2612.31272v1) | 2 | `9c1b57f9529b9865c5de895b2674e468e74fa6a07930273a3b9fd0fca6e224c1` |
+| [2612.31388v1](https://arxiv.org/pdf/2612.31388v1) | 3 | `b9e778958992663683c134e1e5aa35d814733fc3bd81613f05abea1b2547d949` |
+| [2612.31391v1](https://arxiv.org/pdf/2612.31391v1) | 2 | `73aa9fb5de686a1d6d98532fdcb095a66616e4603ff50c933e5f1b71f3bb9f43` |
+| [2612.31667v1](https://arxiv.org/pdf/2612.31667v1) | 1 | `1f2f2817cdb77e264f4d626bf8810af144ccee5cd6be401438f92717d631a5d9` |
+| [2612.31793v1](https://arxiv.org/pdf/2612.31793v1) | 2 | `87b0ce5f1f71cc44f8bd6b31f287e15bd11f4b2cf2c9c65c1f850b01da14a301` |
+| [2612.32287v1](https://arxiv.org/pdf/2612.32287v1) | 5 | `12d8ba0315c571caa9906bdf7141c272dfde3d8c0d4b393089179aebd116d63f` |
+| [2612.33204v1](https://arxiv.org/pdf/2612.33204v1) | 24 | `cec7f2c39cde30e26e4e478f60ca1765a20f348648d7c84cb0f11b8a10e8c7d1` |
+| [2612.33736v1](https://arxiv.org/pdf/2612.33736v1) | 3 | `a2389b723642c9310cfc12e3e920cbeece1cdbd70c17d0e41ef0c32b705a1900` |
+| [2612.35150v2](https://arxiv.org/pdf/2612.35150v2) | 3 | `d7fbc6437558f1992e6cdf78d51af662ce78340ffb9bf1a43c298a8ed30b63df` |
+| [2612.35698v1](https://arxiv.org/pdf/2612.35698v1) | 1 | `5e9881e2d01bcfe50c81bff04ab05d5d52dbaf271aee3f3e7a0d073f95249b65` |
+| [2612.35793v1](https://arxiv.org/pdf/2612.35793v1) | 2 | `271d30a59baf82816470cd65ea0d6e951937a6a422e54cc59665549c13cc7fce` |
+| [2612.35806v1](https://arxiv.org/pdf/2612.35806v1) | 5 | `59142654067b97b10c490f2ae4c88004214efa8f80104ffeefc0e416060f2374` |
+| [2612.36828v1](https://arxiv.org/pdf/2612.36828v1) | 1 | `2c648140465b9ff5f10000e9b7b370929abcf3cca502b27e60468687125f68d7` |
+| [2612.37639v1](https://arxiv.org/pdf/2612.37639v1) | 2 | `e46132885b1feda9078ce774f7743413048c9897586b6ebc8b60b37f86391960` |
+| [2612.37885v1](https://arxiv.org/pdf/2612.37885v1) | 1 | `b6e8075d52cca03bac12b561d3b7a3965d0bd577997bb03cf03de0445fae40a3` |
+| [2612.39016v1](https://arxiv.org/pdf/2612.39016v1) | 1 | `6cf07e541ac36b1d7ada8437d9e1271629b51ec0ede73edb2fff31fc0159aca7` |
+| [2612.39530v1](https://arxiv.org/pdf/2612.39530v1) | 1 | `6ff1e16d5f02faf22580e52d3ec0cb1c700872163ce03e873220bd44f0e3add3` |
+| [2612.39905v1](https://arxiv.org/pdf/2612.39905v1) | 2 | `292831dda6277a3576b0b5f22b1ad68a0b4f0bab54fc4e123ff224fe65cd97b5` |
+| [2612.39958v1](https://arxiv.org/pdf/2612.39958v1) | 3 | `c3482f3ccd6b254fb9488781e6a5452b5c326fabff5abc25331ac7f7e09295ef` |
+| [2612.41305v1](https://arxiv.org/pdf/2612.41305v1) | 3 | `84deae64d6c7cb6811c051139387dd674167ee3713dedcbd38d33cc681c324b1` |
+| [2612.41364v1](https://arxiv.org/pdf/2612.41364v1) | 2 | `4bc135a43f5f417b19adfea583d6c0896368d5955948db784838416da9063186` |
+
+## Earlier 100-question selection
 
 The second selection contains 100 distinct questions from 47 arXiv papers. The 28 new notes give proposed answers to 18 questions and partial results on 15. The other 67 remain open in this project. Some notes address more than one question. Eleven earlier notes are available separately in the reader.
 
 An answer is a written argument for the specified question under its hypotheses. The classification is an editorial judgment. Formal verification covers the individual statements in the Lean files. The correspondence between those statements and a paper, the written arguments, and research priority all remain subject to independent review.
 
-## Reproduction
+### Reproduction of the earlier selection
 
 With Lean 4.37.1 on the path and Python 3.10 or later, run `python3 scripts/check_research.py` from the project root. To check just one folder, append its slug. The runner uses temporary directories for local Lean imports, treats warnings as errors and inspects the declared axiom reports. The only permitted dependencies in those reports are propext, Classical.choice and Quot.sound. The 39 notes contain 42 Lean sources and 158 axiom reports. There is a separate Python check in each folder and four supplementary test files in `scripts/checks`. Some checks use exhaustive enumeration and take longer than others.
 
 To regenerate the offline reader, install Pandoc with MathML support and run `python3 scripts/build_research.py`. The HTML embeds the full texts of all 124 source and verification files. All diagrams, searches, filters and code downloads work without a network connection. The original paper links require network access.
 
-## Source review
+### Source review for the earlier selection
 
 Each question links to a versioned PDF and a physical PDF page. The table records the exact paper version checked, a digest of the PDF used for that check and a topical search query. The search looked for follow-up work in arXiv title, author and abstract metadata ordered by announcement, using up to 50 matches per query. Each query returned its source. It is possible to miss independent work, preprints under a different name and results outside arXiv. In particular, [arXiv:2612.39719](https://arxiv.org/abs/2612.39719) proves Conjecture 6.1 of the overpartition paper. The packet involution here addresses the separate question after that conjecture.
 
