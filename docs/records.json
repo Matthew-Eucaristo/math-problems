@@ -1,5 +1,59 @@
 [
   {
+    "id": "2612.33132",
+    "title": "Mobile spans of graphs",
+    "authors": [
+      "Andrej Taranenko"
+    ],
+    "date": "2026-12-20",
+    "paperVersion": 1,
+    "slug": "active-span-one",
+    "name": "When two walkers can only keep one step apart",
+    "revision": "04f063b1996a59d69e07f3fecc22c6f28425ca37",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Which connected graphs have maximum guaranteed separation exactly one for two walkers jointly visiting every vertex, under either the rule that exactly one moves along an edge each turn or the rule that both must move?",
+    "section": "Problem 7.4",
+    "answer": "Lazy span one is equivalent to a disconnected complement. Active span one is equivalent to a consistent choice of missing vertices on alternating four-cycles. A guard walking back and forth gives a sharp lower bound of half the diameter rounded down.",
+    "kind": "Proof",
+    "check": "Written proofs. Python checks both criteria against ordered legal moves on all 27,475 connected labeled graphs of orders 2 through 6 and the diameter bound on 35 examples.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.33132"
+    ]
+  },
+  {
+    "id": "2612.33132",
+    "title": "Mobile spans of graphs",
+    "authors": [
+      "Andrej Taranenko"
+    ],
+    "date": "2026-12-20",
+    "paperVersion": 1,
+    "slug": "mobile-spans",
+    "name": "Two walkers, one graph and a parity test",
+    "revision": "04f063b1996a59d69e07f3fecc22c6f28425ca37",
+    "files": [
+      "Local.lean",
+      "README.md",
+      "verify.py"
+    ],
+    "version": "4.37.1",
+    "question": "Which connected graphs allow two walkers, each staying or taking one edge per turn, to visit every vertex between them while always at distance at least the graph radius? Both walkers may independently wait or move one edge each turn. When is the best guaranteed separation for joint coverage of a connected graph unchanged if each walker must individually visit every vertex? When does joint coverage attain the diameter? Two walkers jointly visit every vertex of a connected graph and maximize their minimum separation. Characterize when independent one-edge moves or waits give the same optimum as requiring both to move, the same as requiring exactly one to move, or a strictly larger optimum than both restrictions.",
+    "section": "Problems 7.1–7.3",
+    "answer": "At the radius, some component of the strong split graph must contain every original label. This condition also suffices. At the last full threshold, a full component must have an odd cycle or have all labels on each side of its bipartition. Diameter equality requires a full component at the diameter. Test for full components in the two restricted graphs at the optimal strong threshold. Bipartite graphs always have active equality. Geodetic graphs always have lazy equality for joint coverage.",
+    "kind": "Proof",
+    "check": "Written structural characterizations. Lean checks local distance and parity lemmas. Python compares all six optima with ordered walks on the connected labeled graphs through six vertices and 100 larger samples.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.33132"
+    ]
+  },
+  {
     "id": "2612.30869",
     "title": "On the Chromatic Spectrum and the Difference Between the Chromatic Numbers of Voloshin Triple Systems",
     "authors": [

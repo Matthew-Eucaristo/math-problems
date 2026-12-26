@@ -1,5 +1,45 @@
 # Proof Index research audit · 26 December 2026
 
+## Walkers, comparisons and graded lattices
+
+**557 entries in 88 notes.** There are 215 distinct questions. Of these, 201 come from 82 recent papers and 14 from other sources. We have 82 proposed answers, 35 partial results and 98 still open here. A further 342 evaluations of series use one shared theorem. This update proposes answers on nine cards in five notes. Q069–071 and Q086 were open here. Q213–217 are new to the index. Three of these new questions group five Left to Solve targets. Two are from a 2018 paper. These counts measure coverage. They carry no claim of priority, peer review or full formal verification.
+
+### How far apart can two walkers stay?
+
+We checked [Taranenko, *Mobile spans of graphs*, v1](https://arxiv.org/pdf/2612.33132v1#page=21), Problems 7.1–7.4, against the definitions and the configuration graph algorithm on pp. 4–6, the lower bounds on pp. 7 and 14 and the small examples in Section 5. The PDF inspected has SHA-256 `7e99a97a065e6d2f3cba3ee5069d34c383101b95f0f290f89f556bc74e3d8134`.
+
+- **Q069–071.** At each distance threshold, split each vertex into groups of far partners. Connectivity tests joint coverage. Odd cycles or full label sets on both sides of a bipartition decide individual coverage. These are algorithmic structural characterizations. They give a common time bound of O(nm log n) and space O(n²). The bipartite and unique-shortest-path corollaries also give direct sufficient conditions.
+- **Q086.** The lazy test uses connectivity of the complement. The active test propagates forbidden labels across alternating four-cycles. The oscillating guard gives the floor of half the diameter as a universal active lower bound. Paths and cliques with attached paths show sharpness for every diameter at least two.
+- A separate search over ordered positions agrees on 149,301 combinations of graph, rule and threshold on the 27,476 connected labeled graphs through six vertices. Larger checks use 100 seeded graphs and 35 clique examples. The new interactive diagram replays legal steps and checks coverage independently of the split algorithm. The browser tests use all 54 choices on each of two viewport sizes, with 353 legal moves per size. Lean checks three local distance and parity facts. The structural arguments and complexity bounds are written.
+
+### What the sequence targets actually ask
+
+The five public problem descriptions and the corresponding `statements/oeis-a*.lean` files were compared with the [pinned OEIS records](https://github.com/oeis/oeisdata/tree/faa633fea89877e0ae9f325dad0f9609bc33431e). The checkers compare 343 terms across 12 records including supporting columns. Statements and formulas are adapted under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Authors and earlier formulas are credited in the notes.
+
+| Question and targets | Reading and edge cases | Evidence and limits |
+|---|---|---|
+| Q213, [A000382](https://lefttosolve.com/p/oeis-a000382) | `OMA.S_oeis_a000382.main` selects Heinz's integer iteration for n ≥ 8. It gives 65 at eight. The column-four interpretation in the OEIS comment gives 264/4 = 66. This disagreement is already noted in the target file. Use the explicit program if stating the recurrence with constant −2. The generic permutation wording needs qualification. | Lean checks the program recurrence and failure at seven. The other interpretation has constant −1 from seven and differs at every n ≥ 8 by the written transfer proof. Direct permanents through 18 and traces through 200 corroborate it. No upstream resolution claimed. |
+| Q214, [A147796](https://lefttosolve.com/p/oeis-a147796), [A147817](https://lefttosolve.com/p/oeis-a147817), [A147821](https://lefttosolve.com/p/oeis-a147821) | The three `main` declarations ask for series identities with denominators cleared and recurrences starting at 7, 9 and 11. Their definitions are the recorded polynomials, giving zero before the first feasible sizes 3, 4 and 4. | Counting acyclic digraphs supplies the missing link to consistent sets of comparisons. Two independent counts agree for 0–20 vertices and 0–15 arcs. A degree bound certifies eight columns from 3 to 10 arcs. Lean checks three scaled differences. The series and minimality proofs are written. |
+| Q215, [A322599](https://lefttosolve.com/p/oeis-a322599) | The formal definition is Kohonen's rational quasipolynomial. The target asks for a cleared series identity and a recurrence from 11. With a(0) = 0 it already holds at 10. | The rank-three orbit table derives the series independently. Lean checks the scaled initial coefficients and the recurrence at every index via fourth differences of stride 12. The formal power series argument is written. |
+
+### Two further questions in the source paper
+
+[Kohonen, v3](https://arxiv.org/pdf/1804.03679v3#page=12) gives the cubic in Theorem 7.5. Section 8 asks about gluing and about retrieving an object by number on pp. 13–14. The PDF has SHA-256 `3efcd263998f6b172db24fb00b704f9587622c814ceccbb509aa3407ba80bc65`. [Heitzig, v1, Section 5](https://arxiv.org/pdf/2611.37094v1#page=11) already describes a general approach through frontier states, including graded lattices. We consulted that comparison paper as well, SHA-256 `7fb7767d1a0b13ce5095db65d76ffab4c5f216a8c7b478c1987935e14847d28a`.
+
+- **Q216.** Two rank-three lattices can fail to glue even with only three middle points. Compatibility and simultaneous relabeling give an exact bivariate generating function. For arbitrary fixed interior sizes the same singleton argument gives rationality. A direct check of principal filters and ideals agrees on 59,494 pairs of incidence multisets. The code tests one interior layer.
+- **Q217.** The enumerator works for arbitrary positive sizes. It chooses an ordered partition of the extra multiplicities up to the block stabilizer and locates successive gaps by binary search. It is intended for few coatoms. Direct orbit lists confirm all small indices in the tested range and reject the first invalid index. The trillion-atom check compares the total and three output sizes only.
+
+### Screening and reproduction
+
+We re-read the [Left to Solve instructions](https://lefttosolve.com/join.txt). Grouped searches of open main-branch PR titles and selected file lists detected other work, including #131487 for A307804, #228262 for A114646, #34391 for A055278 and #192051 for A284844 and A284845. The grouped checks found no exact match for the five targets above. Batch titles and changing PRs limit this evidence. The wiki returned HTTP 403. We did not reserve a problem, submit a proof or merge a PR. Any submission needs a fresh check against the live target, official build, assignment and duplicate review.
+
+Three other candidates were set aside and do not count as results. For [A131178](https://lefttosolve.com/p/oeis-a131178), `OMA.S_oeis_a131178.main` tests ten terms. The displayed continued fraction uses an unspecified Q. Define the tails and state a series equality before seeking a proof of the latter. For [A159715](https://lefttosolve.com/p/oeis-a159715), `OMA.S_oeis_a159715.main` begins with a sequence already defined by the proposed formula. The source needs explicit rotation and equal-neighbor conventions and a counting definition. For [A271648](https://lefttosolve.com/p/oeis-a271648), the public question asks about Shar’s polynomial for n ≥ 2, while `OMA.S_oeis_a271648.main` requires a homogeneous recurrence for n > 6 while the numerator of the cleared series has coefficient one at degree eight. The same coefficient would have to vanish. A compatible tail would start at nine. This diagnoses the statement only.
+
+Limited arXiv searches for mobile spans, safety distance, alternating squares, restricted displacements, acyclic digraphs, graded lattices and sequence IDs are recorded in the offline verification log. Such searches cannot rule out earlier solutions.
+
+With Lean 4.37.1 and Python 3.10+ run `python3 -I -B scripts/check_research.py mobile-spans active-span-one confined-shifts fixed-arc-orders lattice-layers`. The five notes pass, with four Lean files and 12 axiom reports. To check the new diagram with Playwright and Chromium, use `python3 scripts/check_span_widget.py`. The static reader audit compares the 269 embedded files and validates 920 internal targets. These are local checks. External links still depend on remote services.
+
+
 ## Steiner spectra and four grouped sequence questions
 
 **552 entries and 83 notes.** There are 210 distinct questions, including 201 from 82 papers and nine from other sources. The counts are 73 proposed answers, 35 partial results and 102 open here. Another 342 entries are substitutions into one shared theorem. Ten cards changed in this round, with nine proposed answers and one partial result in seven notes. Five answers concern questions already indexed from the same paper. The four new questions group eight OEIS targets by mathematical content.

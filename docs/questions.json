@@ -1711,12 +1711,13 @@
       "page": 21,
       "section": "Problem 7.1",
       "question": "Which connected graphs allow two walkers, each staying or taking one edge per turn, to visit every vertex between them while always at distance at least the graph radius?",
-      "why": "The interesting failures must have radius at least three and larger than half the diameter rounded up. Start with that range and inspect which radius-separated pairs can be joined by legal moves across a small vertex cut.",
-      "slug": "",
-      "test": "On P₅ a walker at an end and one at the middle can move in parallel two steps, covering the path with separation two. Any visit to the middle caps the distance at two.",
+      "why": "Group far partners at each vertex using neighborhood intersections. Join the resulting copies by switches and bridges.",
+      "slug": "mobile-spans",
+      "test": "At the radius, some component of the strong split graph must contain every original label. This condition also suffices.",
       "group": "Graphs",
-      "status": "Open",
-      "number": 69
+      "status": "Answer",
+      "number": 69,
+      "recent": true
     },
     {
       "id": "2612.33132",
@@ -1724,12 +1725,13 @@
       "page": 21,
       "section": "Problem 7.2",
       "question": "Both walkers may independently wait or move one edge each turn. When is the best guaranteed separation for joint coverage of a connected graph unchanged if each walker must individually visit every vertex? When does joint coverage attain the diameter?",
-      "why": "For a fixed separation, compare the two coordinate projections of each component of legal ordered pairs. A component containing a pair and its swap suffices to upgrade joint coverage there. Examine when an asymmetric component is essential.",
-      "slug": "",
-      "test": "On P₅ the same joint walk achieves two. If both walkers must visit both ends, their order on the line must reverse, impossible at separation two since each moves at most one step.",
+      "why": "Each bridge and each switch exchanges the role of the named walker. An odd cycle therefore removes the parity obstruction.",
+      "slug": "mobile-spans",
+      "test": "At the last full threshold, a full component must have an odd cycle or have all labels on each side of its bipartition. Diameter equality requires a full component at the diameter.",
       "group": "Graphs",
-      "status": "Open",
-      "number": 70
+      "status": "Answer",
+      "number": 70,
+      "recent": true
     },
     {
       "id": "2612.33132",
@@ -1737,12 +1739,13 @@
       "page": 21,
       "section": "Problem 7.3",
       "question": "Two walkers jointly visit every vertex of a connected graph and maximize their minimum separation. Characterize when independent one-edge moves or waits give the same optimum as requiring both to move, the same as requiring exactly one to move, or a strictly larger optimum than both restrictions.",
-      "why": "Separate the obstruction to inserting a safe intermediate position from the obstruction to replacing waits by simultaneous moves. The paper's nine-vertex example gives a small instance on which to test whether the two obstructions persist after attaching trees.",
-      "slug": "",
-      "test": "For C₄, opposite vertices can advance together indefinitely at distance two. Any move of exactly one walker breaks that distance, and walking in succession achieves one.",
+      "why": "Separate simultaneous steps that can be split into two safe moves from those that cannot.",
+      "slug": "mobile-spans",
+      "test": "Test for full components in the two restricted graphs at the optimal strong threshold. Bipartite graphs always have active equality. Geodetic graphs always have lazy equality for joint coverage.",
       "group": "Graphs",
-      "status": "Open",
-      "number": 71
+      "status": "Answer",
+      "number": 71,
+      "recent": true
     },
     {
       "id": "2612.35538",
@@ -1932,12 +1935,13 @@
       "page": 21,
       "section": "Problem 7.4",
       "question": "Which connected graphs have maximum guaranteed separation exactly one for two walkers jointly visiting every vertex, under either the rule that exactly one moves along an edge each turn or the rule that both must move?",
-      "why": "At separation two the walkers must occupy a nonadjacent pair. Decompose the graph of such states by move type and look for barriers caused by common neighbors.",
-      "test": "On K₃ both rules attain one. On C₄ only the single-mover rule has optimum one. Under simultaneous moves, opposite walkers retain separation two.",
-      "slug": "",
+      "why": "At distance two or more the current pair is an edge of the complement. Alternating four-cycles encode simultaneous moves.",
+      "test": "Lazy span one is equivalent to a disconnected complement. Active span one is equivalent to a consistent choice of missing vertices on alternating four-cycles. A guard walking back and forth gives a sharp lower bound of half the diameter rounded down.",
+      "slug": "active-span-one",
       "group": "Graphs",
-      "status": "Open",
-      "number": 86
+      "status": "Answer",
+      "number": 86,
+      "recent": true
     },
     {
       "id": "2612.41321",
@@ -2343,8 +2347,7 @@
       "status": "Answer",
       "group": "Graphs",
       "round": 3,
-      "number": 116,
-      "recent": true
+      "number": 116
     },
     {
       "id": "2612.30869",
@@ -2358,8 +2361,7 @@
       "status": "Answer",
       "group": "Graphs",
       "round": 3,
-      "number": 117,
-      "recent": true
+      "number": 117
     },
     {
       "id": "2612.30869",
@@ -2373,8 +2375,7 @@
       "status": "Answer",
       "group": "Graphs",
       "round": 3,
-      "number": 118,
-      "recent": true
+      "number": 118
     },
     {
       "id": "2612.30869",
@@ -2388,8 +2389,7 @@
       "status": "Answer",
       "group": "Graphs",
       "round": 3,
-      "number": 119,
-      "recent": true
+      "number": 119
     },
     {
       "id": "2612.30869",
@@ -2403,8 +2403,7 @@
       "status": "Answer",
       "group": "Graphs",
       "round": 3,
-      "number": 120,
-      "recent": true
+      "number": 120
     },
     {
       "id": "2612.30869",
@@ -2418,8 +2417,7 @@
       "status": "Partial",
       "group": "Graphs",
       "round": 3,
-      "number": 121,
-      "recent": true
+      "number": 121
     },
     {
       "id": "2612.31388",
@@ -3627,7 +3625,6 @@
       "slug": "triangle-shift",
       "status": "Answer",
       "round": 7,
-      "recent": true,
       "question": "Does increasing both seeds of the recurrence triangle by one add the Chebyshev S-polynomial in every row?",
       "why": "The shift changes the initial polynomials to 1 and x while preserving the linear recurrence.",
       "test": "Yes for every pair of integer seeds. A second formula expresses every row in two Chebyshev polynomials."
@@ -3642,7 +3639,6 @@
       "slug": "cube-pairs",
       "status": "Answer",
       "round": 7,
-      "recent": true,
       "question": "Do the parity formulas and both generating functions hold for the start and cube root in the parametrized family of consecutive cube sums?",
       "why": "Parity determines the length parameter. Leading coefficients agree across parities, so a single first difference followed by step-two differences leaves a short polynomial.",
       "test": "All four parity polynomials and both series follow. The cubic sum telescopes even for negative starting values. No classification of all solutions is claimed."
@@ -3657,7 +3653,6 @@
       "slug": "automaton-tails",
       "status": "Answer",
       "round": 7,
-      "recent": true,
       "question": "What are the generating functions and correct recurrence ranges for the two readings of the middle digits of Rule 169?",
       "why": "The center and the ray to its right become permanently on at time five.",
       "test": "Both series hold. The recurrences work from index 6 onward. At 5 both predictions are too small by one."
@@ -3672,10 +3667,84 @@
       "slug": "automaton-tails",
       "status": "Answer",
       "round": 7,
-      "recent": true,
       "question": "Which formulas describe both readings of the Rule 233 rows and the cumulative number of cells that are on?",
       "why": "The background changes at time one. The entire infinite line stabilizes at time four.",
       "test": "Three ordinary series and one exponential series follow from six missing cells. The homogeneous recurrences hold for n greater than 5 and fail at 5."
+    },
+    {
+      "id": "oeis-a000382",
+      "number": 213,
+      "source": "N. J. A. Sloane, Alois P. Heinz and Simon Plouffe · OEIS A000382 and A008305",
+      "url": "https://lefttosolve.com/p/oeis-a000382",
+      "section": "A000382, two interpretations",
+      "group": "Left to Solve",
+      "slug": "confined-shifts",
+      "status": "Answer",
+      "round": 8,
+      "recent": true,
+      "question": "Which recurrence holds for the A000382 program, and does one quarter of the fourth cyclic permutation column give the same answer?",
+      "why": "The program preserves a linear difference. For permutations, split the circular transfer into blocks by the number of positions already occupied.",
+      "test": "The program subtracts two from the sum of the previous three terms from n = 8. The permutation version subtracts one from n = 7. At index 8 the values are 65 and 66, and they stay different."
+    },
+    {
+      "id": "oeis-a147796",
+      "number": 214,
+      "source": "R. H. Hardin, Colin Barker, Petros Hadjicostas and Václav Kotesovec · OEIS A147796, A147817, A147821",
+      "url": "https://lefttosolve.com/p/oeis-a147796",
+      "section": "Consistent comparisons, three columns",
+      "group": "Left to Solve",
+      "slug": "fixed-arc-orders",
+      "status": "Answer",
+      "round": 8,
+      "recent": true,
+      "question": "For a fixed number k of consistent comparisons, what determines the shortest recurrence and the series for three, four and five comparisons?",
+      "why": "Choose the non-isolated vertices of an acyclic directed graph. Disjoint arcs give the top term. Count graphs by inclusion–exclusion on sources.",
+      "test": "The degree is exactly 2k and the minimum recurrence order is 2k + 1. A common derivation gives the three numerators and also verifies the listed counting polynomials through ten arcs."
+    },
+    {
+      "id": "oeis-a322599",
+      "number": 215,
+      "source": "Jukka Kohonen and Colin Barker · OEIS A322599",
+      "url": "https://lefttosolve.com/p/oeis-a322599",
+      "section": "Four coatoms",
+      "group": "Left to Solve",
+      "slug": "lattice-layers",
+      "status": "Answer",
+      "round": 8,
+      "recent": true,
+      "question": "What series and recurrence count unlabeled rank-three graded lattices with four coatoms?",
+      "why": "Fix a permutation of the coatoms, count invariant families of larger neighborhoods and distribute the remaining singleton counts by cycles.",
+      "test": "The proposed series holds. Taking the term at zero to be zero gives the recurrence already at index ten."
+    },
+    {
+      "id": "1804.03679v3",
+      "number": 216,
+      "source": "Jukka Kohonen · Counting graded lattices of rank three that have few coatoms · 2018",
+      "url": "https://arxiv.org/pdf/1804.03679v3#page=13",
+      "section": "Section 8, p. 13",
+      "group": "Lattices",
+      "slug": "lattice-layers",
+      "status": "Answer",
+      "round": 8,
+      "recent": true,
+      "question": "Can two rank-three lattices be glued to count rank-four graded lattices with prescribed sizes of all three internal layers?",
+      "why": "Check the joins involving atoms and middle points before averaging simultaneous relabelings of the middle level.",
+      "test": "Arbitrary gluing fails. Three compatibility tests in both directions give an exact bivariate series for each middle size and a leading coefficient. The rationality argument extends to any fixed interior."
+    },
+    {
+      "id": "1804.03679v3",
+      "number": 217,
+      "source": "Jukka Kohonen · Counting graded lattices of rank three that have few coatoms · 2018",
+      "url": "https://arxiv.org/pdf/1804.03679v3#page=14",
+      "section": "Section 8, p. 14",
+      "group": "Lattices",
+      "slug": "lattice-layers",
+      "status": "Answer",
+      "round": 8,
+      "recent": true,
+      "question": "Can one return the ith unlabeled rank-three graded lattice with a given number of atoms and coatoms on demand?",
+      "why": "Order the distinct singleton counts and use the stabilizer to choose a unique ordered partition. Exact weighted composition counts allow binary search.",
+      "test": "The one-based enumerator returns compressed incidence data without enumerating the preceding lattices. For fixed coatom count the number of arithmetic operations after precomputation grows at most logarithmically in the atom count."
     }
   ],
   "companion": [
@@ -3817,6 +3886,61 @@
       "sources": [
         "A267588",
         "A267876"
+      ]
+    },
+    {
+      "slug": "confined-shifts",
+      "name": "A recurrence and a conflicting permutation interpretation",
+      "revision": "9a266175c0b20f16d3c2b7e0741cb21af022fcdf",
+      "files": [
+        "README.md",
+        "Recurrence.lean",
+        "verify.py"
+      ],
+      "version": "4.37.1",
+      "id": "oeis-a000382",
+      "collection": "external",
+      "section": "A000382",
+      "check": "Lean checks the integer iteration, invariant, recurrence and boundary failure. Python compares a subset permanent through order 18 and traces through 200. The transfer proof is written. The discrepancy is already flagged in the public Lean file.",
+      "sources": [
+        "oeis-a000382"
+      ]
+    },
+    {
+      "slug": "fixed-arc-orders",
+      "name": "A fixed number of comparisons gives a polynomial",
+      "revision": "601a84b6753ab0a21f1a48ea57b051c492b95566",
+      "files": [
+        "Differences.lean",
+        "README.md",
+        "verify.py"
+      ],
+      "version": "4.37.1",
+      "id": "oeis-a147796",
+      "collection": "external",
+      "section": "Fixed numbers of arcs",
+      "check": "Lean checks three polynomial differences only. Two counts agree through 20 vertices and 15 arcs, with direct enumeration through five vertices for the target columns. The general proof is written.",
+      "sources": [
+        "oeis-a147796"
+      ]
+    },
+    {
+      "slug": "lattice-layers",
+      "name": "Gluing two lattices and selecting a lattice by number",
+      "revision": "dee2a423a501007c39f36d28cb82c106db39f97d",
+      "files": [
+        "Period.lean",
+        "README.md",
+        "verify.py"
+      ],
+      "version": "4.37.1",
+      "id": "oeis-a322599",
+      "collection": "external",
+      "section": "Counting and indexing lattices",
+      "check": "The gluing criterion and indexing proofs are written. Direct order tests check 59,494 pairs. Lean checks the scaled A322599 coefficient identities at every index. The conversion to formal series is written.",
+      "sources": [
+        "oeis-a322599",
+        "1804.03679v3"
       ]
     }
   ]
