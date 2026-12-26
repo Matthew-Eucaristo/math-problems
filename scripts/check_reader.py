@@ -1,5 +1,7 @@
 """Audit a static Proof Index, its references and its downloadable text files."""
 import argparse
+import base64
+import hashlib
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -67,8 +69,14 @@ def main():
     parser.add_argument('page', type=Path, nargs='?', default=ROOT/'docs/research.html')
     page = parser.parse_args().page
     reader = Index()
-    reader.feed(page.read_text(encoding='utf-8'))
+    html = page.read_text(encoding='utf-8')
+    reader.feed(html)
     reader.close()
+    encoded = html.split('id="steinerTable">', 1)[1].split('</script>', 1)[0]
+    witness = base64.b64decode(encoded, validate=True)
+    assert witness == (ROOT/'certificates/Steiner-2047-factors.bin').read_bytes()
+    assert hashlib.sha256(witness).hexdigest() == '5feddced6270398b9b8d0a39e63f99e917c0a7968ed51cc1be22fb138bd81387'
+    print('Embedded Steiner certificate matches the independent checker input.')
     fragments = {s[1:] for s in reader.links if s.startswith('#')}
     assert fragments <= reader.ids, fragments - reader.ids
     for link in reader.links:

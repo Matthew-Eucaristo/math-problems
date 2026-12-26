@@ -1,5 +1,117 @@
 [
   {
+    "id": "2612.30869",
+    "title": "On the Chromatic Spectrum and the Difference Between the Chromatic Numbers of Voloshin Triple Systems",
+    "authors": [
+      "Mario Gionfriddo",
+      "Vitaly Voloshin"
+    ],
+    "date": "2026-12-18",
+    "paperVersion": 1,
+    "slug": "steiner-2047",
+    "name": "A recursively doubled Steiner system with 10 and 11 colors",
+    "revision": "27ef0e02835caf15d778454157df5f365a4f62d8",
+    "files": [
+      "Allocation.lean",
+      "README.md",
+      "check_triples.py",
+      "construct.py",
+      "verify.py"
+    ],
+    "version": "4.37.1",
+    "question": "Does every system obtained by repeated doubling from the three-point triple have exactly one feasible color count h at order 2ʰ−1?",
+    "section": "Problem 2",
+    "answer": "No. A system on 2,047 points admits exactly 10 and 11 colors. The supplied certificate checks every triple. The interpretation of an earlier negative search remains uncertain.",
+    "kind": "Counterexample",
+    "check": "Lean checks five allocation and split identities. Python constructs the factor table and a separate checker visits all 698,027 triples. The general proof and exactness argument are written. See the comparison with earlier work.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.30869"
+    ]
+  },
+  {
+    "id": "2612.30869",
+    "title": "On the Chromatic Spectrum and the Difference Between the Chromatic Numbers of Voloshin Triple Systems",
+    "authors": [
+      "Mario Gionfriddo",
+      "Vitaly Voloshin"
+    ],
+    "date": "2026-12-18",
+    "paperVersion": 1,
+    "slug": "steiner-spread",
+    "name": "Losing only a constant in the color spread",
+    "revision": "4d25414a5c9227bb4fd971396e61b09f2dde4ea9",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "What are the sharp asymptotic constants for the maximum feasible color-count spread D(v) and the least order attaining spread at least d?",
+    "section": "Problem 6, sharp logarithmic growth",
+    "answer": "Partial result. For orders 2ʰ−1 the maximum spread is h minus a bounded quantity. The least order for spread d grows within constant factors of 2ᵈ. Exact least orders and general orders remain unresolved.",
+    "kind": "Partial",
+    "check": "Proposed partial result. Integer intervals certify 2,794 cut bounds. The moment construction and compactness lemma are written arguments. The constant in the additive error is not computed.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.30869"
+    ]
+  },
+  {
+    "id": "2612.30869",
+    "title": "On the Chromatic Spectrum and the Difference Between the Chromatic Numbers of Voloshin Triple Systems",
+    "authors": [
+      "Mario Gionfriddo",
+      "Vitaly Voloshin"
+    ],
+    "date": "2026-12-18",
+    "paperVersion": 1,
+    "slug": "steiner-products",
+    "name": "Twisting the Fano planes of a Steiner product",
+    "revision": "4d25414a5c9227bb4fd971396e61b09f2dde4ea9",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Which other constructions of Voloshin triple systems preserve gap-free spectra? What are the exact feasible sets of Steiner-loop products, and when does the sumset inclusion become equality?",
+    "section": "Problems 4 and 5",
+    "answer": "Every twist translates the entire feasible set by one. A 19-point example has no nine-point subsystem and so cannot arise by ordinary doubling. Exact counting formula and finite tests for equality and gap-freeness. Sumset equality holds if either spectrum has no consecutive counts. Universal equality in the remaining case is unresolved here.",
+    "kind": "Proof",
+    "check": "Written proof and algorithmic characterization. Python checks all 128 twists of the Fano plane, the binary rank of a 19-point example and all 315 partitions for the product of two triples.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.30869"
+    ]
+  },
+  {
+    "id": "2612.30869",
+    "title": "On the Chromatic Spectrum and the Difference Between the Chromatic Numbers of Voloshin Triple Systems",
+    "authors": [
+      "Mario Gionfriddo",
+      "Vitaly Voloshin"
+    ],
+    "date": "2026-12-18",
+    "paperVersion": 1,
+    "slug": "steiner-extensions",
+    "name": "Testing a fixed Steiner doubling by binary choices",
+    "revision": "188c75a5e4ddf4d3012465375dbc4265eee90ee6",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Which 1-factorizations used to double a Voloshin triple system preserve its minimum number of colors? Under what conditions does doubling remove existing gaps in a Voloshin triple system’s feasible color counts?",
+    "section": "Problems 1 and 3",
+    "answer": "A finite family of 2-SAT tests characterizes the factorizations preserving the minimum. The number of tests can be exponential. Every missing interior count t must have t+1 extendible with the old palette. This condition suffices, and two consecutive holes can never be repaired in one doubling.",
+    "kind": "Proof",
+    "check": "Written proofs. Python compares the reduction with direct search on 133 labeled factorizations and the gap test on 6,560 abstract spectra with extension subsets.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.30869"
+    ]
+  },
+  {
     "id": "2612.35538",
     "title": "Probabilistic metric dimension of graphs",
     "authors": [

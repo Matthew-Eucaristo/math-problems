@@ -1,5 +1,45 @@
 # Proof Index research audit · 26 December 2026
 
+## Steiner spectra and four grouped sequence questions
+
+**552 entries and 83 notes.** There are 210 distinct questions, including 201 from 82 papers and nine from other sources. The counts are 73 proposed answers, 35 partial results and 102 open here. Another 342 entries are substitutions into one shared theorem. Ten cards changed in this round, with nine proposed answers and one partial result in seven notes. Five answers concern questions already indexed from the same paper. The four new questions group eight OEIS targets by mathematical content.
+
+### Steiner triple systems
+
+The reference is [Gionfriddo and Voloshin, v1, Problems 1–6](https://arxiv.org/pdf/2612.30869v1#page=9), pp. 9–10. We checked the old and new point conventions in the doubling, the strict two-color condition on every block, the product of the loops with their joint identity removed, the bound in Section 8.2 and the dichotomy in Theorem 7. SHA-256 of the inspected PDF is `d2b38d1f7849c206f747b9d8e62de2eb811672cee9e9a793757d2b8298e6b00a`.
+
+| Cards | Proposed result | Independent evidence and limitations |
+|---|---|---|
+| Q117 | A recursively doubled system admits exactly 10 and 11 colors at order 2,047. | The independent factor-table reader marks all 2,094,081 pairs, tests both colorings on each of 698,027 triples and checks the doubling levels. The browser has a separate JavaScript checker. Lean checks five local identities. The lower bound for the binary subsystem and the matching proof are written. |
+| Q116, Q118 | Necessary and sufficient 2-SAT tests for a given factorization and an exact criterion for eliminating gaps. | Direct search on 133 factor labelings and 6,560 abstract subset checks. Listing old colorings and anchors can be exponential. |
+| Q119, Q120 | Twisted lifts translate spectra by one. A finite formula counts product partitions. Sumset equality holds when either spectrum has no consecutive counts. | Direct enumeration on 128 Fano lifts, a 19-point example of full binary rank, and two independent counts of 315 partitions for the product of two triples. The general characterization is algorithmic. It does not decide the universal equality conjecture in the remaining class. |
+| Q121 | Partial. The spread is within an additive constant of the logarithmic ceiling at binary orders. The least order for spread d grows within fixed factors of 2 to the power d. | Integer intervals certify 2,794 proper cut inequalities and all pair bounds. Rounded flow examples are diagnostics only. The dyadic approximation, compactness and asymptotic arguments are written. The exact minimum for every d is unresolved here. |
+
+**Literature caveat for Q117.** [Gionfriddo, Guardo and Milazzo, v3, after Theorem 1](https://arxiv.org/pdf/1106.1762v3#page=3) report a negative result up to exponent ten citing Buratti and coauthors (2001). The old exponent in the present example is ten and the new one eleven. If their range includes every factorization at this old order, the certificate conflicts with that reading. We have not established the precise scope in the 2001 paper or the subsequent 2017 study (DOI 10.11650/tjm/8042). The online journal requests were blocked here. The versioned earlier PDF has SHA-256 `0863dbbd051a3e8c73aaa38a8849b5de89e62590dfe9720767a19edb036e132a`. Limited arXiv searches for the system name, chromatic spectrum, bicoloring and doubling returned the source and related records including 1106.1762 and 1308.4793. This is not an exhaustive review. No claim of priority or minimal order is made.
+
+### OEIS and Left to Solve
+
+We compared the [25 December OEIS export](https://github.com/oeis/oeisdata/tree/faa633fea89877e0ae9f325dad0f9609bc33431e) with the public problem descriptions and their statement files. The comparisons cover 447 listed terms across the eight records and the two supporting records A053119 and A001651. The entry authors and conjecture attributions appear in the notes. Adaptations are under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+- Q209 covers A195673 for arbitrary integer seeds. The Lean coefficient identity is followed by a written identification with the Chebyshev polynomial. This agrees with the recurrence in A053119.
+- Q210 covers A253778 and A253779 using the entries' parametrization. Only those two sequences are evaluated. Lean checks the telescoping expansion and four parity identities. The generating functions use finite differences.
+- Q211 and Q212 group A267588, A267589, A267876, A267877 and A267882 by rule. The public descriptions already correct the recurrence ranges. The inspected Lean statements include earlier bounds that fail at index five. We checked the mathematical sequences independently, including three Lean declarations on the infinite-line states. No corrected statement was substituted into an upstream submission.
+
+The current [Left to Solve guide](https://lefttosolve.com/join.txt) and open PR titles were reviewed. Existing submissions including #233316 for A159619 and #126146 for A195205 were set aside. Grouped title checks for the eight entries above did not reveal matching open PRs. The wiki returned HTTP 403. None of this establishes that the problems are unclaimed. No upstream work was reserved, submitted or merged. A future contribution requires fresh checks of the exact statement, active work and repository rules. The standalone Lean checks do not close the corresponding Mathlib targets.
+
+### Replay for this round
+
+Use Lean 4.37.1 on the path. All seven notes passed the local replay, including 14 axiom reports in four Lean files, with warnings treated as errors. This is a check of the named declarations only. To test the browser controls and download, install Playwright and Chromium. The portable page embeds the table with SHA-256 `5feddced6270398b9b8d0a39e63f99e917c0a7968ed51cc1be22fb138bd81387`. The static reader audit compares the embedded binary and all 255 text files with local sources and checks all 896 distinct internal destinations. External references are checked against available copies and link structure. Live availability is not guaranteed.
+
+```sh
+python3 -I -B scripts/check_research.py steiner-2047 steiner-extensions steiner-products steiner-spread triangle-shift cube-pairs automaton-tails
+python3 -I -B scripts/check_reader.py
+python3 scripts/check_steiner_widget.py
+```
+
+The following sections preserve the counts and verification history of earlier snapshots.
+
+
 ## Three graph questions revisited
 
 **548 entries and 76 notes.** The reader has 206 distinct questions, with 64 proposed answers, 34 partial results and 108 open here. Of these, 201 come from 82 papers and five from other sources. Another 342 entries evaluate identities by one shared theorem. The three updates are refinements to existing questions. Earlier release counts below refer to their respective snapshots.

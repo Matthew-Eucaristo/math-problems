@@ -53,6 +53,13 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 #gridCells .cutRow:after{bottom:-5px;left:0;right:0;border-bottom:2px dashed var(--red)}
 #gridCells .cutCol:before{right:-5px;top:0;bottom:0;border-right:2px dashed var(--red)}
 #varianceDemo .bar{margin-bottom:14px}
+#tripleDemo{margin:1.4rem 0;padding:18px;border:1px solid var(--line);border-radius:12px;background:white;font:16px/1.5 system-ui}
+#tripleDemo .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;text-align:center}
+#tripleDemo .trio span{border-radius:8px;padding:7px 0;line-height:1.4;color:white}
+#tripleDemo .trio b{display:block;font:600 18px var(--mono)}
+#tripleDemo .choice{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+#tripleDemo input{display:block;width:110px}
+#tripleDemo output{display:block;margin:8px 0}
 </style>
 <nav><a href="#index">● &nbsp;Proof Index</a><span>Matthew Eucaristo &nbsp;/&nbsp; 26 Dec 2026</span><a href="#archive">Earlier notes ↓</a></nav>
 <main><div id="index">
@@ -78,6 +85,7 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 </div>
 @@ARTICLES@@
 </main>
+<script type="application/octet-stream" id="steinerTable">@@STEINER@@</script>
 <script>
 const $=id=>document.getElementById(id), all=s=>Array.from(document.querySelectorAll(s));
 function diagram(){
@@ -106,6 +114,56 @@ all('button[data-name]').forEach(b=>b.onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b.nextElementSibling.textContent],{type:'text/plain;charset=utf-8'}));
  a.download=b.dataset.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 });
+// A random-access view of the certificate. All computations stay in the page.
+if ($('steiner-2047')) {
+ const demo=document.createElement('section');
+ demo.id='tripleDemo';
+ demo.innerHTML='<strong>Explore a triple in the final layer</strong><p>Pick two distinct new points from 1,024 to 2,047. The table supplies their unique old partner. Each row below must show one repeated color and one other color.</p>'+
+   '<div class="choice"><label>First point<input type="number" min="1024" max="2047" value="1024" id="tripleY"></label><label>Second point<input type="number" min="1024" max="2047" value="2047" id="tripleZ"></label></div>'+
+   '<output id="tripleView" aria-live="polite"></output><div class="choice"><button id="tripleTest">Check every triple</button><button id="tripleSave">Save factor table ↓</button></div><output id="tripleStatus" role="status"></output>';
+ $('steiner-2047').querySelector('aside').after(demo);
+ const bytes=Uint8Array.from(atob($('steinerTable').textContent),ch=>ch.charCodeAt(0));
+ const labels=new DataView(bytes.buffer);
+ const partner=(y,z)=>labels.getUint16((z-1024)*(z-1025)+2*(y-1024),true);
+ const old=x=>Math.clz32(x)-21;
+ const added=x=>x<1534?1:x<1784?2:x<1926?3:x<1988?4:5;
+ const colors=['','#135c4b','#a13926','#365898','#773775','#6d5d13','#144b61','#642134','#36651e','#4e4994','#233346','#50555d'];
+ function showTriple(){
+   const [y,z]=[$('tripleY').valueAsNumber,$('tripleZ').valueAsNumber].sort((a,b)=>a-b);
+   if(!Number.isInteger(y)||!Number.isInteger(z)||y<1024||z>2047||y===z){
+     $('tripleView').textContent='Enter two different whole numbers in the given range.';return;
+   }
+   const x=partner(y,z);
+   $('tripleView').innerHTML=[10,11].map(k=>'<p>'+k+' colors in the system</p><div class="trio">'+[x,y,z].map((v,i)=>{
+     const c=i===0?old(v):k===10?added(v):11;
+     return '<span style="background:'+colors[c]+'"><b>'+v+'</b>Color '+c+'</span>';
+   }).join('')+'</div>').join('');
+ }
+ $('tripleY').oninput=$('tripleZ').oninput=showTriple;
+ showTriple();
+ $('tripleSave').onclick=()=>{
+   const link=document.createElement('a');
+   link.href=URL.createObjectURL(new Blob([bytes],{type:'application/octet-stream'}));
+   link.download='Steiner-2047-factors.bin';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+ };
+ $('tripleTest').onclick=()=>{
+   const seen=new Uint8Array(2048*2048);
+   let triples=0;
+   function two(a,b,c){return Number(a===b)+Number(a===c)+Number(b===c)===1}
+   function test(x,y,z){
+     const a=x*2048+y,b=x*2048+z,c=y*2048+z;
+     if(!(0<x&&x<y&&y<z)||seen[a]||seen[b]||seen[c])throw Error('Pair or ordering failure');
+     if(y<1024?!two(old(x),old(y),old(z)):!two(old(x),added(y),added(z))||!two(old(x),11,11))throw Error('Color failure');
+     seen[a]=seen[b]=seen[c]=1;triples++;
+   }
+   try{
+     for(let x=1;x<1024;x++)for(let y=x+1;y<1024;y++)if((x^y)>y)test(x,y,x^y);
+     for(let z=1025;z<=2047;z++)for(let y=1024;y<z;y++)test(partner(y,z),y,z);
+     if(triples*3!==2047*2046/2)throw Error('Incomplete coverage');
+     $('tripleStatus').textContent='Passed. Both colorings give exactly two colors on all 698,027 triples. All 2,094,081 pairs occur once.';
+   } catch(err){$('tripleStatus').textContent='Check failed. '+err.message}
+ };
+}
 // Enumerate matchings by the first uncovered point, independently of the sum formula.
 const pairNote=$('distinct-pair-differences');
 if(pairNote){

@@ -1768,8 +1768,7 @@
       "test": "Finite coefficient formulas give all three means. On a genuine rectangle the vertex and edge processes agree draw for draw. On an N × N square the means divided by N tend to 11/12 for either single type and 25/12 for mixed resolution.",
       "group": "Graphs",
       "status": "Answer",
-      "number": 73,
-      "recent": true
+      "number": 73
     },
     {
       "id": "2612.35538",
@@ -1782,8 +1781,7 @@
       "test": "An exact, potentially exponential update covers all three edits. Two different restorations of a six-vertex graph lower all three means. Adding a universal vertex to a path or cycle raises each by order n log n.",
       "group": "Graphs",
       "status": "Answer",
-      "number": 74,
-      "recent": true
+      "number": 74
     },
     {
       "id": "2612.35538",
@@ -1809,8 +1807,7 @@
       "test": "For both single types the path minimizes at orders 2, 4, 6, 8 and 10. At order 3 the path and cycle tie. The cycle wins at every other order. Mixed variance is largest exactly when at most one landmark can be omitted individually. The mixed minimum and the two single-type maxima remain open here.",
       "group": "Graphs",
       "status": "Partial",
-      "number": 76,
-      "recent": true
+      "number": 76
     },
     {
       "id": "2612.37965",
@@ -2340,13 +2337,14 @@
       "page": 9,
       "section": "Problem 1",
       "question": "Which 1-factorizations used to double a Voloshin triple system preserve its minimum number of colors?",
-      "why": "Every triple must receive exactly two colors, sharply restricting each new perfect matching.",
-      "test": "Fix an old minimum coloring. In its matching, an old vertex of color c permits either a monochromatic edge of a different color or an edge with exactly one endpoint of color c.",
-      "slug": "",
-      "status": "Open",
+      "why": "Some color must be used more often in the new layer than in the old. Fix a subset of that size. Every remaining point then has at most two possible colors.",
+      "test": "A finite family of 2-SAT tests characterizes the factorizations preserving the minimum. The number of tests can be exponential.",
+      "slug": "steiner-extensions",
+      "status": "Answer",
       "group": "Graphs",
       "round": 3,
-      "number": 116
+      "number": 116,
+      "recent": true
     },
     {
       "id": "2612.30869",
@@ -2354,13 +2352,14 @@
       "page": 10,
       "section": "Problem 2",
       "question": "Does every system obtained by repeated doubling from the three-point triple have exactly one feasible color count h at order 2ʰ−1?",
-      "why": "The gap-free theorem leaves open whether the interval collapses.",
-      "test": "Exact restricted-growth enumeration in the checker gives only three colors for the doubled seven-point system.",
-      "slug": "",
-      "status": "Open",
+      "why": "Use the old binary system in dimension ten. Distribute edges among matching labels by color, then split each group into points by integral matchings.",
+      "test": "No. A system on 2,047 points admits exactly 10 and 11 colors. The supplied certificate checks every triple. The interpretation of an earlier negative search remains uncertain.",
+      "slug": "steiner-2047",
+      "status": "Answer",
       "group": "Graphs",
       "round": 3,
-      "number": 117
+      "number": 117,
+      "recent": true
     },
     {
       "id": "2612.30869",
@@ -2368,13 +2367,14 @@
       "page": 10,
       "section": "Problem 3",
       "question": "Under what conditions does doubling remove existing gaps in a Voloshin triple system’s feasible color counts?",
-      "why": "The extension of each old coloring can be studied separately.",
-      "test": "Track which counts extend with no new color, then compare their union with the always available one-new-color extensions.",
-      "slug": "",
-      "status": "Open",
+      "why": "The doubled spectrum contains the shifted old set. Each remaining hole can only be filled by a coloring that extends without a new color.",
+      "test": "Every missing interior count t must have t+1 extendible with the old palette. This condition suffices, and two consecutive holes can never be repaired in one doubling.",
+      "slug": "steiner-extensions",
+      "status": "Answer",
       "group": "Graphs",
       "round": 3,
-      "number": 118
+      "number": 118,
+      "recent": true
     },
     {
       "id": "2612.30869",
@@ -2382,13 +2382,14 @@
       "page": 10,
       "section": "Problem 4",
       "question": "Which other constructions of Voloshin triple systems preserve gap-free spectra?",
-      "why": "Consecutive feasible counts in the inputs need not certify extremality after combining systems.",
-      "test": "For a candidate construction prove an interval of attainable counts and independently bound both endpoints using restrictions to the input subsystems.",
-      "slug": "",
-      "status": "Open",
+      "why": "Double each old point into a column, add a common point and choose a parity bit per old triple. Its seven-point lift must use three colors.",
+      "test": "Every twist translates the entire feasible set by one. A 19-point example has no nine-point subsystem and so cannot arise by ordinary doubling.",
+      "slug": "steiner-products",
+      "status": "Answer",
       "group": "Graphs",
       "round": 3,
-      "number": 119
+      "number": 119,
+      "recent": true
     },
     {
       "id": "2612.30869",
@@ -2396,13 +2397,14 @@
       "page": 10,
       "section": "Problem 5",
       "question": "What are the exact feasible sets of Steiner-loop products, and when does the sumset inclusion become equality?",
-      "why": "Product colorings can introduce color counts beyond those obtained by adding factor counts.",
-      "test": "Restrict a coloring to each factor and then compare cross-factor triples with the color patterns allowed within factors.",
-      "slug": "",
-      "status": "Open",
+      "why": "Record patterns on parallel copies of one loop. Merge forced equal fresh colors and count remaining partitions by an indicator expansion.",
+      "test": "Exact counting formula and finite tests for equality and gap-freeness. Sumset equality holds if either spectrum has no consecutive counts. Universal equality in the remaining case is unresolved here.",
+      "slug": "steiner-products",
+      "status": "Answer",
       "group": "Graphs",
       "round": 3,
-      "number": 120
+      "number": 120,
+      "recent": true
     },
     {
       "id": "2612.30869",
@@ -2410,13 +2412,14 @@
       "page": 10,
       "section": "Problem 6",
       "question": "What are the sharp asymptotic constants for the maximum feasible color-count spread D(v) and the least order attaining spread at least d?",
-      "why": "The constructions establish logarithmic spread along a sequence of orders.",
-      "test": "Track both parameters under repeated products. An improvement for one small factor could sharpen the asymptotic construction.",
-      "slug": "",
-      "status": "Open",
+      "why": "Grow eight classes along a real path. Approximate their sizes using four squares and dyadic rotations while preserving two moments and strict matching inequalities.",
+      "test": "Partial result. For orders 2ʰ−1 the maximum spread is h minus a bounded quantity. The least order for spread d grows within constant factors of 2ᵈ. Exact least orders and general orders remain unresolved.",
+      "slug": "steiner-spread",
+      "status": "Partial",
       "group": "Graphs",
       "round": 3,
-      "number": 121
+      "number": 121,
+      "recent": true
     },
     {
       "id": "2612.31388",
@@ -3613,6 +3616,66 @@
       "question": "Does the short greedy rule for a(a(n)) = n a(n) always work and give the lexicographically first positive sequence? Is every free gap at most two?",
       "why": "A free choice creates an infinite chain. A Fibonacci determinant bounds the first possible collision, allowing exact tests of disjointness for entire chains.",
       "test": "A stronger algorithm always constructs the lexicographic minimum. The first 100,000 positions of the original rule are certified extendible. Keeping only its short check for all future steps is still conjectural."
+    },
+    {
+      "id": "oeis-a195673",
+      "number": 209,
+      "source": "Paul Curtz · OEIS A195673",
+      "url": "https://lefttosolve.com/p/oeis-a195673",
+      "section": "A195673, shift identity",
+      "group": "Left to Solve",
+      "slug": "triangle-shift",
+      "status": "Answer",
+      "round": 7,
+      "recent": true,
+      "question": "Does increasing both seeds of the recurrence triangle by one add the Chebyshev S-polynomial in every row?",
+      "why": "The shift changes the initial polynomials to 1 and x while preserving the linear recurrence.",
+      "test": "Yes for every pair of integer seeds. A second formula expresses every row in two Chebyshev polynomials."
+    },
+    {
+      "id": "oeis-a253778",
+      "number": 210,
+      "source": "Vladimir Pletser and Colin Barker · OEIS A253778, A253779",
+      "url": "https://lefttosolve.com/p/oeis-a253778",
+      "section": "Cube-sum family, two sequences",
+      "group": "Left to Solve",
+      "slug": "cube-pairs",
+      "status": "Answer",
+      "round": 7,
+      "recent": true,
+      "question": "Do the parity formulas and both generating functions hold for the start and cube root in the parametrized family of consecutive cube sums?",
+      "why": "Parity determines the length parameter. Leading coefficients agree across parities, so a single first difference followed by step-two differences leaves a short polynomial.",
+      "test": "All four parity polynomials and both series follow. The cubic sum telescopes even for negative starting values. No classification of all solutions is claimed."
+    },
+    {
+      "id": "A267588",
+      "number": 211,
+      "source": "Robert Price and Colin Barker · OEIS A267588, A267589",
+      "url": "https://oeis.org/A267588",
+      "section": "Rule 169, two encodings",
+      "group": "OEIS",
+      "slug": "automaton-tails",
+      "status": "Answer",
+      "round": 7,
+      "recent": true,
+      "question": "What are the generating functions and correct recurrence ranges for the two readings of the middle digits of Rule 169?",
+      "why": "The center and the ray to its right become permanently on at time five.",
+      "test": "Both series hold. The recurrences work from index 6 onward. At 5 both predictions are too small by one."
+    },
+    {
+      "id": "A267876",
+      "number": 212,
+      "source": "Robert Price, Colin Barker and Stefano Spezia · OEIS A267876, A267877, A267882",
+      "url": "https://oeis.org/A267876",
+      "section": "Rule 233, rows and counts",
+      "group": "OEIS",
+      "slug": "automaton-tails",
+      "status": "Answer",
+      "round": 7,
+      "recent": true,
+      "question": "Which formulas describe both readings of the Rule 233 rows and the cumulative number of cells that are on?",
+      "why": "The background changes at time one. The entire infinite line stabilizes at time four.",
+      "test": "Three ordinary series and one exponential series follow from six missing cells. The homogeneous recurrences hold for n greater than 5 and fail at 5."
     }
   ],
   "companion": [
@@ -3700,6 +3763,61 @@
       "collection": "external",
       "section": "Infinite chains and lexicographic order",
       "check": "Partial result. Lean checks the recurrence determinant, a coordinate bound and injectivity. Python certifies the first 100,000 choices using disjoint infinite chains. The original shortcut and unrestricted gap claim remain open here."
+    },
+    {
+      "slug": "triangle-shift",
+      "name": "Shifting a triangle recovers a Chebyshev row",
+      "revision": "9b397edfe9a705e97fe055e22ca3bfceaf8025b1",
+      "files": [
+        "README.md",
+        "Shift.lean",
+        "verify.py"
+      ],
+      "version": "4.37.1",
+      "id": "oeis-a195673",
+      "collection": "external",
+      "section": "Triangle shift",
+      "check": "Lean proves the coefficient shift for arbitrary indices. Identification with the Chebyshev polynomial is written. Python checks 81 initial pairs through row 80.",
+      "sources": [
+        "oeis-a195673"
+      ]
+    },
+    {
+      "slug": "cube-pairs",
+      "name": "Two generating functions from one family of cube sums",
+      "revision": "9b397edfe9a705e97fe055e22ca3bfceaf8025b1",
+      "files": [
+        "Identities.lean",
+        "README.md",
+        "verify.py"
+      ],
+      "version": "4.37.1",
+      "id": "oeis-a253778",
+      "collection": "external",
+      "section": "A253778 and A253779",
+      "check": "Lean verifies the cleared cube identity and four expansions. Python checks 400 pairs with 24 direct sums. Both series derivations are written.",
+      "sources": [
+        "oeis-a253778"
+      ]
+    },
+    {
+      "slug": "automaton-tails",
+      "name": "Five generating functions from two short automaton transients",
+      "revision": "9b397edfe9a705e97fe055e22ca3bfceaf8025b1",
+      "files": [
+        "README.md",
+        "Tails.lean",
+        "verify.py"
+      ],
+      "version": "4.37.1",
+      "id": "A267588",
+      "collection": "external",
+      "section": "Rules 169 and 233",
+      "check": "Lean checks the infinite background and both stability claims. Python evolves a padded interval through time 100. The formal series calculations are written. The public corrections to the recurrence ranges are acknowledged.",
+      "sources": [
+        "A267588",
+        "A267876"
+      ]
     }
   ]
 }

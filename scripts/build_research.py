@@ -1,5 +1,6 @@
 """Rebuild the portable reader with Python 3.10+ and pandoc. No network calls."""
 import json
+import base64
 import subprocess
 from collections import Counter
 from html import escape as e
@@ -120,6 +121,7 @@ def checks():
         yield f'<details class="file" id="test-{path.stem}"><summary>{path.name}</summary><button type="button" data-name="{path.name}">Save file ↓</button><pre><code>{e(path.read_text())}</code></pre></details>'
 
 parts = {
+    'STEINER':base64.b64encode((ROOT/'certificates/Steiner-2047-factors.bin').read_bytes()).decode('ascii'),
     'CHECKS':'\n'.join(checks()),
     'CARDS':'\n'.join([card(i,x) for i,x in sorted(numbered,key=lambda pair:(not pair[1].get('recent',False),-pair[1].get('round',2)))]+[identity(r) for r in identities]),
     'ARTICLES':'\n'.join(render(s,r) for s,r in notes.items()),
