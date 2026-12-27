@@ -138,6 +138,9 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 #cfBounds{display:flex;justify-content:space-between;font:13px var(--mono)}
 #fixedChoices,#fixedWords{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 #stackDemo{padding:14px;background:#fff;border:1px solid var(--line);border-radius:12px}
+#stackViewport{overflow:auto;max-height:70vh;margin:10px 0}
+#stackViewport.enlarged #stackBoard{width:1100px;max-width:none}
+#stackZoom{font-size:14px}
 #stackBoard{display:block;width:min(100%,610px);margin:12px auto}
 #stackStep{display:block;width:100%;accent-color:var(--green);padding:0;margin:10px 0 14px}
 .stackRow{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
@@ -222,10 +225,15 @@ if ($('triangular-stacks')) {
  panel.innerHTML=`<div class="label">Q18 &nbsp; / &nbsp; Triangle lab</div>
  <h3>Where can the tokens go?</h3>
  <div class="stackRow">
- <label>Board<select id="stackSize"><option value="17">17 rows</option><option value="22">22 rows</option></select></label>
+ <label>Board<select id="stackSize"><option value="17">17 rows</option><option value="22">22 rows</option><option value="23">23 rows</option><option value="24">24 rows</option><option value="29" selected>29 rows</option></select></label>
  <label>View<select id="stackMode"><option value="moves">Replay</option><option value="tips">Proof regions</option></select></label>
  </div>
- <svg id="stackBoard" role="img" xmlns="http://www.w3.org/2000/svg"></svg>
+ <div class="stackRow" id="stackBands" hidden>
+ <label>Band width<select id="stackWidth"></select></label>
+ <label>Side<select id="stackSide"><option value="0">Bottom</option><option value="1">Left</option><option value="2">Right</option></select></label>
+ </div>
+ <button id="stackZoom" aria-pressed="false" type="button">Enlarge board</button>
+ <div id="stackViewport" tabindex="0" aria-label="Scrollable triangle"><svg id="stackBoard" role="img" xmlns="http://www.w3.org/2000/svg"></svg></div>
  <div id="stackControls">
  <input type="range" min="0" id="stackStep" aria-label="Moves completed">
  <div class="stackRow"><button id="stackFirst">Start</button><button id="stackBack">−1</button><button id="stackNext">+1</button><button id="stackEnd">Finish</button></div>
@@ -234,10 +242,15 @@ if ($('triangular-stacks')) {
  $('triangular-stacks').querySelector('table').after(panel);
  const size=$('stackSize'),mode=$('stackMode'),slider=$('stackStep'),svg=$('stackBoard');
  const colors=['#a3d9ca','#ffd1ac','#c1cff6','#f9d5df','#f2e399','#addcf4','#d6c8ee'];
+ // Output of the side tests in exclude.cpp and crosscheck.py.
+ const survivors={23:[7327,984,0],24:[10967,1205,653,0],29:[1252,1876,1008,0]};
  let n,moves,groups,points,shapes,labels;
  function drawStacks(){
    const step=Number(slider.value), regions=mode.value==='tips';
    $('stackControls').hidden=regions;
+   const pair=n===29,first=pair?4:3,corner=pair?14:11;
+   const three=regions && !!survivors[n],width=Number($('stackWidth').value);
+   $('stackBands').hidden=!three;
    const mass=Array(n*n).fill(1);
    for(let i=0;i<step;i++){
      const [a,b]=moves[i];
@@ -249,7 +262,10 @@ if ($('triangular-stacks')) {
      let fill=colors[groups[i]%colors.length],label=mass[i]||'';
      if(regions){
        label='';
-       if(n===17){
+       if(three){
+         const inBand=points[i][Number($('stackSide').value)]<width;
+         fill=a>=n-corner?'#86ceba':b>=n-corner?'#fbc786':c>=n-corner?'#a9bfee':inBand?'#e98068':'#f5f4ed';
+       }else if(n===17){
          fill=a>=10?'#86ceba':b>=10?'#fbc786':c>=10?'#a9bfee':a<2?'#e98068':'#f5f4ed';
        }else{
          fill=a>=14?'#86ceba':b>=13?'#fbc786':c>=13?'#a9bfee':Math.max(b,c)>=10?'#e98068':'#f5f4ed';
@@ -261,11 +277,18 @@ if ($('triangular-stacks')) {
    }
    $('stackFirst').disabled=$('stackBack').disabled=step===0;
    $('stackEnd').disabled=$('stackNext').disabled=step===moves.length;
-   const info=regions?(n===17?'Three seven-row corners':'Two nine-row corners and one eight-row corner'):
+   const info=three?
+    `Width ${width} · ${survivors[n][width-first].toLocaleString('en-US')} surviving ${pair?'trace pairs':'corner profiles'}`:
+    regions?(n===17?'Three seven-row corners':'Two nine-row corners and one eight-row corner'):
     `Move ${step} of ${moves.length} · ${n*n-step} stacks · ${n*n} tokens`;
    $('stackStatus').textContent=info;
    svg.setAttribute('aria-label',`Triangle with ${n} rows. ${info}`);
-   $('stackHelp').textContent=regions?(n===17?
+   $('stackHelp').textContent=three&&pair?
+     'The colored corners each have fourteen rows. At least one side must fit without extra loss across its red band. Each width distinguishes different pairs of corner traces, so the count can rise before it falls to zero.':
+     three?
+     'Green, blue and gold mark the first eleven rows at each corner. Red marks the part of the selected band outside the corners. The count uses all three sides together. '+
+     (survivors[n][width-first]?'Increase the width to test more cells.':'No compatible triple remains. One fewer stack is impossible.'):
+     regions?(n===17?
      'The red gap in the bottom two rows forces an extra unit of loss if both bottom corners cost three. Rotate this test to each side.':
      'The red cells extend the two bottom corners to twelve rows each. Reserve three loss units for the green tip. A shared footprint forces the two bottom corners to cost three each in their first nine rows.'):
      (src<0?'Each number is a final stack size. Choose Start to replay the construction. Colors group the cells feeding each stack and may repeat.':
@@ -273,6 +296,7 @@ if ($('triangular-stacks')) {
  }
  function loadStacks(){
    n=Number(size.value);
+   $('stackWidth').replaceChildren(...(survivors[n]||[]).map((_,i)=>new Option(String(i+(n===29?4:3)),String(i+(n===29?4:3)))));
    moves=data[n].flat();
    slider.max=moves.length;slider.value=moves.length;
    groups=[];points=[];
@@ -290,8 +314,14 @@ if ($('triangular-stacks')) {
    shapes=svg.querySelectorAll('polygon');labels=svg.querySelectorAll('text');
    drawStacks();
  }
+ $('stackZoom').onclick=()=>{
+   const large=$('stackViewport').classList.toggle('enlarged');
+   $('stackZoom').textContent=large?'Fit board':'Enlarge board';
+   $('stackZoom').setAttribute('aria-pressed',String(large));
+   $('stackViewport').scrollLeft=($('stackViewport').scrollWidth-$('stackViewport').clientWidth)/2;
+ };
  size.onchange=loadStacks;
- slider.oninput=mode.onchange=drawStacks;
+ slider.oninput=mode.onchange=$('stackSide').onchange=$('stackWidth').onchange=drawStacks;
  $('stackFirst').onclick=()=>{slider.value=0;drawStacks()};
  $('stackEnd').onclick=()=>{slider.value=slider.max;drawStacks()};
  $('stackBack').onclick=()=>{slider.stepDown();drawStacks()};

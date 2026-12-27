@@ -138,6 +138,9 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 #cfBounds{display:flex;justify-content:space-between;font:13px var(--mono)}
 #fixedChoices,#fixedWords{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 #stackDemo{padding:14px;background:#fff;border:1px solid var(--line);border-radius:12px}
+#stackViewport{overflow:auto;max-height:70vh;margin:10px 0}
+#stackViewport.enlarged #stackBoard{width:1100px;max-width:none}
+#stackZoom{font-size:14px}
 #stackBoard{display:block;width:min(100%,610px);margin:12px auto}
 #stackStep{display:block;width:100%;accent-color:var(--green);padding:0;margin:10px 0 14px}
 .stackRow{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
@@ -180,8 +183,8 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <div id="cards"><section class="card" id="q18" data-round="2" data-recent="1" data-group="Games &amp; strategies" data-status="Partial">
 <div class="label"><a href="#q18">Q018</a><b class="Partial">Partial</b>Games &amp; strategies</div>
 <h3>Which of the two remaining stack counts works for the unresolved small triangular boards, beginning with the 17-row triangle? Each vertex starts with one token and a stack can merge into a neighboring stack at least as large.</h3>
-<p>Proposed exact minima of 42 stacks for 17 rows and 67 for 22 rows. Replay all 664 moves or inspect the corner tests. Other sizes in the question remain unresolved here.</p>
-<details><summary>Approach and source</summary><p>A stack can contain at most four upward cells. The two smaller candidates each allow only eleven missing upward cells across all stacks. Charge corners and sides without double-counting shared stacks.</p>
+<p>Proposed exact minima of 42, 67, 73, 79 and 113 stacks on 17, 22, 23, 24 and 29 rows respectively. Follow all 2,345 moves or change the width of the side test. The other sizes remain open here.</p>
+<details><summary>Approach and source</summary><p>Three corners cost at least four units of upward-cell capacity each on the 23- and 24-row boards. At the smaller stack counts, the rest of the board cannot lose a single unit. Test whether all three sides can fit together.</p>
 <p>How many stacks? Total acquisition on four planar lattices<br>Hervé Hocquard · 2026-12-19</p></details>
 <footer><a class="cta" href="#triangular-stacks">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.32412v3#page=128" target="_blank" rel="noopener noreferrer">2612.32412v3 · p. 128 ↗</a><span>§9, 5, small triangles</span></footer></section>
 <section class="card" id="q220" data-round="10" data-recent="0" data-group="Geometry &amp; numbers" data-status="Answer">
@@ -7998,8 +8001,8 @@ if __name__ == &quot;__main__&quot;:
 <article id="triangular-stacks" hidden>
 <a class="back" href="#index">← Question index</a>
 <div class="label">2612.32412v3 · Section 9, item 5 <a href="#q18">Q018</a></div>
-<h1>Two exact stack counts on triangular boards</h1>
-<aside><b>Verification scope</b><br>Two cases of one question. Lean checks the explicit covers and numerical budget lemmas. The exclusions use a written argument and exhaustive C++ and Python searches. The upper partitions are due to Hocquard. <a href="#triangular-stacks-files">Source files ↓</a></aside>
+<h1>Five exact stack counts on triangular boards</h1>
+<aside><b>Verification scope</b><br>Five sizes of one question. Lean checks the five covers, budget arithmetic and the side filters. The lower bounds use written reductions and separate exhaustive C++ and Python searches. Hocquard supplied the upper partitions. <a href="#triangular-stacks-files">Source files ↓</a></aside>
 <p>A board <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>n</mi></msub><annotation encoding="application/x-tex">T_n</annotation></semantics></math> has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mn>2</mn></msup><annotation encoding="application/x-tex">n^2</annotation></semantics></math> small triangular cells. Each starts with one token. A move sends an entire stack across a shared edge to a stack at least as large. How few nonempty cells can remain?</p>
 <table>
 <thead>
@@ -8026,15 +8029,36 @@ if __name__ == &quot;__main__&quot;:
 <td style="text-align: right;"><strong>67</strong></td>
 <td style="text-align: right;">417</td>
 </tr>
+<tr class="odd">
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">529</td>
+<td style="text-align: right;">72–73</td>
+<td style="text-align: right;"><strong>73</strong></td>
+<td style="text-align: right;">456</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">576</td>
+<td style="text-align: right;">78–79</td>
+<td style="text-align: right;"><strong>79</strong></td>
+<td style="text-align: right;">497</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">841</td>
+<td style="text-align: right;">112–113</td>
+<td style="text-align: right;"><strong>113</strong></td>
+<td style="text-align: right;">728</td>
+</tr>
 </tbody>
 </table>
-<p>These are two cases of <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.32412v3#page=128">Hervé Hocquard's question 5, p. 128</a>. See <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.32412v3#page=87">Table 16</a>. The upper bounds and the partitions attaining them are his. This note proposes computer-assisted lower bounds. The other sizes, including 21, 23, 24 and 26–29, remain undecided here. No priority or peer review is claimed.</p>
-<h2 id="triangular-stacks-why-the-same-budget-works-twice">Why the same budget works twice</h2>
+<p>These are five cases of <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.32412v3#page=128">Hervé Hocquard's question 5, p. 128</a>. See <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.32412v3#page=87">Table 16</a>. The upper bounds and the partitions attaining them are his. This note proposes computer-assisted lower bounds. The other sizes, including 21 and 26–28, remain undecided here. No priority or peer review is claimed.</p>
+<h2 id="triangular-stacks-counting-unused-capacity">Counting unused capacity</h2>
 <p>An empty cell stays empty. Trace a final stack back to its original cells, called its <em>footprint</em>. The footprints partition the board. Conversely, any partition into individually attainable footprints works, since the moves in one part never need a cell of another.</p>
 <p>Each stack can receive at most three times at its final cell. Each incoming neighbor becomes empty and each move at most doubles the mass. Thus eight is the maximum size. To list every possible footprint rooted at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>, start with single cells. For a larger footprint, try every possible last move from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>. Join two disjoint smaller footprints rooted at those adjacent cells, with the one at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> no larger than the one at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>. This is exact by induction on size. Forget the root only after finishing the list.</p>
 <p>Call the number of upward cells in a footprint <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>. Every footprint has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>≤</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">u\le 4</annotation></semantics></math> by <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.32412v3#page=63">Lemma 5.8</a>, also checked during enumeration. Following the paper, charge the footprint a <strong>loss</strong> of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>−</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">4-u</annotation></semantics></math>. For example a footprint of six cells with three upward cells costs one. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> stacks the loss totals</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>4</mn><mi>k</mi><mo>−</mo><mfrac><mrow><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mn>2</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">D=4k-\frac{n(n+1)}2.</annotation></semantics></math></p>
-<p>The first candidate on each board gives exactly <strong>11</strong>. Indeed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>⋅</mo><mn>41</mn><mo>−</mo><mn>153</mn><mo>=</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">4\cdot41-153=11</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>⋅</mo><mn>66</mn><mo>−</mo><mn>253</mn><mo>=</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">4\cdot66-253=11</annotation></semantics></math>. Excluding every partition of loss at most 11 proves both lower bounds. The difficulty is avoiding a double charge when one footprint reaches two regions.</p>
+<p>The smaller candidate on each of the first two boards gives exactly <strong>11</strong>. Indeed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>⋅</mo><mn>41</mn><mo>−</mo><mn>153</mn><mo>=</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">4\cdot41-153=11</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>⋅</mo><mn>66</mn><mo>−</mo><mn>253</mn><mo>=</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">4\cdot66-253=11</annotation></semantics></math>. Excluding every partition of loss at most 11 proves the first two lower bounds. On 23 and 24 rows a budget of twelve forces three tight corners. On 29 rows a budget of thirteen still forces two tight corners connected by a side without extra loss. The difficulty is avoiding a double charge when one footprint reaches two regions.</p>
 <h2 id="triangular-stacks-the-two-finite-tests">The two finite tests</h2>
 <p>Use coordinates <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a,b,c)</annotation></semantics></math> of nonnegative integers summing to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math> on upward cells and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n-2</annotation></semantics></math> on downward cells. A downward cell is adjacent to the three upward cells obtained by increasing one coordinate by one. Permuting coordinates preserves the game. The first <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> rows of tip <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> mean <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≥</mo><mi>n</mi><mo>−</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">a\ge n-h</annotation></semantics></math>. The band of width <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> along side <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">AB</annotation></semantics></math> means <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>&lt;</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">c&lt;h</annotation></semantics></math>. Other labels follow by symmetry.</p>
 <ol type="1">
@@ -8082,21 +8106,108 @@ if __name__ == &quot;__main__&quot;:
 <p>We may therefore add four disjoint charges. The first nine rows at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> cost at least three each, the first eleven at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> cost at least four, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> costs at least one. They already sum to eleven. In particular both nine-row profiles must be among the eight cheapest.</p>
 <p>Now require the first <strong>twelve</strong> rows at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>. A positive footprint meeting those required cells cannot reach the first <strong>eight</strong> rows of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>, another checked separation. Reserve three units there. After paying six for the two profiles and at least one for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>, at most one unit remains for the extension. This step allows a footprint reaching row eleven of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> to contribute to the extension.</p>
 <p>The catalogue gives 19 possible shared footprints, 16 costing one and three costing two. We even grant the latter the same extra allowance of one. For every compatible pair of profiles and shared footprint, test the required twelve-row regions. All <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>⋅</mo><mn>8</mn><mo>⋅</mo><mn>19</mn><mo>=</mo><mn>1</mn><mo>,</mo><mn>216</mn></mrow><annotation encoding="application/x-tex">8\cdot8\cdot19=1,216</annotation></semantics></math> tests fail. This excludes the smaller candidate.</p>
+<h2 id="triangular-stacks-twenty-three-and-twenty-four-rows">Twenty-three and twenty-four rows</h2>
+<p>Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">D=12</annotation></semantics></math> at the two smaller candidates, since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>⋅</mo><mn>72</mn><mo>−</mo><mn>276</mn><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">4\cdot72-276=12</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>⋅</mo><mn>78</mn><mo>−</mo><mn>300</mn><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">4\cdot78-300=12</annotation></semantics></math>. Three eleven-row tips cost at least four apiece by Lemma 5.31, checked again below. No footprint meets two of those tips, by inspection of the complete catalogues. Thus every partition of loss at most twelve must cost <strong>exactly four at each tip and zero everywhere else</strong>. This leaves a local question. Can three choices of corners fit together along all three sides?</p>
+<h3 id="triangular-stacks-what-a-side-needs-to-see">What a side needs to see</h3>
+<p>There are 70,372 eleven-row profiles of loss four and none cheaper on either board. Take one such profile at each tip. For a width <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>≤</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">w\le6</annotation></semantics></math>, consider the cells of the band <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>&lt;</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">c&lt;w</annotation></semantics></math> along <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">AB</annotation></semantics></math> that lie outside all three tips. Call this set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>. A footprint meeting tip <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> cannot touch <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>, a separation checked directly. Therefore all of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> must be covered by the profiles at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A,B</annotation></semantics></math> and by loss-zero footprints avoiding all three tips.</p>
+<p>Form a set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math> from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> and <strong>all cells</strong> of every allowed loss-zero footprint touching <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>. The trace of a profile is its intersection with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>. For example, with 24 rows and width six the test has 60 required cells and retains 102 cells in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>. Keeping the extra 42 prevents an extension from silently reusing an occupied cell just outside the band.</p>
+<p>Two traces fit if they are disjoint and one can cover the leftover cells of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> by disjoint allowed footprints that avoid both traces. We ignore any conflict of the two profiles outside <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>. This weakens the test in a safe direction. A genuine tiling must pass it.</p>
+<h3 id="triangular-stacks-one-corner-has-two-neighbors">One corner has two neighbors</h3>
+<p>Rotate cyclically to compare each side in the order <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>B</mi><mo>,</mo><mi>B</mi><mi>C</mi><mo>,</mo><mi>C</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">AB,BC,CA</annotation></semantics></math>. For a profile <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> in the standard orientation at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x(p)</annotation></semantics></math> be its trace at the start of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">AB</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y(p)</annotation></semantics></math> the trace when the same profile is rotated to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>→</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p\to q</annotation></semantics></math> if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">x(p)</annotation></semantics></math> fits <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y(q)</annotation></semantics></math>.</p>
+<p>Checking that each corner has some neighbor on either side is insufficient. The two neighbors must also fit <strong>each other</strong>. Keep <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> exactly when the current list contains <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>,</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">q,r</annotation></semantics></math> such that</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>→</mo><mi>q</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>q</mi><mo>→</mo><mi>r</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>r</mi><mo>→</mo><mi>p</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">p\to q,\qquad q\to r,\qquad r\to p.</annotation></semantics></math></p>
+<p>Repetitions are allowed. The three extensions may even disagree away from the chosen corners. Any actual partition supplies a closed walk satisfying all three tests by using its own footprints. Thus all three of its profiles survive each pass, by induction. An empty list proves impossibility without searching the board center.</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Band width</th>
+<th style="text-align: right;">Surviving profiles on 23 rows</th>
+<th style="text-align: right;">Surviving profiles on 24 rows</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">Before side tests</td>
+<td style="text-align: right;">70,372</td>
+<td style="text-align: right;">70,372</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">7,327</td>
+<td style="text-align: right;">10,967</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">984</td>
+<td style="text-align: right;">1,205</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">653</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">Already excluded</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>For each width C++ groups equal traces, tests pairs with the fewest-options rule, and checks whether the outgoing traces of possible successors fit the incoming traces of possible predecessors. Python starts one width earlier, leaving 59,156 and 43,858 profiles at width two. It branches from the side inward, caches exact residual cell sets, and composes the side relation three times, turning through a live profile between sides. Both computations give the displayed counts from width three. These are counts of profiles, not partitions.</p>
+<p>The two exclusions imply at least 73 and 79 stacks. The move lists reach these bounds.</p>
+<h2 id="triangular-stacks-twenty-nine-rows">Twenty-nine rows</h2>
+<p>Here the lower candidate allows <strong>one more unit</strong>. With 112 stacks the loss would be <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>448</mn><mo>−</mo><mn>435</mn><mo>=</mo><mn>13</mn></mrow><annotation encoding="application/x-tex">448-435=13</annotation></semantics></math>. The previous argument forcing an exact split of the loss into three fours no longer applies. Instead we will find one side where those four-unit corners must still fit.</p>
+<p>Use the first <strong>fourteen</strong> rows of each tip and a band of width <strong>seven</strong> along each side. The catalogue on 29 rows has 48,128 footprints. It verifies three geometric facts.</p>
+<ol type="1">
+<li>No footprint meets two of the tips.</li>
+<li>No footprint meeting a tip reaches its opposite band.</li>
+<li>No positive footprint outside the tips meets all three bands.</li>
+</ol>
+<p>Each fourteen-row tip costs at least four, since its first eleven rows already do. If there is no loss outside the tips then at least two tips cost four. Choose their connecting side. Otherwise there is exactly one positive footprint outside the tips and it costs one. All three tips cost four. By fact 3, choose a side missed by that footprint. In either case, after relabeling the tips, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> cost four each, and their band must be covered by the two profiles and loss-zero footprints. Fact 2 keeps the third tip out of this test.</p>
+<h3 id="triangular-stacks-a-side-that-cannot-be-filled">A side that cannot be filled</h3>
+<p>There are 871,760 fourteen-row profiles of loss four. C++ generates them directly. Python starts with the eleven-row list and extends it through three rows using only loss-zero footprints, scanning each extra row in reverse. Compare the traces at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> on successively wider views using the side test defined above.</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Band width</th>
+<th style="text-align: right;">Compatible ordered pairs of traces</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1,252</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1,876</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1,008</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>The increase in the second row is intentional. A wider view sees additional cells, so a single narrow trace can split into several different traces. The views are nested. Restricting a feasible wider pair to the smaller view gives a feasible narrower pair, since we can retain just the footprints meeting the smaller target. Hence each pass may inspect only refinements of the previously surviving pairs. A genuine partition would give a surviving pair at every width. The last row rules out 112 stacks and the construction reaches 113.</p>
 <h2 id="triangular-stacks-replay-and-scope">Replay and scope</h2>
-<p>Run these commands in this directory with Python 3.10+, g++ supporting C++20 and Lean 4.37.1.</p>
+<p>Run these commands in this directory with Python 3.10+, g++ supporting C++20 and 128-bit integers and Lean 4.37.1.</p>
 <div class="sourceCode" id="triangular-stacks-cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="triangular-stacks-cb1-1"><a href="#triangular-stacks-cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> <span class="at">-B</span> verify.py</span>
 <span id="triangular-stacks-cb1-2"><a href="#triangular-stacks-cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">lean</span> <span class="at">-DwarningAsError</span><span class="op">=</span>true Upper.lean</span>
 <span id="triangular-stacks-cb1-3"><a href="#triangular-stacks-cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> <span class="at">-B</span> crosscheck.py</span></code></pre></div>
 <ul>
-<li><a href="#triangular-stacks-verify.py">verify.py</a> checks all 664 moves, the original partitions via normalized hashes, and correspondence with the trees in <a href="#triangular-stacks-Upper.lean">Upper.lean</a>. It compiles and runs <a href="#triangular-stacks-exclude.cpp">exclude.cpp</a> in a temporary directory. Both exclusions use the full catalogue, 14,516 distinct footprints on the first board and 26,141 on the second.</li>
-<li>Lean checks two explicit covers. A leaf is one cell. A merge must be disjoint, adjacent and legal. Each board must be covered exactly once with the indicated number of trees. Two further lemmas check numerical deductions under explicit hypotheses. Catalogue completeness, the geometric reductions and the exclusions still rely on the written argument and computation.</li>
-<li><a href="#triangular-stacks-crosscheck.py">crosscheck.py</a> independently generates the catalogue. It tries all moves on connected sets of at most four cells to determine possible incoming branches. No incoming branch at the root can exceed four since it is at most half the resulting mass. Attaching these branches in all orders to each root generates every footprint. The program repeats the searches with integer masks and memoization. This slower check can take several minutes.</li>
-<li><a href="#triangular-stacks-moves.json">moves.json</a> groups directed moves by final stack. Cell <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> of row <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> has index <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>r</mi><mn>2</mn></msup><mo>+</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">r^2+j</annotation></semantics></math>, starting at zero. In the author's ancillary files <code>anc/triangular/partitions/T_17_42.json</code> and <code>T_22_67.json</code>, the triple <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[x,y,z]</annotation></semantics></math> corresponds to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo>+</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">r=x+y+z</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">j=2x+z</annotation></semantics></math>. For the hash, sort indices in each part, sort the parts lexicographically, encode as compact JSON without a final newline, then take SHA-256. The <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/abs/2612.32412v3">source deposit</a> supplies the partitions. The move orders were reconstructed here.</li>
+<li><a href="#triangular-stacks-verify.py">verify.py</a> checks all 2,345 moves, the original partitions via normalized hashes, and correspondence with the trees in <a href="#triangular-stacks-Upper.lean">Upper.lean</a>. It compiles and runs <a href="#triangular-stacks-exclude.cpp">exclude.cpp</a> in a temporary directory. The five catalogues contain 14,516, 26,141, 28,874, 31,743 and 48,128 distinct footprints respectively.</li>
+<li>Lean checks five explicit covers. A leaf is one cell. A merge must be disjoint, adjacent and legal. Each board must be covered exactly once with the indicated number of trees. Four lemmas check the budget and choice of side under explicit hypotheses. The theorem <code>keepCycle</code> checks the abstract implication that all three profiles of a feasible loop survive one pass. Catalogue completeness, the geometric reductions and the exclusions still rely on the written argument and computation.</li>
+<li><a href="#triangular-stacks-crosscheck.py">crosscheck.py</a> independently generates the catalogue. It tries all moves on connected sets of at most four cells to determine possible incoming branches. No incoming branch at the root can exceed four since it is at most half the resulting mass. Attaching these branches in all orders to each root generates every footprint. The program repeats the searches with integer masks and memoization. This slower check can take several minutes. For the new cases alone run <code>python3 -I -B crosscheck.py 23 24 29</code>.</li>
+<li><a href="#triangular-stacks-moves.json">moves.json</a> groups directed moves by final stack. Cell <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> of row <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> has index <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>r</mi><mn>2</mn></msup><mo>+</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">r^2+j</annotation></semantics></math>, starting at zero. In the author's ancillary files <code>T_17_42.json</code>, <code>T_22_67.json</code>, <code>T_23_73.json</code>, <code>T_24_79.json</code> and <code>T_29_113.json</code> under <code>anc/triangular/partitions/</code>, the triple <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[x,y,z]</annotation></semantics></math> corresponds to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo>+</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">r=x+y+z</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">j=2x+z</annotation></semantics></math>. For the hash, sort indices in each part, sort the parts lexicographically, encode as compact JSON without a final newline, then take SHA-256. The <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/abs/2612.32412v3">source deposit</a> supplies the partitions. The move orders were reconstructed here.</li>
 </ul>
 
 <h2 id="triangular-stacks-files">Proof and verification files</h2>
-<p>Files embedded from revision <code>8f33eef2f04b1058be54494a8ee567f0bb23d0c5</code>. Save them together. Use Lean 4.37.1 and Python 3.10+ as described above. Keep assertions enabled.</p>
-<details class="file" id="triangular-stacks-README.md"><summary>README.md</summary><button type="button" data-name="README.md">Save file ↓</button><pre><code># Two exact stack counts on triangular boards
+<p>Files embedded from revision <code>d20c323e09a38f29ea1b9c7deb4c77fdc0618d58</code>. Save them together. Use Lean 4.37.1 and Python 3.10+ as described above. Keep assertions enabled.</p>
+<details class="file" id="triangular-stacks-README.md"><summary>README.md</summary><button type="button" data-name="README.md">Save file ↓</button><pre><code># Five exact stack counts on triangular boards
 
 A board $T_n$ has $n^2$ small triangular cells. Each starts with one token. A move sends an entire stack across a shared edge to a stack at least as large. How few nonempty cells can remain?
 
@@ -8104,10 +8215,13 @@ A board $T_n$ has $n^2$ small triangular cells. Each starts with one token. A mo
 |---:|---:|---:|---:|---:|
 | 17 | 289 | 41–42 | **42** | 247 |
 | 22 | 484 | 66–67 | **67** | 417 |
+| 23 | 529 | 72–73 | **73** | 456 |
+| 24 | 576 | 78–79 | **79** | 497 |
+| 29 | 841 | 112–113 | **113** | 728 |
 
-These are two cases of [Hervé Hocquard&#x27;s question 5, p. 128](https://arxiv.org/pdf/2612.32412v3#page=128). See [Table 16](https://arxiv.org/pdf/2612.32412v3#page=87). The upper bounds and the partitions attaining them are his. This note proposes computer-assisted lower bounds. The other sizes, including 21, 23, 24 and 26–29, remain undecided here. No priority or peer review is claimed.
+These are five cases of [Hervé Hocquard&#x27;s question 5, p. 128](https://arxiv.org/pdf/2612.32412v3#page=128). See [Table 16](https://arxiv.org/pdf/2612.32412v3#page=87). The upper bounds and the partitions attaining them are his. This note proposes computer-assisted lower bounds. The other sizes, including 21 and 26–28, remain undecided here. No priority or peer review is claimed.
 
-## Why the same budget works twice
+## Counting unused capacity
 
 An empty cell stays empty. Trace a final stack back to its original cells, called its *footprint*. The footprints partition the board. Conversely, any partition into individually attainable footprints works, since the moves in one part never need a cell of another.
 
@@ -8117,7 +8231,7 @@ Call the number of upward cells in a footprint $u$. Every footprint has $u\le 4$
 
 $$D=4k-\frac{n(n+1)}2.$$
 
-The first candidate on each board gives exactly **11**. Indeed $4\cdot41-153=11$ and $4\cdot66-253=11$. Excluding every partition of loss at most 11 proves both lower bounds. The difficulty is avoiding a double charge when one footprint reaches two regions.
+The smaller candidate on each of the first two boards gives exactly **11**. Indeed $4\cdot41-153=11$ and $4\cdot66-253=11$. Excluding every partition of loss at most 11 proves the first two lower bounds. On 23 and 24 rows a budget of twelve forces three tight corners. On 29 rows a budget of thirteen still forces two tight corners connected by a side without extra loss. The difficulty is avoiding a double charge when one footprint reaches two regions.
 
 ## The two finite tests
 
@@ -8159,9 +8273,68 @@ Now require the first **twelve** rows at $A$ and $B$. A positive footprint meeti
 
 The catalogue gives 19 possible shared footprints, 16 costing one and three costing two. We even grant the latter the same extra allowance of one. For every compatible pair of profiles and shared footprint, test the required twelve-row regions. All $8\cdot8\cdot19=1,216$ tests fail. This excludes the smaller candidate.
 
+## Twenty-three and twenty-four rows
+
+Here $D=12$ at the two smaller candidates, since $4\cdot72-276=12$ and $4\cdot78-300=12$. Three eleven-row tips cost at least four apiece by Lemma 5.31, checked again below. No footprint meets two of those tips, by inspection of the complete catalogues. Thus every partition of loss at most twelve must cost **exactly four at each tip and zero everywhere else**. This leaves a local question. Can three choices of corners fit together along all three sides?
+
+### What a side needs to see
+
+There are 70,372 eleven-row profiles of loss four and none cheaper on either board. Take one such profile at each tip. For a width $w\le6$, consider the cells of the band $c&lt;w$ along $AB$ that lie outside all three tips. Call this set $S$. A footprint meeting tip $C$ cannot touch $S$, a separation checked directly. Therefore all of $S$ must be covered by the profiles at $A,B$ and by loss-zero footprints avoiding all three tips.
+
+Form a set $V$ from $S$ and **all cells** of every allowed loss-zero footprint touching $S$. The trace of a profile is its intersection with $V$. For example, with 24 rows and width six the test has 60 required cells and retains 102 cells in $V$. Keeping the extra 42 prevents an extension from silently reusing an occupied cell just outside the band.
+
+Two traces fit if they are disjoint and one can cover the leftover cells of $S$ by disjoint allowed footprints that avoid both traces. We ignore any conflict of the two profiles outside $V$. This weakens the test in a safe direction. A genuine tiling must pass it.
+
+### One corner has two neighbors
+
+Rotate cyclically to compare each side in the order $AB,BC,CA$. For a profile $p$ in the standard orientation at $A$, let $x(p)$ be its trace at the start of $AB$, and $y(p)$ the trace when the same profile is rotated to $B$. Write $p\to q$ if $x(p)$ fits $y(q)$.
+
+Checking that each corner has some neighbor on either side is insufficient. The two neighbors must also fit **each other**. Keep $p$ exactly when the current list contains $q,r$ such that
+
+$$p\to q,\qquad q\to r,\qquad r\to p.$$
+
+Repetitions are allowed. The three extensions may even disagree away from the chosen corners. Any actual partition supplies a closed walk satisfying all three tests by using its own footprints. Thus all three of its profiles survive each pass, by induction. An empty list proves impossibility without searching the board center.
+
+| Band width | Surviving profiles on 23 rows | Surviving profiles on 24 rows |
+|---:|---:|---:|
+| Before side tests | 70,372 | 70,372 |
+| 3 | 7,327 | 10,967 |
+| 4 | 984 | 1,205 |
+| 5 | 0 | 653 |
+| 6 | Already excluded | 0 |
+
+For each width C++ groups equal traces, tests pairs with the fewest-options rule, and checks whether the outgoing traces of possible successors fit the incoming traces of possible predecessors. Python starts one width earlier, leaving 59,156 and 43,858 profiles at width two. It branches from the side inward, caches exact residual cell sets, and composes the side relation three times, turning through a live profile between sides. Both computations give the displayed counts from width three. These are counts of profiles, not partitions.
+
+The two exclusions imply at least 73 and 79 stacks. The move lists reach these bounds.
+
+## Twenty-nine rows
+
+Here the lower candidate allows **one more unit**. With 112 stacks the loss would be $448-435=13$. The previous argument forcing an exact split of the loss into three fours no longer applies. Instead we will find one side where those four-unit corners must still fit.
+
+Use the first **fourteen** rows of each tip and a band of width **seven** along each side. The catalogue on 29 rows has 48,128 footprints. It verifies three geometric facts.
+
+1. No footprint meets two of the tips.
+2. No footprint meeting a tip reaches its opposite band.
+3. No positive footprint outside the tips meets all three bands.
+
+Each fourteen-row tip costs at least four, since its first eleven rows already do. If there is no loss outside the tips then at least two tips cost four. Choose their connecting side. Otherwise there is exactly one positive footprint outside the tips and it costs one. All three tips cost four. By fact 3, choose a side missed by that footprint. In either case, after relabeling the tips, $A$ and $B$ cost four each, and their band must be covered by the two profiles and loss-zero footprints. Fact 2 keeps the third tip out of this test.
+
+### A side that cannot be filled
+
+There are 871,760 fourteen-row profiles of loss four. C++ generates them directly. Python starts with the eleven-row list and extends it through three rows using only loss-zero footprints, scanning each extra row in reverse. Compare the traces at $A$ and $B$ on successively wider views using the side test defined above.
+
+| Band width | Compatible ordered pairs of traces |
+|---:|---:|
+| 4 | 1,252 |
+| 5 | 1,876 |
+| 6 | 1,008 |
+| 7 | 0 |
+
+The increase in the second row is intentional. A wider view sees additional cells, so a single narrow trace can split into several different traces. The views are nested. Restricting a feasible wider pair to the smaller view gives a feasible narrower pair, since we can retain just the footprints meeting the smaller target. Hence each pass may inspect only refinements of the previously surviving pairs. A genuine partition would give a surviving pair at every width. The last row rules out 112 stacks and the construction reaches 113.
+
 ## Replay and scope
 
-Run these commands in this directory with Python 3.10+, g++ supporting C++20 and Lean 4.37.1.
+Run these commands in this directory with Python 3.10+, g++ supporting C++20 and 128-bit integers and Lean 4.37.1.
 
 ```sh
 python3 -I -B verify.py
@@ -8169,10 +8342,10 @@ lean -DwarningAsError=true Upper.lean
 python3 -I -B crosscheck.py
 ```
 
-- [verify.py](verify.py) checks all 664 moves, the original partitions via normalized hashes, and correspondence with the trees in [Upper.lean](Upper.lean). It compiles and runs [exclude.cpp](exclude.cpp) in a temporary directory. Both exclusions use the full catalogue, 14,516 distinct footprints on the first board and 26,141 on the second.
-- Lean checks two explicit covers. A leaf is one cell. A merge must be disjoint, adjacent and legal. Each board must be covered exactly once with the indicated number of trees. Two further lemmas check numerical deductions under explicit hypotheses. Catalogue completeness, the geometric reductions and the exclusions still rely on the written argument and computation.
-- [crosscheck.py](crosscheck.py) independently generates the catalogue. It tries all moves on connected sets of at most four cells to determine possible incoming branches. No incoming branch at the root can exceed four since it is at most half the resulting mass. Attaching these branches in all orders to each root generates every footprint. The program repeats the searches with integer masks and memoization. This slower check can take several minutes.
-- [moves.json](moves.json) groups directed moves by final stack. Cell $j$ of row $r$ has index $r^2+j$, starting at zero. In the author&#x27;s ancillary files `anc/triangular/partitions/T_17_42.json` and `T_22_67.json`, the triple $[x,y,z]$ corresponds to $r=x+y+z$ and $j=2x+z$. For the hash, sort indices in each part, sort the parts lexicographically, encode as compact JSON without a final newline, then take SHA-256. The [source deposit](https://arxiv.org/abs/2612.32412v3) supplies the partitions. The move orders were reconstructed here.
+- [verify.py](verify.py) checks all 2,345 moves, the original partitions via normalized hashes, and correspondence with the trees in [Upper.lean](Upper.lean). It compiles and runs [exclude.cpp](exclude.cpp) in a temporary directory. The five catalogues contain 14,516, 26,141, 28,874, 31,743 and 48,128 distinct footprints respectively.
+- Lean checks five explicit covers. A leaf is one cell. A merge must be disjoint, adjacent and legal. Each board must be covered exactly once with the indicated number of trees. Four lemmas check the budget and choice of side under explicit hypotheses. The theorem `keepCycle` checks the abstract implication that all three profiles of a feasible loop survive one pass. Catalogue completeness, the geometric reductions and the exclusions still rely on the written argument and computation.
+- [crosscheck.py](crosscheck.py) independently generates the catalogue. It tries all moves on connected sets of at most four cells to determine possible incoming branches. No incoming branch at the root can exceed four since it is at most half the resulting mass. Attaching these branches in all orders to each root generates every footprint. The program repeats the searches with integer masks and memoization. This slower check can take several minutes. For the new cases alone run `python3 -I -B crosscheck.py 23 24 29`.
+- [moves.json](moves.json) groups directed moves by final stack. Cell $j$ of row $r$ has index $r^2+j$, starting at zero. In the author&#x27;s ancillary files `T_17_42.json`, `T_22_67.json`, `T_23_73.json`, `T_24_79.json` and `T_29_113.json` under `anc/triangular/partitions/`, the triple $[x,y,z]$ corresponds to $r=x+y+z$ and $j=2x+z$. For the hash, sort indices in each part, sort the parts lexicographically, encode as compact JSON without a final newline, then take SHA-256. The [source deposit](https://arxiv.org/abs/2612.32412v3) supplies the partitions. The move orders were reconstructed here.
 </code></pre></details><details class="file" id="triangular-stacks-Upper.lean"><summary>Upper.lean</summary><button type="button" data-name="Upper.lean">Save file ↓</button><pre><code>import Std
 
 namespace Triangle
@@ -8233,10 +8406,61 @@ theorem budget22 {a b c shared : Nat}
     (total : a + b + c + shared ≤ 11) :
     a = 3 ∧ b = 3 ∧ c = 4 ∧ shared = 1 := by omega
 
+theorem budgetTight {a b c other : Nat}
+    (ha : 4 ≤ a) (hb : 4 ≤ b) (hc : 4 ≤ c)
+    (total : a + b + c + other ≤ 12) :
+    a = 4 ∧ b = 4 ∧ c = 4 ∧ other = 0 := by omega
+
+-- Abstract soundness of the three-side filter. A profile supplies
+-- both of its traces. Every pass may use a different trace type.
+section
+variable {P X Y : Type} (outgoing : P → X) (incoming : P → Y)
+  (live : P → Prop) (fits : X → Y → Prop)
+
+def survives (p : P) : Prop :=
+  live p ∧ ∃ x y,
+    (∃ q, live q ∧ fits (outgoing p) (incoming q) ∧ outgoing q = x) ∧
+    fits x y ∧
+    (∃ r, live r ∧ fits (outgoing r) (incoming p) ∧ incoming r = y)
+
+theorem keepCycle (p q r : P) (hp : live p) (hq : live q) (hr : live r)
+    (pq : fits (outgoing p) (incoming q)) (qr : fits (outgoing q) (incoming r))
+    (rp : fits (outgoing r) (incoming p)) :
+    survives outgoing incoming live fits p ∧
+    survives outgoing incoming live fits q ∧
+    survives outgoing incoming live fits r :=
+  ⟨⟨hp, outgoing q, incoming r, ⟨q, hq, pq, rfl⟩, qr, ⟨r, hr, rp, rfl⟩⟩,
+   ⟨hq, outgoing r, incoming p, ⟨r, hr, qr, rfl⟩, rp, ⟨p, hp, pq, rfl⟩⟩,
+   ⟨hr, outgoing p, incoming q, ⟨p, hp, rp, rfl⟩, pq, ⟨q, hq, qr, rfl⟩⟩⟩
+end
+
+-- Each of the three disjoint tips costs at least four. When one
+-- more unit is available, some side still joins two cheap tips
+-- without a positive footprint from outside all three tips.
+theorem cleanSide {a b c other : Nat} {ab bc ca : Prop}
+    (ha : 4 ≤ a) (hb : 4 ≤ b) (hc : 4 ≤ c)
+    (total : a+b+c+other ≤ 13)
+    (zero : other = 0 → ¬ab ∧ ¬bc ∧ ¬ca)
+    (unit : other = 1 → ¬(ab ∧ bc ∧ ca)) :
+    (a = 4 ∧ b = 4 ∧ ¬ab) ∨ (b = 4 ∧ c = 4 ∧ ¬bc) ∨ (c = 4 ∧ a = 4 ∧ ¬ca) := by
+  by_cases h : other = 0
+  · obtain ⟨u,v,w⟩ := zero h
+    by_cases x : a = 4
+    · by_cases y : b = 4
+      · exact Or.inl ⟨x,y,u⟩
+      · exact Or.inr (Or.inr ⟨by omega,x,w⟩)
+    · exact Or.inr (Or.inl ⟨by omega,by omega,v⟩)
+  · have h1 := unit (by omega)
+    by_cases u : ab
+    · by_cases v : bc
+      · exact Or.inr (Or.inr ⟨by omega,by omega,fun w =&gt; h1 ⟨u,v,w⟩⟩)
+      · exact Or.inr (Or.inl ⟨by omega,by omega,v⟩)
+    · exact Or.inl ⟨by omega,by omega,u⟩
+
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 8192
 
--- Derived from Hocquard&#x27;s two partitions, arXiv:2612.32412v3.
+-- Derived from Hocquard&#x27;s five partitions, arXiv:2612.32412v3.
 
 def witness17 : List Plan := [
   move (move (move (cell 7 5) (cell 6 4)) (move (cell 5 4) (cell 6 5))) (move (move (cell 5 6) (cell 6 7)) (move (cell 7 7) (cell 6 6))),
@@ -8355,10 +8579,293 @@ def witness22 : List Plan := [
 
 theorem checked22 : covers 22 67 witness22 = true := by decide +kernel
 
+def witness23 : List Plan := [
+  move (move (move (cell 11 1) (cell 10 0)) (move (cell 9 0) (cell 10 1))) (move (move (cell 9 2) (cell 10 3)) (move (cell 11 3) (cell 10 2))),
+  move (move (move (cell 21 16) (cell 21 17)) (move (cell 21 19) (cell 21 18))) (move (move (cell 22 21) (cell 22 20)) (move (cell 22 18) (cell 22 19))),
+  move (move (move (cell 12 23) (cell 12 24)) (move (cell 13 26) (cell 13 25))) (move (move (cell 14 26) (cell 14 25)) (move (cell 13 23) (cell 13 24))),
+  move (move (move (cell 16 23) (cell 16 24)) (move (cell 15 24) (cell 16 25))) (move (move (cell 15 26) (cell 16 27)) (move (cell 17 27) (cell 16 26))),
+  move (move (move (cell 9 4) (cell 9 5)) (move (cell 9 7) (cell 9 6))) (move (move (cell 11 9) (cell 10 8)) (move (cell 10 6) (cell 10 7))),
+  move (move (move (cell 18 13) (cell 18 12)) (move (cell 19 14) (cell 19 13))) (move (move (cell 20 14) (cell 20 13)) (move (cell 19 11) (cell 19 12))),
+  move (move (cell 18 26) (move (cell 18 24) (cell 18 25))) (move (move (cell 17 26) (cell 17 25)) (move (cell 17 23) (cell 17 24))),
+  move (move (cell 10 12) (move (cell 9 10) (cell 10 11))) (move (move (cell 9 8) (cell 10 9)) (move (cell 11 11) (cell 10 10))),
+  move (move (cell 17 8) (move (cell 16 8) (cell 17 9))) (move (move (cell 18 10) (cell 18 11)) (move (cell 17 11) (cell 17 10))),
+  move (move (move (cell 13 5) (cell 13 4)) (move (cell 14 6) (cell 14 5))) (move (move (cell 14 2) (cell 14 3)) (move (cell 15 5) (cell 14 4))),
+  move (move (move (cell 20 21) (cell 20 22)) (move (cell 19 22) (cell 20 23))) (move (move (cell 21 26) (cell 21 25)) (move (cell 20 25) (cell 20 24))),
+  move (move (move (cell 9 16) (cell 10 17)) (move (cell 10 15) (cell 10 16))) (move (move (cell 12 19) (cell 11 18)) (move (cell 11 16) (cell 11 17))),
+  move (cell 10 20) (move (move (cell 9 17) (cell 9 18)) (move (cell 10 18) (cell 10 19))),
+  move (cell 13 2) (move (move (cell 14 1) (cell 13 0)) (move (cell 12 0) (cell 13 1))),
+  move (move (cell 22 27) (cell 22 26)) (move (cell 22 24) (move (cell 21 24) (cell 22 25))),
+  move (move (move (cell 17 5) (cell 16 4)) (move (cell 15 4) (cell 16 5))) (move (move (cell 15 6) (cell 16 7)) (move (cell 17 7) (cell 16 6))),
+  move (move (move (cell 19 24) (cell 19 25)) (move (cell 19 27) (cell 19 26))) (move (move (cell 20 29) (cell 20 28)) (move (cell 20 26) (cell 20 27))),
+  move (move (move (cell 8 11) (cell 8 12)) (move (cell 9 14) (cell 9 13))) (move (move (cell 10 14) (cell 10 13)) (move (cell 9 11) (cell 9 12))),
+  move (move (move (cell 9 1) (cell 8 0)) (move (cell 7 0) (cell 8 1))) (move (move (cell 7 2) (cell 8 3)) (move (cell 9 3) (cell 8 2))),
+  move (move (move (cell 21 12) (cell 21 13)) (move (cell 21 15) (cell 21 14))) (move (move (cell 22 17) (cell 22 16)) (move (cell 22 14) (cell 22 15))),
+  move (move (move (cell 14 27) (cell 14 28)) (move (cell 15 30) (cell 15 29))) (move (move (cell 16 30) (cell 16 29)) (move (cell 15 27) (cell 15 28))),
+  move (cell 8 6) (move (cell 8 4) (move (cell 7 4) (cell 8 5))),
+  move (cell 20 12) (move (cell 20 10) (move (cell 19 10) (cell 20 11))),
+  move (cell 17 30) (move (cell 17 28) (move (cell 16 28) (cell 17 29))),
+  move (move (move (cell 18 30) (cell 18 29)) (move (cell 18 27) (cell 18 28))) (move (move (cell 20 31) (cell 19 30)) (move (cell 19 28) (cell 19 29))),
+  move (move (move (cell 7 9) (cell 7 8)) (move (cell 8 10) (cell 8 9))) (move (move (cell 7 6) (cell 8 7)) (move (cell 9 9) (cell 8 8))),
+  move (move (move (cell 18 5) (cell 18 6)) (move (cell 17 6) (cell 18 7))) (move (move (cell 19 8) (cell 19 9)) (move (cell 18 9) (cell 18 8))),
+  move (move (move (cell 7 13) (cell 7 14)) (move (cell 8 16) (cell 8 15))) (move (move (cell 7 12) (cell 8 13)) (move (cell 9 15) (cell 8 14))),
+  move (move (move (cell 16 1) (cell 15 0)) (move (cell 14 0) (cell 15 1))) (move (move (cell 16 2) (cell 16 3)) (move (cell 15 3) (cell 15 2))),
+  move (move (move (cell 21 30) (cell 21 29)) (move (cell 21 27) (cell 21 28))) (move (move (cell 22 31) (cell 22 30)) (move (cell 22 28) (cell 22 29))),
+  move (move (move (cell 7 1) (cell 6 0)) (move (cell 5 0) (cell 6 1))) (move (move (cell 5 2) (cell 6 3)) (move (cell 7 3) (cell 6 2))),
+  move (move (move (cell 21 8) (cell 21 9)) (move (cell 21 11) (cell 21 10))) (move (move (cell 22 13) (cell 22 12)) (move (cell 22 10) (cell 22 11))),
+  move (move (move (cell 16 31) (cell 16 32)) (move (cell 17 34) (cell 17 33))) (move (move (cell 18 34) (cell 18 33)) (move (cell 17 31) (cell 17 32))),
+  move (move (move (cell 18 31) (cell 18 32)) (move (cell 19 34) (cell 19 33))) (move (move (cell 20 32) (cell 20 33)) (move (cell 19 31) (cell 19 32))),
+  move (move (move (cell 7 5) (cell 6 4)) (move (cell 5 4) (cell 6 5))) (move (move (cell 6 8) (cell 6 7)) (move (cell 7 7) (cell 6 6))),
+  move (move (move (cell 18 4) (cell 19 5)) (move (cell 19 7) (cell 19 6))) (move (move (cell 20 9) (cell 20 8)) (move (cell 20 6) (cell 20 7))),
+  move (move (move (cell 5 9) (cell 5 10)) (move (cell 6 12) (cell 6 11))) (move (move (cell 7 10) (cell 7 11)) (move (cell 6 9) (cell 6 10))),
+  move (move (move (cell 18 1) (cell 17 0)) (move (cell 16 0) (cell 17 1))) (move (move (cell 17 4) (cell 17 3)) (move (cell 18 3) (cell 17 2))),
+  move (move (move (cell 20 30) (cell 21 31)) (move (cell 21 33) (cell 21 32))) (move (move (cell 22 35) (cell 22 34)) (move (cell 22 32) (cell 22 33))),
+  move (move (move (cell 20 35) (cell 20 34)) (move (cell 21 34) (cell 21 35))) (move (move (cell 22 36) (cell 22 37)) (move (cell 21 37) (cell 21 36))),
+  move (move (move (cell 4 8) (cell 4 7)) (move (cell 4 5) (cell 4 6))) (move (move (cell 5 5) (cell 5 6)) (move (cell 5 8) (cell 5 7))),
+  move (move (move (cell 20 5) (cell 19 4)) (move (cell 18 2) (cell 19 3))) (move (move (cell 18 0) (cell 19 1)) (move (cell 20 3) (cell 19 2))),
+  move (move (move (cell 18 35) (cell 18 36)) (move (cell 19 38) (cell 19 37))) (move (move (cell 20 36) (cell 20 37)) (move (cell 19 35) (cell 19 36))),
+  move (move (move (cell 5 1) (cell 4 0)) (move (cell 3 0) (cell 4 1))) (move (move (cell 4 4) (cell 4 3)) (move (cell 5 3) (cell 4 2))),
+  move (move (move (cell 20 4) (cell 21 5)) (move (cell 21 7) (cell 21 6))) (move (move (cell 22 9) (cell 22 8)) (move (cell 22 6) (cell 22 7))),
+  move (cell 20 2) (move (cell 20 0) (move (cell 19 0) (cell 20 1))),
+  move (cell 22 40) (move (cell 22 38) (move (cell 21 38) (cell 22 39))),
+  move (cell 3 6) (move (cell 3 4) (move (cell 2 4) (cell 3 5))),
+  move (move (move (cell 20 39) (cell 20 40)) (move (cell 21 42) (cell 21 41))) (move (move (cell 20 38) (cell 21 39)) (move (cell 22 41) (cell 21 40))),
+  move (move (move (cell 3 1) (cell 2 0)) (move (cell 1 0) (cell 2 1))) (move (move (cell 3 2) (cell 3 3)) (move (cell 2 3) (cell 2 2))),
+  move (move (move (cell 21 4) (cell 21 3)) (move (cell 21 1) (cell 21 2))) (move (move (cell 22 5) (cell 22 4)) (move (cell 22 2) (cell 22 3))),
+  move (cell 22 44) (move (cell 22 42) (cell 22 43)),
+  move (cell 1 2) (move (cell 0 0) (cell 1 1)),
+  move (cell 22 0) (move (cell 21 0) (cell 22 1)),
+  move (move (move (cell 16 11) (cell 15 10)) (move (cell 14 8) (cell 15 9))) (move (move (cell 16 10) (cell 16 9)) (move (cell 15 7) (cell 15 8))),
+  move (move (move (cell 17 21) (cell 17 20)) (move (cell 18 20) (cell 18 21))) (move (move (cell 17 22) (cell 18 23)) (move (cell 19 23) (cell 18 22))),
+  move (move (move (cell 11 12) (cell 11 13)) (move (cell 11 15) (cell 11 14))) (move (move (cell 12 13) (cell 12 14)) (move (cell 12 16) (cell 12 15))),
+  move (move (move (cell 15 25) (cell 14 24)) (move (cell 13 22) (cell 14 23))) (move (move (cell 15 22) (cell 15 23)) (move (cell 14 21) (cell 14 22))),
+  move (move (move (cell 10 5) (cell 10 4)) (move (cell 11 4) (cell 11 5))) (move (move (cell 11 8) (cell 11 7)) (move (cell 12 7) (cell 11 6))),
+  move (move (move (cell 18 14) (cell 19 15)) (move (cell 19 17) (cell 19 16))) (move (move (cell 20 15) (cell 20 16)) (move (cell 20 18) (cell 20 17))),
+  move (move (move (cell 11 22) (cell 11 21)) (move (cell 11 19) (cell 11 20))) (move (move (cell 13 21) (cell 12 20)) (move (cell 12 22) (cell 12 21))),
+  move (move (move (cell 12 5) (cell 12 4)) (move (cell 11 2) (cell 12 3))) (move (move (cell 11 0) (cell 12 1)) (move (cell 13 3) (cell 12 2))),
+  move (move (move (cell 20 19) (cell 20 20)) (move (cell 21 20) (cell 21 21))) (move (move (cell 22 22) (cell 22 23)) (move (cell 21 23) (cell 21 22))),
+  move (move (move (cell 13 13) (cell 12 12)) (move (cell 11 10) (cell 12 11))) (move (move (cell 13 12) (cell 13 11)) (move (cell 12 9) (cell 12 10))),
+  move (move (move (cell 16 13) (cell 16 12)) (move (cell 17 12) (cell 17 13))) (move (move (cell 16 14) (cell 17 15)) (move (cell 18 15) (cell 17 14))),
+  move (move (move (cell 15 18) (cell 15 19)) (move (cell 15 21) (cell 15 20))) (move (move (cell 16 19) (cell 16 20)) (move (cell 16 22) (cell 16 21))),
+  move (move (move (cell 14 7) (cell 13 6)) (move (cell 12 6) (cell 13 7))) (move (move (cell 12 8) (cell 13 9)) (move (cell 14 9) (cell 13 8))),
+  move (move (move (cell 18 16) (cell 18 17)) (move (cell 18 19) (cell 18 18))) (move (move (cell 19 21) (cell 19 20)) (move (cell 19 18) (cell 19 19))),
+  move (move (move (cell 12 17) (cell 12 18)) (move (cell 13 20) (cell 13 19))) (move (move (cell 14 20) (cell 14 19)) (move (cell 13 17) (cell 13 18))),
+  move (move (move (cell 13 15) (cell 13 16)) (move (cell 14 18) (cell 14 17))) (move (move (cell 13 14) (cell 14 15)) (move (cell 15 17) (cell 14 16))),
+  move (move (move (cell 15 11) (cell 14 10)) (move (cell 13 10) (cell 14 11))) (move (move (cell 15 12) (cell 15 13)) (move (cell 14 13) (cell 14 12))),
+  move (move (move (cell 16 18) (cell 16 17)) (move (cell 16 15) (cell 16 16))) (move (move (cell 17 19) (cell 17 18)) (move (cell 17 16) (cell 17 17))),
+  move (cell 15 16) (move (cell 15 14) (move (cell 14 14) (cell 15 15)))]
+
+theorem checked23 : covers 23 73 witness23 = true := by decide +kernel
+
+def witness24 : List Plan := [
+  move (move (move (cell 14 23) (cell 14 24)) (move (cell 15 26) (cell 15 25))) (move (move (cell 14 22) (cell 15 23)) (move (cell 16 25) (cell 15 24))),
+  move (move (move (cell 12 5) (cell 11 4)) (move (cell 10 4) (cell 11 5))) (move (move (cell 12 6) (cell 12 7)) (move (cell 11 7) (cell 11 6))),
+  move (move (move (cell 20 18) (cell 20 17)) (move (cell 20 15) (cell 20 16))) (move (move (cell 21 19) (cell 21 18)) (move (cell 21 16) (cell 21 17))),
+  move (move (move (cell 16 23) (cell 16 24)) (move (cell 17 24) (cell 17 25))) (move (move (cell 16 26) (cell 17 27)) (move (cell 18 27) (cell 17 26))),
+  move (move (move (cell 10 6) (cell 10 7)) (move (cell 10 9) (cell 10 8))) (move (move (cell 12 9) (cell 11 8)) (move (cell 11 10) (cell 11 9))),
+  move (move (move (cell 19 15) (cell 19 14)) (move (cell 18 12) (cell 19 13))) (move (move (cell 20 14) (cell 20 13)) (move (cell 19 11) (cell 19 12))),
+  move (move (move (cell 21 27) (cell 20 26)) (move (cell 19 24) (cell 20 25))) (move (move (cell 21 26) (cell 21 25)) (move (cell 20 23) (cell 20 24))),
+  move (move (move (cell 10 15) (cell 10 14)) (move (cell 11 14) (cell 11 15))) (move (move (cell 10 16) (cell 11 17)) (move (cell 12 17) (cell 11 16))),
+  move (move (move (cell 15 4) (cell 15 5)) (move (cell 15 7) (cell 15 6))) (move (move (cell 16 5) (cell 16 6)) (move (cell 16 8) (cell 16 7))),
+  move (move (cell 23 20) (move (cell 23 18) (cell 23 19))) (move (move (cell 22 20) (cell 22 19)) (move (cell 22 17) (cell 22 18))),
+  move (move (cell 14 28) (move (cell 13 26) (cell 14 27))) (move (move (cell 13 24) (cell 14 25)) (move (cell 15 27) (cell 14 26))),
+  move (move (cell 10 0) (move (cell 9 0) (cell 10 1))) (move (move (cell 11 2) (cell 11 3)) (move (cell 10 3) (cell 10 2))),
+  move (move (move (cell 11 11) (cell 10 10)) (move (cell 9 10) (cell 10 11))) (move (move (cell 9 12) (cell 10 13)) (move (cell 11 13) (cell 10 12))),
+  move (move (move (cell 17 6) (cell 17 7)) (move (cell 17 9) (cell 17 8))) (move (move (cell 18 11) (cell 18 10)) (move (cell 18 8) (cell 18 9))),
+  move (move (move (cell 18 25) (cell 18 26)) (move (cell 19 28) (cell 19 27))) (move (move (cell 20 28) (cell 20 27)) (move (cell 19 25) (cell 19 26))),
+  move (move (move (cell 11 21) (cell 10 20)) (move (cell 9 18) (cell 10 19))) (move (move (cell 11 18) (cell 11 19)) (move (cell 10 17) (cell 10 18))),
+  move (move (move (cell 13 1) (cell 13 0)) (move (cell 14 0) (cell 14 1))) (move (move (cell 14 4) (cell 14 3)) (move (cell 15 3) (cell 14 2))),
+  move (move (move (cell 21 24) (cell 22 25)) (move (cell 22 27) (cell 22 26))) (move (move (cell 23 25) (cell 23 26)) (move (cell 23 28) (cell 23 27))),
+  move (move (move (cell 15 28) (cell 16 29)) (move (cell 16 27) (cell 16 28))) (move (move (cell 17 31) (cell 17 30)) (move (cell 17 28) (cell 17 29))),
+  move (move (move (cell 8 3) (cell 8 4)) (move (cell 9 6) (cell 9 5))) (move (move (cell 9 2) (cell 9 3)) (move (cell 10 5) (cell 9 4))),
+  move (move (move (cell 22 13) (cell 21 12)) (move (cell 20 12) (cell 21 13))) (move (move (cell 22 16) (cell 22 15)) (move (cell 21 15) (cell 21 14))),
+  move (move (move (cell 15 1) (cell 15 2)) (move (cell 16 4) (cell 16 3))) (move (move (cell 15 0) (cell 16 1)) (move (cell 17 3) (cell 16 2))),
+  move (move (move (cell 23 29) (cell 22 28)) (move (cell 21 28) (cell 22 29))) (move (move (cell 23 30) (cell 23 31)) (move (cell 22 31) (cell 22 30))),
+  move (move (move (cell 8 16) (cell 8 15)) (move (cell 8 13) (cell 8 14))) (move (move (cell 9 17) (cell 9 16)) (move (cell 9 14) (cell 9 15))),
+  move (move (cell 17 33) (cell 16 32)) (move (move (cell 15 29) (cell 15 30)) (move (cell 16 30) (cell 16 31))),
+  move (move (cell 9 1) (cell 8 0)) (move (move (cell 7 1) (cell 7 0)) (move (cell 8 2) (cell 8 1))),
+  move (move (cell 23 17) (cell 23 16)) (move (move (cell 23 13) (cell 23 14)) (move (cell 22 14) (cell 23 15))),
+  move (move (move (cell 9 9) (cell 8 8)) (move (cell 7 6) (cell 8 7))) (move (move (cell 9 8) (cell 9 7)) (move (cell 8 5) (cell 8 6))),
+  move (move (move (cell 19 9) (cell 19 8)) (move (cell 20 8) (cell 20 9))) (move (move (cell 19 10) (cell 20 11)) (move (cell 21 11) (cell 20 10))),
+  move (move (move (cell 18 28) (cell 18 29)) (move (cell 18 31) (cell 18 30))) (move (move (cell 19 29) (cell 19 30)) (move (cell 19 32) (cell 19 31))),
+  move (move (move (cell 17 5) (cell 17 4)) (move (cell 18 4) (cell 18 5))) (move (move (cell 19 6) (cell 19 7)) (move (cell 18 7) (cell 18 6))),
+  move (move (move (cell 20 32) (cell 20 31)) (move (cell 20 29) (cell 20 30))) (move (move (cell 21 29) (cell 21 30)) (move (cell 21 32) (cell 21 31))),
+  move (move (move (cell 9 13) (cell 8 12)) (move (cell 7 10) (cell 8 11))) (move (move (cell 7 8) (cell 8 9)) (move (cell 9 11) (cell 8 10))),
+  move (move (move (cell 19 33) (cell 18 32)) (move (cell 17 32) (cell 18 33))) (move (move (cell 17 34) (cell 18 35)) (move (cell 19 35) (cell 18 34))),
+  move (move (move (cell 6 0) (cell 6 1)) (move (cell 6 3) (cell 6 2))) (move (move (cell 7 5) (cell 7 4)) (move (cell 7 2) (cell 7 3))),
+  move (move (move (cell 21 9) (cell 21 10)) (move (cell 22 12) (cell 22 11))) (move (move (cell 23 12) (cell 23 11)) (move (cell 22 9) (cell 22 10))),
+  move (cell 17 2) (move (cell 17 0) (move (cell 16 0) (cell 17 1))),
+  move (cell 23 34) (move (cell 23 32) (move (cell 22 32) (cell 23 33))),
+  move (cell 7 14) (move (cell 7 12) (move (cell 6 12) (cell 7 13))),
+  move (move (move (cell 21 37) (cell 20 36)) (move (cell 19 34) (cell 20 35))) (move (move (cell 21 36) (cell 21 35)) (move (cell 20 33) (cell 20 34))),
+  move (move (move (cell 5 5) (cell 5 4)) (move (cell 6 4) (cell 6 5))) (move (move (cell 5 6) (cell 6 7)) (move (cell 7 7) (cell 6 6))),
+  move (move (move (cell 20 4) (cell 20 5)) (move (cell 20 7) (cell 20 6))) (move (move (cell 21 5) (cell 21 6)) (move (cell 21 8) (cell 21 7))),
+  move (move (move (cell 7 9) (cell 6 8)) (move (cell 5 8) (cell 6 9))) (move (move (cell 5 10) (cell 6 11)) (move (cell 7 11) (cell 6 10))),
+  move (move (move (cell 18 0) (cell 18 1)) (move (cell 18 3) (cell 18 2))) (move (move (cell 19 5) (cell 19 4)) (move (cell 19 2) (cell 19 3))),
+  move (move (move (cell 21 33) (cell 21 34)) (move (cell 22 36) (cell 22 35))) (move (move (cell 23 36) (cell 23 35)) (move (cell 22 33) (cell 22 34))),
+  move (cell 5 2) (move (cell 5 0) (move (cell 4 0) (cell 5 1))),
+  move (cell 23 10) (move (cell 23 8) (move (cell 22 8) (cell 23 9))),
+  move (cell 19 38) (move (cell 19 36) (move (cell 18 36) (cell 19 37))),
+  move (move (move (cell 3 1) (cell 3 2)) (move (cell 4 4) (cell 4 3))) (move (move (cell 3 0) (cell 4 1)) (move (cell 5 3) (cell 4 2))),
+  move (move (move (cell 23 5) (cell 22 4)) (move (cell 21 4) (cell 22 5))) (move (move (cell 23 6) (cell 23 7)) (move (cell 22 7) (cell 22 6))),
+  move (move (move (cell 20 40) (cell 20 39)) (move (cell 20 37) (cell 20 38))) (move (move (cell 21 41) (cell 21 40)) (move (cell 21 38) (cell 21 39))),
+  move (move (move (cell 19 1) (cell 19 0)) (move (cell 20 0) (cell 20 1))) (move (move (cell 21 2) (cell 21 3)) (move (cell 20 3) (cell 20 2))),
+  move (move (move (cell 22 40) (cell 22 39)) (move (cell 22 37) (cell 22 38))) (move (move (cell 23 37) (cell 23 38)) (move (cell 23 40) (cell 23 39))),
+  move (move (move (cell 5 9) (cell 4 8)) (move (cell 3 6) (cell 4 7))) (move (move (cell 3 4) (cell 4 5)) (move (cell 5 7) (cell 4 6))),
+  move (move (move (cell 21 42) (cell 22 43)) (move (cell 22 41) (cell 22 42))) (move (move (cell 23 41) (cell 23 42)) (move (cell 23 44) (cell 23 43))),
+  move (move (move (cell 3 5) (cell 2 4)) (move (cell 1 2) (cell 2 3))) (move (move (cell 2 0) (cell 2 1)) (move (cell 3 3) (cell 2 2))),
+  move (move (move (cell 21 1) (cell 21 0)) (move (cell 22 0) (cell 22 1))) (move (move (cell 23 4) (cell 23 3)) (move (cell 22 3) (cell 22 2))),
+  move (cell 23 2) (move (cell 23 0) (cell 23 1)),
+  move (cell 23 46) (move (cell 22 44) (cell 23 45)),
+  move (cell 1 0) (move (cell 0 0) (cell 1 1)),
+  move (move (move (cell 11 1) (cell 11 0)) (move (cell 12 0) (cell 12 1))) (move (move (cell 13 2) (cell 13 3)) (move (cell 12 3) (cell 12 2))),
+  move (move (move (cell 22 24) (cell 22 23)) (move (cell 22 21) (cell 22 22))) (move (move (cell 23 21) (cell 23 22)) (move (cell 23 24) (cell 23 23))),
+  move (move (move (cell 13 25) (cell 12 24)) (move (cell 11 22) (cell 12 23))) (move (move (cell 11 20) (cell 12 21)) (move (cell 13 23) (cell 12 22))),
+  move (move (move (cell 14 5) (cell 13 4)) (move (cell 12 4) (cell 13 5))) (move (move (cell 14 6) (cell 14 7)) (move (cell 13 7) (cell 13 6))),
+  move (move (move (cell 12 19) (cell 12 20)) (move (cell 13 22) (cell 13 21))) (move (move (cell 12 18) (cell 13 19)) (move (cell 14 21) (cell 13 20))),
+  move (move (move (cell 20 22) (cell 20 21)) (move (cell 20 19) (cell 20 20))) (move (move (cell 21 23) (cell 21 22)) (move (cell 21 20) (cell 21 21))),
+  move (move (move (cell 14 9) (cell 13 8)) (move (cell 12 8) (cell 13 9))) (move (move (cell 13 12) (cell 13 11)) (move (cell 14 11) (cell 13 10))),
+  move (move (move (cell 12 15) (cell 12 14)) (move (cell 11 12) (cell 12 13))) (move (move (cell 12 10) (cell 12 11)) (move (cell 13 13) (cell 12 12))),
+  move (move (cell 13 18) (move (cell 12 16) (cell 13 17))) (move (move (cell 14 18) (cell 14 17)) (move (cell 13 15) (cell 13 16))),
+  move (move (move (cell 14 19) (cell 14 20)) (move (cell 15 22) (cell 15 21))) (move (move (cell 15 18) (cell 15 19)) (move (cell 16 21) (cell 15 20))),
+  move (move (cell 18 24) (move (cell 18 22) (cell 18 23))) (move (move (cell 16 22) (cell 17 23)) (move (cell 17 21) (cell 17 22))),
+  move (move (move (cell 18 18) (cell 18 19)) (move (cell 18 21) (cell 18 20))) (move (move (cell 19 23) (cell 19 22)) (move (cell 19 20) (cell 19 21))),
+  move (move (move (cell 18 14) (cell 18 15)) (move (cell 18 17) (cell 18 16))) (move (move (cell 19 19) (cell 19 18)) (move (cell 19 16) (cell 19 17))),
+  move (move (move (cell 16 20) (cell 16 19)) (move (cell 16 17) (cell 16 18))) (move (move (cell 17 17) (cell 17 18)) (move (cell 17 20) (cell 17 19))),
+  move (move (move (cell 15 17) (cell 14 16)) (move (cell 13 14) (cell 14 15))) (move (move (cell 15 16) (cell 15 15)) (move (cell 14 13) (cell 14 14))),
+  move (move (cell 17 16) (move (cell 17 14) (cell 17 15))) (move (move (cell 16 16) (cell 16 15)) (move (cell 16 13) (cell 16 14))),
+  move (cell 15 14) (move (cell 15 12) (move (cell 14 12) (cell 15 13))),
+  move (move (cell 15 8) (move (cell 14 8) (cell 15 9))) (move (move (cell 14 10) (cell 15 11)) (move (cell 16 11) (cell 15 10))),
+  move (move (move (cell 16 9) (cell 16 10)) (move (cell 17 10) (cell 17 11))) (move (move (cell 16 12) (cell 17 13)) (move (cell 18 13) (cell 17 12)))]
+
+theorem checked24 : covers 24 79 witness24 = true := by decide +kernel
+
+def witness29 : List Plan := [
+  move (move (move (cell 16 27) (cell 16 28)) (move (cell 15 28) (cell 16 29))) (move (move (cell 15 30) (cell 16 31)) (move (cell 17 31) (cell 16 30))),
+  move (move (move (cell 13 0) (cell 13 1)) (move (cell 13 3) (cell 13 2))) (move (move (cell 15 5) (cell 14 4)) (move (cell 14 2) (cell 14 3))),
+  move (move (move (cell 26 25) (cell 26 24)) (move (cell 27 26) (cell 27 25))) (move (move (cell 28 26) (cell 28 25)) (move (cell 27 23) (cell 27 24))),
+  move (move (cell 25 24) (move (cell 24 22) (cell 25 23))) (move (move (cell 26 22) (cell 26 23)) (move (cell 25 21) (cell 25 22))),
+  move (move (cell 17 26) (move (cell 16 26) (cell 17 27))) (move (move (cell 17 30) (cell 17 29)) (move (cell 18 29) (cell 17 28))),
+  move (move (cell 15 8) (move (cell 15 6) (cell 15 7))) (move (move (cell 13 4) (cell 14 5)) (move (cell 14 7) (cell 14 6))),
+  move (move (move (cell 20 29) (cell 19 28)) (move (cell 18 28) (cell 19 29))) (move (move (cell 18 30) (cell 19 31)) (move (cell 20 31) (cell 19 30))),
+  move (move (move (cell 13 6) (cell 13 7)) (move (cell 13 9) (cell 13 8))) (move (move (cell 14 11) (cell 14 10)) (move (cell 14 8) (cell 14 9))),
+  move (move (move (cell 23 17) (cell 23 18)) (move (cell 24 20) (cell 24 19))) (move (move (cell 25 20) (cell 25 19)) (move (cell 24 17) (cell 24 18))),
+  move (move (move (cell 13 13) (cell 13 14)) (move (cell 14 16) (cell 14 15))) (move (move (cell 13 12) (cell 14 13)) (move (cell 15 15) (cell 14 14))),
+  move (move (move (cell 22 13) (cell 21 12)) (move (cell 20 12) (cell 21 13))) (move (move (cell 22 14) (cell 22 15)) (move (cell 21 15) (cell 21 14))),
+  move (move (move (cell 21 30) (cell 21 29)) (move (cell 21 27) (cell 21 28))) (move (move (cell 22 31) (cell 22 30)) (move (cell 22 28) (cell 22 29))),
+  move (move (move (cell 18 9) (cell 18 8)) (move (cell 19 8) (cell 19 9))) (move (move (cell 20 10) (cell 20 11)) (move (cell 19 11) (cell 19 10))),
+  move (move (move (cell 23 30) (cell 23 29)) (move (cell 23 27) (cell 23 28))) (move (move (cell 24 27) (cell 24 28)) (move (cell 24 30) (cell 24 29))),
+  move (move (move (cell 15 21) (cell 14 20)) (move (cell 13 18) (cell 14 19))) (move (move (cell 13 16) (cell 14 17)) (move (cell 15 19) (cell 14 18))),
+  move (move (move (cell 14 1) (cell 14 0)) (move (cell 15 0) (cell 15 1))) (move (move (cell 16 2) (cell 16 3)) (move (cell 15 3) (cell 15 2))),
+  move (move (move (cell 27 30) (cell 27 29)) (move (cell 27 27) (cell 27 28))) (move (move (cell 28 27) (cell 28 28)) (move (cell 28 30) (cell 28 29))),
+  move (move (move (cell 15 29) (cell 14 28)) (move (cell 13 26) (cell 14 27))) (move (move (cell 13 24) (cell 14 25)) (move (cell 15 27) (cell 14 26))),
+  move (move (cell 18 4) (move (cell 17 4) (cell 18 5))) (move (move (cell 17 6) (cell 18 7)) (move (cell 19 7) (cell 18 6))),
+  move (move (cell 26 32) (move (cell 26 30) (cell 26 31))) (move (move (cell 25 28) (cell 25 29)) (move (cell 25 31) (cell 25 30))),
+  move (move (cell 13 22) (move (cell 12 20) (cell 13 21))) (move (move (cell 14 22) (cell 14 21)) (move (cell 13 19) (cell 13 20))),
+  move (cell 12 2) (move (cell 12 0) (move (cell 11 0) (cell 12 1))),
+  move (cell 28 24) (move (cell 28 22) (move (cell 27 22) (cell 28 23))),
+  move (cell 17 34) (move (cell 17 32) (move (cell 16 32) (cell 17 33))),
+  move (move (cell 19 34) (move (cell 19 32) (cell 19 33))) (move (move (cell 18 34) (cell 18 33)) (move (cell 18 31) (cell 18 32))),
+  move (move (cell 12 6) (move (cell 11 4) (cell 12 5))) (move (move (cell 11 2) (cell 12 3)) (move (cell 13 5) (cell 12 4))),
+  move (move (cell 26 18) (move (cell 25 18) (cell 26 19))) (move (move (cell 27 20) (cell 27 21)) (move (cell 26 21) (cell 26 20))),
+  move (move (move (cell 11 9) (cell 11 10)) (move (cell 12 12) (cell 12 11))) (move (move (cell 13 10) (cell 13 11)) (move (cell 12 9) (cell 12 10))),
+  move (move (move (cell 24 13) (cell 23 12)) (move (cell 22 12) (cell 23 13))) (move (move (cell 23 16) (cell 23 15)) (move (cell 24 15) (cell 23 14))),
+  move (move (move (cell 20 30) (cell 21 31)) (move (cell 21 33) (cell 21 32))) (move (move (cell 22 35) (cell 22 34)) (move (cell 22 32) (cell 22 33))),
+  move (move (move (cell 20 9) (cell 20 8)) (move (cell 21 8) (cell 21 9))) (move (move (cell 22 10) (cell 22 11)) (move (cell 21 11) (cell 21 10))),
+  move (move (move (cell 23 34) (cell 23 33)) (move (cell 23 31) (cell 23 32))) (move (move (cell 24 31) (cell 24 32)) (move (cell 24 34) (cell 24 33))),
+  move (move (move (cell 13 17) (cell 12 16)) (move (cell 11 14) (cell 12 15))) (move (move (cell 11 12) (cell 12 13)) (move (cell 13 15) (cell 12 14))),
+  move (move (move (cell 16 1) (cell 16 0)) (move (cell 17 0) (cell 17 1))) (move (move (cell 18 2) (cell 18 3)) (move (cell 17 3) (cell 17 2))),
+  move (move (move (cell 27 34) (cell 27 33)) (move (cell 27 31) (cell 27 32))) (move (move (cell 28 31) (cell 28 32)) (move (cell 28 34) (cell 28 33))),
+  move (move (move (cell 13 25) (cell 12 24)) (move (cell 11 22) (cell 12 23))) (move (move (cell 11 20) (cell 12 21)) (move (cell 13 23) (cell 12 22))),
+  move (move (move (cell 26 15) (cell 25 14)) (move (cell 24 14) (cell 25 15))) (move (move (cell 24 16) (cell 25 17)) (move (cell 26 17) (cell 25 16))),
+  move (move (move (cell 20 32) (cell 20 33)) (move (cell 20 35) (cell 20 34))) (move (move (cell 21 37) (cell 21 36)) (move (cell 21 34) (cell 21 35))),
+  move (move (move (cell 10 5) (cell 10 6)) (move (cell 11 8) (cell 11 7))) (move (move (cell 12 8) (cell 12 7)) (move (cell 11 5) (cell 11 6))),
+  move (move (move (cell 12 19) (cell 11 18)) (move (cell 10 16) (cell 11 17))) (move (move (cell 12 18) (cell 12 17)) (move (cell 11 15) (cell 11 16))),
+  move (move (move (cell 19 5) (cell 19 4)) (move (cell 20 4) (cell 20 5))) (move (move (cell 19 6) (cell 20 7)) (move (cell 21 7) (cell 20 6))),
+  move (move (move (cell 25 32) (cell 25 33)) (move (cell 25 35) (cell 25 34))) (move (move (cell 26 33) (cell 26 34)) (move (cell 26 36) (cell 26 35))),
+  move (move (move (cell 18 35) (cell 18 36)) (move (cell 19 38) (cell 19 37))) (move (move (cell 20 36) (cell 20 37)) (move (cell 19 35) (cell 19 36))),
+  move (move (move (cell 11 1) (cell 10 0)) (move (cell 9 0) (cell 10 1))) (move (move (cell 10 4) (cell 10 3)) (move (cell 11 3) (cell 10 2))),
+  move (move (move (cell 26 16) (cell 27 17)) (move (cell 27 19) (cell 27 18))) (move (move (cell 28 21) (cell 28 20)) (move (cell 28 18) (cell 28 19))),
+  move (move (move (cell 22 36) (cell 23 37)) (move (cell 23 35) (cell 23 36))) (move (move (cell 24 35) (cell 24 36)) (move (cell 24 38) (cell 24 37))),
+  move (move (move (cell 11 13) (cell 10 12)) (move (cell 9 10) (cell 10 11))) (move (move (cell 10 8) (cell 10 9)) (move (cell 11 11) (cell 10 10))),
+  move (move (move (cell 22 9) (cell 22 8)) (move (cell 23 8) (cell 23 9))) (move (move (cell 24 12) (cell 24 11)) (move (cell 23 11) (cell 23 10))),
+  move (move (move (cell 18 1) (cell 18 0)) (move (cell 19 0) (cell 19 1))) (move (move (cell 20 2) (cell 20 3)) (move (cell 19 3) (cell 19 2))),
+  move (move (move (cell 27 38) (cell 27 37)) (move (cell 27 35) (cell 27 36))) (move (move (cell 28 35) (cell 28 36)) (move (cell 28 38) (cell 28 37))),
+  move (move (move (cell 11 21) (cell 10 20)) (move (cell 9 18) (cell 10 19))) (move (move (cell 9 16) (cell 10 17)) (move (cell 11 19) (cell 10 18))),
+  move (move (move (cell 23 41) (cell 22 40)) (move (cell 21 38) (cell 22 39))) (move (move (cell 23 38) (cell 23 39)) (move (cell 22 37) (cell 22 38))),
+  move (move (move (cell 8 5) (cell 8 4)) (move (cell 9 4) (cell 9 5))) (move (move (cell 9 8) (cell 9 7)) (move (cell 10 7) (cell 9 6))),
+  move (move (move (cell 24 10) (cell 25 11)) (move (cell 25 13) (cell 25 12))) (move (move (cell 26 11) (cell 26 12)) (move (cell 26 14) (cell 26 13))),
+  move (move (move (cell 10 15) (cell 9 14)) (move (cell 8 12) (cell 9 13))) (move (move (cell 10 14) (cell 10 13)) (move (cell 9 11) (cell 9 12))),
+  move (move (move (cell 21 5) (cell 21 4)) (move (cell 22 4) (cell 22 5))) (move (move (cell 21 6) (cell 22 7)) (move (cell 23 7) (cell 22 6))),
+  move (move (move (cell 25 36) (cell 25 37)) (move (cell 25 39) (cell 25 38))) (move (move (cell 26 37) (cell 26 38)) (move (cell 26 40) (cell 26 39))),
+  move (move (move (cell 20 39) (cell 20 40)) (move (cell 21 42) (cell 21 41))) (move (move (cell 20 38) (cell 21 39)) (move (cell 22 41) (cell 21 40))),
+  move (move (move (cell 9 1) (cell 8 0)) (move (cell 7 0) (cell 8 1))) (move (move (cell 9 2) (cell 9 3)) (move (cell 8 3) (cell 8 2))),
+  move (move (move (cell 27 16) (cell 27 15)) (move (cell 27 13) (cell 27 14))) (move (move (cell 28 17) (cell 28 16)) (move (cell 28 14) (cell 28 15))),
+  move (move (move (cell 7 5) (cell 7 6)) (move (cell 8 6) (cell 8 7))) (move (move (cell 8 10) (cell 8 9)) (move (cell 9 9) (cell 8 8))),
+  move (move (move (cell 23 6) (cell 24 7)) (move (cell 24 9) (cell 24 8))) (move (move (cell 26 9) (cell 25 8)) (move (cell 25 10) (cell 25 9))),
+  move (move (move (cell 24 43) (cell 24 42)) (move (cell 23 40) (cell 24 41))) (move (move (cell 25 40) (cell 25 41)) (move (cell 24 39) (cell 24 40))),
+  move (move (move (cell 20 1) (cell 20 0)) (move (cell 21 0) (cell 21 1))) (move (move (cell 22 2) (cell 22 3)) (move (cell 21 3) (cell 21 2))),
+  move (move (move (cell 27 42) (cell 27 41)) (move (cell 27 39) (cell 27 40))) (move (move (cell 28 39) (cell 28 40)) (move (cell 28 42) (cell 28 41))),
+  move (move (move (cell 9 17) (cell 8 16)) (move (cell 7 14) (cell 8 15))) (move (move (cell 7 12) (cell 8 13)) (move (cell 9 15) (cell 8 14))),
+  move (move (move (cell 28 13) (cell 27 12)) (move (cell 26 10) (cell 27 11))) (move (move (cell 28 12) (cell 28 11)) (move (cell 27 9) (cell 27 10))),
+  move (move (move (cell 22 43) (cell 22 42)) (move (cell 23 42) (cell 23 43))) (move (move (cell 22 44) (cell 23 45)) (move (cell 24 45) (cell 23 44))),
+  move (move (move (cell 6 0) (cell 6 1)) (move (cell 6 3) (cell 6 2))) (move (move (cell 7 1) (cell 7 2)) (move (cell 7 4) (cell 7 3))),
+  move (move (cell 8 11) (cell 7 10)) (move (cell 7 8) (move (cell 6 8) (cell 7 9))),
+  move (cell 24 6) (move (move (cell 23 5) (cell 23 4)) (move (cell 24 4) (cell 24 5))),
+  move (cell 26 44) (move (move (cell 26 41) (cell 26 42)) (move (cell 25 42) (cell 26 43))),
+  move (move (move (cell 26 47) (cell 25 46)) (move (cell 24 44) (cell 25 45))) (move (move (cell 26 46) (cell 26 45)) (move (cell 25 43) (cell 25 44))),
+  move (move (move (cell 5 5) (cell 5 4)) (move (cell 6 4) (cell 6 5))) (move (move (cell 5 6) (cell 6 7)) (move (cell 7 7) (cell 6 6))),
+  move (move (move (cell 25 4) (cell 25 5)) (move (cell 25 7) (cell 25 6))) (move (move (cell 26 5) (cell 26 6)) (move (cell 26 8) (cell 26 7))),
+  move (move (move (cell 22 1) (cell 22 0)) (move (cell 23 0) (cell 23 1))) (move (move (cell 24 2) (cell 24 3)) (move (cell 23 3) (cell 23 2))),
+  move (move (move (cell 27 46) (cell 27 45)) (move (cell 27 43) (cell 27 44))) (move (move (cell 28 43) (cell 28 44)) (move (cell 28 46) (cell 28 45))),
+  move (move (move (cell 7 13) (cell 6 12)) (move (cell 5 10) (cell 6 11))) (move (move (cell 5 8) (cell 6 9)) (move (cell 7 11) (cell 6 10))),
+  move (cell 5 2) (move (cell 5 0) (move (cell 4 0) (cell 5 1))),
+  move (cell 28 10) (move (cell 28 8) (move (cell 27 8) (cell 28 9))),
+  move (cell 24 48) (move (cell 24 46) (move (cell 23 46) (cell 24 47))),
+  move (move (move (cell 3 1) (cell 3 2)) (move (cell 4 4) (cell 4 3))) (move (move (cell 3 0) (cell 4 1)) (move (cell 5 3) (cell 4 2))),
+  move (move (move (cell 28 5) (cell 27 4)) (move (cell 26 4) (cell 27 5))) (move (move (cell 28 6) (cell 28 7)) (move (cell 27 7) (cell 27 6))),
+  move (move (move (cell 25 50) (cell 25 49)) (move (cell 25 47) (cell 25 48))) (move (move (cell 26 51) (cell 26 50)) (move (cell 26 48) (cell 26 49))),
+  move (move (move (cell 24 1) (cell 24 0)) (move (cell 25 0) (cell 25 1))) (move (move (cell 26 2) (cell 26 3)) (move (cell 25 3) (cell 25 2))),
+  move (move (move (cell 27 50) (cell 27 49)) (move (cell 27 47) (cell 27 48))) (move (move (cell 28 47) (cell 28 48)) (move (cell 28 50) (cell 28 49))),
+  move (move (move (cell 5 9) (cell 4 8)) (move (cell 3 6) (cell 4 7))) (move (move (cell 3 4) (cell 4 5)) (move (cell 5 7) (cell 4 6))),
+  move (move (move (cell 26 52) (cell 27 53)) (move (cell 27 51) (cell 27 52))) (move (move (cell 28 51) (cell 28 52)) (move (cell 28 54) (cell 28 53))),
+  move (move (move (cell 3 5) (cell 2 4)) (move (cell 1 2) (cell 2 3))) (move (move (cell 2 0) (cell 2 1)) (move (cell 3 3) (cell 2 2))),
+  move (move (move (cell 26 1) (cell 26 0)) (move (cell 27 0) (cell 27 1))) (move (move (cell 28 4) (cell 28 3)) (move (cell 27 3) (cell 27 2))),
+  move (cell 28 2) (move (cell 28 0) (cell 28 1)),
+  move (cell 28 56) (move (cell 27 54) (cell 28 55)),
+  move (cell 1 0) (move (cell 0 0) (cell 1 1)),
+  move (move (move (cell 17 5) (cell 16 4)) (move (cell 15 4) (cell 16 5))) (move (move (cell 17 8) (cell 17 7)) (move (cell 16 7) (cell 16 6))),
+  move (move (move (cell 14 23) (cell 14 24)) (move (cell 15 26) (cell 15 25))) (move (move (cell 15 22) (cell 15 23)) (move (cell 16 25) (cell 15 24))),
+  move (move (move (cell 24 26) (cell 25 27)) (move (cell 25 25) (cell 25 26))) (move (move (cell 26 29) (cell 26 28)) (move (cell 26 26) (cell 26 27))),
+  move (move (move (cell 16 15) (cell 15 14)) (move (cell 14 12) (cell 15 13))) (move (move (cell 16 14) (cell 16 13)) (move (cell 15 11) (cell 15 12))),
+  move (move (move (cell 15 9) (cell 15 10)) (move (cell 16 12) (cell 16 11))) (move (move (cell 16 8) (cell 16 9)) (move (cell 17 11) (cell 16 10))),
+  move (move (move (cell 17 9) (cell 17 10)) (move (cell 18 10) (cell 18 11))) (move (move (cell 19 12) (cell 19 13)) (move (cell 18 13) (cell 18 12))),
+  move (move (move (cell 17 12) (cell 17 13)) (move (cell 17 15) (cell 17 14))) (move (move (cell 19 15) (cell 18 14)) (move (cell 18 16) (cell 18 15))),
+  move (move (move (cell 20 13) (cell 20 14)) (move (cell 19 14) (cell 20 15))) (move (move (cell 20 18) (cell 20 17)) (move (cell 21 17) (cell 20 16))),
+  move (move (move (cell 20 21) (cell 19 20)) (move (cell 18 18) (cell 19 19))) (move (move (cell 19 16) (cell 19 17)) (move (cell 20 19) (cell 19 18))),
+  move (move (move (cell 18 17) (cell 17 16)) (move (cell 16 16) (cell 17 17))) (move (move (cell 16 18) (cell 17 19)) (move (cell 18 19) (cell 17 18))),
+  move (move (cell 15 18) (cell 15 17)) (move (cell 16 17) (cell 15 16)),
+  move (move (cell 22 16) (move (cell 21 16) (cell 22 17))) (move (move (cell 21 18) (cell 22 19)) (move (cell 23 19) (cell 22 18))),
+  move (move (move (cell 24 21) (cell 23 20)) (move (cell 22 20) (cell 23 21))) (move (move (cell 24 24) (cell 24 23)) (move (cell 23 23) (cell 23 22))),
+  move (move (move (cell 22 26) (cell 22 25)) (move (cell 22 23) (cell 22 24))) (move (move (cell 24 25) (cell 23 24)) (move (cell 23 26) (cell 23 25))),
+  move (move (move (cell 21 23) (cell 21 22)) (move (cell 20 20) (cell 21 21))) (move (move (cell 22 22) (cell 22 21)) (move (cell 21 19) (cell 21 20))),
+  move (move (move (cell 20 22) (cell 20 23)) (move (cell 20 25) (cell 20 24))) (move (move (cell 22 27) (cell 21 26)) (move (cell 21 24) (cell 21 25))),
+  move (move (cell 20 28) (move (cell 20 26) (cell 20 27))) (move (move (cell 19 24) (cell 19 25)) (move (cell 19 27) (cell 19 26))),
+  move (move (move (cell 16 24) (cell 17 25)) (move (cell 17 23) (cell 17 24))) (move (move (cell 18 27) (cell 18 26)) (move (cell 18 24) (cell 18 25))),
+  move (move (move (cell 16 23) (cell 16 22)) (move (cell 15 20) (cell 16 21))) (move (move (cell 17 22) (cell 17 21)) (move (cell 16 19) (cell 16 20))),
+  move (move (move (cell 19 21) (cell 18 20)) (move (cell 17 20) (cell 18 21))) (move (move (cell 19 22) (cell 19 23)) (move (cell 18 23) (cell 18 22)))]
+
+theorem checked29 : covers 29 113 witness29 = true := by decide +kernel
+
 #print axioms budget17
 #print axioms budget22
 #print axioms checked17
 #print axioms checked22
+#print axioms budgetTight
+#print axioms keepCycle
+#print axioms checked23
+#print axioms checked24
+#print axioms cleanSide
+#print axioms checked29
 
 end Triangle
 </code></pre></details><details class="file" id="triangular-stacks-crosscheck.py"><summary>crosscheck.py</summary><button type="button" data-name="crosscheck.py">Save file ↓</button><pre><code>&quot;&quot;&quot;Independent exact replay. Standard Python, unbounded integer masks.&quot;&quot;&quot;
@@ -8614,12 +9121,220 @@ def solve(n):
         print(&quot;17: extra budget&quot;, slack, &quot;rejected&quot;, count, flush=True)
 
 
+def check_bands(n):
+    &quot;&quot;&quot;Rebuild the profiles, then test three consecutive side relations.&quot;&quot;&quot;
+    cost = catalogue(n)
+    assert len(cost) == {23: 28874, 24: 31743}[n]
+    frontier = profiles(cost, 11, 4)
+    assert len(frontier) == 70372 and all(d == 4 for _, d in frontier)
+    # The first coordinate singles out the top corner. Rotation takes
+    # that corner to the next one. Keep the order of every side cyclic.
+    row = [isqrt(i) for i in range(n * n)]
+    offset = [i - r * r for i, r in enumerate(row)]
+    c = [r - (j + 1) // 2 for r, j in zip(row, offset)]
+    turn = [
+        1 &lt;&lt; ((n - 1 - z) ** 2 + 2 * (n - 1 - r) + j % 2)
+        for r, j, z in zip(row, offset, c)
+    ]
+
+    def rotate(p):
+        return sum(turn[i] for i in bits(p))
+
+    a = (1 &lt;&lt; 121) - 1
+    b = rotate(a)
+    opposite = rotate(b)
+    core = a | b | opposite
+    assert all(not (p &amp; a and p &amp; b) for p in cost)
+    assert all(not (p &amp; opposite and any(c[i] &lt; 6 for i in bits(p))) for p in cost)
+    zero = [p for p, d in cost.items() if d == 0 and not p &amp; core]
+    live = [(p, rotate(p)) for p, _ in frontier]
+    counts = {23: [59156, 7327, 984, 0], 24: [43858, 10967, 1205, 653, 0]}
+
+    for width, expected in enumerate(counts[n], 2):
+        live = side_pass(live, width, core, c, zero)
+        print(n, &quot;width&quot;, width, &quot;profiles&quot;, len(live), flush=True)
+        assert len(live) == expected
+    assert not live
+
+
+def side_pass(live, width, core, c, zero):
+    # Only keep cells in a side band outside the tips, plus any cell
+    # a zero footprint touching that band could occupy.
+    target = sum(1 &lt;&lt; i for i, z in enumerate(c) if z &lt; width) &amp; ~core
+    tiles = [p for p in zero if p &amp; target]
+    view = target
+    for p in tiles:
+        view |= p
+    cover, compact, universe = make_cover(target, tiles, view, c)
+    # At a tip the same full profile must supply both its traces.
+    # A path alternates side completions and turns through a tip.
+    traces = [(compact(p), compact(q)) for p, q in live]
+    turns = {}
+    for x, y in traces:
+        turns.setdefault(y, set()).add(x)
+    incoming = {y: 1 &lt;&lt; i for i, y in enumerate(turns)}
+    relation = {}
+    for x, _ in traces:
+        if x in relation:
+            continue
+        relation[x] = sum(
+            bit
+            for y, bit in incoming.items()
+            if not (x &amp; y) and cover(universe ^ (x | y))
+        )
+    cover.cache_clear()
+    # Compose one side with a turn and another side, twice. Each
+    # relation maps an outgoing trace to a bit set of incoming traces.
+    paths = relation
+    for _ in range(2):
+        after_turn = []
+        for possible in turns.values():
+            reach = 0
+            for x in possible:
+                reach |= paths[x]
+            after_turn.append(reach)
+        paths = {}
+        for x, ends in relation.items():
+            reach = 0
+            for j in bits(ends):
+                reach |= after_turn[j]
+            paths[x] = reach
+    return [pair for pair, (x, y) in zip(live, traces) if paths[x] &amp; incoming[y]]
+
+
+def make_cover(target, tiles, view, c):
+    # Number the required cells from the side inwards. Then the
+    # least significant missing bit chooses a fixed branching cell.
+    ordered = sorted(bits(target), key=c.__getitem__) + list(bits(view ^ target))
+    move = {v: 1 &lt;&lt; j for j, v in enumerate(ordered)}
+
+    def compact(p):
+        return sum(move[i] for i in bits(p &amp; view))
+
+    needed = (1 &lt;&lt; target.bit_count()) - 1
+    universe = (1 &lt;&lt; len(ordered)) - 1
+    choices = [[] for _ in range(target.bit_count())]
+    for p in map(compact, tiles):
+        for i in bits(p &amp; needed):
+            choices[i].append(p)
+
+    @lru_cache(1200000)
+    def cover(free):
+        if not free &amp; needed:
+            return True
+        for p in choices[(free &amp; -free).bit_length() - 1]:
+            if free &amp; p == p and cover(free ^ p):
+                return True
+        return False
+
+    return cover, compact, universe
+
+
+def check_pair(n, h, last):
+    # A loss of 13 forces at least one side with two 4-tips
+    # and no extra loss on the intervening band.
+    cost = catalogue(n)
+    frontier = profiles(cost, 11, 4)
+    assert len(frontier) == 70372 and all(d == 4 for _, d in frontier)
+    # Extending the scan cannot spend any more loss. Sweep a row in
+    # reverse order within each row to avoid repeating the C++ split.
+    states = {m for m, _ in frontier}
+    del frontier
+    zero = [p for p, d in cost.items() if not d]
+    for r in range(11, h):
+        for i in range((r + 1) ** 2 - 1, r * r - 1, -1):
+            cell = 1 &lt;&lt; i
+            earlier_rows = (1 &lt;&lt; (r * r)) - 1
+            later_columns = ((1 &lt;&lt; ((r + 1) ** 2)) - 1) ^ ((1 &lt;&lt; (i + 1)) - 1)
+            placed = earlier_rows | later_columns
+            options = [p for p in zero if p &amp; cell and not p &amp; placed]
+            new = set()
+            add = new.add
+            for m in states:
+                if cell &amp; m:
+                    add(m)
+                else:
+                    for p in options:
+                        if not m &amp; p:
+                            add(m | p)
+            states = new
+        print(n, &quot;rows&quot;, r + 1, &quot;count&quot;, len(states), flush=True)
+    coords = []
+    for r in range(n):
+        for j in range(2 * r + 1):
+            coords.append((n - r - 1, j // 2, r - (j + 1) // 2))
+    number = {v: i for i, v in enumerate(coords)}
+    rotate = [1 &lt;&lt; number[z, x, y] for x, y, z in coords]
+    tips = [
+        sum(1 &lt;&lt; i for i, v in enumerate(coords) if v[a] &gt;= n - h) for a in range(3)
+    ]
+    core = tips[0] | tips[1] | tips[2]
+    bands = [sum(1 &lt;&lt; i for i, v in enumerate(coords) if v[a] &lt; last) for a in range(3)]
+    for p, d in cost.items():
+        assert sum(bool(p &amp; t) for t in tips) &lt;= 1
+        assert not (p &amp; tips[2] and p &amp; bands[2])
+        if d and not p &amp; core:
+            assert not all(p &amp; s for s in bands)
+    # Only the occupied cells outside the first h rows can affect
+    # a side. Project them onto the widest test first.
+    col = [v[2] for v in coords]
+    zero = [p for p in zero if not p &amp; core]
+    widest = bands[2] &amp; ~core
+    for p in zero:
+        if p &amp; bands[2]:
+            widest |= p
+    left = {p &amp; widest for p in states}
+    right = {sum(rotate[i] for i in bits(p &amp; ~core)) &amp; widest for p in states}
+    assert len(states) == 871760
+    print(n, &quot;traces&quot;, len(left), len(right), flush=True)
+    del states
+    prev = 0
+    possible = [(0, 0)]
+    for width in range(3, last + 1):
+        target = sum(1 &lt;&lt; i for i, z in enumerate(col) if z &lt; width) &amp; ~core
+        tiles = [p for p in zero if p &amp; target]
+        view = target
+        for p in tiles:
+            view |= p
+        assert not prev &amp; ~view and not view &amp; ~widest
+
+        def group(items, prev=prev, view=view):
+            groups = {}
+            for p in items:
+                groups.setdefault(p &amp; prev, set()).add(p &amp; view)
+            return groups
+
+        x, y = group(left), group(right)
+        cover, compact, universe = make_cover(target, tiles, view, col)
+        out = []
+        for a, b in possible:
+            for u, v in product(x[a], y[b]):
+                if not u &amp; v and cover(universe ^ compact(u | v)):
+                    out.append((u, v))
+        cover.cache_clear()
+        possible = out
+        prev = view
+        print(n, &quot;width&quot;, width, &quot;pairs&quot;, len(possible), flush=True)
+        if width &gt;= 4:
+            assert len(possible) == [1252, 1876, 1008, 0][width - 4]
+    assert not possible
+
+
 if __name__ == &quot;__main__&quot;:
     if not __debug__:
         raise SystemExit(&quot;Run with assertions enabled&quot;)
-    solve(22)
-    solve(17)
-</code></pre></details><details class="file" id="triangular-stacks-exclude.cpp"><summary>exclude.cpp</summary><button type="button" data-name="exclude.cpp">Save file ↓</button><pre><code>// Exact exclusions for T17 and T22. C++20. Keep assertions enabled.
+    import sys
+
+    for size in map(int, sys.argv[1:] or [22, 17, 23, 24, 29]):
+        if size in (17, 22):
+            solve(size)
+        elif size in (23, 24):
+            check_bands(size)
+        elif size == 29:
+            check_pair(29, 14, 7)
+        else:
+            raise SystemExit(&quot;Expected a board size in 17, 22, 23, 24, 29&quot;)
+</code></pre></details><details class="file" id="triangular-stacks-exclude.cpp"><summary>exclude.cpp</summary><button type="button" data-name="exclude.cpp">Save file ↓</button><pre><code>// Exact exclusions for T17, T22, T23, T24 and T29. C++20. Keep assertions enabled.
 #ifdef NDEBUG
 #error Assertions are part of this check
 #endif
@@ -8631,11 +9346,13 @@ if __name__ == &quot;__main__&quot;:
 #include &lt;map&gt;
 #include &lt;set&gt;
 #include &lt;string&gt;
+#include &lt;unordered_map&gt;
+#include &lt;unordered_set&gt;
 #include &lt;utility&gt;
 #include &lt;vector&gt;
 using namespace std;
 
-using Mask = bitset&lt;484&gt;;
+using Mask = bitset&lt;841&gt;;
 using Cell = array&lt;int,3&gt;;
 using Shape = vector&lt;int&gt;;
 struct Tile { Mask cells; int loss; };
@@ -8711,27 +9428,48 @@ struct Board {
     // Record the whole union of footprints touching the tip. Equality
     // of a union AND loss makes two partial partitions interchangeable.
     vector&lt;vector&lt;Mask&gt;&gt; profiles(int rows,int limit) const {
+        // Bits are relative to the next cell to scan. Check the window
+        // against every actual placement before the search.
+        using Window=__uint128_t;  // g++ two-word integer
         int area=rows*rows;
-        vector&lt;vector&lt;Tile&gt;&gt; start(area);
-        for (auto &amp;t:tiles) for (int i=0; i&lt;area; ++i) if (t.cells[i]) {
-            start[i].push_back(t);
-            break;
+        vector&lt;vector&lt;pair&lt;Window,int&gt;&gt;&gt; start(area);
+        for (const auto &amp;[p,d]:tiles) {
+            for (int i=0; i&lt;area; ++i) if (p[i]) {
+                Window m=0;
+                for (int j=i; j&lt;N; ++j) if (p[j]) {
+                    assert(j-i&lt;128);
+                    m|=Window(1)&lt;&lt;(j-i);
+                }
+                start[i].emplace_back(m,d);
+                break;
+            }
         }
-        // Exact keys even when the masks extend beyond one machine word.
-        using State=pair&lt;string,int&gt;;
-        set&lt;State&gt; states={{Mask().to_string(),0}};
+        using Levels=vector&lt;vector&lt;Window&gt;&gt;;
+        Levels states(limit+1);
+        states[0].push_back(0);
         for (int i=0; i&lt;area; ++i) {
-            set&lt;State&gt; next;
-            for (auto &amp;[key,d]:states) {
-                Mask m(key);
-                if (m[i]) next.emplace(key,d);
-                else for (auto &amp;[p,w]:start[i])
-                    if (d+w&lt;=limit &amp;&amp; (p&amp;m).none()) next.emplace((p|m).to_string(),d+w);
+            Levels next(limit+1);
+            for (int d=0; d&lt;=limit; ++d) for (const auto &amp;m:states[d]) {
+                if (m&amp;1) next[d].push_back(m&gt;&gt;1);
+                else for (const auto &amp;[p,w]:start[i])
+                    if (d+w&lt;=limit &amp;&amp; !(p&amp;m)) next[d+w].push_back((p|m)&gt;&gt;1);
+            }
+            for (auto &amp;v:next) {
+                sort(v.begin(),v.end());
+                v.erase(unique(v.begin(),v.end()),v.end());
             }
             states.swap(next);
         }
         vector&lt;vector&lt;Mask&gt;&gt; ans(limit+1);
-        for (auto &amp;[key,d]:states) ans[d].emplace_back(key);
+        Mask prefix=tip(0,rows);
+        for (int d=0; d&lt;=limit; ++d) for (const auto &amp;m:states[d]) {
+            Mask p=prefix;
+            for (int i=0; i&lt;128; ++i) if ((m&gt;&gt;i)&amp;1) {
+                assert(i+area&lt;N);
+                p.set(i+area);
+            }
+            ans[d].push_back(p);
+        }
         return ans;
     }
 };
@@ -8852,9 +9590,137 @@ void check17() {
     }
 }
 
+// A trace retains exactly those occupied cells which a side test sees.
+struct Traces {
+    unordered_map&lt;Mask,int&gt; index;
+    vector&lt;Mask&gt; masks;
+    int id(const Mask &amp;p) {
+        auto [it,fresh]=index.emplace(p,int(masks.size()));
+        if (fresh) masks.push_back(p);
+        return it-&gt;second;
+    }
+};
+
+// Test AB, BC, CA in cyclic order. Each test may choose its own extension.
+void sides(int n, size_t numTiles, const vector&lt;size_t&gt; &amp;expected) {
+    Board b(n);
+    assert(b.tiles.size()==numTiles);
+    Mask A=b.tip(0,11), B=b.tip(1,11), C=b.tip(2,11);
+    auto core=A|B|C;
+    for (const auto &amp;t:b.tiles) {
+        if ((t.cells&amp;A).any()) assert((t.cells&amp;B).none());
+        if ((t.cells&amp;C).any()) assert((t.cells&amp;b.band(2,6)).none());
+    }
+    auto lists=b.profiles(11,4);
+    for (int d=0; d&lt;4; ++d) assert(lists[d].empty());
+    using Oriented=pair&lt;Mask,Mask&gt;;
+    vector&lt;Oriented&gt; live;
+    for (const auto &amp;m:lists[4]) live.emplace_back(m,b.turn(m));
+    assert(live.size()==70372);
+    int width=2;
+    for (size_t count:expected) {
+        Mask band=b.band(2,++width)&amp;~core;
+        Search fill(b,core,band,[](Tile t){return t.loss==0;});
+        Mask view=band;
+        for (int i:fill.order) for (const auto &amp;t:fill.opts[i]) view|=t.cells;
+        Traces out,in;
+        vector&lt;pair&lt;int,int&gt;&gt; labels;
+        for (const auto &amp;[a,r]:live)
+            labels.emplace_back(out.id(a&amp;view),in.id(r&amp;view));
+
+        // Row i of fits lists the incoming traces compatible with
+        // outgoing trace i. The capacity is checked, never a cutoff.
+        using Row=bitset&lt;2048&gt;;
+        int m=int(out.masks.size()), k=int(in.masks.size());
+        assert(m&lt;=int(Row().size()) &amp;&amp; k&lt;=int(Row().size()));
+        vector&lt;Row&gt; fits(m), turns(k), back(m);
+        for (auto [x,y]:labels) { turns[y].set(x); back[x].set(y); }
+        vector&lt;Row&gt; next(m),prev(k);
+        for (int x=0; x&lt;m; ++x) for (int y=0; y&lt;k; ++y) {
+            const auto &amp;u=out.masks[x], &amp;v=in.masks[y];
+            if ((u&amp;v).any() || !fill.possible(u|v)) continue;
+            fits[x].set(y);
+            next[x]|=turns[y];
+            prev[y]|=back[x];
+        }
+
+        // For fixed profile i, choose the outgoing trace of j among
+        // successors of i. It must fit an incoming trace of some k
+        // that can precede i. Repeated indices are allowed.
+        vector&lt;Oriented&gt; keep;
+        for (size_t i=0; i&lt;labels.size(); ++i) {
+            auto [x,y]=labels[i];
+            for (int j=0; j&lt;m; ++j)
+                if (next[x][j] &amp;&amp; (fits[j]&amp;prev[y]).any()) {
+                    keep.push_back(live[i]);
+                    break;
+                }
+        }
+        live.swap(keep);
+        cout&lt;&lt;&quot;T&quot;&lt;&lt;n&lt;&lt;&quot; width &quot;&lt;&lt;width&lt;&lt;&quot;, trace counts &quot;&lt;&lt;m&lt;&lt;&quot;/&quot;&lt;&lt;k
+            &lt;&lt;&quot;, surviving profiles &quot;&lt;&lt;live.size()&lt;&lt;endl;
+        assert(live.size()==count);
+    }
+    assert(live.empty());
+}
+
+// If the budget is 13, some side must run between two tips of
+// loss four with no outside positive footprint touching that side.
+void cleanSide(int n, int h, size_t total, const vector&lt;size_t&gt; &amp;counts) {
+    Board b(n);
+    int last=3+int(counts.size());
+    Mask A=b.tip(0,h), B=b.tip(1,h), C=b.tip(2,h), core=A|B|C;
+    auto ab=b.band(2,last), bc=b.band(0,last), ca=b.band(1,last);
+    for (const auto &amp;[p,d]:b.tiles) {
+        assert((p&amp;A).none() || (p&amp;B).none());
+        assert((p&amp;C).none() || (p&amp;ab).none());
+        if (d &amp;&amp; (p&amp;core).none())
+            assert((p&amp;ab).none() || (p&amp;bc).none() || (p&amp;ca).none());
+    }
+    auto lists=b.profiles(h,4);
+    for (int d=0; d&lt;4; ++d) assert(lists[d].empty());
+    auto &amp;tips=lists[4];
+    assert(tips.size()==total);
+    cout&lt;&lt;&quot;T&quot;&lt;&lt;n&lt;&lt;&quot; profiles at &quot;&lt;&lt;h&lt;&lt;&quot; rows &quot;&lt;&lt;total&lt;&lt;endl;
+    vector&lt;Mask&gt; rotated;
+    rotated.reserve(total);
+    for (auto &amp;p:tips) rotated.push_back(b.turn(p));
+
+    // Each trace on the wider view has a unique restriction to the
+    // previous one. Refine only pairs that passed the narrower test.
+    Mask old;
+    vector&lt;pair&lt;Mask,Mask&gt;&gt; live={{Mask(),Mask()}};
+    int width=3;
+    for (size_t count:counts) {
+        Mask band=b.band(2,++width)&amp;~core;
+        Search fill(b,core,band,[](Tile t){return t.loss==0;});
+        Mask view=band;
+        for (int i:fill.order) for (const auto &amp;t:fill.opts[i]) view|=t.cells;
+        assert((old&amp;~view).none());
+        using Groups=unordered_map&lt;Mask,unordered_set&lt;Mask&gt;&gt;;
+        Groups left,right;
+        for (size_t i=0; i&lt;total; ++i) {
+            left[tips[i]&amp;old].insert(tips[i]&amp;view);
+            right[rotated[i]&amp;old].insert(rotated[i]&amp;view);
+        }
+        vector&lt;pair&lt;Mask,Mask&gt;&gt; keep;
+        for (const auto &amp;[x,y]:live)
+            for (const auto &amp;u:left.at(x)) for (const auto &amp;v:right.at(y))
+                if ((u&amp;v).none() &amp;&amp; fill.possible(u|v)) keep.emplace_back(u,v);
+        live.swap(keep);
+        cout&lt;&lt;&quot;T&quot;&lt;&lt;n&lt;&lt;&quot; width &quot;&lt;&lt;width&lt;&lt;&quot;, surviving trace pairs &quot;&lt;&lt;live.size()&lt;&lt;endl;
+        assert(live.size()==count);
+        old=view;
+    }
+    assert(live.empty());
+}
+
 int main() {
     check22();
     check17();
+    sides(23,28874,{7327,984,0});
+    sides(24,31743,{10967,1205,653,0});
+    cleanSide(29,14,871760,{1252,1876,1008,0});
 }
 </code></pre></details><details class="file" id="triangular-stacks-moves.json"><summary>moves.json</summary><button type="button" data-name="moves.json">Save file ↓</button><pre><code>{&quot;17&quot;:[[[29,41],[54,40],[40,41],[31,43],[56,42],[43,42],[41,42]],
 [[173,174],[176,175],[174,175],[202,203],[205,204],[204,203],[175,203]],
@@ -8963,8 +9829,270 @@ int main() {
 [[208,209],[211,210],[209,210],[239,240],[241,240],[240,210]],
 [[308,309],[276,310],[310,309],[344,345],[346,345],[345,309]],
 [[340,341],[343,342],[341,342],[379,380],[382,381],[381,380],[342,380]],
-[[271,272],[304,305],[274,273],[273,272],[307,306],[305,306],[272,306]]]}
-</code></pre></details><details class="file" id="triangular-stacks-verify.py"><summary>verify.py</summary><button type="button" data-name="verify.py">Save file ↓</button><pre><code>&quot;&quot;&quot;Replay the two upper bounds, then run the C++ exclusions.&quot;&quot;&quot;
+[[271,272],[304,305],[274,273],[273,272],[307,306],[305,306],[272,306]]],&quot;23&quot;:[[[81,101],[122,100],[100,101],[83,103],[124,102],[103,102],[101,102]],
+[[457,458],[460,459],[458,459],[502,503],[505,504],[504,503],[459,503]],
+[[167,168],[192,193],[195,194],[168,194],[222,221],[221,193],[194,193]],
+[[279,280],[249,281],[280,281],[251,283],[316,282],[283,282],[281,282]],
+[[85,86],[88,87],[86,87],[106,107],[130,108],[108,107],[87,107]],
+[[372,373],[337,336],[375,374],[336,374],[414,413],[413,373],[374,373]],
+[[312,313],[348,349],[315,314],[314,313],[350,349],[349,313]],
+[[89,109],[91,111],[132,110],[109,110],[112,111],[111,110]],
+[[264,298],[297,298],[300,299],[334,335],[335,299],[298,299]],
+[[198,199],[174,173],[230,200],[199,200],[202,201],[173,201],[201,200]],
+[[421,422],[383,423],[422,423],[425,424],[467,466],[466,424],[423,424]],
+[[115,116],[97,117],[117,116],[137,138],[163,139],[139,138],[116,138]],
+[[98,99],[118,119],[99,119],[120,119]],
+[[144,170],[197,169],[169,170],[171,170]],
+[[465,509],[508,509],[511,510],[510,509]],
+[[229,261],[294,260],[260,261],[231,263],[296,262],[263,262],[261,262]],
+[[385,386],[388,387],[386,387],[426,427],[429,428],[428,427],[387,427]],
+[[75,76],[92,93],[95,94],[76,94],[114,113],[113,93],[94,93]],
+[[49,65],[82,64],[64,65],[51,67],[84,66],[67,66],[65,66]],
+[[453,454],[456,455],[454,455],[498,499],[501,500],[500,499],[455,499]],
+[[223,224],[252,253],[255,254],[224,254],[286,285],[285,253],[254,253]],
+[[53,69],[68,69],[70,69]],
+[[371,411],[410,411],[412,411]],
+[[284,318],[317,318],[319,318]],
+[[351,352],[389,390],[354,353],[353,352],[431,391],[391,390],[352,390]],
+[[55,71],[58,57],[90,72],[71,72],[74,73],[57,73],[73,72]],
+[[329,330],[295,331],[330,331],[333,332],[369,370],[370,332],[331,332]],
+[[62,63],[61,77],[96,78],[77,78],[80,79],[63,79],[79,78]],
+[[196,226],[257,225],[225,226],[228,227],[258,259],[259,227],[226,227]],
+[[468,469],[512,513],[471,470],[470,469],[515,514],[514,513],[469,513]],
+[[25,37],[50,36],[36,37],[27,39],[52,38],[39,38],[37,38]],
+[[449,450],[452,451],[450,451],[494,495],[497,496],[496,495],[451,495]],
+[[287,288],[320,321],[323,322],[288,322],[358,357],[357,321],[322,321]],
+[[355,356],[392,393],[432,433],[433,393],[395,394],[356,394],[394,393]],
+[[29,41],[54,40],[40,41],[56,42],[44,43],[43,42],[41,42]],
+[[328,366],[368,367],[366,367],[406,407],[409,408],[408,407],[367,407]],
+[[34,35],[45,46],[59,60],[60,46],[48,47],[35,47],[47,46]],
+[[256,290],[325,289],[289,290],[327,291],[293,292],[292,291],[290,291]],
+[[430,472],[474,473],[472,473],[516,517],[519,518],[518,517],[473,517]],
+[[435,434],[475,476],[434,476],[478,477],[520,521],[521,477],[476,477]],
+[[21,22],[30,31],[24,23],[23,22],[33,32],[31,32],[22,32]],
+[[324,362],[326,364],[403,363],[362,363],[405,365],[365,364],[364,363]],
+[[359,360],[396,397],[436,437],[437,397],[399,398],[360,398],[398,397]],
+[[9,17],[26,16],[16,17],[28,18],[20,19],[19,18],[17,18]],
+[[404,446],[448,447],[446,447],[490,491],[493,492],[492,491],[447,491]],
+[[361,401],[400,401],[402,401]],
+[[479,523],[522,523],[524,523]],
+[[8,14],[13,14],[15,14]],
+[[439,440],[438,480],[525,481],[480,481],[483,482],[440,482],[482,481]],
+[[1,5],[10,4],[4,5],[7,6],[11,12],[12,6],[5,6]],
+[[442,443],[486,487],[445,444],[444,443],[489,488],[488,487],[443,487]],
+[[526,527],[528,527]],
+[[0,2],[3,2]],
+[[441,485],[484,485]],
+[[232,233],[204,234],[267,235],[235,234],[266,265],[265,233],[234,233]],
+[[310,309],[344,345],[309,345],[311,347],[384,346],[347,346],[345,346]],
+[[133,134],[157,158],[136,135],[134,135],[160,159],[158,159],[135,159]],
+[[217,218],[191,219],[247,248],[248,218],[250,220],[220,219],[219,218]],
+[[105,104],[125,126],[104,126],[151,127],[129,128],[128,127],[126,127]],
+[[338,376],[415,416],[378,377],[376,377],[418,417],[416,417],[377,417]],
+[[140,141],[190,164],[143,142],[142,141],[166,165],[164,165],[141,165]],
+[[121,145],[123,147],[172,146],[145,146],[149,148],[148,147],[147,146]],
+[[419,420],[461,462],[420,462],[464,463],[506,507],[507,463],[462,463]],
+[[153,154],[131,155],[182,156],[156,155],[181,180],[180,154],[155,154]],
+[[269,268],[301,302],[268,302],[270,304],[339,303],[304,303],[302,303]],
+[[243,244],[275,276],[246,245],[244,245],[278,277],[276,277],[245,277]],
+[[150,176],[203,175],[175,176],[152,178],[205,177],[178,177],[176,177]],
+[[340,341],[343,342],[341,342],[379,380],[382,381],[381,380],[342,380]],
+[[161,162],[186,187],[189,188],[162,188],[216,215],[215,187],[188,187]],
+[[184,185],[183,211],[242,212],[211,212],[214,213],[185,213],[213,212]],
+[[179,207],[236,206],[206,207],[209,208],[237,238],[238,208],[207,208]],
+[[271,272],[305,306],[274,273],[273,272],[308,307],[307,306],[272,306]],
+[[210,240],[239,240],[241,240]]],&quot;24&quot;:[[[219,220],[218,248],[281,249],[248,249],[251,250],[220,250],[250,249]],
+[[104,126],[149,125],[125,126],[128,127],[150,151],[151,127],[126,127]],
+[[415,416],[457,458],[418,417],[417,416],[460,459],[459,458],[416,458]],
+[[279,280],[313,314],[280,314],[282,316],[351,315],[316,315],[314,315]],
+[[106,107],[109,108],[107,108],[153,129],[131,130],[129,130],[108,130]],
+[[372,373],[336,374],[376,375],[375,374],[414,413],[413,373],[374,373]],
+[[423,424],[385,425],[468,426],[426,425],[467,466],[466,424],[425,424]],
+[[115,114],[135,136],[114,136],[116,138],[161,137],[138,137],[136,137]],
+[[229,230],[261,262],[232,231],[230,231],[264,263],[262,263],[231,263]],
+[[501,502],[547,548],[504,503],[503,502],[549,548],[548,502]],
+[[193,221],[195,223],[252,222],[221,222],[224,223],[223,222]],
+[[81,101],[100,101],[103,102],[123,124],[124,102],[101,102]],
+[[91,111],[132,110],[110,111],[93,113],[134,112],[113,112],[111,112]],
+[[295,296],[298,297],[296,297],[332,333],[335,334],[334,333],[297,333]],
+[[349,350],[386,387],[389,388],[350,388],[428,427],[427,387],[388,387]],
+[[117,118],[99,119],[139,140],[140,118],[142,120],[120,119],[119,118]],
+[[170,169],[196,197],[169,197],[228,198],[200,199],[199,198],[197,198]],
+[[465,509],[554,555],[511,510],[509,510],[557,556],[555,556],[510,556]],
+[[283,284],[253,285],[285,284],[317,318],[320,319],[319,318],[284,318]],
+[[67,68],[83,84],[105,85],[84,85],[87,86],[68,86],[86,85]],
+[[412,454],[497,453],[453,454],[456,455],[500,499],[499,455],[454,455]],
+[[226,227],[225,257],[292,258],[257,258],[260,259],[227,259],[259,258]],
+[[469,513],[558,512],[512,513],[515,514],[559,560],[560,514],[513,514]],
+[[77,78],[95,96],[80,79],[79,78],[98,97],[97,96],[78,96]],
+[[254,255],[286,287],[255,287],[322,288],[288,287]],
+[[50,49],[82,64],[66,65],[49,65],[64,65]],
+[[542,543],[498,544],[543,544],[546,545],[545,544]],
+[[69,70],[55,71],[90,72],[72,71],[89,88],[88,70],[71,70]],
+[[370,369],[408,409],[369,409],[371,411],[452,410],[411,410],[409,410]],
+[[352,353],[390,391],[355,354],[353,354],[393,392],[391,392],[354,392]],
+[[294,293],[328,329],[293,329],[331,330],[367,368],[368,330],[329,330]],
+[[429,430],[470,471],[432,431],[431,430],[473,472],[471,472],[430,472]],
+[[57,73],[59,75],[92,74],[73,74],[94,76],[76,75],[75,74]],
+[[321,357],[394,356],[356,357],[323,359],[396,358],[359,358],[357,358]],
+[[36,37],[39,38],[37,38],[51,52],[54,53],[53,52],[38,52]],
+[[450,451],[493,494],[496,495],[451,495],[541,540],[540,494],[495,494]],
+[[256,290],[289,290],[291,290]],
+[[516,562],[561,562],[563,562]],
+[[48,62],[61,62],[63,62]],
+[[433,434],[395,435],[478,436],[436,435],[477,476],[476,434],[435,434]],
+[[30,29],[40,41],[29,41],[31,43],[56,42],[43,42],[41,42]],
+[[404,405],[446,447],[407,406],[405,406],[449,448],[447,448],[406,448]],
+[[33,45],[58,44],[44,45],[35,47],[60,46],[47,46],[45,46]],
+[[324,325],[327,326],[325,326],[363,364],[366,365],[365,364],[326,364]],
+[[474,475],[517,518],[520,519],[475,519],[565,564],[564,518],[519,518]],
+[[16,26],[25,26],[27,26]],
+[[492,538],[537,538],[539,538]],
+[[360,398],[397,398],[399,398]],
+[[10,11],[9,17],[28,18],[17,18],[20,19],[11,19],[19,18]],
+[[445,489],[534,488],[488,489],[491,490],[535,536],[536,490],[489,490]],
+[[437,438],[479,480],[440,439],[439,438],[482,481],[481,480],[438,480]],
+[[362,361],[400,401],[361,401],[403,402],[443,444],[444,402],[401,402]],
+[[521,522],[566,567],[524,523],[523,522],[569,568],[567,568],[522,568]],
+[[13,21],[15,23],[32,22],[21,22],[34,24],[24,23],[23,22]],
+[[525,526],[570,571],[483,527],[527,526],[573,572],[571,572],[526,572]],
+[[4,5],[3,7],[12,6],[5,6],[14,8],[8,7],[7,6]],
+[[442,441],[484,485],[441,485],[487,486],[533,532],[532,486],[485,486]],
+[[529,530],[531,530]],
+[[528,574],[575,574]],
+[[0,2],[1,2]],
+[[122,121],[144,145],[121,145],[147,146],[171,172],[172,146],[145,146]],
+[[505,506],[550,551],[508,507],[507,506],[553,552],[551,552],[506,552]],
+[[141,165],[143,167],[192,166],[165,166],[194,168],[168,167],[167,166]],
+[[148,174],[201,173],[173,174],[176,175],[202,203],[203,175],[174,175]],
+[[163,164],[162,188],[217,189],[188,189],[191,190],[164,190],[190,189]],
+[[419,420],[461,462],[422,421],[421,420],[464,463],[463,462],[420,462]],
+[[152,178],[205,177],[177,178],[207,179],[181,180],[180,179],[178,179]],
+[[154,155],[133,157],[182,156],[155,156],[159,158],[158,157],[157,156]],
+[[184,185],[160,186],[187,186],[214,213],[213,185],[186,185]],
+[[215,216],[243,244],[277,245],[244,245],[247,246],[216,246],[246,245]],
+[[310,311],[278,312],[312,311],[346,347],[348,347],[347,311]],
+[[342,343],[345,344],[343,344],[381,382],[384,383],[383,382],[344,382]],
+[[338,339],[341,340],[339,340],[377,378],[380,379],[379,378],[340,378]],
+[[273,274],[306,307],[276,275],[275,274],[309,308],[307,308],[274,308]],
+[[209,210],[183,211],[242,212],[212,211],[241,240],[240,210],[211,210]],
+[[269,270],[303,304],[272,271],[271,270],[305,304],[304,270]],
+[[208,238],[237,238],[239,238]],
+[[204,234],[233,234],[206,236],[267,235],[236,235],[234,235]],
+[[265,266],[299,300],[266,300],[268,302],[337,301],[302,301],[300,301]]],&quot;29&quot;:[[[283,284],[253,285],[284,285],[255,287],[320,286],[287,286],[285,286]],
+[[169,170],[172,171],[170,171],[198,199],[230,200],[200,199],[171,199]],
+[[752,753],[701,700],[755,754],[700,754],[810,809],[809,753],[754,753]],
+[[646,647],[598,648],[698,699],[699,647],[649,648],[648,647]],
+[[282,316],[315,316],[353,317],[319,318],[318,317],[316,317]],
+[[173,201],[203,202],[201,202],[231,232],[233,232],[232,202]],
+[[352,390],[429,389],[389,390],[354,392],[431,391],[392,391],[390,391]],
+[[175,176],[178,177],[176,177],[204,205],[207,206],[206,205],[177,205]],
+[[546,547],[593,594],[596,595],[547,595],[645,644],[644,594],[595,594]],
+[[182,183],[181,209],[240,210],[209,210],[212,211],[183,211],[211,210]],
+[[412,454],[497,453],[453,454],[456,455],[498,499],[499,455],[454,455]],
+[[468,469],[512,513],[471,470],[470,469],[515,514],[514,513],[469,513]],
+[[333,332],[369,370],[332,370],[372,371],[410,411],[411,371],[370,371]],
+[[556,557],[603,604],[559,558],[558,557],[606,605],[604,605],[557,605]],
+[[185,213],[187,215],[244,214],[213,214],[246,216],[216,215],[215,214]],
+[[197,196],[225,226],[196,226],[228,227],[258,259],[259,227],[226,227]],
+[[756,757],[811,812],[759,758],[758,757],[814,813],[812,813],[757,813]],
+[[193,221],[195,223],[252,222],[221,222],[254,224],[224,223],[223,222]],
+[[293,329],[328,329],[295,331],[368,330],[331,330],[329,330]],
+[[653,654],[656,655],[654,655],[706,707],[708,707],[707,655]],
+[[188,189],[164,190],[191,190],[218,217],[217,189],[190,189]],
+[[121,145],[144,145],[146,145]],
+[[751,807],[806,807],[808,807]],
+[[288,322],[321,322],[323,322]],
+[[355,356],[393,394],[358,357],[357,356],[395,394],[394,356]],
+[[123,147],[125,149],[174,148],[147,148],[150,149],[149,148]],
+[[643,695],[694,695],[697,696],[749,750],[750,696],[695,696]],
+[[130,131],[153,154],[179,180],[180,154],[156,155],[131,155],[155,154]],
+[[496,542],[589,541],[541,542],[591,543],[545,544],[544,543],[542,543]],
+[[430,472],[474,473],[472,473],[516,517],[519,518],[518,517],[473,517]],
+[[409,408],[449,450],[408,450],[452,451],[494,495],[495,451],[450,451]],
+[[560,561],[607,608],[563,562],[562,561],[610,609],[608,609],[561,609]],
+[[133,157],[135,159],[184,158],[157,158],[186,160],[160,159],[159,158]],
+[[257,256],[289,290],[256,290],[292,291],[326,327],[327,291],[290,291]],
+[[760,761],[815,816],[763,762],[762,761],[818,817],[816,817],[761,817]],
+[[141,165],[143,167],[192,166],[165,166],[194,168],[168,167],[167,166]],
+[[590,640],[691,639],[639,640],[592,642],[693,641],[642,641],[640,641]],
+[[432,433],[435,434],[433,434],[475,476],[478,477],[477,476],[434,476]],
+[[105,106],[126,127],[129,128],[106,128],[152,151],[151,127],[128,127]],
+[[136,137],[116,138],[163,139],[139,138],[162,161],[161,137],[138,137]],
+[[366,365],[404,405],[365,405],[367,407],[448,406],[407,406],[405,406]],
+[[657,658],[709,710],[660,659],[658,659],[712,711],[710,711],[659,711]],
+[[359,360],[396,397],[436,437],[437,397],[399,398],[360,398],[398,397]],
+[[81,101],[122,100],[100,101],[124,102],[104,103],[103,102],[101,102]],
+[[692,746],[748,747],[746,747],[802,803],[805,804],[804,803],[747,803]],
+[[564,565],[611,612],[520,566],[566,565],[614,613],[612,613],[565,613]],
+[[108,109],[91,111],[132,110],[109,110],[134,112],[112,111],[111,110]],
+[[493,492],[537,538],[492,538],[540,539],[588,587],[587,539],[538,539]],
+[[325,324],[361,362],[324,362],[364,363],[402,403],[403,363],[362,363]],
+[[764,765],[819,820],[767,766],[766,765],[822,821],[820,821],[765,821]],
+[[97,117],[99,119],[140,118],[117,118],[142,120],[120,119],[119,118]],
+[[521,522],[479,523],[567,568],[568,522],[570,524],[524,523],[523,522]],
+[[69,68],[85,86],[68,86],[107,87],[89,88],[88,87],[86,87]],
+[[586,636],[687,688],[638,637],[636,637],[690,689],[688,689],[637,689]],
+[[92,93],[76,94],[115,95],[95,94],[114,113],[113,93],[94,93]],
+[[446,445],[488,489],[445,489],[447,491],[536,490],[491,490],[489,490]],
+[[661,662],[713,714],[664,663],[662,663],[716,715],[714,715],[663,715]],
+[[439,440],[438,480],[525,481],[480,481],[483,482],[440,482],[482,481]],
+[[49,65],[82,64],[64,65],[67,66],[83,84],[84,66],[65,66]],
+[[742,743],[798,799],[745,744],[744,743],[801,800],[800,799],[743,799]],
+[[54,55],[70,71],[55,71],[90,72],[74,73],[73,72],[71,72]],
+[[535,583],[585,584],[583,584],[685,633],[635,634],[633,634],[584,634]],
+[[615,616],[569,617],[665,666],[666,616],[619,618],[618,617],[617,616]],
+[[401,400],[441,442],[400,442],[444,443],[486,487],[487,443],[442,443]],
+[[768,769],[823,824],[771,770],[770,769],[826,825],[824,825],[769,825]],
+[[61,77],[63,79],[96,78],[77,78],[98,80],[80,79],[79,78]],
+[[738,739],[686,740],[797,741],[741,740],[796,795],[795,739],[740,739]],
+[[527,526],[571,572],[526,572],[528,574],[621,573],[574,573],[572,573]],
+[[36,37],[50,51],[39,38],[37,38],[53,52],[51,52],[38,52]],
+[[44,58],[57,58],[75,59],[59,58]],
+[[534,533],[580,581],[533,581],[582,581]],
+[[717,718],[667,719],[718,719],[720,719]],
+[[668,669],[620,670],[723,671],[671,670],[722,721],[721,669],[670,669]],
+[[30,29],[40,41],[29,41],[31,43],[56,42],[43,42],[41,42]],
+[[629,630],[681,682],[632,631],[630,631],[684,683],[682,683],[631,683]],
+[[485,484],[529,530],[484,530],[532,531],[578,579],[579,531],[530,531]],
+[[772,773],[827,828],[775,774],[774,773],[830,829],[828,829],[773,829]],
+[[33,45],[35,47],[60,46],[45,46],[62,48],[48,47],[47,46]],
+[[16,26],[25,26],[27,26]],
+[[737,793],[792,793],[794,793]],
+[[575,623],[622,623],[624,623]],
+[[10,11],[9,17],[28,18],[17,18],[20,19],[11,19],[19,18]],
+[[680,734],[789,733],[733,734],[736,735],[790,791],[791,735],[734,735]],
+[[672,673],[724,725],[675,674],[674,673],[727,726],[726,725],[673,725]],
+[[577,576],[625,626],[576,626],[628,627],[678,679],[679,627],[626,627]],
+[[776,777],[831,832],[779,778],[778,777],[834,833],[832,833],[777,833]],
+[[13,21],[15,23],[32,22],[21,22],[34,24],[24,23],[23,22]],
+[[780,781],[835,836],[728,782],[782,781],[838,837],[836,837],[781,837]],
+[[4,5],[3,7],[12,6],[5,6],[14,8],[8,7],[7,6]],
+[[677,676],[729,730],[676,730],[732,731],[788,787],[787,731],[730,731]],
+[[784,785],[786,785]],
+[[783,839],[840,839]],
+[[0,2],[1,2]],
+[[229,261],[294,260],[260,261],[263,262],[297,296],[296,262],[261,262]],
+[[219,220],[247,248],[281,249],[248,249],[251,250],[220,250],[250,249]],
+[[650,651],[602,652],[652,651],[702,703],[705,704],[704,703],[651,703]],
+[[236,237],[208,238],[271,239],[239,238],[270,269],[269,237],[238,237]],
+[[234,235],[264,265],[300,266],[265,266],[268,267],[235,267],[267,266]],
+[[298,299],[334,335],[299,335],[337,336],[373,374],[374,336],[335,336]],
+[[301,302],[304,303],[302,303],[376,338],[340,339],[338,339],[303,339]],
+[[413,414],[375,415],[414,415],[458,416],[418,417],[417,416],[415,416]],
+[[377,378],[342,380],[419,379],[378,379],[421,381],[381,380],[380,379]],
+[[272,306],[341,305],[305,306],[274,308],[343,307],[308,307],[306,307]],
+[[273,241],[243,242],[242,241]],
+[[457,501],[500,501],[459,503],[548,502],[503,502],[501,502]],
+[[504,550],[597,549],[549,550],[552,551],[600,599],[599,551],[550,551]],
+[[507,508],[601,553],[510,509],[509,508],[555,554],[553,554],[508,554]],
+[[460,461],[420,462],[464,463],[463,462],[506,505],[505,461],[462,461]],
+[[422,423],[425,424],[423,424],[465,466],[511,467],[467,466],[424,466]],
+[[385,386],[388,387],[386,387],[426,427],[428,427],[427,387]],
+[[312,313],[280,314],[314,313],[348,349],[351,350],[350,349],[313,349]],
+[[275,276],[245,277],[279,278],[278,277],[311,310],[310,276],[277,276]],
+[[309,345],[382,344],[344,345],[347,346],[383,384],[384,346],[345,346]]]}
+</code></pre></details><details class="file" id="triangular-stacks-verify.py"><summary>verify.py</summary><button type="button" data-name="verify.py">Save file ↓</button><pre><code>&quot;&quot;&quot;Replay five upper bounds, then run the C++ exclusions.&quot;&quot;&quot;
 
 import hashlib
 import json
@@ -8979,6 +10107,9 @@ ROOT = Path(__file__).resolve().parent
 BOARDS = {
     17: (42, &quot;b306f472b616b76f72515381e073645d815500cf45e1a3e321cbe24918281e0d&quot;),
     22: (67, &quot;a4d14897dd1872f60ed502e31f0dbfa658104bbf41be8385b140c7b1a2622662&quot;),
+    23: (73, &quot;d29d6594123c2c29516088e29836bb907a7b4ea2cf7b10a94af1674ba1272135&quot;),
+    24: (79, &quot;122e98661975a1c89a95b03f1bfb6f67a5991417093dc5949d6115906a9b0432&quot;),
+    29: (113, &quot;1fdc7fbefdd91abc38fee0d36a9238962e7f19ed0822044b5192f8a50e2b0779&quot;),
 }
 
 
@@ -9026,7 +10157,7 @@ if __name__ == &quot;__main__&quot;:
     if not __debug__:
         raise SystemExit(&quot;Run with assertions enabled&quot;)
     data = json.loads((ROOT / &quot;moves.json&quot;).read_text())
-    assert set(data) == {&quot;17&quot;, &quot;22&quot;}
+    assert set(data) == {str(n) for n in BOARDS}
     for n in BOARDS:
         replay(n, data[str(n)])
     with tempfile.TemporaryDirectory() as folder:
@@ -61112,10 +62243,15 @@ if ($('triangular-stacks')) {
  panel.innerHTML=`<div class="label">Q18 &nbsp; / &nbsp; Triangle lab</div>
  <h3>Where can the tokens go?</h3>
  <div class="stackRow">
- <label>Board<select id="stackSize"><option value="17">17 rows</option><option value="22">22 rows</option></select></label>
+ <label>Board<select id="stackSize"><option value="17">17 rows</option><option value="22">22 rows</option><option value="23">23 rows</option><option value="24">24 rows</option><option value="29" selected>29 rows</option></select></label>
  <label>View<select id="stackMode"><option value="moves">Replay</option><option value="tips">Proof regions</option></select></label>
  </div>
- <svg id="stackBoard" role="img" xmlns="http://www.w3.org/2000/svg"></svg>
+ <div class="stackRow" id="stackBands" hidden>
+ <label>Band width<select id="stackWidth"></select></label>
+ <label>Side<select id="stackSide"><option value="0">Bottom</option><option value="1">Left</option><option value="2">Right</option></select></label>
+ </div>
+ <button id="stackZoom" aria-pressed="false" type="button">Enlarge board</button>
+ <div id="stackViewport" tabindex="0" aria-label="Scrollable triangle"><svg id="stackBoard" role="img" xmlns="http://www.w3.org/2000/svg"></svg></div>
  <div id="stackControls">
  <input type="range" min="0" id="stackStep" aria-label="Moves completed">
  <div class="stackRow"><button id="stackFirst">Start</button><button id="stackBack">−1</button><button id="stackNext">+1</button><button id="stackEnd">Finish</button></div>
@@ -61124,10 +62260,15 @@ if ($('triangular-stacks')) {
  $('triangular-stacks').querySelector('table').after(panel);
  const size=$('stackSize'),mode=$('stackMode'),slider=$('stackStep'),svg=$('stackBoard');
  const colors=['#a3d9ca','#ffd1ac','#c1cff6','#f9d5df','#f2e399','#addcf4','#d6c8ee'];
+ // Output of the side tests in exclude.cpp and crosscheck.py.
+ const survivors={23:[7327,984,0],24:[10967,1205,653,0],29:[1252,1876,1008,0]};
  let n,moves,groups,points,shapes,labels;
  function drawStacks(){
    const step=Number(slider.value), regions=mode.value==='tips';
    $('stackControls').hidden=regions;
+   const pair=n===29,first=pair?4:3,corner=pair?14:11;
+   const three=regions && !!survivors[n],width=Number($('stackWidth').value);
+   $('stackBands').hidden=!three;
    const mass=Array(n*n).fill(1);
    for(let i=0;i<step;i++){
      const [a,b]=moves[i];
@@ -61139,7 +62280,10 @@ if ($('triangular-stacks')) {
      let fill=colors[groups[i]%colors.length],label=mass[i]||'';
      if(regions){
        label='';
-       if(n===17){
+       if(three){
+         const inBand=points[i][Number($('stackSide').value)]<width;
+         fill=a>=n-corner?'#86ceba':b>=n-corner?'#fbc786':c>=n-corner?'#a9bfee':inBand?'#e98068':'#f5f4ed';
+       }else if(n===17){
          fill=a>=10?'#86ceba':b>=10?'#fbc786':c>=10?'#a9bfee':a<2?'#e98068':'#f5f4ed';
        }else{
          fill=a>=14?'#86ceba':b>=13?'#fbc786':c>=13?'#a9bfee':Math.max(b,c)>=10?'#e98068':'#f5f4ed';
@@ -61151,11 +62295,18 @@ if ($('triangular-stacks')) {
    }
    $('stackFirst').disabled=$('stackBack').disabled=step===0;
    $('stackEnd').disabled=$('stackNext').disabled=step===moves.length;
-   const info=regions?(n===17?'Three seven-row corners':'Two nine-row corners and one eight-row corner'):
+   const info=three?
+    `Width ${width} · ${survivors[n][width-first].toLocaleString('en-US')} surviving ${pair?'trace pairs':'corner profiles'}`:
+    regions?(n===17?'Three seven-row corners':'Two nine-row corners and one eight-row corner'):
     `Move ${step} of ${moves.length} · ${n*n-step} stacks · ${n*n} tokens`;
    $('stackStatus').textContent=info;
    svg.setAttribute('aria-label',`Triangle with ${n} rows. ${info}`);
-   $('stackHelp').textContent=regions?(n===17?
+   $('stackHelp').textContent=three&&pair?
+     'The colored corners each have fourteen rows. At least one side must fit without extra loss across its red band. Each width distinguishes different pairs of corner traces, so the count can rise before it falls to zero.':
+     three?
+     'Green, blue and gold mark the first eleven rows at each corner. Red marks the part of the selected band outside the corners. The count uses all three sides together. '+
+     (survivors[n][width-first]?'Increase the width to test more cells.':'No compatible triple remains. One fewer stack is impossible.'):
+     regions?(n===17?
      'The red gap in the bottom two rows forces an extra unit of loss if both bottom corners cost three. Rotate this test to each side.':
      'The red cells extend the two bottom corners to twelve rows each. Reserve three loss units for the green tip. A shared footprint forces the two bottom corners to cost three each in their first nine rows.'):
      (src<0?'Each number is a final stack size. Choose Start to replay the construction. Colors group the cells feeding each stack and may repeat.':
@@ -61163,6 +62314,7 @@ if ($('triangular-stacks')) {
  }
  function loadStacks(){
    n=Number(size.value);
+   $('stackWidth').replaceChildren(...(survivors[n]||[]).map((_,i)=>new Option(String(i+(n===29?4:3)),String(i+(n===29?4:3)))));
    moves=data[n].flat();
    slider.max=moves.length;slider.value=moves.length;
    groups=[];points=[];
@@ -61180,8 +62332,14 @@ if ($('triangular-stacks')) {
    shapes=svg.querySelectorAll('polygon');labels=svg.querySelectorAll('text');
    drawStacks();
  }
+ $('stackZoom').onclick=()=>{
+   const large=$('stackViewport').classList.toggle('enlarged');
+   $('stackZoom').textContent=large?'Fit board':'Enlarge board';
+   $('stackZoom').setAttribute('aria-pressed',String(large));
+   $('stackViewport').scrollLeft=($('stackViewport').scrollWidth-$('stackViewport').clientWidth)/2;
+ };
  size.onchange=loadStacks;
- slider.oninput=mode.onchange=drawStacks;
+ slider.oninput=mode.onchange=$('stackSide').onchange=$('stackWidth').onchange=drawStacks;
  $('stackFirst').onclick=()=>{slider.value=0;drawStacks()};
  $('stackEnd').onclick=()=>{slider.value=slider.max;drawStacks()};
  $('stackBack').onclick=()=>{slider.stepDown();drawStacks()};

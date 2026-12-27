@@ -8,8 +8,8 @@
     "date": "2026-12-19",
     "paperVersion": 3,
     "slug": "triangular-stacks",
-    "name": "Two exact stack counts on triangular boards",
-    "revision": "8f33eef2f04b1058be54494a8ee567f0bb23d0c5",
+    "name": "Five exact stack counts on triangular boards",
+    "revision": "d20c323e09a38f29ea1b9c7deb4c77fdc0618d58",
     "files": [
       "README.md",
       "Upper.lean",
@@ -21,9 +21,9 @@
     "version": "4.37.1",
     "question": "Which of the two remaining stack counts works for the unresolved small triangular boards, beginning with the 17-row triangle? Each vertex starts with one token and a stack can merge into a neighboring stack at least as large.",
     "section": "Section 9, item 5",
-    "answer": "Proposed exact minima of 42 stacks for 17 rows and 67 for 22 rows. Replay all 664 moves or inspect the corner tests. Other sizes in the question remain unresolved here.",
+    "answer": "Proposed exact minima of 42, 67, 73, 79 and 113 stacks on 17, 22, 23, 24 and 29 rows respectively. Follow all 2,345 moves or change the width of the side test. The other sizes remain open here.",
     "kind": "Partial",
-    "check": "Two cases of one question. Lean checks the explicit covers and numerical budget lemmas. The exclusions use a written argument and exhaustive C++ and Python searches. The upper partitions are due to Hocquard.",
+    "check": "Five sizes of one question. Lean checks the five covers, budget arithmetic and the side filters. The lower bounds use written reductions and separate exhaustive C++ and Python searches. Hocquard supplied the upper partitions.",
     "edition": "December 2026",
     "collection": "round4",
     "sources": [
