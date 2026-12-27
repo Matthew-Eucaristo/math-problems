@@ -9,6 +9,38 @@
     ],
     "date": "2026-12-03",
     "paperVersion": 1,
+    "slug": "profile-cuts",
+    "name": "Which lengths realize every increasing-root profile?",
+    "revision": "d262ae3a8e5eafe985daa5d7b188e1d7cdd67258",
+    "files": [
+      "Cuts.lean",
+      "README.md",
+      "independent.py",
+      "survey.cpp",
+      "verify.py"
+    ],
+    "version": "4.37.1",
+    "question": "For which lengths n is every upward-closed subset of the proper nontrivial divisors realizable as the increasing-root counts of a permutation?",
+    "section": "§5.2, realizable profiles",
+    "answer": "Every length with at most two distinct prime factors works. No length with four or more works. The three-prime squarefree case has a test by nonnegative sums. Through 1,000,000 exactly 393,793 lengths work. Some odd lengths with three primes and repeated factors remain unsettled in general.",
+    "kind": "Partial",
+    "check": "Proposed partial classification. Lean checks six arithmetic steps. The general proofs are written. Python and C++ independently check the finite classification through one million. A direct search recovers 276 sample profiles.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.05879"
+    ]
+  },
+  {
+    "id": "2612.05879",
+    "title": "Equitable Increasing Decompositions of Permutations",
+    "authors": [
+      "Mathilde Bouvel",
+      "Guillaume Fertin",
+      "Stéphane Vialette"
+    ],
+    "date": "2026-12-03",
+    "paperVersion": 1,
     "slug": "profile-sums",
     "name": "The first missing increasing-root profile occurs at length 30",
     "revision": "a42b4f211aedc4d934352027738d17bbdc49e39c",
@@ -28,6 +60,9 @@
     "collection": "round4",
     "sources": [
       "2612.05879"
+    ],
+    "followup": [
+      "profile-cuts"
     ]
   },
   {
@@ -1806,7 +1841,7 @@
       "2612.05879"
     ],
     "followup": [
-      "profile-sums"
+      "profile-cuts"
     ]
   },
   {

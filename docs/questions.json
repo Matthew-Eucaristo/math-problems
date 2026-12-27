@@ -3183,9 +3183,9 @@
       "page": 33,
       "section": "§5.2, realizable profiles",
       "question": "For which lengths n is every upward-closed subset of the proper nontrivial divisors realizable as the increasing-root counts of a permutation?",
-      "why": "To combine a 2-root and a 3-root on 30 entries, give each of their five classes six slots. A matching fills them all. The same idea applies to any sum of feasible counts that divides the length.",
-      "test": "The first failure is at 30. For n = 2pq with odd primes p < q, exactly 17 of 18 upward-closed profiles occur. The one with minima 2 and p omits the forced count q. All profiles containing 2 are classified for every even length. The unrestricted classification remains open here.",
-      "slug": "profile-sums",
+      "why": "A cut can have too few entries available to cross it. Inserting the next block directly into value order allows several desired partitions to share the same positions.",
+      "test": "Every length with at most two distinct prime factors works. No length with four or more works. The three-prime squarefree case has a test by nonnegative sums. Through 1,000,000 exactly 393,793 lengths work. Some odd lengths with three primes and repeated factors remain unsettled in general.",
+      "slug": "profile-cuts",
       "status": "Partial",
       "group": "Words & orders",
       "round": 3,
@@ -3218,8 +3218,7 @@
       "status": "Answer",
       "group": "Words & orders",
       "round": 3,
-      "number": 180,
-      "recent": true
+      "number": 180
     },
     {
       "id": "2612.05879",
@@ -3247,8 +3246,7 @@
       "status": "Partial",
       "group": "Words & orders",
       "round": 3,
-      "number": 182,
-      "recent": true
+      "number": 182
     },
     {
       "id": "2612.25513",
@@ -3806,7 +3804,6 @@
       "round": 12,
       "status": "Answer",
       "slug": "quantified-roots",
-      "recent": true,
       "question": "On permutations avoiding 312 or avoiding 231, how hard is it to recognize an increasing root for some eligible divisor or for every eligible divisor?",
       "why": "At a prime square both tests ask about a single divisor. Can we reach such a length while preserving both the old decision and the avoided pattern?",
       "test": "Both problems are NP-complete on each class even at prime squares. Padding extends the result to any fixed prime-power exponent at least two, with separate reductions for the two quantifiers."

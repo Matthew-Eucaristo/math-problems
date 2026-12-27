@@ -202,12 +202,31 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 #hallGrid div span{font:600 15px/1.6 var(--mono);color:white;width:1.45em;border-radius:4px}
 .keepRow{background:#245182}.keepCol{background:#19624c}
 #hallTable{margin-top:4px}
+#lengthN{width:9em;margin:5px 0}
+#lengthExamples,.lengthKey{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#lengthExamples button{padding:5px 9px}
+#lengthDots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:16px 0 10px}
+#lengthDots button{font:600 12px/1.6 var(--mono);background:white;padding:4px 0;border:1px solid transparent}
+#lengthDots button[aria-pressed=true]{border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}
+#lengthDots span{display:block;font-size:17px}
+#lengthDots .possible,.lengthKey b:first-child{color:#116047}
+#lengthDots .missing,.lengthKey b:last-child{color:#913811}
+.lengthKey{font-size:14px}
+.lengthKey b{font-size:18px}
+.lengthKey b:last-child{margin-left:12px}
+#lengthAnswer{background:white;padding:14px 16px;border-radius:9px;margin:14px 0}
+#lengthFactors{font:14px/1.5 var(--mono)}
+#lengthAnswer output{margin-top:4px}
+#lengthAnswer p{margin:5px 0 0}
+@media(max-width:800px){#lengthDots{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:480px){#lengthDots{grid-template-columns:repeat(4,minmax(0,1fr))}#lengthDots button{font-size:11px}}
+@media(max-width:365px){#lengthDots{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <nav><a href="#index">● &nbsp;Proof Index</a><span>Matthew Eucaristo &nbsp;/&nbsp; 27 Dec 2026</span><a href="#archive">Earlier notes ↓</a></nav>
 <main><div id="index">
 <header><div><div class="label">RESEARCH NOTES &nbsp; / &nbsp; DECEMBER 2026</div>
 <h1>562 entries<span style="color:var(--orange)">.</span></h1>
-<p>206 questions from 82 recent papers, 14 more from earlier work, OEIS and Left to Solve, and 342 empirical series identities evaluated with one shared proof. Browse 114 notes, including earlier work.</p>
+<p>206 questions from 82 recent papers, 14 more from earlier work, OEIS and Left to Solve, and 342 empirical series identities evaluated with one shared proof. Browse 115 notes, including earlier work.</p>
 <p>Read every note and save its code offline. <a href="#mixed-staircase">Explore mixed classes</a>. <a href="#cylinder-weights">Join a cylinder</a>. <a href="#triangular-stacks">Replay a triangle</a>. <a href="#fixed-parity">Test a rational target</a>. <a href="#parity-bounds">Follow 32 intervals</a>. <a href="#mixed-continued-fractions">Match two intervals</a>. <a href="#four-pair-path">Try the eight bags</a>. <a href="#ore-odd-tree">Move two branches</a>. <a href="#slow-claw-free">Play slow coloring</a>. <a href="#dice-density">Join two dice cycles</a>. <a href="#hofstadter-gaussian-rate">Compare Gaussian profiles</a> or <a href="#baxter-face-bijection">color an arc</a>. <a href="#mixed-cycle-obstructions">Test three paths</a>. <a href="#shortest-palindrome-witness">Split a binary word</a> or <a href="#cycle-reflection">reflect a cycle</a>. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
 <figure><div class="label">FIG. 01 &nbsp; / &nbsp; GEOMETRY</div><h3>How many points keep six parts frozen?</h3>
 <p>Each part is a group of points. In a frozen partition every transfer would make two convex hulls intersect. Compare the sizes of two constructions.</p>
@@ -217,37 +236,23 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <div class="legend">Shared directions <strong id="new"></strong></div><div class="bar"><span id="short"></span></div>
 <p><a href="#thin-lift">See the construction and proof →</a></p></figure></header>
 <div class="band"><b>Identity</b> labels one exact substitution into a common theorem. The original conjectures are Simon Plouffe’s. OEIS data and adapted formulas © OEIS Foundation, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <b>Answer</b> covers the stated question under its assumptions. <b>Partial</b> covers a subcase, bound or restriction. <b>Open</b> gives a starting test or approach. Several questions can share a note. Formal checks apply only to the named Lean statements. These AI-assisted drafts carry no claim of priority, peer review or acceptance by Left to Solve.</div>
-<div class="actions"><input id="search" type="search" aria-label="Search the questions" placeholder="Search a question, source, author or ID…"><select id="round" aria-label="Research round"><option value="">All rounds</option><option value="recent">Latest results · 4</option><option value="3">Second collection · 446</option><option value="2">First 100</option></select><select id="subject" aria-label="Filter by subject"><option value="">All subjects</option><option>Dedekind eta</option><option>Euler products</option><option>Games &amp; strategies</option><option>Geometry &amp; numbers</option><option>Graphs</option><option>Jacobi theta</option><option>Lattice points</option><option>Lattice walks</option><option>Lattices</option><option>Left to Solve</option><option>OEIS</option><option>Permutations</option><option>Ramanujan theta</option><option>Triangular numbers</option><option>Words &amp; orders</option></select></div>
+<div class="actions"><input id="search" type="search" aria-label="Search the questions" placeholder="Search a question, source, author or ID…"><select id="round" aria-label="Research round"><option value="">All rounds</option><option value="recent">Latest results · 1</option><option value="3">Second collection · 446</option><option value="2">First 100</option></select><select id="subject" aria-label="Filter by subject"><option value="">All subjects</option><option>Dedekind eta</option><option>Euler products</option><option>Games &amp; strategies</option><option>Geometry &amp; numbers</option><option>Graphs</option><option>Jacobi theta</option><option>Lattice points</option><option>Lattice walks</option><option>Lattices</option><option>Left to Solve</option><option>OEIS</option><option>Permutations</option><option>Ramanujan theta</option><option>Triangular numbers</option><option>Words &amp; orders</option></select></div>
 <div class="filters"><button data-filter="" aria-pressed="true">All 562</button><button data-filter="Answer">Answers 104</button><button data-filter="Partial">Partial 41</button><button data-filter="Open">Open 75</button><button data-filter="Identity">Identities 342</button><span id="matches" aria-live="polite" class="compact"></span></div>
 <p id="empty" hidden>No matches. <button id="reset">Reset filters</button></p>
-<div id="cards"><section class="card" id="q222" data-round="12" data-recent="1" data-group="Words &amp; orders" data-status="Answer">
+<div id="cards"><section class="card" id="q178" data-round="3" data-recent="1" data-group="Words &amp; orders" data-status="Partial">
+<div class="label"><a href="#q178">Q178</a><b class="Partial">Partial</b>Words &amp; orders</div>
+<h3>For which lengths n is every upward-closed subset of the proper nontrivial divisors realizable as the increasing-root counts of a permutation?</h3>
+<p>Every length with at most two distinct prime factors works. No length with four or more works. The three-prime squarefree case has a test by nonnegative sums. Through 1,000,000 exactly 393,793 lengths work. Some odd lengths with three primes and repeated factors remain unsettled in general.</p>
+<details><summary>Approach and source</summary><p>A cut can have too few entries available to cross it. Inserting the next block directly into value order allows several desired partitions to share the same positions.</p>
+<p>Equitable Increasing Decompositions of Permutations<br>Mathilde Bouvel, Guillaume Fertin, Stéphane Vialette · 2026-12-03</p></details>
+<footer><a class="cta" href="#profile-cuts">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.05879v1#page=33" target="_blank" rel="noopener noreferrer">2612.05879v1 · p. 33 ↗</a><span>§5.2, realizable profiles</span></footer></section>
+<section class="card" id="q222" data-round="12" data-recent="0" data-group="Words &amp; orders" data-status="Answer">
 <div class="label"><a href="#q222">Q222</a><b class="Answer">Answer</b>Words &amp; orders</div>
 <h3>On permutations avoiding 312 or avoiding 231, how hard is it to recognize an increasing root for some eligible divisor or for every eligible divisor?</h3>
 <p>Both problems are NP-complete on each class even at prime squares. Padding extends the result to any fixed prime-power exponent at least two, with separate reductions for the two quantifiers.</p>
 <details><summary>Approach and source</summary><p>At a prime square both tests ask about a single divisor. Can we reach such a length while preserving both the old decision and the avoided pattern?</p>
 <p>Equitable Increasing Decompositions of Permutations<br>Mathilde Bouvel, Guillaume Fertin, Stéphane Vialette · 2026-12-03</p></details>
 <footer><a class="cta" href="#quantified-roots">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.05879v1#page=35" target="_blank" rel="noopener noreferrer">2612.05879v1 · p. 35 ↗</a><span>Section 6, quantified recognition under pattern avoidance</span></footer></section>
-<section class="card" id="q178" data-round="3" data-recent="1" data-group="Words &amp; orders" data-status="Partial">
-<div class="label"><a href="#q178">Q178</a><b class="Partial">Partial</b>Words &amp; orders</div>
-<h3>For which lengths n is every upward-closed subset of the proper nontrivial divisors realizable as the increasing-root counts of a permutation?</h3>
-<p>The first failure is at 30. For n = 2pq with odd primes p &lt; q, exactly 17 of 18 upward-closed profiles occur. The one with minima 2 and p omits the forced count q. All profiles containing 2 are classified for every even length. The unrestricted classification remains open here.</p>
-<details><summary>Approach and source</summary><p>To combine a 2-root and a 3-root on 30 entries, give each of their five classes six slots. A matching fills them all. The same idea applies to any sum of feasible counts that divides the length.</p>
-<p>Equitable Increasing Decompositions of Permutations<br>Mathilde Bouvel, Guillaume Fertin, Stéphane Vialette · 2026-12-03</p></details>
-<footer><a class="cta" href="#profile-sums">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.05879v1#page=33" target="_blank" rel="noopener noreferrer">2612.05879v1 · p. 33 ↗</a><span>§5.2, realizable profiles</span></footer></section>
-<section class="card" id="q180" data-round="3" data-recent="1" data-group="Words &amp; orders" data-status="Answer">
-<div class="label"><a href="#q180">Q180</a><b class="Answer">Answer</b>Words &amp; orders</div>
-<h3>Is the universal increasing-root problem fixed-parameter tractable in the largest prime factor of n?</h3>
-<p>W[1]-hard even at prime-power lengths on either Av(312) or Av(231). An FPT algorithm would imply FPT = W[1]. A decreasing block below the old entries reserves precisely the extra classes.</p>
-<details><summary>Approach and source</summary><p>A prime square bounds the whole input in terms of the prime. Allowing a growing exponent keeps the prime small while leaving enough room for every original entry.</p>
-<p>Equitable Increasing Decompositions of Permutations<br>Mathilde Bouvel, Guillaume Fertin, Stéphane Vialette · 2026-12-03</p></details>
-<footer><a class="cta" href="#quantified-roots">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.05879v1#page=32" target="_blank" rel="noopener noreferrer">2612.05879v1 · p. 32 ↗</a><span>§5.1, parameterized universal recognition</span></footer></section>
-<section class="card" id="q182" data-round="3" data-recent="1" data-group="Words &amp; orders" data-status="Partial">
-<div class="label"><a href="#q182">Q182</a><b class="Partial">Partial</b>Words &amp; orders</div>
-<h3>Which efficiently recognizable increasing-root problems also allow efficient counting of the unordered equal-length decompositions?</h3>
-<p>Polynomial-time exact counts on Av(132) and Av(213) for variable k. On arbitrary permutations a separate algorithm runs in polynomial time for each fixed k. The earlier two-class formula and the remaining classification are discussed in the note.</p>
-<details><summary>Approach and source</summary><p>Give each chain m numbered slots. Each new maximum sees the same total number of free slots in every partition with a given number of chains.</p>
-<p>Equitable Increasing Decompositions of Permutations<br>Mathilde Bouvel, Guillaume Fertin, Stéphane Vialette · 2026-12-03</p></details>
-<footer><a class="cta" href="#chain-counts">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.05879v1#page=36" target="_blank" rel="noopener noreferrer">2612.05879v1 · p. 36 ↗</a><span>§6, multiplicity</span></footer></section>
 <section class="card" id="q221" data-round="11" data-recent="0" data-group="Words &amp; orders" data-status="Answer">
 <div class="label"><a href="#q221">Q221</a><b class="Answer">Answer</b>Words &amp; orders</div>
 <h3>For 321-avoiding permutations with an equitable increasing partition of class size m, can the minimum number of mixed classes grow without bound even when both the partition and the two increasing sides can vary?</h3>
@@ -885,6 +890,13 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <details><summary>Approach and source</summary><p>One cross-chain increasing pair can correct two odd chain lengths at once.</p>
 <p>Equitable Increasing Decompositions of Permutations<br>Mathilde Bouvel, Guillaume Fertin, Stéphane Vialette · 2026-12-03</p></details>
 <footer><a class="cta" href="#two-chain-root-obstruction">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.05879v1#page=33" target="_blank" rel="noopener noreferrer">2612.05879v1 · p. 33 ↗</a><span>§5.2, structure of witnesses</span></footer></section>
+<section class="card" id="q180" data-round="3" data-recent="0" data-group="Words &amp; orders" data-status="Answer">
+<div class="label"><a href="#q180">Q180</a><b class="Answer">Answer</b>Words &amp; orders</div>
+<h3>Is the universal increasing-root problem fixed-parameter tractable in the largest prime factor of n?</h3>
+<p>W[1]-hard even at prime-power lengths on either Av(312) or Av(231). An FPT algorithm would imply FPT = W[1]. A decreasing block below the old entries reserves precisely the extra classes.</p>
+<details><summary>Approach and source</summary><p>A prime square bounds the whole input in terms of the prime. Allowing a growing exponent keeps the prime small while leaving enough room for every original entry.</p>
+<p>Equitable Increasing Decompositions of Permutations<br>Mathilde Bouvel, Guillaume Fertin, Stéphane Vialette · 2026-12-03</p></details>
+<footer><a class="cta" href="#quantified-roots">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.05879v1#page=32" target="_blank" rel="noopener noreferrer">2612.05879v1 · p. 32 ↗</a><span>§5.1, parameterized universal recognition</span></footer></section>
 <section class="card" id="q181" data-round="3" data-recent="0" data-group="Words &amp; orders" data-status="Open">
 <div class="label"><a href="#q181">Q181</a><b class="Open">Open</b>Words &amp; orders</div>
 <h3>Is equitable increasing-root recognition on 321-avoiding permutations polynomial-time solvable, or NP-complete?</h3>
@@ -892,6 +904,13 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <details><summary>Approach and source</summary><p>The inversion graph is bipartite. The difficult choices are color classes using vertices from both sides.</p>
 <p>Equitable Increasing Decompositions of Permutations<br>Mathilde Bouvel, Guillaume Fertin, Stéphane Vialette · 2026-12-03</p></details>
 <footer><a href="https://arxiv.org/pdf/2612.05879v1#page=35" target="_blank" rel="noopener noreferrer">2612.05879v1 · p. 35 ↗</a><span>§6, recognition on Av(321)</span></footer></section>
+<section class="card" id="q182" data-round="3" data-recent="0" data-group="Words &amp; orders" data-status="Partial">
+<div class="label"><a href="#q182">Q182</a><b class="Partial">Partial</b>Words &amp; orders</div>
+<h3>Which efficiently recognizable increasing-root problems also allow efficient counting of the unordered equal-length decompositions?</h3>
+<p>Polynomial-time exact counts on Av(132) and Av(213) for variable k. On arbitrary permutations a separate algorithm runs in polynomial time for each fixed k. The earlier two-class formula and the remaining classification are discussed in the note.</p>
+<details><summary>Approach and source</summary><p>Give each chain m numbered slots. Each new maximum sees the same total number of free slots in every partition with a given number of chains.</p>
+<p>Equitable Increasing Decompositions of Permutations<br>Mathilde Bouvel, Guillaume Fertin, Stéphane Vialette · 2026-12-03</p></details>
+<footer><a class="cta" href="#chain-counts">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.05879v1#page=36" target="_blank" rel="noopener noreferrer">2612.05879v1 · p. 36 ↗</a><span>§6, multiplicity</span></footer></section>
 <section class="card" id="q183" data-round="3" data-recent="0" data-group="Words &amp; orders" data-status="Answer">
 <div class="label"><a href="#q183">Q183</a><b class="Answer">Answer</b>Words &amp; orders</div>
 <h3>Is every unpinned bipartite component isolated in the canonical prefix graph for Hofstadter delays 3 and 6?</h3>
@@ -8052,12 +8071,697 @@ if __name__ == &quot;__main__&quot;:
 <a class="archive" href="#rajchgot-denominator"><span>2612.29788</span>A denominator for every pair of Rajchgot defects →</a>
 <a class="archive" href="#partition-offsets"><span>2612.35794</span>When the partition graphs stabilize →</a></div>
 </div>
-<article id="profile-sums" hidden>
+<article id="profile-cuts" hidden>
 <a class="back" href="#index">← Question index</a>
 <div class="label">2612.05879v1 · §5.2, realizable profiles <a href="#q178">Q178</a></div>
+<h1>Which lengths realize every increasing-root profile?</h1>
+<aside><b>Verification scope</b><br>Proposed partial classification. Lean checks six arithmetic steps. The general proofs are written. Python and C++ independently check the finite classification through one million. A direct search recovers 276 sample profiles. <a href="#profile-cuts-files">Source files ↓</a></aside>
+<p><strong>Partial classification for Q178.</strong> <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.05879v1#page=33">Bouvel, Fertin and Vialette, page 33</a> ask which lengths realize every upward-closed set of increasing-root counts. Here are proposed answers for several infinite families and a finite classification through one million. The proofs use a construction that interleaves values from adjacent blocks and the <a href="#profile-sums">earlier addition theorem</a>.</p>
+<p>A <strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-root</strong> of a permutation of length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> partitions its entries into <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> increasing subsequences of size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">n/k</annotation></semantics></math>. Call a count eligible if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> divides <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>&lt;</mo><mi>k</mi><mo>&lt;</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">1&lt;k&lt;n</annotation></semantics></math>. The <strong>profile</strong> lists the eligible counts that work. It is upward closed under divisibility because a class can be cut into equally long pieces. Call a length <strong>universal for profiles</strong> if every such set occurs, allowing a different permutation for each set. This differs from testing every divisor on a single permutation.</p>
+<h2 id="profile-cuts-results-at-a-glance">Results at a glance</h2>
+<ul>
+<li>Every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> with <strong>at most two distinct prime factors</strong> is universal for profiles, with no restriction on the exponents. This includes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>.</li>
+<li>No <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> with <strong>four or more distinct prime factors</strong> is universal for profiles.</li>
+<li>For three primes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mi>q</mi><mo>&lt;</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">p&lt;q&lt;r</annotation></semantics></math>, exactly <strong>18 of 18</strong> upward-closed sets occur at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mi>p</mi><mi>q</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">n=pqr</annotation></semantics></math> if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> cannot be written <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>p</mi><mo>+</mo><mi>y</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">xp+yq</annotation></semantics></math> for nonnegative integers <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,y</annotation></semantics></math>. Otherwise exactly <strong>17 of 18</strong> occur. The exception has minima <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>,</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p,q</annotation></semantics></math>.</li>
+<li>More generally, at any length, the eligible divisors expressible as nonnegative combinations of <strong>two</strong> eligible counts form a realizable profile. These are exactly the counts forced by that pair.</li>
+<li>Through <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mspace width="0.167em"></mspace><mn>000</mn><mspace width="0.167em"></mspace><mn>000</mn></mrow><annotation encoding="application/x-tex">1\,000\,000</annotation></semantics></math> there are <strong>393,793</strong> universal lengths and <strong>606,207</strong> obstructed lengths. Two programs agree on every length. This finite result uses the written theorems below.</li>
+</ul>
+<p>For example, 30 fails because <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>=</mo><mn>2</mn><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">5=2+3</annotation></semantics></math>, while 105 succeeds because 7 is a gap for 3 and 5. The <a href="#profile-sums">earlier matching note</a> explains why sums matter. The remaining general case involves three odd primes with repeated factors.</p>
+<h2 id="profile-cuts-what-can-prevent-a-partition">What can prevent a partition?</h2>
+<p>Suppose a cut after <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> positions leaves at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> entries on the left that have <strong>at least one</strong> larger entry on the right. For a partition into classes of length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>, count the entries on the left. Whole classes contribute a multiple of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>. Every other contribution comes from those at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> entries. Consequently</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mi>H</mi></mrow><mo>&gt;</mo><mi>A</mi><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><mrow><mtext mathvariant="normal">no partition into classes of length </mtext><mspace width="0.333em"></mspace></mrow><mi>H</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">X\bmod H&gt;A\quad\Longrightarrow\quad\text{no partition into classes of length }H.</annotation></semantics></math></p>
+<p>The aim is to control these exposed entries while keeping several desired partitions available.</p>
+<h2 id="profile-cuts-construct-the-permutation">Construct the permutation</h2>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> be the desired minimal counts, all eligible. The empty set uses the decreasing permutation. Otherwise let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mo>min</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">k=\min K</annotation></semantics></math> in numerical order and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>n</mi><mi>/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">L=n/k</annotation></semantics></math>. Use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> consecutive blocks of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math> positions each. Every block will be increasing. For the boundary after block <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>, define</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>i</mi></msub><mo>=</mo><munder><mo>max</mo><mrow><mi>j</mi><mo>∈</mo><mi>K</mi></mrow></munder><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mi>i</mi><mi>L</mi><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>/</mi><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>B</mi><mi>i</mi></msub><mo>=</mo><munder><mo>max</mo><mrow><mi>j</mi><mo>∈</mo><mi>K</mi></mrow></munder><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>i</mi><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>/</mi><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">A_i=\max_{j\in K}\bigl(iL\bmod (n/j)\bigr),\qquad
+B_i=\max_{j\in K}\bigl((-iL)\bmod (n/j)\bigr).</annotation></semantics></math></p>
+<p>Use least nonnegative residues, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mn>0</mn></msub><mo>=</mo><msub><mi>B</mi><mn>0</mn></msub><mo>=</mo><msub><mi>A</mi><mi>k</mi></msub><mo>=</mo><msub><mi>B</mi><mi>k</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A_0=B_0=A_k=B_k=0</annotation></semantics></math>. Both quantities are below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math> and they vanish together.</p>
+<p>Build the <strong>value order</strong>, smallest first, of the positions. Start with block 1 in position order. Insert block <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">i+1</annotation></semantics></math> in two steps.</p>
+<ol type="1">
+<li>Put its first <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>−</mo><msub><mi>B</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">L-B_i</annotation></semantics></math> positions before every old position in value order.</li>
+<li>If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mi>i</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">B_i&gt;0</annotation></semantics></math>, place its last <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>i</mi></msub><annotation encoding="application/x-tex">B_i</annotation></semantics></math> positions immediately after the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>i</mi></msub><annotation encoding="application/x-tex">A_i</annotation></semantics></math>-th position of block <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> in value order. Within each new piece keep position order.</li>
+</ol>
+<p>Number the final list from 1 to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> to obtain the values. No old comparison changes. The first positions of successive blocks strictly decrease in value, so fewer than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> increasing classes cannot cover them. The <a href="#profile-cuts-verify.py">constructor</a> uses a linked list.</p>
+<h3 id="profile-cuts-every-requested-count-works">Every requested count works</h3>
+<p>Fix <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>∈</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">j\in K</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mi>n</mi><mi>/</mi><mi>j</mi><mo>≤</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">h=n/j\le L</annotation></semantics></math>. At boundary <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> put <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>i</mi><mi>L</mi><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mi>h</mi></mrow></mrow><annotation encoding="application/x-tex">r=iL\bmod h</annotation></semantics></math>. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r&gt;0</annotation></semantics></math> join the first <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> entries of block <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> to the last <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>−</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">h-r</annotation></semantics></math> of block <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">i+1</annotation></semantics></math>. This is increasing by the insertion rule since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≤</mo><msub><mi>A</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">r\le A_i</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>−</mo><mi>r</mi><mo>≤</mo><msub><mi>B</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">h-r\le B_i</annotation></semantics></math>. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r=0</annotation></semantics></math> take no crossing class.</p>
+<p>In one block, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> be the preceding boundary's remainder. The suffix already used has length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mi>h</mi></mrow></mrow><annotation encoding="application/x-tex">(-s)\bmod h</annotation></semantics></math>. The prefix to use has length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>+</mo><mi>L</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mi>h</mi></mrow></mrow><annotation encoding="application/x-tex">(s+L)\bmod h</annotation></semantics></math>. Their sum is at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math> and differs from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math> by a multiple of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>. Indeed, for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">s&gt;0</annotation></semantics></math> write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>+</mo><mi>L</mi><mo>=</mo><mi>c</mi><mi>h</mi><mo>+</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">s+L=ch+r</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c\ge1</annotation></semantics></math>. The unused length is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">(c-1)h</annotation></semantics></math>. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">s=0</annotation></semantics></math> it is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mi>h</mi></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">L-(L\bmod h)</annotation></semantics></math>. Split the unused middle into full classes. The portions for <strong>different</strong> choices of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> may overlap because each partition is made separately.</p>
+<h3 id="profile-cuts-a-certificate-for-an-unwanted-count">A certificate for an unwanted count</h3>
+<p>For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≥</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">d\ge k</annotation></semantics></math> put <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mi>n</mi><mi>/</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">H=n/d</annotation></semantics></math>. Call the following pair of inequalities (1). It suffices to find <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>i</mi><mo>&lt;</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">1\le i&lt;k</annotation></semantics></math> satisfying</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>i</mi></msub><mo>+</mo><msub><mi>B</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>≤</mo><mi>L</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>A</mi><mi>i</mi></msub><mo>&lt;</mo><mi>i</mi><mi>L</mi><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mi>H</mi></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">A_i+B_{i-1}\le L,\qquad A_i&lt;iL\bmod H.</annotation></semantics></math></p>
+<p>To see why, block <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> begins with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>−</mo><msub><mi>B</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">L-B_{i-1}</annotation></semantics></math> entries below all earlier blocks. Its first <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>i</mi></msub><annotation encoding="application/x-tex">A_i</annotation></semantics></math> positions are therefore the smallest <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>i</mi></msub><annotation encoding="application/x-tex">A_i</annotation></semantics></math> values of the first <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">iL</annotation></semantics></math> positions. The next block is inserted below all the other old entries. Every subsequent block stays below those same old entries, since each insertion goes at the bottom or immediately after a member of the previous block. Thus at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>i</mi></msub><annotation encoding="application/x-tex">A_i</annotation></semantics></math> old entries can participate across this cut. The remainder obstruction applies. Only the chosen cut needs the first inequality. Requiring it at every boundary would discard valid constructions.</p>
+<p><strong>Example.</strong> At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>72</mn></mrow><annotation encoding="application/x-tex">n=72</annotation></semantics></math> request counts 8 and 9. Then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">L=9</annotation></semantics></math>, and at the first boundary the 9-root uses one entry of block 1 and seven of block 2. For a 12-root one would need classes of length 6. At least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mn>6</mn></mrow><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">9\bmod6=3</annotation></semantics></math> entries of block 1 would have to cross, but only one can. This excludes a count larger than both requested counts.</p>
+<h2 id="profile-cuts-a-useful-choice-of-cut">A useful choice of cut</h2>
+<p>Suppose each requested count is divisible by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a,b&gt;1</annotation></semantics></math> are coprime, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>b</mi><mo>∣</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">ab\mid n</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>∣</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">a\mid k</annotation></semantics></math>. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mi>n</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T=n/(ab)</annotation></semantics></math>. Assume <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>T</mi><mo>≤</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">2T\le L</annotation></semantics></math>. Choose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>z</mi><mo>&lt;</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">1\le z&lt;a</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mi>b</mi><mo>≡</mo><mn>1</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mo>mod</mo><mspace width="0.222em"></mspace><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">zb\equiv1\pmod a</annotation></semantics></math> and take <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mi>z</mi><mi>k</mi><mi>/</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">i=zk/a</annotation></semantics></math>. This gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>i</mi><mo>&lt;</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">1\le i&lt;k</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mi>i</mi><mi>L</mi><mo>=</mo><mi>z</mi><mi>n</mi><mi>/</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">X=iL=zn/a</annotation></semantics></math>.</p>
+<p>For each <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> divisible by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>, the class length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mi>n</mi><mi>/</mi><mi>j</mi></mrow><annotation encoding="application/x-tex">h=n/j</annotation></semantics></math> divides <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>. The left request is zero and the preceding right request is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mi>h</mi></mrow><mo>≤</mo><mi>L</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">L\bmod h\le L/2</annotation></semantics></math>. The latter bound holds because <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>≤</mo><mi>L</mi></mrow><annotation encoding="application/x-tex">h\le L</annotation></semantics></math>, and either <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>≤</mo><mi>L</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">h\le L/2</annotation></semantics></math> or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mi>h</mi></mrow><mo>=</mo><mi>L</mi><mo>−</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">L\bmod h=L-h</annotation></semantics></math>.</p>
+<p>For each <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> divisible by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>, the length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> divides <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>/</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">n/b</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>≡</mo><mi>T</mi><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mo>mod</mo><mspace width="0.222em"></mspace><mrow><mi>n</mi><mi>/</mi><mi>b</mi></mrow><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">X\equiv T\pmod{n/b}</annotation></semantics></math>. The left request is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mi>h</mi></mrow><mo>≤</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">T\bmod h\le T</annotation></semantics></math>. The preceding right request is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>L</mi><mo>−</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mi>h</mi></mrow><mo>≤</mo><mi>L</mi><mo>−</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">(L-T)\bmod h\le L-T</annotation></semantics></math>. Thus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>i</mi></msub><mo>≤</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">A_i\le T</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>≤</mo><mi>L</mi><mo>−</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">B_{i-1}\le L-T</annotation></semantics></math>. It remains only to prove <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mi>H</mi></mrow><mo>&gt;</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">X\bmod H&gt;T</annotation></semantics></math>.</p>
+<h2 id="profile-cuts-every-profile-for-two-distinct-prime-factors">Every profile for two distinct prime factors</h2>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><msup><mi>p</mi><mi>α</mi></msup><msup><mi>q</mi><mi>β</mi></msup></mrow><annotation encoding="application/x-tex">n=p^\alpha q^\beta</annotation></semantics></math>. For an unwanted eligible <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><msup><mi>p</mi><mi>u</mi></msup><msup><mi>q</mi><mi>v</mi></msup><mo>≥</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">d=p^u q^v\ge k</annotation></semantics></math>, no member of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> divides <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>. Each must therefore be divisible by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>p</mi><mrow><mi>u</mi><mo>+</mo><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">p^{u+1}</annotation></semantics></math> or by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>q</mi><mrow><mi>v</mi><mo>+</mo><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">q^{v+1}</annotation></semantics></math>. If one of these powers does not divide <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>, every requested count shares the other power <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>. At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mi>k</mi><mi>/</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">i=k/a</annotation></semantics></math>, all requests vanish, while <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mi>L</mi><mo>=</mo><mi>n</mi><mi>/</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">iL=n/a</annotation></semantics></math> is not divisible by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mi>n</mi><mi>/</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">H=n/d</annotation></semantics></math> because <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>∤</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">a\nmid d</annotation></semantics></math>. This proves (1). The same shared-factor argument covers a prime power.</p>
+<p>Otherwise, by interchanging the names of the primes as necessary, set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><msup><mi>p</mi><mrow><mi>u</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>∣</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">a=p^{u+1}\mid k</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><msup><mi>q</mi><mrow><mi>v</mi><mo>+</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">b=q^{v+1}</annotation></semantics></math>. We have <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mi>n</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>H</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T=n/(ab)=H/(pq)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>≥</mo><mi>H</mi></mrow><annotation encoding="application/x-tex">L\ge H</annotation></semantics></math>. At the cut just constructed,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mi>/</mi><mi>H</mi><mo>=</mo><mi>z</mi><mi>d</mi><mi>/</mi><mi>a</mi><mo>=</mo><mi>z</mi><msup><mi>q</mi><mi>v</mi></msup><mi>/</mi><mi>p</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">X/H=zd/a=zq^v/p.</annotation></semantics></math></p>
+<p>Since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> is coprime to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>, this has nonzero fractional part at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>p</mi></mrow><annotation encoding="application/x-tex">1/p</annotation></semantics></math>. Hence <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mi>H</mi></mrow><mo>≥</mo><mi>H</mi><mi>/</mi><mi>p</mi><mo>=</mo><mi>q</mi><mi>T</mi><mo>&gt;</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">X\bmod H\ge H/p=qT&gt;T</annotation></semantics></math>. This excludes every unwanted count in the <strong>same permutation</strong>, since choosing the cut did not change the construction. Length 1 has an empty divisor set.</p>
+<h2 id="profile-cuts-two-generators-at-any-length">Two generators at any length</h2>
+<p>The <a href="#profile-sums">addition theorem</a> says that every eligible sum of feasible counts, with repetitions allowed, is feasible. It follows by matching entries to equally many slots in the supplied classes. In particular, two counts force all their eligible nonnegative combinations.</p>
+<p>If one count divides the other, use equal rising blocks in descending value order at the smaller count. Otherwise write the counts as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mi>a</mi><mo>&lt;</mo><mi>g</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">ga&lt;gb</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>gcd</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\gcd(a,b)=1</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a&gt;1</annotation></semantics></math>. First work at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mi>n</mi><mi>/</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">N=n/g</annotation></semantics></math> with requested counts <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math>. Then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>b</mi><mo>∣</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">ab\mid N</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>N</mi><mi>/</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">L=N/a</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mi>N</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>L</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">T=N/(ab)\le L/2</annotation></semantics></math>. We show the construction excludes every gap <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>∣</mo><mi>N</mi></mrow><annotation encoding="application/x-tex">D\mid N</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>≥</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">D\ge a</annotation></semantics></math>.</p>
+<p>Choose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> as above. Set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mi>z</mi><mi>D</mi><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mi>a</mi></mrow></mrow><annotation encoding="application/x-tex">s=zD\bmod a</annotation></semantics></math>. We have <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mi>b</mi><mo>≡</mo><mi>D</mi><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mo>mod</mo><mspace width="0.222em"></mspace><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">sb\equiv D\pmod a</annotation></semantics></math>. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mi>b</mi><mo>≤</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">sb\le D</annotation></semantics></math> then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mi>s</mi><mi>b</mi><mo>+</mo><mi>x</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">D=sb+xa</annotation></semantics></math> for some <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x\ge0</annotation></semantics></math>, impossible for a gap. Thus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mi>b</mi><mo>&gt;</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">sb&gt;D</annotation></semantics></math>. The remainder of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mi>z</mi><mi>N</mi><mi>/</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">X=zN/a</annotation></semantics></math> modulo <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mi>N</mi><mi>/</mi><mi>D</mi></mrow><annotation encoding="application/x-tex">H=N/D</annotation></semantics></math> is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mi>s</mi><mi>/</mi><mi>a</mi><mo>&gt;</mo><mi>N</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">Hs/a&gt;N/(ab)=T</annotation></semantics></math>, proving (1). Smaller counts fail by the decreasing first entries.</p>
+<p>Now take <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math> copies of this word, each earlier copy entirely above each later copy. Every class stays inside a copy. Equal sizes require the total count to be divisible by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>, with the same number of classes in each copy. Thus exactly the eligible combinations of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mi>a</mi><mo>,</mo><mi>g</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">ga,gb</annotation></semantics></math> occur.</p>
+<h2 id="profile-cuts-three-distinct-primes-and-squarefree-length">Three distinct primes and squarefree length</h2>
+<p>At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mi>p</mi><mi>q</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">n=pqr</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mi>q</mi><mo>&lt;</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">p&lt;q&lt;r</annotation></semantics></math>, the eligible counts are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>,</mo><mi>q</mi><mo>,</mo><mi>r</mi><mo>,</mo><mi>p</mi><mi>q</mi><mo>,</mo><mi>p</mi><mi>r</mi><mo>,</mo><mi>q</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">p,q,r,pq,pr,qr</annotation></semantics></math>. Upward-closed sets are specified by their incomparable minima. The 18 choices comprise the empty choice, six singletons, nine pairs and two triples.</p>
+<ul>
+<li>The empty choice and singletons use decreasingly ordered rising blocks of the appropriate size.</li>
+<li>For two prime minima the only eligible count outside their upward closure is the remaining prime. By the two-generator result it can be forced only for the pair <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>,</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p,q</annotation></semantics></math>, exactly when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>x</mi><mi>p</mi><mo>+</mo><mi>y</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">r=xp+yq</annotation></semantics></math>.</li>
+<li>For a prime and the complementary product, the only omitted counts are the prime factors of that product. Both are smaller than the product and neither is divisible by the single prime. For two product minima, every sum is divisible by their shared prime and is at least their smaller minimum. So in either case the two-generator construction gives exactly the desired set.</li>
+<li>All three prime minima give the full profile, realized by the identity permutation.</li>
+<li>For all three product minima, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>p</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">k=pq</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">L=r</annotation></semantics></math>. The first entries rule out <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>,</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p,q</annotation></semantics></math>, and also <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&lt;</mo><mi>p</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">r&lt;pq</annotation></semantics></math>. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&gt;</mo><mi>p</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">r&gt;pq</annotation></semantics></math>, then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>i</mi></msub><mo>,</mo><msub><mi>B</mi><mi>i</mi></msub><mo>≤</mo><mi>q</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">A_i,B_i\le q-1</annotation></semantics></math>. Choose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mi>r</mi><mo>≡</mo><mi>q</mi><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mo>mod</mo><mspace width="0.222em"></mspace><mrow><mi>p</mi><mi>q</mi></mrow><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">ir\equiv q\pmod{pq}</annotation></semantics></math>, possible since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> is coprime to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">pq</annotation></semantics></math>. At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">d=r</annotation></semantics></math> we have <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mi>p</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">H=pq</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>i</mi></msub><mo>&lt;</mo><mi>q</mi><mo>=</mo><mi>i</mi><mi>r</mi><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mi>H</mi></mrow></mrow><annotation encoding="application/x-tex">A_i&lt;q=ir\bmod H</annotation></semantics></math>, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>i</mi></msub><mo>+</mo><msub><mi>B</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>≤</mo><mn>2</mn><mi>q</mi><mo>−</mo><mn>2</mn><mo>&lt;</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">A_i+B_{i-1}\le 2q-2&lt;r</annotation></semantics></math>.</li>
+</ul>
+<p>This proves the 17-or-18 rule. With at least four distinct primes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mi>q</mi><mo>&lt;</mo><mi>r</mi><mo>&lt;</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">p&lt;q&lt;r&lt;s</annotation></semantics></math> dividing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>, the product <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">rs</annotation></semantics></math> is eligible and larger than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">pq</annotation></semantics></math>. Choose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>y</mi><mo>&lt;</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">0\le y&lt;p</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mi>q</mi><mo>≡</mo><mi>r</mi><mi>s</mi><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mo>mod</mo><mspace width="0.222em"></mspace><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">yq\equiv rs\pmod p</annotation></semantics></math>. Then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mi>s</mi><mo>−</mo><mi>y</mi><mi>q</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">rs-yq&gt;0</annotation></semantics></math> is divisible by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>. Addition forces <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">rs</annotation></semantics></math> from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>,</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p,q</annotation></semantics></math>, although their upward closure omits it.</p>
+<h2 id="profile-cuts-finite-classification-and-the-remaining-question">Finite classification and the remaining question</h2>
+<p>For three distinct prime factors, consider their full powers in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>. If any one is a nonnegative combination of the other two <strong>primes</strong>, its absence from the upward closure of those primes proves failure.</p>
+<p>For each remaining length, the program checks whether (1) can always be certified. For every eligible <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> and possible minimum <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>&lt;</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">k&lt;d</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>∤</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">k\nmid d</annotation></semantics></math>, try the enlarged list</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>k</mi><mo stretchy="false" form="postfix">}</mo><mo>∪</mo><mo stretchy="false" form="prefix">{</mo><mi>j</mi><mo>:</mo><mi>j</mi><mo>∣</mo><mi>n</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>j</mi><mo>&gt;</mo><mi>k</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>j</mi><mo>∤</mo><mi>d</mi><mo>,</mo><mspace width="0.222em"></mspace><mi>k</mi><mo>∤</mo><mi>j</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{k\}\cup\{j : j\mid n,\ j&gt;k,\ j\nmid d,\ k\nmid j\}</annotation></semantics></math></p>
+<p>with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> restricted to eligible counts. This includes every possible set of minimal counts having smallest element <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> and excluding <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>. Taking maxima over a larger list only makes (1) harder. A successful cut therefore certifies the same boundary for every such choice of minima. No search over permutations of length one million is needed.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Lengths from 1 through 1,000,000</th>
+<th style="text-align: right;">Count</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>At most two distinct primes</td>
+<td style="text-align: right;">367,461</td>
+<td>Universal</td>
+</tr>
+<tr class="even">
+<td>Three primes, certified by cuts</td>
+<td style="text-align: right;">26,332</td>
+<td>Universal</td>
+</tr>
+<tr class="odd">
+<td>Three primes, forced extra count</td>
+<td style="text-align: right;">353,388</td>
+<td>Obstructed</td>
+</tr>
+<tr class="even">
+<td>At least four distinct primes</td>
+<td style="text-align: right;">252,819</td>
+<td>Obstructed</td>
+</tr>
+</tbody>
+</table>
+<p>All 303,435 cut tests succeed. A failed test would leave that method inconclusive. We have no proof that the full-power obstruction is the only one at arbitrary lengths. To narrow the remaining cases, write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><msup><mi>p</mi><mi>α</mi></msup><msup><mi>q</mi><mi>β</mi></msup><msup><mi>r</mi><mi>γ</mi></msup></mrow><annotation encoding="application/x-tex">n=p^\alpha q^\beta r^\gamma</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mi>q</mi><mo>&lt;</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">p&lt;q&lt;r</annotation></semantics></math>. If no full power is forced then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>r</mi><mi>γ</mi></msup><mo>&lt;</mo><mi>p</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">r^\gamma&lt;pq</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>q</mi><mi>β</mi></msup><mo>&lt;</mo><mi>p</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">q^\beta&lt;pr</annotation></semantics></math> by the same residue argument as for four primes. Thus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\gamma=1</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>≤</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\beta\le2</annotation></semantics></math>, since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>r</mi><mn>2</mn></msup><mo>&gt;</mo><mi>p</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">r^2&gt;pq</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>q</mi><mn>3</mn></msup><mo>&gt;</mo><msup><mi>p</mi><mn>2</mn></msup><mi>q</mi><mo>&gt;</mo><mi>p</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">q^3&gt;p^2q&gt;pr</annotation></semantics></math>. Also <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">p=2</annotation></semantics></math> is already ruled out by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>q</mi><mo>+</mo><mn>2</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">r=q+2t</annotation></semantics></math>. The unsettled family lies among odd lengths <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mi>α</mi></msup><msup><mi>q</mi><mi>β</mi></msup><mi>r</mi></mrow><annotation encoding="application/x-tex">p^\alpha q^\beta r</annotation></semantics></math> with repeated factors passing those tests.</p>
+<h2 id="profile-cuts-reproduce-and-inspect">Reproduce and inspect</h2>
+<p>Run from this directory with Python 3.10+, a C++17 compiler and Lean 4.37.1. Keep the adjacent <a href="#profile-sums">profile-sums</a> folder for the direct search.</p>
+<div class="sourceCode" id="profile-cuts-cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="profile-cuts-cb1-1"><a href="#profile-cuts-cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">lean</span> <span class="at">-DwarningAsError</span><span class="op">=</span>true Cuts.lean</span>
+<span id="profile-cuts-cb1-2"><a href="#profile-cuts-cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> <span class="at">-B</span> verify.py <span class="at">--emit</span> <span class="op">&gt;</span> python.bits</span>
+<span id="profile-cuts-cb1-3"><a href="#profile-cuts-cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">g++</span> <span class="at">-std</span><span class="op">=</span>c++17 <span class="at">-O2</span> <span class="at">-Wall</span> <span class="at">-Wextra</span> <span class="at">-Werror</span> <span class="at">-pedantic</span> survey.cpp <span class="at">-o</span> survey</span>
+<span id="profile-cuts-cb1-4"><a href="#profile-cuts-cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">./survey</span> <span class="op">&gt;</span> cpp.bits</span>
+<span id="profile-cuts-cb1-5"><a href="#profile-cuts-cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cmp</span> python.bits cpp.bits</span>
+<span id="profile-cuts-cb1-6"><a href="#profile-cuts-cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> <span class="at">-B</span> independent.py</span></code></pre></div>
+<p>Bit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> (starting at 1) is 1 for a universal length and 0 for an obstruction. The output ends with a newline. Python uses a prime sieve, modular inverses and remainder tests. <a href="#profile-cuts-survey.cpp">survey.cpp</a> uses trial division and direct searches for nonnegative coefficients. It compares the last grid points at or below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mi>/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">i/k</annotation></semantics></math> and the first grid points at or above <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">(i-1)/k</annotation></semantics></math> for each grid of spacing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>j</mi></mrow><annotation encoding="application/x-tex">1/j</annotation></semantics></math>. The smallest of the former must be at least the largest of the latter and strictly above <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mi>i</mi><mi>d</mi><mi>/</mi><mi>k</mi><mo stretchy="false" form="postfix">⌋</mo><mi>/</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">\lfloor id/k\rfloor/d</annotation></semantics></math>. These are exactly (1) after dividing lengths by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>. Including multiples of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> is harmless as both endpoints are already on those grids.</p>
+<p><a href="#profile-cuts-verify.py">verify.py</a> also checks explicit partitions, actual exposed entries and the two-generator formula on small inputs. <a href="#profile-cuts-independent.py">independent.py</a> asks an inversion-graph solver to recover the profile from each of 276 permutations. <a href="#profile-cuts-Cuts.lean">Cuts.lean</a> checks six arithmetic steps, including the remainder contradiction, filling one block, and the gap inequality. The insertion argument, prime-factor cases and reduction to the finite tests are written proofs. The million-length computation is reproducible, outside Lean. These are proposed results with no priority claim.</p>
+
+<h2 id="profile-cuts-files">Proof and verification files</h2>
+<p>Files embedded from revision <code>d262ae3a8e5eafe985daa5d7b188e1d7cdd67258</code>. Save them together. Use Lean 4.37.1 and Python 3.10+ as described above. Keep assertions enabled.</p>
+<details class="file" id="profile-cuts-Cuts.lean"><summary>Cuts.lean</summary><button type="button" data-name="Cuts.lean">Save file ↓</button><pre><code>import Std
+
+namespace ProfileCuts
+
+/-- A partition into classes of size h uses h entries at a time on the left, except
+for the left portions of its crossing classes. -/
+theorem noPartition (x h exposed : Nat) (short : exposed &lt; x % h) :
+    ¬ ∃ whole mixed, x = whole*h + mixed ∧ mixed ≤ exposed := by
+  rintro ⟨whole, mixed, eq, le⟩
+  have bound := Nat.mod_le mixed h
+  rw [eq, Nat.add_comm, Nat.mul_comm whole, Nat.add_mul_mod_self_left] at short
+  omega
+
+/-- One generator at a time: the end portion, the beginning portion
+and the full classes in the middle use exactly L places. -/
+theorem fill (L h r : Nat) (pos : 0 &lt; h) (fits : h ≤ L) (small : r &lt; h) :
+    ∃ c, L = (h-r)%h + (r+L)%h + h*c := by
+  by_cases hr : r = 0
+  · subst r
+    exact ⟨L/h, by simpa using (Nat.mod_add_div L h).symm⟩
+  rw [Nat.mod_eq_of_lt (show h-r &lt; h by omega)]
+  have eq := Nat.mod_add_div (r+L) h
+  have lt := Nat.mod_lt (r+L) pos
+  cases hv : (r+L)/h with
+  | zero =&gt; rw [hv, Nat.mul_zero] at eq; omega
+  | succ c =&gt;
+    rw [hv, Nat.mul_succ] at eq
+    exact ⟨c, by omega⟩
+
+theorem half (L h : Nat) (pos : 0 &lt; h) (fits : h ≤ L) :
+    L%h + L%h ≤ L := by
+  have eq := Nat.mod_add_div L h
+  have lt := Nat.mod_lt L pos
+  cases hv : L/h with
+  | zero =&gt; rw [hv, Nat.mul_zero] at eq; omega
+  | succ c =&gt; rw [hv, Nat.mul_succ] at eq; omega
+
+/-- At the modular-inverse cut, the previous suffix for any
+generator has one of these two forms. -/
+theorem previous (L h t a b : Nat) (pos : 0 &lt; h) (fits : h ≤ L)
+    (small : t+t ≤ L) (left : a ≤ t)
+    (form : b = L%h ∨ b = (L-t)%h) : a+b ≤ L := by
+  have := half L h pos fits
+  have := Nat.mod_le (L-t) h
+  omega
+
+/-- The two-prime argument has a nonzero remainder
+in multiples of q*t, where q is the second prime.
+Here the unit is left abstract. -/
+theorem strictGap (a t unit rem : Nat) (bound : a ≤ t)
+    (large : t &lt; unit) (nonzero : rem ≠ 0) (multiple : unit ∣ rem) :
+    a &lt; rem := by
+  exact Nat.lt_of_lt_of_le (Nat.lt_of_le_of_lt bound large)
+    (Nat.le_of_dvd (by omega) multiple)
+
+/-- If s*b and D have the same residue modulo a and D cannot be
+represented by a,b, the least candidate already overshoots. -/
+theorem coinGap (a b D s : Nat) (same : D%a = (s*b)%a)
+    (gap : ¬ ∃ x y, D = x*a + y*b) : D &lt; s*b := by
+  apply Nat.lt_of_not_ge
+  intro h
+  have one := Nat.mod_add_div D a
+  have two := Nat.mod_add_div (s*b) a
+  apply gap
+  refine ⟨D/a - (s*b)/a,s,?_⟩
+  rw [Nat.mul_comm _ a, Nat.mul_sub]
+  omega
+
+#print axioms noPartition
+#print axioms fill
+#print axioms half
+#print axioms previous
+#print axioms strictGap
+#print axioms coinGap
+
+end ProfileCuts
+</code></pre></details><details class="file" id="profile-cuts-README.md"><summary>README.md</summary><button type="button" data-name="README.md">Save file ↓</button><pre><code># Which lengths realize every increasing-root profile?
+
+**Partial classification for Q178.** [Bouvel, Fertin and Vialette, page 33](https://arxiv.org/pdf/2612.05879v1#page=33) ask which lengths realize every upward-closed set of increasing-root counts. Here are proposed answers for several infinite families and a finite classification through one million. The proofs use a construction that interleaves values from adjacent blocks and the [earlier addition theorem](../profile-sums/README.md).
+
+A **$k$-root** of a permutation of length $n$ partitions its entries into $k$ increasing subsequences of size $n/k$. Call a count eligible if $k$ divides $n$ and $1&lt;k&lt;n$. The **profile** lists the eligible counts that work. It is upward closed under divisibility because a class can be cut into equally long pieces. Call a length **universal for profiles** if every such set occurs, allowing a different permutation for each set. This differs from testing every divisor on a single permutation.
+
+## Results at a glance
+
+- Every $n$ with **at most two distinct prime factors** is universal for profiles, with no restriction on the exponents. This includes $1$.
+- No $n$ with **four or more distinct prime factors** is universal for profiles.
+- For three primes $p&lt;q&lt;r$, exactly **18 of 18** upward-closed sets occur at $n=pqr$ if $r$ cannot be written $xp+yq$ for nonnegative integers $x,y$. Otherwise exactly **17 of 18** occur. The exception has minima $p,q$.
+- More generally, at any length, the eligible divisors expressible as nonnegative combinations of **two** eligible counts form a realizable profile. These are exactly the counts forced by that pair.
+- Through $1\,000\,000$ there are **393,793** universal lengths and **606,207** obstructed lengths. Two programs agree on every length. This finite result uses the written theorems below.
+
+For example, 30 fails because $5=2+3$, while 105 succeeds because 7 is a gap for 3 and 5. The [earlier matching note](../profile-sums/README.md) explains why sums matter. The remaining general case involves three odd primes with repeated factors.
+
+## What can prevent a partition?
+
+Suppose a cut after $X$ positions leaves at most $A$ entries on the left that have **at least one** larger entry on the right. For a partition into classes of length $H$, count the entries on the left. Whole classes contribute a multiple of $H$. Every other contribution comes from those at most $A$ entries. Consequently
+
+$$X\bmod H&gt;A\quad\Longrightarrow\quad\text{no partition into classes of length }H.$$
+
+The aim is to control these exposed entries while keeping several desired partitions available.
+
+## Construct the permutation
+
+Let $K$ be the desired minimal counts, all eligible. The empty set uses the decreasing permutation. Otherwise let $k=\min K$ in numerical order and $L=n/k$. Use $k$ consecutive blocks of $L$ positions each. Every block will be increasing. For the boundary after block $i$, define
+
+$$A_i=\max_{j\in K}\bigl(iL\bmod (n/j)\bigr),\qquad
+B_i=\max_{j\in K}\bigl((-iL)\bmod (n/j)\bigr).$$
+
+Use least nonnegative residues, so $A_0=B_0=A_k=B_k=0$. Both quantities are below $L$ and they vanish together.
+
+Build the **value order**, smallest first, of the positions. Start with block 1 in position order. Insert block $i+1$ in two steps.
+
+1. Put its first $L-B_i$ positions before every old position in value order.
+2. If $B_i&gt;0$, place its last $B_i$ positions immediately after the $A_i$-th position of block $i$ in value order. Within each new piece keep position order.
+
+Number the final list from 1 to $n$ to obtain the values. No old comparison changes. The first positions of successive blocks strictly decrease in value, so fewer than $k$ increasing classes cannot cover them. The [constructor](verify.py) uses a linked list.
+
+### Every requested count works
+
+Fix $j\in K$ and $h=n/j\le L$. At boundary $i$ put $r=iL\bmod h$. For $r&gt;0$ join the first $r$ entries of block $i$ to the last $h-r$ of block $i+1$. This is increasing by the insertion rule since $r\le A_i$ and $h-r\le B_i$. For $r=0$ take no crossing class.
+
+In one block, let $s$ be the preceding boundary&#x27;s remainder. The suffix already used has length $(-s)\bmod h$. The prefix to use has length $(s+L)\bmod h$. Their sum is at most $L$ and differs from $L$ by a multiple of $h$. Indeed, for $s&gt;0$ write $s+L=ch+r$ with $c\ge1$. The unused length is $(c-1)h$. For $s=0$ it is $L-(L\bmod h)$. Split the unused middle into full classes. The portions for **different** choices of $j$ may overlap because each partition is made separately.
+
+### A certificate for an unwanted count
+
+For $d\ge k$ put $H=n/d$. Call the following pair of inequalities (1). It suffices to find $1\le i&lt;k$ satisfying
+
+$$A_i+B_{i-1}\le L,\qquad A_i&lt;iL\bmod H.$$
+
+To see why, block $i$ begins with $L-B_{i-1}$ entries below all earlier blocks. Its first $A_i$ positions are therefore the smallest $A_i$ values of the first $iL$ positions. The next block is inserted below all the other old entries. Every subsequent block stays below those same old entries, since each insertion goes at the bottom or immediately after a member of the previous block. Thus at most $A_i$ old entries can participate across this cut. The remainder obstruction applies. Only the chosen cut needs the first inequality. Requiring it at every boundary would discard valid constructions.
+
+**Example.** At $n=72$ request counts 8 and 9. Then $L=9$, and at the first boundary the 9-root uses one entry of block 1 and seven of block 2. For a 12-root one would need classes of length 6. At least $9\bmod6=3$ entries of block 1 would have to cross, but only one can. This excludes a count larger than both requested counts.
+
+## A useful choice of cut
+
+Suppose each requested count is divisible by $a$ or $b$, where $a,b&gt;1$ are coprime, $ab\mid n$ and $a\mid k$. Write $T=n/(ab)$. Assume $2T\le L$. Choose $1\le z&lt;a$ with $zb\equiv1\pmod a$ and take $i=zk/a$. This gives $1\le i&lt;k$ and $X=iL=zn/a$.
+
+For each $j$ divisible by $a$, the class length $h=n/j$ divides $X$. The left request is zero and the preceding right request is $L\bmod h\le L/2$. The latter bound holds because $h\le L$, and either $h\le L/2$ or $L\bmod h=L-h$.
+
+For each $j$ divisible by $b$, the length $h$ divides $n/b$ and $X\equiv T\pmod{n/b}$. The left request is $T\bmod h\le T$. The preceding right request is $(L-T)\bmod h\le L-T$. Thus $A_i\le T$ and $B_{i-1}\le L-T$. It remains only to prove $X\bmod H&gt;T$.
+
+## Every profile for two distinct prime factors
+
+Let $n=p^\alpha q^\beta$. For an unwanted eligible $d=p^u q^v\ge k$, no member of $K$ divides $d$. Each must therefore be divisible by $p^{u+1}$ or by $q^{v+1}$. If one of these powers does not divide $n$, every requested count shares the other power $a$. At $i=k/a$, all requests vanish, while $iL=n/a$ is not divisible by $H=n/d$ because $a\nmid d$. This proves (1). The same shared-factor argument covers a prime power.
+
+Otherwise, by interchanging the names of the primes as necessary, set $a=p^{u+1}\mid k$ and $b=q^{v+1}$. We have $T=n/(ab)=H/(pq)$ and $L\ge H$. At the cut just constructed,
+
+$$X/H=zd/a=zq^v/p.$$
+
+Since $z$ is coprime to $a$, this has nonzero fractional part at least $1/p$. Hence $X\bmod H\ge H/p=qT&gt;T$. This excludes every unwanted count in the **same permutation**, since choosing the cut did not change the construction. Length 1 has an empty divisor set.
+
+## Two generators at any length
+
+The [addition theorem](../profile-sums/README.md) says that every eligible sum of feasible counts, with repetitions allowed, is feasible. It follows by matching entries to equally many slots in the supplied classes. In particular, two counts force all their eligible nonnegative combinations.
+
+If one count divides the other, use equal rising blocks in descending value order at the smaller count. Otherwise write the counts as $ga&lt;gb$ with $\gcd(a,b)=1$, $a&gt;1$. First work at $N=n/g$ with requested counts $a,b$. Then $ab\mid N$, $L=N/a$ and $T=N/(ab)\le L/2$. We show the construction excludes every gap $D\mid N$ with $D\ge a$.
+
+Choose $z$ as above. Set $s=zD\bmod a$. We have $sb\equiv D\pmod a$. If $sb\le D$ then $D=sb+xa$ for some $x\ge0$, impossible for a gap. Thus $sb&gt;D$. The remainder of $X=zN/a$ modulo $H=N/D$ is $Hs/a&gt;N/(ab)=T$, proving (1). Smaller counts fail by the decreasing first entries.
+
+Now take $g$ copies of this word, each earlier copy entirely above each later copy. Every class stays inside a copy. Equal sizes require the total count to be divisible by $g$, with the same number of classes in each copy. Thus exactly the eligible combinations of $ga,gb$ occur.
+
+## Three distinct primes and squarefree length
+
+At $n=pqr$, $p&lt;q&lt;r$, the eligible counts are $p,q,r,pq,pr,qr$. Upward-closed sets are specified by their incomparable minima. The 18 choices comprise the empty choice, six singletons, nine pairs and two triples.
+
+- The empty choice and singletons use decreasingly ordered rising blocks of the appropriate size.
+- For two prime minima the only eligible count outside their upward closure is the remaining prime. By the two-generator result it can be forced only for the pair $p,q$, exactly when $r=xp+yq$.
+- For a prime and the complementary product, the only omitted counts are the prime factors of that product. Both are smaller than the product and neither is divisible by the single prime. For two product minima, every sum is divisible by their shared prime and is at least their smaller minimum. So in either case the two-generator construction gives exactly the desired set.
+- All three prime minima give the full profile, realized by the identity permutation.
+- For all three product minima, $k=pq$ and $L=r$. The first entries rule out $p,q$, and also $r$ if $r&lt;pq$. If $r&gt;pq$, then $A_i,B_i\le q-1$. Choose $i$ with $ir\equiv q\pmod{pq}$, possible since $r$ is coprime to $pq$. At $d=r$ we have $H=pq$ and $A_i&lt;q=ir\bmod H$, with $A_i+B_{i-1}\le 2q-2&lt;r$.
+
+This proves the 17-or-18 rule. With at least four distinct primes $p&lt;q&lt;r&lt;s$ dividing $n$, the product $rs$ is eligible and larger than $pq$. Choose $0\le y&lt;p$ with $yq\equiv rs\pmod p$. Then $rs-yq&gt;0$ is divisible by $p$. Addition forces $rs$ from $p,q$, although their upward closure omits it.
+
+## Finite classification and the remaining question
+
+For three distinct prime factors, consider their full powers in $n$. If any one is a nonnegative combination of the other two **primes**, its absence from the upward closure of those primes proves failure.
+
+For each remaining length, the program checks whether (1) can always be certified. For every eligible $d$ and possible minimum $k&lt;d$ with $k\nmid d$, try the enlarged list
+
+$$\{k\}\cup\{j : j\mid n,\ j&gt;k,\ j\nmid d,\ k\nmid j\}$$
+
+with $j$ restricted to eligible counts. This includes every possible set of minimal counts having smallest element $k$ and excluding $d$. Taking maxima over a larger list only makes (1) harder. A successful cut therefore certifies the same boundary for every such choice of minima. No search over permutations of length one million is needed.
+
+| Lengths from 1 through 1,000,000 | Count | Result |
+|---|---:|---|
+| At most two distinct primes | 367,461 | Universal |
+| Three primes, certified by cuts | 26,332 | Universal |
+| Three primes, forced extra count | 353,388 | Obstructed |
+| At least four distinct primes | 252,819 | Obstructed |
+
+All 303,435 cut tests succeed. A failed test would leave that method inconclusive. We have no proof that the full-power obstruction is the only one at arbitrary lengths. To narrow the remaining cases, write $n=p^\alpha q^\beta r^\gamma$ with $p&lt;q&lt;r$. If no full power is forced then $r^\gamma&lt;pq$ and $q^\beta&lt;pr$ by the same residue argument as for four primes. Thus $\gamma=1$ and $\beta\le2$, since $r^2&gt;pq$ and $q^3&gt;p^2q&gt;pr$. Also $p=2$ is already ruled out by $r=q+2t$. The unsettled family lies among odd lengths $p^\alpha q^\beta r$ with repeated factors passing those tests.
+
+## Reproduce and inspect
+
+Run from this directory with Python 3.10+, a C++17 compiler and Lean 4.37.1. Keep the adjacent [profile-sums](../profile-sums/README.md) folder for the direct search.
+
+```sh
+lean -DwarningAsError=true Cuts.lean
+python3 -I -B verify.py --emit &gt; python.bits
+g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic survey.cpp -o survey
+./survey &gt; cpp.bits
+cmp python.bits cpp.bits
+python3 -I -B independent.py
+```
+
+Bit $n$ (starting at 1) is 1 for a universal length and 0 for an obstruction. The output ends with a newline. Python uses a prime sieve, modular inverses and remainder tests. [survey.cpp](survey.cpp) uses trial division and direct searches for nonnegative coefficients. It compares the last grid points at or below $i/k$ and the first grid points at or above $(i-1)/k$ for each grid of spacing $1/j$. The smallest of the former must be at least the largest of the latter and strictly above $\lfloor id/k\rfloor/d$. These are exactly (1) after dividing lengths by $n$. Including multiples of $k$ is harmless as both endpoints are already on those grids.
+
+[verify.py](verify.py) also checks explicit partitions, actual exposed entries and the two-generator formula on small inputs. [independent.py](independent.py) asks an inversion-graph solver to recover the profile from each of 276 permutations. [Cuts.lean](Cuts.lean) checks six arithmetic steps, including the remainder contradiction, filling one block, and the gap inequality. The insertion argument, prime-factor cases and reduction to the finite tests are written proofs. The million-length computation is reproducible, outside Lean. These are proposed results with no priority claim.
+</code></pre></details><details class="file" id="profile-cuts-independent.py"><summary>independent.py</summary><button type="button" data-name="independent.py">Save file ↓</button><pre><code>&quot;&quot;&quot;Recover actual profiles by searching partitions without the cut criterion.&quot;&quot;&quot;
+
+import runpy
+from itertools import product
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+
+
+def run():
+    construct = runpy.run_path(str(ROOT / &quot;verify.py&quot;))[&quot;construct&quot;]
+    # The earlier solver knows only about inversion neighborhoods.
+    possible = runpy.run_path(str(ROOT.parent / &quot;profile-sums&quot; / &quot;independent.py&quot;))[
+        &quot;possible&quot;
+    ]
+    cases = pairs = 0
+    for n in [*range(2, 41), 48, 60, 72, 105]:
+        ds = [d for d in range(2, n) if not n % d]
+        tested = 0
+        for bits in product([False, True], repeat=len(ds)):
+            desired = {d for d, on in zip(ds, bits) if on}
+            # Restrict to profiles closed under all representable sums,
+            # allowing intermediate values that are not divisors.
+            sums = {0}
+            for v in range(1, n):
+                if any(v - d in sums for d in desired):
+                    sums.add(v)
+            if sums.intersection(ds) != desired:
+                continue
+            minimal = tuple(
+                d
+                for d in sorted(desired)
+                if not any(d != a and d % a == 0 for a in desired)
+            )
+            if n == 60 and len(minimal) &gt; 2:
+                continue
+            word = construct(n, minimal)
+            assert sorted(word) == list(range(1, n + 1))
+            actual = {d for d in ds if possible(word, d)}
+            assert actual == desired, (n, minimal, actual, desired)
+            pairs += len(ds)
+            tested += 1
+        cases += tested
+        print(n, tested, flush=True)
+    print(cases, &quot;permutations,&quot;, pairs, &quot;independent decisions&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    if not __debug__:
+        raise SystemExit(&quot;Enable assertions&quot;)
+    run()
+</code></pre></details><details class="file" id="profile-cuts-survey.cpp"><summary>survey.cpp</summary><button type="button" data-name="survey.cpp">Save file ↓</button><pre><code>// Independent replay, C++17. Write one bit per length, in increasing order.
+#include &lt;algorithm&gt;
+#include &lt;array&gt;
+#include &lt;cstdint&gt;
+#include &lt;iostream&gt;
+#include &lt;stdexcept&gt;
+#include &lt;vector&gt;
+
+using I = std::int64_t;
+constexpr I limit = 1000000;
+
+struct Ratio {
+    I top, bottom;
+    bool operator&lt;(Ratio other) const {
+        return top * other.bottom &lt; other.top * bottom;
+    }
+};
+
+// Express the two cut tests on the unit interval. Here a grid with j
+// parts has points t/j. All cross products are bounded by limit^2.
+bool separates(const std::vector&lt;I&gt;&amp; ds, I k, I d) {
+    for (I i = k - 1; i &gt; 0; --i) {
+        Ratio lower{0, 1}, upper{1, 1};
+        for (I j : ds) {
+            if (j &lt; k || d % j == 0) continue;
+            // Include multiples of k too. Their bounds are redundant.
+            lower = std::max(lower, Ratio{((i-1)*j + k-1)/k, j});
+            upper = std::min(upper, Ratio{i*j/k, j});
+        }
+        if (!(upper &lt; lower) &amp;&amp; Ratio{i*d/k, d} &lt; upper) return true;
+    }
+    return false;
+}
+
+bool sums(I x, I a, I b) {
+    if (a &gt; b) std::swap(a,b);
+    for (I rest = x; rest &gt;= 0; rest -= b)
+        if (rest % a == 0) return true;
+    return false;
+}
+
+bool check(I n, I&amp; tests) {
+    // Trial division, independent of the smallest-prime-factor sieve.
+    I left = n;
+    std::array&lt;I,4&gt; p{}, power{};
+    int len = 0;
+    for (I f = 2; f*f &lt;= left; ++f) {
+        if (left % f) continue;
+        p[len] = f;
+        power[len] = 1;
+        do {
+            power[len] *= f;
+            left /= f;
+        } while (left % f == 0);
+        if (++len == 4) return false;
+    }
+    if (left &gt; 1) {
+        p[len] = power[len] = left;
+        ++len;
+    }
+    if (len &lt;= 2) return true;
+    if (len == 4) return false;
+    for (int j = 0; j &lt; 3; ++j)
+        if (sums(power[j], p[(j+1)%3], p[(j+2)%3])) return false;
+
+    std::vector&lt;I&gt; ds;
+    for (I t = 2; t*t &lt;= n; ++t) {
+        if (n % t) continue;
+        ds.push_back(t);
+        if (t*t != n) ds.push_back(n/t);
+    }
+    for (I k : ds) for (I d : ds) {
+        if (k &gt;= d || d % k == 0) continue;
+        if (!separates(ds,k,d)) {
+            std::cerr &lt;&lt; &quot;Undecided n=&quot; &lt;&lt; n &lt;&lt; &quot; k=&quot; &lt;&lt; k &lt;&lt; &quot; d=&quot; &lt;&lt; d &lt;&lt; &#x27;\n&#x27;;
+            throw std::runtime_error(&quot;missing certificate&quot;);
+        }
+        ++tests;
+    }
+    return true;
+}
+
+int main() {
+    I tests = 0, yes = 0;
+    for (I n = 1; n &lt;= limit; ++n) {
+        const bool universal = check(n, tests);
+        yes += universal;
+        std::cout &lt;&lt; (universal ? &#x27;1&#x27; : &#x27;0&#x27;);
+    }
+    std::cout &lt;&lt; &#x27;\n&#x27;;
+    std::cerr &lt;&lt; tests &lt;&lt; &quot; grid separations, &quot; &lt;&lt; yes &lt;&lt; &quot; universal, &quot;
+              &lt;&lt; limit-yes &lt;&lt; &quot; obstructed\n&quot;;
+}
+</code></pre></details><details class="file" id="profile-cuts-verify.py"><summary>verify.py</summary><button type="button" data-name="verify.py">Save file ↓</button><pre><code>&quot;&quot;&quot;Construct increasing-root witnesses and check universality up to 10**6.
+
+Standard Python 3.10+. Run with --emit to also print the classification
+as a string of bits in order from n=1 to n=1,000,000 on stdout.
+&quot;&quot;&quot;
+
+import sys
+from array import array
+from collections import Counter
+from itertools import combinations
+from math import gcd, isqrt
+
+LIMIT = 10**6
+
+
+def bounds(n, keys, i):
+    &quot;&quot;&quot;Number of exposed entries on the two sides of boundary i.&quot;&quot;&quot;
+    x = i * (n // keys[0])
+    return (max(x % (n // k) for k in keys), max((-x) % (n // k) for k in keys))
+
+
+def construct(n, keys):
+    &quot;&quot;&quot;One-based values, zero-based positions. keys are the minimal counts.&quot;&quot;&quot;
+    keys = sorted(keys)
+    if not keys:
+        return tuple(range(n, 0, -1))
+    if any(k &lt;= 1 or k &gt;= n or n % k for k in keys):
+        raise ValueError(&quot;Use proper nontrivial divisors&quot;)
+    L = n // keys[0]
+    # Linked list of positions in increasing value order. n is the end tag.
+    nxt = list(range(1, n + 1))
+    head = 0
+    nxt[L - 1] = n
+    for i in range(1, keys[0]):
+        a, b = bounds(n, keys, i)
+        start = i * L
+        if b:
+            pivot = start - L + a - 1
+            nxt[start + L - 1] = nxt[pivot]
+            nxt[pivot] = start + L - b
+        nxt[start + L - b - 1] = head
+        head = start
+    word = [0] * n
+    for value in range(1, n + 1):
+        assert head &lt; n and not word[head]
+        word[head] = value
+        head = nxt[head]
+    assert head == n
+    return tuple(word)
+
+
+def cut(n, keys, d):
+    &quot;&quot;&quot;A sufficient negative certificate. None means no certificate found.&quot;&quot;&quot;
+    k = keys[0]
+    L = n // k
+    H = n // d
+    for i in range(1, k):
+        need = (i * L) % H
+        if not need:
+            continue
+        a = max(i * L % (n // j) for j in keys)
+        if a &lt; need and a + max((1 - i) * L % (n // j) for j in keys) &lt;= L:
+            return i
+    return None
+
+
+def factors(n, spf):
+    out = []
+    while n &gt; 1:
+        p = spf[n]
+        power = 1
+        while n % p == 0:
+            power *= p
+            n //= p
+        out.append((p, power))
+    return out
+
+
+def divisors(fs):
+    ds = [1]
+    for p, power in fs:
+        old = ds.copy()
+        h = p
+        while h &lt;= power:
+            ds.extend(d * h for d in old)
+            h *= p
+    return sorted(ds)[1:-1]
+
+
+def generated(x, a, b):
+    &quot;&quot;&quot;Existence of a nonnegative representation, for coprime a,b.&quot;&quot;&quot;
+    return a * (x * pow(a, -1, b) % b) &lt;= x
+
+
+def classify(fs, stats):
+    if len(fs) &lt;= 2:
+        stats[&quot;at most two&quot;] += 1
+        return True
+    if len(fs) &gt;= 4:
+        stats[&quot;at least four&quot;] += 1
+        return False
+    for i, (_, power) in enumerate(fs):
+        if generated(power, fs[(i + 1) % 3][0], fs[(i + 2) % 3][0]):
+            stats[&quot;three, obstruction&quot;] += 1
+            return False
+    # Check every d and every possible smallest generator k below d.
+    # The union of all possible minima gives the hardest inequalities.
+    n = fs[0][1] * fs[1][1] * fs[2][1]
+    ds = divisors(fs)
+    for d in ds:
+        possible = [j for j in ds if d % j]
+        for k in possible:
+            if k &gt; d:
+                break
+            keys = [k] + [j for j in possible if j &gt; k and j % k]
+            if cut(n, keys, d) is None:
+                raise ArithmeticError(&quot;undecided&quot;, n, d, k, keys)
+            stats[&quot;cuts&quot;] += 1
+    stats[&quot;three, certified&quot;] += 1
+    return True
+
+
+def survey(limit):
+    spf = array(&quot;I&quot;, range(limit + 1))
+    for i in range(2, isqrt(limit) + 1):
+        if spf[i] == i:
+            for j in range(i * i, limit + 1, i):
+                if spf[j] == j:
+                    spf[j] = i
+    stats = Counter()
+    bits = bytearray()
+    for n in range(1, limit + 1):
+        bits.append(48 + classify(factors(n, spf), stats))
+    print(dict(stats), file=sys.stderr)
+    print(&quot;universal&quot;, bits.count(49), &quot;obstructed&quot;, bits.count(48), file=sys.stderr)
+    return bits
+
+
+def check_positive(w, keys):
+    &quot;&quot;&quot;Reconstruct the exact partition for each requested generator.&quot;&quot;&quot;
+    n = len(w)
+    k = keys[0]
+    L = n // k
+    for j in keys:
+        h = n // j
+        groups = []
+        for i in range(k):
+            lo = i * L
+            hi = lo + L
+            take = (-lo) % h
+            give = hi % h
+            assert take + give &lt;= L
+            if give:
+                groups.append(w[lo : lo + give] + w[hi + L - (h - give) : hi + L])
+            for pos in range(lo + give, hi - take, h):
+                groups.append(w[pos : pos + h])
+        assert len(groups) == j and all(
+            len(g) == h and sorted(g) == list(g) for g in groups
+        )
+        assert sorted(x for g in groups for x in g) == list(range(1, n + 1))
+
+
+def check_constructions():
+    tests = overlaps = 0
+    for n in (36, 72, 100, 105, 144, 216, 225, 315, 432, 864):
+        ds = [d for d in range(2, n) if not n % d]
+        for t in range(1, len(ds) + 1):
+            found = False
+            for keys in combinations(ds, t):
+                if any(b % a == 0 for a, b in combinations(keys, 2)):
+                    continue
+                found = True
+                w = construct(n, keys)
+                check_positive(w, keys)
+                k = keys[0]
+                L = n // k
+                assert all(w[i * L] &lt; w[(i - 1) * L] for i in range(1, k))
+                overlaps += any(
+                    bounds(n, keys, i)[0] + bounds(n, keys, i - 1)[1] &gt; L
+                    for i in range(1, k)
+                )
+                for d in ds:
+                    if d &lt; k or any(d % j == 0 for j in keys):
+                        continue
+                    i = cut(n, keys, d)
+                    assert i is not None, (n, keys, d)
+                    stop = i * L
+                    right_max = max(w[stop:])
+                    assert sum(x &lt; right_max for x in w[:stop]) &lt; stop % (n // d)
+                tests += 1
+            if not found:
+                break
+    print(tests, &quot;constructions including&quot;, overlaps, &quot;with overlap&quot;, file=sys.stderr)
+
+
+def check_pairs():
+    pairs = 0
+    for n in range(2, 301):
+        ds = [d for d in range(2, n) if n % d == 0]
+        for a, b in combinations(ds, 2):
+            if b % a == 0:
+                continue
+            keys = (a, b)
+            g = gcd(a, b)
+            for d in ds:
+                if d &gt;= a and (d % g or not generated(d // g, a // g, b // g)):
+                    assert cut(n, keys, d) is not None, (n, a, b, d)
+            pairs += 1
+    print(pairs, &quot;two-generator cases through length 300&quot;, file=sys.stderr)
+
+
+if __name__ == &quot;__main__&quot;:
+    if not __debug__:
+        raise SystemExit(&quot;Enable assertions&quot;)
+    check_constructions()
+    check_pairs()
+    result = survey(LIMIT)
+    if &quot;--emit&quot; in sys.argv:
+        sys.stdout.buffer.write(result + b&quot;\n&quot;)
+</code></pre></details>
+<p><a href="#index">← Back to the index</a></p></article>
+<article id="profile-sums" hidden>
+<a class="back" href="#index">← Question index</a>
+<div class="label">2612.05879v1 · §5.2, realizable profiles </div>
 <h1>The first missing increasing-root profile occurs at length 30</h1>
 <aside><b>Verification scope</b><br>Proposed partial classification. Lean checks the weight sum, the neighbor inequality under incidence hypotheses, the odd difference and a conditional contradiction at 30. The matching argument and constructions are written. A separate search uses inversion neighborhoods. <a href="#profile-sums-files">Source files ↓</a></aside>
-<p><strong>Partial answer to Q178.</strong> <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.05879v1#page=33">Bouvel, Fertin and Vialette, page 33</a> ask when every upward-closed divisor profile can occur. We propose a general necessary condition, classify all profiles containing 2, and classify all profiles at lengths <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>p</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">2pq</annotation></semantics></math> for distinct odd primes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p&lt;q</annotation></semantics></math>. The general classification by length remains open here.</p>
+<aside>Follow-up · <a href="#profile-cuts">Which lengths realize every increasing-root profile?</a></aside><p><strong>Partial answer to Q178.</strong> <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.05879v1#page=33">Bouvel, Fertin and Vialette, page 33</a> ask when every upward-closed divisor profile can occur. We propose a general necessary condition, classify all profiles containing 2, and classify all profiles at lengths <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>p</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">2pq</annotation></semantics></math> for distinct odd primes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p&lt;q</annotation></semantics></math>. The general classification by length remains open here.</p>
 <p>A <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-root is a partition of the entries of a permutation of length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> into <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> increasing subsequences, called classes, of equal size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">n/k</annotation></semantics></math>. Its profile lists all feasible counts <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> among the divisors <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>&lt;</mo><mi>k</mi><mo>&lt;</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">1&lt;k&lt;n</annotation></semantics></math>. By <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.05879v1#page=31">Lemma 5.1</a>, a feasible count forces each eligible multiple, by splitting each class. This is upward closure in the divisibility order.</p>
 <p>At length 30 the set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>10</mn><mo>,</mo><mn>15</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{2,3,6,10,15\}</annotation></semantics></math> is upward closed. Yet it is impossible. Given a 2-root and a 3-root, one can always make a 5-root. The key is to select <strong>six entries from each of the five old classes</strong>, with no entry selected twice.</p>
 <h2 id="profile-sums-add-the-counts">Add the counts</h2>
@@ -33159,7 +33863,7 @@ if __name__ == &quot;__main__&quot;:
 <div class="label">2612.05879v1 · §5.2, realizable profiles </div>
 <h1>Realizing every increasing-root profile at lengths pᵃq</h1>
 <aside><b>Verification scope</b><br>Lean checks the lemmas identified in the note. The remaining argument is written out, with a separate Python check. <a href="#prime-strip-profiles-files">Source files ↓</a></aside>
-<aside>Follow-up · <a href="#profile-sums">The first missing increasing-root profile occurs at length 30</a></aside><p>Mathilde Bouvel, Guillaume Fertin and Stéphane Vialette ask which lengths realize every upward-closed subset of the divisor poset in <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.05879v1#page=33"><em>Equitable Increasing Decompositions of Permutations</em>, §5.2, PDF p. 33</a>. The paper confirms n = 12 by a complete search.</p>
+<aside>Follow-up · <a href="#profile-cuts">Which lengths realize every increasing-root profile?</a></aside><p>Mathilde Bouvel, Guillaume Fertin and Stéphane Vialette ask which lengths realize every upward-closed subset of the divisor poset in <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.05879v1#page=33"><em>Equitable Increasing Decompositions of Permutations</em>, §5.2, PDF p. 33</a>. The paper confirms n = 12 by a complete search.</p>
 <p><strong>Result.</strong> This holds for every n = pᵃq with distinct primes p, q and a ≥ 1. The proof constructs a witness directly. The general question for unrestricted n remains open here.</p>
 <p>A root count k means a partition into k increasing subsequences, all of length n/k. We consider only divisors strictly between 1 and n. Any multiple of a feasible count that divides n is feasible by cutting the subsequences into shorter pieces.</p>
 <h2 id="prime-strip-profiles-reduction-to-two-counts">Reduction to two counts</h2>
@@ -66470,6 +67174,99 @@ all('button[data-name]').forEach(b=>b.onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b.nextElementSibling.textContent],{type:'text/plain;charset=utf-8'}));
  a.download=b.dataset.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 });
+// Q178. Factor a length and replay the finite classification rule.
+function profileLength(n){
+ if(!Number.isInteger(n)||n<1||n>1000000)return null;
+ const primes=[],powers=[];
+ let x=n;
+ for(let p=2;p*p<=x;p+=(p===2?1:2)){
+   if(x%p)continue;
+   let h=1;
+   do{h*=p;x/=p}while(x%p===0);
+   primes.push(p);powers.push(h);
+ }
+ if(x>1){primes.push(x);powers.push(x)}
+ const result={yes:true,primes,powers};
+ function obstruction(d,a,b){
+   for(let y=0;y<a&&y*b<=d;y++){
+     const r=d-y*b;
+     if(r%a===0){
+       result.yes=false;
+       result.forced=[d,a,b,r/a,y];
+       return true;
+     }
+   }
+   return false;
+ }
+ if(primes.length>3)obstruction(primes[2]*primes[3],primes[0],primes[1]);
+ if(primes.length===3){
+   for(let i=2;i>=0;i--){
+     if(obstruction(powers[i],primes[(i+1)%3],primes[(i+2)%3]))break;
+   }
+ }
+ return result;
+}
+if ($('profile-cuts')) {
+ const demo=document.createElement('figure');
+ demo.id='lengthDemo';
+ demo.className='wordDemo';
+ demo.innerHTML=`<div class="label">Q178 &nbsp; / &nbsp; Length explorer</div>
+ <h3>Can every upward-closed profile occur?</h3>
+ <p>Try a positive integer up to 1,000,000. Each dot below represents one length. Choose a dot to inspect the reason.</p>
+ <div class="stackRow"><label>Length <input id="lengthN" type="number" min="1" max="1000000" value="30" step="1"></label>
+ <div id="lengthExamples"></div></div>
+ <div id="lengthDots"></div>
+ <div class="lengthKey"><b>✓</b> All profiles <b>×</b> Missing profile</div>
+ <div id="lengthAnswer" aria-live="polite"><div id="lengthFactors"></div>
+ <output id="lengthResult"></output><p id="lengthReason"></p></div>
+ <p><a href="#profile-sums">See how 2 and 3 force 5 at length 30 →</a></p>`;
+ $('profile-cuts').querySelector('h2').before(demo);
+ const field=$('lengthN'), dots=$('lengthDots');
+ function choose(n){field.value=n;show()}
+ for(const n of [30,72,105,210,315]){
+   const button=document.createElement('button');
+   button.textContent=n;button.onclick=()=>choose(n);
+   $('lengthExamples').append(button);
+ }
+ function show(){
+   const n=field.valueAsNumber, answer=profileLength(n);
+   const msg=$('lengthResult'), why=$('lengthReason'), factors=$('lengthFactors');
+   field.setAttribute('aria-invalid',String(!answer));
+   dots.replaceChildren();
+   if(!answer){
+     factors.textContent='';why.textContent='';
+     msg.textContent='Enter a whole number from 1 to 1,000,000.';
+     return;
+   }
+   const first=1+20*Math.floor((n-1)/20);
+   for(let j=first;j<first+20;j++){
+     const button=document.createElement('button');
+     const yes=profileLength(j).yes;
+     button.className=yes?'possible':'missing';
+     button.innerHTML='<span>'+(yes?'✓':'×')+'</span>'+j;
+     button.setAttribute('aria-label',j+(yes?' · all profiles':' · missing profile'));
+     button.setAttribute('aria-pressed',String(j===n));
+     button.onclick=()=>{choose(j);dots.children[j-first].focus({preventScroll:true})};
+     dots.append(button);
+   }
+   const {primes,powers,forced}=answer;
+   factors.textContent=n>1?'Prime powers   '+powers.join(' × '):'No prime factors';
+   msg.textContent=n+(answer.yes?' · Every upward-closed profile occurs.':' · One or more profiles are impossible.');
+   if(forced){
+     const [d,a,b,x,y]=forced;
+     why.textContent='Asking for '+a+' and '+b+' classes forces '+d+' because '+d+' = '+x+' × '+a+' + '+y+' × '+b+'. The profile listing just their eligible multiples leaves out '+d+'.';
+   }else if(n<=2||primes.length===1&&powers[0]===primes[0]){
+     why.textContent='There are no eligible counts, so only the empty profile is needed.';
+   }else if(primes.length<=2){
+     why.textContent='The construction works for any exponents on at most two distinct primes.';
+   }else if(primes.every((p,i)=>p===powers[i])){
+     why.textContent='All 18 profiles occur. '+primes[2]+' cannot be written as a sum of copies of '+primes[0]+' and '+primes[1]+'.';
+   }else{
+     why.textContent='No full prime power is forced by the other two primes. The finite survey verifies every required cut at this length. The general case beyond the survey remains open here.';
+   }
+ }
+ field.oninput=show;show();
+}
 // Q178. Each old class must keep six entries. A column gives four to the rows.
 if ($('profile-sums')) {
  const demo=document.createElement('figure');

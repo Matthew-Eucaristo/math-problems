@@ -1,5 +1,6 @@
-"""Replay the padding and partition examples against the Python proofs."""
+"""Verify the profile explorer, padding and partition examples."""
 
+import hashlib
 import runpy
 import shutil
 from math import factorial
@@ -96,9 +97,66 @@ def check_counts(page, slots):
     return tests
 
 
-def check_tables(page):
+def check_lengths(page, full):
     page.evaluate("location.hash='q178'")
     page.click("#q178 .cta")
+    page.wait_for_selector("#lengthDots")
+    if full:
+        bits = page.evaluate("""()=>{
+            const out=new Uint8Array(1000001);
+            for(let n=1;n<=1000000;n++){
+                const v=profileLength(n);
+                if(v.powers.reduce((x,y)=>x*y,1)!==n)throw Error("factorization "+n);
+                if(!v.yes){
+                    const [d,a,b,x,y]=v.forced;
+                    if(x*a+y*b!==d || x<1 || y<1 || n%d || n%a || n%b || d%a===0 || d%b===0 || d>=n)
+                        throw Error("invalid obstruction "+n);
+                }
+                out[n-1]=v.yes?49:48;
+            }
+            out[1000000]=10;
+            return new TextDecoder().decode(out);
+        }""")
+        assert (
+            hashlib.sha256(bits.encode()).hexdigest()
+            == "f158b52187c015f01f9bc8d5ae2cddec834530f8a8abfb01e05bd66d56a5c340"
+        )
+        print("All 1,000,000 browser decisions match the Python and C++ digest.")
+    for n, reason in (
+        (30, "5 = 1 × 2 + 1 × 3"),
+        (72, "at most two"),
+        (105, "All 18"),
+        (210, "forces 35"),
+        (315, "finite survey"),
+    ):
+        page.locator("#lengthExamples").get_by_text(str(n), exact=True).click()
+        assert page.input_value("#lengthN") == str(n)
+        assert reason in page.inner_text("#lengthReason"), (
+            n,
+            page.inner_text("#lengthReason"),
+        )
+        assert page.locator("#lengthDots button").count() == 20
+        assert (
+            page.locator("#lengthDots [aria-pressed=true]")
+            .get_attribute("aria-label")
+            .startswith(f"{n} ·")
+        )
+    page.fill("#lengthN", "1000000")
+    assert "Every upward" in page.inner_text("#lengthResult")
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    page.locator("#lengthDots button").first.click()
+    assert page.input_value("#lengthN") == "999981"
+    for bad in ("0", "1.5", "1000001", ""):
+        page.fill("#lengthN", bad)
+        assert page.locator("#lengthN").get_attribute("aria-invalid") == "true"
+        assert not page.locator("#lengthDots button").count()
+    page.fill("#lengthN", "1")
+    assert "empty profile" in page.inner_text("#lengthReason")
+    page.fill("#lengthN", "30")
+    page.click('#lengthDemo a[href="#profile-sums"]')
+
+
+def check_tables(page):
     page.wait_for_selector("#hallGrid")
     cases = page.evaluate("""()=>{
       const input=document.querySelector('#hallTable');
@@ -142,6 +200,7 @@ def run():
             page.set_viewport_size({"width": width, "height": 900})
             a = check_padding(page, pad)
             b = check_counts(page, slots)
+            check_lengths(page, width == 390)
             c = check_tables(page)
             print(
                 f"{width}px, {a} padding examples, {b} partition lists and {c} matching tables checked."
