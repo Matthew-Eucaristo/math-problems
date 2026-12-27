@@ -1,4 +1,4 @@
-// Exact exclusions for T17 and T22. C++20. Keep assertions enabled.
+// Exact exclusions for T17, T22, T23 and T24. C++20. Keep assertions enabled.
 #ifdef NDEBUG
 #error Assertions are part of this check
 #endif
@@ -10,11 +10,13 @@
 #include <map>
 #include <set>
 #include <string>
+#include <unordered_map>
+#include <unordered_set>
 #include <utility>
 #include <vector>
 using namespace std;
 
-using Mask = bitset<484>;
+using Mask = bitset<576>;
 using Cell = array<int,3>;
 using Shape = vector<int>;
 struct Tile { Mask cells; int loss; };
@@ -90,27 +92,43 @@ struct Board {
     // Record the whole union of footprints touching the tip. Equality
     // of a union AND loss makes two partial partitions interchangeable.
     vector<vector<Mask>> profiles(int rows,int limit) const {
+        // Bits are relative to the next cell to scan. Check the window
+        // against every actual placement before the search.
+        using Window=bitset<128>;
         int area=rows*rows;
-        vector<vector<Tile>> start(area);
-        for (auto &t:tiles) for (int i=0; i<area; ++i) if (t.cells[i]) {
-            start[i].push_back(t);
-            break;
+        vector<vector<pair<Window,int>>> start(area);
+        for (const auto &[p,d]:tiles) {
+            for (int i=0; i<area; ++i) if (p[i]) {
+                Window m;
+                for (int j=i; j<N; ++j) if (p[j]) {
+                    assert(j-i<int(m.size()));
+                    m.set(j-i);
+                }
+                start[i].emplace_back(m,d);
+                break;
+            }
         }
-        // Exact keys even when the masks extend beyond one machine word.
-        using State=pair<string,int>;
-        set<State> states={{Mask().to_string(),0}};
+        using Levels=vector<unordered_set<Window>>;
+        Levels states(limit+1);
+        states[0].insert(Window());
         for (int i=0; i<area; ++i) {
-            set<State> next;
-            for (auto &[key,d]:states) {
-                Mask m(key);
-                if (m[i]) next.emplace(key,d);
-                else for (auto &[p,w]:start[i])
-                    if (d+w<=limit && (p&m).none()) next.emplace((p|m).to_string(),d+w);
+            Levels next(limit+1);
+            for (int d=0; d<=limit; ++d) for (const auto &m:states[d]) {
+                if (m[0]) next[d].insert(m>>1);
+                else for (const auto &[p,w]:start[i])
+                    if (d+w<=limit && (p&m).none()) next[d+w].insert((p|m)>>1);
             }
             states.swap(next);
         }
         vector<vector<Mask>> ans(limit+1);
-        for (auto &[key,d]:states) ans[d].emplace_back(key);
+        for (int d=0; d<=limit; ++d) for (const auto &m:states[d]) {
+            Mask p=tip(0,rows);
+            for (int i=0; i<int(m.size()); ++i) if (m[i]) {
+                assert(i+area<N);
+                p.set(i+area);
+            }
+            ans[d].push_back(p);
+        }
         return ans;
     }
 };
@@ -231,7 +249,83 @@ void check17() {
     }
 }
 
+// A trace retains exactly those occupied cells which a side test sees.
+struct Traces {
+    unordered_map<Mask,int> index;
+    vector<Mask> masks;
+    int id(const Mask &p) {
+        auto [it,fresh]=index.emplace(p,int(masks.size()));
+        if (fresh) masks.push_back(p);
+        return it->second;
+    }
+};
+
+// Test AB, BC, CA in cyclic order. Each test may choose its own extension.
+void sides(int n, size_t numTiles, const vector<size_t> &expected) {
+    Board b(n);
+    assert(b.tiles.size()==numTiles);
+    Mask A=b.tip(0,11), B=b.tip(1,11), C=b.tip(2,11);
+    auto core=A|B|C;
+    for (const auto &t:b.tiles) {
+        if ((t.cells&A).any()) assert((t.cells&B).none());
+        if ((t.cells&C).any()) assert((t.cells&b.band(2,6)).none());
+    }
+    auto lists=b.profiles(11,4);
+    for (int d=0; d<4; ++d) assert(lists[d].empty());
+    using Oriented=pair<Mask,Mask>;
+    vector<Oriented> live;
+    for (const auto &m:lists[4]) live.emplace_back(m,b.turn(m));
+    assert(live.size()==70372);
+    int width=2;
+    for (size_t count:expected) {
+        Mask band=b.band(2,++width)&~core;
+        Search fill(b,core,band,[](Tile t){return t.loss==0;});
+        Mask view=band;
+        for (int i:fill.order) for (const auto &t:fill.opts[i]) view|=t.cells;
+        Traces out,in;
+        vector<pair<int,int>> labels;
+        for (const auto &[a,r]:live)
+            labels.emplace_back(out.id(a&view),in.id(r&view));
+
+        // Row i of fits lists the incoming traces compatible with
+        // outgoing trace i. The capacity is checked, never a cutoff.
+        using Row=bitset<2048>;
+        int m=int(out.masks.size()), k=int(in.masks.size());
+        assert(m<=int(Row().size()) && k<=int(Row().size()));
+        vector<Row> fits(m), turns(k), back(m);
+        for (auto [x,y]:labels) { turns[y].set(x); back[x].set(y); }
+        vector<Row> next(m),prev(k);
+        for (int x=0; x<m; ++x) for (int y=0; y<k; ++y) {
+            const auto &u=out.masks[x], &v=in.masks[y];
+            if ((u&v).any() || !fill.possible(u|v)) continue;
+            fits[x].set(y);
+            next[x]|=turns[y];
+            prev[y]|=back[x];
+        }
+
+        // For fixed profile i, choose the outgoing trace of j among
+        // successors of i. It must fit an incoming trace of some k
+        // that can precede i. Repeated indices are allowed.
+        vector<Oriented> keep;
+        for (size_t i=0; i<labels.size(); ++i) {
+            auto [x,y]=labels[i];
+            for (int j=0; j<m; ++j)
+                if (next[x][j] && (fits[j]&prev[y]).any()) {
+                    keep.push_back(live[i]);
+                    break;
+                }
+        }
+        live.swap(keep);
+        cout<<"T"<<n<<" width "<<width<<", trace counts "<<m<<"/"<<k
+            <<", surviving profiles "<<live.size()<<endl;
+        assert(live.size()==count);
+    }
+    assert(live.empty());
+}
+
 int main() {
     check22();
     check17();
+    sides(23,28874,{7327,984,0});
+    sides(24,31743,{10967,1205,653,0});
 }

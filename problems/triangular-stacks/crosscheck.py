@@ -251,8 +251,119 @@ def solve(n):
         print("17: extra budget", slack, "rejected", count, flush=True)
 
 
+def check_bands(n):
+    """Rebuild the profiles, then test three consecutive side relations."""
+    cost = catalogue(n)
+    assert len(cost) == {23: 28874, 24: 31743}[n]
+    frontier = profiles(cost, 11, 4)
+    assert len(frontier) == 70372 and all(d == 4 for _, d in frontier)
+    # The first coordinate singles out the top corner. Rotation takes
+    # that corner to the next one. Keep the order of every side cyclic.
+    row = [isqrt(i) for i in range(n * n)]
+    offset = [i - r * r for i, r in enumerate(row)]
+    c = [r - (j + 1) // 2 for r, j in zip(row, offset)]
+    turn = [
+        1 << ((n - 1 - z) ** 2 + 2 * (n - 1 - r) + j % 2)
+        for r, j, z in zip(row, offset, c)
+    ]
+
+    def rotate(p):
+        return sum(turn[i] for i in bits(p))
+
+    a = (1 << 121) - 1
+    b = rotate(a)
+    opposite = rotate(b)
+    core = a | b | opposite
+    assert all(not (p & a and p & b) for p in cost)
+    assert all(not (p & opposite and any(c[i] < 6 for i in bits(p))) for p in cost)
+    zero = [p for p, d in cost.items() if d == 0 and not p & core]
+    live = [(p, rotate(p)) for p, _ in frontier]
+    counts = {23: [59156, 7327, 984, 0], 24: [43858, 10967, 1205, 653, 0]}
+
+    for width, expected in enumerate(counts[n], 2):
+        live = side_pass(live, width, core, c, zero)
+        print(n, "width", width, "profiles", len(live), flush=True)
+        assert len(live) == expected
+    assert not live
+
+
+def side_pass(live, width, core, c, zero):
+    # Only keep cells in a side band outside the tips, plus any cell
+    # a zero footprint touching that band could occupy.
+    target = sum(1 << i for i, z in enumerate(c) if z < width) & ~core
+    tiles = [p for p in zero if p & target]
+    view = target
+    for p in tiles:
+        view |= p
+    # Number the required cells from the side inwards. Then the
+    # least significant missing bit chooses a fixed branching cell.
+    ordered = sorted(bits(target), key=c.__getitem__) + list(bits(view ^ target))
+    move = {v: 1 << j for j, v in enumerate(ordered)}
+
+    def compact(p):
+        return sum(move[i] for i in bits(p & view))
+
+    needed = (1 << target.bit_count()) - 1
+    universe = (1 << len(ordered)) - 1
+    choices = [[] for _ in range(target.bit_count())]
+    for p in map(compact, tiles):
+        for i in bits(p & needed):
+            choices[i].append(p)
+
+    @lru_cache(1200000)
+    def cover(free):
+        if not free & needed:
+            return True
+        for p in choices[(free & -free).bit_length() - 1]:
+            if free & p == p and cover(free ^ p):
+                return True
+        return False
+
+    # At a tip the same full profile must supply both its traces.
+    # A path alternates side completions and turns through a tip.
+    traces = [(compact(p), compact(q)) for p, q in live]
+    turns = {}
+    for x, y in traces:
+        turns.setdefault(y, set()).add(x)
+    incoming = {y: 1 << i for i, y in enumerate(turns)}
+    relation = {}
+    for x, _ in traces:
+        if x in relation:
+            continue
+        relation[x] = sum(
+            bit
+            for y, bit in incoming.items()
+            if not (x & y) and cover(universe ^ (x | y))
+        )
+    cover.cache_clear()
+    # Compose one side with a turn and another side, twice. Each
+    # relation maps an outgoing trace to a bit set of incoming traces.
+    paths = relation
+    for _ in range(2):
+        after_turn = []
+        for possible in turns.values():
+            reach = 0
+            for x in possible:
+                reach |= paths[x]
+            after_turn.append(reach)
+        paths = {}
+        for x, ends in relation.items():
+            reach = 0
+            for j in bits(ends):
+                reach |= after_turn[j]
+            paths[x] = reach
+    return [pair for pair, (x, y) in zip(live, traces) if paths[x] & incoming[y]]
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with assertions enabled")
-    solve(22)
-    solve(17)
+    import sys
+
+    for size in map(int, sys.argv[1:] or [22, 17, 23, 24]):
+        if size in (17, 22):
+            solve(size)
+        elif size in (23, 24):
+            check_bands(size)
+        else:
+            raise SystemExit("Expected a board size in 17, 22, 23, 24")

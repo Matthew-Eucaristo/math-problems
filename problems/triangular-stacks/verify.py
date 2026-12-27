@@ -1,4 +1,4 @@
-"""Replay the two upper bounds, then run the C++ exclusions."""
+"""Replay four upper bounds, then run the C++ exclusions."""
 
 import hashlib
 import json
@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parent
 BOARDS = {
     17: (42, "b306f472b616b76f72515381e073645d815500cf45e1a3e321cbe24918281e0d"),
     22: (67, "a4d14897dd1872f60ed502e31f0dbfa658104bbf41be8385b140c7b1a2622662"),
+    23: (73, "d29d6594123c2c29516088e29836bb907a7b4ea2cf7b10a94af1674ba1272135"),
+    24: (79, "122e98661975a1c89a95b03f1bfb6f67a5991417093dc5949d6115906a9b0432"),
 }
 
 
@@ -60,7 +62,7 @@ if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with assertions enabled")
     data = json.loads((ROOT / "moves.json").read_text())
-    assert set(data) == {"17", "22"}
+    assert set(data) == {str(n) for n in BOARDS}
     for n in BOARDS:
         replay(n, data[str(n)])
     with tempfile.TemporaryDirectory() as folder:

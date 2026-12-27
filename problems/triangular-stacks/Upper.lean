@@ -58,10 +58,38 @@ theorem budget22 {a b c shared : Nat}
     (total : a + b + c + shared ≤ 11) :
     a = 3 ∧ b = 3 ∧ c = 4 ∧ shared = 1 := by omega
 
+theorem budgetTight {a b c other : Nat}
+    (ha : 4 ≤ a) (hb : 4 ≤ b) (hc : 4 ≤ c)
+    (total : a + b + c + other ≤ 12) :
+    a = 4 ∧ b = 4 ∧ c = 4 ∧ other = 0 := by omega
+
+-- Abstract soundness of the three-side filter. A profile supplies
+-- both of its traces. Every pass may use a different trace type.
+section
+variable {P X Y : Type} (outgoing : P → X) (incoming : P → Y)
+  (live : P → Prop) (fits : X → Y → Prop)
+
+def survives (p : P) : Prop :=
+  live p ∧ ∃ x y,
+    (∃ q, live q ∧ fits (outgoing p) (incoming q) ∧ outgoing q = x) ∧
+    fits x y ∧
+    (∃ r, live r ∧ fits (outgoing r) (incoming p) ∧ incoming r = y)
+
+theorem keepCycle (p q r : P) (hp : live p) (hq : live q) (hr : live r)
+    (pq : fits (outgoing p) (incoming q)) (qr : fits (outgoing q) (incoming r))
+    (rp : fits (outgoing r) (incoming p)) :
+    survives outgoing incoming live fits p ∧
+    survives outgoing incoming live fits q ∧
+    survives outgoing incoming live fits r :=
+  ⟨⟨hp, outgoing q, incoming r, ⟨q, hq, pq, rfl⟩, qr, ⟨r, hr, rp, rfl⟩⟩,
+   ⟨hq, outgoing r, incoming p, ⟨r, hr, qr, rfl⟩, rp, ⟨p, hp, pq, rfl⟩⟩,
+   ⟨hr, outgoing p, incoming q, ⟨p, hp, rp, rfl⟩, pq, ⟨q, hq, qr, rfl⟩⟩⟩
+end
+
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 8192
 
--- Derived from Hocquard's two partitions, arXiv:2612.32412v3.
+-- Derived from Hocquard's four partitions, arXiv:2612.32412v3.
 
 def witness17 : List Plan := [
   move (move (move (cell 7 5) (cell 6 4)) (move (cell 5 4) (cell 6 5))) (move (move (cell 5 6) (cell 6 7)) (move (cell 7 7) (cell 6 6))),
@@ -180,9 +208,173 @@ def witness22 : List Plan := [
 
 theorem checked22 : covers 22 67 witness22 = true := by decide +kernel
 
+def witness23 : List Plan := [
+  move (move (move (cell 11 1) (cell 10 0)) (move (cell 9 0) (cell 10 1))) (move (move (cell 9 2) (cell 10 3)) (move (cell 11 3) (cell 10 2))),
+  move (move (move (cell 21 16) (cell 21 17)) (move (cell 21 19) (cell 21 18))) (move (move (cell 22 21) (cell 22 20)) (move (cell 22 18) (cell 22 19))),
+  move (move (move (cell 12 23) (cell 12 24)) (move (cell 13 26) (cell 13 25))) (move (move (cell 14 26) (cell 14 25)) (move (cell 13 23) (cell 13 24))),
+  move (move (move (cell 16 23) (cell 16 24)) (move (cell 15 24) (cell 16 25))) (move (move (cell 15 26) (cell 16 27)) (move (cell 17 27) (cell 16 26))),
+  move (move (move (cell 9 4) (cell 9 5)) (move (cell 9 7) (cell 9 6))) (move (move (cell 11 9) (cell 10 8)) (move (cell 10 6) (cell 10 7))),
+  move (move (move (cell 18 13) (cell 18 12)) (move (cell 19 14) (cell 19 13))) (move (move (cell 20 14) (cell 20 13)) (move (cell 19 11) (cell 19 12))),
+  move (move (cell 18 26) (move (cell 18 24) (cell 18 25))) (move (move (cell 17 26) (cell 17 25)) (move (cell 17 23) (cell 17 24))),
+  move (move (cell 10 12) (move (cell 9 10) (cell 10 11))) (move (move (cell 9 8) (cell 10 9)) (move (cell 11 11) (cell 10 10))),
+  move (move (cell 17 8) (move (cell 16 8) (cell 17 9))) (move (move (cell 18 10) (cell 18 11)) (move (cell 17 11) (cell 17 10))),
+  move (move (move (cell 13 5) (cell 13 4)) (move (cell 14 6) (cell 14 5))) (move (move (cell 14 2) (cell 14 3)) (move (cell 15 5) (cell 14 4))),
+  move (move (move (cell 20 21) (cell 20 22)) (move (cell 19 22) (cell 20 23))) (move (move (cell 21 26) (cell 21 25)) (move (cell 20 25) (cell 20 24))),
+  move (move (move (cell 9 16) (cell 10 17)) (move (cell 10 15) (cell 10 16))) (move (move (cell 12 19) (cell 11 18)) (move (cell 11 16) (cell 11 17))),
+  move (cell 10 20) (move (move (cell 9 17) (cell 9 18)) (move (cell 10 18) (cell 10 19))),
+  move (cell 13 2) (move (move (cell 14 1) (cell 13 0)) (move (cell 12 0) (cell 13 1))),
+  move (move (cell 22 27) (cell 22 26)) (move (cell 22 24) (move (cell 21 24) (cell 22 25))),
+  move (move (move (cell 17 5) (cell 16 4)) (move (cell 15 4) (cell 16 5))) (move (move (cell 15 6) (cell 16 7)) (move (cell 17 7) (cell 16 6))),
+  move (move (move (cell 19 24) (cell 19 25)) (move (cell 19 27) (cell 19 26))) (move (move (cell 20 29) (cell 20 28)) (move (cell 20 26) (cell 20 27))),
+  move (move (move (cell 8 11) (cell 8 12)) (move (cell 9 14) (cell 9 13))) (move (move (cell 10 14) (cell 10 13)) (move (cell 9 11) (cell 9 12))),
+  move (move (move (cell 9 1) (cell 8 0)) (move (cell 7 0) (cell 8 1))) (move (move (cell 7 2) (cell 8 3)) (move (cell 9 3) (cell 8 2))),
+  move (move (move (cell 21 12) (cell 21 13)) (move (cell 21 15) (cell 21 14))) (move (move (cell 22 17) (cell 22 16)) (move (cell 22 14) (cell 22 15))),
+  move (move (move (cell 14 27) (cell 14 28)) (move (cell 15 30) (cell 15 29))) (move (move (cell 16 30) (cell 16 29)) (move (cell 15 27) (cell 15 28))),
+  move (cell 8 6) (move (cell 8 4) (move (cell 7 4) (cell 8 5))),
+  move (cell 20 12) (move (cell 20 10) (move (cell 19 10) (cell 20 11))),
+  move (cell 17 30) (move (cell 17 28) (move (cell 16 28) (cell 17 29))),
+  move (move (move (cell 18 30) (cell 18 29)) (move (cell 18 27) (cell 18 28))) (move (move (cell 20 31) (cell 19 30)) (move (cell 19 28) (cell 19 29))),
+  move (move (move (cell 7 9) (cell 7 8)) (move (cell 8 10) (cell 8 9))) (move (move (cell 7 6) (cell 8 7)) (move (cell 9 9) (cell 8 8))),
+  move (move (move (cell 18 5) (cell 18 6)) (move (cell 17 6) (cell 18 7))) (move (move (cell 19 8) (cell 19 9)) (move (cell 18 9) (cell 18 8))),
+  move (move (move (cell 7 13) (cell 7 14)) (move (cell 8 16) (cell 8 15))) (move (move (cell 7 12) (cell 8 13)) (move (cell 9 15) (cell 8 14))),
+  move (move (move (cell 16 1) (cell 15 0)) (move (cell 14 0) (cell 15 1))) (move (move (cell 16 2) (cell 16 3)) (move (cell 15 3) (cell 15 2))),
+  move (move (move (cell 21 30) (cell 21 29)) (move (cell 21 27) (cell 21 28))) (move (move (cell 22 31) (cell 22 30)) (move (cell 22 28) (cell 22 29))),
+  move (move (move (cell 7 1) (cell 6 0)) (move (cell 5 0) (cell 6 1))) (move (move (cell 5 2) (cell 6 3)) (move (cell 7 3) (cell 6 2))),
+  move (move (move (cell 21 8) (cell 21 9)) (move (cell 21 11) (cell 21 10))) (move (move (cell 22 13) (cell 22 12)) (move (cell 22 10) (cell 22 11))),
+  move (move (move (cell 16 31) (cell 16 32)) (move (cell 17 34) (cell 17 33))) (move (move (cell 18 34) (cell 18 33)) (move (cell 17 31) (cell 17 32))),
+  move (move (move (cell 18 31) (cell 18 32)) (move (cell 19 34) (cell 19 33))) (move (move (cell 20 32) (cell 20 33)) (move (cell 19 31) (cell 19 32))),
+  move (move (move (cell 7 5) (cell 6 4)) (move (cell 5 4) (cell 6 5))) (move (move (cell 6 8) (cell 6 7)) (move (cell 7 7) (cell 6 6))),
+  move (move (move (cell 18 4) (cell 19 5)) (move (cell 19 7) (cell 19 6))) (move (move (cell 20 9) (cell 20 8)) (move (cell 20 6) (cell 20 7))),
+  move (move (move (cell 5 9) (cell 5 10)) (move (cell 6 12) (cell 6 11))) (move (move (cell 7 10) (cell 7 11)) (move (cell 6 9) (cell 6 10))),
+  move (move (move (cell 18 1) (cell 17 0)) (move (cell 16 0) (cell 17 1))) (move (move (cell 17 4) (cell 17 3)) (move (cell 18 3) (cell 17 2))),
+  move (move (move (cell 20 30) (cell 21 31)) (move (cell 21 33) (cell 21 32))) (move (move (cell 22 35) (cell 22 34)) (move (cell 22 32) (cell 22 33))),
+  move (move (move (cell 20 35) (cell 20 34)) (move (cell 21 34) (cell 21 35))) (move (move (cell 22 36) (cell 22 37)) (move (cell 21 37) (cell 21 36))),
+  move (move (move (cell 4 8) (cell 4 7)) (move (cell 4 5) (cell 4 6))) (move (move (cell 5 5) (cell 5 6)) (move (cell 5 8) (cell 5 7))),
+  move (move (move (cell 20 5) (cell 19 4)) (move (cell 18 2) (cell 19 3))) (move (move (cell 18 0) (cell 19 1)) (move (cell 20 3) (cell 19 2))),
+  move (move (move (cell 18 35) (cell 18 36)) (move (cell 19 38) (cell 19 37))) (move (move (cell 20 36) (cell 20 37)) (move (cell 19 35) (cell 19 36))),
+  move (move (move (cell 5 1) (cell 4 0)) (move (cell 3 0) (cell 4 1))) (move (move (cell 4 4) (cell 4 3)) (move (cell 5 3) (cell 4 2))),
+  move (move (move (cell 20 4) (cell 21 5)) (move (cell 21 7) (cell 21 6))) (move (move (cell 22 9) (cell 22 8)) (move (cell 22 6) (cell 22 7))),
+  move (cell 20 2) (move (cell 20 0) (move (cell 19 0) (cell 20 1))),
+  move (cell 22 40) (move (cell 22 38) (move (cell 21 38) (cell 22 39))),
+  move (cell 3 6) (move (cell 3 4) (move (cell 2 4) (cell 3 5))),
+  move (move (move (cell 20 39) (cell 20 40)) (move (cell 21 42) (cell 21 41))) (move (move (cell 20 38) (cell 21 39)) (move (cell 22 41) (cell 21 40))),
+  move (move (move (cell 3 1) (cell 2 0)) (move (cell 1 0) (cell 2 1))) (move (move (cell 3 2) (cell 3 3)) (move (cell 2 3) (cell 2 2))),
+  move (move (move (cell 21 4) (cell 21 3)) (move (cell 21 1) (cell 21 2))) (move (move (cell 22 5) (cell 22 4)) (move (cell 22 2) (cell 22 3))),
+  move (cell 22 44) (move (cell 22 42) (cell 22 43)),
+  move (cell 1 2) (move (cell 0 0) (cell 1 1)),
+  move (cell 22 0) (move (cell 21 0) (cell 22 1)),
+  move (move (move (cell 16 11) (cell 15 10)) (move (cell 14 8) (cell 15 9))) (move (move (cell 16 10) (cell 16 9)) (move (cell 15 7) (cell 15 8))),
+  move (move (move (cell 17 21) (cell 17 20)) (move (cell 18 20) (cell 18 21))) (move (move (cell 17 22) (cell 18 23)) (move (cell 19 23) (cell 18 22))),
+  move (move (move (cell 11 12) (cell 11 13)) (move (cell 11 15) (cell 11 14))) (move (move (cell 12 13) (cell 12 14)) (move (cell 12 16) (cell 12 15))),
+  move (move (move (cell 15 25) (cell 14 24)) (move (cell 13 22) (cell 14 23))) (move (move (cell 15 22) (cell 15 23)) (move (cell 14 21) (cell 14 22))),
+  move (move (move (cell 10 5) (cell 10 4)) (move (cell 11 4) (cell 11 5))) (move (move (cell 11 8) (cell 11 7)) (move (cell 12 7) (cell 11 6))),
+  move (move (move (cell 18 14) (cell 19 15)) (move (cell 19 17) (cell 19 16))) (move (move (cell 20 15) (cell 20 16)) (move (cell 20 18) (cell 20 17))),
+  move (move (move (cell 11 22) (cell 11 21)) (move (cell 11 19) (cell 11 20))) (move (move (cell 13 21) (cell 12 20)) (move (cell 12 22) (cell 12 21))),
+  move (move (move (cell 12 5) (cell 12 4)) (move (cell 11 2) (cell 12 3))) (move (move (cell 11 0) (cell 12 1)) (move (cell 13 3) (cell 12 2))),
+  move (move (move (cell 20 19) (cell 20 20)) (move (cell 21 20) (cell 21 21))) (move (move (cell 22 22) (cell 22 23)) (move (cell 21 23) (cell 21 22))),
+  move (move (move (cell 13 13) (cell 12 12)) (move (cell 11 10) (cell 12 11))) (move (move (cell 13 12) (cell 13 11)) (move (cell 12 9) (cell 12 10))),
+  move (move (move (cell 16 13) (cell 16 12)) (move (cell 17 12) (cell 17 13))) (move (move (cell 16 14) (cell 17 15)) (move (cell 18 15) (cell 17 14))),
+  move (move (move (cell 15 18) (cell 15 19)) (move (cell 15 21) (cell 15 20))) (move (move (cell 16 19) (cell 16 20)) (move (cell 16 22) (cell 16 21))),
+  move (move (move (cell 14 7) (cell 13 6)) (move (cell 12 6) (cell 13 7))) (move (move (cell 12 8) (cell 13 9)) (move (cell 14 9) (cell 13 8))),
+  move (move (move (cell 18 16) (cell 18 17)) (move (cell 18 19) (cell 18 18))) (move (move (cell 19 21) (cell 19 20)) (move (cell 19 18) (cell 19 19))),
+  move (move (move (cell 12 17) (cell 12 18)) (move (cell 13 20) (cell 13 19))) (move (move (cell 14 20) (cell 14 19)) (move (cell 13 17) (cell 13 18))),
+  move (move (move (cell 13 15) (cell 13 16)) (move (cell 14 18) (cell 14 17))) (move (move (cell 13 14) (cell 14 15)) (move (cell 15 17) (cell 14 16))),
+  move (move (move (cell 15 11) (cell 14 10)) (move (cell 13 10) (cell 14 11))) (move (move (cell 15 12) (cell 15 13)) (move (cell 14 13) (cell 14 12))),
+  move (move (move (cell 16 18) (cell 16 17)) (move (cell 16 15) (cell 16 16))) (move (move (cell 17 19) (cell 17 18)) (move (cell 17 16) (cell 17 17))),
+  move (cell 15 16) (move (cell 15 14) (move (cell 14 14) (cell 15 15)))]
+
+theorem checked23 : covers 23 73 witness23 = true := by decide +kernel
+
+def witness24 : List Plan := [
+  move (move (move (cell 14 23) (cell 14 24)) (move (cell 15 26) (cell 15 25))) (move (move (cell 14 22) (cell 15 23)) (move (cell 16 25) (cell 15 24))),
+  move (move (move (cell 12 5) (cell 11 4)) (move (cell 10 4) (cell 11 5))) (move (move (cell 12 6) (cell 12 7)) (move (cell 11 7) (cell 11 6))),
+  move (move (move (cell 20 18) (cell 20 17)) (move (cell 20 15) (cell 20 16))) (move (move (cell 21 19) (cell 21 18)) (move (cell 21 16) (cell 21 17))),
+  move (move (move (cell 16 23) (cell 16 24)) (move (cell 17 24) (cell 17 25))) (move (move (cell 16 26) (cell 17 27)) (move (cell 18 27) (cell 17 26))),
+  move (move (move (cell 10 6) (cell 10 7)) (move (cell 10 9) (cell 10 8))) (move (move (cell 12 9) (cell 11 8)) (move (cell 11 10) (cell 11 9))),
+  move (move (move (cell 19 15) (cell 19 14)) (move (cell 18 12) (cell 19 13))) (move (move (cell 20 14) (cell 20 13)) (move (cell 19 11) (cell 19 12))),
+  move (move (move (cell 21 27) (cell 20 26)) (move (cell 19 24) (cell 20 25))) (move (move (cell 21 26) (cell 21 25)) (move (cell 20 23) (cell 20 24))),
+  move (move (move (cell 10 15) (cell 10 14)) (move (cell 11 14) (cell 11 15))) (move (move (cell 10 16) (cell 11 17)) (move (cell 12 17) (cell 11 16))),
+  move (move (move (cell 15 4) (cell 15 5)) (move (cell 15 7) (cell 15 6))) (move (move (cell 16 5) (cell 16 6)) (move (cell 16 8) (cell 16 7))),
+  move (move (cell 23 20) (move (cell 23 18) (cell 23 19))) (move (move (cell 22 20) (cell 22 19)) (move (cell 22 17) (cell 22 18))),
+  move (move (cell 14 28) (move (cell 13 26) (cell 14 27))) (move (move (cell 13 24) (cell 14 25)) (move (cell 15 27) (cell 14 26))),
+  move (move (cell 10 0) (move (cell 9 0) (cell 10 1))) (move (move (cell 11 2) (cell 11 3)) (move (cell 10 3) (cell 10 2))),
+  move (move (move (cell 11 11) (cell 10 10)) (move (cell 9 10) (cell 10 11))) (move (move (cell 9 12) (cell 10 13)) (move (cell 11 13) (cell 10 12))),
+  move (move (move (cell 17 6) (cell 17 7)) (move (cell 17 9) (cell 17 8))) (move (move (cell 18 11) (cell 18 10)) (move (cell 18 8) (cell 18 9))),
+  move (move (move (cell 18 25) (cell 18 26)) (move (cell 19 28) (cell 19 27))) (move (move (cell 20 28) (cell 20 27)) (move (cell 19 25) (cell 19 26))),
+  move (move (move (cell 11 21) (cell 10 20)) (move (cell 9 18) (cell 10 19))) (move (move (cell 11 18) (cell 11 19)) (move (cell 10 17) (cell 10 18))),
+  move (move (move (cell 13 1) (cell 13 0)) (move (cell 14 0) (cell 14 1))) (move (move (cell 14 4) (cell 14 3)) (move (cell 15 3) (cell 14 2))),
+  move (move (move (cell 21 24) (cell 22 25)) (move (cell 22 27) (cell 22 26))) (move (move (cell 23 25) (cell 23 26)) (move (cell 23 28) (cell 23 27))),
+  move (move (move (cell 15 28) (cell 16 29)) (move (cell 16 27) (cell 16 28))) (move (move (cell 17 31) (cell 17 30)) (move (cell 17 28) (cell 17 29))),
+  move (move (move (cell 8 3) (cell 8 4)) (move (cell 9 6) (cell 9 5))) (move (move (cell 9 2) (cell 9 3)) (move (cell 10 5) (cell 9 4))),
+  move (move (move (cell 22 13) (cell 21 12)) (move (cell 20 12) (cell 21 13))) (move (move (cell 22 16) (cell 22 15)) (move (cell 21 15) (cell 21 14))),
+  move (move (move (cell 15 1) (cell 15 2)) (move (cell 16 4) (cell 16 3))) (move (move (cell 15 0) (cell 16 1)) (move (cell 17 3) (cell 16 2))),
+  move (move (move (cell 23 29) (cell 22 28)) (move (cell 21 28) (cell 22 29))) (move (move (cell 23 30) (cell 23 31)) (move (cell 22 31) (cell 22 30))),
+  move (move (move (cell 8 16) (cell 8 15)) (move (cell 8 13) (cell 8 14))) (move (move (cell 9 17) (cell 9 16)) (move (cell 9 14) (cell 9 15))),
+  move (move (cell 17 33) (cell 16 32)) (move (move (cell 15 29) (cell 15 30)) (move (cell 16 30) (cell 16 31))),
+  move (move (cell 9 1) (cell 8 0)) (move (move (cell 7 1) (cell 7 0)) (move (cell 8 2) (cell 8 1))),
+  move (move (cell 23 17) (cell 23 16)) (move (move (cell 23 13) (cell 23 14)) (move (cell 22 14) (cell 23 15))),
+  move (move (move (cell 9 9) (cell 8 8)) (move (cell 7 6) (cell 8 7))) (move (move (cell 9 8) (cell 9 7)) (move (cell 8 5) (cell 8 6))),
+  move (move (move (cell 19 9) (cell 19 8)) (move (cell 20 8) (cell 20 9))) (move (move (cell 19 10) (cell 20 11)) (move (cell 21 11) (cell 20 10))),
+  move (move (move (cell 18 28) (cell 18 29)) (move (cell 18 31) (cell 18 30))) (move (move (cell 19 29) (cell 19 30)) (move (cell 19 32) (cell 19 31))),
+  move (move (move (cell 17 5) (cell 17 4)) (move (cell 18 4) (cell 18 5))) (move (move (cell 19 6) (cell 19 7)) (move (cell 18 7) (cell 18 6))),
+  move (move (move (cell 20 32) (cell 20 31)) (move (cell 20 29) (cell 20 30))) (move (move (cell 21 29) (cell 21 30)) (move (cell 21 32) (cell 21 31))),
+  move (move (move (cell 9 13) (cell 8 12)) (move (cell 7 10) (cell 8 11))) (move (move (cell 7 8) (cell 8 9)) (move (cell 9 11) (cell 8 10))),
+  move (move (move (cell 19 33) (cell 18 32)) (move (cell 17 32) (cell 18 33))) (move (move (cell 17 34) (cell 18 35)) (move (cell 19 35) (cell 18 34))),
+  move (move (move (cell 6 0) (cell 6 1)) (move (cell 6 3) (cell 6 2))) (move (move (cell 7 5) (cell 7 4)) (move (cell 7 2) (cell 7 3))),
+  move (move (move (cell 21 9) (cell 21 10)) (move (cell 22 12) (cell 22 11))) (move (move (cell 23 12) (cell 23 11)) (move (cell 22 9) (cell 22 10))),
+  move (cell 17 2) (move (cell 17 0) (move (cell 16 0) (cell 17 1))),
+  move (cell 23 34) (move (cell 23 32) (move (cell 22 32) (cell 23 33))),
+  move (cell 7 14) (move (cell 7 12) (move (cell 6 12) (cell 7 13))),
+  move (move (move (cell 21 37) (cell 20 36)) (move (cell 19 34) (cell 20 35))) (move (move (cell 21 36) (cell 21 35)) (move (cell 20 33) (cell 20 34))),
+  move (move (move (cell 5 5) (cell 5 4)) (move (cell 6 4) (cell 6 5))) (move (move (cell 5 6) (cell 6 7)) (move (cell 7 7) (cell 6 6))),
+  move (move (move (cell 20 4) (cell 20 5)) (move (cell 20 7) (cell 20 6))) (move (move (cell 21 5) (cell 21 6)) (move (cell 21 8) (cell 21 7))),
+  move (move (move (cell 7 9) (cell 6 8)) (move (cell 5 8) (cell 6 9))) (move (move (cell 5 10) (cell 6 11)) (move (cell 7 11) (cell 6 10))),
+  move (move (move (cell 18 0) (cell 18 1)) (move (cell 18 3) (cell 18 2))) (move (move (cell 19 5) (cell 19 4)) (move (cell 19 2) (cell 19 3))),
+  move (move (move (cell 21 33) (cell 21 34)) (move (cell 22 36) (cell 22 35))) (move (move (cell 23 36) (cell 23 35)) (move (cell 22 33) (cell 22 34))),
+  move (cell 5 2) (move (cell 5 0) (move (cell 4 0) (cell 5 1))),
+  move (cell 23 10) (move (cell 23 8) (move (cell 22 8) (cell 23 9))),
+  move (cell 19 38) (move (cell 19 36) (move (cell 18 36) (cell 19 37))),
+  move (move (move (cell 3 1) (cell 3 2)) (move (cell 4 4) (cell 4 3))) (move (move (cell 3 0) (cell 4 1)) (move (cell 5 3) (cell 4 2))),
+  move (move (move (cell 23 5) (cell 22 4)) (move (cell 21 4) (cell 22 5))) (move (move (cell 23 6) (cell 23 7)) (move (cell 22 7) (cell 22 6))),
+  move (move (move (cell 20 40) (cell 20 39)) (move (cell 20 37) (cell 20 38))) (move (move (cell 21 41) (cell 21 40)) (move (cell 21 38) (cell 21 39))),
+  move (move (move (cell 19 1) (cell 19 0)) (move (cell 20 0) (cell 20 1))) (move (move (cell 21 2) (cell 21 3)) (move (cell 20 3) (cell 20 2))),
+  move (move (move (cell 22 40) (cell 22 39)) (move (cell 22 37) (cell 22 38))) (move (move (cell 23 37) (cell 23 38)) (move (cell 23 40) (cell 23 39))),
+  move (move (move (cell 5 9) (cell 4 8)) (move (cell 3 6) (cell 4 7))) (move (move (cell 3 4) (cell 4 5)) (move (cell 5 7) (cell 4 6))),
+  move (move (move (cell 21 42) (cell 22 43)) (move (cell 22 41) (cell 22 42))) (move (move (cell 23 41) (cell 23 42)) (move (cell 23 44) (cell 23 43))),
+  move (move (move (cell 3 5) (cell 2 4)) (move (cell 1 2) (cell 2 3))) (move (move (cell 2 0) (cell 2 1)) (move (cell 3 3) (cell 2 2))),
+  move (move (move (cell 21 1) (cell 21 0)) (move (cell 22 0) (cell 22 1))) (move (move (cell 23 4) (cell 23 3)) (move (cell 22 3) (cell 22 2))),
+  move (cell 23 2) (move (cell 23 0) (cell 23 1)),
+  move (cell 23 46) (move (cell 22 44) (cell 23 45)),
+  move (cell 1 0) (move (cell 0 0) (cell 1 1)),
+  move (move (move (cell 11 1) (cell 11 0)) (move (cell 12 0) (cell 12 1))) (move (move (cell 13 2) (cell 13 3)) (move (cell 12 3) (cell 12 2))),
+  move (move (move (cell 22 24) (cell 22 23)) (move (cell 22 21) (cell 22 22))) (move (move (cell 23 21) (cell 23 22)) (move (cell 23 24) (cell 23 23))),
+  move (move (move (cell 13 25) (cell 12 24)) (move (cell 11 22) (cell 12 23))) (move (move (cell 11 20) (cell 12 21)) (move (cell 13 23) (cell 12 22))),
+  move (move (move (cell 14 5) (cell 13 4)) (move (cell 12 4) (cell 13 5))) (move (move (cell 14 6) (cell 14 7)) (move (cell 13 7) (cell 13 6))),
+  move (move (move (cell 12 19) (cell 12 20)) (move (cell 13 22) (cell 13 21))) (move (move (cell 12 18) (cell 13 19)) (move (cell 14 21) (cell 13 20))),
+  move (move (move (cell 20 22) (cell 20 21)) (move (cell 20 19) (cell 20 20))) (move (move (cell 21 23) (cell 21 22)) (move (cell 21 20) (cell 21 21))),
+  move (move (move (cell 14 9) (cell 13 8)) (move (cell 12 8) (cell 13 9))) (move (move (cell 13 12) (cell 13 11)) (move (cell 14 11) (cell 13 10))),
+  move (move (move (cell 12 15) (cell 12 14)) (move (cell 11 12) (cell 12 13))) (move (move (cell 12 10) (cell 12 11)) (move (cell 13 13) (cell 12 12))),
+  move (move (cell 13 18) (move (cell 12 16) (cell 13 17))) (move (move (cell 14 18) (cell 14 17)) (move (cell 13 15) (cell 13 16))),
+  move (move (move (cell 14 19) (cell 14 20)) (move (cell 15 22) (cell 15 21))) (move (move (cell 15 18) (cell 15 19)) (move (cell 16 21) (cell 15 20))),
+  move (move (cell 18 24) (move (cell 18 22) (cell 18 23))) (move (move (cell 16 22) (cell 17 23)) (move (cell 17 21) (cell 17 22))),
+  move (move (move (cell 18 18) (cell 18 19)) (move (cell 18 21) (cell 18 20))) (move (move (cell 19 23) (cell 19 22)) (move (cell 19 20) (cell 19 21))),
+  move (move (move (cell 18 14) (cell 18 15)) (move (cell 18 17) (cell 18 16))) (move (move (cell 19 19) (cell 19 18)) (move (cell 19 16) (cell 19 17))),
+  move (move (move (cell 16 20) (cell 16 19)) (move (cell 16 17) (cell 16 18))) (move (move (cell 17 17) (cell 17 18)) (move (cell 17 20) (cell 17 19))),
+  move (move (move (cell 15 17) (cell 14 16)) (move (cell 13 14) (cell 14 15))) (move (move (cell 15 16) (cell 15 15)) (move (cell 14 13) (cell 14 14))),
+  move (move (cell 17 16) (move (cell 17 14) (cell 17 15))) (move (move (cell 16 16) (cell 16 15)) (move (cell 16 13) (cell 16 14))),
+  move (cell 15 14) (move (cell 15 12) (move (cell 14 12) (cell 15 13))),
+  move (move (cell 15 8) (move (cell 14 8) (cell 15 9))) (move (move (cell 14 10) (cell 15 11)) (move (cell 16 11) (cell 15 10))),
+  move (move (move (cell 16 9) (cell 16 10)) (move (cell 17 10) (cell 17 11))) (move (move (cell 16 12) (cell 17 13)) (move (cell 18 13) (cell 17 12)))]
+
+theorem checked24 : covers 24 79 witness24 = true := by decide +kernel
+
 #print axioms budget17
 #print axioms budget22
 #print axioms checked17
 #print axioms checked22
+#print axioms budgetTight
+#print axioms keepCycle
+#print axioms checked23
+#print axioms checked24
 
 end Triangle
