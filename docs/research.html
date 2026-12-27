@@ -162,13 +162,24 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 #parityDemo .legend{font:14px var(--mono);margin:6px 0}
 #mixedCF .actions{justify-content:flex-start}
 #cfWidth{color:#873514;font:600 14px var(--mono)}
+#cylDemo{padding:15px;background:white;border:1px solid var(--line);border-radius:12px}
+#cylDemo h3{margin-bottom:14px}
+#cylParts{font:14px/1.5 var(--mono);color:var(--green);margin:14px 0 10px}
+#cylWindow{width:100%;overflow:auto}
+#cylBoard{display:block;width:min(100%,var(--board-width));height:auto;margin:auto}
+#cylWindow.large #cylBoard{width:calc(1.55 * var(--board-width));max-width:none}
+#cylBoard text{font:600 12px var(--mono);fill:var(--ink);pointer-events:none}
+#cylDemo button:disabled{color:#6b777f;background:#f6f7f7}
+#cylDemo p{margin:10px 0 0}
+#cylMove{font-size:14px;color:var(--muted)}
+#cylDemo select{margin-left:6px}
 </style>
 <nav><a href="#index">● &nbsp;Proof Index</a><span>Matthew Eucaristo &nbsp;/&nbsp; 27 Dec 2026</span><a href="#archive">Earlier notes ↓</a></nav>
 <main><div id="index">
 <header><div><div class="label">RESEARCH NOTES &nbsp; / &nbsp; DECEMBER 2026</div>
 <h1>560 entries<span style="color:var(--orange)">.</span></h1>
 <p>204 questions from 82 recent papers, 14 more from earlier work, OEIS and Left to Solve, and 342 empirical series identities evaluated with one shared proof. Browse 110 notes, including earlier work.</p>
-<p>Read every note and save its code offline. <a href="#triangular-stacks">Replay a triangle</a>. <a href="#fixed-parity">Test a rational target</a>. <a href="#parity-bounds">Follow 32 intervals</a>. <a href="#mixed-continued-fractions">Match two intervals</a>. <a href="#four-pair-path">Try the eight bags</a>. <a href="#ore-odd-tree">Move two branches</a>. <a href="#slow-claw-free">Play slow coloring</a>. <a href="#dice-density">Join two dice cycles</a>. <a href="#hofstadter-gaussian-rate">Compare Gaussian profiles</a> or <a href="#baxter-face-bijection">color an arc</a>. <a href="#mixed-cycle-obstructions">Test three paths</a>. <a href="#shortest-palindrome-witness">Split a binary word</a> or <a href="#cycle-reflection">reflect a cycle</a>. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
+<p>Read every note and save its code offline. <a href="#cylinder-weights">Join a cylinder</a>. <a href="#triangular-stacks">Replay a triangle</a>. <a href="#fixed-parity">Test a rational target</a>. <a href="#parity-bounds">Follow 32 intervals</a>. <a href="#mixed-continued-fractions">Match two intervals</a>. <a href="#four-pair-path">Try the eight bags</a>. <a href="#ore-odd-tree">Move two branches</a>. <a href="#slow-claw-free">Play slow coloring</a>. <a href="#dice-density">Join two dice cycles</a>. <a href="#hofstadter-gaussian-rate">Compare Gaussian profiles</a> or <a href="#baxter-face-bijection">color an arc</a>. <a href="#mixed-cycle-obstructions">Test three paths</a>. <a href="#shortest-palindrome-witness">Split a binary word</a> or <a href="#cycle-reflection">reflect a cycle</a>. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
 <figure><div class="label">FIG. 01 &nbsp; / &nbsp; GEOMETRY</div><h3>How many points keep six parts frozen?</h3>
 <p>Each part is a group of points. In a frozen partition every transfer would make two convex hulls intersect. Compare the sizes of two constructions.</p>
 <label for="dimension">Dimension <output id="dim">5</output></label>
@@ -180,13 +191,13 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <div class="actions"><input id="search" type="search" aria-label="Search the questions" placeholder="Search a question, source, author or ID…"><select id="round" aria-label="Research round"><option value="">All rounds</option><option value="recent">Latest results · 1</option><option value="3">Second collection · 446</option><option value="2">First 100</option></select><select id="subject" aria-label="Filter by subject"><option value="">All subjects</option><option>Dedekind eta</option><option>Euler products</option><option>Games &amp; strategies</option><option>Geometry &amp; numbers</option><option>Graphs</option><option>Jacobi theta</option><option>Lattice points</option><option>Lattice walks</option><option>Lattices</option><option>Left to Solve</option><option>OEIS</option><option>Permutations</option><option>Ramanujan theta</option><option>Triangular numbers</option><option>Words &amp; orders</option></select></div>
 <div class="filters"><button data-filter="" aria-pressed="true">All 560</button><button data-filter="Answer">Answers 101</button><button data-filter="Partial">Partial 41</button><button data-filter="Open">Open 76</button><button data-filter="Identity">Identities 342</button><span id="matches" aria-live="polite" class="compact"></span></div>
 <p id="empty" hidden>No matches. <button id="reset">Reset filters</button></p>
-<div id="cards"><section class="card" id="q18" data-round="2" data-recent="1" data-group="Games &amp; strategies" data-status="Partial">
-<div class="label"><a href="#q18">Q018</a><b class="Partial">Partial</b>Games &amp; strategies</div>
-<h3>Which of the two remaining stack counts works for the unresolved small triangular boards, beginning with the 17-row triangle? Each vertex starts with one token and a stack can merge into a neighboring stack at least as large.</h3>
-<p>Proposed exact minima of 42, 67, 73, 79 and 113 stacks on 17, 22, 23, 24 and 29 rows respectively. Follow all 2,345 moves or change the width of the side test. The other sizes remain open here.</p>
-<details><summary>Approach and source</summary><p>Three corners cost at least four units of upward-cell capacity each on the 23- and 24-row boards. At the smaller stack counts, the rest of the board cannot lose a single unit. Test whether all three sides can fit together.</p>
+<div id="cards"><section class="card" id="q25" data-round="2" data-recent="1" data-group="Games &amp; strategies" data-status="Partial">
+<div class="label"><a href="#q25">Q025</a><b class="Partial">Partial</b>Games &amp; strategies</div>
+<h3>Determine the minimum stack count on a triangular-cell cylinder of circumference m and odd height h≥7, and find a hand lower bound at height five. Each vertex starts with one token and a stack can merge into a neighboring stack at least as large.</h3>
+<p>Proposed exact minimum ⌈13m/7⌉ at height seven for every circumference m ≥ 2. Two exhaustive computations agree. Heights 9, 11 and higher odd heights and the hand proof for height five remain open here.</p>
+<details><summary>Approach and source</summary><p>At height seven, blocks of lengths 2, 3, 7 and 8 leave the same seven cells at each cut. For a lower bound, record which cells beyond the cut are already taken.</p>
 <p>How many stacks? Total acquisition on four planar lattices<br>Hervé Hocquard · 2026-12-19</p></details>
-<footer><a class="cta" href="#triangular-stacks">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.32412v3#page=128" target="_blank" rel="noopener noreferrer">2612.32412v3 · p. 128 ↗</a><span>§9, 5, small triangles</span></footer></section>
+<footer><a class="cta" href="#cylinder-weights">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.32412v3#page=129" target="_blank" rel="noopener noreferrer">2612.32412v3 · p. 129 ↗</a><span>§9, 12, odd cylinders</span></footer></section>
 <section class="card" id="q220" data-round="10" data-recent="0" data-group="Geometry &amp; numbers" data-status="Answer">
 <div class="label"><a href="#q220">Q220</a><b class="Answer">Answer</b>Geometry &amp; numbers</div>
 <h3>When do two infinite continued fractions with the same upper or lower bound on odd or even partial quotients represent all real sums and all nonzero products?</h3>
@@ -1132,6 +1143,13 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <details><summary>Approach and source</summary><p>The proposed ⌈(n²+n+36)/8⌉ exceeds the other possible count by one. Track which tip defects propagate around the three sides.</p>
 <p>How many stacks? Total acquisition on four planar lattices<br>Hervé Hocquard · 2026-12-19</p></details>
 <footer><a href="https://arxiv.org/pdf/2612.32412v3#page=128" target="_blank" rel="noopener noreferrer">2612.32412v3 · p. 128 ↗</a><span>§9, 3, large triangles</span></footer></section>
+<section class="card" id="q18" data-round="2" data-recent="0" data-group="Games &amp; strategies" data-status="Partial">
+<div class="label"><a href="#q18">Q018</a><b class="Partial">Partial</b>Games &amp; strategies</div>
+<h3>Which of the two remaining stack counts works for the unresolved small triangular boards, beginning with the 17-row triangle? Each vertex starts with one token and a stack can merge into a neighboring stack at least as large.</h3>
+<p>Proposed exact minima of 42, 67, 73, 79 and 113 stacks on 17, 22, 23, 24 and 29 rows respectively. Follow all 2,345 moves or change the width of the side test. The other sizes remain open here.</p>
+<details><summary>Approach and source</summary><p>Three corners cost at least four units of upward-cell capacity each on the 23- and 24-row boards. At the smaller stack counts, the rest of the board cannot lose a single unit. Test whether all three sides can fit together.</p>
+<p>How many stacks? Total acquisition on four planar lattices<br>Hervé Hocquard · 2026-12-19</p></details>
+<footer><a class="cta" href="#triangular-stacks">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.32412v3#page=128" target="_blank" rel="noopener noreferrer">2612.32412v3 · p. 128 ↗</a><span>§9, 5, small triangles</span></footer></section>
 <section class="card" id="q19" data-round="2" data-recent="0" data-group="Games &amp; strategies" data-status="Open">
 <div class="label"><a href="#q19">Q019</a><b class="Open">Open</b>Games &amp; strategies</div>
 <h3>Find a human proof that the 5×26 and 5×29 square grids require 10 and 11 stacks, and explain the slope 13/38. Each vertex starts with one token and a stack can merge into a neighboring stack at least as large.</h3>
@@ -1174,13 +1192,6 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <details><summary>Approach and source</summary><p>The 14×14 case has a very small deficit, and translation fixes one candidate root.</p>
 <p>How many stacks? Total acquisition on four planar lattices<br>Hervé Hocquard · 2026-12-19</p></details>
 <footer><a href="https://arxiv.org/pdf/2612.32412v3#page=129" target="_blank" rel="noopener noreferrer">2612.32412v3 · p. 129 ↗</a><span>§9, 11, king tori</span></footer></section>
-<section class="card" id="q25" data-round="2" data-recent="0" data-group="Games &amp; strategies" data-status="Partial">
-<div class="label"><a href="#q25">Q025</a><b class="Partial">Partial</b>Games &amp; strategies</div>
-<h3>Determine the minimum stack count on a triangular-cell cylinder of circumference m and odd height h≥7, and find a hand lower bound at height five. Each vertex starts with one token and a stack can merge into a neighboring stack at least as large.</h3>
-<p>At height seven we get ⌈31m/17⌉. At five no additive cell weights attain the known slope 7/5 for m≥8. The exact higher-height values remain unresolved.</p>
-<details><summary>Approach and source</summary><p>Optimize additive weights over the row counts of all legal footprints. A matching fractional cover proves when this strategy has reached its limit.</p>
-<p>How many stacks? Total acquisition on four planar lattices<br>Hervé Hocquard · 2026-12-19</p></details>
-<footer><a class="cta" href="#cylinder-weights">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.32412v3#page=129" target="_blank" rel="noopener noreferrer">2612.32412v3 · p. 129 ↗</a><span>§9, 12, odd cylinders</span></footer></section>
 <section class="card" id="q26" data-round="2" data-recent="0" data-group="Games &amp; strategies" data-status="Answer">
 <div class="label"><a href="#q26">Q026</a><b class="Answer">Answer</b>Games &amp; strategies</div>
 <h3>In a draft of M = nR positive decreasing values v_k = a_M w(k) + f(k/M), each round assigns its n values in descending order to players in ascending order of total gain. Assume f is C¹ with integrable second derivative and the first and second differences of w are O((k+1)^(β−1)) and O((k+1)^(β−2)) for 0 ≤ β &lt; 1. For fixed n ≥ 2, must the final gain range be O(v_(M−n) − v_(M−1)) as R grows?</h3>
@@ -37294,12 +37305,85 @@ if __name__ == &#x27;__main__&#x27;:
 <article id="cylinder-weights" hidden>
 <a class="back" href="#index">← Question index</a>
 <div class="label">2612.32412v3 · §9, 12, odd cylinders <a href="#q25">Q025</a></div>
-<h1>The limit of cell weights on triangular cylinders</h1>
-<aside><b>Verification scope</b><br>Lean checks the linear combinations of profile inequalities. The note identifies the written steps and describes the separate Python checks. <a href="#cylinder-weights-files">Source files ↓</a></aside>
-<p><a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.32412v3#page=129">Hocquard, §9, question 12</a> asks for odd-height acquisition numbers and a hand proof of the height-five lower bound. A token stack may merge into a neighboring stack at least as large. Each cell starts with one token. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">m\ge2</annotation></semantics></math> be the circumference. A cylinder of height <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> cells of each orientation per row.</p>
-<p><strong>The best translation-invariant cell-weight bounds in heights five and seven, allowing negative weights and using all planar footprints, are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn><mi>m</mi><mi>/</mi><mn>11</mn></mrow><annotation encoding="application/x-tex">15m/11</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>31</mn><mi>m</mi><mi>/</mi><mn>17</mn></mrow><annotation encoding="application/x-tex">31m/17</annotation></semantics></math> respectively.</strong> For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≥</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">m\ge8</annotation></semantics></math> even arbitrary cell weights on the cylinder cannot improve them. Hence a purely additive cell-weight proof of the known height-five slope <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mi>/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">7/5</annotation></semantics></math> is impossible. For height seven this gives a concrete lower bound <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌈</mo><mn>31</mn><mi>m</mi><mi>/</mi><mn>17</mn><mo stretchy="false" form="postfix">⌉</mo></mrow><annotation encoding="application/x-tex">\lceil31m/17\rceil</annotation></semantics></math>, improving the volume bound. The exact height-seven slope and the requested hand proof are still open here.</p>
-<h2 id="cylinder-weights-lower-bounds">Lower bounds</h2>
-<p>A footprint is a set of cells whose initial tokens can be merged into one stack. Final footprints partition the board. Index cells as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a,b,0)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a,b,1)</annotation></semantics></math> for upward and downward. The first is adjacent to the second and its translates by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-1,0)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,-1)</annotation></semantics></math>. Give cells the following weights in row order.</p>
+<h1>Minimum stacks on a triangular cylinder of height seven</h1>
+<aside><b>Verification scope</b><br>Lean checks the four blocks, the arithmetic for all circumferences and the abstract potential argument. The exhaustive lower bound uses C++ and an independent Python recurrence. The correspondence between the strip and the cylinder is proved in writing. <a href="#cylinder-weights-files">Source files ↓</a></aside>
+<p><strong>Proposed result.</strong> For every integer circumference <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">m\ge 2</annotation></semantics></math>, the minimum number of surviving stacks is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">y</mi><mi mathvariant="normal">l</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo>,</mo><mn>7</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">⌈</mo><mfrac><mrow><mn>13</mn><mi>m</mi></mrow><mn>7</mn></mfrac><mo stretchy="true" form="postfix">⌉</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">a_t(\mathrm{Cyl}(m,7))=\left\lceil\frac{13m}{7}\right\rceil.</annotation></semantics></math></p>
+<p>For example, at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">m=15</annotation></semantics></math> there are 210 cells. We can finish with 28 stacks by joining blocks of lengths 7 and 8. To rule out 27, the important information is which cells the stacks have already occupied across a cut.</p>
+<p>This is one height in <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.32412v3#page=129">Hocquard, `9, question 12</a>. The proof adapts the column potential used for height five in <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.32412v3#page=114">Proposition 7.15</a> and its <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.32412v3#page=115">computation</a>. It leaves the odd heights from nine onward and the requested hand proof at height five unresolved. The result is computer-assisted and carries no claim of priority.</p>
+<h2 id="cylinder-weights-the-board-and-the-cut">The board and the cut</h2>
+<p>Each triangular cell starts with one token. A move sends its whole stack to an adjacent cell holding at least as many tokens. An empty cell stays empty. Following the tokens to a final stack gives its <em>footprint</em>, the set of cells that built it. Different final stacks have disjoint footprints. Conversely, disjoint footprints can perform their own moves independently.</p>
+<p>Use the paper's coordinates <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a,b,d)</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> modulo <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>b</mi><mo>&lt;</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">0\le b&lt;7</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d=0,1</annotation></semantics></math> for up and down. Cell <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a,b,0)</annotation></semantics></math> is adjacent to the downward cells at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(a,b),(a-1,b),(a,b-1)</annotation></semantics></math> when those rows exist. Unroll the cylinder by allowing all integer <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>. Define</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mn>2</mn><mi>a</mi><mo>+</mo><mi>b</mi><mo>+</mo><mi>d</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>i</mi><mo>=</mo><mn>7</mn><mi>q</mi><mo>+</mo><mi>b</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">q=2a+b+d,\qquad i=7q+b.</annotation></semantics></math></p>
+<p>At a fixed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math> the seven possible rows form a slice. Given <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">q,b</annotation></semantics></math>, the parity of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>−</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">q-b</annotation></semantics></math> determines <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>. In these coordinates a cell has its two neighbors in the same row one slice away to the left and right. Within a slice the only edges join <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">i+1</annotation></semantics></math> when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> is odd and both are in the same slice. A column consists of two slices. A full turn advances <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>14</mn><mi>m</mi></mrow><annotation encoding="application/x-tex">14m</annotation></semantics></math> indices.</p>
+<h2 id="cylinder-weights-four-blocks-give-the-upper-bound">Four blocks give the upper bound</h2>
+<p>Think of a block starting at index zero. Seven of the cells near its left edge already belong to the previous block. Their indices are</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>11</mn><mo>,</mo><mn>12</mn><mo>,</mo><mn>13</mn><mo>,</mo><mn>19</mn><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">S=\{4,5,6,11,12,13,19\}.</annotation></semantics></math></p>
+<p>The new stacks in a length-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>l</mi><annotation encoding="application/x-tex">l</annotation></semantics></math> block occupy exactly</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>14</mn><mi>l</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo><mo>\</mo><mi>S</mi><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mspace width="0.222em"></mspace><mo>∪</mo><mspace width="0.222em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>14</mn><mi>l</mi><mo>+</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">\big(\{0,\ldots,14l-1\}\setminus S\big)\ \cup\ (14l+S).</annotation></semantics></math></p>
+<p>Thus the block takes seven cells at the next cut, exactly those the next block leaves free. All four blocks start and end with the same pattern.</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>l</mi><annotation encoding="application/x-tex">l</annotation></semantics></math></th>
+<th style="text-align: right;">Cells</th>
+<th style="text-align: right;">Stacks</th>
+<th style="text-align: right;">Legal moves</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">36</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">98</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">85</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">112</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">97</td>
+</tr>
+</tbody>
+</table>
+<p><a href="#cylinder-weights-blocks.json">blocks.json</a> gives the ordered moves grouped by final stack. For instance, in the length-two block, send <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>18</mn><annotation encoding="application/x-tex">18</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>25</mn><annotation encoding="application/x-tex">25</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>39</mn><annotation encoding="application/x-tex">39</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>32</mn><annotation encoding="application/x-tex">32</annotation></semantics></math>, then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>25</mn><annotation encoding="application/x-tex">25</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>32</mn><annotation encoding="application/x-tex">32</annotation></semantics></math>. Two unit transfers make two pairs and the final transfer makes a stack of four. The cells <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>32</mn><annotation encoding="application/x-tex">32</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>39</mn><annotation encoding="application/x-tex">39</annotation></semantics></math> lie in the next copy of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>. <a href="#cylinder-weights-Seven.lean">Seven.lean</a> checks the legality and the exact occupied sets of all four blocks.</p>
+<p>Translating by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>14</mn><mi>l</mi></mrow><annotation encoding="application/x-tex">14l</annotation></semantics></math> preserves adjacency. In a concatenation, every interior cut is filled exactly once. At the last cut, reducing the final copy of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> modulo <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>14</mn><mi>m</mi></mrow><annotation encoding="application/x-tex">14m</annotation></semantics></math> fills precisely the initial holes. No two used cells coincide under this reduction, even for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">m=2</annotation></semantics></math>, so all moves survive projection.</p>
+<p>Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>7</mn><mi>s</mi><mo>+</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">m=7s+r</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>r</mi><mo>&lt;</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">0\le r&lt;7</annotation></semantics></math>. Use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> blocks of length seven. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r=1</annotation></semantics></math>, replace the last seven by an eight, possible since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">m\ge2</annotation></semantics></math>. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>2</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">r=2,\ldots,6</annotation></semantics></math> use extra blocks of lengths two and three totaling <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>. These choices cost <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>13</mn><mi>s</mi><mo>+</mo><mn>2</mn><mi>r</mi></mrow><annotation encoding="application/x-tex">13s+2r</annotation></semantics></math> stacks for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r&gt;0</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>13</mn><mi>s</mi></mrow><annotation encoding="application/x-tex">13s</annotation></semantics></math> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r=0</annotation></semantics></math>. This is exactly the displayed ceiling.</p>
+<h2 id="cylinder-weights-why-fewer-stacks-are-impossible">Why fewer stacks are impossible</h2>
+<h3 id="cylinder-weights-all-footprints-can-be-listed">All footprints can be listed</h3>
+<p>A final root receives from at most three neighbors. Each transfer at most doubles its mass, so the stack has at most eight tokens. Its merger history gives a tree on its original cells. Lift that tree starting at any copy of the root in the strip. Each vertex projects to its own original cell and thus distinct vertices lift to distinct cells. Translates by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>14</mn><mi>m</mi></mrow><annotation encoding="application/x-tex">14m</annotation></semantics></math> of the lifted footprints partition the strip. This argument only lifts the tree edges actually used in the moves.</p>
+<p>To list all possibilities, build rooted footprints by size. A singleton works. For size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> try every last transfer from an adjacent root of mass <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> to one of mass <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>−</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">k-j</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>j</mi><mo>≤</mo><mi>k</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1\le j\le k/2</annotation></semantics></math>. Combine every disjoint pair of such smaller rooted footprints. Induction gives both completeness and legality. Each footprint can be anchored at its final root. Translate it to every possible row and normalize its least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math> to 0 or 1 by an even shift. After forgetting the root and removing duplicates there are <strong>734</strong> patterns including this parity.</p>
+<h3 id="cylinder-weights-score-the-cells-one-at-a-time">Score the cells one at a time</h3>
+<p>Scan the strip in increasing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>. A state consists of the phase <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mn>14</mn></mrow></mrow><annotation encoding="application/x-tex">i\bmod14</annotation></semantics></math> and a bit mask. Bit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> marks cell <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>+</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">i+j</annotation></semantics></math> if it belongs to a footprint already started. All earlier cells have been dealt with. Only a finite number of future cells can be marked, since each footprint has bounded span.</p>
+<ol type="1">
+<li>If bit zero is marked, shift right one place. No new stack starts.</li>
+<li>Otherwise try every normalized footprint starting here in this phase that avoids the marked cells. Mark it in full and shift right one place. This starts one new stack.</li>
+</ol>
+<p>Advance the phase modulo 14 in either case. Every cut in a periodic tiling is reachable from an empty mask at phase zero. To see this, start sufficiently far to the left to include all footprints crossing the cut. Place exactly those crossing footprints at their starting cells and fill other earlier cells with singletons. This gives the same mask at the cut. Hence generating all reachable states from the empty one includes every possible cylindrical solution, including those with no empty cut.</p>
+<p>The lifted partition is periodic. Its walk returns to the same state after <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>14</mn><mi>m</mi></mrow><annotation encoding="application/x-tex">14m</annotation></semantics></math> steps, starting exactly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> footprints if the cylinder has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> surviving stacks. Each family of translates contributes one start per turn.</p>
+<h3 id="cylinder-weights-an-integer-certificate-on-all-transitions">An integer certificate on all transitions</h3>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math> equal 1 for a start and 0 for a shift without a start. Give an edge from phase <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> the charge <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mi>e</mi><mo>−</mo><mn>13</mn><msub><mn>𝟏</mn><mrow><mi>r</mi><mo>=</mo><mn>13</mn></mrow></msub></mrow><annotation encoding="application/x-tex">7e-13\mathbf{1}_{r=13}</annotation></semantics></math>. <a href="#cylinder-weights-potential.cpp">potential.cpp</a> generates <strong>3,430,418 states and 8,752,240 edges</strong>. It starts all potentials at zero, relaxes the inequalities and then checks again without changing any value. On every edge <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>→</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">u\to v</annotation></semantics></math> it verifies</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>ϕ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mn>7</mn><mi>e</mi><mo>−</mo><mn>13</mn><msub><mn>𝟏</mn><mrow><mi>r</mi><mo>=</mo><mn>13</mn></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\phi(v)-\phi(u)\le 7e-13\mathbf{1}_{r=13}.</annotation></semantics></math></p>
+<p>The last pass checks the whole graph. Its validity does not depend on a guess about how many relaxation passes suffice. Summing around the walk cancels the potentials and gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mn>7</mn><mi>k</mi><mo>−</mo><mn>13</mn><mi>m</mi></mrow><annotation encoding="application/x-tex">0\le7k-13m</annotation></semantics></math>. This matches the construction.</p>
+<h3 id="cylinder-weights-independent-check-in-the-opposite-row-order">Independent check in the opposite row order</h3>
+<p><a href="#cylinder-weights-crosscheck.py">crosscheck.py</a> generates footprints by trying every legal move on connected sets of up to four cells. It uses these as branches at the final root. Each arriving branch has size at most four because it is at most half the resulting mass. Trying up to three disjoint branches in all legal orders therefore covers all possibilities.</p>
+<p>The program scans rows from 6 down to 0 within each slice. For every starting state <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> at phase zero, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D_j(s)</annotation></semantics></math> be the minimum number of starts over <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> whole columns, with unrestricted final state. Starting with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D_0=0</annotation></semantics></math>, take the minimum over successor costs plus the cost of the current step, working backwards through the phases. On all <strong>212,130</strong> starting states the program finds</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mn>28</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>D</mi><mn>21</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>13</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">D_{28}(s)=D_{21}(s)+13.</annotation></semantics></math></p>
+<p>Adding a constant to every terminal cost adds the same constant to every minimum. The identity therefore persists for every pair <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>+</mo><mn>7</mn><mo>,</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">j+7,j</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>≥</mo><mn>21</mn></mrow><annotation encoding="application/x-tex">j\ge21</annotation></semantics></math>. Repeat any length-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> closed walk <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> times. Its cost satisfies <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mi>k</mi><mo>≥</mo><msub><mi>D</mi><mrow><mi>t</mi><mi>m</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mn>13</mn><mo stretchy="false" form="prefix">⌊</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mi>m</mi><mo>−</mo><mn>21</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>7</mn><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">tk\ge D_{tm}(s)\ge13\lfloor(tm-21)/7\rfloor</annotation></semantics></math> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mi>m</mi><mo>≥</mo><mn>21</mn></mrow><annotation encoding="application/x-tex">tm\ge21</annotation></semantics></math>. Divide by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> and let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> grow to obtain <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>13</mn><mi>m</mi><mi>/</mi><mn>7</mn></mrow><annotation encoding="application/x-tex">k\ge13m/7</annotation></semantics></math> again.</p>
+<h2 id="cylinder-weights-what-can-cell-weights-alone-prove">What can cell weights alone prove?</h2>
+<p>The best translation-invariant cell-weight bounds in heights five and seven, allowing negative weights and using all planar footprints, are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn><mi>m</mi><mi>/</mi><mn>11</mn></mrow><annotation encoding="application/x-tex">15m/11</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>31</mn><mi>m</mi><mi>/</mi><mn>17</mn></mrow><annotation encoding="application/x-tex">31m/17</annotation></semantics></math> respectively. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≥</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">m\ge8</annotation></semantics></math> even arbitrary cell weights on the cylinder cannot improve them. This explains why retaining the occupied cells across a cut helps.</p>
 <table>
 <thead>
 <tr class="header">
@@ -37325,7 +37409,7 @@ if __name__ == &#x27;__main__&#x27;:
 </tbody>
 </table>
 <p>The first row of this table is the certificate already given on p. 115 of the paper. Total weights are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>30</mn><mi>m</mi></mrow><annotation encoding="application/x-tex">30m</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>62</mn><mi>m</mi></mrow><annotation encoding="application/x-tex">62m</annotation></semantics></math>. Dividing by the last column gives the claims.</p>
-<p>Here is a finite proof of the stack bounds. A degree-three root receives at most three times and at most doubles each time, hence its size is at most eight. Lift its fusion tree to the infinite strip. Distinct vertices stay distinct since they project to distinct cells. For each size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> and root <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>, list all footprints recursively. The size-one list is the singleton. For the last merge, choose a neighbor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>j</mi><mo>≤</mo><mo stretchy="false" form="prefix">⌊</mo><mi>k</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">1\le j\le\lfloor k/2\rfloor</annotation></semantics></math>. Combine any disjoint footprints rooted at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>,</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">z,w</annotation></semantics></math> of sizes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>−</mo><mi>j</mi><mo>,</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">k-j,j</annotation></semantics></math>. This rule is both necessary and sufficient by performing the two constructions before merging. Translate each result into the strip in every available row. The accompanying exhaustive check gives 193 and 301 distinct vectors of row counts and the maxima in the table.</p>
+<p>The same enumeration by the last move, retaining every legal vertical placement, gives 193 and 301 distinct row profiles at the two heights. Checking the weights on those profiles proves the per-stack maxima.</p>
 <h2 id="cylinder-weights-why-no-cell-weights-can-do-better">Why no cell weights can do better</h2>
 <p>For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≥</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">m\ge8</annotation></semantics></math> every listed planar shape projects injectively, since it spans at most seven horizontal steps along its tree. It remains constructible. Average any feasible weight assignment over all column translations. This preserves both its total and its cap per footprint, so row weights suffice.</p>
 <p>A row profile records the upward then downward count in each successive row. For example, the height-five profile 0000002222 consists of two of each orientation in each of the last two rows. The following short lists give a multiset of feasible profiles, with multiplicities.</p>
@@ -37426,20 +37510,105 @@ if __name__ == &#x27;__main__&#x27;:
 </tbody>
 </table>
 <p>The first multiset has 60 members and covers every coordinate 44 times. The second has 62 members and covers every coordinate 34 times. Adding the corresponding inequalities, each with cap one, bounds the sum of the row weights by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>60</mn><mi>/</mi><mn>44</mn></mrow><annotation encoding="application/x-tex">60/44</annotation></semantics></math> or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>62</mn><mi>/</mi><mn>34</mn></mrow><annotation encoding="application/x-tex">62/34</annotation></semantics></math>. Multiplication by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> proves optimality for additive weights. The multisets do not assert the existence of compatible placements.</p>
-<h2 id="cylinder-weights-checks">Checks</h2>
-<p>Run <code>lean -DwarningAsError=true Weights.lean</code> for the two linear implications over integers. Rational certificates follow by scaling and the same positive combinations work over the reals. Run <code>python3 -I verify.py</code> for the independent footprint generation, profile membership, weights and coverage counts. Projection and averaging are written arguments.</p>
+<h2 id="cylinder-weights-reproduction-and-scope">Reproduction and scope</h2>
+<p>Use Python 3.10+, g++ with C++20 and Lean 4.37.1. Keep assertions enabled. From this directory run</p>
+<div class="sourceCode" id="cylinder-weights-cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cylinder-weights-cb1-1"><a href="#cylinder-weights-cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> <span class="at">-B</span> verify.py</span>
+<span id="cylinder-weights-cb1-2"><a href="#cylinder-weights-cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> <span class="at">-B</span> crosscheck.py</span>
+<span id="cylinder-weights-cb1-3"><a href="#cylinder-weights-cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">lean</span> <span class="at">-DwarningAsError</span><span class="op">=</span>true Seven.lean</span>
+<span id="cylinder-weights-cb1-4"><a href="#cylinder-weights-cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">lean</span> <span class="at">-DwarningAsError</span><span class="op">=</span>true Weights.lean</span></code></pre></div>
+<ul>
+<li><a href="#cylinder-weights-verify.py">verify.py</a> checks the two weight certificates, generates the strip patterns and runs the C++ potential check. It checks every block against the Lean trees, then tests projected moves and exact coverage for every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> from 2 to 100. As a small separate example, if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">m=6</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">k=11</annotation></semantics></math>, total unused weight is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>34</mn><mo>⋅</mo><mn>11</mn><mo>−</mo><mn>62</mn><mo>⋅</mo><mn>6</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">34\cdot11-62\cdot6=2</annotation></semantics></math>. Only 720 projected placements have slack at most two. Direct exact cover with that budget fails.</li>
+<li><a href="#cylinder-weights-crosscheck.py">crosscheck.py</a> uses only the Python standard library and no files from the first computation. It rebuilds the strip graph and verifies the cost shift by exact integer comparisons.</li>
+<li><a href="#cylinder-weights-Seven.lean">Seven.lean</a> checks all block trees, the existence of a concatenation of the required length and cost, and the abstract telescoping inequality for a closed walk. <a href="#cylinder-weights-Weights.lean">Weights.lean</a> checks two linear implications over integers. Scaling handles rationals and the same positive combinations work over the reals. The geometric correspondence, exhaustive graph checks and averaging arguments are outside the Lean proofs.</li>
+</ul>
 
 <h2 id="cylinder-weights-files">Proof and verification files</h2>
-<p>Files embedded from revision <code>c225e38efefbabcc6ed74eb5f3496a06de6d257b</code>. Save them together. Use Lean 4.37.1 and Python 3.10+ as described above. Keep assertions enabled.</p>
-<details class="file" id="cylinder-weights-README.md"><summary>README.md</summary><button type="button" data-name="README.md">Save file ↓</button><pre><code># The limit of cell weights on triangular cylinders
+<p>Files embedded from revision <code>510d1d1acbdf4d291daefc466d89f6cd630b03cf</code>. Save them together. Use Lean 4.37.1 and Python 3.10+ as described above. Keep assertions enabled.</p>
+<details class="file" id="cylinder-weights-README.md"><summary>README.md</summary><button type="button" data-name="README.md">Save file ↓</button><pre><code># Minimum stacks on a triangular cylinder of height seven
 
-[Hocquard, §9, question 12](https://arxiv.org/pdf/2612.32412v3#page=129) asks for odd-height acquisition numbers and a hand proof of the height-five lower bound. A token stack may merge into a neighboring stack at least as large. Each cell starts with one token. Let $m\ge2$ be the circumference. A cylinder of height $h$ has $m$ cells of each orientation per row.
+**Proposed result.** For every integer circumference $m\ge 2$, the minimum number of surviving stacks is
 
-**The best translation-invariant cell-weight bounds in heights five and seven, allowing negative weights and using all planar footprints, are $15m/11$ and $31m/17$ respectively.** For $m\ge8$ even arbitrary cell weights on the cylinder cannot improve them. Hence a purely additive cell-weight proof of the known height-five slope $7/5$ is impossible. For height seven this gives a concrete lower bound $\lceil31m/17\rceil$, improving the volume bound. The exact height-seven slope and the requested hand proof are still open here.
+$$a_t(\mathrm{Cyl}(m,7))=\left\lceil\frac{13m}{7}\right\rceil.$$
 
-## Lower bounds
+For example, at $m=15$ there are 210 cells. We can finish with 28 stacks by joining blocks of lengths 7 and 8. To rule out 27, the important information is which cells the stacks have already occupied across a cut.
 
-A footprint is a set of cells whose initial tokens can be merged into one stack. Final footprints partition the board. Index cells as $(a,b,0)$ and $(a,b,1)$ for upward and downward. The first is adjacent to the second and its translates by $(-1,0)$ and $(0,-1)$. Give cells the following weights in row order.
+This is one height in [Hocquard, `9, question 12](https://arxiv.org/pdf/2612.32412v3#page=129). The proof adapts the column potential used for height five in [Proposition 7.15](https://arxiv.org/pdf/2612.32412v3#page=114) and its [computation](https://arxiv.org/pdf/2612.32412v3#page=115). It leaves the odd heights from nine onward and the requested hand proof at height five unresolved. The result is computer-assisted and carries no claim of priority.
+
+## The board and the cut
+
+Each triangular cell starts with one token. A move sends its whole stack to an adjacent cell holding at least as many tokens. An empty cell stays empty. Following the tokens to a final stack gives its *footprint*, the set of cells that built it. Different final stacks have disjoint footprints. Conversely, disjoint footprints can perform their own moves independently.
+
+Use the paper&#x27;s coordinates $(a,b,d)$ with $a$ modulo $m$, $0\le b&lt;7$ and $d=0,1$ for up and down. Cell $(a,b,0)$ is adjacent to the downward cells at $(a,b),(a-1,b),(a,b-1)$ when those rows exist. Unroll the cylinder by allowing all integer $a$. Define
+
+$$q=2a+b+d,\qquad i=7q+b.$$
+
+At a fixed $q$ the seven possible rows form a slice. Given $q,b$, the parity of $q-b$ determines $d$. In these coordinates a cell has its two neighbors in the same row one slice away to the left and right. Within a slice the only edges join $i$ to $i+1$ when $i$ is odd and both are in the same slice. A column consists of two slices. A full turn advances $14m$ indices.
+
+## Four blocks give the upper bound
+
+Think of a block starting at index zero. Seven of the cells near its left edge already belong to the previous block. Their indices are
+
+$$S=\{4,5,6,11,12,13,19\}.$$
+
+The new stacks in a length-$l$ block occupy exactly
+
+$$\big(\{0,\ldots,14l-1\}\setminus S\big)\ \cup\ (14l+S).$$
+
+Thus the block takes seven cells at the next cut, exactly those the next block leaves free. All four blocks start and end with the same pattern.
+
+| Length $l$ | Cells | Stacks | Legal moves |
+|---:|---:|---:|---:|
+| 2 | 28 | 4 | 24 |
+| 3 | 42 | 6 | 36 |
+| 7 | 98 | 13 | 85 |
+| 8 | 112 | 15 | 97 |
+
+[blocks.json](blocks.json) gives the ordered moves grouped by final stack. For instance, in the length-two block, send $18$ to $25$, $39$ to $32$, then $25$ to $32$. Two unit transfers make two pairs and the final transfer makes a stack of four. The cells $32$ and $39$ lie in the next copy of $S$. [Seven.lean](Seven.lean) checks the legality and the exact occupied sets of all four blocks.
+
+Translating by $14l$ preserves adjacency. In a concatenation, every interior cut is filled exactly once. At the last cut, reducing the final copy of $S$ modulo $14m$ fills precisely the initial holes. No two used cells coincide under this reduction, even for $m=2$, so all moves survive projection.
+
+Write $m=7s+r$ with $0\le r&lt;7$. Use $s$ blocks of length seven. If $r=1$, replace the last seven by an eight, possible since $m\ge2$. For $r=2,\ldots,6$ use extra blocks of lengths two and three totaling $r$. These choices cost $13s+2r$ stacks for $r&gt;0$, and $13s$ for $r=0$. This is exactly the displayed ceiling.
+
+## Why fewer stacks are impossible
+
+### All footprints can be listed
+
+A final root receives from at most three neighbors. Each transfer at most doubles its mass, so the stack has at most eight tokens. Its merger history gives a tree on its original cells. Lift that tree starting at any copy of the root in the strip. Each vertex projects to its own original cell and thus distinct vertices lift to distinct cells. Translates by $14m$ of the lifted footprints partition the strip. This argument only lifts the tree edges actually used in the moves.
+
+To list all possibilities, build rooted footprints by size. A singleton works. For size $k$ try every last transfer from an adjacent root of mass $j$ to one of mass $k-j$, where $1\le j\le k/2$. Combine every disjoint pair of such smaller rooted footprints. Induction gives both completeness and legality. Each footprint can be anchored at its final root. Translate it to every possible row and normalize its least $q$ to 0 or 1 by an even shift. After forgetting the root and removing duplicates there are **734** patterns including this parity.
+
+### Score the cells one at a time
+
+Scan the strip in increasing $i$. A state consists of the phase $i\bmod14$ and a bit mask. Bit $j$ marks cell $i+j$ if it belongs to a footprint already started. All earlier cells have been dealt with. Only a finite number of future cells can be marked, since each footprint has bounded span.
+
+1. If bit zero is marked, shift right one place. No new stack starts.
+2. Otherwise try every normalized footprint starting here in this phase that avoids the marked cells. Mark it in full and shift right one place. This starts one new stack.
+
+Advance the phase modulo 14 in either case. Every cut in a periodic tiling is reachable from an empty mask at phase zero. To see this, start sufficiently far to the left to include all footprints crossing the cut. Place exactly those crossing footprints at their starting cells and fill other earlier cells with singletons. This gives the same mask at the cut. Hence generating all reachable states from the empty one includes every possible cylindrical solution, including those with no empty cut.
+
+The lifted partition is periodic. Its walk returns to the same state after $14m$ steps, starting exactly $k$ footprints if the cylinder has $k$ surviving stacks. Each family of translates contributes one start per turn.
+
+### An integer certificate on all transitions
+
+Let $e$ equal 1 for a start and 0 for a shift without a start. Give an edge from phase $r$ the charge $7e-13\mathbf{1}_{r=13}$. [potential.cpp](potential.cpp) generates **3,430,418 states and 8,752,240 edges**. It starts all potentials at zero, relaxes the inequalities and then checks again without changing any value. On every edge $u\to v$ it verifies
+
+$$\phi(v)-\phi(u)\le 7e-13\mathbf{1}_{r=13}.$$
+
+The last pass checks the whole graph. Its validity does not depend on a guess about how many relaxation passes suffice. Summing around the walk cancels the potentials and gives $0\le7k-13m$. This matches the construction.
+
+### Independent check in the opposite row order
+
+[crosscheck.py](crosscheck.py) generates footprints by trying every legal move on connected sets of up to four cells. It uses these as branches at the final root. Each arriving branch has size at most four because it is at most half the resulting mass. Trying up to three disjoint branches in all legal orders therefore covers all possibilities.
+
+The program scans rows from 6 down to 0 within each slice. For every starting state $s$ at phase zero, let $D_j(s)$ be the minimum number of starts over $j$ whole columns, with unrestricted final state. Starting with $D_0=0$, take the minimum over successor costs plus the cost of the current step, working backwards through the phases. On all **212,130** starting states the program finds
+
+$$D_{28}(s)=D_{21}(s)+13.$$
+
+Adding a constant to every terminal cost adds the same constant to every minimum. The identity therefore persists for every pair $j+7,j$ with $j\ge21$. Repeat any length-$m$ closed walk $t$ times. Its cost satisfies $tk\ge D_{tm}(s)\ge13\lfloor(tm-21)/7\rfloor$ for $tm\ge21$. Divide by $t$ and let $t$ grow to obtain $k\ge13m/7$ again.
+
+## What can cell weights alone prove?
+
+The best translation-invariant cell-weight bounds in heights five and seven, allowing negative weights and using all planar footprints, are $15m/11$ and $31m/17$ respectively. For $m\ge8$ even arbitrary cell weights on the cylinder cannot improve them. This explains why retaining the occupied cells across a cut helps.
 
 | Height | Upward | Downward | Maximum per stack |
 | --- | --- | --- | --- |
@@ -37448,7 +37617,7 @@ A footprint is a set of cells whose initial tokens can be merged into one stack.
 
 The first row of this table is the certificate already given on p. 115 of the paper. Total weights are $30m$ and $62m$. Dividing by the last column gives the claims.
 
-Here is a finite proof of the stack bounds. A degree-three root receives at most three times and at most doubles each time, hence its size is at most eight. Lift its fusion tree to the infinite strip. Distinct vertices stay distinct since they project to distinct cells. For each size $k$ and root $z$, list all footprints recursively. The size-one list is the singleton. For the last merge, choose a neighbor $w$ and $1\le j\le\lfloor k/2\rfloor$. Combine any disjoint footprints rooted at $z,w$ of sizes $k-j,j$. This rule is both necessary and sufficient by performing the two constructions before merging. Translate each result into the strip in every available row. The accompanying exhaustive check gives 193 and 301 distinct vectors of row counts and the maxima in the table.
+The same enumeration by the last move, retaining every legal vertical placement, gives 193 and 301 distinct row profiles at the two heights. Checking the weights on those profiles proves the per-stack maxima.
 
 ## Why no cell weights can do better
 
@@ -37475,9 +37644,169 @@ A row profile records the upward then downward count in each successive row. For
 
 The first multiset has 60 members and covers every coordinate 44 times. The second has 62 members and covers every coordinate 34 times. Adding the corresponding inequalities, each with cap one, bounds the sum of the row weights by $60/44$ or $62/34$. Multiplication by $m$ proves optimality for additive weights. The multisets do not assert the existence of compatible placements.
 
-## Checks
+## Reproduction and scope
 
-Run `lean -DwarningAsError=true Weights.lean` for the two linear implications over integers. Rational certificates follow by scaling and the same positive combinations work over the reals. Run `python3 -I verify.py` for the independent footprint generation, profile membership, weights and coverage counts. Projection and averaging are written arguments.
+Use Python 3.10+, g++ with C++20 and Lean 4.37.1. Keep assertions enabled. From this directory run
+
+```sh
+python3 -I -B verify.py
+python3 -I -B crosscheck.py
+lean -DwarningAsError=true Seven.lean
+lean -DwarningAsError=true Weights.lean
+```
+
+- [verify.py](verify.py) checks the two weight certificates, generates the strip patterns and runs the C++ potential check. It checks every block against the Lean trees, then tests projected moves and exact coverage for every $m$ from 2 to 100. As a small separate example, if $m=6$ and $k=11$, total unused weight is $34\cdot11-62\cdot6=2$. Only 720 projected placements have slack at most two. Direct exact cover with that budget fails.
+- [crosscheck.py](crosscheck.py) uses only the Python standard library and no files from the first computation. It rebuilds the strip graph and verifies the cost shift by exact integer comparisons.
+- [Seven.lean](Seven.lean) checks all block trees, the existence of a concatenation of the required length and cost, and the abstract telescoping inequality for a closed walk. [Weights.lean](Weights.lean) checks two linear implications over integers. Scaling handles rationals and the same positive combinations work over the reals. The geometric correspondence, exhaustive graph checks and averaging arguments are outside the Lean proofs.
+</code></pre></details><details class="file" id="cylinder-weights-Seven.lean"><summary>Seven.lean</summary><button type="button" data-name="Seven.lean">Save file ↓</button><pre><code>import Std
+
+namespace Seven
+-- At each horizontal coordinate q the seven cells run from row 0 to 6.
+inductive Plan where
+  | cell (index : Nat)
+  | move (source dest : Plan)
+open Plan
+
+structure Pile where
+  root : Nat
+  mass : Nat
+  cells : Nat
+
+def edge (a b : Nat) : Bool :=
+  b == a + 7 || (b == a + 1 &amp;&amp; a / 7 == b / 7 &amp;&amp; a % 2 == 1)
+
+def play : Plan → Option Pile
+  | .cell n =&gt; some ⟨n, 1, 1 &lt;&lt;&lt; n⟩
+  | .move s t =&gt; do
+    let x ← play s
+    let y ← play t
+    if (edge x.root y.root || edge y.root x.root) &amp;&amp;
+        x.mass ≤ y.mass &amp;&amp; x.cells &amp;&amp;&amp; y.cells == 0 then
+      some ⟨y.root, x.mass + y.mass, x.cells ||| y.cells⟩
+    else none
+
+def combine : List Plan → Option Nat
+  | [] =&gt; some 0
+  | p :: ps =&gt; do
+    let x ← play p
+    let y ← combine ps
+    if x.cells &amp;&amp;&amp; y == 0 then some (x.cells ||| y) else none
+
+def seam : Nat := 2^4 + 2^5 + 2^6 + 2^11 + 2^12 + 2^13 + 2^19
+
+def valid (m k : Nat) (plans : List Plan) : Bool :=
+  m ≥ 2 &amp;&amp; plans.length == k &amp;&amp;
+  combine plans == some (((1 &lt;&lt;&lt; (14*m)) - 1 - seam) ||| (seam &lt;&lt;&lt; (14*m)))
+
+set_option maxRecDepth 8000
+set_option maxHeartbeats 4000000
+def block2 : List Plan := [
+  (move (move (move (cell 21) (cell 14)) (move (cell 0) (cell 7))) (move (move (cell 22) (cell 15)) (move (cell 1) (cell 8)))),
+  (move (move (move (cell 23) (cell 16)) (move (cell 2) (cell 9))) (move (move (cell 24) (cell 17)) (move (cell 3) (cell 10)))),
+  (move (move (cell 18) (cell 25)) (move (cell 39) (cell 32))),
+  (move (move (move (cell 47) (cell 40)) (move (cell 26) (cell 33))) (move (move (cell 20) (cell 27)) (move (cell 41) (cell 34))))]
+
+theorem check2 : valid 2 4 block2 = true := by decide +kernel
+
+def block3 : List Plan := [
+  (move (cell 14) (move (move (cell 1) (cell 8)) (move (cell 0) (cell 7)))),
+  (move (move (move (cell 23) (cell 16)) (move (cell 2) (cell 9))) (move (move (cell 18) (cell 17)) (move (cell 3) (cell 10)))),
+  (move (move (move (cell 28) (cell 21)) (move (cell 15) (cell 22))) (move (move (cell 35) (cell 36)) (move (cell 30) (cell 29)))),
+  (move (cell 41) (move (move (cell 20) (cell 27)) (move (cell 33) (cell 34)))),
+  (move (move (move (cell 37) (cell 38)) (move (cell 24) (cell 31))) (move (move (cell 26) (cell 25)) (move (cell 39) (cell 32)))),
+  (move (move (move (cell 55) (cell 48)) (move (cell 40) (cell 47))) (move (move (cell 46) (cell 53)) (move (cell 61) (cell 54))))]
+
+theorem check3 : valid 3 6 block3 = true := by decide +kernel
+
+def block7 : List Plan := [
+  (move (move (move (cell 21) (cell 14)) (move (cell 0) (cell 7))) (move (move (cell 22) (cell 15)) (move (cell 1) (cell 8)))),
+  (move (move (move (cell 23) (cell 16)) (move (cell 2) (cell 9))) (move (move (cell 18) (cell 17)) (move (cell 3) (cell 10)))),
+  (move (move (move (cell 25) (cell 26)) (move (cell 40) (cell 33))) (move (move (cell 20) (cell 27)) (move (cell 41) (cell 34)))),
+  (move (move (move (cell 39) (cell 32)) (move (cell 24) (cell 31))) (move (move (cell 30) (cell 37)) (move (cell 45) (cell 38)))),
+  (move (move (move (cell 49) (cell 42)) (move (cell 28) (cell 35))) (move (move (cell 44) (cell 43)) (move (cell 29) (cell 36)))),
+  (move (move (move (cell 51) (cell 52)) (move (cell 66) (cell 59))) (move (move (cell 46) (cell 53)) (move (cell 67) (cell 60)))),
+  (move (move (move (cell 47) (cell 54)) (move (cell 68) (cell 61))) (move (move (cell 48) (cell 55)) (move (cell 69) (cell 62)))),
+  (move (move (move (cell 65) (cell 58)) (move (cell 50) (cell 57))) (move (move (cell 56) (cell 63)) (move (cell 71) (cell 64)))),
+  (move (move (cell 91) (cell 84)) (move (cell 78) (move (cell 70) (cell 77)))),
+  (move (move (move (cell 73) (cell 80)) (move (cell 72) (cell 79))) (move (move (cell 92) (cell 85)) (move (cell 93) (cell 86)))),
+  (move (move (move (cell 75) (cell 82)) (move (cell 74) (cell 81))) (move (move (cell 94) (cell 87)) (move (cell 95) (cell 88)))),
+  (move (cell 97) (move (move (cell 76) (cell 83)) (move (cell 89) (cell 90)))),
+  (move (move (move (cell 111) (cell 104)) (move (cell 96) (cell 103))) (move (move (cell 102) (cell 109)) (move (cell 117) (cell 110))))]
+
+theorem check7 : valid 7 13 block7 = true := by decide +kernel
+
+def block8 : List Plan := [
+  (move (move (move (cell 21) (cell 14)) (move (cell 0) (cell 7))) (move (move (cell 22) (cell 15)) (move (cell 1) (cell 8)))),
+  (move (move (move (cell 23) (cell 16)) (move (cell 2) (cell 9))) (move (move (cell 18) (cell 17)) (move (cell 3) (cell 10)))),
+  (move (move (move (cell 25) (cell 26)) (move (cell 40) (cell 33))) (move (move (cell 20) (cell 27)) (move (cell 41) (cell 34)))),
+  (move (move (move (cell 39) (cell 32)) (move (cell 24) (cell 31))) (move (move (cell 30) (cell 37)) (move (cell 45) (cell 38)))),
+  (move (move (move (cell 49) (cell 42)) (move (cell 28) (cell 35))) (move (move (cell 44) (cell 43)) (move (cell 29) (cell 36)))),
+  (move (move (move (cell 51) (cell 52)) (move (cell 66) (cell 59))) (move (move (cell 46) (cell 53)) (move (cell 67) (cell 60)))),
+  (move (move (move (cell 47) (cell 54)) (move (cell 68) (cell 61))) (move (move (cell 48) (cell 55)) (move (cell 69) (cell 62)))),
+  (move (move (move (cell 65) (cell 58)) (move (cell 50) (cell 57))) (move (move (cell 56) (cell 63)) (move (cell 71) (cell 64)))),
+  (move (cell 84) (move (cell 78) (move (cell 70) (cell 77)))),
+  (move (move (move (cell 93) (cell 86)) (move (cell 72) (cell 79))) (move (move (cell 74) (cell 73)) (move (cell 87) (cell 80)))),
+  (move (move (move (cell 76) (cell 75)) (move (cell 81) (cell 82))) (move (move (cell 83) (cell 90)) (move (cell 96) (cell 89)))),
+  (move (move (move (cell 98) (cell 91)) (move (cell 85) (cell 92))) (move (move (cell 105) (cell 106)) (move (cell 100) (cell 99)))),
+  (move (move (move (cell 107) (cell 108)) (move (cell 94) (cell 101))) (move (move (cell 88) (cell 95)) (move (cell 109) (cell 102)))),
+  (move (cell 111) (move (cell 103) (move (cell 97) (cell 104)))),
+  (move (move (move (cell 125) (cell 118)) (move (cell 110) (cell 117))) (move (move (cell 116) (cell 123)) (move (cell 131) (cell 124))))]
+
+theorem check8 : valid 8 15 block8 = true := by decide +kernel
+
+-- A word of certified blocks, with additive lengths and costs.
+inductive Built : Nat → Nat → Prop where
+  | block {m k : Nat} {ps : List Plan} (h : valid m k ps = true) : Built m k
+  | join {a b c d : Nat} (x : Built a b) (y : Built c d) : Built (a+c) (b+d)
+
+theorem allSizes (m : Nat) (hm : m ≥ 2) : Built m ((13*m + 6) / 7) := by
+  have b₂ := Built.block check2
+  have b₃ := Built.block check3
+  have b₇ := Built.block check7
+  have b₈ := Built.block check8
+  induction m using Nat.strongRecOn with
+  | ind m ih =&gt;
+    by_cases large : 9 ≤ m
+    · have r := (ih (m-7) (by omega) (by omega)).join b₇
+      rw [show m - 7 + 7 = m by omega,
+          show (13*(m-7)+6)/7 + 13 = (13*m+6)/7 by omega] at r
+      exact r
+    have cases : m = 2 ∨ m = 3 ∨ m = 4 ∨ m = 5 ∨ m = 6 ∨ m = 7 ∨ m = 8 := by omega
+    rcases cases with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    · exact b₂
+    · exact b₃
+    · exact b₂.join b₂
+    · exact b₂.join b₃
+    · exact b₃.join b₃
+    · exact b₇
+    · exact b₈
+
+-- Given the potential inequalities along a walk of whole columns.
+inductive Walk : Int → Int → Nat → Nat → Prop where
+  | nil (p : Int) : Walk p p 0 0
+  | step {p q r : Int} {m k j : Nat} (prev : Walk p q m k)
+      (cost : r - q ≤ 7 * (j : Int) - 13) : Walk p r (m+1) (k+j)
+
+theorem telescope {p q : Int} {m k : Nat} (w : Walk p q m k) :
+    q - p ≤ 7 * (k : Int) - 13 * (m : Int) := by
+  induction w with
+  | nil =&gt; omega
+  | step _ _ ih =&gt; omega
+
+theorem closed {p : Int} {m k : Nat} (w : Walk p p m k) :
+    (13*m + 6) / 7 ≤ k := by
+  have := telescope w
+  omega
+
+#print axioms check2
+#print axioms check3
+#print axioms check7
+#print axioms check8
+#print axioms allSizes
+#print axioms telescope
+#print axioms closed
+
+end Seven
 </code></pre></details><details class="file" id="cylinder-weights-Weights.lean"><summary>Weights.lean</summary><button type="button" data-name="Weights.lean">Save file ↓</button><pre><code>import Std
 namespace Cylinder
 -- Any cell-weight certificate can be translated and summed over all columns.
@@ -37541,45 +37870,535 @@ theorem seven (a b c d e f g h i j k l m n : Int) (cap : Int)
 #print axioms five
 #print axioms seven
 end Cylinder
-</code></pre></details><details class="file" id="cylinder-weights-verify.py"><summary>verify.py</summary><button type="button" data-name="verify.py">Save file ↓</button><pre><code>from functools import cache
+</code></pre></details><details class="file" id="cylinder-weights-blocks.json"><summary>blocks.json</summary><button type="button" data-name="blocks.json">Save file ↓</button><pre><code>{
+  &quot;2&quot;: [
+    [[0,7],[1,8],[21,14],[14,7],[22,15],[15,8],[7,8]],
+    [[2,9],[3,10],[23,16],[16,9],[24,17],[17,10],[9,10]],
+    [[18,25],[39,32],[25,32]],
+    [[20,27],[26,33],[41,34],[27,34],[47,40],[40,33],[33,34]]
+  ],
+  &quot;3&quot;: [
+    [[0,7],[1,8],[8,7],[14,7]],
+    [[2,9],[3,10],[18,17],[17,10],[23,16],[16,9],[9,10]],
+    [[15,22],[28,21],[21,22],[30,29],[35,36],[36,29],[22,29]],
+    [[20,27],[33,34],[27,34],[41,34]],
+    [[24,31],[26,25],[37,38],[38,31],[39,32],[25,32],[31,32]],
+    [[40,47],[46,53],[55,48],[48,47],[61,54],[53,54],[47,54]]
+  ],
+  &quot;7&quot;: [
+    [[0,7],[1,8],[21,14],[14,7],[22,15],[15,8],[7,8]],
+    [[2,9],[3,10],[18,17],[17,10],[23,16],[16,9],[9,10]],
+    [[20,27],[25,26],[40,33],[26,33],[41,34],[27,34],[33,34]],
+    [[24,31],[30,37],[39,32],[32,31],[45,38],[37,38],[31,38]],
+    [[28,35],[29,36],[44,43],[43,36],[49,42],[42,35],[35,36]],
+    [[46,53],[51,52],[66,59],[52,59],[67,60],[53,60],[59,60]],
+    [[47,54],[48,55],[68,61],[54,61],[69,62],[55,62],[61,62]],
+    [[50,57],[56,63],[65,58],[58,57],[71,64],[63,64],[57,64]],
+    [[70,77],[78,77],[91,84],[84,77]],
+    [[72,79],[73,80],[80,79],[92,85],[93,86],[85,86],[79,86]],
+    [[74,81],[75,82],[82,81],[94,87],[95,88],[87,88],[81,88]],
+    [[76,83],[89,90],[83,90],[97,90]],
+    [[96,103],[102,109],[111,104],[104,103],[117,110],[109,110],[103,110]]
+  ],
+  &quot;8&quot;: [
+    [[0,7],[1,8],[21,14],[14,7],[22,15],[15,8],[7,8]],
+    [[2,9],[3,10],[18,17],[17,10],[23,16],[16,9],[9,10]],
+    [[20,27],[25,26],[40,33],[26,33],[41,34],[27,34],[33,34]],
+    [[24,31],[30,37],[39,32],[32,31],[45,38],[37,38],[31,38]],
+    [[28,35],[29,36],[44,43],[43,36],[49,42],[42,35],[35,36]],
+    [[46,53],[51,52],[66,59],[52,59],[67,60],[53,60],[59,60]],
+    [[47,54],[48,55],[68,61],[54,61],[69,62],[55,62],[61,62]],
+    [[50,57],[56,63],[65,58],[58,57],[71,64],[63,64],[57,64]],
+    [[70,77],[78,77],[84,77]],
+    [[72,79],[74,73],[87,80],[73,80],[93,86],[86,79],[79,80]],
+    [[76,75],[81,82],[75,82],[83,90],[96,89],[90,89],[82,89]],
+    [[85,92],[98,91],[91,92],[100,99],[105,106],[106,99],[92,99]],
+    [[88,95],[94,101],[107,108],[108,101],[109,102],[95,102],[101,102]],
+    [[97,104],[103,104],[111,104]],
+    [[110,117],[116,123],[125,118],[118,117],[131,124],[123,124],[117,124]]
+  ]
+}
+</code></pre></details><details class="file" id="cylinder-weights-crosscheck.py"><summary>crosscheck.py</summary><button type="button" data-name="crosscheck.py">Save file ↓</button><pre><code>&quot;&quot;&quot;Independent height-seven bound via incoming branches and backward path costs.
+
+Uses only Python 3.10+. Run with assertions enabled. No input files.
+&quot;&quot;&quot;
+
+from functools import cache
+
+
+def neighbors(z):
+    # q = 2*a + b + orientation. The odd orientation points down.
+    q, b = z
+    yield q - 1, b
+    yield q + 1, b
+    other = b + (1 if (q - b) % 2 else -1)
+    if 0 &lt;= other &lt; 7:
+        yield q, other
+
+
 @cache
-def sets(k,z):
- x,y,d=z
- if k==1: return {frozenset([z])}
- t=1-2*d
- return {A|B for j in range(1,k//2+1) for A in sets(k-j,z)
-  for w in ((x,y,1-d),(x-t,y,1-d),(x,y-t,1-d))
-  for B in sets(j,w) if not A&amp;B}
+def endpoints(weights):
+    &quot;&quot;&quot;Try all moves within a connected set of at most four cells.&quot;&quot;&quot;
+    if len(weights) == 1:
+        return {weights[0][0]}
+    answer = set()
+    for x, a in weights:
+        for y, b in weights:
+            if b &gt;= a and y in neighbors(x):
+                fresh = dict(weights)
+                del fresh[x]
+                fresh[y] += a
+                answer.update(endpoints(tuple(sorted(fresh.items()))))
+    return answer
+
+
+@cache
+def small(z):
+    sets = {frozenset([z])}
+    result = []
+    for k in range(1, 5):
+        if k &gt; 1:
+            sets = {
+                s | {w} for s in sets for v in s for w in neighbors(v) if w not in s
+            }
+        for s in sets:
+            if z in endpoints(tuple((v, 1) for v in sorted(s))):
+                result.append(s)
+    return result
+
+
+def catalogue():
+    # Each branch received at the final root has at most four cells.
+    # Scan each q-slice from row 6 down to row 0, opposite to the C++ sweep.
+    shapes = set()
+    for q in (0, 1):
+        for b in range(7):
+            root = (q, b)
+            frontier = {frozenset([root])}
+            for step in range(4):
+                for s in frontier:
+                    assert len(s) &lt;= 8
+                    start = min(x for x, _ in s)
+                    shapes.add(
+                        (start % 2, sum(1 &lt;&lt; (7 * (x - start) + 6 - y) for x, y in s))
+                    )
+                if step &lt; 3:
+                    frontier = {
+                        s | t
+                        for s in frontier
+                        for w in neighbors(root)
+                        if w not in s
+                        for t in small(w)
+                        if len(t) &lt;= len(s) and s.isdisjoint(t)
+                    }
+    opts = [[] for _ in range(14)]
+    for parity, bits in shapes:
+        i = (bits &amp; -bits).bit_length() - 1
+        assert 0 &lt;= i &lt; 7
+        opts[7 * parity + i].append(bits &gt;&gt; i)
+    assert len(shapes) == 734
+    return opts
+
+
+def graph(opts):
+    # Saturate the reachable sets, indexing vertices locally within each phase.
+    ids = [{} for _ in range(14)]
+    ids[0][0] = 0
+    arcs = [[] for _ in range(14)]
+    while len(ids[0]) != len(arcs[0]):
+        for phase, tiles in enumerate(opts):
+            following = ids[(phase + 1) % 14]
+            row = arcs[phase]
+            for mask, index in ids[phase].items():
+                if index &lt; len(row):
+                    continue
+                assert index == len(row)
+                if mask &amp; 1:
+                    key = mask &gt;&gt; 1
+                    row.append(following.setdefault(key, len(following)))
+                else:
+                    out = []
+                    for t in tiles:
+                        if not mask &amp; t:
+                            key = (mask | t) &gt;&gt; 1
+                            out.append(following.setdefault(key, len(following)))
+                    assert out
+                    row.append(tuple(out))
+    assert all(len(row) == len(layer) for row, layer in zip(arcs, ids))
+    return arcs
+
+
+def run():
+    if not __debug__:
+        raise SystemExit(&quot;Run with assertions enabled&quot;)
+    arcs = graph(catalogue())
+    states = sum(map(len, arcs))
+    edges = sum(1 if type(t) is int else len(t) for row in arcs for t in row)
+    print(&quot;Independent sweep:&quot;, states, &quot;states,&quot;, edges, &quot;edges&quot;, flush=True)
+
+    # D_l(s) = cheapest cost of l periods starting at s, terminal state free.
+    # A repeated vector up to an additive shift persists by the recurrence.
+    dist = [0] * len(arcs[0])
+    history = [dist]
+    for lap in range(1, 61):
+        for row in reversed(arcs):
+            new = []
+            append = new.append
+            for t in row:
+                if type(t) is int:
+                    append(dist[t])
+                else:
+                    best = dist[t[0]]
+                    for k in t:
+                        if dist[k] &lt; best:  # noqa: PLR1730 - inner loop over millions of edges
+                            best = dist[k]
+                    append(best + 1)
+            dist = new
+        history.append(dist)
+        if lap &gt;= 7 and all(x == y + 13 for x, y in zip(dist, history[lap - 7])):
+            print(f&quot;D({lap}) = D({lap - 7}) + 13 on all {len(dist)} starting states&quot;)
+            return
+    raise AssertionError(&quot;No certified shift found&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    run()
+</code></pre></details><details class="file" id="cylinder-weights-potential.cpp"><summary>potential.cpp</summary><button type="button" data-name="potential.cpp">Save file ↓</button><pre><code>// Height seven. Input pairs (parity, tile bits) are produced by verify.py.
+// Compile with g++ -O3 -std=c++20. No numerical solver or rounding.
+#ifdef NDEBUG
+#error Keep assertions enabled
+#endif
+#include &lt;array&gt;
+#include &lt;bit&gt;
+#include &lt;cassert&gt;
+#include &lt;cstdint&gt;
+#include &lt;iostream&gt;
+#include &lt;set&gt;
+#include &lt;unordered_map&gt;
+#include &lt;vector&gt;
+
+using Mask = std::uint64_t;
+using Index = std::size_t;
+constexpr int period = 14;
+
+struct Layer {
+    std::vector&lt;Mask&gt; tiles, states;
+    std::unordered_map&lt;Mask, Index&gt; id;
+    // Successors of state j are to[offset[j] ... offset[j+1]).
+    std::vector&lt;Index&gt; offset{0}, to;
+    std::vector&lt;int&gt; potential;
+
+    Index add(Mask m) {
+        auto [it, fresh] = id.emplace(m, states.size());
+        if (fresh) states.push_back(m);
+        return it-&gt;second;
+    }
+
+    void expand(Layer&amp; next) {
+        while (offset.size() &lt;= states.size()) {
+            Mask m = states[offset.size() - 1];
+            if (m &amp; 1) {
+                to.push_back(next.add(m &gt;&gt; 1));
+            } else {
+                for (Mask t : tiles)
+                    if (!(t &amp; m)) to.push_back(next.add((m | t) &gt;&gt; 1));
+            }
+            assert(to.size() &gt; offset.back());  // singletons always fit
+            offset.push_back(to.size());
+        }
+    }
+};
+
+int main() {
+    std::array&lt;Layer, period&gt; layers;
+    int parity;
+    Mask mask;
+    std::set&lt;std::pair&lt;int, Mask&gt;&gt; seen;
+    while (std::cin &gt;&gt; parity &gt;&gt; mask) {
+        assert((parity == 0 || parity == 1) &amp;&amp; mask &amp;&amp; std::popcount(mask) &lt;= 8);
+        assert(seen.emplace(parity, mask).second);
+        int row = std::countr_zero(mask);
+        assert(row &lt; 7);
+        layers[7 * parity + row].tiles.push_back(mask &gt;&gt; row);
+    }
+    assert(std::cin.eof() &amp;&amp; seen.size() == 734);
+
+    layers[0].add(0);
+    while (layers[0].offset.size() &lt;= layers[0].states.size())
+        for (int r = 0; r &lt; period; ++r)
+            layers[r].expand(layers[(r + 1) % period]);
+
+    Index vertices = 0, edges = 0;
+    for (auto&amp; layer : layers) {
+        assert(layer.offset.size() == layer.states.size() + 1);
+        vertices += layer.states.size();
+        edges += layer.to.size();
+        layer.id.clear();
+        layer.potential.assign(layer.states.size(), 0);
+    }
+    std::cout &lt;&lt; vertices &lt;&lt; &quot; states and &quot; &lt;&lt; edges &lt;&lt; &quot; edges\n&quot;;
+    assert(vertices == 3430418 &amp;&amp; edges == 8752240);
+
+    // Charge 7 for each new tile, subtract 13 once per full column.
+    // Repeated relaxation finds a candidate. Only the final check is needed.
+    auto sweep = [&amp;](bool verify) {
+        Index changes = 0;
+        for (int r = 0; r &lt; period; ++r) {
+            auto&amp; layer = layers[r];
+            auto&amp; dest = layers[(r + 1) % period].potential;
+            for (Index j = 0; j &lt; layer.states.size(); ++j) {
+                const int cost = (layer.states[j] &amp; 1 ? 0 : 7) - (r == 13 ? 13 : 0);
+                const int cap = layer.potential[j] + cost;
+                for (Index e = layer.offset[j]; e &lt; layer.offset[j + 1]; ++e) {
+                    auto&amp; value = dest.at(layer.to[e]);
+                    if (verify) {
+                        assert(value &lt;= cap);
+                    } else if (value &gt; cap) {
+                        value = cap;
+                        ++changes;
+                    }
+                }
+            }
+        }
+        return changes;
+    };
+    for (int pass = 0; pass &lt; 24; ++pass)
+        if (!sweep(false)) break;
+    sweep(true);
+    std::cout &lt;&lt; &quot;Potential checked on every edge. Every closed walk has 7k &gt;= 13m.\n&quot;;
+}
+</code></pre></details><details class="file" id="cylinder-weights-verify.py"><summary>verify.py</summary><button type="button" data-name="verify.py">Save file ↓</button><pre><code>&quot;&quot;&quot;Verify weights, four repeatable blocks and the exhaustive column potential.&quot;&quot;&quot;
+
+import json
+import subprocess
+import tempfile
+from functools import cache
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+
+
+@cache
+def sets(k, z):
+    x, y, d = z
+    if k == 1:
+        return {frozenset([z])}
+    t = 1 - 2 * d
+    return {
+        A | B
+        for j in range(1, k // 2 + 1)
+        for A in sets(k - j, z)
+        for w in ((x, y, 1 - d), (x - t, y, 1 - d), (x, y - t, 1 - d))
+        for B in sets(j, w)
+        if not A &amp; B
+    }
+
+
 def profiles(h):
- V=set()
- for k in range(1,9):
-  for d in range(2):
-   for A in sets(k,(0,0,d)):
-    a=min(y for x,y,c in A)
-    b=max(y for x,y,c in A)
-    for z in range(-a,h-b):
-     v=[0]*(2*h)
-     for x,y,c in A:
-      v[2*(y+z)+c]+=1
-     V.add(tuple(v))
- return V
-def check(h,dual,cap,den,rows):
- V=profiles(h)
- counts=[0]*(2*h)
- total=0
- for line in rows.splitlines():
-  s,m=line.split()
-  t=tuple(map(int,s))
-  assert t in V
-  m=int(m)
-  counts=[a+m*b for a,b in zip(counts,t)]
-  total+=m
- assert counts==[den]*(2*h)
- assert total*cap==den*sum(dual)
- assert max(sum(a*b for a,b in zip(t,dual)) for t in V)==cap
- print(f&#x27;Height {h}: {len(V)} distinct profiles. Tight ratio {total}/{den}.&#x27;)
-if __name__==&#x27;__main__&#x27;:
- check(5,[9,0,4,-2,4,4,-2,4,0,9],22,44,&quot;&quot;&quot;0000000112 4
+    V = set()
+    for k in range(1, 9):
+        for d in range(2):
+            for A in sets(k, (0, 0, d)):
+                a = min(y for x, y, c in A)
+                b = max(y for x, y, c in A)
+                for z in range(-a, h - b):
+                    v = [0] * (2 * h)
+                    for x, y, c in A:
+                        v[2 * (y + z) + c] += 1
+                    V.add(tuple(v))
+    return V
+
+
+def check(h, dual, cap, den, rows):
+    V = profiles(h)
+    counts = [0] * (2 * h)
+    total = 0
+    for line in rows.splitlines():
+        s, m = line.split()
+        t = tuple(map(int, s))
+        assert t in V
+        m = int(m)
+        counts = [a + m * b for a, b in zip(counts, t)]
+        total += m
+    assert counts == [den] * (2 * h)
+    assert total * cap == den * sum(dual)
+    assert max(sum(a * b for a, b in zip(t, dual)) for t in V) == cap
+    print(f&quot;Height {h}: {len(V)} distinct profiles. Tight ratio {total}/{den}.&quot;)
+
+
+def catalogue():
+    # Normalize by even shifts in q = 2a + b + d. Retain the parity of
+    # the leftmost slice and a mask starting at row zero of that slice.
+    result = set()
+    for size in range(1, 9):
+        for orient in (0, 1):
+            for cells in sets(size, (0, 0, orient)):
+                low = min(b for _, b, _ in cells)
+                high = max(b for _, b, _ in cells)
+                start = min(2 * a + b + d for a, b, d in cells)
+                for shift in range(-low, 7 - high):
+                    mask = sum(
+                        1 &lt;&lt; (7 * (2 * a + b + d - start) + b + shift)
+                        for a, b, d in cells
+                    )
+                    assert 0 &lt; mask &lt; (1 &lt;&lt; 64) and mask.bit_count() == size
+                    result.add(((start + shift) % 2, mask))
+    assert len(result) == 734
+    return result
+
+
+def lower():
+    tiles = catalogue()
+    data = &quot;&quot;.join(f&quot;{p} {t}\n&quot; for p, t in sorted(tiles))
+    with tempfile.TemporaryDirectory() as tmp:
+        exe = Path(tmp) / &quot;potential&quot;
+        subprocess.run(
+            [
+                &quot;g++&quot;,
+                &quot;-O3&quot;,
+                &quot;-std=c++20&quot;,
+                &quot;-Wall&quot;,
+                &quot;-Wextra&quot;,
+                &quot;-Werror&quot;,
+                str(ROOT / &quot;potential.cpp&quot;),
+                &quot;-o&quot;,
+                str(exe),
+            ],
+            check=True,
+        )
+        subprocess.run([exe], text=True, input=data, check=True)
+
+
+def coordinates(i, m=None):
+    q, b = divmod(i, 7)
+    a, d = divmod(q - b, 2)
+    return (a if m is None else a % m, b, d)
+
+
+def adjacent(i, j, m=None):
+    a, b, d = coordinates(i, m)
+    x, y, c = coordinates(j, m)
+    if (c, d) == (0, 1):
+        a, b, d, x, y, c = x, y, c, a, b, d
+    return (d, c) == (0, 1) and (x, y) in {
+        (a, b),
+        ((a - 1) if m is None else (a - 1) % m, b),
+        (a, b - 1),
+    }
+
+
+def play(plan, m=None):
+    cells = {i for pair in plan for i in pair}
+    assert min(cells) &gt;= 0
+    tree = {i: f&quot;(cell {i})&quot; for i in cells}
+    mass = dict.fromkeys(cells, 1)
+    for i, j in plan:
+        assert adjacent(i, j, m) and 0 &lt; mass[i] &lt;= mass[j]
+        mass[j] += mass.pop(i)
+        tree[j] = f&quot;(move {tree.pop(i)} {tree[j]})&quot;
+    assert list(mass.values()) == [len(cells)] and len(tree) == 1
+    return cells, next(iter(tree.values()))
+
+
+def split(m):
+    q, r = divmod(m, 7)
+    if r == 1:
+        return [7] * (q - 1) + [8]
+    return [7] * q + ([3] if r % 2 else []) + [2] * ((r - 3 * (r % 2)) // 2)
+
+
+def upper():
+    data = json.loads((ROOT / &quot;blocks.json&quot;).read_text())
+    assert set(data) == {&quot;2&quot;, &quot;3&quot;, &quot;7&quot;, &quot;8&quot;}
+    seam = {4, 5, 6, 11, 12, 13, 19}
+    lean = (ROOT / &quot;Seven.lean&quot;).read_text()
+    for key, plans in data.items():
+        n = int(key)
+        assert len(plans) == (13 * n + 6) // 7
+        seen = set(seam)
+        trees = []
+        for plan in plans:
+            cells, tree = play(plan)
+            assert seen.isdisjoint(cells)
+            seen.update(cells)
+            trees.append(tree)
+        assert seen == set(range(14 * n)) | {14 * n + i for i in seam}
+        body = lean.split(f&quot;def block{n} : List Plan := [&quot;, 1)[1].split(&quot;]&quot;, 1)[0]
+        assert [s.strip() for s in body.split(&quot;,&quot;)] == trees
+        print(f&quot;Block {n}: {len(plans)} stacks, {sum(map(len, plans))} moves.&quot;)
+    # Additional direct tests of projection into actual cylindrical coordinates.
+    for m in range(2, 101):
+        total = k = 0
+        cover = set()
+        for n in split(m):
+            for plan in data[str(n)]:
+                moves = [[(14 * total + i) % (14 * m) for i in pair] for pair in plan]
+                cells, _ = play(moves, m)
+                assert len(cells) == len(plan) + 1 and not cover &amp; cells
+                cover |= cells
+                k += 1
+            total += n
+        assert total == m and k == (13 * m + 6) // 7 and cover == set(range(14 * m))
+    print(&quot;Projected covers and moves verified for m = 2 to 100.&quot;, flush=True)
+
+
+def direct_six():
+    &quot;&quot;&quot;Separate small example using the old weight bound and direct exact cover.&quot;&quot;&quot;
+    m = 6
+    cap = (13 * m + 6) // 7 - 1
+    gap = 34 * cap - 62 * m
+    assert cap == 11 and gap == 2
+    weights = [13, 0, 8, -4, 8, 3, 3, 3, 3, 8, -4, 8, 0, 13]
+    options = [set() for i in range(14 * m)]
+    placements = set()
+    for parity, mask in catalogue():
+        for i in range(m):
+            cells = {
+                (j + 14 * i + 7 * parity) % (14 * m)
+                for j in range(mask.bit_length())
+                if mask &gt;&gt; j &amp; 1
+            }
+            if len(cells) &lt; mask.bit_count():
+                continue
+            slack = 34 - sum(weights[2 * (z % 7) + z % 2] for z in cells)
+            assert slack &gt;= 0
+            if slack &lt;= gap:
+                cover = sum(1 &lt;&lt; z for z in cells)
+                placements.add(cover)
+                for z in cells:
+                    options[z].add((cover, slack))
+    assert len(placements) == 720
+
+    @cache
+    def fit(free, left):
+        if not free:
+            return True
+        best = None
+        for i, group in enumerate(options):
+            if free &gt;&gt; i &amp; 1:
+                candidates = [(t, s) for t, s in group if s &lt;= left and free &amp; t == t]
+                if not candidates:
+                    return False
+                if best is None or len(candidates) &lt; len(best):
+                    best = candidates
+        return any(fit(free ^ t, left - s) for t, s in best)
+
+    assert not fit((1 &lt;&lt; (14 * m)) - 1, gap)
+    print(&quot;m = 6, 720 possible placements. No cover with 11 stacks.&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    if not __debug__:
+        raise SystemExit(&quot;Run with assertions enabled&quot;)
+    upper()
+    direct_six()
+    lower()
+    check(
+        5,
+        [9, 0, 4, -2, 4, 4, -2, 4, 0, 9],
+        22,
+        44,
+        &quot;&quot;&quot;0000000112 4
 0000002222 6
 0000012122 12
 0000221200 4
@@ -37588,8 +38407,14 @@ if __name__==&#x27;__main__&#x27;:
 2110000000 3
 2122000000 6
 2212100000 12
-2310000000 1&quot;&quot;&quot;)
- check(7,[13,0,8,-4,8,3,3,3,3,8,-4,8,0,13],34,34,&quot;&quot;&quot;00000000000132 2
+2310000000 1&quot;&quot;&quot;,
+    )
+    check(
+        7,
+        [13, 0, 8, -4, 8, 3, 3, 3, 3, 8, -4, 8, 0, 13],
+        34,
+        34,
+        &quot;&quot;&quot;00000000000132 2
 00000000002212 6
 00000000002222 3
 00000000012122 6
@@ -37602,7 +38427,8 @@ if __name__==&#x27;__main__&#x27;:
 21220000000000 6
 22121000000000 6
 22220000000000 3
-23100000000000 2&quot;&quot;&quot;)
+23100000000000 2&quot;&quot;&quot;,
+    )
 </code></pre></details>
 <p><a href="#index">← Back to the index</a></p></article>
 <article id="linkstones-common-grundy" hidden>
@@ -62234,6 +63060,132 @@ all('button[data-name]').forEach(b=>b.onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b.nextElementSibling.textContent],{type:'text/plain;charset=utf-8'}));
  a.download=b.dataset.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 });
+// Q25. Identify the two ends of a length-m strip and replay the block certificates.
+if ($('cylinder-weights')) {
+ const plans=JSON.parse($('cylinder-weights-blocks.json').querySelector('pre code').textContent);
+ const box=document.createElement('figure');
+ box.id='cylDemo';
+ box.className='wordDemo';
+ box.innerHTML=`<div class="label">Q25 &nbsp; / &nbsp; Seven rows</div>
+ <h3>Join the ends of the strip</h3>
+ <div class="stackRow">
+  <label>Circumference<select id="cylM"></select></label>
+  <label>Color by<select id="cylColor"><option value="block">Block</option><option value="pile">Final stack</option></select></label>
+ </div>
+ <div id="cylParts"></div>
+ <div id="cylWindow" tabindex="0" aria-label="Scrollable board"><svg id="cylBoard" xmlns="http://www.w3.org/2000/svg" role="img"></svg></div>
+ <output id="cylResult" aria-live="polite"></output>
+ <input id="cylStep" type="range" min="0" aria-label="Moves completed">
+ <div class="stackRow">
+  <button id="cylStart">Start</button><button id="cylBack">Back</button>
+  <button id="cylNext">Next</button><button id="cylEnd">Finish</button>
+  <button id="cylZoom" aria-pressed="false">Enlarge</button>
+ </div>
+ <p id="cylMove"></p>
+ <p>Every triangle starts with one token. The zigzags at the left and right touch when the strip is rolled up. The last block uses seven cells at the left edge.</p>`;
+ $('cylinder-weights').querySelector('h2').before(box);
+ const mSelect=$('cylM'),slider=$('cylStep'),svg=$('cylBoard'),frame=$('cylWindow');
+ for(let m=2;m<=25;m++)mSelect.add(new Option(m,m));
+ mSelect.value='15';
+ const palette=['#9cd9c6','#ffd197','#b2cff5','#edbccc','#d2c6f7','#cadf94','#94dce2'];
+ let m,total,moves,tiles,parts;
+ function draw(){
+   const step=+slider.value, mass=Array(total).fill(1);
+   let info='Use Next to move one stack at a time. The dark outline marks the destination.';
+   for(let t=0;t<step;t++){
+     const [a,b]=moves[t], from=mass[a], into=mass[b];
+     if(t===step-1)info=`Move ${step} · cell ${a} sends ${from} to cell ${b}. The receiving stack grows from ${into} to ${from+into}.`;
+     mass[b]+=from; mass[a]=0;
+   }
+   const [last,to]=moves[step-1]||[-1,-1];
+   for(let i=0;i<total;i++){
+     const {poly,text,block,tint}=tiles[i];
+     const color=palette[$('cylColor').value==='block'?block:tint];
+     poly.setAttribute('fill',i===last?'#ff956f':color);
+     poly.setAttribute('stroke',i===to?'#13243a':'#637b82');
+     poly.setAttribute('stroke-width',i===to?3:0.7);
+     poly.setAttribute('fill-opacity',mass[i]||i===last?1:.36);
+     text.textContent=mass[i]||'';
+   }
+   $('cylResult').textContent=`${total-step} stacks · minimum ${total-moves.length} · ${step} of ${moves.length} moves`;
+   $('cylMove').textContent=info;
+   svg.setAttribute('aria-label',`Cylinder of circumference ${m}, ${total} cells. ${$('cylResult').textContent}`);
+   $('cylStart').disabled=$('cylBack').disabled=!step;
+   $('cylEnd').disabled=$('cylNext').disabled=step===moves.length;
+   if(to>=0 && frame.classList.contains('large') && frame.scrollWidth>frame.clientWidth){
+     const cx=tiles[to].poly.getBoundingClientRect(), view=frame.getBoundingClientRect();
+     if(cx.left<view.left || cx.right>view.right)frame.scrollLeft+=cx.left-view.left+(cx.width-view.width)/2;
+   }
+ }
+ function loadCylinder(){
+   m=+mSelect.value; total=14*m;
+   const r=m%7;
+   parts=Array(Math.floor(m/7)-(r===1?1:0)).fill(7);
+   if(r===1)parts.push(8);
+   else {
+     if(r%2)parts.push(3);
+     for(let i=r-3*(r%2);i>=2;i-=2)parts.push(2);
+   }
+   $('cylParts').textContent=`${parts.join(' + ')} columns · ${parts.map(n=>plans[n].length).join(' + ')} stacks`;
+   moves=[]; tiles=Array.from({length:total},()=>({}));
+   let offset=0, pile=0;
+   parts.forEach((n,block)=>{
+     plans[n].forEach(plan=>{
+       plan.forEach(pair=>{
+         const move=pair.map(i=>(i+offset)%total);
+         moves.push(move);
+         for(const j of move)Object.assign(tiles[j],{block,pile});
+       });
+       pile++;
+     });
+     offset+=14*n;
+   });
+   // Keep neighboring footprints distinct, including across the seam.
+   const neighbors=Array.from({length:pile},()=>new Set());
+   for(let i=0;i<total;i++){
+     const a=tiles[i].pile;
+     for(const j of [(i+7)%total,...(i%2 && i%7!==6?[i+1]:[])]){
+       const b=tiles[j].pile;
+       if(a!==b){neighbors[a].add(b);neighbors[b].add(a);}
+     }
+   }
+   const colors=[];
+   for(const group of neighbors){
+     const used=new Set([...group].map(j=>colors[j]));
+     let tint=colors.length%palette.length;
+     for(let i=0;i<palette.length && used.has(tint);i++)tint=(tint+1)%palette.length;
+     colors.push(tint);
+   }
+   for(const t of tiles)t.tint=colors[t.pile];
+   const width=(2*m+1)*18+6;
+   svg.setAttribute('viewBox',`0 0 ${width} 224`);
+   svg.style.setProperty('--board-width',width+'px');
+   let polys='',labels='';
+   tiles.forEach(({block,pile},i)=>{
+     const x=21+18*Math.floor(i/7), y=3+31*(6-i%7), up=i%2===0;
+     const base=up?y+31:y, tip=up?y:y+31;
+     polys+=`<polygon data-block="${block}" data-pile="${pile}" points="${x-18},${base} ${x},${tip} ${x+18},${base}"><title>Cell ${i} · block ${block+1} · group ${pile+1}</title></polygon>`;
+     labels+=`<text x="${x}" y="${(2*base+tip)/3+4}" text-anchor="middle"></text>`;
+   });
+   svg.innerHTML=polys+labels;
+   svg.querySelectorAll('polygon').forEach((poly,i)=>tiles[i].poly=poly);
+   svg.querySelectorAll('text').forEach((text,i)=>tiles[i].text=text);
+   slider.max=moves.length;slider.value=0;frame.scrollLeft=0;
+   draw();
+ }
+ mSelect.onchange=loadCylinder;
+ $('cylColor').onchange=slider.oninput=draw;
+ $('cylZoom').onclick=()=>{
+   const large=frame.classList.toggle('large');
+   $('cylZoom').textContent=large?'Fit':'Enlarge';
+   $('cylZoom').setAttribute('aria-pressed',String(large));
+   draw();
+ };
+ for(const [key,value] of [['Start',()=>0],['Back',()=>+slider.value-1],['Next',()=>+slider.value+1],['End',()=>moves.length]]){
+   $('cyl'+key).onclick=()=>{slider.value=value();draw()};
+ }
+ loadCylinder();
+}
 // Q18. Derive every frame from the checked list of directed moves.
 if ($('triangular-stacks')) {
  const data=JSON.parse($('triangular-stacks-moves.json').querySelector('pre code').textContent);

@@ -162,13 +162,24 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 #parityDemo .legend{font:14px var(--mono);margin:6px 0}
 #mixedCF .actions{justify-content:flex-start}
 #cfWidth{color:#873514;font:600 14px var(--mono)}
+#cylDemo{padding:15px;background:white;border:1px solid var(--line);border-radius:12px}
+#cylDemo h3{margin-bottom:14px}
+#cylParts{font:14px/1.5 var(--mono);color:var(--green);margin:14px 0 10px}
+#cylWindow{width:100%;overflow:auto}
+#cylBoard{display:block;width:min(100%,var(--board-width));height:auto;margin:auto}
+#cylWindow.large #cylBoard{width:calc(1.55 * var(--board-width));max-width:none}
+#cylBoard text{font:600 12px var(--mono);fill:var(--ink);pointer-events:none}
+#cylDemo button:disabled{color:#6b777f;background:#f6f7f7}
+#cylDemo p{margin:10px 0 0}
+#cylMove{font-size:14px;color:var(--muted)}
+#cylDemo select{margin-left:6px}
 </style>
 <nav><a href="#index">● &nbsp;Proof Index</a><span>Matthew Eucaristo &nbsp;/&nbsp; 27 Dec 2026</span><a href="#archive">Earlier notes ↓</a></nav>
 <main><div id="index">
 <header><div><div class="label">RESEARCH NOTES &nbsp; / &nbsp; DECEMBER 2026</div>
 <h1>@@N@@ entries<span style="color:var(--orange)">.</span></h1>
 <p>@@Q@@ questions from @@P@@ recent papers, @@EXT@@ more from earlier work, OEIS and Left to Solve, and @@I@@ empirical series identities evaluated with one shared proof. Browse @@M@@ notes, including earlier work.</p>
-<p>Read every note and save its code offline. <a href="#triangular-stacks">Replay a triangle</a>. <a href="#fixed-parity">Test a rational target</a>. <a href="#parity-bounds">Follow 32 intervals</a>. <a href="#mixed-continued-fractions">Match two intervals</a>. <a href="#four-pair-path">Try the eight bags</a>. <a href="#ore-odd-tree">Move two branches</a>. <a href="#slow-claw-free">Play slow coloring</a>. <a href="#dice-density">Join two dice cycles</a>. <a href="#hofstadter-gaussian-rate">Compare Gaussian profiles</a> or <a href="#baxter-face-bijection">color an arc</a>. <a href="#mixed-cycle-obstructions">Test three paths</a>. <a href="#shortest-palindrome-witness">Split a binary word</a> or <a href="#cycle-reflection">reflect a cycle</a>. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
+<p>Read every note and save its code offline. <a href="#cylinder-weights">Join a cylinder</a>. <a href="#triangular-stacks">Replay a triangle</a>. <a href="#fixed-parity">Test a rational target</a>. <a href="#parity-bounds">Follow 32 intervals</a>. <a href="#mixed-continued-fractions">Match two intervals</a>. <a href="#four-pair-path">Try the eight bags</a>. <a href="#ore-odd-tree">Move two branches</a>. <a href="#slow-claw-free">Play slow coloring</a>. <a href="#dice-density">Join two dice cycles</a>. <a href="#hofstadter-gaussian-rate">Compare Gaussian profiles</a> or <a href="#baxter-face-bijection">color an arc</a>. <a href="#mixed-cycle-obstructions">Test three paths</a>. <a href="#shortest-palindrome-witness">Split a binary word</a> or <a href="#cycle-reflection">reflect a cycle</a>. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
 <figure><div class="label">FIG. 01 &nbsp; / &nbsp; GEOMETRY</div><h3>How many points keep six parts frozen?</h3>
 <p>Each part is a group of points. In a frozen partition every transfer would make two convex hulls intersect. Compare the sizes of two constructions.</p>
 <label for="dimension">Dimension <output id="dim">5</output></label>
@@ -216,6 +227,132 @@ all('button[data-name]').forEach(b=>b.onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b.nextElementSibling.textContent],{type:'text/plain;charset=utf-8'}));
  a.download=b.dataset.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 });
+// Q25. Identify the two ends of a length-m strip and replay the block certificates.
+if ($('cylinder-weights')) {
+ const plans=JSON.parse($('cylinder-weights-blocks.json').querySelector('pre code').textContent);
+ const box=document.createElement('figure');
+ box.id='cylDemo';
+ box.className='wordDemo';
+ box.innerHTML=`<div class="label">Q25 &nbsp; / &nbsp; Seven rows</div>
+ <h3>Join the ends of the strip</h3>
+ <div class="stackRow">
+  <label>Circumference<select id="cylM"></select></label>
+  <label>Color by<select id="cylColor"><option value="block">Block</option><option value="pile">Final stack</option></select></label>
+ </div>
+ <div id="cylParts"></div>
+ <div id="cylWindow" tabindex="0" aria-label="Scrollable board"><svg id="cylBoard" xmlns="http://www.w3.org/2000/svg" role="img"></svg></div>
+ <output id="cylResult" aria-live="polite"></output>
+ <input id="cylStep" type="range" min="0" aria-label="Moves completed">
+ <div class="stackRow">
+  <button id="cylStart">Start</button><button id="cylBack">Back</button>
+  <button id="cylNext">Next</button><button id="cylEnd">Finish</button>
+  <button id="cylZoom" aria-pressed="false">Enlarge</button>
+ </div>
+ <p id="cylMove"></p>
+ <p>Every triangle starts with one token. The zigzags at the left and right touch when the strip is rolled up. The last block uses seven cells at the left edge.</p>`;
+ $('cylinder-weights').querySelector('h2').before(box);
+ const mSelect=$('cylM'),slider=$('cylStep'),svg=$('cylBoard'),frame=$('cylWindow');
+ for(let m=2;m<=25;m++)mSelect.add(new Option(m,m));
+ mSelect.value='15';
+ const palette=['#9cd9c6','#ffd197','#b2cff5','#edbccc','#d2c6f7','#cadf94','#94dce2'];
+ let m,total,moves,tiles,parts;
+ function draw(){
+   const step=+slider.value, mass=Array(total).fill(1);
+   let info='Use Next to move one stack at a time. The dark outline marks the destination.';
+   for(let t=0;t<step;t++){
+     const [a,b]=moves[t], from=mass[a], into=mass[b];
+     if(t===step-1)info=`Move ${step} · cell ${a} sends ${from} to cell ${b}. The receiving stack grows from ${into} to ${from+into}.`;
+     mass[b]+=from; mass[a]=0;
+   }
+   const [last,to]=moves[step-1]||[-1,-1];
+   for(let i=0;i<total;i++){
+     const {poly,text,block,tint}=tiles[i];
+     const color=palette[$('cylColor').value==='block'?block:tint];
+     poly.setAttribute('fill',i===last?'#ff956f':color);
+     poly.setAttribute('stroke',i===to?'#13243a':'#637b82');
+     poly.setAttribute('stroke-width',i===to?3:0.7);
+     poly.setAttribute('fill-opacity',mass[i]||i===last?1:.36);
+     text.textContent=mass[i]||'';
+   }
+   $('cylResult').textContent=`${total-step} stacks · minimum ${total-moves.length} · ${step} of ${moves.length} moves`;
+   $('cylMove').textContent=info;
+   svg.setAttribute('aria-label',`Cylinder of circumference ${m}, ${total} cells. ${$('cylResult').textContent}`);
+   $('cylStart').disabled=$('cylBack').disabled=!step;
+   $('cylEnd').disabled=$('cylNext').disabled=step===moves.length;
+   if(to>=0 && frame.classList.contains('large') && frame.scrollWidth>frame.clientWidth){
+     const cx=tiles[to].poly.getBoundingClientRect(), view=frame.getBoundingClientRect();
+     if(cx.left<view.left || cx.right>view.right)frame.scrollLeft+=cx.left-view.left+(cx.width-view.width)/2;
+   }
+ }
+ function loadCylinder(){
+   m=+mSelect.value; total=14*m;
+   const r=m%7;
+   parts=Array(Math.floor(m/7)-(r===1?1:0)).fill(7);
+   if(r===1)parts.push(8);
+   else {
+     if(r%2)parts.push(3);
+     for(let i=r-3*(r%2);i>=2;i-=2)parts.push(2);
+   }
+   $('cylParts').textContent=`${parts.join(' + ')} columns · ${parts.map(n=>plans[n].length).join(' + ')} stacks`;
+   moves=[]; tiles=Array.from({length:total},()=>({}));
+   let offset=0, pile=0;
+   parts.forEach((n,block)=>{
+     plans[n].forEach(plan=>{
+       plan.forEach(pair=>{
+         const move=pair.map(i=>(i+offset)%total);
+         moves.push(move);
+         for(const j of move)Object.assign(tiles[j],{block,pile});
+       });
+       pile++;
+     });
+     offset+=14*n;
+   });
+   // Keep neighboring footprints distinct, including across the seam.
+   const neighbors=Array.from({length:pile},()=>new Set());
+   for(let i=0;i<total;i++){
+     const a=tiles[i].pile;
+     for(const j of [(i+7)%total,...(i%2 && i%7!==6?[i+1]:[])]){
+       const b=tiles[j].pile;
+       if(a!==b){neighbors[a].add(b);neighbors[b].add(a);}
+     }
+   }
+   const colors=[];
+   for(const group of neighbors){
+     const used=new Set([...group].map(j=>colors[j]));
+     let tint=colors.length%palette.length;
+     for(let i=0;i<palette.length && used.has(tint);i++)tint=(tint+1)%palette.length;
+     colors.push(tint);
+   }
+   for(const t of tiles)t.tint=colors[t.pile];
+   const width=(2*m+1)*18+6;
+   svg.setAttribute('viewBox',`0 0 ${width} 224`);
+   svg.style.setProperty('--board-width',width+'px');
+   let polys='',labels='';
+   tiles.forEach(({block,pile},i)=>{
+     const x=21+18*Math.floor(i/7), y=3+31*(6-i%7), up=i%2===0;
+     const base=up?y+31:y, tip=up?y:y+31;
+     polys+=`<polygon data-block="${block}" data-pile="${pile}" points="${x-18},${base} ${x},${tip} ${x+18},${base}"><title>Cell ${i} · block ${block+1} · group ${pile+1}</title></polygon>`;
+     labels+=`<text x="${x}" y="${(2*base+tip)/3+4}" text-anchor="middle"></text>`;
+   });
+   svg.innerHTML=polys+labels;
+   svg.querySelectorAll('polygon').forEach((poly,i)=>tiles[i].poly=poly);
+   svg.querySelectorAll('text').forEach((text,i)=>tiles[i].text=text);
+   slider.max=moves.length;slider.value=0;frame.scrollLeft=0;
+   draw();
+ }
+ mSelect.onchange=loadCylinder;
+ $('cylColor').onchange=slider.oninput=draw;
+ $('cylZoom').onclick=()=>{
+   const large=frame.classList.toggle('large');
+   $('cylZoom').textContent=large?'Fit':'Enlarge';
+   $('cylZoom').setAttribute('aria-pressed',String(large));
+   draw();
+ };
+ for(const [key,value] of [['Start',()=>0],['Back',()=>+slider.value-1],['Next',()=>+slider.value+1],['End',()=>moves.length]]){
+   $('cyl'+key).onclick=()=>{slider.value=value();draw()};
+ }
+ loadCylinder();
+}
 // Q18. Derive every frame from the checked list of directed moves.
 if ($('triangular-stacks')) {
  const data=JSON.parse($('triangular-stacks-moves.json').querySelector('pre code').textContent);
