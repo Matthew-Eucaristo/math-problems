@@ -229,13 +229,15 @@ all('button[data-name]').forEach(b=>b.onclick=()=>{
 });
 // Q25. Identify the two ends of a length-m strip and replay the block certificates.
 if ($('cylinder-weights')) {
- const plans=JSON.parse($('cylinder-weights-blocks.json').querySelector('pre code').textContent);
+ const readBlocks=file=>JSON.parse($('cylinder-weights-'+file+'.json').querySelector('pre code').textContent);
+ const blocks={7:readBlocks('blocks'),9:readBlocks('nine')};
  const box=document.createElement('figure');
  box.id='cylDemo';
  box.className='wordDemo';
- box.innerHTML=`<div class="label">Q25 &nbsp; / &nbsp; Seven rows</div>
+ box.innerHTML=`<div class="label">Q25 &nbsp; / &nbsp; Triangular cylinders</div>
  <h3>Join the ends of the strip</h3>
  <div class="stackRow">
+  <label>Height<select id="cylH"><option>9</option><option>7</option></select></label>
   <label>Circumference<select id="cylM"></select></label>
   <label>Color by<select id="cylColor"><option value="block">Block</option><option value="pile">Final stack</option></select></label>
  </div>
@@ -249,13 +251,14 @@ if ($('cylinder-weights')) {
   <button id="cylZoom" aria-pressed="false">Enlarge</button>
  </div>
  <p id="cylMove"></p>
- <p>Every triangle starts with one token. The zigzags at the left and right touch when the strip is rolled up. The last block uses seven cells at the left edge.</p>`;
+ <p>Every triangle starts with one token. The zigzags at the left and right touch when the strip is rolled up. The last block uses <span id="cylSeam"></span> cells at the left edge.</p>
+ <p id="cylWhy"></p>`;
  $('cylinder-weights').querySelector('h2').before(box);
  const mSelect=$('cylM'),slider=$('cylStep'),svg=$('cylBoard'),frame=$('cylWindow');
  for(let m=2;m<=25;m++)mSelect.add(new Option(m,m));
  mSelect.value='15';
  const palette=['#9cd9c6','#ffd197','#b2cff5','#edbccc','#d2c6f7','#cadf94','#94dce2'];
- let m,total,moves,tiles,parts;
+ let h,m,total,moves,tiles,parts;
  function draw(){
    const step=+slider.value, mass=Array(total).fill(1);
    let info='Use Next to move one stack at a time. The dark outline marks the destination.';
@@ -276,7 +279,7 @@ if ($('cylinder-weights')) {
    }
    $('cylResult').textContent=`${total-step} stacks · minimum ${total-moves.length} · ${step} of ${moves.length} moves`;
    $('cylMove').textContent=info;
-   svg.setAttribute('aria-label',`Cylinder of circumference ${m}, ${total} cells. ${$('cylResult').textContent}`);
+   svg.setAttribute('aria-label',`Cylinder of height ${h}, circumference ${m}, ${total} cells. ${$('cylResult').textContent}`);
    $('cylStart').disabled=$('cylBack').disabled=!step;
    $('cylEnd').disabled=$('cylNext').disabled=step===moves.length;
    if(to>=0 && frame.classList.contains('large') && frame.scrollWidth>frame.clientWidth){
@@ -284,15 +287,32 @@ if ($('cylinder-weights')) {
      if(cx.left<view.left || cx.right>view.right)frame.scrollLeft+=cx.left-view.left+(cx.width-view.width)/2;
    }
  }
- function loadCylinder(){
-   m=+mSelect.value; total=14*m;
-   const r=m%7;
-   parts=Array(Math.floor(m/7)-(r===1?1:0)).fill(7);
-   if(r===1)parts.push(8);
-   else {
-     if(r%2)parts.push(3);
-     for(let i=r-3*(r%2);i>=2;i-=2)parts.push(2);
+ function partition(n){
+   if(h===7){
+     const r=n%7, list=Array(Math.floor(n/7)-(r===1?1:0)).fill(7);
+     if(r===1)list.push(8);
+     else {
+       if(r%2)list.push(3);
+       for(let i=r-3*(r%2);i>=2;i-=2)list.push(2);
+     }
+     return list;
    }
+   if(n===3)return [3];
+   if(n===6)return [2,2,2];
+   if(n===15)return [9,2,2,2];
+   if(n%3===1)return [2,...partition(n-2)];
+   if(n%3===2)return [...Array(Math.floor(n/9)).fill(9),n%9];
+   const b=(n/3)%3;
+   return [...Array(b).fill(12),...Array((n-12*b)/9).fill(9)];
+ }
+ function loadCylinder(){
+   h=+$('cylH').value; m=+mSelect.value; total=2*h*m;
+   const plans=blocks[h];
+   parts=partition(m);
+   $('cylSeam').textContent=h===7?'seven':'two';
+   $('cylWhy').textContent=h===7 ? 'The blocks attain 13m/7 rounded up.' :
+     [3,6,15].includes(m) ? `The lower bound gives ${7*m/3}. No sequence of ${m} columns can meet it and close the seam. One extra stack suffices.` :
+     'The blocks attain 7m/3 rounded up. Try circumferences 3, 6 or 15 to see why the seam can cost one extra stack.';
    $('cylParts').textContent=`${parts.join(' + ')} columns · ${parts.map(n=>plans[n].length).join(' + ')} stacks`;
    moves=[]; tiles=Array.from({length:total},()=>({}));
    let offset=0, pile=0;
@@ -305,13 +325,13 @@ if ($('cylinder-weights')) {
        });
        pile++;
      });
-     offset+=14*n;
+     offset+=2*h*n;
    });
    // Keep neighboring footprints distinct, including across the seam.
    const neighbors=Array.from({length:pile},()=>new Set());
    for(let i=0;i<total;i++){
      const a=tiles[i].pile;
-     for(const j of [(i+7)%total,...(i%2 && i%7!==6?[i+1]:[])]){
+     for(const j of [(i+h)%total,...(i%2 && i%h!==h-1?[i+1]:[])]){
        const b=tiles[j].pile;
        if(a!==b){neighbors[a].add(b);neighbors[b].add(a);}
      }
@@ -325,11 +345,11 @@ if ($('cylinder-weights')) {
    }
    for(const t of tiles)t.tint=colors[t.pile];
    const width=(2*m+1)*18+6;
-   svg.setAttribute('viewBox',`0 0 ${width} 224`);
+   svg.setAttribute('viewBox',`0 0 ${width} ${31*h+7}`);
    svg.style.setProperty('--board-width',width+'px');
    let polys='',labels='';
    tiles.forEach(({block,pile},i)=>{
-     const x=21+18*Math.floor(i/7), y=3+31*(6-i%7), up=i%2===0;
+     const x=21+18*Math.floor(i/h), y=3+31*(h-1-i%h), up=i%2===0;
      const base=up?y+31:y, tip=up?y:y+31;
      polys+=`<polygon data-block="${block}" data-pile="${pile}" points="${x-18},${base} ${x},${tip} ${x+18},${base}"><title>Cell ${i} · block ${block+1} · group ${pile+1}</title></polygon>`;
      labels+=`<text x="${x}" y="${(2*base+tip)/3+4}" text-anchor="middle"></text>`;
@@ -340,7 +360,7 @@ if ($('cylinder-weights')) {
    slider.max=moves.length;slider.value=0;frame.scrollLeft=0;
    draw();
  }
- mSelect.onchange=loadCylinder;
+ $('cylH').onchange=mSelect.onchange=loadCylinder;
  $('cylColor').onchange=slider.oninput=draw;
  $('cylZoom').onclick=()=>{
    const large=frame.classList.toggle('large');

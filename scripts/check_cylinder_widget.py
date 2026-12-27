@@ -1,4 +1,4 @@
-"""Replay the height-seven cylinder in an offline browser, including the seam."""
+"""Replay the seven- and nine-row cylinders in an offline browser, including the seam."""
 
 import json
 from argparse import ArgumentParser
@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def model(m, blocks):
+def seven(m):
     # Build a separate list of sizes by peeling off a seven until 2..8 remain.
     parts = []
     remaining = m
@@ -20,7 +20,40 @@ def model(m, blocks):
     parts.extend(
         {2: [2], 3: [3], 4: [2, 2], 5: [3, 2], 6: [2, 2, 2], 7: [7], 8: [8]}[remaining]
     )
-    total = 14 * m
+    return parts
+
+
+def model(m, h, blocks):
+    # Independent explicit table of block orders for the 24 choices.
+    nine = [
+        [2],
+        [3],
+        [2, 2],
+        [5],
+        [2, 2, 2],
+        [2, 5],
+        [8],
+        [9],
+        [2, 8],
+        [9, 2],
+        [12],
+        [2, 9, 2],
+        [9, 5],
+        [9, 2, 2, 2],
+        [2, 9, 5],
+        [9, 8],
+        [9, 9],
+        [2, 9, 8],
+        [9, 9, 2],
+        [12, 9],
+        [2, 9, 9, 2],
+        [9, 9, 5],
+        [12, 12],
+        [2, 9, 9, 5],
+    ]
+    parts = seven(m) if h == 7 else nine[m - 2]
+    assert sum(parts) == m
+    total = 2 * h * m
     offset = 0
     moves = []
     groups = [None] * total
@@ -30,25 +63,26 @@ def model(m, blocks):
             for x, y in plan:
                 i, j = (x + offset) % total, (y + offset) % total
                 a, b = sorted((i, j))
-                assert b - a in (7, total - 7) or (
-                    b - a == 1 and a % 2 == 1 and a // 7 == b // 7
+                assert b - a in (h, total - h) or (
+                    b - a == 1 and a % 2 == 1 and a // h == b // h
                 )
                 moves.append([i, j])
                 for u in (i, j):
                     assert groups[u] in (None, [z, k])
                     groups[u] = [z, k]
             k += 1
-        offset += 14 * n
-    assert k == (13 * m + 6) // 7 and len(moves) + k == total
+        offset += 2 * h * n
+    expected = (13 * m + 6) // 7 if h == 7 else (7 * m + 2) // 3 + int(m in (3, 6, 15))
+    assert k == expected and len(moves) + k == total
     assert all(groups)
     return groups, moves
 
 
-TEST = """({m,groups,moves})=>{
+TEST = """({m,h,groups,moves})=>{
  const $=id=>document.getElementById(id);
  const cells=Array.from($('cylBoard').querySelectorAll('polygon'));
  const labels=Array.from($('cylBoard').querySelectorAll('text'));
- const slider=$('cylStep'), total=14*m, mass=Array(total).fill(1);
+ const slider=$('cylStep'), total=2*h*m, mass=Array(total).fill(1);
  const check=(v,msg)=>{if(!v)throw new Error('m='+m+', '+msg)};
  check(cells.length===total && labels.length===total,'board size');
  check(+slider.max===moves.length,'slider range');
@@ -59,8 +93,8 @@ TEST = """({m,groups,moves})=>{
  select.value='pile';
  select.dispatchEvent(new Event('change'));
  for(let i=0;i<total;i++){
-   for(const delta of [1,7]){
-     if(delta===1 && (i%2===0 || i%7===6))continue;
+   for(const delta of [1,h]){
+     if(delta===1 && (i%2===0 || i%h===h-1))continue;
      const j=(i+delta)%total;
      if(groups[i][1]!==groups[j][1])
        check(cells[i].getAttribute('fill')!==cells[j].getAttribute('fill'),'color collision '+i);
@@ -78,7 +112,7 @@ TEST = """({m,groups,moves})=>{
    slider.dispatchEvent(new Event('input'));
    for(let i=0;i<total;i++)check(+labels[i].textContent===mass[i],'cell '+i+' at '+step);
    const result=$('cylResult').textContent;
-   check(result.startsWith((total-step)+' stacks · minimum '+Math.ceil(13*m/7)+' · '),'output '+step);
+   check(result.startsWith((total-step)+' stacks · minimum '+(total-moves.length)+' · '),'output '+step);
    check($('cylStart').disabled===(step===0) && $('cylEnd').disabled===(step===moves.length),'buttons');
  }
  return moves.length+1;
@@ -100,40 +134,53 @@ def run(html, blocks):
         assert list(map(int, options)) == list(range(2, 26))
         for width in (1280, 390):
             page.set_viewport_size({"width": width, "height": 880})
-            count = 0
-            for m in range(2, 26):
-                groups, moves = model(m, blocks)
-                page.select_option("#cylM", str(m))
-                count += page.evaluate(TEST, {"m": m, "groups": groups, "moves": moves})
-            page.select_option("#cylM", "15")
-            assert page.inner_text("#cylParts") == "7 + 8 columns · 13 + 15 stacks"
-            page.click("#cylNext")
-            assert page.input_value("#cylStep") == "1"
-            page.click("#cylBack")
-            assert page.input_value("#cylStep") == "0"
-            page.click("#cylEnd")
-            assert page.input_value("#cylStep") == "182"
-            page.select_option("#cylColor", "pile")
-            assert (
-                page.locator("#cylBoard polygon").evaluate_all(
-                    "xs=>new Set(xs.map(x=>x.getAttribute('fill'))).size"
+            for h in (9, 7):
+                page.select_option("#cylH", str(h))
+                count = 0
+                for m in range(2, 26):
+                    groups, moves = model(m, h, blocks[h])
+                    page.select_option("#cylM", str(m))
+                    assert ("extra stack suffices" in page.inner_text("#cylWhy")) == (
+                        h == 9 and m in (3, 6, 15)
+                    )
+                    count += page.evaluate(
+                        TEST, {"m": m, "h": h, "groups": groups, "moves": moves}
+                    )
+                page.select_option("#cylM", "15")
+                assert page.inner_text("#cylParts") == (
+                    "7 + 8 columns · 13 + 15 stacks"
+                    if h == 7
+                    else "9 + 2 + 2 + 2 columns · 21 + 5 + 5 + 5 stacks"
                 )
-                >= 7
-            )
-            page.click("#cylZoom")
-            assert page.locator("#cylWindow").evaluate("e=>e.scrollWidth>e.clientWidth")
-            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
-            page.click("#cylZoom")
-            assert page.locator("#cylWindow").evaluate(
-                "e=>e.scrollWidth<=e.clientWidth+1"
-            )
-            page.click("#cylStart")
-            assert page.input_value("#cylStep") == "0"
-            page.select_option("#cylColor", "block")
-            print(
-                f"{width} px, {count:,} board states, 24 circumferences and both color modes passed.",
-                flush=True,
-            )
+                page.click("#cylNext")
+                assert page.input_value("#cylStep") == "1"
+                page.click("#cylBack")
+                assert page.input_value("#cylStep") == "0"
+                page.click("#cylEnd")
+                assert page.input_value("#cylStep") == ("182" if h == 7 else "234")
+                page.select_option("#cylColor", "pile")
+                assert (
+                    page.locator("#cylBoard polygon").evaluate_all(
+                        "xs=>new Set(xs.map(x=>x.getAttribute('fill'))).size"
+                    )
+                    >= 7
+                )
+                page.click("#cylZoom")
+                assert page.locator("#cylWindow").evaluate(
+                    "e=>e.scrollWidth>e.clientWidth"
+                )
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+                page.click("#cylZoom")
+                assert page.locator("#cylWindow").evaluate(
+                    "e=>e.scrollWidth<=e.clientWidth+1"
+                )
+                page.click("#cylStart")
+                assert page.input_value("#cylStep") == "0"
+                page.select_option("#cylColor", "block")
+                print(
+                    f"{width} px, height {h}, {count:,} board states, 24 circumferences and both color modes passed.",
+                    flush=True,
+                )
         assert not errors, errors
         browser.close()
 
@@ -145,7 +192,8 @@ if __name__ == "__main__":
     )
     run(
         parser.parse_args().html.read_text(),
-        json.loads(
-            (ROOT / "problems" / "cylinder-weights" / "blocks.json").read_text()
-        ),
+        {
+            h: json.loads((ROOT / "problems" / "cylinder-weights" / file).read_text())
+            for h, file in [(7, "blocks.json"), (9, "nine.json")]
+        },
     )

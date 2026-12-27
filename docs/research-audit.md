@@ -1,5 +1,17 @@
 # Proof Index research audit · 27 December 2026
 
+## Q25 · Exact count at height nine and recurrences in height
+
+**One question with further partial results.** The [proof and replay](https://matthew-eucaristo.github.io/math-problems/research.html#cylinder-weights) propose $\lceil7m/3\rceil$ stacks at height nine with one extra stack for $m=3,6,15$. The [source question](https://arxiv.org/pdf/2612.32412v3#page=129) asks for odd heights from seven onwards and a hand proof at height five. Our count now covers heights seven and nine at all circumferences $m\ge2$, plus all heights for each circumference from two through eight. The general question remains partial. The index still contains 218 questions (101 answers including earlier results, 41 partial, 76 open here) and 342 evaluations.
+
+The current PDF matches the reviewed v3. [Proposition 7.15](https://arxiv.org/pdf/2612.32412v3#page=114) provides the starting point. Searches combining total acquisition with triangular lattices, stacks or cylinders found the source and no separate solution to this item. A search of upstream PRs by arXiv number and a direct identifier check on Left to Solve found no matching target. These checks do not establish novelty. No formal submission is implied.
+
+At height nine the six blocks contain 93 stacks and 609 transfers. Lean checks their trees, assembly arithmetic and abstract cost implications. The geometry and large finite computations are outside Lean. In each scan the graph has 172,268,488 states and 445,608,447 edges. The two footprint generators agree on 1,006 shapes. Both directions find zero returning cuts at the three exceptional lengths and positive counts at 9 and 12. They use different costs and return tests with shared C++ code for the graph. The separate recurrence scan uses every entry of the cost vector at a row cut. Its values agree with the formulas for heights 3, 5, 7 and 9 on the overlapping circumferences.
+
+The hand argument supplies a constant $h/4+1/(4(h-2))$ at every odd height $h\ge5$. The stronger optimal cell-weight bounds through height 101 have matching integer certificates. They establish limits of one method. They do not determine the stack minimum in general.
+
+Run `python3 -I -B scripts/check_research.py cylinder-weights` from the repository root. In the note directory run `python3 -I -B crosscheck.py` and separately `python3 -I -B nine.py`, `python3 -I -B nine.py --reverse` and `python3 -I -B rings.py` for the larger checks. The note gives memory guidance. The replay test `python3 scripts/check_cylinder_widget.py` visits 5,089 states at height nine and 3,948 at height seven per viewport width, covering every circumference from 2 through 25. The checks for this update focus on Q25 and the site. Earlier results retain their individual verification scopes.
+
 ## Q25 · Exact count at height seven
 
 **One part of one question.** The [new note and cylinder replay](https://matthew-eucaristo.github.io/math-problems/research.html#cylinder-weights) propose $a_t(\mathrm{Cyl}(m,7))=\lceil13m/7\rceil$ for every $m\ge2$. This goes beyond the $31m/17$ row-weight bound in the earlier note. The unresolved parts of [Hocquard, Section 9, item 12](https://arxiv.org/pdf/2612.32412v3#page=129) include higher odd heights and a hand proof at height five. The status stays partial. There are 218 questions (101 answers with earlier work included, 41 partial and 76 open here), plus 342 evaluations of a shared theorem.
