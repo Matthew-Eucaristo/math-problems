@@ -173,13 +173,27 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 #cylDemo p{margin:10px 0 0}
 #cylMove{font-size:14px;color:var(--muted)}
 #cylDemo select{margin-left:6px}
+#stairDemo{padding:14px;border:1px solid var(--line);border-radius:12px;background:white}
+#stairDemo p{margin:9px 0}
+#stairWrap{overflow:auto;padding:4px}
+#stairGrid{display:grid;gap:4px;align-items:center;font:600 14px var(--mono);color:#596678;text-align:center}
+#stairGrid button{min-height:40px;padding:6px 1px;border:1px solid transparent;border-radius:6px;color:#13243a;font:inherit}
+#stairGrid .odd,.stairKey span:nth-child(2){background:#e7e5f7}
+#stairGrid .even,.stairKey span:first-child{background:#c9eee3}
+#stairGrid .clash,.stairKey span:last-child{color:#782c13;background:#ffe4cf;border-color:#d96b39}
+#stairGrid button[aria-pressed=true],.stairKey span:nth-child(3){color:white;background:#13243a}
+#stairGrid button:hover{border-color:#13243a}
+.stairKey{display:flex;gap:4px;flex-wrap:wrap;font-size:13px}
+.stairKey span{border-radius:4px;padding:3px 6px}
+#stairSize{color:var(--green);font:14px var(--mono)}
+@media(max-width:520px){#stairGrid{font-size:12px;gap:3px}#stairDemo{padding:10px}}
 </style>
 <nav><a href="#index">● &nbsp;Proof Index</a><span>Matthew Eucaristo &nbsp;/&nbsp; 27 Dec 2026</span><a href="#archive">Earlier notes ↓</a></nav>
 <main><div id="index">
 <header><div><div class="label">RESEARCH NOTES &nbsp; / &nbsp; DECEMBER 2026</div>
-<h1>560 entries<span style="color:var(--orange)">.</span></h1>
-<p>204 questions from 82 recent papers, 14 more from earlier work, OEIS and Left to Solve, and 342 empirical series identities evaluated with one shared proof. Browse 110 notes, including earlier work.</p>
-<p>Read every note and save its code offline. <a href="#cylinder-weights">Join a cylinder</a>. <a href="#triangular-stacks">Replay a triangle</a>. <a href="#fixed-parity">Test a rational target</a>. <a href="#parity-bounds">Follow 32 intervals</a>. <a href="#mixed-continued-fractions">Match two intervals</a>. <a href="#four-pair-path">Try the eight bags</a>. <a href="#ore-odd-tree">Move two branches</a>. <a href="#slow-claw-free">Play slow coloring</a>. <a href="#dice-density">Join two dice cycles</a>. <a href="#hofstadter-gaussian-rate">Compare Gaussian profiles</a> or <a href="#baxter-face-bijection">color an arc</a>. <a href="#mixed-cycle-obstructions">Test three paths</a>. <a href="#shortest-palindrome-witness">Split a binary word</a> or <a href="#cycle-reflection">reflect a cycle</a>. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
+<h1>561 entries<span style="color:var(--orange)">.</span></h1>
+<p>205 questions from 82 recent papers, 14 more from earlier work, OEIS and Left to Solve, and 342 empirical series identities evaluated with one shared proof. Browse 111 notes, including earlier work.</p>
+<p>Read every note and save its code offline. <a href="#mixed-staircase">Explore mixed classes</a>. <a href="#cylinder-weights">Join a cylinder</a>. <a href="#triangular-stacks">Replay a triangle</a>. <a href="#fixed-parity">Test a rational target</a>. <a href="#parity-bounds">Follow 32 intervals</a>. <a href="#mixed-continued-fractions">Match two intervals</a>. <a href="#four-pair-path">Try the eight bags</a>. <a href="#ore-odd-tree">Move two branches</a>. <a href="#slow-claw-free">Play slow coloring</a>. <a href="#dice-density">Join two dice cycles</a>. <a href="#hofstadter-gaussian-rate">Compare Gaussian profiles</a> or <a href="#baxter-face-bijection">color an arc</a>. <a href="#mixed-cycle-obstructions">Test three paths</a>. <a href="#shortest-palindrome-witness">Split a binary word</a> or <a href="#cycle-reflection">reflect a cycle</a>. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
 <figure><div class="label">FIG. 01 &nbsp; / &nbsp; GEOMETRY</div><h3>How many points keep six parts frozen?</h3>
 <p>Each part is a group of points. In a frozen partition every transfer would make two convex hulls intersect. Compare the sizes of two constructions.</p>
 <label for="dimension">Dimension <output id="dim">5</output></label>
@@ -189,15 +203,15 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <p><a href="#thin-lift">See the construction and proof →</a></p></figure></header>
 <div class="band"><b>Identity</b> labels one exact substitution into a common theorem. The original conjectures are Simon Plouffe’s. OEIS data and adapted formulas © OEIS Foundation, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <b>Answer</b> covers the stated question under its assumptions. <b>Partial</b> covers a subcase, bound or restriction. <b>Open</b> gives a starting test or approach. Several questions can share a note. Formal checks apply only to the named Lean statements. These AI-assisted drafts carry no claim of priority, peer review or acceptance by Left to Solve.</div>
 <div class="actions"><input id="search" type="search" aria-label="Search the questions" placeholder="Search a question, source, author or ID…"><select id="round" aria-label="Research round"><option value="">All rounds</option><option value="recent">Latest results · 1</option><option value="3">Second collection · 446</option><option value="2">First 100</option></select><select id="subject" aria-label="Filter by subject"><option value="">All subjects</option><option>Dedekind eta</option><option>Euler products</option><option>Games &amp; strategies</option><option>Geometry &amp; numbers</option><option>Graphs</option><option>Jacobi theta</option><option>Lattice points</option><option>Lattice walks</option><option>Lattices</option><option>Left to Solve</option><option>OEIS</option><option>Permutations</option><option>Ramanujan theta</option><option>Triangular numbers</option><option>Words &amp; orders</option></select></div>
-<div class="filters"><button data-filter="" aria-pressed="true">All 560</button><button data-filter="Answer">Answers 101</button><button data-filter="Partial">Partial 41</button><button data-filter="Open">Open 76</button><button data-filter="Identity">Identities 342</button><span id="matches" aria-live="polite" class="compact"></span></div>
+<div class="filters"><button data-filter="" aria-pressed="true">All 561</button><button data-filter="Answer">Answers 102</button><button data-filter="Partial">Partial 41</button><button data-filter="Open">Open 76</button><button data-filter="Identity">Identities 342</button><span id="matches" aria-live="polite" class="compact"></span></div>
 <p id="empty" hidden>No matches. <button id="reset">Reset filters</button></p>
-<div id="cards"><section class="card" id="q25" data-round="2" data-recent="1" data-group="Games &amp; strategies" data-status="Partial">
-<div class="label"><a href="#q25">Q025</a><b class="Partial">Partial</b>Games &amp; strategies</div>
-<h3>Determine the minimum stack count on a triangular-cell cylinder of circumference m and odd height h≥7, and find a hand lower bound at height five. Each vertex starts with one token and a stack can merge into a neighboring stack at least as large.</h3>
-<p>Proposed minima for m ≥ 2 are ⌈13m/7⌉ at height seven and ⌈7m/3⌉ at height nine, with one extra stack at height nine for m = 3, 6, 15. Exact recurrences cover all heights for m = 2 through 8. The general odd-height problem and the hand proof at height five remain open here.</p>
-<details><summary>Approach and source</summary><p>At height nine and circumference 15, the first bound gives 35. A scan tracks occupied cells across the seam and rules out every way to finish with 35. Replay the 234 moves that attain 36.</p>
-<p>How many stacks? Total acquisition on four planar lattices<br>Hervé Hocquard · 2026-12-19</p></details>
-<footer><a class="cta" href="#cylinder-weights">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.32412v3#page=129" target="_blank" rel="noopener noreferrer">2612.32412v3 · p. 129 ↗</a><span>§9, 12, odd cylinders</span></footer></section>
+<div id="cards"><section class="card" id="q221" data-round="11" data-recent="1" data-group="Words &amp; orders" data-status="Answer">
+<div class="label"><a href="#q221">Q221</a><b class="Answer">Answer</b>Words &amp; orders</div>
+<h3>For 321-avoiding permutations with an equitable increasing partition of class size m, can the minimum number of mixed classes grow without bound even when both the partition and the two increasing sides can vary?</h3>
+<p>Yes. For every k ≥ 3 and every sufficiently large m, the construction has exactly one partition into k increasing classes of length m, up to order. All k are mixed for every bipartition. Hence μ(m) tends to infinity. Recognition in Q181 remains open here.</p>
+<details><summary>Approach and source</summary><p>Give each intended class a pivot and make each protective block larger than all later entries outside the main column. A counting argument then prevents exchanges between rows.</p>
+<p>Equitable Increasing Decompositions of Permutations<br>Mathilde Bouvel, Guillaume Fertin, Stéphane Vialette · 2026-12-03</p></details>
+<footer><a class="cta" href="#mixed-staircase">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.05879v1#page=27" target="_blank" rel="noopener noreferrer">2612.05879v1 · p. 27 ↗</a><span>Section 3.3.3, question after Example 3.16</span></footer></section>
 <section class="card" id="q220" data-round="10" data-recent="0" data-group="Geometry &amp; numbers" data-status="Answer">
 <div class="label"><a href="#q220">Q220</a><b class="Answer">Answer</b>Geometry &amp; numbers</div>
 <h3>When do two infinite continued fractions with the same upper or lower bound on odd or even partial quotients represent all real sums and all nonzero products?</h3>
@@ -845,7 +859,7 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <section class="card" id="q181" data-round="3" data-recent="0" data-group="Words &amp; orders" data-status="Open">
 <div class="label"><a href="#q181">Q181</a><b class="Open">Open</b>Words &amp; orders</div>
 <h3>Is equitable increasing-root recognition on 321-avoiding permutations polynomial-time solvable, or NP-complete?</h3>
-<p>For an inversion graph that is complete bipartite, each color class stays on one side, so feasibility is exactly divisibility of both part sizes by the required class size. This leaves sparse cross edges as the next case.</p>
+<p>Q221 rules out a constant bound on mixed classes even if one may choose the bipartition. This leaves the complexity of recognition open. For a complete bipartite inversion graph, feasibility is exactly divisibility of both side sizes by the desired class size.</p>
 <details><summary>Approach and source</summary><p>The inversion graph is bipartite. The difficult choices are color classes using vertices from both sides.</p>
 <p>Equitable Increasing Decompositions of Permutations<br>Mathilde Bouvel, Guillaume Fertin, Stéphane Vialette · 2026-12-03</p></details>
 <footer><a href="https://arxiv.org/pdf/2612.05879v1#page=35" target="_blank" rel="noopener noreferrer">2612.05879v1 · p. 35 ↗</a><span>§6, recognition on Av(321)</span></footer></section>
@@ -1192,6 +1206,13 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <details><summary>Approach and source</summary><p>The 14×14 case has a very small deficit, and translation fixes one candidate root.</p>
 <p>How many stacks? Total acquisition on four planar lattices<br>Hervé Hocquard · 2026-12-19</p></details>
 <footer><a href="https://arxiv.org/pdf/2612.32412v3#page=129" target="_blank" rel="noopener noreferrer">2612.32412v3 · p. 129 ↗</a><span>§9, 11, king tori</span></footer></section>
+<section class="card" id="q25" data-round="2" data-recent="0" data-group="Games &amp; strategies" data-status="Partial">
+<div class="label"><a href="#q25">Q025</a><b class="Partial">Partial</b>Games &amp; strategies</div>
+<h3>Determine the minimum stack count on a triangular-cell cylinder of circumference m and odd height h≥7, and find a hand lower bound at height five. Each vertex starts with one token and a stack can merge into a neighboring stack at least as large.</h3>
+<p>Proposed minima for m ≥ 2 are ⌈13m/7⌉ at height seven and ⌈7m/3⌉ at height nine, with one extra stack at height nine for m = 3, 6, 15. Exact recurrences cover all heights for m = 2 through 8. The general odd-height problem and the hand proof at height five remain open here.</p>
+<details><summary>Approach and source</summary><p>At height nine and circumference 15, the first bound gives 35. A scan tracks occupied cells across the seam and rules out every way to finish with 35. Replay the 234 moves that attain 36.</p>
+<p>How many stacks? Total acquisition on four planar lattices<br>Hervé Hocquard · 2026-12-19</p></details>
+<footer><a class="cta" href="#cylinder-weights">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.32412v3#page=129" target="_blank" rel="noopener noreferrer">2612.32412v3 · p. 129 ↗</a><span>§9, 12, odd cylinders</span></footer></section>
 <section class="card" id="q26" data-round="2" data-recent="0" data-group="Games &amp; strategies" data-status="Answer">
 <div class="label"><a href="#q26">Q026</a><b class="Answer">Answer</b>Games &amp; strategies</div>
 <h3>In a draft of M = nR positive decreasing values v_k = a_M w(k) + f(k/M), each round assigns its n values in descending order to players in ascending order of total gain. Assume f is C¹ with integrable second derivative and the first and second differences of w are O((k+1)^(β−1)) and O((k+1)^(β−2)) for 0 ≤ β &lt; 1. For fixed n ≥ 2, must the final gain range be O(v_(M−n) − v_(M−1)) as R grows?</h3>
@@ -8009,6 +8030,643 @@ if __name__ == &quot;__main__&quot;:
 <a class="archive" href="#rajchgot-denominator"><span>2612.29788</span>A denominator for every pair of Rajchgot defects →</a>
 <a class="archive" href="#partition-offsets"><span>2612.35794</span>When the partition graphs stabilize →</a></div>
 </div>
+<article id="mixed-staircase" hidden>
+<a class="back" href="#index">← Question index</a>
+<div class="label">2612.05879v1 · Section 3.3.3, question after Example 3.16 <a href="#q221">Q221</a></div>
+<h1>Equitable increasing partitions can force arbitrarily many mixed classes</h1>
+<aside><b>Verification scope</b><br>Proposed proof. Lean checks the capacity argument and induction from partition data. The construction of the permutation, connectivity, uniqueness and growth are justified in writing. An independent integer solver tests eight finite examples. <a href="#mixed-staircase-files">Source files ↓</a></aside>
+<p><strong>Proposed answer to the question after Example 3.16.</strong> The function <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mu(m)</annotation></semantics></math> of <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.05879v1#page=27">Bouvel, Fertin and Vialette, page 27</a> tends to infinity. More precisely, for every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">k\ge3</annotation></semantics></math> and every sufficiently large <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> we construct a 321-avoiding permutation of length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">km</annotation></semantics></math> with a <strong>unique</strong> partition into <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> increasing subsequences of size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>, up to their order. Every one of the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> subsequences is mixed for <strong>every</strong> bipartition into two increasing subsequences.</p>
+<p>The authors ask separately about polynomial-time recognition in <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.05879v1#page=35">Section 6</a>. The construction rules out the proposed constant bound on the number of mixed classes. The complexity of recognition remains open here.</p>
+<h2 id="mixed-staircase-what-is-being-minimized">What is being minimized?</h2>
+<p>Connect two entries by an edge when their relative order by position disagrees with their relative order by value. This is the inversion graph. An increasing subsequence is exactly an independent set. Suppose the graph admits a split into two independent sides. A class in an equal-size partition is <em>mixed</em> if it uses both sides. Minimize the number of mixed classes over both the size-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> partitions and the choices of sides, and then take the supremum over eligible permutations, allowing the number of classes to vary. This is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mu(m)</annotation></semantics></math>.</p>
+<p><a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.05879v1#page=24">Their Lemma 3.12</a> gives an upper bound of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m-1</annotation></semantics></math> by collecting classes whose counts on one side add to a multiple of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>. Their Example 3.16 forces three mixed classes at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">m=5</annotation></semantics></math>. Our aim is to force a prescribed number <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>. We make one row per intended class. A special entry in each row restricts the large blocks it can use. A succession of smaller blocks prevents exchanges between rows.</p>
+<h2 id="mixed-staircase-the-array">The array</h2>
+<p>Use rows <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">i=1,\ldots,k</annotation></semantics></math>. Read the column names from left to right as</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>X</mi><mn>2</mn></msub><mo>,</mo><msub><mi>X</mi><mn>1</mn></msub><mo>,</mo><mi>A</mi><mo>,</mo><mi>H</mi><mo>,</mo><mi>B</mi><mo>,</mo><mi>Y</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">X_{k-1},\ldots,X_2,X_1,A,H,B,Y.</annotation></semantics></math></p>
+<p>Number them <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>…</mi><mo>,</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">-(k-1),\ldots,-1,0,1,2,3</annotation></semantics></math> respectively. A block consists of one or more entries. Join every pair in consecutive columns for which the <strong>left</strong> entry has <strong>larger</strong> row index. There are no other edges. Entries of the same row can always stay together.</p>
+<p>Choose the block sizes backwards from row <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>i</mi></msub><annotation encoding="application/x-tex">T_i</annotation></semantics></math> count all entries outside column <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> in rows strictly after <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>. Put <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>i</mi></msub><mo>=</mo><msub><mi>T</mi><mi>i</mi></msub><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">q_i=T_i+1</annotation></semantics></math>. Fill row <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> as follows.</p>
+<ul>
+<li>A single pivot in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>i</mi></msub><annotation encoding="application/x-tex">q_i</annotation></semantics></math> entries in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>i</mi></msub><annotation encoding="application/x-tex">q_i</annotation></semantics></math> in each of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>X</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">X_1,\ldots,X_{i-1}</annotation></semantics></math>.</li>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>i</mi></msub><annotation encoding="application/x-tex">q_i</annotation></semantics></math> entries in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math> if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>&lt;</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">i&lt;k</annotation></semantics></math>. Leave the last <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math> block empty.</li>
+<li>Leave all other <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> blocks empty.</li>
+</ul>
+<p>Set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>k</mi></msub><mo>=</mo><mn>1</mn><mo>+</mo><msub><mi>T</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">M_k=1+T_0</annotation></semantics></math>. Choose any <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≥</mo><msub><mi>M</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">m\ge M_k</annotation></semantics></math> and fill <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> to make each row have size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>. There are fewer than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> entries outside <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> in the entire array, so every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> block is positive and <strong>every class of size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> must meet <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math></strong>.</p>
+<p>For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">k=4</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>376</mn></mrow><annotation encoding="application/x-tex">m=376</annotation></semantics></math> the counts are</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Row</th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mn>3</mn></msub><annotation encoding="application/x-tex">X_3</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mn>2</mn></msub><annotation encoding="application/x-tex">X_2</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mn>1</mn></msub><annotation encoding="application/x-tex">X_1</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math></th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">125</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">125</td>
+<td style="text-align: right;">125</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">282</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">31</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">351</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">371</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>For instance, the third row has six entries in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mn>2</mn></msub><annotation encoding="application/x-tex">X_2</annotation></semantics></math> because the entire last row has only five entries outside <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>. This one-entry margin is what makes the proof work.</p>
+<h2 id="mixed-staircase-realizing-the-graph-by-a-permutation">Realizing the graph by a permutation</h2>
+<p>For the position order, pair every even column with the next column to its right. For the value order, pair every odd column with the next column to its right. Pad the ends with empty columns as needed. In each order read the pairs from left to right. Within a pair, read by increasing row, left before right on a tie. Keep a fixed internal order within each block. Write each entry's rank in the value order at its place in the position order.</p>
+<p>Two consecutive columns are paired in exactly one order and separated in the other. Their entries reverse order exactly for the edges specified above. All other comparisons agree. Thus this is the desired inversion graph. Column parity gives two independent sides, which implies 321-avoidance since a decreasing triple would be a triangle.</p>
+<p>The graph is connected. Across any two consecutive columns, all edges lie in one component. Indeed the largest row on the left and the smallest on the right are adjacent and together touch every nonisolated vertex of this two-column graph. For every interior column there is a row with neighbors on both sides. In <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>r</mi></msub><annotation encoding="application/x-tex">X_r</annotation></semantics></math> take row <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r+1</annotation></semantics></math> when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&lt;</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r&lt;k-1</annotation></semantics></math>, and in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><mi>H</mi><mo>,</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A,H,B</annotation></semantics></math> take row 2. The consecutive components therefore join. Every entry has a neighbor. In <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>r</mi></msub><annotation encoding="application/x-tex">X_r</annotation></semantics></math> use the next column to its right, in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math> use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>, and in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>,</mo><mi>H</mi><mo>,</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A,H,B</annotation></semantics></math> use a smaller row to the right or a larger one to the left. Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">k\ge3</annotation></semantics></math> is used. Consequently every bipartition agrees with column parity up to swapping the sides.</p>
+<h2 id="mixed-staircase-why-the-partition-is-forced">Why the partition is forced</h2>
+<p>Consider <strong>any</strong> equitable partition into <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> independent classes of size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>i</mi></msub><annotation encoding="application/x-tex">C_i</annotation></semantics></math> for the class containing the pivot of row <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>. At first these classes might coincide. The pivot forces all <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> entries of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>i</mi></msub><annotation encoding="application/x-tex">C_i</annotation></semantics></math> to have row at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>, and all its <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> entries to have row at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>.</p>
+<p>We will use one counting observation. Suppose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>l</mi></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>C</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">C_l,\ldots,C_i</annotation></semantics></math> are distinct and contain no entries in rows below index <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>l</mi><annotation encoding="application/x-tex">l</annotation></semantics></math> (that is, with index less than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>l</mi><annotation encoding="application/x-tex">l</annotation></semantics></math>). They need <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>−</mo><mi>l</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">(i-l+1)m</annotation></semantics></math> entries. Their only possible supply consists of</p>
+<ol type="1">
+<li>the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>−</mo><mi>l</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">(i-l+1)m</annotation></semantics></math> entries of rows <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>l</mi><annotation encoding="application/x-tex">l</annotation></semantics></math> through <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>,</li>
+<li>at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>i</mi></msub><annotation encoding="application/x-tex">T_i</annotation></semantics></math> further entries, since column <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> is forbidden in later rows.</li>
+</ol>
+<p><strong>Every block of size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>i</mi></msub><annotation encoding="application/x-tex">q_i</annotation></semantics></math> in row <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> must contribute to these classes.</strong> Missing even one such block would leave at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>−</mo><mi>l</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">(i-l+1)m-1</annotation></semantics></math> places. This holds even when the partition can split any block.</p>
+<p>Proceed by induction on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>. We will force a representative in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>i</mi></msub><annotation encoding="application/x-tex">C_i</annotation></semantics></math> from every nonempty <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>,</mo><msub><mi>X</mi><mi>r</mi></msub><mo>,</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">B,X_r,Y</annotation></semantics></math> block of its own row, and exclude all earlier rows.</p>
+<h3 id="mixed-staircase-first-force-b">First force B</h3>
+<p>For every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>&lt;</mo><mi>i</mi></mrow><annotation encoding="application/x-tex">h&lt;i</annotation></semantics></math>, the already forced <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> entry in row <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> is adjacent to the pivot of row <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>. Hence <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>C</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">C_1,\ldots,C_i</annotation></semantics></math> are distinct. Apply the observation with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">l=1</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> in row <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>. No earlier <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>h</mi></msub><annotation encoding="application/x-tex">C_h</annotation></semantics></math> can receive an entry from this block, as it contains a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math> entry in row <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>. Thus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>i</mi></msub><annotation encoding="application/x-tex">C_i</annotation></semantics></math> meets its own <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> block.</p>
+<h3 id="mixed-staircase-move-along-the-x-columns">Move along the X columns</h3>
+<p>For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mi>i</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r=1,\ldots,i-1</annotation></semantics></math>, suppose the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> blocks up to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mrow><mi>r</mi><mo>−</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">X_{r-1}</annotation></semantics></math> have been forced in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>i</mi></msub><annotation encoding="application/x-tex">C_i</annotation></semantics></math>. Consider only <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>r</mi></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>C</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">C_r,\ldots,C_i</annotation></semantics></math>. None can use any entry from a row <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>&lt;</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">h&lt;r</annotation></semantics></math>. To see this, take <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≤</mo><mi>j</mi><mo>≤</mo><mi>i</mi></mrow><annotation encoding="application/x-tex">r\le j\le i</annotation></semantics></math>.</p>
+<ul>
+<li>The pivot in row <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> belongs to the distinct class <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>h</mi></msub><annotation encoding="application/x-tex">C_h</annotation></semantics></math>. A <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> entry there conflicts with the pivot of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>j</mi></msub><annotation encoding="application/x-tex">C_j</annotation></semantics></math>, and a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math> entry there conflicts with its forced <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>.</li>
+<li>If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>&lt;</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">h&lt;r</annotation></semantics></math> then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">r\ge2</annotation></semantics></math>, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>j</mi></msub><annotation encoding="application/x-tex">C_j</annotation></semantics></math> contains <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mn>1</mn></msub><annotation encoding="application/x-tex">X_1</annotation></semantics></math> in row <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>, blocking <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> in row <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>.</li>
+<li>Every nonempty <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>s</mi></msub><annotation encoding="application/x-tex">X_s</annotation></semantics></math> in row <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>&lt;</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">s&lt;h</annotation></semantics></math>. It is blocked by the already forced <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mrow><mi>s</mi><mo>+</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">X_{s+1}</annotation></semantics></math> in row <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>, since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>+</mo><mn>1</mn><mo>&lt;</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">s+1&lt;r</annotation></semantics></math>.</li>
+</ul>
+<p>Apply the observation with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mo>=</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">l=r</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>r</mi></msub><annotation encoding="application/x-tex">X_r</annotation></semantics></math> in row <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>. Each <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>j</mi></msub><annotation encoding="application/x-tex">C_j</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≤</mo><mi>j</mi><mo>&lt;</mo><mi>i</mi></mrow><annotation encoding="application/x-tex">r\le j&lt;i</annotation></semantics></math> is blocked. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r=1</annotation></semantics></math> it contains an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> entry of row at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r&gt;1</annotation></semantics></math> it contains <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mrow><mi>r</mi><mo>−</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">X_{r-1}</annotation></semantics></math> in row <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>. Either conflicts with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>r</mi></msub><annotation encoding="application/x-tex">X_r</annotation></semantics></math> in row <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>. Only <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>i</mi></msub><annotation encoding="application/x-tex">C_i</annotation></semantics></math> can take the required representative.</p>
+<h3 id="mixed-staircase-finish-the-row">Finish the row</h3>
+<p>The preceding exclusion argument now applies with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>i</mi></mrow><annotation encoding="application/x-tex">r=i</annotation></semantics></math>, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>i</mi></msub><annotation encoding="application/x-tex">C_i</annotation></semantics></math> uses no earlier row. When <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>&lt;</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">i&lt;k</annotation></semantics></math>, the observation with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mo>=</mo><mi>i</mi></mrow><annotation encoding="application/x-tex">l=i</annotation></semantics></math> forces a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math> entry in its own row. This completes the induction, including the first row where there are no <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> columns to force.</p>
+<p>Every pivot now belongs to a distinct class, and every class contains the pivot and a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> entry. These are on opposite sides of the unique bipartition. Moreover <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>k</mi></msub><annotation encoding="application/x-tex">C_k</annotation></semantics></math> consists of the whole last row because it cannot use any earlier row. Removing it and working backwards shows that every class is its original row.</p>
+<h2 id="mixed-staircase-growth-and-checks">Growth and checks</h2>
+<p>There are at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>q</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">(k+2)q_i</annotation></semantics></math> entries outside <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> in row <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>. Therefore <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mn>1</mn><mo>≤</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo>+</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>T</mi><mi>i</mi></msub><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T_{i-1}+1\le(k+3)(T_i+1)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>k</mi></msub><mo>≤</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo>+</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">M_k\le(k+3)^k</annotation></semantics></math>. In particular</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≥</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo>+</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>k</mi></msup><mspace width="1.0em"></mspace><mo>⇒</mo><mspace width="1.0em"></mspace><mi>μ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mi>k</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">m\ge(k+3)^k\quad\Longrightarrow\quad \mu(m)\ge k.</annotation></semantics></math></p>
+<p>This proves divergence and gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>Ω</mi><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mi>m</mi><mi>/</mi><mo>log</mo><mo>log</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mu(m)=\Omega(\log m/\log\log m)</annotation></semantics></math> by taking <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mo stretchy="false" form="prefix">⌊</mo><mo>log</mo><mi>m</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>log</mo><mo>log</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">k=\lfloor\log m/(2\log\log m)\rfloor</annotation></semantics></math> for large <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>. The actual sufficient thresholds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mn>3</mn></msub><mo>,</mo><msub><mi>M</mi><mn>4</mn></msub><mo>,</mo><msub><mi>M</mi><mn>5</mn></msub><mo>,</mo><msub><mi>M</mi><mn>6</mn></msub></mrow><annotation encoding="application/x-tex">M_3,M_4,M_5,M_6</annotation></semantics></math> are 64, 376, 2,596 and 20,596. These are construction sizes. We do not claim they are minimal.</p>
+<p>From this directory, with Python 3.10+ and Lean 4.37.1, run</p>
+<div class="sourceCode" id="mixed-staircase-cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="mixed-staircase-cb1-1"><a href="#mixed-staircase-cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> <span class="at">-B</span> verify.py</span>
+<span id="mixed-staircase-cb1-2"><a href="#mixed-staircase-cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> <span class="at">-B</span> verify.py <span class="at">--emit</span> 4 <span class="at">--length</span> 376</span>
+<span id="mixed-staircase-cb1-3"><a href="#mixed-staircase-cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">lean</span> <span class="at">-DwarningAsError</span><span class="op">=</span>true Guard.lean</span>
+<span id="mixed-staircase-cb1-4"><a href="#mixed-staircase-cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run <span class="at">--no-project</span> <span class="at">--with</span> z3-solver==5.5.0.0 python <span class="at">-I</span> <span class="at">-B</span> independent.py</span></code></pre></div>
+<ul>
+<li><a href="#mixed-staircase-verify.py">verify.py</a> checks the margins, connectivity and the two orders for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>≤</mo><mi>k</mi><mo>≤</mo><mn>25</mn></mrow><annotation encoding="application/x-tex">3\le k\le25</annotation></semantics></math> at two lengths each. It expands the permutations through <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">k=5</annotation></semantics></math> and checks every comparison through <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">k=4</annotation></semantics></math>.</li>
+<li><a href="#mixed-staircase-Guard.lean">Guard.lean</a> labels columns from right to left starting at zero. It proves the counting observation from list cardinalities and the strict margin, and checks the induction forcing distinct pivots, the indicated blocks and the exclusion of earlier rows. The hypotheses about the partition data, permutation construction, connectivity, backward uniqueness argument and asymptotic bound are justified in writing.</li>
+<li><a href="#mixed-staircase-independent.py">independent.py</a> uses a separate generator and integer constraints. A variable counts the copies of one block assigned to a color. Adjacent blocks may not share a color. All colorings are allowed up to relabeling by first appearance on the pivots. If two pivots shared a color this ordering would still be possible. The program requires a feasible partition, then excludes the row partition and tests again at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">k=3,4,5,6</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><msub><mi>M</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">m=M_k</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>k</mi></msub><mo>+</mo><mn>17</mn></mrow><annotation encoding="application/x-tex">M_k+17</annotation></semantics></math>. These finite checks are independent of the induction.</li>
+</ul>
+
+<h2 id="mixed-staircase-files">Proof and verification files</h2>
+<p>Files embedded from revision <code>3ff08519b038f1180b858cf4913602fa6a9b83cd</code>. Save them together. Use Lean 4.37.1 and Python 3.10+ as described above. Keep assertions enabled.</p>
+<details class="file" id="mixed-staircase-Guard.lean"><summary>Guard.lean</summary><button type="button" data-name="Guard.lean">Save file ↓</button><pre><code>import Std
+
+/- Columns are numbered from the right: Y=0, B=1, H=2, A=3,
+   and X_r=3+r. The class indexed by j contains the pivot H_j.
+   The written proof identifies the slots and their cardinalities. -/
+namespace Staircase
+
+abbrev Incidence := Nat → Nat → Nat → Prop
+
+def Separate (p : Incidence) (i : Nat) :=
+  ∀ h j, 1 ≤ h → h &lt; j → j ≤ i → ¬p h 2 j
+
+def Clear (p : Incidence) (l i : Nat) :=
+  ∀ j, l ≤ j → j ≤ i → ∀ b h, p j b h → l ≤ h
+
+def Guarded (p : Incidence) (k i : Nat) :=
+  p i 1 i ∧ (i &lt; k → p i 0 i) ∧
+    ∀ r, 1 ≤ r → r &lt; i → p i (3+r) i
+
+structure Rules (k : Nat) (p : Incidence) : Prop where
+  shape : ∀ j b h, p j b h → 1 ≤ h ∧ b ≤ h+2
+  pivot : ∀ j, 1 ≤ j → j ≤ k → p j 2 j
+  samePivot : ∀ j h, p j 2 h → p h 2 j
+  bulk : ∀ j, 1 ≤ j → j ≤ k → ∃ a, p j 3 a
+  adjacent : ∀ j b h s, p j (b+1) h → p j b s → h ≤ s
+  hit : ∀ l i b, 1 ≤ l → l ≤ i → i ≤ k →
+    Separate p i → Clear p l i →
+    (b = 1 ∨ (b = 0 ∧ i &lt; k) ∨ (4 ≤ b ∧ b ≤ i+2)) →
+    ∃ j, l ≤ j ∧ j ≤ i ∧ p j b i
+
+variable {k : Nat} {p : Incidence}
+
+-- A single class cannot contain an earlier row once the indicated
+-- entries on the left, and B on the right, are present.
+theorem exclude (R : Rules k p) {l j : Nat} (hl : 1 ≤ l)
+    (lo : l ≤ j) (hi : j ≤ k) (sep : Separate p j) (B : p j 1 j)
+    (left : ∀ r, 1 ≤ r → r &lt; l → p j (3+r) j)
+    (b h : Nat) (mem : p j b h) : l ≤ h := by
+  have shape := R.shape j b h mem
+  apply Nat.le_of_not_lt
+  intro small
+  have H := R.pivot j (by omega) hi
+  by_cases zero : b = 0
+  · subst b
+    have := R.adjacent j 0 j h B mem
+    omega
+  by_cases one : b = 1
+  · subst b
+    have := R.adjacent j 1 j h H mem
+    omega
+  by_cases two : b = 2
+  · subst b
+    exact sep h j shape.1 (by omega) (by omega) (R.samePivot j h mem)
+  have pin := left (b-2) (by omega) (by omega)
+  rw [show 3 + (b-2) = b+1 by omega] at pin
+  have := R.adjacent j b j h pin mem
+  omega
+theorem forced (R : Rules k p) (i : Nat) (li : 1 ≤ i) (hi : i ≤ k) :
+    Guarded p k i := by
+  induction i using Nat.strongRecOn with
+  | ind i ih =&gt;
+    have sep : Separate p i := by
+      intro h j h1 hj ji eq
+      have B := (ih h (by omega) h1 (by omega)).1
+      have := R.adjacent h 1 j h eq B
+      omega
+    have first : Clear p 1 i := by
+      intro j _ _ b h mem
+      exact (R.shape j b h mem).1
+    have B : p i 1 i := by
+      obtain ⟨j, lj, hj, mem⟩ := R.hit 1 i 1 (by omega) li hi sep first (.inl rfl)
+      by_cases eq : j = i
+      · exact eq ▸ mem
+      have Y := (ih j (by omega) lj (by omega)).2.1 (by omega)
+      have := R.adjacent j 0 i j mem Y
+      omega
+    have left : ∀ r, 1 ≤ r → r &lt; i → p i (3+r) i := by
+      intro r
+      induction r using Nat.strongRecOn with
+      | ind r step =&gt;
+        intro lr ri
+        have clear : Clear p r i := by
+          intro j rj ji
+          have Bj : p j 1 j := by
+            by_cases e : j = i
+            · exact e.symm ▸ B
+            exact (ih j (by omega) (by omega) (by omega)).1
+          have prior : ∀ s, 1 ≤ s → s &lt; r → p j (3+s) j := by
+            intro s ls sr
+            by_cases e : j = i
+            · subst j
+              exact step s sr ls (by omega)
+            exact (ih j (by omega) (by omega) (by omega)).2.2 s ls (by omega)
+          exact exclude R lr rj (by omega)
+            (fun h a lh ha aj =&gt; sep h a lh ha (by omega)) Bj prior
+        obtain ⟨j, rj, ji, mem⟩ :=
+          R.hit r i (3+r) lr (by omega) hi sep clear (by omega)
+        by_cases eq : j = i
+        · subst j
+          exact mem
+        by_cases one : r = 1
+        · subst r
+          obtain ⟨a, A⟩ := R.bulk j (by omega) (by omega)
+          have := R.adjacent j 3 i a mem A
+          have := R.adjacent j 2 a j A (R.pivot j (by omega) (by omega))
+          omega
+        have pin := (ih j (by omega) (by omega) (by omega)).2.2 (r-1)
+          (by omega) (by omega)
+        rw [show 3+r = (3+(r-1))+1 by omega] at mem
+        have := R.adjacent j (3+(r-1)) i j mem pin
+        omega
+    refine ⟨B, ?_, left⟩
+    intro ik
+    have clear : Clear p i i := by
+      intro j ij ji
+      have e : j = i := by omega
+      subst j
+      exact exclude R li (by omega) hi sep B left
+    obtain ⟨j, ij, ji, mem⟩ :=
+      R.hit i i 0 li (by omega) hi sep clear (.inr (.inl ⟨rfl, ik⟩))
+    have e : j = i := by omega
+    subst j
+    exact mem
+
+theorem distinct (R : Rules k p) : Separate p k := by
+  intro h j lh hj jk together
+  have B := (forced R h lh (by omega)).1
+  have := R.adjacent h 1 j h together B
+  omega
+
+theorem noEarlier (R : Rules k p) (i : Nat) (li : 1 ≤ i) (hi : i ≤ k) :
+    ∀ b h, p i b h → i ≤ h := by
+  have g := forced R i li hi
+  exact exclude R li (by omega) hi
+    (fun h j lh hj ji =&gt; distinct R h j lh hj (by omega)) g.1 g.2.2
+
+-- Each copy contributes its own pair (column,row) to a multiset.
+abbrev Cell := Nat × Nat
+
+def available (l i : Nat) (x : Cell) : Bool :=
+  decide (l ≤ x.2 ∧ (x.2 ≤ i ∨ x.1 ≠ 3))
+
+def block (i b : Nat) (x : Cell) : Bool := decide (x = (b,i))
+
+theorem monotone (u v : Cell → Bool) (le : ∀ x, u x = true → v x = true)
+    (xs : List Cell) : xs.countP u ≤ xs.countP v := by
+  induction xs with
+  | nil =&gt; simp
+  | cons a xs ih =&gt;
+    rw [List.countP_cons, List.countP_cons]
+    by_cases h : u a = true
+    · simp [h, le a h, ih]
+    · rw [ite_eq_right h]
+      omega
+
+-- Data supplied by a partition. For disjoint pivot classes, used
+-- lists their members, and free the other entries.
+structure Partition (k m : Nat) (p : Incidence) : Prop where
+  shape : ∀ j b h, p j b h → 1 ≤ h ∧ b ≤ h+2
+  pivot : ∀ j, 1 ≤ j → j ≤ k → p j 2 j
+  samePivot : ∀ j h, p j 2 h → p h 2 j
+  bulk : ∀ j, 1 ≤ j → j ≤ k → ∃ a, p j 3 a
+  adjacent : ∀ j b h s, p j (b+1) h → p j b s → h ≤ s
+  counts : ∀ l i, 1 ≤ l → l ≤ i → i ≤ k → Separate p i →
+    ∃ used free : List Cell,
+      used.length = (i-l+1)*m ∧
+      (∀ x ∈ used, ∃ j, l ≤ j ∧ j ≤ i ∧ p j x.1 x.2) ∧
+      ∀ b, (b = 1 ∨ (b = 0 ∧ i &lt; k) ∨ (4 ≤ b ∧ b ≤ i+2)) →
+        (used ++ free).countP (available l i) &lt;
+          (i-l+1)*m + (used ++ free).countP (block i b)
+
+theorem interval {m : Nat} (D : Partition k m p) : Rules k p := by
+  refine ⟨D.shape, D.pivot, D.samePivot, D.bulk, D.adjacent, ?_⟩
+  intro l i b hl li ik sep clear valid
+  obtain ⟨used, free, n, mem, gap⟩ := D.counts l i hl li ik sep
+  have all : used.countP (available l i) = used.length := by
+    apply List.countP_eq_length.mpr
+    intro x hx
+    obtain ⟨j, lj, ji, h⟩ := mem x hx
+    have low := clear j lj ji x.1 x.2 h
+    simp only [available, decide_eq_true_eq]
+    refine ⟨low, ?_⟩
+    by_cases a : x.1 = 3
+    · rw [a] at h
+      have := D.adjacent j 2 x.2 j h (D.pivot j (by omega) (by omega))
+      omega
+    · exact .inr a
+  have subset : free.countP (block i b) ≤ free.countP (available l i) := by
+    apply monotone
+    intro x hx
+    simp only [block, decide_eq_true_eq] at hx
+    subst x
+    simp [available, li]
+  by_cases e : (b,i) ∈ used
+  · exact mem (b,i) e
+  have miss : used.countP (block i b) = 0 := by
+    apply List.countP_eq_zero.mpr
+    intro x h he
+    simp only [block, decide_eq_true_eq] at he
+    exact e (he ▸ h)
+  have tooFew := gap b valid
+  rw [List.countP_append, List.countP_append, miss, all, n] at tooFew
+  omega
+
+theorem rigidity {m : Nat} (D : Partition k m p) :
+    Separate p k ∧ ∀ i, 1 ≤ i → i ≤ k → Guarded p k i ∧
+      ∀ b h, p i b h → i ≤ h := by
+  have R := interval D
+  exact ⟨distinct R, fun i a b =&gt; ⟨forced R i a b, noEarlier R i a b⟩⟩
+
+#print axioms interval
+#print axioms forced
+#print axioms rigidity
+end Staircase
+</code></pre></details><details class="file" id="mixed-staircase-README.md"><summary>README.md</summary><button type="button" data-name="README.md">Save file ↓</button><pre><code># Equitable increasing partitions can force arbitrarily many mixed classes
+
+**Proposed answer to the question after Example 3.16.** The function $\mu(m)$ of [Bouvel, Fertin and Vialette, page 27](https://arxiv.org/pdf/2612.05879v1#page=27) tends to infinity. More precisely, for every $k\ge3$ and every sufficiently large $m$ we construct a 321-avoiding permutation of length $km$ with a **unique** partition into $k$ increasing subsequences of size $m$, up to their order. Every one of the $k$ subsequences is mixed for **every** bipartition into two increasing subsequences.
+
+The authors ask separately about polynomial-time recognition in [Section 6](https://arxiv.org/pdf/2612.05879v1#page=35). The construction rules out the proposed constant bound on the number of mixed classes. The complexity of recognition remains open here.
+
+## What is being minimized?
+
+Connect two entries by an edge when their relative order by position disagrees with their relative order by value. This is the inversion graph. An increasing subsequence is exactly an independent set. Suppose the graph admits a split into two independent sides. A class in an equal-size partition is *mixed* if it uses both sides. Minimize the number of mixed classes over both the size-$m$ partitions and the choices of sides, and then take the supremum over eligible permutations, allowing the number of classes to vary. This is $\mu(m)$.
+
+[Their Lemma 3.12](https://arxiv.org/pdf/2612.05879v1#page=24) gives an upper bound of $m-1$ by collecting classes whose counts on one side add to a multiple of $m$. Their Example 3.16 forces three mixed classes at $m=5$. Our aim is to force a prescribed number $k$. We make one row per intended class. A special entry in each row restricts the large blocks it can use. A succession of smaller blocks prevents exchanges between rows.
+
+## The array
+
+Use rows $i=1,\ldots,k$. Read the column names from left to right as
+
+$$X_{k-1},\ldots,X_2,X_1,A,H,B,Y.$$
+
+Number them $-(k-1),\ldots,-1,0,1,2,3$ respectively. A block consists of one or more entries. Join every pair in consecutive columns for which the **left** entry has **larger** row index. There are no other edges. Entries of the same row can always stay together.
+
+Choose the block sizes backwards from row $k$. Let $T_i$ count all entries outside column $A$ in rows strictly after $i$. Put $q_i=T_i+1$. Fill row $i$ as follows.
+
+- A single pivot in $H$.
+- $q_i$ entries in $B$, and $q_i$ in each of $X_1,\ldots,X_{i-1}$.
+- $q_i$ entries in $Y$ if $i&lt;k$. Leave the last $Y$ block empty.
+- Leave all other $X$ blocks empty.
+
+Set $M_k=1+T_0$. Choose any $m\ge M_k$ and fill $A$ to make each row have size $m$. There are fewer than $m$ entries outside $A$ in the entire array, so every $A$ block is positive and **every class of size $m$ must meet $A$**.
+
+For $k=4$ and $m=376$ the counts are
+
+| Row | $X_3$ | $X_2$ | $X_1$ | $A$ | $H$ | $B$ | $Y$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 0 | 0 | 0 | 125 | 1 | 125 | 125 |
+| 2 | 0 | 0 | 31 | 282 | 1 | 31 | 31 |
+| 3 | 0 | 6 | 6 | 351 | 1 | 6 | 6 |
+| 4 | 1 | 1 | 1 | 371 | 1 | 1 | 0 |
+
+For instance, the third row has six entries in $X_2$ because the entire last row has only five entries outside $A$. This one-entry margin is what makes the proof work.
+
+## Realizing the graph by a permutation
+
+For the position order, pair every even column with the next column to its right. For the value order, pair every odd column with the next column to its right. Pad the ends with empty columns as needed. In each order read the pairs from left to right. Within a pair, read by increasing row, left before right on a tie. Keep a fixed internal order within each block. Write each entry&#x27;s rank in the value order at its place in the position order.
+
+Two consecutive columns are paired in exactly one order and separated in the other. Their entries reverse order exactly for the edges specified above. All other comparisons agree. Thus this is the desired inversion graph. Column parity gives two independent sides, which implies 321-avoidance since a decreasing triple would be a triangle.
+
+The graph is connected. Across any two consecutive columns, all edges lie in one component. Indeed the largest row on the left and the smallest on the right are adjacent and together touch every nonisolated vertex of this two-column graph. For every interior column there is a row with neighbors on both sides. In $X_r$ take row $r+1$ when $r&lt;k-1$, and in $A,H,B$ take row 2. The consecutive components therefore join. Every entry has a neighbor. In $X_r$ use the next column to its right, in $Y$ use $B$, and in $A,H,B$ use a smaller row to the right or a larger one to the left. Here $k\ge3$ is used. Consequently every bipartition agrees with column parity up to swapping the sides.
+
+## Why the partition is forced
+
+Consider **any** equitable partition into $k$ independent classes of size $m$. Write $C_i$ for the class containing the pivot of row $i$. At first these classes might coincide. The pivot forces all $A$ entries of $C_i$ to have row at most $i$, and all its $B$ entries to have row at least $i$.
+
+We will use one counting observation. Suppose $C_l,\ldots,C_i$ are distinct and contain no entries in rows below index $l$ (that is, with index less than $l$). They need $(i-l+1)m$ entries. Their only possible supply consists of
+
+1. the $(i-l+1)m$ entries of rows $l$ through $i$,
+2. at most $T_i$ further entries, since column $A$ is forbidden in later rows.
+
+**Every block of size $q_i$ in row $i$ must contribute to these classes.** Missing even one such block would leave at most $(i-l+1)m-1$ places. This holds even when the partition can split any block.
+
+Proceed by induction on $i$. We will force a representative in $C_i$ from every nonempty $B,X_r,Y$ block of its own row, and exclude all earlier rows.
+
+### First force B
+
+For every $h&lt;i$, the already forced $B$ entry in row $h$ is adjacent to the pivot of row $i$. Hence $C_1,\ldots,C_i$ are distinct. Apply the observation with $l=1$ to $B$ in row $i$. No earlier $C_h$ can receive an entry from this block, as it contains a $Y$ entry in row $h$. Thus $C_i$ meets its own $B$ block.
+
+### Move along the X columns
+
+For $r=1,\ldots,i-1$, suppose the $X$ blocks up to $X_{r-1}$ have been forced in $C_i$. Consider only $C_r,\ldots,C_i$. None can use any entry from a row $h&lt;r$. To see this, take $r\le j\le i$.
+
+- The pivot in row $h$ belongs to the distinct class $C_h$. A $B$ entry there conflicts with the pivot of $C_j$, and a $Y$ entry there conflicts with its forced $B$.
+- If $h&lt;r$ then $r\ge2$, so $C_j$ contains $X_1$ in row $j$, blocking $A$ in row $h$.
+- Every nonempty $X_s$ in row $h$ has $s&lt;h$. It is blocked by the already forced $X_{s+1}$ in row $j$, since $s+1&lt;r$.
+
+Apply the observation with $l=r$ to $X_r$ in row $i$. Each $C_j$ with $r\le j&lt;i$ is blocked. For $r=1$ it contains an $A$ entry of row at most $j$. For $r&gt;1$ it contains $X_{r-1}$ in row $j$. Either conflicts with $X_r$ in row $i$. Only $C_i$ can take the required representative.
+
+### Finish the row
+
+The preceding exclusion argument now applies with $r=i$, so $C_i$ uses no earlier row. When $i&lt;k$, the observation with $l=i$ forces a $Y$ entry in its own row. This completes the induction, including the first row where there are no $X$ columns to force.
+
+Every pivot now belongs to a distinct class, and every class contains the pivot and a $B$ entry. These are on opposite sides of the unique bipartition. Moreover $C_k$ consists of the whole last row because it cannot use any earlier row. Removing it and working backwards shows that every class is its original row.
+
+## Growth and checks
+
+There are at most $(k+2)q_i$ entries outside $A$ in row $i$. Therefore $T_{i-1}+1\le(k+3)(T_i+1)$ and $M_k\le(k+3)^k$. In particular
+
+$$m\ge(k+3)^k\quad\Longrightarrow\quad \mu(m)\ge k.$$
+
+This proves divergence and gives $\mu(m)=\Omega(\log m/\log\log m)$ by taking $k=\lfloor\log m/(2\log\log m)\rfloor$ for large $m$. The actual sufficient thresholds $M_3,M_4,M_5,M_6$ are 64, 376, 2,596 and 20,596. These are construction sizes. We do not claim they are minimal.
+
+From this directory, with Python 3.10+ and Lean 4.37.1, run
+
+```sh
+python3 -I -B verify.py
+python3 -I -B verify.py --emit 4 --length 376
+lean -DwarningAsError=true Guard.lean
+uv run --no-project --with z3-solver==5.5.0.0 python -I -B independent.py
+```
+
+- [verify.py](verify.py) checks the margins, connectivity and the two orders for $3\le k\le25$ at two lengths each. It expands the permutations through $k=5$ and checks every comparison through $k=4$.
+- [Guard.lean](Guard.lean) labels columns from right to left starting at zero. It proves the counting observation from list cardinalities and the strict margin, and checks the induction forcing distinct pivots, the indicated blocks and the exclusion of earlier rows. The hypotheses about the partition data, permutation construction, connectivity, backward uniqueness argument and asymptotic bound are justified in writing.
+- [independent.py](independent.py) uses a separate generator and integer constraints. A variable counts the copies of one block assigned to a color. Adjacent blocks may not share a color. All colorings are allowed up to relabeling by first appearance on the pivots. If two pivots shared a color this ordering would still be possible. The program requires a feasible partition, then excludes the row partition and tests again at $k=3,4,5,6$ with $m=M_k$ and $M_k+17$. These finite checks are independent of the induction.
+</code></pre></details><details class="file" id="mixed-staircase-independent.py"><summary>independent.py</summary><button type="button" data-name="independent.py">Save file ↓</button><pre><code>&quot;&quot;&quot;Test uniqueness by integer feasibility, without the interval argument.
+
+Run separately with uv run --no-project --with z3-solver==5.5.0.0 python independent.py
+or install z3-solver and run python3 -I -B independent.py.
+&quot;&quot;&quot;
+
+import z3
+
+
+def model(k, extra=0):
+    # Signed band index from left to right. Create rows from last to first.
+    blocks = {}
+    q = 1
+    for i in range(k, 0, -1):
+        for b in range(1 - i, 4 if i &lt; k else 3):
+            if b:
+                blocks[b, i] = 1 if b == 1 else q
+        q = sum(blocks.values()) + 1
+    m = q + extra
+    for i in range(1, k + 1):
+        blocks[0, i] = m - sum(n for (b, j), n in blocks.items() if j == i)
+    return m, blocks
+
+
+def test(k, extra):
+    m, blocks = model(k, extra)
+
+    # Build edges directly by comparing two sorted orders on the blocks.
+    def ranks(s):
+        order = sorted(blocks, key=lambda t: ((t[0] - s) // 2, t[1], t[0]))
+        return {b: i for i, b in enumerate(order)}
+
+    a, b = ranks(0), ranks(1)
+    edges = [(u, v) for u in blocks for v in blocks if a[u] &lt; a[v] and b[u] &gt; b[v]]
+    # Each block is an independent set with one common neighborhood.
+    # Allow arbitrary splits of its copies among colors.
+    solver = z3.SolverFor(&quot;QF_LIA&quot;)
+    x = {u: [z3.Int(f&quot;x_{i}_{c}&quot;) for c in range(k)] for i, u in enumerate(blocks)}
+    for u, n in blocks.items():
+        solver.add(z3.Sum(x[u]) == n, *[y &gt;= 0 for y in x[u]])
+    for c in range(k):
+        solver.add(z3.Sum([y[c] for y in x.values()]) == m)
+        for u, v in edges:
+            solver.add(z3.Or(x[u][c] == 0, x[v][c] == 0))
+    # Symmetry breaking only. Pivots may share colors. They use colors
+    # in order of first appearance, unused colors are free.
+    for i in range(1, k + 1):
+        for c in range(1, k):
+            old = [x[1, j][c - 1] for j in range(1, i)]
+            solver.add(z3.Implies(x[1, i][c] &gt; 0, z3.Sum(old) &gt;= 1))
+    assert solver.check() == z3.sat
+    solver.add(z3.Or([x[u][u[1] - 1] != n for u, n in blocks.items()]))
+    result = solver.check()
+    print(
+        f&quot;k={k} m={m} blocks={len(blocks)} edges={len(edges)} alternative={result}&quot;,
+        flush=True,
+    )
+    assert result == z3.unsat
+
+
+if __name__ == &quot;__main__&quot;:
+    if not __debug__:
+        raise SystemExit(&quot;Keep assertions enabled&quot;)
+    print(&quot;Z3&quot;, z3.get_version_string(), flush=True)
+    for k in range(3, 7):
+        for extra in [0, 17]:
+            test(k, extra)
+</code></pre></details><details class="file" id="mixed-staircase-verify.py"><summary>verify.py</summary><button type="button" data-name="verify.py">Save file ↓</button><pre><code>&quot;&quot;&quot;Construct the examples, audit the counting margins and test actual permutations.&quot;&quot;&quot;
+
+import argparse
+from itertools import combinations
+
+
+def blocks(k, m=None):
+    if k &lt; 3:
+        raise ValueError(&quot;Choose k &gt;= 3&quot;)
+    # A cell (i,b) is row i in column b. Column zero is bulk.
+    sizes = {}
+    tail = 0
+    for i in range(k, 0, -1):
+        q = tail + 1
+        for b in range(1 - i, 0):
+            sizes[i, b] = q
+        sizes[i, 1] = 1
+        sizes[i, 2] = q
+        if i &lt; k:
+            sizes[i, 3] = q
+        tail += 1 + (i + int(i &lt; k)) * q
+    if m is None:
+        m = tail + 1
+    if m &lt;= tail:
+        raise ValueError(f&quot;Construction needs m &gt;= {tail + 1}&quot;)
+    for i in range(1, k + 1):
+        sizes[i, 0] = m - sum(v for (j, b), v in sizes.items() if i == j)
+    return m, sizes
+
+
+def orders(sizes):
+    def order(parity):
+        # Read a pair of columns row by row, left before right.
+        cells = []
+        for left in range(min(b for _, b in sizes) - 1, 4):
+            if left % 2 == parity:
+                cells.extend(sorted((i, b) for i, b in sizes if b in (left, left + 1)))
+        assert len(cells) == len(sizes) == len(set(cells))
+        return cells
+
+    return order(0), order(1)
+
+
+def expand(sizes):
+    pos, val = orders(sizes)
+    starts = {}
+    first = 1
+    for u in val:
+        starts[u] = first
+        first += sizes[u]
+    return [(starts[u] + i, u) for u in pos for i in range(sizes[u])]
+
+
+def check(k, extra=0):
+    m, sizes = blocks(k)
+    if extra:
+        m, sizes = blocks(k, m + extra)
+    assert min(sizes.values()) &gt; 0 and sum(sizes.values()) == k * m
+    assert sum(n for (_, b), n in sizes.items() if b) &lt; m
+    for i in range(1, k + 1):
+        assert sum(v for (j, _), v in sizes.items() if i == j) == m
+        out = sum(v for (j, b), v in sizes.items() if b and j &gt; i)
+        for b in [*range(1 - i, 0), 2] + ([3] if i &lt; k else []):
+            assert sizes[i, b] &gt; out
+
+    pos, val = orders(sizes)
+    rank = {u: i for i, u in enumerate(val)}
+    graph = {u: set() for u in pos}
+    for u, v in combinations(pos, 2):
+        (i, b), (j, c) = sorted((u, v), key=lambda z: z[1])
+        edge = rank[u] &gt; rank[v]
+        assert edge == (c == b + 1 and i &gt; j)
+        if edge:
+            assert i != j and b % 2 != c % 2
+            graph[u].add(v)
+            graph[v].add(u)
+    seen = set()
+    todo = [pos[0]]
+    while todo:
+        u = todo.pop()
+        if u not in seen:
+            seen.add(u)
+            todo.extend(graph[u] - seen)
+    assert len(seen) == len(pos) and all(graph.values())
+
+    if k &lt;= 5:
+        entries = expand(sizes)
+        assert sorted(v for v, _ in entries) == list(range(1, k * m + 1))
+        for i in range(1, k + 1):
+            chain = [v for v, (row, _) in entries if row == i]
+            assert chain == sorted(chain) and len(chain) == m
+        for side in [0, 1]:
+            chain = [v for v, (_, b) in entries if b % 2 == side]
+            assert chain == sorted(chain)
+        if k &lt;= 4:
+            for (v, (i, b)), (w, (j, c)) in combinations(entries, 2):
+                assert (v &gt; w) == (abs(b - c) == 1 and (i - j) * (b - c) &lt; 0)
+    return m
+
+
+def main():
+    if not __debug__:
+        raise SystemExit(&quot;Keep assertions enabled&quot;)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        &quot;--emit&quot;, type=int, metavar=&quot;K&quot;, help=&quot;print the permutation for K rows&quot;
+    )
+    parser.add_argument(&quot;--length&quot;, type=int, metavar=&quot;M&quot;, help=&quot;length per row&quot;)
+    args = parser.parse_args()
+    if args.emit is not None:
+        m, sizes = blocks(args.emit, args.length)
+        if m * args.emit &gt; 1000000:
+            parser.error(
+                &quot;Too large to print. Use blocks(k,m) for a compact representation.&quot;
+            )
+        print(&quot; &quot;.join(str(v) for v, _ in expand(sizes)))
+        return
+    if args.length is not None:
+        parser.error(&quot;--length requires --emit&quot;)
+    for k in range(3, 26):
+        m = check(k)
+        assert check(k, 17) == m + 17
+        assert m &lt;= (k + 3) ** k
+        if k &lt;= 6:
+            print(f&quot;k={k}, threshold {m}, total {k * m}&quot;)
+    print(&quot;Checked 46 block constructions and six expanded permutations.&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre></details>
+<p><a href="#index">← Back to the index</a></p></article>
 <article id="triangular-stacks" hidden>
 <a class="back" href="#index">← Question index</a>
 <div class="label">2612.32412v3 · Section 9, item 5 <a href="#q18">Q018</a></div>
@@ -64602,6 +65260,80 @@ all('button[data-name]').forEach(b=>b.onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b.nextElementSibling.textContent],{type:'text/plain;charset=utf-8'}));
  a.download=b.dataset.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 });
+// Q221. A block represents several entries with identical neighbors.
+if ($('mixed-staircase')) {
+ const demo=document.createElement('figure');
+ demo.id='stairDemo';
+ demo.className='wordDemo';
+ demo.innerHTML=`<div class="label">Q221 &nbsp; / &nbsp; Increasing subsequences</div>
+ <h3>Which blocks can stay together?</h3>
+ <div class="stackRow"><label>Rows<select id="stairK"><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label>
+ <span id="stairSize"></span></div>
+ <p>One row is one increasing class. Numbers give the sizes of the blocks. Select a block to reveal every conflict.</p>
+ <div class="stairKey"><span>Even side</span><span>Odd side</span><span>Selected</span><span>Conflict</span></div>
+ <div id="stairWrap"><div id="stairGrid"></div></div>
+ <output id="stairInfo" aria-live="polite"></output>
+ <p id="stairCount"></p>`;
+ $('mixed-staircase').querySelector('h2').before(demo);
+ const grid=$('stairGrid'), fmt=x=>x.toLocaleString('en-US');
+ const col=b=>b<0?'X'+(-b):['A','H','B','Y'][b];
+ function show(){
+   const k=+$('stairK').value;
+   const parts=Array.from({length:k+1},()=>new Map()),tail=[];
+   let count=0;
+   for(let i=k;i>=1;i--){
+     tail[i]=count;
+     for(let b=1-i;b<=(i===k?2:3);b++)if(b!==0){
+       const value=b===1?1:tail[i]+1;
+       parts[i].set(b,value);
+       count+=value;
+     }
+   }
+   const m=count+1;
+   $('stairSize').textContent=`${fmt(m)} per row · ${fmt(k*m)} entries`;
+   grid.style.gridTemplateColumns=`1.5em repeat(${k+3}, minmax(${k>4?'3.6':'2.3'}em, 1fr))`;
+   grid.replaceChildren();
+   const cells=[];
+   function label(value=''){
+     const s=document.createElement('span');
+     s.textContent=value;grid.append(s);
+   }
+   label();
+   for(let b=1-k;b<=3;b++)label(col(b));
+   function select(u){
+     let bad=0, mass=0;
+     for(const v of cells){
+       const clash=Math.abs(u.b-v.b)===1&&(u.i-v.i)*(u.b-v.b)<0;
+       v.btn.setAttribute('aria-pressed',String(u===v));
+       v.btn.classList.toggle('clash',clash);
+       v.btn.setAttribute('aria-label',v.desc+(clash?', conflict':''));
+       if(clash){bad++;mass+=v.n}
+     }
+     $('stairInfo').textContent=`Row ${u.i}, ${col(u.b)} · ${bad} conflicting ${bad===1?'block':'blocks'} (${fmt(mass)} entries)`;
+     $('stairCount').textContent=u.b===1?
+       'This pivot rules out later rows of A and earlier rows of B. The pivot and its own B lie on opposite sides.':
+       u.b===0?`All other columns together hold only ${fmt(m-1)} entries. Every class needs ${fmt(m)}, so it must use A.`:
+       `This block has ${fmt(u.n)}. All later rows together have ${fmt(tail[u.i])} outside A. The difference of one forces the block to contribute in the counting argument below.`;
+   }
+   for(let i=1;i<=k;i++){
+     parts[i].set(0,m-[...parts[i].values()].reduce((x,y)=>x+y,0));
+     label(i);
+     for(let b=1-k;b<=3;b++){
+       const n=parts[i].get(b);
+       if(!n){label('·');continue}
+       const btn=document.createElement('button'),desc=`Row ${i}, ${col(b)}, size ${n}`;
+       const u={i,b,n,btn,desc};
+       btn.dataset.i=i;btn.dataset.b=b;
+       btn.className=b%2?'odd':'even';
+       btn.textContent=n;btn.onclick=()=>select(u);
+       grid.append(btn);cells.push(u);
+     }
+   }
+   $('stairWrap').scrollLeft=0;
+   select(cells.find(u=>u.i===3&&u.b===-2));
+ }
+ $('stairK').onchange=show;show();
+}
 // Q25. Identify the two ends of a length-m strip and replay the block certificates.
 if ($('cylinder-weights')) {
  const readBlocks=file=>JSON.parse($('cylinder-weights-'+file+'.json').querySelector('pre code').textContent);

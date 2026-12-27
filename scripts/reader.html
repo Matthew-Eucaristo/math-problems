@@ -173,13 +173,27 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 #cylDemo p{margin:10px 0 0}
 #cylMove{font-size:14px;color:var(--muted)}
 #cylDemo select{margin-left:6px}
+#stairDemo{padding:14px;border:1px solid var(--line);border-radius:12px;background:white}
+#stairDemo p{margin:9px 0}
+#stairWrap{overflow:auto;padding:4px}
+#stairGrid{display:grid;gap:4px;align-items:center;font:600 14px var(--mono);color:#596678;text-align:center}
+#stairGrid button{min-height:40px;padding:6px 1px;border:1px solid transparent;border-radius:6px;color:#13243a;font:inherit}
+#stairGrid .odd,.stairKey span:nth-child(2){background:#e7e5f7}
+#stairGrid .even,.stairKey span:first-child{background:#c9eee3}
+#stairGrid .clash,.stairKey span:last-child{color:#782c13;background:#ffe4cf;border-color:#d96b39}
+#stairGrid button[aria-pressed=true],.stairKey span:nth-child(3){color:white;background:#13243a}
+#stairGrid button:hover{border-color:#13243a}
+.stairKey{display:flex;gap:4px;flex-wrap:wrap;font-size:13px}
+.stairKey span{border-radius:4px;padding:3px 6px}
+#stairSize{color:var(--green);font:14px var(--mono)}
+@media(max-width:520px){#stairGrid{font-size:12px;gap:3px}#stairDemo{padding:10px}}
 </style>
 <nav><a href="#index">● &nbsp;Proof Index</a><span>Matthew Eucaristo &nbsp;/&nbsp; 27 Dec 2026</span><a href="#archive">Earlier notes ↓</a></nav>
 <main><div id="index">
 <header><div><div class="label">RESEARCH NOTES &nbsp; / &nbsp; DECEMBER 2026</div>
 <h1>@@N@@ entries<span style="color:var(--orange)">.</span></h1>
 <p>@@Q@@ questions from @@P@@ recent papers, @@EXT@@ more from earlier work, OEIS and Left to Solve, and @@I@@ empirical series identities evaluated with one shared proof. Browse @@M@@ notes, including earlier work.</p>
-<p>Read every note and save its code offline. <a href="#cylinder-weights">Join a cylinder</a>. <a href="#triangular-stacks">Replay a triangle</a>. <a href="#fixed-parity">Test a rational target</a>. <a href="#parity-bounds">Follow 32 intervals</a>. <a href="#mixed-continued-fractions">Match two intervals</a>. <a href="#four-pair-path">Try the eight bags</a>. <a href="#ore-odd-tree">Move two branches</a>. <a href="#slow-claw-free">Play slow coloring</a>. <a href="#dice-density">Join two dice cycles</a>. <a href="#hofstadter-gaussian-rate">Compare Gaussian profiles</a> or <a href="#baxter-face-bijection">color an arc</a>. <a href="#mixed-cycle-obstructions">Test three paths</a>. <a href="#shortest-palindrome-witness">Split a binary word</a> or <a href="#cycle-reflection">reflect a cycle</a>. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
+<p>Read every note and save its code offline. <a href="#mixed-staircase">Explore mixed classes</a>. <a href="#cylinder-weights">Join a cylinder</a>. <a href="#triangular-stacks">Replay a triangle</a>. <a href="#fixed-parity">Test a rational target</a>. <a href="#parity-bounds">Follow 32 intervals</a>. <a href="#mixed-continued-fractions">Match two intervals</a>. <a href="#four-pair-path">Try the eight bags</a>. <a href="#ore-odd-tree">Move two branches</a>. <a href="#slow-claw-free">Play slow coloring</a>. <a href="#dice-density">Join two dice cycles</a>. <a href="#hofstadter-gaussian-rate">Compare Gaussian profiles</a> or <a href="#baxter-face-bijection">color an arc</a>. <a href="#mixed-cycle-obstructions">Test three paths</a>. <a href="#shortest-palindrome-witness">Split a binary word</a> or <a href="#cycle-reflection">reflect a cycle</a>. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
 <figure><div class="label">FIG. 01 &nbsp; / &nbsp; GEOMETRY</div><h3>How many points keep six parts frozen?</h3>
 <p>Each part is a group of points. In a frozen partition every transfer would make two convex hulls intersect. Compare the sizes of two constructions.</p>
 <label for="dimension">Dimension <output id="dim">5</output></label>
@@ -227,6 +241,80 @@ all('button[data-name]').forEach(b=>b.onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b.nextElementSibling.textContent],{type:'text/plain;charset=utf-8'}));
  a.download=b.dataset.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 });
+// Q221. A block represents several entries with identical neighbors.
+if ($('mixed-staircase')) {
+ const demo=document.createElement('figure');
+ demo.id='stairDemo';
+ demo.className='wordDemo';
+ demo.innerHTML=`<div class="label">Q221 &nbsp; / &nbsp; Increasing subsequences</div>
+ <h3>Which blocks can stay together?</h3>
+ <div class="stackRow"><label>Rows<select id="stairK"><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label>
+ <span id="stairSize"></span></div>
+ <p>One row is one increasing class. Numbers give the sizes of the blocks. Select a block to reveal every conflict.</p>
+ <div class="stairKey"><span>Even side</span><span>Odd side</span><span>Selected</span><span>Conflict</span></div>
+ <div id="stairWrap"><div id="stairGrid"></div></div>
+ <output id="stairInfo" aria-live="polite"></output>
+ <p id="stairCount"></p>`;
+ $('mixed-staircase').querySelector('h2').before(demo);
+ const grid=$('stairGrid'), fmt=x=>x.toLocaleString('en-US');
+ const col=b=>b<0?'X'+(-b):['A','H','B','Y'][b];
+ function show(){
+   const k=+$('stairK').value;
+   const parts=Array.from({length:k+1},()=>new Map()),tail=[];
+   let count=0;
+   for(let i=k;i>=1;i--){
+     tail[i]=count;
+     for(let b=1-i;b<=(i===k?2:3);b++)if(b!==0){
+       const value=b===1?1:tail[i]+1;
+       parts[i].set(b,value);
+       count+=value;
+     }
+   }
+   const m=count+1;
+   $('stairSize').textContent=`${fmt(m)} per row · ${fmt(k*m)} entries`;
+   grid.style.gridTemplateColumns=`1.5em repeat(${k+3}, minmax(${k>4?'3.6':'2.3'}em, 1fr))`;
+   grid.replaceChildren();
+   const cells=[];
+   function label(value=''){
+     const s=document.createElement('span');
+     s.textContent=value;grid.append(s);
+   }
+   label();
+   for(let b=1-k;b<=3;b++)label(col(b));
+   function select(u){
+     let bad=0, mass=0;
+     for(const v of cells){
+       const clash=Math.abs(u.b-v.b)===1&&(u.i-v.i)*(u.b-v.b)<0;
+       v.btn.setAttribute('aria-pressed',String(u===v));
+       v.btn.classList.toggle('clash',clash);
+       v.btn.setAttribute('aria-label',v.desc+(clash?', conflict':''));
+       if(clash){bad++;mass+=v.n}
+     }
+     $('stairInfo').textContent=`Row ${u.i}, ${col(u.b)} · ${bad} conflicting ${bad===1?'block':'blocks'} (${fmt(mass)} entries)`;
+     $('stairCount').textContent=u.b===1?
+       'This pivot rules out later rows of A and earlier rows of B. The pivot and its own B lie on opposite sides.':
+       u.b===0?`All other columns together hold only ${fmt(m-1)} entries. Every class needs ${fmt(m)}, so it must use A.`:
+       `This block has ${fmt(u.n)}. All later rows together have ${fmt(tail[u.i])} outside A. The difference of one forces the block to contribute in the counting argument below.`;
+   }
+   for(let i=1;i<=k;i++){
+     parts[i].set(0,m-[...parts[i].values()].reduce((x,y)=>x+y,0));
+     label(i);
+     for(let b=1-k;b<=3;b++){
+       const n=parts[i].get(b);
+       if(!n){label('·');continue}
+       const btn=document.createElement('button'),desc=`Row ${i}, ${col(b)}, size ${n}`;
+       const u={i,b,n,btn,desc};
+       btn.dataset.i=i;btn.dataset.b=b;
+       btn.className=b%2?'odd':'even';
+       btn.textContent=n;btn.onclick=()=>select(u);
+       grid.append(btn);cells.push(u);
+     }
+   }
+   $('stairWrap').scrollLeft=0;
+   select(cells.find(u=>u.i===3&&u.b===-2));
+ }
+ $('stairK').onchange=show;show();
+}
 // Q25. Identify the two ends of a length-m strip and replay the block certificates.
 if ($('cylinder-weights')) {
  const readBlocks=file=>JSON.parse($('cylinder-weights-'+file+'.json').querySelector('pre code').textContent);

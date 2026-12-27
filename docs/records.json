@@ -1,5 +1,36 @@
 [
   {
+    "id": "2612.05879",
+    "title": "Equitable Increasing Decompositions of Permutations",
+    "authors": [
+      "Mathilde Bouvel",
+      "Guillaume Fertin",
+      "Stéphane Vialette"
+    ],
+    "date": "2026-12-03",
+    "paperVersion": 1,
+    "slug": "mixed-staircase",
+    "name": "Equitable increasing partitions can force arbitrarily many mixed classes",
+    "revision": "3ff08519b038f1180b858cf4913602fa6a9b83cd",
+    "files": [
+      "Guard.lean",
+      "README.md",
+      "independent.py",
+      "verify.py"
+    ],
+    "version": "4.37.1",
+    "question": "For 321-avoiding permutations with an equitable increasing partition of class size m, can the minimum number of mixed classes grow without bound even when both the partition and the two increasing sides can vary?",
+    "section": "Section 3.3.3, question after Example 3.16",
+    "answer": "Yes. For every k ≥ 3 and every sufficiently large m, the construction has exactly one partition into k increasing classes of length m, up to order. All k are mixed for every bipartition. Hence μ(m) tends to infinity. Recognition in Q181 remains open here.",
+    "kind": "Proof",
+    "check": "Proposed proof. Lean checks the capacity argument and induction from partition data. The construction of the permutation, connectivity, uniqueness and growth are justified in writing. An independent integer solver tests eight finite examples.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.05879"
+    ]
+  },
+  {
     "id": "2612.32412",
     "title": "How many stacks? Total acquisition on four planar lattices",
     "authors": [

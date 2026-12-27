@@ -1144,8 +1144,7 @@
       "slug": "cylinder-weights",
       "group": "Games & strategies",
       "status": "Partial",
-      "number": 25,
-      "recent": true
+      "number": 25
     },
     {
       "id": "2612.33660",
@@ -3227,7 +3226,7 @@
       "section": "§6, recognition on Av(321)",
       "question": "Is equitable increasing-root recognition on 321-avoiding permutations polynomial-time solvable, or NP-complete?",
       "why": "The inversion graph is bipartite. The difficult choices are color classes using vertices from both sides.",
-      "test": "For an inversion graph that is complete bipartite, each color class stays on one side, so feasibility is exactly divisibility of both part sizes by the required class size. This leaves sparse cross edges as the next case.",
+      "test": "Q221 rules out a constant bound on mixed classes even if one may choose the bipartition. This leaves the complexity of recognition open. For a complete bipartite inversion graph, feasibility is exactly divisibility of both side sizes by the desired class size.",
       "slug": "",
       "status": "Open",
       "group": "Words & orders",
@@ -3779,6 +3778,21 @@
       "slug": "parity-bounds",
       "why": "Alternate the choice of digit pairs to reduce a positive remainder, or overlap two intervals for a difference. A chain of 32 rational intervals covers the last third of the even sum proof.",
       "test": "For lower bounds the largest universal sum thresholds are 1 for odd with odd, 3 for mixed and 5 for even with even. The least upper bounds needed are 2, 2 and 1 respectively. All nonzero products occur with signed integer parts."
+    },
+    {
+      "id": "2612.05879",
+      "version": 1,
+      "number": 221,
+      "page": 27,
+      "section": "Section 3.3.3, question after Example 3.16",
+      "group": "Words & orders",
+      "round": 11,
+      "status": "Answer",
+      "slug": "mixed-staircase",
+      "recent": true,
+      "question": "For 321-avoiding permutations with an equitable increasing partition of class size m, can the minimum number of mixed classes grow without bound even when both the partition and the two increasing sides can vary?",
+      "why": "Give each intended class a pivot and make each protective block larger than all later entries outside the main column. A counting argument then prevents exchanges between rows.",
+      "test": "Yes. For every k ≥ 3 and every sufficiently large m, the construction has exactly one partition into k increasing classes of length m, up to order. All k are mixed for every bipartition. Hence μ(m) tends to infinity. Recognition in Q181 remains open here."
     }
   ],
   "companion": [
