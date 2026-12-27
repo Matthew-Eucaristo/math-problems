@@ -32,9 +32,9 @@ for r in older:
     lookup[r['slug']].append('n-'+r['slug'])
 OUT.mkdir(exist_ok=True)
 pages = {}
-picks = ['q175', 'q178', 'q205', 'q78', 'q179', 'A389071', 'q108', 'q27', 'q173',
+picks = ['q82', 'q81', 'q83', 'q175', 'q178', 'q205', 'q78', 'q179', 'A389071', 'q108', 'q27', 'q173',
          'q177', 'q25', 'q182', 'q110', 'q54', 'q80']
-release = '2026-12-27T08:00:00Z'
+release = '2026-12-27T09:30:00Z'
 
 
 def a(url, text):
@@ -191,7 +191,8 @@ feed = f"""<?xml version="1.0" encoding="UTF-8"?>
 for k in picks:
     item = pages[k]
     url = BASE+'explore/'+k+'.html'
-    feed += f"""<entry><id>{url}</id><link href="{url}"/><updated>{release}</updated>
+    stamp = release if k in ('q82','q81','q83') else '2026-12-27T08:00:00Z'
+    feed += f"""<entry><id>{url}</id><link href="{url}"/><updated>{stamp}</updated>
 <title>{e(item['title'])}</title><summary>{e(item['status']+' · '+item['summary'])}</summary></entry>
 """
 (DOCS/'feed.xml').write_text(feed+'</feed>\n')

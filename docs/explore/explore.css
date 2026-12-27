@@ -70,3 +70,7 @@ figure.viz{display:block;margin:1.25rem 0 1.5rem;padding:clamp(16px,3vw,28px);bo
 .viz output{display:block;margin-top:14px;text-align:center;line-height:1.6;font-variant-numeric:tabular-nums}
 .viz label{display:block;font-weight:600}
 .viz input[type=range]{display:block;width:100%;height:32px;accent-color:#116247;margin:6px 0}
+.viz .vpanel{margin-top:14px}
+.viz .vpanel[hidden]{display:none}
+.viz .vvisits strong.chosen{background:#135d48;color:white}
+.viz .vvisits strong.empty{border:2px dashed #ac421d;background:#ffe7da;color:#812504}

@@ -1,5 +1,19 @@
 # Proof Index research audit · 27 December 2026
 
+## Q81 and Q82 · Roman reinforcement
+
+**Two questions from one paper.** One proposed answer and one partial result. The 220 questions now comprise 105 answers (including attributed results), 42 partial results and 73 open entries. The separate 342 series evaluations still use the same shared theorem.
+
+**Source and scope.** Leonard M. Paleta, [Section 7, Problems 2 and 4](https://arxiv.org/pdf/2612.33352v1#page=16). The current PDF matched the stored v1 SHA-256 digest `2574a3f35cd09328e6350b45db180cceb5f66e7cdd4c14818042cec63c712fa4`. The new work uses unrestricted simple graphs and unit-cost missing edges for the reinforcement numbers. It is distinct from the archive's price threshold, zero-spread test and prescribed-decrease increments.
+
+**[Q81, prescribed maximum degree](https://matthew-eucaristo.github.io/math-problems/explore/q81.html).** The exact maximum and extremizer test cover $d+3\le n\le 2d+3$. The upper bound $n-5$ outside this range leaves the exact optimum unresolved. Python tested 296 trees, including every deletion of one edge from the proposed large repair. The Python and C++ enumerations independently found 62 connected classes at order seven and maximum degree three. Exactly 29 are extremal, including three with Roman domination number five.
+
+**[Q82, spectral bounds](https://matthew-eucaristo.github.io/math-problems/explore/q82.html).** Counting pairs of visits and averaging completions of a good initial pair give bounds in opposite directions. The equality cases for the unrounded inequalities are proved for connected noncomplete strongly regular graphs. The endpoints for three centers on the common rook and Shrikhande spectrum both occur. This does not assert the best possible interval for each spectrum. The replay checks 240 sizes on 24 examples, two cubes and a separate direct enumeration of Petersen labelings.
+
+**Literature check, 27 December 2026.** arXiv searches included "Roman reinforcement", "reinforcement spread", "upper Roman reinforcement", "closed neighborhoods" with "strongly regular", "partial domination" with "spectral", and "Roman domination" with "eigenvalues". The direct phrase search found Paleta's paper. Related hits included [minimum Roman dominating distance energy](https://arxiv.org/abs/2203.16805) and [k-Roman domination on cylindrical grids](https://arxiv.org/abs/2603.02831). These checks do not establish priority, especially for the spectral techniques or the classical graph examples.
+
+**Replay.** Run `python3 -IB scripts/check_research.py roman-spread roman-spectral` with Lean 4.37.1 available. Six auxiliary statements concern counting, numerical constraints and equality. The graph and spectral arguments are written. The [spread note](https://matthew-eucaristo.github.io/math-problems/research.html#roman-spread) gives a separate C++20 command. These are personal research notes and have no associated Left to Solve submission.
+
 ## Q178 · Which profiles can share a final increasing block?
 
 **One expanded partial result.** The [new argument and explorer](https://matthew-eucaristo.github.io/math-problems/research.html#profile-blocks) settle the previous boundary at 750,168,042,779. They give an uninterrupted decision rule through 11,190,218,702,500. Through 100,000,000,000,000 only one profile at each of 11,190,218,702,501 and 11,376,897,279,593 remains undecided here. Weighted inequalities rule out one construction there. The existence of other permutations for these profiles remains open here. The earlier summaries below describe earlier scopes. There are still 220 questions and 342 evaluations of one theorem.

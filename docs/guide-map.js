@@ -80,8 +80,8 @@ window.proofGuides = {
     "q78": "What if two sensors fail?",
     "q79": "When two squares give the same polynomial",
     "q80": "Colors that distinguish vertex orders",
-    "q81": "How much can minimal Roman repairs differ?",
-    "q82": "Using eigenvalues to bound Roman reinforcement",
+    "q81": "One new edge or five on the same tree?",
+    "q82": "Same eigenvalues, different coverage",
     "q83": "The cost of lowering Roman domination",
     "q84": "Cutting edges into connected groups of equal size",
     "q85": "An odd spanning tree under a degree-sum condition",
@@ -341,6 +341,12 @@ window.proofGuides = {
     ],
     "excedance-cycle-extrema": [
       "q80"
+    ],
+    "roman-spread": [
+      "q81"
+    ],
+    "roman-spectral": [
+      "q82"
     ],
     "roman-cost-increments": [
       "q83"
@@ -823,6 +829,27 @@ window.proofGuides = {
     ]
   },
   "daily": [
+    {
+      "key": "q82",
+      "title": "Same eigenvalues, different coverage",
+      "label": "Q082 · Graphs",
+      "status": "Answer",
+      "summary": "Two spectral inequalities give equality criteria for connected strongly regular graphs. They tighten the Petersen reinforcement interval from 1–3 to exactly 2. On a shared 16-vertex spectrum three centers can have minimum repeat count 5 or 6. Both endpoints are attained."
+    },
+    {
+      "key": "q81",
+      "title": "One new edge or five on the same tree?",
+      "label": "Q081 · Graphs",
+      "status": "Partial",
+      "summary": "For d ≥ 2 and d+3 ≤ n ≤ 2d+3 the maximum spread is n−4 except at (n,d) = (5,2), (6,2), (7,2), (7,3), where it is n−5. The note characterizes all extremizers in this range. For n > 2d+3 the bound is n−5 and the exact maximum remains open here."
+    },
+    {
+      "key": "q83",
+      "title": "The cost of lowering Roman domination",
+      "label": "Q083 · Graphs",
+      "status": "Partial",
+      "summary": "Two disjoint triangles have Γ = 4 and costs 0, 2, 3. This failure is explained by the unit-price criterion Γ = n+1−Δ for graphs with an edge."
+    },
     {
       "key": "q175",
       "title": "How much does a rook board cost to color?",

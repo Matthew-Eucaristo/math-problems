@@ -180,8 +180,8 @@
 65|Log-concavity in the degrees of tableaux
 68|How quickly do perfect square tilings multiply?
 77|Two irregular color classes in cubic graphs
-81|How much can minimal Roman repairs differ?
-82|Using eigenvalues to bound Roman reinforcement
+81|One new edge or five on the same tree?|repairs|8|The original tree is gray. Dashed edges are purchases. Label the two green vertices 2 and all others 0. Either repair lowers the minimum weight from five to four.
+82|Same eigenvalues, different coverage|visits|4|The green squares are centers. Each visits itself and six neighbors. The rook graph uses rows and columns. The Shrikhande graph uses horizontal, vertical and one diagonal direction with wraparound. The best triples differ by one repeat.
 84|Cutting edges into connected groups of equal size
 87|Isolating cliques with a small vertex set
 89|When does a coloring threshold stabilize?

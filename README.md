@@ -22,7 +22,11 @@ problems/
 
 ### 27 December 2026
 
-The [homepage](https://matthew-eucaristo.github.io/math-problems/) lists all 562 entries. Its 220 questions comprise 104 answers including earlier work with attribution, 41 partial results and 75 open questions here. The remaining 342 entries evaluate different series by one theorem. The [paper notes tab](https://matthew-eucaristo.github.io/math-problems/?view=notes) counts 173 notes on 121 papers separately. These views overlap.
+The [homepage](https://matthew-eucaristo.github.io/math-problems/) lists all 562 entries. Its 220 questions comprise 105 answers including earlier work with attribution, 42 partial results and 73 open questions here. The remaining 342 entries evaluate different series by one theorem. The [paper notes tab](https://matthew-eucaristo.github.io/math-problems/?view=notes) counts 175 notes on 121 papers separately. These views overlap.
+
+[Compare two graphs with the same eigenvalues](https://matthew-eucaristo.github.io/math-problems/explore/q82.html). On a four-by-four board, three centers make 21 visits. The best rook placement covers 15 squares. A different adjacency rule covers all 16. The [Q82 proof](problems/roman-spectral/) derives two bounds and their equality tests. On the Petersen graph both bounds give exactly two new edges.
+
+[Compare one new edge with five](https://matthew-eucaristo.github.io/math-problems/explore/q81.html). The [Q81 partial classification](problems/roman-spread/) gives the maximum difference between minimal repairs, and the extremizers, for $d+3\le n\le 2d+3$. Python and C++ independently check the seven-vertex exception. The exact maximum beyond this range remains open here.
 
 [Test Q178 through 100,000,000,000,000](https://matthew-eucaristo.github.io/math-problems/research.html#profile-blocks). The [proof and certificate checker](problems/profile-blocks/) cover the entire range except one undecided profile at each of two lengths. Try 750,168,042,779 to see how a final increasing block resolves the earlier boundary.
 
@@ -176,6 +180,8 @@ The [source audit](docs/research-audit.md) records the scope of verification, PD
 | [`quantified-roots`](problems/quantified-roots/) | Increasing roots at prime powers with a forbidden pattern ([arXiv:2612.05879](https://arxiv.org/abs/2612.05879v1)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/research.html#quantified-roots) |
 | [`rajchgot-denominator`](problems/rajchgot-denominator/) | A denominator for every pair of Rajchgot defects ([arXiv:2612.29788](https://arxiv.org/abs/2612.29788)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#rajchgot-denominator) |
 | [`reversible-threshold-conversion-bounds`](problems/reversible-threshold-conversion-bounds/) | Universal Lower Bounds and Tree Characterizations for Minimum Conversion Sets of $f$-Reversible Processes | [`Matthew-Eucaristo/reversible-threshold-conversion-bounds`](https://github.com/Matthew-Eucaristo/reversible-threshold-conversion-bounds) |
+| [`roman-spectral`](problems/roman-spectral/) | Spectral bounds on Roman reinforcement ([arXiv:2612.33352](https://arxiv.org/abs/2612.33352v1)) | [Q82](https://matthew-eucaristo.github.io/math-problems/explore/q82.html) |
+| [`roman-spread`](problems/roman-spread/) | Minimal Roman repairs in the dense range ([arXiv:2612.33352](https://arxiv.org/abs/2612.33352v1)) | [Q81](https://matthew-eucaristo.github.io/math-problems/explore/q81.html) |
 | [`roman-price-threshold`](problems/roman-price-threshold/) | How much price variation can Roman reinforcement tolerate? ([arXiv:2612.33352](https://arxiv.org/abs/2612.33352)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#roman-price-threshold) |
 | [`slope-flexibility`](problems/slope-flexibility/) | The flexibility ideal is radical ([arXiv:2612.29105](https://arxiv.org/abs/2612.29105)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#slope-flexibility) |
 | [`snapper-hankel-test`](problems/snapper-hankel-test/) | Magic positivity from rational samples ([arXiv:2612.20745](https://arxiv.org/abs/2612.20745)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#snapper-hankel-test) |

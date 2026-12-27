@@ -62,7 +62,59 @@ def chips(items):
     return '<div class="vchips">' + ''.join(f'<span>{e(str(x))}</span>' for x in items) + '</div>'
 
 
+def roman_chart(kind):
+    if kind == 'repairs':
+        points = [(32,53),(32,165),(92,110),(165,110),(165,52),(236,110),(296,110),(90,183)]
+        paths = ['M92 110L165 52',
+                 'M32 53H165 M32 53Q190 -32 236 110 M32 165L165 110 '
+                 'M32 165C42 245 282 230 296 110 M32 165L90 183']
+        labels = ['One new edge', 'Five new edges']
+        alt = ['New edge zb', 'New edges xb, xu, yc, yw and ya']
+        notes = ['Join z to b. Now z and w cover all eight vertices.',
+                 'Use x and y instead. Remove any dashed edge and the repair fails.']
+        panels = []
+        for k,path in enumerate(paths):
+            content = ('<path d="M32 53L92 110L32 165 M90 183L92 110H296 M165 110V52" '
+                       'stroke="#819399" stroke-width="2.5" fill="none"/>'
+                       f'<path d="{path}" stroke="#ba3b14" stroke-width="3" stroke-dasharray="6 3" fill="none"/>')
+            for i,(x,y) in enumerate(points):
+                active = i in ((2,6) if k==0 else (0,1))
+                color = '#135d48' if active else '#ffffff'
+                ink = 'white' if active else '#13243a'
+                content += (f'<circle cx="{x}" cy="{y}" r="15" fill="{color}" stroke="#135d48" stroke-width="1.6"/>'
+                            f'<text x="{x}" y="{y+5}" style="fill:{ink}">{"xyzcbuwa"[i]}</text>')
+            panels.append(svg(alt[k]+'. '+notes[k],content,230))
+    else:
+        labels = ['Rook graph','Shrikhande']
+        panels,notes = [],[]
+        for k,centers in enumerate([[(0,0),(1,1),(2,2)],[(0,0),(1,2),(2,1)]]):
+            counts = []
+            for i in range(4):
+                for j in range(4):
+                    steps = [((i-a)%4,(j-b)%4) for a,b in centers]
+                    counts.append(sum((dx,dy) in {(0,0),(0,1),(0,3),(1,0),(3,0),(1,1),(3,3)}
+                                      if k else dx*dy == 0 for dx,dy in steps))
+            total = sum(counts)
+            covered = sum(x>0 for x in counts)
+            assert (total,covered)==(21,15+k)
+            notes.append(f'{total} visits − {covered} covered squares = {total-covered} repeats.')
+            cells = ''
+            for i,x in enumerate(counts):
+                color = 'chosen' if divmod(i,4) in centers else ('visited' if x else 'empty')
+                note = 'center, ' if color=='chosen' else ''
+                desc = f'Row {i//4+1}, column {i%4+1}, {note}visits {x}'
+                cells += f'<strong role="img" aria-label="{desc}" class="{color}">{x}</strong>'
+            panels.append(f'<div class="vboard vvisits" style="--cols:4">{cells}</div>')
+    controls = ''.join(f'<button type="button" data-panel="{i}" aria-pressed="{str(i==0).lower()}">{name}</button>'
+                       for i,name in enumerate(labels))
+    views = ''.join(f'<div class="vpanel" {"" if i==0 else "hidden"}>{p}<output>{notes[i]}</output></div>'
+                    for i,p in enumerate(panels))
+    return f'<div class="vchoose">{controls}</div><div aria-live="polite">{views}</div>'
+
+
 def chart(kind, data, key):
+    if kind in ('repairs','visits'):
+        return roman_chart(kind)
     rows = data.split(';')
     if kind in ('bars', 'compare'):
         pairs = [r.rsplit('=', 1) for r in rows]
@@ -172,7 +224,8 @@ def visual(key, case=None):
             return ''
         kind, data, tip = spec
         body = chart(kind, data, key)
-        heading = {'flow':'How the argument works', 'compare':'Cases side by side',
+        heading = {'repairs':'Two minimal repairs · eight vertices',
+                   'visits':'Visits per square · three centers', 'flow':'How the argument works', 'compare':'Cases side by side',
                    'rank':'Read left to right · height gives rank', 'root':'Read left to right · height gives rank',
                    'tail':'Heap size and winner', 'period':'Heap sizes one period apart',
                    'spectrum':'Possible and impossible counts', 'word':'Last column in order'}.get(kind, 'Worked example')

@@ -120,6 +120,19 @@ with sync_playwright() as pw:
         page.click('.viz button[data-color="2"]')
         assert '3 squares × 2 = 6' in page.inner_text('output')
         assert page.locator('.viz [aria-pressed=true]').count()==3
+        page.goto(test+'explore/q81.html')
+        assert 'Join z to b' in page.inner_text('.vpanel:visible output')
+        page.click('button[data-panel="1"]')
+        assert 'Remove any dashed edge' in page.inner_text('.vpanel:visible output')
+        assert page.locator('.vpanel:visible circle').count()==8
+        page.goto(test+'explore/q82.html')
+        for option, repeats in [(0,6),(1,5),(0,6)]:
+            page.click(f'button[data-panel="{option}"]')
+            cells = page.locator('.vpanel:visible strong')
+            visits = list(map(int,cells.all_inner_texts()))
+            assert len(visits)==16 and sum(visits)==21 and visits.count(0)==repeats-5
+            assert page.locator('.vpanel:visible strong.chosen').count()==3
+            assert f'{repeats} repeats' in page.inner_text('.vpanel:visible output')
         page.goto(test+'explore/q178.html')
         page.click('[data-groups="4"]')
         assert '2 + 3 = 5' in page.inner_text('output')
@@ -130,7 +143,7 @@ with sync_playwright() as pw:
         assert 'k = 0 · b(k) = 1 · sum ≈ 1.000000000000' in page.inner_text('output')
         page.locator('input[type=range]').press('End')
         assert 'k = 19 ' in page.inner_text('output')
-        print(width,'px, layouts, homepage picks, search, board, profile and slider passed')
+        print(width,'px, layouts, homepage picks, search, board, repairs, coverage, profile and slider passed')
     page.goto(test+'research.html#q175',timeout=120000)
     page.click('#q175 .vfold summary')
     page.click('#q175 .viz button[data-color="3"]')

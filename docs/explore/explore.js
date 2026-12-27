@@ -39,7 +39,10 @@
     if (!button) return;
     const fig = button.closest('.viz');
     const output = fig.querySelector('output');
-    if (button.dataset.color) {
+    if (button.hasAttribute('data-panel')) {
+      fig.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      fig.querySelectorAll('.vpanel').forEach((panel,i) => panel.hidden = i !== Number(button.dataset.panel));
+    } else if (button.dataset.color) {
       const color = button.dataset.color;
       const cells = fig.querySelectorAll('button');
       let count = 0;

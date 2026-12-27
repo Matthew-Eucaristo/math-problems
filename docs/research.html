@@ -265,12 +265,16 @@ figure.viz{display:block;margin:1.25rem 0 1.5rem;padding:clamp(16px,3vw,28px);bo
 .viz output{display:block;margin-top:14px;text-align:center;line-height:1.6;font-variant-numeric:tabular-nums}
 .viz label{display:block;font-weight:600}
 .viz input[type=range]{display:block;width:100%;height:32px;accent-color:#116247;margin:6px 0}
+.viz .vpanel{margin-top:14px}
+.viz .vpanel[hidden]{display:none}
+.viz .vvisits strong.chosen{background:#135d48;color:white}
+.viz .vvisits strong.empty{border:2px dashed #ac421d;background:#ffe7da;color:#812504}
 </style>
 <nav><a href="#index">● &nbsp;Proof Index</a><span>Matthew Eucaristo &nbsp;/&nbsp; 27 Dec 2026</span><a href="#archive">Earlier notes ↓</a></nav>
 <main><div id="index">
 <header><div><div class="label">RESEARCH NOTES &nbsp; / &nbsp; DECEMBER 2026</div>
 <h1>562 entries<span style="color:var(--orange)">.</span></h1>
-<p>206 questions from 82 recent papers, 14 more from earlier work, OEIS and Left to Solve, and 342 empirical series identities evaluated with one shared proof. Browse 117 notes, including earlier work.</p>
+<p>206 questions from 82 recent papers, 14 more from earlier work, OEIS and Left to Solve, and 342 empirical series identities evaluated with one shared proof. Browse 119 notes, including earlier work.</p>
 <p>Read every note and save its code offline. <a href="#mixed-staircase">Explore mixed classes</a>. <a href="#cylinder-weights">Join a cylinder</a>. <a href="#triangular-stacks">Replay a triangle</a>. <a href="#fixed-parity">Test a rational target</a>. <a href="#parity-bounds">Follow 32 intervals</a>. <a href="#mixed-continued-fractions">Match two intervals</a>. <a href="#four-pair-path">Try the eight bags</a>. <a href="#ore-odd-tree">Move two branches</a>. <a href="#slow-claw-free">Play slow coloring</a>. <a href="#dice-density">Join two dice cycles</a>. <a href="#hofstadter-gaussian-rate">Compare Gaussian profiles</a> or <a href="#baxter-face-bijection">color an arc</a>. <a href="#mixed-cycle-obstructions">Test three paths</a>. <a href="#shortest-palindrome-witness">Split a binary word</a> or <a href="#cycle-reflection">reflect a cycle</a>. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
 <figure><div class="label">FIG. 01 &nbsp; / &nbsp; GEOMETRY</div><h3>How many points keep six parts frozen?</h3>
 <p>Each part is a group of points. In a frozen partition every transfer would make two convex hulls intersect. Compare the sizes of two constructions.</p>
@@ -280,10 +284,26 @@ figure.viz{display:block;margin:1.25rem 0 1.5rem;padding:clamp(16px,3vw,28px);bo
 <div class="legend">Shared directions <strong id="new"></strong></div><div class="bar"><span id="short"></span></div>
 <p><a href="#thin-lift">See the construction and proof →</a></p></figure></header>
 <div class="band"><b>Identity</b> labels one exact substitution into a common theorem. The original conjectures are Simon Plouffe’s. OEIS data and adapted formulas © OEIS Foundation, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <b>Answer</b> covers the stated question under its assumptions. <b>Partial</b> covers a subcase, bound or restriction. <b>Open</b> gives a starting test or approach. Several questions can share a note. Formal checks apply only to the named Lean statements. These AI-assisted drafts carry no claim of priority, peer review or acceptance by Left to Solve.</div>
-<div class="actions"><input id="search" type="search" aria-label="Search the questions" placeholder="Search a question, source, author or ID…"><select id="round" aria-label="Research round"><option value="">All rounds</option><option value="recent">Latest results · 1</option><option value="3">Second collection · 446</option><option value="2">First 100</option></select><select id="subject" aria-label="Filter by subject"><option value="">All subjects</option><option>Dedekind eta</option><option>Euler products</option><option>Games &amp; strategies</option><option>Geometry &amp; numbers</option><option>Graphs</option><option>Jacobi theta</option><option>Lattice points</option><option>Lattice walks</option><option>Lattices</option><option>Left to Solve</option><option>OEIS</option><option>Permutations</option><option>Ramanujan theta</option><option>Triangular numbers</option><option>Words &amp; orders</option></select></div>
-<div class="filters"><button data-filter="" aria-pressed="true">All 562</button><button data-filter="Answer">Answers 104</button><button data-filter="Partial">Partial 41</button><button data-filter="Open">Open 75</button><button data-filter="Identity">Identities 342</button><span id="matches" aria-live="polite" class="compact"></span></div>
+<div class="actions"><input id="search" type="search" aria-label="Search the questions" placeholder="Search a question, source, author or ID…"><select id="round" aria-label="Research round"><option value="">All rounds</option><option value="recent">Latest results · 3</option><option value="3">Second collection · 446</option><option value="2">First 100</option></select><select id="subject" aria-label="Filter by subject"><option value="">All subjects</option><option>Dedekind eta</option><option>Euler products</option><option>Games &amp; strategies</option><option>Geometry &amp; numbers</option><option>Graphs</option><option>Jacobi theta</option><option>Lattice points</option><option>Lattice walks</option><option>Lattices</option><option>Left to Solve</option><option>OEIS</option><option>Permutations</option><option>Ramanujan theta</option><option>Triangular numbers</option><option>Words &amp; orders</option></select></div>
+<div class="filters"><button data-filter="" aria-pressed="true">All 562</button><button data-filter="Answer">Answers 105</button><button data-filter="Partial">Partial 42</button><button data-filter="Open">Open 73</button><button data-filter="Identity">Identities 342</button><span id="matches" aria-live="polite" class="compact"></span></div>
 <p id="empty" hidden>No matches. <button id="reset">Reset filters</button></p>
-<div id="cards"><section class="card" id="q178" data-round="3" data-recent="1" data-group="Words &amp; orders" data-status="Partial">
+<div id="cards"><section class="card" id="q81" data-round="4" data-recent="1" data-group="Graphs" data-status="Partial">
+<div class="label"><a href="#q81">Q081</a><b class="Partial">Partial</b>Graphs</div>
+<h3>For connected graphs of order n and maximum degree d with Roman domination number above two, maximize the difference between the largest and smallest sizes of inclusion-minimal sets of missing edges whose addition lowers that number. Classify extremizers for 2 ≤ d ≤ n−3. Roman domination minimizes the sum of labels 0, 1, 2 with each zero adjacent to a two.</h3>
+<p>For d ≥ 2 and d+3 ≤ n ≤ 2d+3 the maximum spread is n−4 except at (n,d) = (5,2), (6,2), (7,2), (7,3), where it is n−5. The note characterizes all extremizers in this range. For n &gt; 2d+3 the bound is n−5 and the exact maximum remains open here.</p>
+<details class="vfold"><summary>One new edge or five on the same tree?</summary><figure class="viz"><div class="vlabel">Two minimal repairs · eight vertices</div><div class="vchoose"><button type="button" data-panel="0" aria-pressed="true">One new edge</button><button type="button" data-panel="1" aria-pressed="false">Five new edges</button></div><div aria-live="polite"><div class="vpanel" ><svg role="img" aria-label="New edge zb. Join z to b. Now z and w cover all eight vertices." viewBox="0 0 320 230"><title>New edge zb. Join z to b. Now z and w cover all eight vertices.</title><path d="M32 53L92 110L32 165 M90 183L92 110H296 M165 110V52" stroke="#819399" stroke-width="2.5" fill="none"/><path d="M92 110L165 52" stroke="#ba3b14" stroke-width="3" stroke-dasharray="6 3" fill="none"/><circle cx="32" cy="53" r="15" fill="#ffffff" stroke="#135d48" stroke-width="1.6"/><text x="32" y="58" style="fill:#13243a">x</text><circle cx="32" cy="165" r="15" fill="#ffffff" stroke="#135d48" stroke-width="1.6"/><text x="32" y="170" style="fill:#13243a">y</text><circle cx="92" cy="110" r="15" fill="#135d48" stroke="#135d48" stroke-width="1.6"/><text x="92" y="115" style="fill:white">z</text><circle cx="165" cy="110" r="15" fill="#ffffff" stroke="#135d48" stroke-width="1.6"/><text x="165" y="115" style="fill:#13243a">c</text><circle cx="165" cy="52" r="15" fill="#ffffff" stroke="#135d48" stroke-width="1.6"/><text x="165" y="57" style="fill:#13243a">b</text><circle cx="236" cy="110" r="15" fill="#ffffff" stroke="#135d48" stroke-width="1.6"/><text x="236" y="115" style="fill:#13243a">u</text><circle cx="296" cy="110" r="15" fill="#135d48" stroke="#135d48" stroke-width="1.6"/><text x="296" y="115" style="fill:white">w</text><circle cx="90" cy="183" r="15" fill="#ffffff" stroke="#135d48" stroke-width="1.6"/><text x="90" y="188" style="fill:#13243a">a</text></svg><output>Join z to b. Now z and w cover all eight vertices.</output></div><div class="vpanel" hidden><svg role="img" aria-label="New edges xb, xu, yc, yw and ya. Use x and y instead. Remove any dashed edge and the repair fails." viewBox="0 0 320 230"><title>New edges xb, xu, yc, yw and ya. Use x and y instead. Remove any dashed edge and the repair fails.</title><path d="M32 53L92 110L32 165 M90 183L92 110H296 M165 110V52" stroke="#819399" stroke-width="2.5" fill="none"/><path d="M32 53H165 M32 53Q190 -32 236 110 M32 165L165 110 M32 165C42 245 282 230 296 110 M32 165L90 183" stroke="#ba3b14" stroke-width="3" stroke-dasharray="6 3" fill="none"/><circle cx="32" cy="53" r="15" fill="#135d48" stroke="#135d48" stroke-width="1.6"/><text x="32" y="58" style="fill:white">x</text><circle cx="32" cy="165" r="15" fill="#135d48" stroke="#135d48" stroke-width="1.6"/><text x="32" y="170" style="fill:white">y</text><circle cx="92" cy="110" r="15" fill="#ffffff" stroke="#135d48" stroke-width="1.6"/><text x="92" y="115" style="fill:#13243a">z</text><circle cx="165" cy="110" r="15" fill="#ffffff" stroke="#135d48" stroke-width="1.6"/><text x="165" y="115" style="fill:#13243a">c</text><circle cx="165" cy="52" r="15" fill="#ffffff" stroke="#135d48" stroke-width="1.6"/><text x="165" y="57" style="fill:#13243a">b</text><circle cx="236" cy="110" r="15" fill="#ffffff" stroke="#135d48" stroke-width="1.6"/><text x="236" y="115" style="fill:#13243a">u</text><circle cx="296" cy="110" r="15" fill="#ffffff" stroke="#135d48" stroke-width="1.6"/><text x="296" y="115" style="fill:#13243a">w</text><circle cx="90" cy="183" r="15" fill="#ffffff" stroke="#135d48" stroke-width="1.6"/><text x="90" y="188" style="fill:#13243a">a</text></svg><output>Use x and y instead. Remove any dashed edge and the repair fails.</output></div></div><figcaption>The original tree is gray. Dashed edges are purchases. Label the two green vertices 2 and all others 0. Either repair lowers the minimum weight from five to four.</figcaption></figure></details>
+<details><summary>Approach and source</summary><p>A minimal repair that attains the upper limit has exactly two centers. They cover just three vertices before purchase and must become the unique dominating pair afterwards.</p>
+<p>Cost-Constrained Roman Reinforcement in Graphs<br>Leonard M. Paleta · 2026-12-20</p></details>
+<footer><a class="cta" href="#roman-spread">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.33352v1#page=16" target="_blank" rel="noopener noreferrer">2612.33352v1 · p. 16 ↗</a><span>Problem 2</span></footer></section>
+<section class="card" id="q82" data-round="4" data-recent="1" data-group="Graphs" data-status="Answer">
+<div class="label"><a href="#q82">Q082</a><b class="Answer">Answer</b>Graphs</div>
+<h3>For a connected d-regular graph, bound s(d+1) minus the maximum size of the union of s closed neighborhoods sharply via adjacency eigenvalues, improving degree bounds on Roman reinforcement. Determine the equality cases for strongly regular graphs.</h3>
+<p>Two spectral inequalities give equality criteria for connected strongly regular graphs. They tighten the Petersen reinforcement interval from 1–3 to exactly 2. On a shared 16-vertex spectrum three centers can have minimum repeat count 5 or 6. Both endpoints are attained.</p>
+<details class="vfold"><summary>Same eigenvalues, different coverage</summary><figure class="viz"><div class="vlabel">Visits per square · three centers</div><div class="vchoose"><button type="button" data-panel="0" aria-pressed="true">Rook graph</button><button type="button" data-panel="1" aria-pressed="false">Shrikhande</button></div><div aria-live="polite"><div class="vpanel" ><div class="vboard vvisits" style="--cols:4"><strong role="img" aria-label="Row 1, column 1, center, visits 1" class="chosen">1</strong><strong role="img" aria-label="Row 1, column 2, visits 2" class="visited">2</strong><strong role="img" aria-label="Row 1, column 3, visits 2" class="visited">2</strong><strong role="img" aria-label="Row 1, column 4, visits 1" class="visited">1</strong><strong role="img" aria-label="Row 2, column 1, visits 2" class="visited">2</strong><strong role="img" aria-label="Row 2, column 2, center, visits 1" class="chosen">1</strong><strong role="img" aria-label="Row 2, column 3, visits 2" class="visited">2</strong><strong role="img" aria-label="Row 2, column 4, visits 1" class="visited">1</strong><strong role="img" aria-label="Row 3, column 1, visits 2" class="visited">2</strong><strong role="img" aria-label="Row 3, column 2, visits 2" class="visited">2</strong><strong role="img" aria-label="Row 3, column 3, center, visits 1" class="chosen">1</strong><strong role="img" aria-label="Row 3, column 4, visits 1" class="visited">1</strong><strong role="img" aria-label="Row 4, column 1, visits 1" class="visited">1</strong><strong role="img" aria-label="Row 4, column 2, visits 1" class="visited">1</strong><strong role="img" aria-label="Row 4, column 3, visits 1" class="visited">1</strong><strong role="img" aria-label="Row 4, column 4, visits 0" class="empty">0</strong></div><output>21 visits − 15 covered squares = 6 repeats.</output></div><div class="vpanel" hidden><div class="vboard vvisits" style="--cols:4"><strong role="img" aria-label="Row 1, column 1, center, visits 1" class="chosen">1</strong><strong role="img" aria-label="Row 1, column 2, visits 2" class="visited">2</strong><strong role="img" aria-label="Row 1, column 3, visits 1" class="visited">1</strong><strong role="img" aria-label="Row 1, column 4, visits 1" class="visited">1</strong><strong role="img" aria-label="Row 2, column 1, visits 2" class="visited">2</strong><strong role="img" aria-label="Row 2, column 2, visits 3" class="visited">3</strong><strong role="img" aria-label="Row 2, column 3, center, visits 1" class="chosen">1</strong><strong role="img" aria-label="Row 2, column 4, visits 1" class="visited">1</strong><strong role="img" aria-label="Row 3, column 1, visits 1" class="visited">1</strong><strong role="img" aria-label="Row 3, column 2, center, visits 1" class="chosen">1</strong><strong role="img" aria-label="Row 3, column 3, visits 2" class="visited">2</strong><strong role="img" aria-label="Row 3, column 4, visits 1" class="visited">1</strong><strong role="img" aria-label="Row 4, column 1, visits 1" class="visited">1</strong><strong role="img" aria-label="Row 4, column 2, visits 1" class="visited">1</strong><strong role="img" aria-label="Row 4, column 3, visits 1" class="visited">1</strong><strong role="img" aria-label="Row 4, column 4, visits 1" class="visited">1</strong></div><output>21 visits − 16 covered squares = 5 repeats.</output></div></div><figcaption>The green squares are centers. Each visits itself and six neighbors. The rook graph uses rows and columns. The Shrikhande graph uses horizontal, vertical and one diagonal direction with wraparound. The best triples differ by one repeat.</figcaption></figure></details>
+<details><summary>Approach and source</summary><p>Every vertex visited m times accounts for m−1 repeated visits if m is positive. Counting ordered pairs of visits relates these repeats to a quadratic form. A first pair with little overlap gives a bound in the other direction.</p>
+<p>Cost-Constrained Roman Reinforcement in Graphs<br>Leonard M. Paleta · 2026-12-20</p></details>
+<footer><a class="cta" href="#roman-spectral">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.33352v1#page=16" target="_blank" rel="noopener noreferrer">2612.33352v1 · p. 16 ↗</a><span>Problem 4</span></footer></section>
+<section class="card" id="q178" data-round="3" data-recent="1" data-group="Words &amp; orders" data-status="Partial">
 <div class="label"><a href="#q178">Q178</a><b class="Partial">Partial</b>Words &amp; orders</div>
 <h3>For which lengths n is every upward-closed subset of the proper nontrivial divisors realizable as the increasing-root counts of a permutation?</h3>
 <p>The rule decides all lengths through 11,190,218,702,500. Up to 100,000,000,000,000 only one profile at each of two lengths remains undecided here. Weighted inequalities rule out the shared final block there.</p>
@@ -1883,22 +1903,6 @@ figure.viz{display:block;margin:1.25rem 0 1.5rem;padding:clamp(16px,3vw,28px);bo
 <details><summary>Approach and source</summary><p>Theorem 5.1 separates the variance into positive multiples of squared cycle imbalances plus a constant. On cacti, cycle orientations can be chosen independently. In graphs with overlapping cycles, first identify which local optima are simultaneously realizable.</p>
 <p>Excedances of graph-supported permutations and the order of the vertices<br>Daniel Yaqubi, Madjid Mirzavaziri · 2026-12-23</p></details>
 <footer><a class="cta" href="#excedance-cycle-extrema">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.39302v1#page=12" target="_blank" rel="noopener noreferrer">2612.39302v1 · p. 12 ↗</a><span>Question 8.5</span></footer></section>
-<section class="card" id="q81" data-round="2" data-recent="0" data-group="Graphs" data-status="Open">
-<div class="label"><a href="#q81">Q081</a><b class="Open">Open</b>Graphs</div>
-<h3>For connected graphs of order n and maximum degree d with Roman domination number above two, maximize the difference between the largest and smallest sizes of inclusion-minimal sets of missing edges whose addition lowers that number. Classify extremizers for 2 ≤ d ≤ n−3. Roman domination minimizes the sum of labels 0, 1, 2 with each zero adjacent to a two.</h3>
-<p>For C₅, Γ = 4 and every single chord lowers it to three, since one endpoint then has degree three. Thus every minimal purchase has size one and the spread is zero.</p>
-
-<details><summary>Approach and source</summary><p>The d = 2 case reduces to paths and cycles. Use the paper&#x27;s star-forest structure to enumerate candidate purchases by their centers and reject candidates if removing any one purchase still improves the labeling.</p>
-<p>Cost-Constrained Roman Reinforcement in Graphs<br>Leonard M. Paleta · 2026-12-20</p></details>
-<footer><a href="https://arxiv.org/pdf/2612.33352v1#page=16" target="_blank" rel="noopener noreferrer">2612.33352v1 · p. 16 ↗</a><span>Problem 2</span></footer></section>
-<section class="card" id="q82" data-round="2" data-recent="0" data-group="Graphs" data-status="Open">
-<div class="label"><a href="#q82">Q082</a><b class="Open">Open</b>Graphs</div>
-<h3>For a connected d-regular graph, bound s(d+1) minus the maximum size of the union of s closed neighborhoods sharply via adjacency eigenvalues, improving degree bounds on Roman reinforcement. Determine the equality cases for strongly regular graphs.</h3>
-<p>In C₅, adjacent vertices cover four vertices and nonadjacent vertices cover five, so η₂ = 1. The adjacency spectrum has extrema 2 and −(1+√5)/2.</p>
-
-<details><summary>Approach and source</summary><p>The vector (A+I)1_S counts coverage multiplicities. Use its squared norm to bound the excess beyond the support size, then compare with the exact pairwise intersections for strongly regular graphs.</p>
-<p>Cost-Constrained Roman Reinforcement in Graphs<br>Leonard M. Paleta · 2026-12-20</p></details>
-<footer><a href="https://arxiv.org/pdf/2612.33352v1#page=16" target="_blank" rel="noopener noreferrer">2612.33352v1 · p. 16 ↗</a><span>Problem 4</span></footer></section>
 <section class="card" id="q83" data-round="2" data-recent="0" data-group="Graphs" data-status="Partial">
 <div class="label"><a href="#q83">Q083</a><b class="Partial">Partial</b>Graphs</div>
 <h3>Roman domination minimizes the sum Γ of labels 0, 1, 2 with every zero adjacent to a two. Let C_q be the cheapest cost of adding missing edges to lower Γ by at least q, with C₀ = 0 and q ≤ Γ−2. When are the successive increments nondecreasing at unrestricted unit costs? Which permissions and prices preserve this on the finite range?</h3>
@@ -8677,6 +8681,952 @@ if __name__ == &quot;__main__&quot;:
 <a class="archive" href="#rajchgot-denominator"><span>2612.29788</span>A denominator for every pair of Rajchgot defects →</a>
 <a class="archive" href="#partition-offsets"><span>2612.35794</span>When the partition graphs stabilize →</a></div>
 </div>
+<article id="roman-spectral" hidden>
+<a class="back" href="#index">← Question index</a>
+<div class="label">2612.33352v1 · §7, Problem 4 <a href="#q82">Q082</a></div>
+<h1>How much coverage do repeated neighborhoods cost?</h1>
+<aside><b>Verification scope</b><br>Three Lean lemmas check the repeat-count bound, its equality test and a parameter contradiction. Python checks 240 sizes on 24 strongly regular graphs, two cubes and the Petersen labeling problem. The spectral projection and graph proofs are written. No claim of optimality at every spectrum. <a href="#roman-spectral-files">Source files ↓</a></aside>
+<p><strong>Q82. Proposed answer to <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.33352v1#page=16">Paleta, Problem 4, page 16</a>.</strong> We give lower and upper bounds using the adjacency eigenvalues, with equality criteria for connected strongly regular graphs. Both improve the corresponding degree estimates for Roman reinforcement on the Petersen graph. We give a spectrum for which the two endpoints of the resulting integer interval for three centers are both attained. We do not assert optimality at every spectrum.</p>
+<h2 id="roman-spectral-count-the-extra-visits">Count the extra visits</h2>
+<p>Place <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> centers in a finite simple connected <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>-regular graph of order <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>. Each visits itself and its <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> neighbors. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mi>d</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">D=d+1</annotation></semantics></math>. If a vertex receives three visits it contributes two repeats. The fewest possible repeats are</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>η</mi><mi>s</mi></msub><mo>=</mo><mi>s</mi><mi>D</mi><mo>−</mo><msub><mi>M</mi><mi>s</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>M</mi><mi>s</mi></msub><mo>=</mo><munder><mo>max</mo><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>S</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mi>s</mi></mrow></munder><mrow><mo stretchy="true" form="prefix">|</mo><mi>N</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>S</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\eta_s=sD-M_s,\qquad M_s=\max_{|S|=s}|N[S]|.
+</annotation></semantics></math></p>
+<p>For example, two nonadjacent vertices of the Petersen graph have one common neighbor. Adjacent vertices count each other as well, so they have two common closed neighbors. The best pair covers seven vertices in eight visits.</p>
+<p>We have <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>η</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\eta_1=0</annotation></semantics></math>. For a complete graph <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>η</mi><mi>s</mi></msub><mo>=</mo><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\eta_s=n(s-1)</annotation></semantics></math>. Below the graph is noncomplete and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>≤</mo><mi>s</mi><mo>≤</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">2\le s\le n</annotation></semantics></math>. The elementary lower bound is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>s</mi><mi>D</mi><mo>−</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\max(0,sD-n)</annotation></semantics></math>.</p>
+<h2 id="roman-spectral-a-spectral-lower-bound">A spectral lower bound</h2>
+<p>For every consecutive pair <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&lt;</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x&lt;y</annotation></semantics></math> of <strong>distinct restricted</strong> adjacency eigenvalues (discard the single eigenvalue <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>), put</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>−</mi><mi>x</mi><mi>y</mi><mo>−</mo><mi>d</mi><mo>,</mo><mspace width="1.0em"></mspace><mi>b</mi><mo>=</mo><mn>2</mn><mo>+</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>L</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>a</mi><mi>s</mi><mo>+</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mi>D</mi><mo>−</mo><mi>a</mi><mo>−</mo><mi>b</mi><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>s</mi><mn>2</mn></msup><mi>/</mi><mi>n</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+a=-xy-d,\quad b=2+x+y,\quad
+L_{xy}(s)=as+\min(0,b)s(s-1)+(dD-a-bd)s^2/n.
+</annotation></semantics></math></p>
+<p>There are at least two restricted eigenvalues, since a single one would make the adjacency matrix constant off the diagonal. Then</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>η</mi><mi>s</mi></msub><mspace width="0.222em"></mspace><mo>≥</mo><mspace width="0.222em"></mspace><mfrac><mrow><munder><mo>max</mo><mrow><mi>x</mi><mo>,</mo><mi>y</mi></mrow></munder><msub><mi>L</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>D</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\eta_s\ \ge\ \frac{\max_{x,y}L_{xy}(s)}{\min(s,D)}. \tag{1}
+</annotation></semantics></math></p>
+<p>Indeed, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> be the adjacency matrix, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mi>A</mi><mo>+</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">B=A+I</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> the indicator of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mi>B</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">m=Bz</annotation></semantics></math>. Count ordered pairs of different visits to the same vertex. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>D</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h=\min(s,D)</annotation></semantics></math>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><munder><mo>∑</mo><mi>v</mi></munder><msub><mi>m</mi><mi>v</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>m</mi><mi>v</mi></msub><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>z</mi><mi>T</mi></msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>B</mi><mn>2</mn></msup><mo>−</mo><mi>D</mi><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>z</mi><mo>≤</mo><mi>h</mi><munder><mo>∑</mo><mi>v</mi></munder><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><msub><mi>m</mi><mi>v</mi></msub><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mi>D</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>N</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>S</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+Q=\sum_v m_v(m_v-1)=z^T(B^2-DI)z
+\le h\sum_v\max(0,m_v-1)=h(sD-|N[S]|).
+</annotation></semantics></math></p>
+<p>For each restricted eigenvalue <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">(t-x)(t-y)\ge0</annotation></semantics></math>. Thus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>t</mi><mo>−</mo><mi>d</mi><mo>≥</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">t^2+2t-d\ge a+bt</annotation></semantics></math>. On the constant subspace the left side is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>D</mi></mrow><annotation encoding="application/x-tex">dD</annotation></semantics></math>, and the squared length of the projection of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> there is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>s</mi><mn>2</mn></msup><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">s^2/n</annotation></semantics></math>. By the spectral theorem,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>≥</mo><mi>a</mi><mi>s</mi><mo>+</mo><mi>b</mi><msup><mi>z</mi><mi>T</mi></msup><mi>A</mi><mi>z</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mi>D</mi><mo>−</mo><mi>a</mi><mo>−</mo><mi>b</mi><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><msup><mi>s</mi><mn>2</mn></msup><mi>/</mi><mi>n</mi><mo>≥</mo><msub><mi>L</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">
+Q\ge as+bz^TAz+(dD-a-bd)s^2/n\ge L_{xy}(s),
+</annotation></semantics></math></p>
+<p>since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mi>T</mi></msup><mi>A</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">z^TAz</annotation></semantics></math> is twice the number of edges among the centers. This proves (1).</p>
+<h2 id="roman-spectral-an-upper-bound-from-one-good-pair">An upper bound from one good pair</h2>
+<p>Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>A</mi><mn>3</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">T=\mathrm{tr}(A^3)</annotation></semantics></math>, the sum of the cubes of all adjacency eigenvalues, and set</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>+</mo><mfrac><mi>T</mi><mrow><mi>n</mi><mi>d</mi></mrow></mfrac><mo>,</mo><mspace width="0.222em"></mspace><mfrac><mrow><mi>n</mi><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>T</mi></mrow><mrow><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>D</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>U</mi><mo>=</mo><mi>n</mi><mo>−</mo><mn>2</mn><mi>D</mi><mo>+</mo><mi>δ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\delta=\min\left(2+\frac{T}{nd},\ \frac{nd(d-1)-T}{n(n-D)}\right),\qquad U=n-2D+\delta .
+</annotation></semantics></math></p>
+<p>These entries are the average closed-neighborhood intersections over adjacent and nonadjacent ordered pairs. The first counts the two endpoints and the common neighbors. The second follows by subtracting <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> from the total number <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">nd(d-1)</annotation></semantics></math> of ordered two-step walks with distinct endpoints.</p>
+<p>Choose a pair with intersection at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>δ</mi><annotation encoding="application/x-tex">\delta</annotation></semantics></math>. At most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math> vertices are still uncovered. For any such vertex all <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> centers that could cover it are among the remaining <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n-2</annotation></semantics></math> choices. Add a uniformly random <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(s-2)</annotation></semantics></math>-subset there. Linearity of expectation gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>η</mi><mi>s</mi></msub><mspace width="0.222em"></mspace><mo>≤</mo><mspace width="0.222em"></mspace><mi>s</mi><mi>D</mi><mo>−</mo><mi>n</mi><mo>+</mo><mi>U</mi><mspace width="0.167em"></mspace><mfrac><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>n</mi><mo>−</mo><mn>2</mn><mo>−</mo><mi>D</mi></mrow><mrow><mi>s</mi><mo>−</mo><mn>2</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow><mrow><mi>s</mi><mo>−</mo><mn>2</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\eta_s\ \le\ sD-n+U\,\frac{\binom{n-2-D}{s-2}}{\binom{n-2}{s-2}}. \tag{2}
+</annotation></semantics></math></p>
+<p>A binomial with top smaller than bottom counts zero choices. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>2</mn><mo>&lt;</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">n-2&lt;D</annotation></semantics></math>, already <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">U=0</annotation></semantics></math> since every pair covers the graph. In general <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">U\ge0</annotation></semantics></math> since it is a mean number of uncovered vertices for one pair type.</p>
+<h2 id="roman-spectral-all-equality-cases-for-strongly-regular-graphs">All equality cases for strongly regular graphs</h2>
+<p>Take the usual noncomplete connected parameters <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>,</mo><mi>d</mi><mo>,</mo><mi>λ</mi><mo>,</mo><mi>μ</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(n,d,\lambda,\mu)</annotation></semantics></math>, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> common neighbors for adjacent vertices and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math> for nonadjacent ones. Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d&gt;1</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mu&gt;0</annotation></semantics></math> by connectivity, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>≤</mo><mi>d</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\lambda\le d-2</annotation></semantics></math> since otherwise adjacent vertices would be true twins throughout the connected graph. Counting edges from a vertex's neighbors to its nonneighbors gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>d</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>−</mo><mn>1</mn><mo>−</mo><mi>λ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mu(n-d-1)=d(d-1-\lambda).
+</annotation></semantics></math></p>
+<p>The matrix identity <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mn>2</mn></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>−</mo><mi>μ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>I</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mo>−</mo><mi>μ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>A</mi><mo>+</mo><mi>μ</mi><mi>J</mi></mrow><annotation encoding="application/x-tex">A^2=(d-\mu)I+(\lambda-\mu)A+\mu J</annotation></semantics></math>, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math> all ones, gives the two restricted roots. Conversely, for a connected regular graph with just two restricted eigenvalues the same quadratic relation follows by projection onto the constants. In particular the parameters here are determined by the spectrum.</p>
+<p>Now <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mo>min</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mo>+</mo><mn>2</mn><mo>,</mo><mi>μ</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\delta=\min(\lambda+2,\mu)</annotation></semantics></math> and (1) becomes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>s</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">\delta s(s-1)/h</annotation></semantics></math>. Indeed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math> counts ordered pairs of centers weighted by the intersection of their closed neighborhoods. The spectral inequality before replacing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mi>T</mi></msup><mi>A</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">z^TAz</annotation></semantics></math> is exact.</p>
+<p><strong>Equality in (1), before rounding.</strong></p>
+<ul>
+<li>For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>≤</mo><mi>s</mi><mo>≤</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">2\le s\le D</annotation></semantics></math> there must exist <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> closed neighborhoods with the <strong>same intersection of size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>δ</mi><annotation encoding="application/x-tex">\delta</annotation></semantics></math> for every pair</strong>. This criterion is also sufficient. Equivalently they share a core of size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>δ</mi><annotation encoding="application/x-tex">\delta</annotation></semantics></math> and the parts outside the core are disjoint. The centers form a clique or an independent set. The clique is allowed only if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>+</mo><mn>2</mn><mo>≤</mo><mi>μ</mi></mrow><annotation encoding="application/x-tex">\lambda+2\le\mu</annotation></semantics></math>, the independent set only if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>≤</mo><mi>λ</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\mu\le\lambda+2</annotation></semantics></math>.</li>
+<li>For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>&gt;</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">s&gt;D</annotation></semantics></math> equality holds precisely when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">s=n</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>+</mo><mn>2</mn><mo>=</mo><mi>μ</mi></mrow><annotation encoding="application/x-tex">\lambda+2=\mu</annotation></semantics></math>.</li>
+</ul>
+<p>To see this, equality requires every pair to have intersection <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>δ</mi><annotation encoding="application/x-tex">\delta</annotation></semantics></math> and every multiply visited vertex to receive exactly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math> visits. When <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">h=s</annotation></semantics></math> that vertex must be in every chosen neighborhood. Any adjacent pair of centers then belongs to the common core and forces all centers to be adjacent to each other. Conversely a shared core gives exactly the required multiplicities. When <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mi>D</mi><mo>&lt;</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">h=D&lt;s</annotation></semantics></math>, some vertex receives all <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> visits since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\delta&gt;0</annotation></semantics></math>. It and all its neighbors are centers. Each of these neighbors receives at least two visits and hence <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>. Connectivity propagates this to every vertex. All pairs then have minimum intersection exactly in the stated parameter case.</p>
+<p><strong>Equality in (2), before rounding, holds precisely when</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">s=2</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>&gt;</mo><mi>n</mi><mo>−</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">s&gt;n-D</annotation></semantics></math>, <strong>or</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">U=0</annotation></semantics></math>.</p>
+<p>These cases follow by choosing a best pair, or because the complement of any closed neighborhood has size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">n-D</annotation></semantics></math>. To prove strictness otherwise, fix a best pair <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> and let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math> be the uncovered set, of size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">U&gt;0</annotation></semantics></math>. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>s</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k=s-2</annotation></semantics></math>, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>k</mi><mo>≤</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo>−</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">1\le k\le n-2-D</annotation></semantics></math>. Equality would force <strong>every</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-element completion of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> to leave the same number uncovered. For a fixed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> outside <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>, sum this number over completions containing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>. The result is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>U</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>N</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>v</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>∩</mo><mi>W</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mrow><mi>n</mi><mo>−</mo><mn>3</mn><mo>−</mo><mi>D</mi></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+(U-|N[v]\cap W|)\binom{n-3-D}{k-1}.
+</annotation></semantics></math></p>
+<p>The binomial is positive and the number of completions containing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> does not depend on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>. Thus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><mi>N</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>v</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>∩</mo><mi>W</mi><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|N[v]\cap W|</annotation></semantics></math> is constant off <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>, necessarily <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>U</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">DU/(n-2)</annotation></semantics></math> by double counting.</p>
+<p>Choose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>∈</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">i\in P</annotation></semantics></math> and put <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>N</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>i</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>∩</mo><mi>P</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">p=|N[i]\cap P|</annotation></semantics></math>. Sum the constant over <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>i</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>\</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">N[i]\setminus P</annotation></semantics></math>. Each vertex of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math> is nonadjacent to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> and contributes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>μ</mi><annotation encoding="application/x-tex">\mu</annotation></semantics></math>. Cancelling <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math> forces</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>D</mi><mo>−</mo><mi>p</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mu(n-2)=D(D-p).
+</annotation></semantics></math></p>
+<p>For an adjacent pair <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">p=2</annotation></semantics></math>. Combining with the parameter relation yields <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mi>λ</mi><mo>+</mo><mn>1</mn><mo>+</mo><mi>λ</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>&lt;</mo><mi>λ</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\mu=\lambda+1+\lambda/(d-1)&lt;\lambda+2</annotation></semantics></math>, contradicting minimality of this pair. For a nonadjacent pair <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p=1</annotation></semantics></math>, it gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>=</mo><mi>d</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>λ</mi><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mi>λ</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\mu=d(\lambda+2)/(d-1)&gt;\lambda+2</annotation></semantics></math>, again a contradiction.</p>
+<h2 id="roman-spectral-where-the-bounds-are-sharp">Where the bounds are sharp</h2>
+<p>At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">s=2</annotation></semantics></math> both bounds equal <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>δ</mi><annotation encoding="application/x-tex">\delta</annotation></semantics></math> on every connected noncomplete strongly regular graph. For a larger lower-bound equality, choose the three neighbors of a Petersen vertex. Their closed neighborhoods have just that vertex as the common core.</p>
+<p>A more informative test uses the <strong>same spectrum for two different answers</strong>. On 16 vertices the rook graph and the Shrikhande graph both have parameters <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>16</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(16,6,2,2)</annotation></semantics></math> and spectrum <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>6</mn><mn>1</mn></msup><mo>,</mo><msup><mn>2</mn><mn>6</mn></msup><mo>,</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>9</mn></msup></mrow><annotation encoding="application/x-tex">6^1,2^6,(-2)^9</annotation></semantics></math> where powers indicate multiplicities. At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">s=3</annotation></semantics></math> the volume bound gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>η</mi><mn>3</mn></msub><mo>≥</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\eta_3\ge5</annotation></semantics></math>, while (2) gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>η</mi><mn>3</mn></msub><mo>&lt;</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">\eta_3&lt;7</annotation></semantics></math> by strictness. Thus the only possibilities are 5 and 6.</p>
+<ul>
+<li>On the four-by-four rook board three centers miss at least the intersection of an unused row and column. Diagonal centers in the first three rows miss just one square. Hence <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>η</mi><mn>3</mn></msub><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">\eta_3=6</annotation></semantics></math>.</li>
+<li>On the Shrikhande board use coordinates modulo four with steps <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>±</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mi>±</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\pm(1,0),\pm(0,1),\pm(1,1)</annotation></semantics></math>. Centers <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(0,0),(1,2),(2,1)</annotation></semantics></math> cover all 16 squares, giving <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>η</mi><mn>3</mn></msub><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\eta_3=5</annotation></semantics></math>.</li>
+</ul>
+<p>The intersection parameters follow by counting common neighbors, also checked for each pair in the replay. Consequently the interval cannot be tightened using that adjacency spectrum alone.</p>
+<h2 id="roman-spectral-roman-reinforcement">Roman reinforcement</h2>
+<p>A Roman labeling uses labels 0, 1, 2 with each zero adjacent to a two. Its minimum weight is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Γ</mi><annotation encoding="application/x-tex">\Gamma</annotation></semantics></math>. Assume <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Γ</mi><mo>&gt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\Gamma&gt;2</annotation></semantics></math> and allow every missing edge at unit cost. To lower the weight, place twos at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>s</mi><mo>≤</mo><mo stretchy="false" form="prefix">⌊</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>Γ</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">1\le s\le\lfloor(\Gamma-1)/2\rfloor</annotation></semantics></math> centers. Each uncovered vertex costs a one unless we buy an edge to a center. Each purchase covers at most one new vertex. Thus <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.33352v1#page=8">Corollary 12, page 8</a> gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>R</mi></msub><mo>=</mo><munder><mo>min</mo><mi>s</mi></munder><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>−</mo><mi>Γ</mi><mo>−</mo><mi>s</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>η</mi><mi>s</mi></msub><mo minsize="1.2" maxsize="1.2" stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+r_R=\min_s\big(n+1-\Gamma-s(d-1)+\eta_s\big).
+</annotation></semantics></math></p>
+<p>Insert the lower bounds rounded up and the upper bound rounded down, taking the minimum separately on each side. A strict upper bound at an integer may be reduced by one. The equality tests above apply to the real spectral inequalities themselves.</p>
+<p>The Petersen graph has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Γ</mi><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">\Gamma=6</annotation></semantics></math>. One center covers four, two cover at most seven and three suffice to cover ten. The degree bounds in Theorem 14 give <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><msub><mi>r</mi><mi>R</mi></msub><mo>≤</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">1\le r_R\le3</annotation></semantics></math>. The terms for one and two centers are 3 and 2 by our pair calculation, so <strong>both bounds become 2</strong>.</p>
+<h2 id="roman-spectral-verification-and-scope">Verification and scope</h2>
+<p>Run <code>python3 verify.py</code> and <code>lean -DwarningAsError=true Overlap.lean</code> with Lean 4.37.1 here. The Python check uses exact integer and rational arithmetic. It enumerates center sets for 24 strongly regular examples, checks both equality descriptions at 240 sizes, tests two non-strongly-regular cubes and independently enumerates Petersen labelings and single-edge additions. The Lean file proves the multiplicity inequality, its equality criterion and the final parameter contradiction. The spectral and graph arguments are written proofs. These estimates use elementary spectral projection and averaging. No priority claim is made.</p>
+
+<h2 id="roman-spectral-files">Proof and verification files</h2>
+<p>Files embedded from revision <code>350c10f5f352e440022a56714edc8dafb93fded7</code>. Save them together. Use Lean 4.37.1 and Python 3.10+ as described above. Keep assertions enabled.</p>
+<details class="file" id="roman-spectral-Overlap.lean"><summary>Overlap.lean</summary><button type="button" data-name="Overlap.lean">Save file ↓</button><pre><code>import Std
+
+namespace RomanOverlap
+
+def pairs (ms : List Nat) : Nat := (ms.map (fun m =&gt; m * (m-1))).sum
+def excess (ms : List Nat) : Nat := (ms.map (fun m =&gt; m-1)).sum
+
+theorem bound (cap : Nat) (ms : List Nat) (h : ∀ m ∈ ms, m ≤ cap) :
+    pairs ms ≤ cap * excess ms := by
+  induction ms with
+  | nil =&gt; simp [pairs, excess]
+  | cons x xs ih =&gt;
+    have first := Nat.mul_le_mul_right (x-1) (h x (by simp))
+    have tail := ih (fun y hy =&gt; h y (by simp [hy]))
+    simp only [pairs, excess, List.map_cons, List.sum_cons, Nat.mul_add] at *
+    exact Nat.add_le_add first tail
+
+theorem tight (cap : Nat) (ms : List Nat) (h : ∀ m ∈ ms, m ≤ cap) :
+    pairs ms = cap * excess ms ↔ ∀ m ∈ ms, m ≤ 1 ∨ m = cap := by
+  induction ms with
+  | nil =&gt; simp [pairs, excess]
+  | cons x xs ih =&gt;
+    have hx := h x (by simp)
+    have ht : ∀ m ∈ xs, m ≤ cap := fun m hm =&gt; h m (by simp [hm])
+    have first := Nat.mul_le_mul_right (x-1) hx
+    have tail := bound cap xs ht
+    have eq : x*(x-1) = cap*(x-1) ↔ x ≤ 1 ∨ x = cap := by
+      constructor
+      · intro he
+        by_cases h1 : x ≤ 1
+        · exact Or.inl h1
+        · exact Or.inr (Nat.eq_of_mul_eq_mul_right (by omega : 0 &lt; x-1) he)
+      · rintro (h1|he)
+        · simp [show x-1 = 0 by omega]
+        · rw [he]
+    change x*(x-1) + pairs xs = cap*((x-1) + excess xs) ↔ _
+    rw [Nat.mul_add, List.forall_mem_cons, ← ih ht, ← eq]
+    omega
+
+/-- Algebra after counting the incidence of the uncovered set with one
+endpoint of a minimizing pair. The SRG parameter relation is an input. -/
+theorem strict_extension (n d l m p : Int)
+    (hd : 1 &lt; d) (hl : 0 ≤ l) (hgap : l ≤ d-2)
+    (rel : m*(n-d-1) = d*(d-1-l))
+    (choice : (p=2 ∧ l+2 ≤ m) ∨ (p=1 ∧ m ≤ l+2)) :
+    m*(n-2) ≠ (d+1)*(d+1-p) := by
+  intro bad
+  rcases choice with ⟨rfl,h⟩|⟨rfl,h⟩
+  · have aux := Int.mul_nonneg (show 0 ≤ d-1 by omega) (show 0 ≤ m-(l+2) by omega)
+    grind
+  · have aux := Int.mul_nonneg (show 0 ≤ d-1 by omega) (show 0 ≤ l+2-m by omega)
+    grind
+
+#print axioms bound
+#print axioms tight
+#print axioms strict_extension
+end RomanOverlap
+</code></pre></details><details class="file" id="roman-spectral-README.md"><summary>README.md</summary><button type="button" data-name="README.md">Save file ↓</button><pre><code># How much coverage do repeated neighborhoods cost?
+
+**Q82. Proposed answer to [Paleta, Problem 4, page 16](https://arxiv.org/pdf/2612.33352v1#page=16).** We give lower and upper bounds using the adjacency eigenvalues, with equality criteria for connected strongly regular graphs. Both improve the corresponding degree estimates for Roman reinforcement on the Petersen graph. We give a spectrum for which the two endpoints of the resulting integer interval for three centers are both attained. We do not assert optimality at every spectrum.
+
+## Count the extra visits
+
+Place $s$ centers in a finite simple connected $d$-regular graph of order $n$. Each visits itself and its $d$ neighbors. Write $D=d+1$. If a vertex receives three visits it contributes two repeats. The fewest possible repeats are
+
+$$
+\eta_s=sD-M_s,\qquad M_s=\max_{|S|=s}|N[S]|.
+$$
+
+For example, two nonadjacent vertices of the Petersen graph have one common neighbor. Adjacent vertices count each other as well, so they have two common closed neighbors. The best pair covers seven vertices in eight visits.
+
+We have $\eta_1=0$. For a complete graph $\eta_s=n(s-1)$. Below the graph is noncomplete and $2\le s\le n$. The elementary lower bound is $\max(0,sD-n)$.
+
+## A spectral lower bound
+
+For every consecutive pair $x&lt;y$ of **distinct restricted** adjacency eigenvalues (discard the single eigenvalue $d$), put
+
+$$
+a=-xy-d,\quad b=2+x+y,\quad
+L_{xy}(s)=as+\min(0,b)s(s-1)+(dD-a-bd)s^2/n.
+$$
+
+There are at least two restricted eigenvalues, since a single one would make the adjacency matrix constant off the diagonal. Then
+
+$$
+\eta_s\ \ge\ \frac{\max_{x,y}L_{xy}(s)}{\min(s,D)}. \tag{1}
+$$
+
+Indeed, let $A$ be the adjacency matrix, $B=A+I$, $z$ the indicator of $S$ and $m=Bz$. Count ordered pairs of different visits to the same vertex. With $h=\min(s,D)$,
+
+$$
+Q=\sum_v m_v(m_v-1)=z^T(B^2-DI)z
+\le h\sum_v\max(0,m_v-1)=h(sD-|N[S]|).
+$$
+
+For each restricted eigenvalue $t$, $(t-x)(t-y)\ge0$. Thus $t^2+2t-d\ge a+bt$. On the constant subspace the left side is $dD$, and the squared length of the projection of $z$ there is $s^2/n$. By the spectral theorem,
+
+$$
+Q\ge as+bz^TAz+(dD-a-bd)s^2/n\ge L_{xy}(s),
+$$
+
+since $z^TAz$ is twice the number of edges among the centers. This proves (1).
+
+## An upper bound from one good pair
+
+Write $T=\mathrm{tr}(A^3)$, the sum of the cubes of all adjacency eigenvalues, and set
+
+$$
+\delta=\min\left(2+\frac{T}{nd},\ \frac{nd(d-1)-T}{n(n-D)}\right),\qquad U=n-2D+\delta .
+$$
+
+These entries are the average closed-neighborhood intersections over adjacent and nonadjacent ordered pairs. The first counts the two endpoints and the common neighbors. The second follows by subtracting $T$ from the total number $nd(d-1)$ of ordered two-step walks with distinct endpoints.
+
+Choose a pair with intersection at most $\delta$. At most $U$ vertices are still uncovered. For any such vertex all $D$ centers that could cover it are among the remaining $n-2$ choices. Add a uniformly random $(s-2)$-subset there. Linearity of expectation gives
+
+$$
+\eta_s\ \le\ sD-n+U\,\frac{\binom{n-2-D}{s-2}}{\binom{n-2}{s-2}}. \tag{2}
+$$
+
+A binomial with top smaller than bottom counts zero choices. If $n-2&lt;D$, already $U=0$ since every pair covers the graph. In general $U\ge0$ since it is a mean number of uncovered vertices for one pair type.
+
+## All equality cases for strongly regular graphs
+
+Take the usual noncomplete connected parameters $(n,d,\lambda,\mu)$, with $\lambda$ common neighbors for adjacent vertices and $\mu$ for nonadjacent ones. Here $d&gt;1$, $\mu&gt;0$ by connectivity, and $\lambda\le d-2$ since otherwise adjacent vertices would be true twins throughout the connected graph. Counting edges from a vertex&#x27;s neighbors to its nonneighbors gives
+
+$$
+\mu(n-d-1)=d(d-1-\lambda).
+$$
+
+The matrix identity $A^2=(d-\mu)I+(\lambda-\mu)A+\mu J$, with $J$ all ones, gives the two restricted roots. Conversely, for a connected regular graph with just two restricted eigenvalues the same quadratic relation follows by projection onto the constants. In particular the parameters here are determined by the spectrum.
+
+Now $\delta=\min(\lambda+2,\mu)$ and (1) becomes $\delta s(s-1)/h$. Indeed $Q$ counts ordered pairs of centers weighted by the intersection of their closed neighborhoods. The spectral inequality before replacing $z^TAz$ is exact.
+
+**Equality in (1), before rounding.**
+
+* For $2\le s\le D$ there must exist $s$ closed neighborhoods with the **same intersection of size $\delta$ for every pair**. This criterion is also sufficient. Equivalently they share a core of size $\delta$ and the parts outside the core are disjoint. The centers form a clique or an independent set. The clique is allowed only if $\lambda+2\le\mu$, the independent set only if $\mu\le\lambda+2$.
+* For $s&gt;D$ equality holds precisely when $s=n$ and $\lambda+2=\mu$.
+
+To see this, equality requires every pair to have intersection $\delta$ and every multiply visited vertex to receive exactly $h$ visits. When $h=s$ that vertex must be in every chosen neighborhood. Any adjacent pair of centers then belongs to the common core and forces all centers to be adjacent to each other. Conversely a shared core gives exactly the required multiplicities. When $h=D&lt;s$, some vertex receives all $D$ visits since $\delta&gt;0$. It and all its neighbors are centers. Each of these neighbors receives at least two visits and hence $D$. Connectivity propagates this to every vertex. All pairs then have minimum intersection exactly in the stated parameter case.
+
+**Equality in (2), before rounding, holds precisely when**
+$s=2$, $s&gt;n-D$, **or** $U=0$.
+
+These cases follow by choosing a best pair, or because the complement of any closed neighborhood has size $n-D$. To prove strictness otherwise, fix a best pair $P$ and let $W$ be the uncovered set, of size $U&gt;0$. Write $k=s-2$, so $1\le k\le n-2-D$. Equality would force **every** $k$-element completion of $P$ to leave the same number uncovered. For a fixed $v$ outside $P$, sum this number over completions containing $v$. The result is
+
+$$
+(U-|N[v]\cap W|)\binom{n-3-D}{k-1}.
+$$
+
+The binomial is positive and the number of completions containing $v$ does not depend on $v$. Thus $|N[v]\cap W|$ is constant off $P$, necessarily $DU/(n-2)$ by double counting.
+
+Choose $i\in P$ and put $p=|N[i]\cap P|$. Sum the constant over $N[i]\setminus P$. Each vertex of $W$ is nonadjacent to $i$ and contributes $\mu$. Cancelling $U$ forces
+
+$$
+\mu(n-2)=D(D-p).
+$$
+
+For an adjacent pair $p=2$. Combining with the parameter relation yields $\mu=\lambda+1+\lambda/(d-1)&lt;\lambda+2$, contradicting minimality of this pair. For a nonadjacent pair $p=1$, it gives $\mu=d(\lambda+2)/(d-1)&gt;\lambda+2$, again a contradiction.
+
+## Where the bounds are sharp
+
+At $s=2$ both bounds equal $\delta$ on every connected noncomplete strongly regular graph. For a larger lower-bound equality, choose the three neighbors of a Petersen vertex. Their closed neighborhoods have just that vertex as the common core.
+
+A more informative test uses the **same spectrum for two different answers**. On 16 vertices the rook graph and the Shrikhande graph both have parameters $(16,6,2,2)$ and spectrum $6^1,2^6,(-2)^9$ where powers indicate multiplicities. At $s=3$ the volume bound gives $\eta_3\ge5$, while (2) gives $\eta_3&lt;7$ by strictness. Thus the only possibilities are 5 and 6.
+
+* On the four-by-four rook board three centers miss at least the intersection of an unused row and column. Diagonal centers in the first three rows miss just one square. Hence $\eta_3=6$.
+* On the Shrikhande board use coordinates modulo four with steps $\pm(1,0),\pm(0,1),\pm(1,1)$. Centers $(0,0),(1,2),(2,1)$ cover all 16 squares, giving $\eta_3=5$.
+
+The intersection parameters follow by counting common neighbors, also checked for each pair in the replay. Consequently the interval cannot be tightened using that adjacency spectrum alone.
+
+## Roman reinforcement
+
+A Roman labeling uses labels 0, 1, 2 with each zero adjacent to a two. Its minimum weight is $\Gamma$. Assume $\Gamma&gt;2$ and allow every missing edge at unit cost. To lower the weight, place twos at $1\le s\le\lfloor(\Gamma-1)/2\rfloor$ centers. Each uncovered vertex costs a one unless we buy an edge to a center. Each purchase covers at most one new vertex. Thus [Corollary 12, page 8](https://arxiv.org/pdf/2612.33352v1#page=8) gives
+
+$$
+r_R=\min_s\big(n+1-\Gamma-s(d-1)+\eta_s\big).
+$$
+
+Insert the lower bounds rounded up and the upper bound rounded down, taking the minimum separately on each side. A strict upper bound at an integer may be reduced by one. The equality tests above apply to the real spectral inequalities themselves.
+
+The Petersen graph has $\Gamma=6$. One center covers four, two cover at most seven and three suffice to cover ten. The degree bounds in Theorem 14 give $1\le r_R\le3$. The terms for one and two centers are 3 and 2 by our pair calculation, so **both bounds become 2**.
+
+## Verification and scope
+
+Run `python3 verify.py` and `lean -DwarningAsError=true Overlap.lean` with Lean 4.37.1 here. The Python check uses exact integer and rational arithmetic. It enumerates center sets for 24 strongly regular examples, checks both equality descriptions at 240 sizes, tests two non-strongly-regular cubes and independently enumerates Petersen labelings and single-edge additions. The Lean file proves the multiplicity inequality, its equality criterion and the final parameter contradiction. The spectral and graph arguments are written proofs. These estimates use elementary spectral projection and averaging. No priority claim is made.
+</code></pre></details><details class="file" id="roman-spectral-verify.py"><summary>verify.py</summary><button type="button" data-name="verify.py">Save file ↓</button><pre><code>&quot;&quot;&quot;Exact checks for the spectral bounds. Python 3.10+, standard library only.&quot;&quot;&quot;
+from fractions import Fraction as F
+from itertools import combinations, product
+from math import comb
+
+
+def make(vertices, adjacent):
+    return [sum(1&lt;&lt;j for j,y in enumerate(vertices) if x==y or adjacent(x,y))
+            for x in vertices]
+
+
+def rook(shrikhande=False):
+    pts = list(product(range(4),repeat=2))
+    def linked(p,q):
+        a,b = [(x-y)%4 for x,y in zip(p,q)]
+        return ((a,b) in {(0,1),(0,3),(1,0),(3,0),(1,1),(3,3)}
+                if shrikhande else a*b==0)
+    return make(pts,linked)
+
+
+def petersen():
+    return make(list(combinations(range(5),2)),lambda x,y:not set(x)&amp;set(y))
+
+
+def pair_data(g):
+    n,D = len(g), g[0].bit_count()
+    assert all(v.bit_count()==D and v&gt;&gt;i &amp; 1 for i,v in enumerate(g))
+    counts = [[],[]]
+    for i,j in combinations(range(n),2):
+        adjacent = g[i] &gt;&gt; j &amp; 1
+        assert adjacent == (g[j] &gt;&gt; i &amp; 1)
+        counts[adjacent].append((g[i]&amp;g[j]).bit_count())
+    return counts
+
+
+def check(g, secants=None):
+    # Each secant is given by integer root sum and product.
+    n,D = len(g),g[0].bit_count()
+    d = D-1
+    far,near = pair_data(g)
+    delta = min(F(sum(row),len(row)) for row in (far,near))
+    srg = len(set(far))==len(set(near))==1
+    if srg:
+        mu,lam = far[0],near[0]-2
+        assert mu&gt;0 and mu*(n-D)==d*(d-1-lam)
+        secants = [(lam-mu,mu-d)]
+    else:
+        assert secants
+    M = [0]*(n+1)
+    witnesses = [False]*(n+1)
+    all_mask = (1&lt;&lt;n)-1
+    for mask in range(1,1&lt;&lt;n):
+        size = mask.bit_count()
+        center_mask, union = mask,0
+        common = all_mask
+        while center_mask:
+            bit = center_mask &amp; -center_mask
+            v = g[bit.bit_length()-1]
+            union |= v
+            common &amp;= v
+            center_mask -= bit
+        M[size] = max(M[size],union.bit_count())
+        if srg and size&gt;=2:
+            # Test the common core description separately from union size.
+            if size&gt;D:
+                witnesses[size] = size==n and mu==lam+2
+            elif common.bit_count()==delta:
+                centers = [g[i] for i in range(n) if mask&gt;&gt;i&amp;1]
+                if all(a&amp;b==common for a,b in combinations(centers,2)):
+                    witnesses[size] = True
+    for s in range(2,n+1):
+        eta = s*D-M[s]
+        low = F(0)
+        for total,prod in secants:
+            a,b = -prod-d,2+total
+            v = F((d*D-a-b*d)*s*s,n)+a*s+min(0,b)*s*(s-1)
+            low = max(low,v/min(s,D))
+        uncovered = n-2*D+delta
+        rem = 0 if n-D&lt;2 else F(comb(n-D-2,s-2),comb(n-2,s-2))
+        upper = s*D-n+uncovered*rem
+        assert low &lt;= eta &lt;= upper, (n,s,eta,low,upper)
+        if srg:
+            assert low == F(delta*s*(s-1),min(s,D))
+            assert (eta==low) == witnesses[s]
+            assert (eta==upper) == (s==2 or s&gt;n-D or uncovered==0)
+    gamma = min(2*s+n-M[s] for s in range(n+1))
+    r = min(2*s+n-M[s] for s in range(1,(gamma-1)//2+1))-gamma+1
+    return M,gamma,r
+
+
+def direct_petersen():
+    # Enumerate labelings of weight at most six independently of M_s.
+    vertices = list(combinations(range(5),2))
+    pairs = list(combinations(range(10),2))
+    edges = {p for p in pairs if len(set(vertices[p[0]]+vertices[p[1]]))==4}
+    missing = set(pairs)-edges
+    labelings = [[] for _ in range(7)]
+    for labels in product(range(3),repeat=10):
+        if sum(labels)&lt;=6:
+            labelings[sum(labels)].append(labels)
+
+    def accepts(cost, extra):
+        neighbors = [set() for _ in vertices]
+        for i,j in edges|set(extra):
+            neighbors[i].add(j)
+            neighbors[j].add(i)
+        return any(all(v or any(t[j]==2 for j in neighbors[i]) for i,v in enumerate(t))
+                   for m in range(cost+1) for t in labelings[m])
+    assert accepts(6,[]) and not accepts(5,[])
+    assert len(missing)==30 and all(not accepts(5,[e]) for e in missing)
+    assert any(accepts(5,list(p)) for p in combinations(missing,2))
+
+
+def main():
+    gs = [petersen(),rook(),rook(True)]
+    for l in [5,13]:
+        squares = {x*x%l for x in range(1,l)}
+        gs.append(make(range(l),lambda a,b:(a-b)%l in squares))
+    for m in range(4,7):
+        gs.append(make(list(combinations(range(m),2)),lambda a,b:bool(set(a)&amp;set(b))))
+    for size in range(2,6):
+        for parts in range(2,1+16//size):
+            gs.append(make(range(size*parts),lambda a,b:a//size!=b//size))
+    results = [check(g) for g in gs]
+    assert results[0][:] == ([0,4,7]+[10]*8,6,2)
+    assert [(m[3],g,r) for m,g,r in results[1:3]] == [(15,7,1),(16,6,3)]
+    assert pair_data(gs[1]) == pair_data(gs[2])
+    for g,centers,want in [(gs[1],(0,5,10),15),(gs[2],(0,6,9),16)]:
+        a,b,c = centers
+        assert (g[a]|g[b]|g[c]).bit_count()==want
+    tests = sum(len(g)-1 for g in gs)
+    print(len(gs),&#x27;strongly regular graphs,&#x27;,tests,&#x27;nontrivial sizes with both equality tests&#x27;)
+    # The m-cube has restricted eigenvalues m-2, m-4, ..., -m.
+    for m in (3,4):
+        cube = make(range(2**m),lambda x,y:(x^y).bit_count()==1)
+        roots = list(range(m-2,-m-1,-2))
+        check(cube,[(x+y,x*y) for x,y in zip(roots,roots[1:])])
+    direct_petersen()
+    print(&#x27;Both cubes, two cospectral triples and direct Petersen labeling checks passed.&#x27;)
+
+
+if __name__==&#x27;__main__&#x27;:
+    main()
+</code></pre></details>
+<p><a href="#index">← Back to the index</a></p></article>
+<article id="roman-spread" hidden>
+<a class="back" href="#index">← Question index</a>
+<div class="label">2612.33352v1 · §7, Problem 2 <a href="#q81">Q081</a></div>
+<h1>How far apart can two minimal Roman repairs be?</h1>
+<aside><b>Verification scope</b><br>Three Lean lemmas cover the numerical bound, its equality constraints and the order limit. Python checks 296 trees. Python and C++ independently find 29 extremizers among 62 classes at (7,3). The general graph arguments are written proofs. <a href="#roman-spread-files">Source files ↓</a></aside>
+<p><strong>Q81. Partial answer to <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.33352v1#page=16">Paleta, Problem 2, page 16</a>.</strong> The following gives the maximum and the extremizers throughout <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>+</mo><mn>3</mn><mo>≤</mo><mi>n</mi><mo>≤</mo><mn>2</mn><mi>d</mi><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">d+3\le n\le 2d+3</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">d\ge2</annotation></semantics></math>. It also determines exactly when the bound <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">n-4</annotation></semantics></math> is attainable for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>≤</mo><mi>d</mi><mo>≤</mo><mi>n</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">2\le d\le n-3</annotation></semantics></math>. The maximum for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>&gt;</mo><mn>2</mn><mi>d</mi><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">n&gt;2d+3</annotation></semantics></math> remains open here.</p>
+<p>In a connected simple graph of order <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> and maximum degree <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>, label each vertex 0, 1 or 2. Every zero needs a neighbor labeled 2. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Γ</mi><annotation encoding="application/x-tex">\Gamma</annotation></semantics></math> for the minimum total label weight. A repair adds missing edges so that this minimum drops. A repair is minimal if deleting any one purchase spoils it. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math> for the smallest and largest sizes of minimal repairs. The spread is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>−</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">u-r</annotation></semantics></math>.</p>
+<h2 id="roman-spread-the-answer-in-this-range">The answer in this range</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Parameters</th>
+<th style="text-align: right;">Maximum spread</th>
+<th>Extremizers</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mi>d</mi><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">n=d+3</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">d\ge3</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">n-4</annotation></semantics></math></td>
+<td>A leaf with at most one maximum-degree nonneighbor</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(n,d)=(5,2)</annotation></semantics></math></td>
+<td style="text-align: right;">0</td>
+<td>Both the path and the cycle</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>+</mo><mn>4</mn><mo>≤</mo><mi>n</mi><mo>≤</mo><mn>2</mn><mi>d</mi><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">d+4\le n\le 2d+3</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≥</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">d\ge4</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">n-4</annotation></semantics></math></td>
+<td>The two-center criterion below</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">d=3</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>8</mn><mo>,</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">n=8,9</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">n-4</annotation></semantics></math></td>
+<td>The same criterion</td>
+</tr>
+<tr class="odd">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>7</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(n,d)=(7,3)</annotation></semantics></math></td>
+<td style="text-align: right;">2</td>
+<td>The finite list described below</td>
+</tr>
+<tr class="even">
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">d=2</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>6</mn><mo>,</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">n=6,7</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">n-5</annotation></semantics></math></td>
+<td>The path</td>
+</tr>
+</tbody>
+</table>
+<p>Beyond the table the spread is at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">n-5</annotation></semantics></math>.</p>
+<h2 id="roman-spread-why-two-centers-are-forced">Why two centers are forced</h2>
+<p>For all the parameters considered, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">n\ge5</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≤</mo><mi>n</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">d\le n-3</annotation></semantics></math>, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Γ</mi><mo>≥</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\Gamma\ge4</annotation></semantics></math>. In fact weight at most three is equivalent to a vertex of degree at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n-2</annotation></semantics></math>. Weight at most four is equivalent to a vertex of degree at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">n-3</annotation></semantics></math> or a pair whose closed neighborhoods cover the graph (a dominating pair). These tests follow by counting the available twos, then labeling uncovered vertices one.</p>
+<p>If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Γ</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\Gamma=4</annotation></semantics></math>, the goal is to raise a vertex's degree to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n-2</annotation></semantics></math>. Hence <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>n</mi><mo>−</mo><mn>2</mn><mo>−</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">r=n-2-d</annotation></semantics></math>. Every minimal repair is a star raising its center to exactly this target. When <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≤</mo><mi>n</mi><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">d\le n-4</annotation></semantics></math> the leaves each gain just one edge and cannot attain the target. Thus the spread is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> minus the minimum degree, at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">n-5</annotation></semantics></math>.</p>
+<p>For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mi>n</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">d=n-3</annotation></semantics></math> we always have <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Γ</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\Gamma=4</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r=1</annotation></semantics></math>. A star at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> must buy all but one of its missing incident edges. If its size exceeds one, it is minimal precisely when it buys no edge to a vertex of degree <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>, since such a single purchase already succeeds. Therefore the maximum possible spread <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">n-4</annotation></semantics></math> requires and suffices to have a leaf with at most one maximum-degree nonneighbor. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">d\ge3</annotation></semantics></math> start with a star of degree <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> and subdivide one edge twice. Its center is the unique maximum-degree vertex. In the five-vertex path and cycle every eligible repair has size one.</p>
+<p>Now suppose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≤</mo><mi>n</mi><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">d\le n-4</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Γ</mi><mo>≥</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\Gamma\ge5</annotation></semantics></math>. For a largest minimal repair, take a successful labeling and let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> be its <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> twos. Each needed edge must supply a different vertex outside the <strong>original</strong> closed neighborhood <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>S</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">N[S]</annotation></semantics></math>. We need exactly enough such edges to reach weight <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Γ</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\Gamma-1</annotation></semantics></math>, since any larger purchase could discard an edge. Thus, as in <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.33352v1#page=10">Corollary 9 and Theorem 18</a>,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>−</mo><mi>Γ</mi><mo>+</mo><mn>2</mn><mi>s</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>N</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>S</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>n</mi><mo>−</mo><mi>Γ</mi><mo>+</mo><mi>s</mi><mo>,</mo><mspace width="2.0em"></mspace><mn>1</mn><mo>≤</mo><mi>s</mi><mo>≤</mo><mo stretchy="false" form="prefix">⌊</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>Γ</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+u=n+1-\Gamma+2s-|N[S]|\le n-\Gamma+s,\qquad 1\le s\le\lfloor(\Gamma-1)/2\rfloor .
+</annotation></semantics></math></p>
+<p>Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>N</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>S</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>≥</mo><mi>s</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|N[S]|\ge s+1</annotation></semantics></math> by connectivity. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Γ</mi><mo>≥</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">\Gamma\ge6</annotation></semantics></math> we get <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>≤</mo><mi>n</mi><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">u\le n-4</annotation></semantics></math>. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Γ</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\Gamma=5</annotation></semantics></math> we get <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>≤</mo><mi>n</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">u\le n-3</annotation></semantics></math>. Consequently spread <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">n-4</annotation></semantics></math> forces</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Γ</mi><mo>=</mo><mn>5</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>r</mi><mo>=</mo><mn>1</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>s</mi><mo>=</mo><mn>2</mn><mo>,</mo><mspace width="1.0em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><mi>N</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>S</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mn>3</mn><mo>,</mo><mspace width="1.0em"></mspace><mi>u</mi><mo>=</mo><mi>n</mi><mo>−</mo><mn>3</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Gamma=5,\quad r=1,\quad s=2,\quad |N[S]|=3,\quad u=n-3.
+</annotation></semantics></math></p>
+<p>Weight five can cover at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2(d+1)+1</annotation></semantics></math> vertices. This proves the claim for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>&gt;</mo><mn>2</mn><mi>d</mi><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">n&gt;2d+3</annotation></semantics></math>. Also, when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Γ</mi><mo>=</mo><mn>5</mn><mo>&lt;</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">\Gamma=5&lt;n</annotation></semantics></math>, an optimum labeling has a two and at least one one. A one cannot already see a two. Joining it to a two gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r=1</annotation></semantics></math>.</p>
+<h2 id="roman-spread-two-center-criterion-for-equality">Two-center criterion for equality</h2>
+<p>Assume <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≤</mo><mi>n</mi><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">d\le n-4</annotation></semantics></math>. The spread is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">n-4</annotation></semantics></math> if and only if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Γ</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\Gamma=5</annotation></semantics></math> and the following test succeeds.</p>
+<ol type="1">
+<li>Find <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,y</annotation></semantics></math> whose closed neighborhoods together consist of just <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">x,y,z</annotation></semantics></math>.</li>
+<li>Partition all other vertices into <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>,</mo><mi>Y</mi></mrow><annotation encoding="application/x-tex">X,Y</annotation></semantics></math>. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> for the graph obtained by joining <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>.</li>
+<li>Require <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>n</mi><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\Delta(H)\le n-4</annotation></semantics></math> and require <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{x,y\}</annotation></semantics></math> to be the unique dominating pair of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>.</li>
+</ol>
+<p>This only tests pairs and a two-coloring outside a three-vertex set. In particular it avoids enumerating arbitrary subsets of nonedges. For necessity, the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">n-3</annotation></semantics></math> purchases found above must cover each outside vertex once. A vertex reaching degree <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">n-3</annotation></semantics></math> would already succeed using at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">n-4</annotation></semantics></math> purchases, since its original degree is at least one. The degree cap therefore holds and forces <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>X</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>Y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">|X|,|Y|\ge2</annotation></semantics></math>, since each is at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">n-5</annotation></semantics></math>. A competing pair omits at least one of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,y</annotation></semantics></math>. It can use at most one edge incident with the omitted center to supply that center itself. At least one other purchase at that center could be removed. This contradicts minimality.</p>
+<p>Conversely the test gives a successful repair. Deleting any purchase leaves its receiver uncovered by the designated pair. Deletion cannot create a competing pair or increase any degree. Thus every purchase is necessary.</p>
+<h2 id="roman-spread-one-tree-for-the-whole-main-range">One tree for the whole main range</h2>
+<p>Use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≥</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">d\ge4</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>+</mo><mn>4</mn><mo>≤</mo><mi>n</mi><mo>≤</mo><mn>2</mn><mi>d</mi><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">d+4\le n\le2d+3</annotation></semantics></math>, or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">d=3</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>8</mn><mo>,</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">n=8,9</annotation></semantics></math>. Start with the tree</p>
+<pre class="text"><code>x     b
+ \    |
+  z---c---u---w
+ /
+y</code></pre>
+<p>Attach <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">d-3</annotation></semantics></math> additional leaves at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mi>d</mi><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">n-d-4</annotation></semantics></math> leaves at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>. This gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> vertices and maximum degree <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>. The pair <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>,</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">z,w</annotation></semantics></math> misses just <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>. A dominating pair avoiding <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> would need both <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,y</annotation></semantics></math> and would miss <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> the other center must cover <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>,</mo><mi>u</mi><mo>,</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">b,u,w</annotation></semantics></math>, which no vertex can do. The original maximum degree is at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">n-4</annotation></semantics></math>, proving <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Γ</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\Gamma=5</annotation></semantics></math>.</p>
+<p>Choose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>b</mi><mo>,</mo><mi>u</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">X=\{b,u\}</annotation></semantics></math> and put the remaining outside vertices in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>. After purchase <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,y</annotation></semantics></math> have degrees 3 and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">n-4</annotation></semantics></math>. Other receivers gain one. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mi>d</mi><mo>+</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">n=d+4</annotation></semantics></math>, the only original degree-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> vertex is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> (here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≥</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">d\ge4</annotation></semantics></math>). Otherwise <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>+</mo><mn>1</mn><mo>≤</mo><mi>n</mi><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">d+1\le n-4</annotation></semantics></math>. Thus the cap holds.</p>
+<ul>
+<li>A pair containing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> but not <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> needs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> or a vertex of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math> to cover <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>. The choice <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> misses <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>. A vertex of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math> would need to dominate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math> within its induced graph, impossible since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> are in different components. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> alone the symmetric test fails because <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> misses <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> and the vertices of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> are nonadjacent.</li>
+<li>A pair avoiding <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,y</annotation></semantics></math> but containing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> could already cover the original graph if it covered the repaired one. For a pair avoiding all three, any extra leaf at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> must itself be chosen, since the new edge from that leaf goes to an unchosen center. Replacing this leaf by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> still covers all vertices outside <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,y</annotation></semantics></math> and covers <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,y</annotation></semantics></math> as well, which would give an original dominating pair.</li>
+<li>If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">d=3</annotation></semantics></math> there is no extra leaf at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>. A pair avoiding all three must contain <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math> to cover <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> and a member of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> to cover <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>. This pair misses every leaf at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>, and there is at least one.</li>
+</ul>
+<p>The criterion now gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>n</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">u=n-3</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r=1</annotation></semantics></math>. For example, on eight vertices with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">d=4</annotation></semantics></math> the one-edge repair is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">zb</annotation></semantics></math>. The five-edge repair joins <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>,</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">b,u</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>,</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">c,w</annotation></semantics></math> and the extra leaf at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>.</p>
+<h2 id="roman-spread-small-boundary-cases">Small boundary cases</h2>
+<p>When <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>,</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>7</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(n,d)=(7,3)</annotation></semantics></math> equality in the two-center test would require both centers to be leaves, each gaining two edges. They share <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>. Every receiver has original degree at most two and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> is the only possible degree-three vertex. The remaining four vertices therefore form a path attached at one end to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>. But <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> and the third vertex along this path dominate the original graph. Hence the spread is at most two.</p>
+<p>A maximum-degree-three tree on seven vertices with a dominating pair and a leaf attains two. Take two degree-three vertices at distance two, each with two leaves. This has seven vertices and the degree-three vertices cover all seven.</p>
+<p>The full classification at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>7</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(7,3)</annotation></semantics></math> is as follows. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Γ</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\Gamma=4</annotation></semantics></math> take exactly the graphs with a leaf. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Γ</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\Gamma=5</annotation></semantics></math> take the following three graphs up to relabeling, with each two-digit string denoting an edge on vertices 0 through 6.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Edges</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>01 05 06 12 14 23</code></td>
+<td>Tree with two adjacent vertices of degree three</td>
+</tr>
+<tr class="even">
+<td><code>02 03 06 13 15 24</code></td>
+<td>Tree with three arms of lengths one, two and three</td>
+</tr>
+<tr class="odd">
+<td><code>03 04 05 15 16 23 24</code></td>
+<td>Four-cycle with a pendant path of length three</td>
+</tr>
+</tbody>
+</table>
+<p>This last list is a finite computation. In maximum degree two the only possibilities are the path and cycle. Their <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo>,</mo><mi>u</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(r,u)</annotation></semantics></math> are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(2,3),(2,2)</annotation></semantics></math> at order six and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(1,3),(1,2)</annotation></semantics></math> at order seven respectively, also checked by enumeration.</p>
+<h2 id="roman-spread-replay-and-scope">Replay and scope</h2>
+<p>In this folder run</p>
+<div class="sourceCode" id="roman-spread-cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="roman-spread-cb2-1"><a href="#roman-spread-cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> verify.py</span>
+<span id="roman-spread-cb2-2"><a href="#roman-spread-cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">g++</span> <span class="at">-std</span><span class="op">=</span>c++20 <span class="at">-O3</span> seven.cpp <span class="at">-o</span> /tmp/roman-seven <span class="kw">&amp;&amp;</span> <span class="ex">/tmp/roman-seven</span></span>
+<span id="roman-spread-cb2-3"><a href="#roman-spread-cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">lean</span> <span class="at">-DwarningAsError</span><span class="op">=</span>true Spread.lean</span></code></pre></div>
+<p>Python generates degree-ordered graphs, identifies isomorphism classes by permutations preserving the degrees and extends unsuccessful purchases one edge at a time. It also tests the construction for 296 parameter pairs through degree 24, including deletion of each purchased edge. The separate C++ replay starts from all <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>21</mn></msup><annotation encoding="application/x-tex">2^{21}</annotation></semantics></math> adjacency masks, tests every purchase subset on the representatives and minimizes the label weight directly over the choices of twos. Both find 62 connected classes at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>7</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(7,3)</annotation></semantics></math> and 29 extremizers, three with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Γ</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\Gamma=5</annotation></semantics></math>. The finite classification uses these checks. Lean 4.37.1 verifies the numerical upper bound with its equality constraints, the receiver inequalities and the order limit. The graph reductions and the infinite construction are written proofs.</p>
+
+<h2 id="roman-spread-files">Proof and verification files</h2>
+<p>Files embedded from revision <code>350c10f5f352e440022a56714edc8dafb93fded7</code>. Save them together. Use Lean 4.37.1 and Python 3.10+ as described above. Keep assertions enabled.</p>
+<details class="file" id="roman-spread-README.md"><summary>README.md</summary><button type="button" data-name="README.md">Save file ↓</button><pre><code># How far apart can two minimal Roman repairs be?
+
+**Q81. Partial answer to [Paleta, Problem 2, page 16](https://arxiv.org/pdf/2612.33352v1#page=16).** The following gives the maximum and the extremizers throughout $d+3\le n\le 2d+3$, $d\ge2$. It also determines exactly when the bound $n-4$ is attainable for $2\le d\le n-3$. The maximum for $n&gt;2d+3$ remains open here.
+
+In a connected simple graph of order $n$ and maximum degree $d$, label each vertex 0, 1 or 2. Every zero needs a neighbor labeled 2. Write $\Gamma$ for the minimum total label weight. A repair adds missing edges so that this minimum drops. A repair is minimal if deleting any one purchase spoils it. Write $r$ and $u$ for the smallest and largest sizes of minimal repairs. The spread is $u-r$.
+
+## The answer in this range
+
+| Parameters | Maximum spread | Extremizers |
+| --- | ---: | --- |
+| $n=d+3$, $d\ge3$ | $n-4$ | A leaf with at most one maximum-degree nonneighbor |
+| $(n,d)=(5,2)$ | 0 | Both the path and the cycle |
+| $d+4\le n\le 2d+3$, $d\ge4$ | $n-4$ | The two-center criterion below |
+| $d=3$, $n=8,9$ | $n-4$ | The same criterion |
+| $(n,d)=(7,3)$ | 2 | The finite list described below |
+| $d=2$, $n=6,7$ | $n-5$ | The path |
+
+Beyond the table the spread is at most $n-5$.
+
+## Why two centers are forced
+
+For all the parameters considered, $n\ge5$ and $d\le n-3$, so $\Gamma\ge4$. In fact weight at most three is equivalent to a vertex of degree at least $n-2$. Weight at most four is equivalent to a vertex of degree at least $n-3$ or a pair whose closed neighborhoods cover the graph (a dominating pair). These tests follow by counting the available twos, then labeling uncovered vertices one.
+
+If $\Gamma=4$, the goal is to raise a vertex&#x27;s degree to $n-2$. Hence $r=n-2-d$. Every minimal repair is a star raising its center to exactly this target. When $d\le n-4$ the leaves each gain just one edge and cannot attain the target. Thus the spread is $d$ minus the minimum degree, at most $n-5$.
+
+For $d=n-3$ we always have $\Gamma=4$ and $r=1$. A star at $v$ must buy all but one of its missing incident edges. If its size exceeds one, it is minimal precisely when it buys no edge to a vertex of degree $d$, since such a single purchase already succeeds. Therefore the maximum possible spread $n-4$ requires and suffices to have a leaf with at most one maximum-degree nonneighbor. For $d\ge3$ start with a star of degree $d$ and subdivide one edge twice. Its center is the unique maximum-degree vertex. In the five-vertex path and cycle every eligible repair has size one.
+
+Now suppose $d\le n-4$ and $\Gamma\ge5$. For a largest minimal repair, take a successful labeling and let $S$ be its $s$ twos. Each needed edge must supply a different vertex outside the **original** closed neighborhood $N[S]$. We need exactly enough such edges to reach weight $\Gamma-1$, since any larger purchase could discard an edge. Thus, as in [Corollary 9 and Theorem 18](https://arxiv.org/pdf/2612.33352v1#page=10),
+
+$$
+u=n+1-\Gamma+2s-|N[S]|\le n-\Gamma+s,\qquad 1\le s\le\lfloor(\Gamma-1)/2\rfloor .
+$$
+
+Here $|N[S]|\ge s+1$ by connectivity. For $\Gamma\ge6$ we get $u\le n-4$. For $\Gamma=5$ we get $u\le n-3$. Consequently spread $n-4$ forces
+
+$$
+\Gamma=5,\quad r=1,\quad s=2,\quad |N[S]|=3,\quad u=n-3.
+$$
+
+Weight five can cover at most $2(d+1)+1$ vertices. This proves the claim for $n&gt;2d+3$. Also, when $\Gamma=5&lt;n$, an optimum labeling has a two and at least one one. A one cannot already see a two. Joining it to a two gives $r=1$.
+
+## Two-center criterion for equality
+
+Assume $d\le n-4$. The spread is $n-4$ if and only if $\Gamma=5$ and the following test succeeds.
+
+1. Find $x,y$ whose closed neighborhoods together consist of just $x,y,z$.
+2. Partition all other vertices into $X,Y$. Write $H$ for the graph obtained by joining $x$ to $X$ and $y$ to $Y$.
+3. Require $\Delta(H)\le n-4$ and require $\{x,y\}$ to be the unique dominating pair of $H$.
+
+This only tests pairs and a two-coloring outside a three-vertex set. In particular it avoids enumerating arbitrary subsets of nonedges. For necessity, the $n-3$ purchases found above must cover each outside vertex once. A vertex reaching degree $n-3$ would already succeed using at most $n-4$ purchases, since its original degree is at least one. The degree cap therefore holds and forces $|X|,|Y|\ge2$, since each is at most $n-5$. A competing pair omits at least one of $x,y$. It can use at most one edge incident with the omitted center to supply that center itself. At least one other purchase at that center could be removed. This contradicts minimality.
+
+Conversely the test gives a successful repair. Deleting any purchase leaves its receiver uncovered by the designated pair. Deletion cannot create a competing pair or increase any degree. Thus every purchase is necessary.
+
+## One tree for the whole main range
+
+Use $d\ge4$ and $d+4\le n\le2d+3$, or $d=3$ and $n=8,9$. Start with the tree
+
+```text
+x     b
+ \    |
+  z---c---u---w
+ /
+y
+```
+
+Attach $d-3$ additional leaves at $z$ and $n-d-4$ leaves at $w$. This gives $n$ vertices and maximum degree $d$. The pair $z,w$ misses just $b$. A dominating pair avoiding $z$ would need both $x,y$ and would miss $b$. With $z$ the other center must cover $b,u,w$, which no vertex can do. The original maximum degree is at most $n-4$, proving $\Gamma=5$.
+
+Choose $X=\{b,u\}$ and put the remaining outside vertices in $Y$. After purchase $x,y$ have degrees 3 and $n-4$. Other receivers gain one. If $n=d+4$, the only original degree-$d$ vertex is $z$ (here $d\ge4$). Otherwise $d+1\le n-4$. Thus the cap holds.
+
+* A pair containing $x$ but not $y$ needs $z$ or a vertex of $Y$ to cover $y$. The choice $z$ misses $w$. A vertex of $Y$ would need to dominate $Y$ within its induced graph, impossible since $c$ and $w$ are in different components. With $y$ alone the symmetric test fails because $z$ misses $b$ and the vertices of $X$ are nonadjacent.
+* A pair avoiding $x,y$ but containing $z$ could already cover the original graph if it covered the repaired one. For a pair avoiding all three, any extra leaf at $z$ must itself be chosen, since the new edge from that leaf goes to an unchosen center. Replacing this leaf by $z$ still covers all vertices outside $x,y$ and covers $x,y$ as well, which would give an original dominating pair.
+* If $d=3$ there is no extra leaf at $z$. A pair avoiding all three must contain $c$ to cover $z$ and a member of $X$ to cover $x$. This pair misses every leaf at $w$, and there is at least one.
+
+The criterion now gives $u=n-3$ and $r=1$. For example, on eight vertices with $d=4$ the one-edge repair is $zb$. The five-edge repair joins $x$ to $b,u$ and $y$ to $c,w$ and the extra leaf at $z$.
+
+## Small boundary cases
+
+When $(n,d)=(7,3)$ equality in the two-center test would require both centers to be leaves, each gaining two edges. They share $z$. Every receiver has original degree at most two and $z$ is the only possible degree-three vertex. The remaining four vertices therefore form a path attached at one end to $z$. But $z$ and the third vertex along this path dominate the original graph. Hence the spread is at most two.
+
+A maximum-degree-three tree on seven vertices with a dominating pair and a leaf attains two. Take two degree-three vertices at distance two, each with two leaves. This has seven vertices and the degree-three vertices cover all seven.
+
+The full classification at $(7,3)$ is as follows. For $\Gamma=4$ take exactly the graphs with a leaf. For $\Gamma=5$ take the following three graphs up to relabeling, with each two-digit string denoting an edge on vertices 0 through 6.
+
+| Edges | Description |
+| --- | --- |
+| `01 05 06 12 14 23` | Tree with two adjacent vertices of degree three |
+| `02 03 06 13 15 24` | Tree with three arms of lengths one, two and three |
+| `03 04 05 15 16 23 24` | Four-cycle with a pendant path of length three |
+
+This last list is a finite computation. In maximum degree two the only possibilities are the path and cycle. Their $(r,u)$ are $(2,3),(2,2)$ at order six and $(1,3),(1,2)$ at order seven respectively, also checked by enumeration.
+
+## Replay and scope
+
+In this folder run
+
+```sh
+python3 verify.py
+g++ -std=c++20 -O3 seven.cpp -o /tmp/roman-seven &amp;&amp; /tmp/roman-seven
+lean -DwarningAsError=true Spread.lean
+```
+
+Python generates degree-ordered graphs, identifies isomorphism classes by permutations preserving the degrees and extends unsuccessful purchases one edge at a time. It also tests the construction for 296 parameter pairs through degree 24, including deletion of each purchased edge. The separate C++ replay starts from all $2^{21}$ adjacency masks, tests every purchase subset on the representatives and minimizes the label weight directly over the choices of twos. Both find 62 connected classes at $(7,3)$ and 29 extremizers, three with $\Gamma=5$. The finite classification uses these checks. Lean 4.37.1 verifies the numerical upper bound with its equality constraints, the receiver inequalities and the order limit. The graph reductions and the infinite construction are written proofs.
+</code></pre></details><details class="file" id="roman-spread-Spread.lean"><summary>Spread.lean</summary><button type="button" data-name="Spread.lean">Save file ↓</button><pre><code>import Std
+
+namespace RomanSpread
+
+/-- Numerical part of the spread bound. The graph supplies the budget,
+coverage, quota and the small-weight bound on the minimum price. -/
+theorem dense_limit (n d g s covered r u : Nat)
+    (deg : d + 4 ≤ n) (weight : 4 ≤ g) (budget : 2*s + 1 ≤ g)
+    (nonempty : 0 &lt; s) (boundary : s+1 ≤ covered)
+    (quota : u + g + covered = n + 1 + 2*s)
+    (positive : 1 ≤ r) (small : g = 4 → r+d+2 = n) :
+    u+4 ≤ n+r ∧
+    (u+4 = n+r → g = 5 ∧ s = 2 ∧ covered = 3 ∧ r = 1 ∧ u+3 = n) := by
+  omega
+
+/-- At equality each original receiver has just one purchased edge.
+If the degree test passes, both centers have at least two receivers. -/
+theorem receivers (n a b dx dy : Nat)
+    (total : a+b+3 = n) (xpos : dx ≥ 1) (ypos : dy ≥ 1)
+    (xcap : dx+a+4 ≤ n) (ycap : dy+b+4 ≤ n) :
+    2 ≤ a ∧ 2 ≤ b ∧ (n = 7 → dx = 1 ∧ dy = 1) := by
+  omega
+
+/-- A weight-five labeling has at most two centers. -/
+theorem order_limit (d n twos ones : Nat) (deg : d ≥ 2)
+    (cost : 2*twos+ones = 5) (cover : n ≤ twos*(d+1)+ones) :
+    n ≤ 2*d+3 := by
+  have h : twos = 0 ∨ twos = 1 ∨ twos = 2 := by omega
+  rcases h with h|h|h &lt;;&gt; subst twos &lt;;&gt; omega
+
+#print axioms dense_limit
+#print axioms receivers
+#print axioms order_limit
+end RomanSpread
+</code></pre></details><details class="file" id="roman-spread-seven.cpp"><summary>seven.cpp</summary><button type="button" data-name="seven.cpp">Save file ↓</button><pre><code>// Exhaust all labeled graphs on seven vertices. Use all vertex permutations
+// to identify the classes, then test every subset of the missing edges.
+#include &lt;algorithm&gt;
+#include &lt;array&gt;
+#include &lt;bit&gt;
+#include &lt;cassert&gt;
+#include &lt;iostream&gt;
+#include &lt;set&gt;
+using namespace std;
+
+using Graph = array&lt;int, 7&gt;;
+constexpr unsigned endMask = 1u &lt;&lt; 21;
+Graph makeGraph(unsigned code) {
+    Graph g{};
+    for (int a=0; a&lt;7; ++a) {
+        g[a] |= 1 &lt;&lt; a;
+        for (int b=a+1; b&lt;7; ++b,code&gt;&gt;=1) {
+            if (!(code&amp;1)) continue;
+            g[a] |= 1&lt;&lt;b;
+            g[b] |= 1&lt;&lt;a;
+        }
+    }
+    return g;
+}
+
+unsigned permute(const Graph&amp; g, const array&lt;int,7&gt;&amp; p) {
+    unsigned code=0, bit=1;
+    for (int i=0; i&lt;7; ++i) {
+        for (int j=i+1; j&lt;7; ++j,bit&lt;&lt;=1) {
+            if (g[p[i]] &amp; (1&lt;&lt;p[j])) code |= bit;
+        }
+    }
+    return code;
+}
+
+int main() {
+    array&lt;int,7&gt; p{0,1,2,3,4,5,6};
+    set&lt;unsigned&gt; classes;
+    for (unsigned code=0; code&lt;endMask; ++code) {
+        auto g = makeGraph(code);
+        int reach=1;
+        for (int j=0; j&lt;7; ++j)
+            for (int i=0; i&lt;7; ++i)
+                if (reach &amp; (1&lt;&lt;i)) reach |= g[i];
+        if (reach!=127) continue;
+        if (popcount(unsigned(g[0]))!=4) continue;
+        // Keep all graphs with degrees in weakly decreasing order.
+        if (!is_sorted(g.begin(),g.end(),[](unsigned a,unsigned b) {
+            return popcount(a)&gt;popcount(b);
+        })) continue;
+        unsigned best=code;
+        do {
+            bool okay=true;
+            for (int i=0; i&lt;7; ++i)
+                if (popcount(unsigned(g[i]))!=popcount(unsigned(g[p[i]]))) okay=false;
+            if (okay) best=min(best,permute(g,p));
+        } while (next_permutation(p.begin(),p.end()));
+        classes.insert(best);
+    }
+    assert(classes.size()==62);
+    set&lt;unsigned&gt; five;
+    int winners=0;
+    for (unsigned code : classes) {
+        const unsigned missing=endMask-1-code;
+        auto price = [&amp;](unsigned extra) {
+            auto g=makeGraph(code|extra);
+            int ans=7;
+            for (unsigned twos=0; twos&lt;128; ++twos) {
+                int cost=2*popcount(twos);
+                if (cost&gt;=ans) continue;
+                unsigned zeros=0;
+                for (unsigned t=twos;t;t&amp;=t-1) zeros|=g[countr_zero(t)];
+                ans=min(ans,cost+7-popcount(zeros));
+            }
+            return ans;
+        };
+        int initial=price(0),small=22,large=0;
+        for (unsigned f=missing; f; f=(f-1)&amp;missing) {
+            if (price(f)&gt;=initial) continue;
+            bool minimal=true;
+            for (unsigned t=f;t;t&amp;=t-1) {
+                if (price(f^(t&amp;-t))&lt;initial) {
+                    minimal=false;
+                    break;
+                }
+            }
+            if (minimal) {
+                small=min(small,popcount(f));
+                large=max(large,popcount(f));
+            }
+        }
+        assert(small&lt;=large &amp;&amp; large-small&lt;=2);
+        int minDegree=popcount(unsigned(makeGraph(code)[6]))-1;
+        if (initial==4) assert((minDegree==1)==(large-small==2));
+        if (large-small==2) {
+            ++winners;
+            if (initial==5) five.insert(code);
+        }
+    }
+    assert(winners==29 &amp;&amp; five==set&lt;unsigned&gt;({2417,4774,7708}));
+    cout &lt;&lt; &quot;62 classes, 29 extremizers, 3 of weight five.\n&quot;;
+}
+</code></pre></details><details class="file" id="roman-spread-verify.py"><summary>verify.py</summary><button type="button" data-name="verify.py">Save file ↓</button><pre><code>&quot;&quot;&quot;Replay the spread examples, without libraries or network access.&quot;&quot;&quot;
+from itertools import combinations, permutations, product
+from collections import Counter
+
+
+def graph(n, edges):
+    closed = [1 &lt;&lt; i for i in range(n)]
+    for x, y in edges:
+        assert x != y and not closed[x] &amp; (1 &lt;&lt; y)
+        closed[x] |= 1 &lt;&lt; y
+        closed[y] |= 1 &lt;&lt; x
+    return closed
+
+
+def augment(g, edges):
+    h = g.copy()
+    for x, y in edges:
+        h[x] |= 1 &lt;&lt; y
+        h[y] |= 1 &lt;&lt; x
+    return h
+
+
+def connected(g):
+    reached = 1
+    for _ in g:
+        for i, row in enumerate(g):
+            if reached &gt;&gt; i &amp; 1:
+                reached |= row
+    return reached == (1 &lt;&lt; len(g)) - 1
+
+
+def can_pay(g, cost):
+    # For these checks the budget never exceeds five.
+    n = len(g)
+    assert 2 &lt;= cost &lt;= 5
+    if n &lt;= cost or any(n-row.bit_count()+2 &lt;= cost for row in g):
+        return True
+    return cost &gt;= 4 and any(n-(a|b).bit_count()+4 &lt;= cost for a,b in combinations(g,2))
+
+
+def degree(g):
+    return max(v.bit_count() for v in g)-1
+
+
+def construction(n, d):
+    assert 3 &lt;= d and d+4 &lt;= n &lt;= 2*d+3 and (n,d) != (7,3)
+    # 0,1 are x,y. The branch at z=2 runs through c=3, u=5, w=6.
+    edges = [(0,2),(1,2),(2,3),(3,4),(3,5),(5,6)]
+    edges += [(2,v) for v in range(7,d+4)]
+    edges += [(6,v) for v in range(d+4,n)]
+    g = graph(n,edges)
+    assert connected(g) and degree(g)==d
+    assert can_pay(g,5) and not can_pay(g,4)
+    assert can_pay(augment(g,[(2,4)]),4)
+    added = [(0 if v in (4,5) else 1,v) for v in range(3,n)]
+    h = augment(g,added)
+    assert degree(h) &lt;= n-4
+    assert [(i,j) for i,j in combinations(range(n),2)
+            if (h[i]|h[j]).bit_count()==n] == [(0,1)]
+    assert can_pay(h,4)
+    for i in range(len(added)):
+        assert not can_pay(augment(g,added[:i]+added[i+1:]),4)
+
+
+def graphs(n, d):
+    # Generate every labeled connected graph whose degrees are in decreasing
+    # (weak) order. The first vertex has degree d. Sorting loses no class.
+    def visit(g, i, limit):
+        if i == n:
+            if connected(g):
+                yield g
+            return
+        k = g[i].bit_count()-1
+        for val in ([d] if not i else range(max(1,k),limit+1)):
+            for choices in combinations(range(i+1,n),val-k):
+                h = augment(g,[(i,j) for j in choices])
+                if all(h[j].bit_count()-1 &lt;= val for j in range(i+1,n)):
+                    yield from visit(h,i+1,val)
+    yield from visit(graph(n,[]),0,d)
+
+
+def encodings(g):
+    # Encode the upper triangle after a degree-preserving permutation.
+    groups = [[i for i,x in enumerate(g) if x.bit_count()==k]
+              for k in sorted({x.bit_count() for x in g},reverse=True)]
+    pairs = list(combinations(range(len(g)),2))
+    def code(order):
+        p = sum(order,())
+        return sum(((g[p[i]] &gt;&gt; p[j]) &amp; 1) &lt;&lt; b for b,(i,j) in enumerate(pairs))
+    return {code(order) for order in product(*(permutations(group) for group in groups))}
+
+
+def atlas(n, d):
+    seen = set()
+    pairs = list(combinations(range(n),2))
+    for g in graphs(n,d):
+        raw = sum(((g[i] &gt;&gt; j) &amp; 1) &lt;&lt; b for b,(i,j) in enumerate(pairs))
+        if raw in seen:
+            continue
+        orbit = encodings(g)
+        assert raw in orbit and seen.isdisjoint(orbit)
+        seen.update(orbit)
+        key = min(orbit)
+        yield key,graph(n,[e for i,e in enumerate(pairs) if key &gt;&gt; i &amp; 1])
+
+
+def direct(g):
+    # Start at the original graph. Extend every unsuccessful purchase by
+    # one new edge. A successful purchase can be minimal only if *all*
+    # immediate subsets failed. This needs no structural bound on its size.
+    gamma = next(k for k in range(2,6) if can_pay(g,k))
+    missing = [(x,y) for x,y in combinations(range(len(g)),2) if not g[x] &gt;&gt; y &amp; 1]
+    small, large = None,None
+    fail = {()}
+    while fail:
+        next_level = set()
+        for f in fail:
+            for i in range(f[-1]+1 if f else 0,len(missing)):
+                t = f+(i,)
+                if not all(t[:j]+t[j+1:] in fail for j in range(len(f))):
+                    continue
+                if can_pay(augment(g,[missing[j] for j in t]),gamma-1):
+                    if small is None:
+                        small = len(t)
+                    large = len(t)
+                else:
+                    next_level.add(t)
+        fail = next_level
+    return gamma, small, large
+
+
+if __name__ == &#x27;__main__&#x27;:
+    count = 0
+    for d in range(3,25):
+        for n in range(d+4,2*d+4):
+            if (n,d) != (7,3):
+                construction(n,d)
+                count += 1
+    print(count,&#x27;trees checked, including every single-edge deletion&#x27;)
+    for n,d in [(5,2),(6,2),(7,2),(6,3),(7,3),(7,4)]:
+        stats = Counter()
+        winners = []
+        for key,g in atlas(n,d):
+            gamma,r,u = direct(g)
+            stats[gamma,u-r] += 1
+            if d==n-3:
+                valid = [v.bit_count()-1 for v in g
+                         if v.bit_count()==d+1 or sum(x.bit_count()==d+1 and not (v &amp; (1&lt;&lt;i))
+                                for i,x in enumerate(g)) &lt;= 1]
+                assert gamma==4 and r==1 and u==n-2-min(valid)
+            if d==2 and n&gt;=6:
+                assert u-r == (n-5 if min(v.bit_count() for v in g)==2 else n-6)
+            if (n,d)==(7,3) and u-r==2:
+                winners.append((key,gamma))
+        if (n,d)==(7,3):
+            assert sum(stats.values()) == 62
+            assert len(winners)==29 and max(b for a,b in stats)==2
+            assert sorted(k for k,v in winners if v==5)==[2417,4774,7708]
+        if (n,d)==(6,2) or (n,d)==(7,2):
+            assert sorted(b for a,b in stats)==[n-6,n-5]
+        if (n,d)==(5,2):
+            assert stats == Counter({(4,0):2})
+        if d==n-3 and n&gt;=6:
+            assert max(b for a,b in stats)==n-4
+        print((n,d),sum(stats.values()),sorted(stats.items()))
+</code></pre></details>
+<p><a href="#index">← Back to the index</a></p></article>
 <article id="profile-blocks" hidden>
 <a class="back" href="#index">← Question index</a>
 <div class="label">2612.05879v1 · §5.2, realizable profiles <a href="#q178">Q178</a></div>
@@ -71520,7 +72470,10 @@ window.addEventListener('hashchange',route);route();
     if (!button) return;
     const fig = button.closest('.viz');
     const output = fig.querySelector('output');
-    if (button.dataset.color) {
+    if (button.hasAttribute('data-panel')) {
+      fig.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      fig.querySelectorAll('.vpanel').forEach((panel,i) => panel.hidden = i !== Number(button.dataset.panel));
+    } else if (button.dataset.color) {
       const color = button.dataset.color;
       const cells = fig.querySelectorAll('button');
       let count = 0;
