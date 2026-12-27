@@ -100,6 +100,52 @@ def check_counts(page, slots):
 def check_lengths(page, full):
     page.evaluate("location.hash='q178'")
     page.click("#q178 .cta")
+    page.wait_for_selector("#gridChoice")
+    if full:
+        survey = runpy.run_path(str(ROOT / "problems" / "profile-powers" / "verify.py"))
+        candidates = [r[0] for r in survey["candidates"](survey["LIMIT"])]
+        assert len(candidates) == 4900
+        assert page.evaluate("""ns=>ns.every(n=>{
+            const a=profileDecision(n);
+            return a.status==='finite' && a.yes;
+        })""", candidates)
+        seen = page.evaluate("""()=>{
+            const slider=document.getElementById('gridChoice');
+            const result=[];
+            for(let i=1;i<=862;i++){
+                slider.value=i;slider.dispatchEvent(new Event('input'));
+                result.push(Array.from(document.querySelectorAll('#gridLines>div'),
+                                       e=>!!e.querySelector('i')));
+            }
+            return result;
+        }""")
+        for i, flags in enumerate(seen, start=1):
+            cell = i * 179339 // 863
+            expected = []
+            for j in (863, 17161, 50653):
+                lo = cell * j // 179339
+                hi = ((cell + 1) * j - 1) // 179339
+                expected.append(hi > lo)
+            assert flags == expected and flags[0] and not all(flags)
+        print("All 4900 residual lengths and 862 boundary cells match.")
+    for n, expected in (
+        (1, "general"), (30, "pair"), (315, "general"), (210, "pair"),
+        (2448677, "finite"), (138707503, "triple"), (23589476713, "finite"),
+        (750168042778, "pair"), (750168042779, "unknown"),
+        (0, "invalid"), ("-1", "invalid"), ("2.5", "invalid"),
+        (750168042780, "invalid"), ("", "invalid"),
+    ):
+        page.fill("#powerN", str(n))
+        assert page.locator("#powerVerdict").get_attribute("data-state") == expected, n
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    page.locator("#powerExamples").get_by_text("138,707,503", exact=True).click()
+    assert "2,783 = 1 × 1,331 + 2 × 529 + 2 × 197" in page.inner_text("#powerReason")
+    page.locator("#gridChoice").focus()
+    page.keyboard.press("Home")
+    assert page.inner_text("#gridIndex") == "1"
+    page.keyboard.press("End")
+    assert page.inner_text("#gridIndex") == "862"
+    page.click('#powerDemo a[href="#profile-cuts"]')
     page.wait_for_selector("#lengthDots")
     if full:
         bits = page.evaluate("""()=>{

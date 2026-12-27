@@ -9,6 +9,38 @@
     ],
     "date": "2026-12-03",
     "paperVersion": 1,
+    "slug": "profile-powers",
+    "name": "Increasing-root profiles outside two remaining families",
+    "revision": "7d3b8ceb59fc0ffc5d22d354c070ba3bb88c0f87",
+    "files": [
+      "README.md",
+      "Windows.lean",
+      "replay.cpp",
+      "verify.py",
+      "words.py"
+    ],
+    "version": "4.37.1",
+    "question": "For which lengths n is every upward-closed subset of the proper nontrivial divisors realizable as the increasing-root counts of a permutation?",
+    "section": "§5.2, realizable profiles",
+    "answer": "The additive tests decide all lengths through 750,168,042,778. Beyond this range only p³q²r and p⁴q²r with primes p < q < r and no additive obstruction remain unsettled here. The next length illustrates a failure of the cut test.",
+    "kind": "Partial",
+    "check": "Expanded partial classification. The proof is written. Lean checks five arithmetic steps. A separate C++ program verifies the Python cut certificates for 4,900 remaining lengths. The boundary example is unresolved.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.05879"
+    ]
+  },
+  {
+    "id": "2612.05879",
+    "title": "Equitable Increasing Decompositions of Permutations",
+    "authors": [
+      "Mathilde Bouvel",
+      "Guillaume Fertin",
+      "Stéphane Vialette"
+    ],
+    "date": "2026-12-03",
+    "paperVersion": 1,
     "slug": "profile-cuts",
     "name": "Which lengths realize every increasing-root profile?",
     "revision": "262294fdafcf9b0983c0a044b581c9746dc5ccee",
@@ -30,6 +62,9 @@
     "collection": "round4",
     "sources": [
       "2612.05879"
+    ],
+    "followup": [
+      "profile-powers"
     ]
   },
   {
@@ -63,7 +98,7 @@
       "2612.05879"
     ],
     "followup": [
-      "profile-cuts"
+      "profile-powers"
     ]
   },
   {
@@ -1842,7 +1877,7 @@
       "2612.05879"
     ],
     "followup": [
-      "profile-cuts"
+      "profile-powers"
     ]
   },
   {
