@@ -80,6 +80,24 @@ $$\sum_j w_j j < u(D+1),\qquad \sum_j w_j c_j(t)\ge u(t+1)\quad(0\le t<D).$$
 
 Both have $\alpha=4$. The weighted totals on the left of the first inequality are $11D+8$ and $2D+1$. Both programs check the second inequality for **every** integer in its range. For any block of length $B$, put $t=\lfloor(B-1)/H\rfloor$. This block costs at least $c_j(t)$ at each requested count and exactly $t+1$ at $D$. Summing gives $uC(D)\le\sum_jw_j C(j)\le\sum_jw_j j<u(D+1)$ if all requests work. Then $D$ works too. This rules out the entire shared-final-block construction at these two profiles. It gives no obstruction for arbitrary permutations.
 
+## A reduction for permutations avoiding 132 or 213
+
+For a list of required counts and **one** forbidden count $d$, the block test is complete within the 132-avoiding permutations. The same holds separately for 213-avoiders. More generally it works when the graph joining pairs in increasing order can be built by disjoint unions and adding vertices adjacent to all existing vertices. Such graphs are called trivially perfect. The reduction can introduce extra counts other than $d$.
+
+Here is the proof. A 132 pattern has positions $i<j<k$ with values $\pi_i<\pi_k<\pi_j$. In its absence, write the word as $A\,M\,B$ at its maximum. Every entry of $A$ exceeds every entry of $B$. The graph is a disjoint union of the graph on $B$ and the graph on $A$ with one universal vertex added. Reverse-complementation exchanges 132 with 213 while preserving all root counts.
+
+Use the bounded-length partition recurrence in [Theorem 3.10, pages 22–23](https://arxiv.org/pdf/2612.05879v1#page=23) of the source. Increasing classes are cliques in the graph. Let $f_h(G)$ be the fewest cliques of size at most $h$ partitioning its vertices. The empty graph on zero vertices costs zero. Costs add under disjoint union. At a universal vertex extension with $s$ vertices in total the cost is
+
+$$f_h(G)=\max\{f_h(G-v),\lceil s/h\rceil\}.$$
+
+Indeed, insert the new vertex in a class with room, or open a new class if every class is full. In particular a $j$-root exists exactly when $f_{n/j}(G)\le j$.
+
+**Extract one list at capacity $H=n/d$.** Recurse through the construction. Combine lists at disjoint unions. When adding a universal vertex, keep the previous list if the old cost attains the maximum at $H$. Otherwise replace it by the one size $s$. The list starts empty. Its total size never exceeds the number of vertices. Its sum of rounded costs is exactly $f_H(G)$ at $H$ and at most $f_h(G)$ at **every** capacity $h$. This follows by induction since either branch of a maximum gives a lower bound even when a different branch wins at $h$.
+
+Use this list as the initial blocks, appending the unused entries as before. When $d$ fails, the extracted list has cost above $d$ at $H$, so the new word still excludes $d$. Every originally feasible count still works. The new word avoids 132 because an inversion must go from an earlier block to a lower block, leaving no smaller entry before its upper endpoint. For 213 use its reverse complement. Conversely every block witness belongs to the stated graph class.
+
+In particular, at each of the two outstanding lengths, a permutation realizing the missing profile **must contain both a 132 and a 213 pattern** and its increasing-pair graph cannot be trivially perfect. The recurrence is from the paper. Selecting the branches once for one exclusion is the step that permits simultaneous comparison at all other capacities.
+
 ## Replay
 
 Keep [profile-powers](../profile-powers/README.md) and [profile-sums](../profile-sums/README.md) as sibling directories. From this directory use Python 3.10+, Lean 4.37.1 and a C++17 compiler.
@@ -87,12 +105,14 @@ Keep [profile-powers](../profile-powers/README.md) and [profile-sums](../profile
 ```sh
 python3 -I -B verify.py
 python3 -I -B words.py
+python3 -I -B flatten.py
+lean -DwarningAsError=true Forest.lean
 lean -DwarningAsError=true Blocks.lean
 python3 -I -B survey.py > cuts.txt
 g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic replay.cpp -o replay
 ./replay < cuts.txt
 ```
 
-[verify.py](verify.py) checks the exceptional rows, including the failure of every two-block choice. [words.py](words.py) constructs actual classes and compares with an inversion-graph search on 2,680 block lists, with 9,060 root decisions and 597 additional grid checks. [Blocks.lean](Blocks.lean) checks the capacity arithmetic, reduction to endpoints, lifting and applying a weighted inequality, and the four displayed costs. The permutation arguments and finite survey are outside Lean.
+[verify.py](verify.py) checks the exceptional rows, including the failure of every two-block choice. [words.py](words.py) constructs actual classes and compares with an inversion-graph search on 2,680 block lists, with 9,060 root decisions and 597 additional grid checks. [Blocks.lean](Blocks.lean) checks the capacity arithmetic, reduction to endpoints, lifting and applying a weighted inequality, and the four displayed costs. [Forest.lean](Forest.lean) proves three facts about list extraction for the numerical recurrence. [flatten.py](flatten.py) checks all 23,234 permutations avoiding 132 at lengths 4, 6, 8, 9 and 10. In 37,748 tests an excluded count stays excluded while all originally feasible counts are preserved. These tests may use the same input word several times. The graph interpretation, permutation arguments and finite survey are outside Lean.
 
 [survey.py](survey.py) generates one row per residual length in ascending order. Each row starts with $n,p,q,r,\alpha$, then one boundary index per $(d,k)$ in lexicographic order, with the two omissions in order $Q,P$ when split. The LF stream has SHA-256 `580945103be814874a58162a6b29991d6fd7b8483cbb14ce96bbde2758808296`. [replay.cpp](replay.cpp) independently regenerates candidates by trial division and direct coefficient searches. It checks all 12,644,802 cuts by rounding to neighboring grid points and checks the separate block file using actual lengths. A row of that file starts with $n,D$ followed by `B` and the $t_i$, or `W` and $u,w_r,w_Q,w_P$. All coordinates before rounding are at most $10^{14}$. The three weights are below 10,000, so even the sum of three weighted costs fits signed 64-bit arithmetic. These results are proposed for review without a claim of priority.
