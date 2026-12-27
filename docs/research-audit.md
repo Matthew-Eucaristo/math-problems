@@ -1,5 +1,13 @@
 # Proof Index research audit · 27 December 2026
 
+## Q178 · A forbidden upward-closed profile
+
+**One expanded partial result.** The [question on page 33](https://arxiv.org/pdf/2612.05879v1#page=33) concerns all lengths. The [matching argument](https://matthew-eucaristo.github.io/math-problems/research.html#profile-sums) shows that every eligible divisor that is a sum of feasible counts must itself be feasible. This classifies profiles containing 2 and rules out one profile at every length twice a product of two distinct odd primes. The note constructs the other 17 profiles at each such length. The [earlier construction](https://matthew-eucaristo.github.io/math-problems/research.html#prime-strip-profiles) establishes the remaining positive cases below 30, so the first failure is at 30. Counts of questions and statuses are unchanged.
+
+[Section 5](https://arxiv.org/pdf/2612.05879v1#page=31) proves refinement by multiples and gives an exhaustive search at length 12. We use the same source version as below. Searches for increasing-root profiles, permutation root profiles, equitable coloring with Hall's theorem or semigroups, and the exact paper title did not identify a separate resolution on arXiv. This limited search does not establish priority. The upstream PR and catalog checks below apply to the same paper.
+
+Use `python3 -I -B scripts/check_research.py profile-sums prime-strip-profiles` for the local lemmas and constructors. The new Lean file checks four arithmetic implications. The incidence construction, Hall's theorem and classification are justified in the text. The Python search makes 204 decisions at lengths 30 and 42 and checks closure for all 46,232 permutations of lengths two through eight. Independently run `python3 -I -B problems/profile-sums/independent.py` for 306 decisions at lengths 30, 42 and 70 by inversion neighborhoods, plus Hall checks for all 91 possible two-by-three tables. The interactive display checks the same tables via `python3 scripts/check_padding_widget.py`.
+
 ## Q180, Q222 and Q182 · Increasing roots under pattern avoidance
 
 **Two proposed answers, one expanded partial result.** The index now has 220 questions (104 answers including earlier work with attribution, 41 partial results and 75 open here). Separately, 342 entries evaluate series by one theorem. Q222 groups both quantifiers and both inverse classes. It is the sole additional question. Q180 and Q182 were already indexed.

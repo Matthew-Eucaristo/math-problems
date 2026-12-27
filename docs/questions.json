@@ -3183,13 +3183,14 @@
       "page": 33,
       "section": "§5.2, realizable profiles",
       "question": "For which lengths n is every upward-closed subset of the proper nontrivial divisors realizable as the increasing-root counts of a permutation?",
-      "why": "With n = pᵃq the divisor lattice is covered by two chains. Every target has at most two minimal counts.",
-      "test": "A construction by redistributed value intervals realizes every profile for all such lengths with p and q distinct primes. A separate assignment search checks every construction at 6, 10, 12, 18 and 20.",
-      "slug": "prime-strip-profiles",
+      "why": "To combine a 2-root and a 3-root on 30 entries, give each of their five classes six slots. A matching fills them all. The same idea applies to any sum of feasible counts that divides the length.",
+      "test": "The first failure is at 30. For n = 2pq with odd primes p < q, exactly 17 of 18 upward-closed profiles occur. The one with minima 2 and p omits the forced count q. All profiles containing 2 are classified for every even length. The unrestricted classification remains open here.",
+      "slug": "profile-sums",
       "status": "Partial",
       "group": "Words & orders",
       "round": 3,
-      "number": 178
+      "number": 178,
+      "recent": true
     },
     {
       "id": "2612.05879",

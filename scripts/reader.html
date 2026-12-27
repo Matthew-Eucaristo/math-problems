@@ -196,6 +196,12 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 .rootCells [data-role=end]{background:#634276}
 #padKey{font-size:14px}
 #padDemo select,#slotDemo select{max-width:calc(100% - 8px)}
+#hallGrid{display:grid;grid-template-columns:1em repeat(3,minmax(0,1fr));gap:6px;margin:16px 0;text-align:center}
+#hallGrid b{align-self:center}
+#hallGrid div{display:flex;align-items:center;align-content:center;justify-content:center;flex-wrap:wrap;gap:3px;padding:5px;background:#fff;border-radius:6px;min-height:40px}
+#hallGrid div span{font:600 15px/1.6 var(--mono);color:white;width:1.45em;border-radius:4px}
+.keepRow{background:#245182}.keepCol{background:#19624c}
+#hallTable{margin-top:4px}
 </style>
 <nav><a href="#index">● &nbsp;Proof Index</a><span>Matthew Eucaristo &nbsp;/&nbsp; 27 Dec 2026</span><a href="#archive">Earlier notes ↓</a></nav>
 <main><div id="index">
@@ -250,6 +256,56 @@ all('button[data-name]').forEach(b=>b.onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b.nextElementSibling.textContent],{type:'text/plain;charset=utf-8'}));
  a.download=b.dataset.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 });
+// Q178. Each old class must keep six entries. A column gives four to the rows.
+if ($('profile-sums')) {
+ const demo=document.createElement('figure');
+ demo.id='hallDemo';
+ demo.className='wordDemo';
+ demo.innerHTML=`<div class="label">Q178 &nbsp; / &nbsp; Five classes from two partitions</div>
+ <h3>Which six entries should each class keep?</h3>
+ <p>Rows A and B each contain 15 entries. Columns C, D and E each contain 10. Each tile starts in both a row and a column. Its letter shows which class keeps it.</p>
+ <label>Row A in columns C, D, E<select id="hallTable"></select></label>
+ <div id="hallGrid" role="group" aria-label="Entries retained by each class"></div>
+ <output id="hallCount" aria-live="polite"></output>
+ <p>Blue entries stay with their row. Green entries stay with their column. Every group of six is a subset of one original increasing class, so it is still increasing.</p>`;
+ $('profile-sums').querySelector('h2').before(demo);
+ const select=$('hallTable');
+ for(let i=0;i<=10;i++)for(let j=0;j<=10;j++){
+   const k=15-i-j;
+   if(k>=0&&k<=10)select.add(new Option([i,j,k].join(' · '),[i,j,k].join(',')));
+ }
+ function showTable(){
+   const a=select.value.split(',').map(Number);
+   // Choose x_j in [max(0,a_j-6), min(4,a_j)] so that sum x_j = 6.
+   const x=a.map(v=>Math.max(0,v-6));
+   let left=6-x.reduce((u,v)=>u+v,0);
+   for(let j=0;j<3;j++){
+     const take=Math.min(left,Math.min(a[j],4)-x[j]);
+     x[j]+=take;
+     left-=take;
+   }
+   const letters='ABCDE', counts=[0,0,0,0,0];
+   let grid='<span></span><b>C</b><b>D</b><b>E</b>';
+   for(let r=0;r<2;r++){
+     grid+='<b>'+letters[r]+'</b>';
+     for(let j=0;j<3;j++){
+       const n=r?10-a[j]:a[j], kept=r?4-x[j]:x[j];
+       grid+='<div aria-label="'+letters[r]+' and '+letters[j+2]+', '+n+' entries">';
+       for(let k=0;k<n;k++){
+         const owner=k<kept?r:j+2;
+         counts[owner]++;
+         grid+='<span class="'+(owner<2?'keepRow':'keepCol')+'">'+letters[owner]+'</span>';
+       }
+       grid+='</div>';
+     }
+   }
+   $('hallGrid').innerHTML=grid;
+   $('hallCount').textContent=counts.map((v,i)=>letters[i]+' = '+v).join('  ·  ');
+ }
+ select.value='8,5,2';
+ select.onchange=showTable;
+ showTable();
+}
 // Q180 and Q222. Construct the padded word, including its forced classes.
 if ($('quantified-roots')) {
  const demo=document.createElement('figure');

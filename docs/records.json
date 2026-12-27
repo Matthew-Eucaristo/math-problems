@@ -9,6 +9,37 @@
     ],
     "date": "2026-12-03",
     "paperVersion": 1,
+    "slug": "profile-sums",
+    "name": "The first missing increasing-root profile occurs at length 30",
+    "revision": "a42b4f211aedc4d934352027738d17bbdc49e39c",
+    "files": [
+      "Hall.lean",
+      "README.md",
+      "independent.py",
+      "verify.py"
+    ],
+    "version": "4.37.1",
+    "question": "For which lengths n is every upward-closed subset of the proper nontrivial divisors realizable as the increasing-root counts of a permutation?",
+    "section": "§5.2, realizable profiles",
+    "answer": "The first failure is at 30. For n = 2pq with odd primes p < q, exactly 17 of 18 upward-closed profiles occur. The one with minima 2 and p omits the forced count q. All profiles containing 2 are classified for every even length. The unrestricted classification remains open here.",
+    "kind": "Partial",
+    "check": "Proposed partial classification. Lean checks the weight sum, the neighbor inequality under incidence hypotheses, the odd difference and a conditional contradiction at 30. The matching argument and constructions are written. A separate search uses inversion neighborhoods.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.05879"
+    ]
+  },
+  {
+    "id": "2612.05879",
+    "title": "Equitable Increasing Decompositions of Permutations",
+    "authors": [
+      "Mathilde Bouvel",
+      "Guillaume Fertin",
+      "Stéphane Vialette"
+    ],
+    "date": "2026-12-03",
+    "paperVersion": 1,
     "slug": "quantified-roots",
     "name": "Increasing roots at prime powers with a forbidden pattern",
     "revision": "9461199135d71490780c1f4b856b3e88f0cc1038",
@@ -1773,6 +1804,9 @@
     "collection": "round3",
     "sources": [
       "2612.05879"
+    ],
+    "followup": [
+      "profile-sums"
     ]
   },
   {

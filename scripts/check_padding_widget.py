@@ -96,6 +96,38 @@ def check_counts(page, slots):
     return tests
 
 
+def check_tables(page):
+    page.evaluate("location.hash='q178'")
+    page.click("#q178 .cta")
+    page.wait_for_selector("#hallGrid")
+    cases = page.evaluate("""()=>{
+      const input=document.querySelector('#hallTable');
+      const counts=[];
+      for(const option of input.options){
+        input.value=option.value;
+        input.dispatchEvent(new Event('change'));
+        const cells=Array.from(document.querySelectorAll('#hallGrid div'),el=>el.textContent);
+        if(document.documentElement.scrollWidth>innerWidth) throw Error('table overflow');
+        counts.push([input.value,cells,document.querySelector('#hallCount').textContent]);
+      }
+      return counts;
+    }""")
+    seen = set()
+    for label, cells, total in cases:
+        a = tuple(map(int, label.split(",")))
+        assert a not in seen and sum(a) == 15 and len(a) == 3
+        seen.add(a)
+        assert len(cells) == 6 and all(0 <= v <= 10 for v in a)
+        for i, cell in enumerate(cells):
+            row, column = divmod(i, 3)
+            assert len(cell) == (10 - a[column] if row else a[column])
+            assert set(cell) <= {"AB"[row], "CDE"[column]}
+        assert all("".join(cells).count(x) == 6 for x in "ABCDE")
+        assert total == "  ·  ".join(x + " = 6" for x in "ABCDE")
+    assert len(seen) == 91
+    return len(seen)
+
+
 def run():
     pad = runpy.run_path(str(PAD))
     slots = runpy.run_path(str(SLOTS))
@@ -110,7 +142,10 @@ def run():
             page.set_viewport_size({"width": width, "height": 900})
             a = check_padding(page, pad)
             b = check_counts(page, slots)
-            print(f"{width}px, {a} padding examples and {b} partition lists checked.")
+            c = check_tables(page)
+            print(
+                f"{width}px, {a} padding examples, {b} partition lists and {c} matching tables checked."
+            )
         assert not errors, errors
         browser.close()
 
