@@ -102,11 +102,13 @@ def check_lengths(page, full):
     page.click("#q178 .cta")
     page.wait_for_selector("#gridChoice")
     if full:
-        survey = runpy.run_path(str(ROOT / "problems" / "profile-powers" / "verify.py"))
+        survey = runpy.run_path(str(ROOT / "problems" / "profile-blocks" / "survey.py"))
         candidates = [r[0] for r in survey["candidates"](survey["LIMIT"])]
-        assert len(candidates) == 4900
+        assert len(candidates) == 105023
         assert page.evaluate("""ns=>ns.every(n=>{
             const a=profileDecision(n);
+            if(n===11190218702501||n===11376897279593)
+                return a.status==='unknown' && a.yes===null;
             return a.status==='finite' && a.yes;
         })""", candidates)
         seen = page.evaluate("""()=>{
@@ -127,19 +129,31 @@ def check_lengths(page, full):
                 hi = ((cell + 1) * j - 1) // 179339
                 expected.append(hi > lo)
             assert flags == expected and flags[0] and not all(flags)
-        print("All 4900 residual lengths and 862 boundary cells match.")
+        print("All 105023 residual lengths and 862 boundary cells match.")
     for n, expected in (
         (1, "general"), (30, "pair"), (315, "general"), (210, "pair"),
         (2448677, "finite"), (138707503, "triple"), (23589476713, "finite"),
-        (750168042778, "pair"), (750168042779, "unknown"),
+        (750168042778, "pair"), (750168042779, "finite"),
+        (11190218702501, "unknown"), (11376897279593, "unknown"),
+        (100000000000000, "general"),
         (0, "invalid"), ("-1", "invalid"), ("2.5", "invalid"),
-        (750168042780, "invalid"), ("", "invalid"),
+        (100000000000001, "invalid"), ("", "invalid"),
     ):
         page.fill("#powerN", str(n))
         assert page.locator("#powerVerdict").get_attribute("data-state") == expected, n
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
     page.locator("#powerExamples").get_by_text("138,707,503", exact=True).click()
     assert "2,783 = 1 × 1,331 + 2 × 529 + 2 × 197" in page.inner_text("#powerReason")
+    for j in [863, 17161, 50653, 179339]:
+        btn = page.locator(f'#slotCounts button[value="{j}"]')
+        btn.click()
+        assert btn.get_attribute("aria-pressed") == "true"
+        assert page.locator('#slotCounts [aria-pressed="true"]').count() == 1
+        fees = [1 + t*j//179339 for t in (2078, 3532, 173727)]
+        assert page.inner_text("#slotMath") == " + ".join(
+            f"{b:,}" for b in fees) + f" = {sum(fees):,}"
+        assert page.locator("#profileSlotResult").get_attribute("data-short") == str(j == 179339).lower()
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
     page.locator("#gridChoice").focus()
     page.keyboard.press("Home")
     assert page.inner_text("#gridIndex") == "1"

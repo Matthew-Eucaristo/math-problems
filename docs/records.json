@@ -9,6 +9,42 @@
     ],
     "date": "2026-12-03",
     "paperVersion": 1,
+    "slug": "profile-blocks",
+    "name": "Increasing-root profiles with a shared final block",
+    "revision": "745b0d945f9593455de81b4f23a47fa928359126",
+    "files": [
+      "Blocks.lean",
+      "Forest.lean",
+      "README.md",
+      "blocks.txt",
+      "flatten.py",
+      "replay.cpp",
+      "survey.py",
+      "verify.py",
+      "words.py"
+    ],
+    "version": "4.37.1",
+    "question": "For which lengths n is every upward-closed subset of the proper nontrivial divisors realizable as the increasing-root counts of a permutation?",
+    "section": "§5.2, realizable profiles",
+    "answer": "The rule decides all lengths through 11,190,218,702,500. Up to 100,000,000,000,000 only one profile at each of two lengths remains undecided here. Weighted inequalities rule out the shared final block there. A witness at either length must contain both patterns 132 and 213.",
+    "kind": "Partial",
+    "check": "Partial classification. Lean checks eight supporting statements. C++ independently enumerates 105,023 lengths and checks 12,644,802 cuts, 40 constructions and two limits of this method. The classification uses a written proof.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.05879"
+    ]
+  },
+  {
+    "id": "2612.05879",
+    "title": "Equitable Increasing Decompositions of Permutations",
+    "authors": [
+      "Mathilde Bouvel",
+      "Guillaume Fertin",
+      "Stéphane Vialette"
+    ],
+    "date": "2026-12-03",
+    "paperVersion": 1,
     "slug": "profile-powers",
     "name": "Increasing-root profiles outside two remaining families",
     "revision": "7d3b8ceb59fc0ffc5d22d354c070ba3bb88c0f87",
@@ -29,6 +65,9 @@
     "collection": "round4",
     "sources": [
       "2612.05879"
+    ],
+    "followup": [
+      "profile-blocks"
     ]
   },
   {
@@ -64,7 +103,7 @@
       "2612.05879"
     ],
     "followup": [
-      "profile-powers"
+      "profile-blocks"
     ]
   },
   {
@@ -98,7 +137,7 @@
       "2612.05879"
     ],
     "followup": [
-      "profile-powers"
+      "profile-blocks"
     ]
   },
   {
@@ -1877,7 +1916,7 @@
       "2612.05879"
     ],
     "followup": [
-      "profile-powers"
+      "profile-blocks"
     ]
   },
   {

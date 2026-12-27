@@ -222,9 +222,12 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 @media(max-width:480px){#lengthDots{grid-template-columns:repeat(4,minmax(0,1fr))}#lengthDots button{font-size:11px}}
 @media(max-width:365px){#lengthDots{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #powerN{width:12em;margin-left:6px}
+#slotCounts button[aria-pressed="true"]{color:white;background:#116047}
+#slotMath{background:white;padding:12px 14px;border-radius:8px;font:15px/1.6 var(--mono);overflow-wrap:anywhere}
+#profileSlotResult[data-short="true"]{color:#85340e}
 #gridIndex{display:inline;margin:0}
-#powerExamples{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
-#powerExamples button{padding:6px 9px;font-size:14px}
+#slotCounts,#powerExamples{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+#slotCounts button,#powerExamples button{padding:6px 9px;font-size:14px}
 #powerAnswer{background:white;border-radius:8px;padding:14px 16px;margin:12px 0;overflow-wrap:anywhere}
 #powerAnswer p{margin:7px 0 0}
 #powerFactors,#gridEnds{font:14px/1.6 var(--mono)}
@@ -323,7 +326,7 @@ function profileLength(n,limit=1000000){
 }
 // Q178. In the extended range a third additive generator can matter.
 function profileDecision(n){
- const edge=750168042779;
+ const edge=100000000000000;
  const a=profileLength(n,edge);
  if(!a)return null;
  const {primes,powers,forced}=a;
@@ -339,21 +342,21 @@ function profileDecision(n){
      if(rem%r===0)return {...a,status:"triple",yes:false,terms:[d,x,y,rem/r]};
    }
  }
- if(n===edge)return {...a,status:"unknown",yes:null};
+ if(n===11190218702501||n===11376897279593)return {...a,status:"unknown",yes:null};
  return {...a,status:"finite"};
 }
-if ($('profile-powers')) {
+if ($('profile-blocks')) {
  const demo=document.createElement('figure');
  demo.className='wordDemo';demo.id='powerDemo';
  demo.innerHTML=`<div class="label">Q178 &nbsp; / &nbsp; Profile test</div>
  <h3>Which lengths allow every profile?</h3>
- <p>Enter a length from 1 to 750,168,042,778. Try the next number to explore the unresolved case.</p>
- <label>Length <input inputmode="numeric" id="powerN" value="2448677" maxlength="14"></label>
+ <p>Enter a length from 1 to 100,000,000,000,000. Two lengths in this range still have one undecided profile each.</p>
+ <label>Length <input inputmode="numeric" id="powerN" value="750168042779"></label>
  <div id="powerExamples"></div>
  <div id="powerAnswer" aria-live="polite"><div id="powerFactors"></div>
  <output id="powerVerdict"></output><p id="powerReason"></p></div>
  <a href="#profile-cuts">Earlier proof and explorer through one million →</a>`;
- const article=$('profile-powers');
+ const article=$('profile-blocks');
  article.querySelector('h2').before(demo);
  const fmt=n=>n.toLocaleString('en-US');
  const field=$('powerN'),verdict=$('powerVerdict');
@@ -366,7 +369,7 @@ if ($('profile-powers')) {
    $('powerFactors').textContent='';
    verdict.dataset.state=a?a.status:'invalid';
    if(!a){
-     verdict.textContent='Enter a whole number from 1 to 750,168,042,779 without commas.';
+     verdict.textContent='Enter a whole number from 1 to 100,000,000,000,000 without commas.';
      why.textContent='';return;
    }
    $('powerFactors').textContent=n===1?'No prime factors':'Prime powers   '+a.powers.map(fmt).join(' × ');
@@ -378,14 +381,14 @@ if ($('profile-powers')) {
      const [d,x,y,z]=a.terms;
      why.textContent=fmt(d)+' = '+[x,y,z].map((t,i)=>fmt(t)+' × '+fmt(a.powers[i])).join(' + ')+'. All three powers force a count outside their upward closure. Pair tests alone miss it.';
    }else if(a.status==='finite'){
-     why.textContent='No forced extra count by addition. This length is among the 4,900 checked by the finite certificate.';
+     why.textContent='No forced extra count by addition. This length is among the 105,021 residual lengths settled by the finite certificates.';
    }else if(a.status==='unknown'){
-     why.textContent='The additive tests pass, but no open interval works for all three grids. The diagram below shows why.';
+     why.textContent='The additive tests pass. Can the three powers above occur together without '+fmt(n/a.primes.reduce((x,y)=>x*y,1))+' classes? The weighted bound rules out a shared final block. Other permutations remain possible candidates.';
    }else{
      why.textContent=a.primes.length<3?'The construction works with at most two distinct primes.':'No additive obstruction. The general proof covers this exponent pattern.';
    }
  }
- for(const n of [315,2448677,138707503,750168042779]){
+ for(const n of [315,2448677,138707503,750168042779,11190218702501,11376897279593]){
    const b=document.createElement('button');b.textContent=fmt(n);
    b.onclick=()=>{field.value=n;show()};
    $('powerExamples').append(b);
@@ -393,8 +396,8 @@ if ($('profile-powers')) {
  field.oninput=show;show();
  const view=document.createElement('figure');
  view.className='wordDemo';view.id='profileGridDemo';
- view.innerHTML=`<div class="label">Q178 &nbsp; / &nbsp; The next length</div>
- <h3>Why the cut test stops at 750,168,042,779</h3>
+ view.innerHTML=`<div class="label">Q178 &nbsp; / &nbsp; An earlier limit</div>
+ <h3>Why one cut cannot handle 750,168,042,779</h3>
  <p>Divide the unit interval into 179,339 equal cells. Each grid has points at multiples of 1 divided by its count. A cut requires all three grids to have points strictly inside the same cell.</p>
  <label>Point <output id="gridIndex"></output> of 862 on the first grid
  <input type="range" id="gridChoice" min="1" max="862" value="3"></label>
@@ -421,6 +424,30 @@ if ($('profile-powers')) {
    $('gridMiss').textContent='Missing from this cell — '+missing.join(' and ')+'.';
  }
  slider.oninput=draw;draw();
+ const table=document.createElement('figure');
+ table.className='wordDemo';table.id='profileSlotDemo';
+ table.innerHTML=`<div class="label">Q178 &nbsp; / &nbsp; A different permutation</div>
+ <h3>Where does the extra class come from?</h3>
+ <p>At 750,168,042,779 entries, choose a class count. Each of the three blocks needs its own classes. Round each requirement up before adding. A final run of 8,365,919 entries fills the empty places.</p>
+ <div id="slotCounts"></div>
+ <div aria-live="polite"><p id="slotSize"></p><div id="slotMath"></div><output id="profileSlotResult"></output></div>`;
+ view.after(table);
+ function slots(j){
+   const h=750168042779/j;
+   const fees=[8692192959,14774218253,726693265648].map(b=>Math.ceil(b/h));
+   const total=fees.reduce((x,y)=>x+y,0);
+   for(const el of $('slotCounts').children)el.setAttribute('aria-pressed',String(+el.value===j));
+   $('slotSize').textContent=fmt(h)+' entries per class';
+   $('slotMath').textContent=fees.map(fmt).join(' + ')+' = '+fmt(total);
+   $('profileSlotResult').dataset.short=String(total>j);
+   $('profileSlotResult').textContent=total>j?'One class short. Only '+fmt(j)+' available.':'All '+fmt(j)+' classes fit.';
+ }
+ for(const j of [863,17161,50653,179339]){
+   const b=document.createElement('button');
+   b.textContent=fmt(j);b.value=String(j);b.onclick=()=>slots(j);
+   $('slotCounts').append(b);
+ }
+ slots(179339);
 }
 if ($('profile-cuts')) {
  const demo=document.createElement('figure');

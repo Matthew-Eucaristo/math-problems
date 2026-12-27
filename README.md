@@ -22,9 +22,9 @@ problems/
 
 ### 27 December 2026
 
-The [homepage](https://matthew-eucaristo.github.io/math-problems/) lists all 562 entries. Its 220 questions comprise 104 answers including earlier work with attribution, 41 partial results and 75 open questions here. The remaining 342 entries evaluate different series by one theorem. The [paper notes tab](https://matthew-eucaristo.github.io/math-problems/?view=notes) counts 172 notes on 121 papers separately. These views overlap.
+The [homepage](https://matthew-eucaristo.github.io/math-problems/) lists all 562 entries. Its 220 questions comprise 104 answers including earlier work with attribution, 41 partial results and 75 open questions here. The remaining 342 entries evaluate different series by one theorem. The [paper notes tab](https://matthew-eucaristo.github.io/math-problems/?view=notes) counts 173 notes on 121 papers separately. These views overlap.
 
-[Q178 now has a decision rule through 750,168,042,778](https://matthew-eucaristo.github.io/math-problems/research.html#profile-powers). The [proof and certificate checker](problems/profile-powers/) reduce the remaining question to two exponent patterns and show why the next length needs more work.
+[Test Q178 through 100,000,000,000,000](https://matthew-eucaristo.github.io/math-problems/research.html#profile-blocks). The [proof and certificate checker](problems/profile-blocks/) cover the entire range except one undecided profile at each of two lengths. Try 750,168,042,779 to see how a final increasing block resolves the earlier boundary.
 
 [Test any length through one million in Q178](docs/research.html#profile-cuts). The [expanded partial classification](problems/profile-cuts/) covers all lengths with at most two or at least four distinct prime factors, and all squarefree lengths. The Python and C++ programs agree on every length in the finite range.
 
@@ -164,6 +164,7 @@ The [source audit](docs/research-audit.md) records the scope of verification, PD
 | [`permutohedron-nmp-failure-thresholds`](problems/permutohedron-nmp-failure-thresholds/) | Failure Thresholds for the Normalized Matching Property on the Permutohedron Face Lattice (`arXiv:2611.34537`) | [`Matthew-Eucaristo/permutohedron-nmp-failure-thresholds`](https://github.com/Matthew-Eucaristo/permutohedron-nmp-failure-thresholds) |
 | [`picf-nondegenerate`](problems/picf-nondegenerate/) | Non-degenerate periodic integer continued fractions of √m exist for every period length | [`Matthew-Eucaristo/picf-nondegenerate`](https://github.com/Matthew-Eucaristo/picf-nondegenerate) |
 | [`pisano-defective-moduli`](problems/pisano-defective-moduli/) | Which moduli miss Fibonacci block differences? ([arXiv:2612.29266](https://arxiv.org/abs/2612.29266)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#pisano-defective-moduli) |
+| [`profile-blocks`](problems/profile-blocks/) | Increasing-root profiles with a shared final block ([arXiv:2612.05879](https://arxiv.org/abs/2612.05879v1)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/research.html#profile-blocks) |
 | [`profile-powers`](problems/profile-powers/) | Increasing-root profiles outside two remaining families ([arXiv:2612.05879](https://arxiv.org/abs/2612.05879v1)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/research.html#profile-powers) |
 | [`profile-cuts`](problems/profile-cuts/) | Which lengths realize every increasing-root profile? ([arXiv:2612.05879](https://arxiv.org/abs/2612.05879v1)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/research.html#profile-cuts) |
 | [`profile-sums`](problems/profile-sums/) | The first missing increasing-root profile occurs at length 30 ([arXiv:2612.05879](https://arxiv.org/abs/2612.05879v1)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/research.html#profile-sums) |
