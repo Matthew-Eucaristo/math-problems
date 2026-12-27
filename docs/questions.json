@@ -3184,7 +3184,7 @@
       "section": "§5.2, realizable profiles",
       "question": "For which lengths n is every upward-closed subset of the proper nontrivial divisors realizable as the increasing-root counts of a permutation?",
       "why": "A cut can have too few entries available to cross it. Inserting the next block directly into value order allows several desired partitions to share the same positions.",
-      "test": "Every length with at most two distinct prime factors works. No length with four or more works. The three-prime squarefree case has a test by nonnegative sums. Through 1,000,000 exactly 393,793 lengths work. Some odd lengths with three primes and repeated factors remain unsettled in general.",
+      "test": "Every length with at most two distinct prime factors works. No length with four or more works. The three-prime squarefree case has a test by nonnegative sums. Through 1,000,000 exactly 393,793 lengths work. Addition first needs three distinct counts to exclude a profile at length 138,707,503. Some odd lengths with three primes and repeated factors remain unsettled in general.",
       "slug": "profile-cuts",
       "status": "Partial",
       "group": "Words & orders",

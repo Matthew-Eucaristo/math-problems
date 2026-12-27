@@ -242,7 +242,7 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <div id="cards"><section class="card" id="q178" data-round="3" data-recent="1" data-group="Words &amp; orders" data-status="Partial">
 <div class="label"><a href="#q178">Q178</a><b class="Partial">Partial</b>Words &amp; orders</div>
 <h3>For which lengths n is every upward-closed subset of the proper nontrivial divisors realizable as the increasing-root counts of a permutation?</h3>
-<p>Every length with at most two distinct prime factors works. No length with four or more works. The three-prime squarefree case has a test by nonnegative sums. Through 1,000,000 exactly 393,793 lengths work. Some odd lengths with three primes and repeated factors remain unsettled in general.</p>
+<p>Every length with at most two distinct prime factors works. No length with four or more works. The three-prime squarefree case has a test by nonnegative sums. Through 1,000,000 exactly 393,793 lengths work. Addition first needs three distinct counts to exclude a profile at length 138,707,503. Some odd lengths with three primes and repeated factors remain unsettled in general.</p>
 <details><summary>Approach and source</summary><p>A cut can have too few entries available to cross it. Inserting the next block directly into value order allows several desired partitions to share the same positions.</p>
 <p>Equitable Increasing Decompositions of Permutations<br>Mathilde Bouvel, Guillaume Fertin, Stéphane Vialette · 2026-12-03</p></details>
 <footer><a class="cta" href="#profile-cuts">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.05879v1#page=33" target="_blank" rel="noopener noreferrer">2612.05879v1 · p. 33 ↗</a><span>§5.2, realizable profiles</span></footer></section>
@@ -8075,7 +8075,7 @@ if __name__ == &quot;__main__&quot;:
 <a class="back" href="#index">← Question index</a>
 <div class="label">2612.05879v1 · §5.2, realizable profiles <a href="#q178">Q178</a></div>
 <h1>Which lengths realize every increasing-root profile?</h1>
-<aside><b>Verification scope</b><br>Proposed partial classification. Lean checks six arithmetic steps. The general proofs are written. Python and C++ independently check the finite classification through one million. A direct search recovers 276 sample profiles. <a href="#profile-cuts-files">Source files ↓</a></aside>
+<aside><b>Verification scope</b><br>Partial classification with written proofs. Lean checks six arithmetic steps and a three-count example. Independent implementations check the first million lengths and the first additive obstruction requiring three distinct counts. A direct search recovers 276 sample profiles. <a href="#profile-cuts-files">Source files ↓</a></aside>
 <p><strong>Partial classification for Q178.</strong> <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.05879v1#page=33">Bouvel, Fertin and Vialette, page 33</a> ask which lengths realize every upward-closed set of increasing-root counts. Here are proposed answers for several infinite families and a finite classification through one million. The proofs use a construction that interleaves values from adjacent blocks and the <a href="#profile-sums">earlier addition theorem</a>.</p>
 <p>A <strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-root</strong> of a permutation of length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> partitions its entries into <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> increasing subsequences of size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">n/k</annotation></semantics></math>. Call a count eligible if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> divides <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>&lt;</mo><mi>k</mi><mo>&lt;</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">1&lt;k&lt;n</annotation></semantics></math>. The <strong>profile</strong> lists the eligible counts that work. It is upward closed under divisibility because a class can be cut into equally long pieces. Call a length <strong>universal for profiles</strong> if every such set occurs, allowing a different permutation for each set. This differs from testing every divisor on a single permutation.</p>
 <h2 id="profile-cuts-results-at-a-glance">Results at a glance</h2>
@@ -8084,6 +8084,7 @@ if __name__ == &quot;__main__&quot;:
 <li>No <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> with <strong>four or more distinct prime factors</strong> is universal for profiles.</li>
 <li>For three primes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mi>q</mi><mo>&lt;</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">p&lt;q&lt;r</annotation></semantics></math>, exactly <strong>18 of 18</strong> upward-closed sets occur at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mi>p</mi><mi>q</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">n=pqr</annotation></semantics></math> if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> cannot be written <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>p</mi><mo>+</mo><mi>y</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">xp+yq</annotation></semantics></math> for nonnegative integers <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,y</annotation></semantics></math>. Otherwise exactly <strong>17 of 18</strong> occur. The exception has minima <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>,</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p,q</annotation></semantics></math>.</li>
 <li>More generally, at any length, the eligible divisors expressible as nonnegative combinations of <strong>two</strong> eligible counts form a realizable profile. These are exactly the counts forced by that pair.</li>
+<li>We characterize all obstructions from addition. The first one needing three distinct counts occurs at <strong>138,707,503</strong>. The general sufficiency of avoiding additive obstructions remains open here.</li>
 <li>Through <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mspace width="0.167em"></mspace><mn>000</mn><mspace width="0.167em"></mspace><mn>000</mn></mrow><annotation encoding="application/x-tex">1\,000\,000</annotation></semantics></math> there are <strong>393,793</strong> universal lengths and <strong>606,207</strong> obstructed lengths. Two programs agree on every length. This finite result uses the written theorems below.</li>
 </ul>
 <p>For example, 30 fails because <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>=</mo><mn>2</mn><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">5=2+3</annotation></semantics></math>, while 105 succeeds because 7 is a gap for 3 and 5. The <a href="#profile-sums">earlier matching note</a> explains why sums matter. The remaining general case involves three odd primes with repeated factors.</p>
@@ -8170,7 +8171,58 @@ B_i=\max_{j\in K}\bigl((-iL)\bmod (n/j)\bigr).</annotation></semantics></math></
 </tr>
 </tbody>
 </table>
-<p>All 303,435 cut tests succeed. A failed test would leave that method inconclusive. We have no proof that the full-power obstruction is the only one at arbitrary lengths. To narrow the remaining cases, write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><msup><mi>p</mi><mi>α</mi></msup><msup><mi>q</mi><mi>β</mi></msup><msup><mi>r</mi><mi>γ</mi></msup></mrow><annotation encoding="application/x-tex">n=p^\alpha q^\beta r^\gamma</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mi>q</mi><mo>&lt;</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">p&lt;q&lt;r</annotation></semantics></math>. If no full power is forced then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>r</mi><mi>γ</mi></msup><mo>&lt;</mo><mi>p</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">r^\gamma&lt;pq</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>q</mi><mi>β</mi></msup><mo>&lt;</mo><mi>p</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">q^\beta&lt;pr</annotation></semantics></math> by the same residue argument as for four primes. Thus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\gamma=1</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>≤</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\beta\le2</annotation></semantics></math>, since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>r</mi><mn>2</mn></msup><mo>&gt;</mo><mi>p</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">r^2&gt;pq</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>q</mi><mn>3</mn></msup><mo>&gt;</mo><msup><mi>p</mi><mn>2</mn></msup><mi>q</mi><mo>&gt;</mo><mi>p</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">q^3&gt;p^2q&gt;pr</annotation></semantics></math>. Also <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">p=2</annotation></semantics></math> is already ruled out by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>q</mi><mo>+</mo><mn>2</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">r=q+2t</annotation></semantics></math>. The unsettled family lies among odd lengths <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mi>α</mi></msup><msup><mi>q</mi><mi>β</mi></msup><mi>r</mi></mrow><annotation encoding="application/x-tex">p^\alpha q^\beta r</annotation></semantics></math> with repeated factors passing those tests.</p>
+<p>All 303,435 cut tests succeed. A failed test would leave that method inconclusive. The full-power test suffices in this finite range. The next section shows where it first misses a failure due to addition. To narrow the remaining cases, write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><msup><mi>p</mi><mi>α</mi></msup><msup><mi>q</mi><mi>β</mi></msup><msup><mi>r</mi><mi>γ</mi></msup></mrow><annotation encoding="application/x-tex">n=p^\alpha q^\beta r^\gamma</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mi>q</mi><mo>&lt;</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">p&lt;q&lt;r</annotation></semantics></math>. If no full power is forced then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>r</mi><mi>γ</mi></msup><mo>&lt;</mo><mi>p</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">r^\gamma&lt;pq</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>q</mi><mi>β</mi></msup><mo>&lt;</mo><mi>p</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">q^\beta&lt;pr</annotation></semantics></math> by the same residue argument as for four primes. Thus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\gamma=1</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>≤</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\beta\le2</annotation></semantics></math>, since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>r</mi><mn>2</mn></msup><mo>&gt;</mo><mi>p</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">r^2&gt;pq</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>q</mi><mn>3</mn></msup><mo>&gt;</mo><msup><mi>p</mi><mn>2</mn></msup><mi>q</mi><mo>&gt;</mo><mi>p</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">q^3&gt;p^2q&gt;pr</annotation></semantics></math>. Also <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">p=2</annotation></semantics></math> is already ruled out by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>q</mi><mo>+</mo><mn>2</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">r=q+2t</annotation></semantics></math>. The unsettled family lies among odd lengths <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mi>α</mi></msup><msup><mi>q</mi><mi>β</mi></msup><mi>r</mi></mrow><annotation encoding="application/x-tex">p^\alpha q^\beta r</annotation></semantics></math> with repeated factors passing those tests.</p>
+<h2 id="profile-cuts-exactly-when-addition-gives-an-obstruction">Exactly when addition gives an obstruction</h2>
+<p>At length <strong>138,707,503</strong>, check the requests 1331, 529 and 197. Their upward closure omits 2783, yet</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2783</mn><mo>=</mo><mn>1331</mn><mo>+</mo><mn>2</mn><mo>⋅</mo><mn>529</mn><mo>+</mo><mn>2</mn><mo>⋅</mo><mn>197</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">2783=1331+2\cdot529+2\cdot197.</annotation></semantics></math></p>
+<p>It is the first length where addition detects a missing profile but no choice of just two distinct counts can do so. Repetitions are allowed in both tests. Here is how to check this without listing all the profiles.</p>
+<h3 id="profile-cuts-lift-the-missing-divisor">Lift the missing divisor</h3>
+<p>An <strong>additive obstruction</strong> is a sum of eligible counts equal to an eligible <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>, with no summand dividing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>. The upward closure of the summands omits <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>, which the addition theorem forces. Conversely any failure of an upward-closed set to contain an eligible sum of its members has this form.</p>
+<p>For a prime <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>∣</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">p\mid n</annotation></semantics></math> write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>p</mi></msub><annotation encoding="application/x-tex">P_p</annotation></semantics></math> for its full power in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>. For a subset <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> of at least two distinct prime factors, put</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>S</mi></msub><mo>=</mo><mfrac><mi>n</mi><mrow><munder><mo>∏</mo><mrow><mi>p</mi><mo>∈</mo><mi>S</mi></mrow></munder><mi>p</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">D_S=\frac{n}{\prod_{p\in S}p}.</annotation></semantics></math></p>
+<p><strong>Test.</strong> An additive obstruction exists exactly when some <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>S</mi></msub><annotation encoding="application/x-tex">D_S</annotation></semantics></math> is a nonnegative integer combination of the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>p</mi></msub><annotation encoding="application/x-tex">P_p</annotation></semantics></math> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>∈</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">p\in S</annotation></semantics></math>. An obstruction using at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> distinct counts needs only subsets of size at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>.</p>
+<p>Indeed, given an obstructing sum, for each distinct summand <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> choose one prime <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> whose exponent in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> exceeds its exponent in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>. Collect the chosen primes in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>. Then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>∣</mo><msub><mi>D</mi><mi>S</mi></msub></mrow><annotation encoding="application/x-tex">d\mid D_S</annotation></semantics></math>, since for each chosen prime the exponent in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> falls short of the full exponent. Multiply the whole sum by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>S</mi></msub><mi>/</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">D_S/d</annotation></semantics></math>. Each scaled term is now a multiple of its chosen full power, since the exponent in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>S</mi></msub><annotation encoding="application/x-tex">D_S</annotation></semantics></math> is just one short of full. A single chosen prime is impossible since its full power does not divide <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>S</mi></msub><annotation encoding="application/x-tex">D_S</annotation></semantics></math>. Conversely, the proposed combination itself gives an obstruction. Its sum is automatically greater than 1 and less than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>. No participating power divides the sum, and all are proper divisors of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>.</p>
+<h3 id="profile-cuts-at-most-four-tests-for-three-primes">At most four tests for three primes</h3>
+<p>For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>p</mi><mo>,</mo><mi>q</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">S=\{p,q\}</annotation></semantics></math>, write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><msup><mi>p</mi><mi>a</mi></msup><msup><mi>q</mi><mi>b</mi></msup><mi>m</mi></mrow><annotation encoding="application/x-tex">n=p^a q^b m</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> coprime to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">pq</annotation></semantics></math>. The test is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mrow><mi>a</mi><mo>−</mo><mn>1</mn></mrow></msup><msup><mi>q</mi><mrow><mi>b</mi><mo>−</mo><mn>1</mn></mrow></msup><mi>m</mi><mo>=</mo><mi>x</mi><msup><mi>p</mi><mi>a</mi></msup><mo>+</mo><mi>y</mi><msup><mi>q</mi><mi>b</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">p^{a-1}q^{b-1}m=xp^a+yq^b.</annotation></semantics></math></p>
+<p>Reduction modulo <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>q</mi><mrow><mi>b</mi><mo>−</mo><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">q^{b-1}</annotation></semantics></math> forces that power to divide <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>, and similarly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mrow><mi>a</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>∣</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">p^{a-1}\mid y</annotation></semantics></math>. Dividing out gives exactly the test <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>∈</mo><mo stretchy="false" form="prefix">⟨</mo><mi>p</mi><mo>,</mo><mi>q</mi><mo stretchy="false" form="postfix">⟩</mo></mrow><annotation encoding="application/x-tex">m\in\langle p,q\rangle</annotation></semantics></math>, where brackets denote nonnegative integer combinations. Conversely scale the two coefficients back.</p>
+<p>For three distinct primes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mi>q</mi><mo>&lt;</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">p&lt;q&lt;r</annotation></semantics></math> the three pair tests therefore check each full power against the other two primes. If all three fail to give an obstruction, we already proved that <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><msup><mi>p</mi><mi>α</mi></msup><msup><mi>q</mi><mi>β</mi></msup><mi>r</mi></mrow><annotation encoding="application/x-tex">n=p^\alpha q^\beta r</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>≤</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\beta\le2</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> odd. Only one test remains:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mrow><mi>α</mi><mo>−</mo><mn>1</mn></mrow></msup><msup><mi>q</mi><mrow><mi>β</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>∈</mo><mo stretchy="false" form="prefix">⟨</mo><msup><mi>p</mi><mi>α</mi></msup><mo>,</mo><msup><mi>q</mi><mi>β</mi></msup><mo>,</mo><mi>r</mi><mo stretchy="false" form="postfix">⟩</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">p^{\alpha-1}q^{\beta-1}\in\langle p^\alpha,q^\beta,r\rangle.</annotation></semantics></math></p>
+<p>All three coefficients must be positive in any representation, since using fewer would have given a pair obstruction. This requires <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\beta=2</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\alpha\ge3</annotation></semantics></math>. Indeed if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\beta=1</annotation></semantics></math> the target is below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>p</mi><mi>α</mi></msup><annotation encoding="application/x-tex">p^\alpha</annotation></semantics></math>, and otherwise for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>≤</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\alpha\le2</annotation></semantics></math> it is below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>q</mi><mn>2</mn></msup><annotation encoding="application/x-tex">q^2</annotation></semantics></math>. Thus the four tests exhaust the obstructions <strong>from addition</strong>. Whether passing them always gives universality is a separate question.</p>
+<h3 id="profile-cuts-the-first-obstruction-needing-three-counts">The first obstruction needing three counts</h3>
+<p>For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><msup><mn>11</mn><mn>3</mn></msup><mo>⋅</mo><msup><mn>23</mn><mn>2</mn></msup><mo>⋅</mo><mn>197</mn></mrow><annotation encoding="application/x-tex">n=11^3\cdot23^2\cdot197</annotation></semantics></math> the three pair tests fail to produce an obstruction. The least possible nonnegative coefficients of the first generator come from reducing modulo the second.</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Target</th>
+<th style="text-align: right;">Generators</th>
+<th style="text-align: right;">Least first coefficient</th>
+<th style="text-align: right;">First contribution alone</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1331</td>
+<td style="text-align: right;">23, 197</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">1725</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">529</td>
+<td style="text-align: right;">11, 197</td>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">726</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">197</td>
+<td style="text-align: right;">11, 23</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">220</td>
+</tr>
+</tbody>
+</table>
+<p>Each contribution is too large. The triple test succeeds by the displayed sum for 2783. Thus even testing <strong>all pairs of eligible counts</strong> would miss this failure.</p>
+<p>For minimality, lengths with at most two distinct prime factors are universal, and four or more always have a pair obstruction. Set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mn>138</mn><mspace width="0.167em"></mspace><mn>707</mn><mspace width="0.167em"></mspace><mn>503</mn></mrow><annotation encoding="application/x-tex">M=138\,707\,503</annotation></semantics></math>. It remains to enumerate only <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mi>α</mi></msup><msup><mi>q</mi><mn>2</mn></msup><mi>r</mi><mo>≤</mo><mi>M</mi></mrow><annotation encoding="application/x-tex">p^\alpha q^2 r\le M</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\alpha\ge3</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mi>q</mi><mo>&lt;</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">p&lt;q&lt;r</annotation></semantics></math>. In particular <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mn>6</mn></msup><mo>&lt;</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>p</mi><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><mo>&lt;</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">p^6&lt;(pq)^3&lt;n</annotation></semantics></math> and the pair tests require <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&lt;</mo><mi>p</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">r&lt;pq</annotation></semantics></math> to avoid an obstruction. <a href="#profile-cuts-addition.py">addition.py</a> checks 6,170 tuples with those bounds by modular inverses. Its second search starts at odd primes, uses <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≤</mo><mi>M</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mn>3</mn><mn>3</mn></msup><mo>⋅</mo><msup><mn>5</mn><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r\le M/(3^3\cdot5^2)</annotation></semantics></math> without the restriction <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&lt;</mo><mi>p</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">r&lt;pq</annotation></semantics></math>, and tries coefficients directly on 84,287 tuples. Both find the same 13 lengths escaping the pair obstructions in this family. Only <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> has a triple obstruction. This minimality is computer-assisted. The script also compares the lift with a direct sum test at every length through 2,500.</p>
 <h2 id="profile-cuts-reproduce-and-inspect">Reproduce and inspect</h2>
 <p>Run from this directory with Python 3.10+, a C++17 compiler and Lean 4.37.1. Keep the adjacent <a href="#profile-sums">profile-sums</a> folder for the direct search.</p>
 <div class="sourceCode" id="profile-cuts-cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="profile-cuts-cb1-1"><a href="#profile-cuts-cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">lean</span> <span class="at">-DwarningAsError</span><span class="op">=</span>true Cuts.lean</span>
@@ -8178,12 +8230,13 @@ B_i=\max_{j\in K}\bigl((-iL)\bmod (n/j)\bigr).</annotation></semantics></math></
 <span id="profile-cuts-cb1-3"><a href="#profile-cuts-cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">g++</span> <span class="at">-std</span><span class="op">=</span>c++17 <span class="at">-O2</span> <span class="at">-Wall</span> <span class="at">-Wextra</span> <span class="at">-Werror</span> <span class="at">-pedantic</span> survey.cpp <span class="at">-o</span> survey</span>
 <span id="profile-cuts-cb1-4"><a href="#profile-cuts-cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">./survey</span> <span class="op">&gt;</span> cpp.bits</span>
 <span id="profile-cuts-cb1-5"><a href="#profile-cuts-cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cmp</span> python.bits cpp.bits</span>
-<span id="profile-cuts-cb1-6"><a href="#profile-cuts-cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> <span class="at">-B</span> independent.py</span></code></pre></div>
+<span id="profile-cuts-cb1-6"><a href="#profile-cuts-cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> <span class="at">-B</span> independent.py</span>
+<span id="profile-cuts-cb1-7"><a href="#profile-cuts-cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> <span class="at">-B</span> addition.py</span></code></pre></div>
 <p>Bit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> (starting at 1) is 1 for a universal length and 0 for an obstruction. The output ends with a newline. Python uses a prime sieve, modular inverses and remainder tests. <a href="#profile-cuts-survey.cpp">survey.cpp</a> uses trial division and direct searches for nonnegative coefficients. It compares the last grid points at or below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mi>/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">i/k</annotation></semantics></math> and the first grid points at or above <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">(i-1)/k</annotation></semantics></math> for each grid of spacing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>j</mi></mrow><annotation encoding="application/x-tex">1/j</annotation></semantics></math>. The smallest of the former must be at least the largest of the latter and strictly above <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mi>i</mi><mi>d</mi><mi>/</mi><mi>k</mi><mo stretchy="false" form="postfix">⌋</mo><mi>/</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">\lfloor id/k\rfloor/d</annotation></semantics></math>. These are exactly (1) after dividing lengths by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>. Including multiples of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> is harmless as both endpoints are already on those grids.</p>
-<p><a href="#profile-cuts-verify.py">verify.py</a> also checks explicit partitions, actual exposed entries and the two-generator formula on small inputs. <a href="#profile-cuts-independent.py">independent.py</a> asks an inversion-graph solver to recover the profile from each of 276 permutations. <a href="#profile-cuts-Cuts.lean">Cuts.lean</a> checks six arithmetic steps, including the remainder contradiction, filling one block, and the gap inequality. The insertion argument, prime-factor cases and reduction to the finite tests are written proofs. The million-length computation is reproducible, outside Lean. These are proposed results with no priority claim.</p>
+<p><a href="#profile-cuts-verify.py">verify.py</a> also checks explicit partitions, actual exposed entries and the two-generator formula on small inputs. <a href="#profile-cuts-independent.py">independent.py</a> asks an inversion-graph solver to recover the profile from each of 276 permutations. <a href="#profile-cuts-Cuts.lean">Cuts.lean</a> checks six arithmetic steps in the construction and the numerical example with three generators. The insertion argument, prime-factor cases and reduction to the finite tests are written proofs. The million-length computation and the separate search for the first triple obstruction are reproducible, outside Lean. These are proposed results with no priority claim.</p>
 
 <h2 id="profile-cuts-files">Proof and verification files</h2>
-<p>Files embedded from revision <code>d262ae3a8e5eafe985daa5d7b188e1d7cdd67258</code>. Save them together. Use Lean 4.37.1 and Python 3.10+ as described above. Keep assertions enabled.</p>
+<p>Files embedded from revision <code>262294fdafcf9b0983c0a044b581c9746dc5ccee</code>. Save them together. Use Lean 4.37.1 and Python 3.10+ as described above. Keep assertions enabled.</p>
 <details class="file" id="profile-cuts-Cuts.lean"><summary>Cuts.lean</summary><button type="button" data-name="Cuts.lean">Save file ↓</button><pre><code>import Std
 
 namespace ProfileCuts
@@ -8252,6 +8305,23 @@ theorem coinGap (a b D s : Nat) (same : D%a = (s*b)%a)
   rw [Nat.mul_comm _ a, Nat.mul_sub]
   omega
 
+/-- Each pair fails on its complementary full power while all three full
+powers together force the displayed divisor. The prime-power reduction
+and the minimality search are separate arguments in the note. -/
+theorem threeNeeded :
+    (¬ ∃ x y : Nat, 1331 = x*23 + y*197) ∧
+    (¬ ∃ x y : Nat, 529 = x*11 + y*197) ∧
+    (¬ ∃ x y : Nat, 197 = x*11 + y*23) ∧
+    138707503 = 11^3 * 23^2 * 197 ∧
+    2783 ∣ (138707503 : Nat) ∧
+    (¬ 1331 ∣ (2783 : Nat)) ∧ (¬ 529 ∣ (2783 : Nat)) ∧
+    (¬ 197 ∣ (2783 : Nat)) ∧ 2783 = 1331 + 2*529 + 2*197 := by
+  refine ⟨?_, ?_, ?_, by decide, by decide, by decide, by decide, by decide, rfl⟩
+  all_goals
+    rintro ⟨x, y, h⟩
+    omega
+
+#print axioms threeNeeded
 #print axioms noPartition
 #print axioms fill
 #print axioms half
@@ -8272,6 +8342,7 @@ A **$k$-root** of a permutation of length $n$ partitions its entries into $k$ in
 - No $n$ with **four or more distinct prime factors** is universal for profiles.
 - For three primes $p&lt;q&lt;r$, exactly **18 of 18** upward-closed sets occur at $n=pqr$ if $r$ cannot be written $xp+yq$ for nonnegative integers $x,y$. Otherwise exactly **17 of 18** occur. The exception has minima $p,q$.
 - More generally, at any length, the eligible divisors expressible as nonnegative combinations of **two** eligible counts form a realizable profile. These are exactly the counts forced by that pair.
+- We characterize all obstructions from addition. The first one needing three distinct counts occurs at **138,707,503**. The general sufficiency of avoiding additive obstructions remains open here.
 - Through $1\,000\,000$ there are **393,793** universal lengths and **606,207** obstructed lengths. Two programs agree on every length. This finite result uses the written theorems below.
 
 For example, 30 fails because $5=2+3$, while 105 succeeds because 7 is a gap for 3 and 5. The [earlier matching note](../profile-sums/README.md) explains why sums matter. The remaining general case involves three odd primes with repeated factors.
@@ -8373,7 +8444,55 @@ with $j$ restricted to eligible counts. This includes every possible set of mini
 | Three primes, forced extra count | 353,388 | Obstructed |
 | At least four distinct primes | 252,819 | Obstructed |
 
-All 303,435 cut tests succeed. A failed test would leave that method inconclusive. We have no proof that the full-power obstruction is the only one at arbitrary lengths. To narrow the remaining cases, write $n=p^\alpha q^\beta r^\gamma$ with $p&lt;q&lt;r$. If no full power is forced then $r^\gamma&lt;pq$ and $q^\beta&lt;pr$ by the same residue argument as for four primes. Thus $\gamma=1$ and $\beta\le2$, since $r^2&gt;pq$ and $q^3&gt;p^2q&gt;pr$. Also $p=2$ is already ruled out by $r=q+2t$. The unsettled family lies among odd lengths $p^\alpha q^\beta r$ with repeated factors passing those tests.
+All 303,435 cut tests succeed. A failed test would leave that method inconclusive. The full-power test suffices in this finite range. The next section shows where it first misses a failure due to addition. To narrow the remaining cases, write $n=p^\alpha q^\beta r^\gamma$ with $p&lt;q&lt;r$. If no full power is forced then $r^\gamma&lt;pq$ and $q^\beta&lt;pr$ by the same residue argument as for four primes. Thus $\gamma=1$ and $\beta\le2$, since $r^2&gt;pq$ and $q^3&gt;p^2q&gt;pr$. Also $p=2$ is already ruled out by $r=q+2t$. The unsettled family lies among odd lengths $p^\alpha q^\beta r$ with repeated factors passing those tests.
+
+## Exactly when addition gives an obstruction
+
+At length **138,707,503**, check the requests 1331, 529 and 197. Their upward closure omits 2783, yet
+
+$$2783=1331+2\cdot529+2\cdot197.$$
+
+It is the first length where addition detects a missing profile but no choice of just two distinct counts can do so. Repetitions are allowed in both tests. Here is how to check this without listing all the profiles.
+
+### Lift the missing divisor
+
+An **additive obstruction** is a sum of eligible counts equal to an eligible $d$, with no summand dividing $d$. The upward closure of the summands omits $d$, which the addition theorem forces. Conversely any failure of an upward-closed set to contain an eligible sum of its members has this form.
+
+For a prime $p\mid n$ write $P_p$ for its full power in $n$. For a subset $S$ of at least two distinct prime factors, put
+
+$$D_S=\frac{n}{\prod_{p\in S}p}.$$
+
+**Test.** An additive obstruction exists exactly when some $D_S$ is a nonnegative integer combination of the $P_p$ for $p\in S$. An obstruction using at most $t$ distinct counts needs only subsets of size at most $t$.
+
+Indeed, given an obstructing sum, for each distinct summand $j$ choose one prime $p$ whose exponent in $j$ exceeds its exponent in $d$. Collect the chosen primes in $S$. Then $d\mid D_S$, since for each chosen prime the exponent in $d$ falls short of the full exponent. Multiply the whole sum by $D_S/d$. Each scaled term is now a multiple of its chosen full power, since the exponent in $D_S$ is just one short of full. A single chosen prime is impossible since its full power does not divide $D_S$. Conversely, the proposed combination itself gives an obstruction. Its sum is automatically greater than 1 and less than $n$. No participating power divides the sum, and all are proper divisors of $n$.
+
+### At most four tests for three primes
+
+For $S=\{p,q\}$, write $n=p^a q^b m$ with $m$ coprime to $pq$. The test is
+
+$$p^{a-1}q^{b-1}m=xp^a+yq^b.$$
+
+Reduction modulo $q^{b-1}$ forces that power to divide $x$, and similarly $p^{a-1}\mid y$. Dividing out gives exactly the test $m\in\langle p,q\rangle$, where brackets denote nonnegative integer combinations. Conversely scale the two coefficients back.
+
+For three distinct primes $p&lt;q&lt;r$ the three pair tests therefore check each full power against the other two primes. If all three fail to give an obstruction, we already proved that $n=p^\alpha q^\beta r$ with $\beta\le2$ and $p$ odd. Only one test remains:
+
+$$p^{\alpha-1}q^{\beta-1}\in\langle p^\alpha,q^\beta,r\rangle.$$
+
+All three coefficients must be positive in any representation, since using fewer would have given a pair obstruction. This requires $\beta=2$ and $\alpha\ge3$. Indeed if $\beta=1$ the target is below $p^\alpha$, and otherwise for $\alpha\le2$ it is below $q^2$. Thus the four tests exhaust the obstructions **from addition**. Whether passing them always gives universality is a separate question.
+
+### The first obstruction needing three counts
+
+For $n=11^3\cdot23^2\cdot197$ the three pair tests fail to produce an obstruction. The least possible nonnegative coefficients of the first generator come from reducing modulo the second.
+
+| Target | Generators | Least first coefficient | First contribution alone |
+|---:|---:|---:|---:|
+| 1331 | 23, 197 | 75 | 1725 |
+| 529 | 11, 197 | 66 | 726 |
+| 197 | 11, 23 | 20 | 220 |
+
+Each contribution is too large. The triple test succeeds by the displayed sum for 2783. Thus even testing **all pairs of eligible counts** would miss this failure.
+
+For minimality, lengths with at most two distinct prime factors are universal, and four or more always have a pair obstruction. Set $M=138\,707\,503$. It remains to enumerate only $p^\alpha q^2 r\le M$ with $\alpha\ge3$ and $p&lt;q&lt;r$. In particular $p^6&lt;(pq)^3&lt;n$ and the pair tests require $r&lt;pq$ to avoid an obstruction. [addition.py](addition.py) checks 6,170 tuples with those bounds by modular inverses. Its second search starts at odd primes, uses $r\le M/(3^3\cdot5^2)$ without the restriction $r&lt;pq$, and tries coefficients directly on 84,287 tuples. Both find the same 13 lengths escaping the pair obstructions in this family. Only $M$ has a triple obstruction. This minimality is computer-assisted. The script also compares the lift with a direct sum test at every length through 2,500.
 
 ## Reproduce and inspect
 
@@ -8386,11 +8505,150 @@ g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic survey.cpp -o survey
 ./survey &gt; cpp.bits
 cmp python.bits cpp.bits
 python3 -I -B independent.py
+python3 -I -B addition.py
 ```
 
 Bit $n$ (starting at 1) is 1 for a universal length and 0 for an obstruction. The output ends with a newline. Python uses a prime sieve, modular inverses and remainder tests. [survey.cpp](survey.cpp) uses trial division and direct searches for nonnegative coefficients. It compares the last grid points at or below $i/k$ and the first grid points at or above $(i-1)/k$ for each grid of spacing $1/j$. The smallest of the former must be at least the largest of the latter and strictly above $\lfloor id/k\rfloor/d$. These are exactly (1) after dividing lengths by $n$. Including multiples of $k$ is harmless as both endpoints are already on those grids.
 
-[verify.py](verify.py) also checks explicit partitions, actual exposed entries and the two-generator formula on small inputs. [independent.py](independent.py) asks an inversion-graph solver to recover the profile from each of 276 permutations. [Cuts.lean](Cuts.lean) checks six arithmetic steps, including the remainder contradiction, filling one block, and the gap inequality. The insertion argument, prime-factor cases and reduction to the finite tests are written proofs. The million-length computation is reproducible, outside Lean. These are proposed results with no priority claim.
+[verify.py](verify.py) also checks explicit partitions, actual exposed entries and the two-generator formula on small inputs. [independent.py](independent.py) asks an inversion-graph solver to recover the profile from each of 276 permutations. [Cuts.lean](Cuts.lean) checks six arithmetic steps in the construction and the numerical example with three generators. The insertion argument, prime-factor cases and reduction to the finite tests are written proofs. The million-length computation and the separate search for the first triple obstruction are reproducible, outside Lean. These are proposed results with no priority claim.
+</code></pre></details><details class="file" id="profile-cuts-addition.py"><summary>addition.py</summary><button type="button" data-name="addition.py">Save file ↓</button><pre><code>&quot;&quot;&quot;Check the first additive obstruction requiring three distinct counts.
+
+Search A uses the reductions in the note and modular inverses. Search B
+allows all larger primes up to the product bound, without assuming r &lt; pq.
+It uses a sieve and searches nonnegative coefficients directly.
+&quot;&quot;&quot;
+
+from itertools import combinations
+from math import isqrt, prod
+
+FIRST = 138_707_503
+
+
+def prime(n):
+    return n &gt; 1 and all(n % i for i in range(2, isqrt(n) + 1))
+
+
+def by_residues():
+    def pair(d, a, b):
+        return d * pow(a, -1, b) % b * a &lt;= d
+
+    tested = 0
+    candidates = {}
+    # p^6 &lt; n, p^3 q^3 &lt; n, r &lt; pq, P = p^alpha with alpha &gt;= 3.
+    p = 2
+    while p**6 &lt; FIRST:
+        if prime(p):
+            q = p + 1
+            while (p * q) ** 3 &lt; FIRST:
+                if prime(q):
+                    upper = min(p * q - 1, FIRST // (p**3 * q**2))
+                    for r in range(q + 1, upper + 1):
+                        if not prime(r):
+                            continue
+                        P = p**3
+                        while P * q**2 * r &lt;= FIRST:
+                            tested += 1
+                            if not (pair(r, p, q) or pair(q**2, p, r) or pair(P, q, r)):
+                                d = P // p * q
+                                candidates[P * q**2 * r] = any(
+                                    pair(d - z * r, P, q**2)
+                                    for z in range(d // r + 1)
+                                )
+                            P *= p
+                q += 1
+        p += 1
+    print(tested, &quot;prime-power triples in the reduced search&quot;)
+    return candidates
+
+
+def by_enumeration():
+    # Even lengths with three distinct primes already have a pair obstruction.
+    top = FIRST // (3**3 * 5**2)
+    sieve = bytearray([1]) * (top + 1)
+    for p in range(2, isqrt(top) + 1):
+        if sieve[p]:
+            for i in range(p * p, top + 1, p):
+                sieve[i] = 0
+    primes = [i for i in range(3, top + 1) if sieve[i]]
+
+    def pair(d, a, b):
+        return any((d - x * a) % b == 0 for x in range(d // a + 1))
+
+    candidates = {}
+    tested = 0
+    for i, p in enumerate(primes):
+        if p**6 &gt; FIRST:
+            break
+        for j in range(i + 1, len(primes)):
+            q = primes[j]
+            if (p * q) ** 3 &gt; FIRST:
+                break
+            P = p**3
+            while P * q**3 &lt; FIRST:
+                for k in range(j + 1, len(primes)):
+                    r = primes[k]
+                    n = P * q**2 * r
+                    if n &gt; FIRST:
+                        break
+                    tested += 1
+                    if pair(r, q, p) or pair(q**2, r, p) or pair(P, r, q):
+                        continue
+                    d = n // (p * q * r)
+                    candidates[n] = any(
+                        pair(d - x * P, r, q**2) for x in range(d // P + 1)
+                    )
+                P *= p
+    print(tested, &quot;odd prime-power triples in the product-only search&quot;)
+    return candidates
+
+
+def reachable(d, counts):
+    # Unbounded subset sum. No requirement on the intermediate totals.
+    ok = bytearray(d + 1)
+    ok[0] = 1
+    for k in counts:
+        for i in range(k, d + 1):
+            if ok[i - k]:
+                ok[i] = 1
+    return bool(ok[d])
+
+
+def small_range():
+    for n in range(1, 2501):
+        # Direct definition: for each missing d take all eligible nondivisors of d.
+        ds = [x for x in range(2, n) if n % x == 0]
+        direct = any(reachable(d, [x for x in ds if d % x]) for d in ds)
+        # Lift to a subset of full prime powers and test just the canonical d.
+        powers = {}
+        for p in ds:
+            if prime(p):
+                power = p
+                while n % (power * p) == 0:
+                    power *= p
+                powers[p] = power
+        lifted = any(
+            reachable(n // prod(s), [powers[p] for p in s])
+            for size in range(2, len(powers) + 1)
+            for s in combinations(powers, size)
+        )
+        assert direct == lifted, n
+    print(&quot;Direct and lifted obstructions agree at lengths 1 through 2500&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    if not __debug__:
+        raise SystemExit(&quot;Enable assertions&quot;)
+    small_range()
+    a = by_residues()
+    b = by_enumeration()
+    assert a == b and len(a) == 13
+    assert [n for n in a if a[n]] == [FIRST]
+    p, q, r = 11, 23, 197
+    assert all(map(prime, (p, q, r))) and p**3 * q**2 * r == FIRST
+    d = FIRST // (p * q * r)
+    assert d == 2783 == p**3 + 2 * q**2 + 2 * r
+    assert all(FIRST % k == 0 and d % k for k in (p**3, q**2, r))
+    print(len(a), &quot;pass the pair tests. Only&quot;, FIRST, &quot;has a triple obstruction.&quot;)
 </code></pre></details><details class="file" id="profile-cuts-independent.py"><summary>independent.py</summary><button type="button" data-name="independent.py">Save file ↓</button><pre><code>&quot;&quot;&quot;Recover actual profiles by searching partitions without the cut criterion.&quot;&quot;&quot;
 
 import runpy
