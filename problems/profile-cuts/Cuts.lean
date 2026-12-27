@@ -66,6 +66,23 @@ theorem coinGap (a b D s : Nat) (same : D%a = (s*b)%a)
   rw [Nat.mul_comm _ a, Nat.mul_sub]
   omega
 
+/-- Each pair fails on its complementary full power while all three full
+powers together force the displayed divisor. The prime-power reduction
+and the minimality search are separate arguments in the note. -/
+theorem threeNeeded :
+    (¬ ∃ x y : Nat, 1331 = x*23 + y*197) ∧
+    (¬ ∃ x y : Nat, 529 = x*11 + y*197) ∧
+    (¬ ∃ x y : Nat, 197 = x*11 + y*23) ∧
+    138707503 = 11^3 * 23^2 * 197 ∧
+    2783 ∣ (138707503 : Nat) ∧
+    (¬ 1331 ∣ (2783 : Nat)) ∧ (¬ 529 ∣ (2783 : Nat)) ∧
+    (¬ 197 ∣ (2783 : Nat)) ∧ 2783 = 1331 + 2*529 + 2*197 := by
+  refine ⟨?_, ?_, ?_, by decide, by decide, by decide, by decide, by decide, rfl⟩
+  all_goals
+    rintro ⟨x, y, h⟩
+    omega
+
+#print axioms threeNeeded
 #print axioms noPartition
 #print axioms fill
 #print axioms half

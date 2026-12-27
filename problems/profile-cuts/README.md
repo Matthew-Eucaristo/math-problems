@@ -10,6 +10,7 @@ A **$k$-root** of a permutation of length $n$ partitions its entries into $k$ in
 - No $n$ with **four or more distinct prime factors** is universal for profiles.
 - For three primes $p<q<r$, exactly **18 of 18** upward-closed sets occur at $n=pqr$ if $r$ cannot be written $xp+yq$ for nonnegative integers $x,y$. Otherwise exactly **17 of 18** occur. The exception has minima $p,q$.
 - More generally, at any length, the eligible divisors expressible as nonnegative combinations of **two** eligible counts form a realizable profile. These are exactly the counts forced by that pair.
+- We characterize all obstructions from addition. The first one needing three distinct counts occurs at **138,707,503**. The general sufficiency of avoiding additive obstructions remains open here.
 - Through $1\,000\,000$ there are **393,793** universal lengths and **606,207** obstructed lengths. Two programs agree on every length. This finite result uses the written theorems below.
 
 For example, 30 fails because $5=2+3$, while 105 succeeds because 7 is a gap for 3 and 5. The [earlier matching note](../profile-sums/README.md) explains why sums matter. The remaining general case involves three odd primes with repeated factors.
@@ -111,7 +112,55 @@ with $j$ restricted to eligible counts. This includes every possible set of mini
 | Three primes, forced extra count | 353,388 | Obstructed |
 | At least four distinct primes | 252,819 | Obstructed |
 
-All 303,435 cut tests succeed. A failed test would leave that method inconclusive. We have no proof that the full-power obstruction is the only one at arbitrary lengths. To narrow the remaining cases, write $n=p^\alpha q^\beta r^\gamma$ with $p<q<r$. If no full power is forced then $r^\gamma<pq$ and $q^\beta<pr$ by the same residue argument as for four primes. Thus $\gamma=1$ and $\beta\le2$, since $r^2>pq$ and $q^3>p^2q>pr$. Also $p=2$ is already ruled out by $r=q+2t$. The unsettled family lies among odd lengths $p^\alpha q^\beta r$ with repeated factors passing those tests.
+All 303,435 cut tests succeed. A failed test would leave that method inconclusive. The full-power test suffices in this finite range. The next section shows where it first misses a failure due to addition. To narrow the remaining cases, write $n=p^\alpha q^\beta r^\gamma$ with $p<q<r$. If no full power is forced then $r^\gamma<pq$ and $q^\beta<pr$ by the same residue argument as for four primes. Thus $\gamma=1$ and $\beta\le2$, since $r^2>pq$ and $q^3>p^2q>pr$. Also $p=2$ is already ruled out by $r=q+2t$. The unsettled family lies among odd lengths $p^\alpha q^\beta r$ with repeated factors passing those tests.
+
+## Exactly when addition gives an obstruction
+
+At length **138,707,503**, check the requests 1331, 529 and 197. Their upward closure omits 2783, yet
+
+$$2783=1331+2\cdot529+2\cdot197.$$
+
+It is the first length where addition detects a missing profile but no choice of just two distinct counts can do so. Repetitions are allowed in both tests. Here is how to check this without listing all the profiles.
+
+### Lift the missing divisor
+
+An **additive obstruction** is a sum of eligible counts equal to an eligible $d$, with no summand dividing $d$. The upward closure of the summands omits $d$, which the addition theorem forces. Conversely any failure of an upward-closed set to contain an eligible sum of its members has this form.
+
+For a prime $p\mid n$ write $P_p$ for its full power in $n$. For a subset $S$ of at least two distinct prime factors, put
+
+$$D_S=\frac{n}{\prod_{p\in S}p}.$$
+
+**Test.** An additive obstruction exists exactly when some $D_S$ is a nonnegative integer combination of the $P_p$ for $p\in S$. An obstruction using at most $t$ distinct counts needs only subsets of size at most $t$.
+
+Indeed, given an obstructing sum, for each distinct summand $j$ choose one prime $p$ whose exponent in $j$ exceeds its exponent in $d$. Collect the chosen primes in $S$. Then $d\mid D_S$, since for each chosen prime the exponent in $d$ falls short of the full exponent. Multiply the whole sum by $D_S/d$. Each scaled term is now a multiple of its chosen full power, since the exponent in $D_S$ is just one short of full. A single chosen prime is impossible since its full power does not divide $D_S$. Conversely, the proposed combination itself gives an obstruction. Its sum is automatically greater than 1 and less than $n$. No participating power divides the sum, and all are proper divisors of $n$.
+
+### At most four tests for three primes
+
+For $S=\{p,q\}$, write $n=p^a q^b m$ with $m$ coprime to $pq$. The test is
+
+$$p^{a-1}q^{b-1}m=xp^a+yq^b.$$
+
+Reduction modulo $q^{b-1}$ forces that power to divide $x$, and similarly $p^{a-1}\mid y$. Dividing out gives exactly the test $m\in\langle p,q\rangle$, where brackets denote nonnegative integer combinations. Conversely scale the two coefficients back.
+
+For three distinct primes $p<q<r$ the three pair tests therefore check each full power against the other two primes. If all three fail to give an obstruction, we already proved that $n=p^\alpha q^\beta r$ with $\beta\le2$ and $p$ odd. Only one test remains:
+
+$$p^{\alpha-1}q^{\beta-1}\in\langle p^\alpha,q^\beta,r\rangle.$$
+
+All three coefficients must be positive in any representation, since using fewer would have given a pair obstruction. This requires $\beta=2$ and $\alpha\ge3$. Indeed if $\beta=1$ the target is below $p^\alpha$, and otherwise for $\alpha\le2$ it is below $q^2$. Thus the four tests exhaust the obstructions **from addition**. Whether passing them always gives universality is a separate question.
+
+### The first obstruction needing three counts
+
+For $n=11^3\cdot23^2\cdot197$ the three pair tests fail to produce an obstruction. The least possible nonnegative coefficients of the first generator come from reducing modulo the second.
+
+| Target | Generators | Least first coefficient | First contribution alone |
+|---:|---:|---:|---:|
+| 1331 | 23, 197 | 75 | 1725 |
+| 529 | 11, 197 | 66 | 726 |
+| 197 | 11, 23 | 20 | 220 |
+
+Each contribution is too large. The triple test succeeds by the displayed sum for 2783. Thus even testing **all pairs of eligible counts** would miss this failure.
+
+For minimality, lengths with at most two distinct prime factors are universal, and four or more always have a pair obstruction. Set $M=138\,707\,503$. It remains to enumerate only $p^\alpha q^2 r\le M$ with $\alpha\ge3$ and $p<q<r$. In particular $p^6<(pq)^3<n$ and the pair tests require $r<pq$ to avoid an obstruction. [addition.py](addition.py) checks 6,170 tuples with those bounds by modular inverses. Its second search starts at odd primes, uses $r\le M/(3^3\cdot5^2)$ without the restriction $r<pq$, and tries coefficients directly on 84,287 tuples. Both find the same 13 lengths escaping the pair obstructions in this family. Only $M$ has a triple obstruction. This minimality is computer-assisted. The script also compares the lift with a direct sum test at every length through 2,500.
 
 ## Reproduce and inspect
 
@@ -124,8 +173,9 @@ g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic survey.cpp -o survey
 ./survey > cpp.bits
 cmp python.bits cpp.bits
 python3 -I -B independent.py
+python3 -I -B addition.py
 ```
 
 Bit $n$ (starting at 1) is 1 for a universal length and 0 for an obstruction. The output ends with a newline. Python uses a prime sieve, modular inverses and remainder tests. [survey.cpp](survey.cpp) uses trial division and direct searches for nonnegative coefficients. It compares the last grid points at or below $i/k$ and the first grid points at or above $(i-1)/k$ for each grid of spacing $1/j$. The smallest of the former must be at least the largest of the latter and strictly above $\lfloor id/k\rfloor/d$. These are exactly (1) after dividing lengths by $n$. Including multiples of $k$ is harmless as both endpoints are already on those grids.
 
-[verify.py](verify.py) also checks explicit partitions, actual exposed entries and the two-generator formula on small inputs. [independent.py](independent.py) asks an inversion-graph solver to recover the profile from each of 276 permutations. [Cuts.lean](Cuts.lean) checks six arithmetic steps, including the remainder contradiction, filling one block, and the gap inequality. The insertion argument, prime-factor cases and reduction to the finite tests are written proofs. The million-length computation is reproducible, outside Lean. These are proposed results with no priority claim.
+[verify.py](verify.py) also checks explicit partitions, actual exposed entries and the two-generator formula on small inputs. [independent.py](independent.py) asks an inversion-graph solver to recover the profile from each of 276 permutations. [Cuts.lean](Cuts.lean) checks six arithmetic steps in the construction and the numerical example with three generators. The insertion argument, prime-factor cases and reduction to the finite tests are written proofs. The million-length computation and the separate search for the first triple obstruction are reproducible, outside Lean. These are proposed results with no priority claim.
