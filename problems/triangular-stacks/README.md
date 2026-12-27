@@ -1,4 +1,4 @@
-# Four exact stack counts on triangular boards
+# Five exact stack counts on triangular boards
 
 A board $T_n$ has $n^2$ small triangular cells. Each starts with one token. A move sends an entire stack across a shared edge to a stack at least as large. How few nonempty cells can remain?
 
@@ -8,8 +8,9 @@ A board $T_n$ has $n^2$ small triangular cells. Each starts with one token. A mo
 | 22 | 484 | 66–67 | **67** | 417 |
 | 23 | 529 | 72–73 | **73** | 456 |
 | 24 | 576 | 78–79 | **79** | 497 |
+| 29 | 841 | 112–113 | **113** | 728 |
 
-These are four cases of [Hervé Hocquard's question 5, p. 128](https://arxiv.org/pdf/2612.32412v3#page=128). See [Table 16](https://arxiv.org/pdf/2612.32412v3#page=87). The upper bounds and the partitions attaining them are his. This note proposes computer-assisted lower bounds. The other sizes, including 21 and 26–29, remain undecided here. No priority or peer review is claimed.
+These are five cases of [Hervé Hocquard's question 5, p. 128](https://arxiv.org/pdf/2612.32412v3#page=128). See [Table 16](https://arxiv.org/pdf/2612.32412v3#page=87). The upper bounds and the partitions attaining them are his. This note proposes computer-assisted lower bounds. The other sizes, including 21 and 26–28, remain undecided here. No priority or peer review is claimed.
 
 ## Counting unused capacity
 
@@ -21,7 +22,7 @@ Call the number of upward cells in a footprint $u$. Every footprint has $u\le 4$
 
 $$D=4k-\frac{n(n+1)}2.$$
 
-The smaller candidate on each of the first two boards gives exactly **11**. Indeed $4\cdot41-153=11$ and $4\cdot66-253=11$. Excluding every partition of loss at most 11 proves the first two lower bounds. The other two boards allow one more unit and need all three sides at once. The difficulty is avoiding a double charge when one footprint reaches two regions.
+The smaller candidate on each of the first two boards gives exactly **11**. Indeed $4\cdot41-153=11$ and $4\cdot66-253=11$. Excluding every partition of loss at most 11 proves the first two lower bounds. On 23 and 24 rows a budget of twelve forces three tight corners. On 29 rows a budget of thirteen still forces two tight corners connected by a side without extra loss. The difficulty is avoiding a double charge when one footprint reaches two regions.
 
 ## The two finite tests
 
@@ -97,9 +98,34 @@ For each width C++ groups equal traces, tests pairs with the fewest-options rule
 
 The two exclusions imply at least 73 and 79 stacks. The move lists reach these bounds.
 
+## Twenty-nine rows
+
+Here the lower candidate allows **one more unit**. With 112 stacks the loss would be $448-435=13$. The previous argument forcing an exact split of the loss into three fours no longer applies. Instead we will find one side where those four-unit corners must still fit.
+
+Use the first **fourteen** rows of each tip and a band of width **seven** along each side. The catalogue on 29 rows has 48,128 footprints. It verifies three geometric facts.
+
+1. No footprint meets two of the tips.
+2. No footprint meeting a tip reaches its opposite band.
+3. No positive footprint outside the tips meets all three bands.
+
+Each fourteen-row tip costs at least four, since its first eleven rows already do. If there is no loss outside the tips then at least two tips cost four. Choose their connecting side. Otherwise there is exactly one positive footprint outside the tips and it costs one. All three tips cost four. By fact 3, choose a side missed by that footprint. In either case, after relabeling the tips, $A$ and $B$ cost four each, and their band must be covered by the two profiles and loss-zero footprints. Fact 2 keeps the third tip out of this test.
+
+### A side that cannot be filled
+
+There are 871,760 fourteen-row profiles of loss four. C++ generates them directly. Python starts with the eleven-row list and extends it through three rows using only loss-zero footprints, scanning each extra row in reverse. Compare the traces at $A$ and $B$ on successively wider views using the side test defined above.
+
+| Band width | Compatible ordered pairs of traces |
+|---:|---:|
+| 4 | 1,252 |
+| 5 | 1,876 |
+| 6 | 1,008 |
+| 7 | 0 |
+
+The increase in the second row is intentional. A wider view sees additional cells, so a single narrow trace can split into several different traces. The views are nested. Restricting a feasible wider pair to the smaller view gives a feasible narrower pair, since we can retain just the footprints meeting the smaller target. Hence each pass may inspect only refinements of the previously surviving pairs. A genuine partition would give a surviving pair at every width. The last row rules out 112 stacks and the construction reaches 113.
+
 ## Replay and scope
 
-Run these commands in this directory with Python 3.10+, g++ supporting C++20 and Lean 4.37.1.
+Run these commands in this directory with Python 3.10+, g++ supporting C++20 and 128-bit integers and Lean 4.37.1.
 
 ```sh
 python3 -I -B verify.py
@@ -107,7 +133,7 @@ lean -DwarningAsError=true Upper.lean
 python3 -I -B crosscheck.py
 ```
 
-- [verify.py](verify.py) checks all 1,617 moves, the original partitions via normalized hashes, and correspondence with the trees in [Upper.lean](Upper.lean). It compiles and runs [exclude.cpp](exclude.cpp) in a temporary directory. The four catalogues contain 14,516, 26,141, 28,874 and 31,743 distinct footprints respectively.
-- Lean checks four explicit covers. A leaf is one cell. A merge must be disjoint, adjacent and legal. Each board must be covered exactly once with the indicated number of trees. Three lemmas check budget arithmetic. The theorem `keepCycle` checks the abstract implication that all three profiles of a feasible loop survive one pass. Catalogue completeness, the geometric reductions and the exclusions still rely on the written argument and computation.
-- [crosscheck.py](crosscheck.py) independently generates the catalogue. It tries all moves on connected sets of at most four cells to determine possible incoming branches. No incoming branch at the root can exceed four since it is at most half the resulting mass. Attaching these branches in all orders to each root generates every footprint. The program repeats the searches with integer masks and memoization. This slower check can take several minutes. For the new cases alone run `python3 -I -B crosscheck.py 23 24`.
-- [moves.json](moves.json) groups directed moves by final stack. Cell $j$ of row $r$ has index $r^2+j$, starting at zero. In the author's ancillary files `T_17_42.json`, `T_22_67.json`, `T_23_73.json` and `T_24_79.json` under `anc/triangular/partitions/`, the triple $[x,y,z]$ corresponds to $r=x+y+z$ and $j=2x+z$. For the hash, sort indices in each part, sort the parts lexicographically, encode as compact JSON without a final newline, then take SHA-256. The [source deposit](https://arxiv.org/abs/2612.32412v3) supplies the partitions. The move orders were reconstructed here.
+- [verify.py](verify.py) checks all 2,345 moves, the original partitions via normalized hashes, and correspondence with the trees in [Upper.lean](Upper.lean). It compiles and runs [exclude.cpp](exclude.cpp) in a temporary directory. The five catalogues contain 14,516, 26,141, 28,874, 31,743 and 48,128 distinct footprints respectively.
+- Lean checks five explicit covers. A leaf is one cell. A merge must be disjoint, adjacent and legal. Each board must be covered exactly once with the indicated number of trees. Four lemmas check the budget and choice of side under explicit hypotheses. The theorem `keepCycle` checks the abstract implication that all three profiles of a feasible loop survive one pass. Catalogue completeness, the geometric reductions and the exclusions still rely on the written argument and computation.
+- [crosscheck.py](crosscheck.py) independently generates the catalogue. It tries all moves on connected sets of at most four cells to determine possible incoming branches. No incoming branch at the root can exceed four since it is at most half the resulting mass. Attaching these branches in all orders to each root generates every footprint. The program repeats the searches with integer masks and memoization. This slower check can take several minutes. For the new cases alone run `python3 -I -B crosscheck.py 23 24 29`.
+- [moves.json](moves.json) groups directed moves by final stack. Cell $j$ of row $r$ has index $r^2+j$, starting at zero. In the author's ancillary files `T_17_42.json`, `T_22_67.json`, `T_23_73.json`, `T_24_79.json` and `T_29_113.json` under `anc/triangular/partitions/`, the triple $[x,y,z]$ corresponds to $r=x+y+z$ and $j=2x+z$. For the hash, sort indices in each part, sort the parts lexicographically, encode as compact JSON without a final newline, then take SHA-256. The [source deposit](https://arxiv.org/abs/2612.32412v3) supplies the partitions. The move orders were reconstructed here.

@@ -295,30 +295,7 @@ def side_pass(live, width, core, c, zero):
     view = target
     for p in tiles:
         view |= p
-    # Number the required cells from the side inwards. Then the
-    # least significant missing bit chooses a fixed branching cell.
-    ordered = sorted(bits(target), key=c.__getitem__) + list(bits(view ^ target))
-    move = {v: 1 << j for j, v in enumerate(ordered)}
-
-    def compact(p):
-        return sum(move[i] for i in bits(p & view))
-
-    needed = (1 << target.bit_count()) - 1
-    universe = (1 << len(ordered)) - 1
-    choices = [[] for _ in range(target.bit_count())]
-    for p in map(compact, tiles):
-        for i in bits(p & needed):
-            choices[i].append(p)
-
-    @lru_cache(1200000)
-    def cover(free):
-        if not free & needed:
-            return True
-        for p in choices[(free & -free).bit_length() - 1]:
-            if free & p == p and cover(free ^ p):
-                return True
-        return False
-
+    cover, compact, universe = make_cover(target, tiles, view, c)
     # At a tip the same full profile must supply both its traces.
     # A path alternates side completions and turns through a tip.
     traces = [(compact(p), compact(q)) for p, q in live]
@@ -355,15 +332,135 @@ def side_pass(live, width, core, c, zero):
     return [pair for pair, (x, y) in zip(live, traces) if paths[x] & incoming[y]]
 
 
+def make_cover(target, tiles, view, c):
+    # Number the required cells from the side inwards. Then the
+    # least significant missing bit chooses a fixed branching cell.
+    ordered = sorted(bits(target), key=c.__getitem__) + list(bits(view ^ target))
+    move = {v: 1 << j for j, v in enumerate(ordered)}
+
+    def compact(p):
+        return sum(move[i] for i in bits(p & view))
+
+    needed = (1 << target.bit_count()) - 1
+    universe = (1 << len(ordered)) - 1
+    choices = [[] for _ in range(target.bit_count())]
+    for p in map(compact, tiles):
+        for i in bits(p & needed):
+            choices[i].append(p)
+
+    @lru_cache(1200000)
+    def cover(free):
+        if not free & needed:
+            return True
+        for p in choices[(free & -free).bit_length() - 1]:
+            if free & p == p and cover(free ^ p):
+                return True
+        return False
+
+    return cover, compact, universe
+
+
+def check_pair(n, h, last):
+    # A loss of 13 forces at least one side with two 4-tips
+    # and no extra loss on the intervening band.
+    cost = catalogue(n)
+    frontier = profiles(cost, 11, 4)
+    assert len(frontier) == 70372 and all(d == 4 for _, d in frontier)
+    # Extending the scan cannot spend any more loss. Sweep a row in
+    # reverse order within each row to avoid repeating the C++ split.
+    states = {m for m, _ in frontier}
+    del frontier
+    zero = [p for p, d in cost.items() if not d]
+    for r in range(11, h):
+        for i in range((r + 1) ** 2 - 1, r * r - 1, -1):
+            cell = 1 << i
+            earlier_rows = (1 << (r * r)) - 1
+            later_columns = ((1 << ((r + 1) ** 2)) - 1) ^ ((1 << (i + 1)) - 1)
+            placed = earlier_rows | later_columns
+            options = [p for p in zero if p & cell and not p & placed]
+            new = set()
+            add = new.add
+            for m in states:
+                if cell & m:
+                    add(m)
+                else:
+                    for p in options:
+                        if not m & p:
+                            add(m | p)
+            states = new
+        print(n, "rows", r + 1, "count", len(states), flush=True)
+    coords = []
+    for r in range(n):
+        for j in range(2 * r + 1):
+            coords.append((n - r - 1, j // 2, r - (j + 1) // 2))
+    number = {v: i for i, v in enumerate(coords)}
+    rotate = [1 << number[z, x, y] for x, y, z in coords]
+    tips = [
+        sum(1 << i for i, v in enumerate(coords) if v[a] >= n - h) for a in range(3)
+    ]
+    core = tips[0] | tips[1] | tips[2]
+    bands = [sum(1 << i for i, v in enumerate(coords) if v[a] < last) for a in range(3)]
+    for p, d in cost.items():
+        assert sum(bool(p & t) for t in tips) <= 1
+        assert not (p & tips[2] and p & bands[2])
+        if d and not p & core:
+            assert not all(p & s for s in bands)
+    # Only the occupied cells outside the first h rows can affect
+    # a side. Project them onto the widest test first.
+    col = [v[2] for v in coords]
+    zero = [p for p in zero if not p & core]
+    widest = bands[2] & ~core
+    for p in zero:
+        if p & bands[2]:
+            widest |= p
+    left = {p & widest for p in states}
+    right = {sum(rotate[i] for i in bits(p & ~core)) & widest for p in states}
+    assert len(states) == 871760
+    print(n, "traces", len(left), len(right), flush=True)
+    del states
+    prev = 0
+    possible = [(0, 0)]
+    for width in range(3, last + 1):
+        target = sum(1 << i for i, z in enumerate(col) if z < width) & ~core
+        tiles = [p for p in zero if p & target]
+        view = target
+        for p in tiles:
+            view |= p
+        assert not prev & ~view and not view & ~widest
+
+        def group(items, prev=prev, view=view):
+            groups = {}
+            for p in items:
+                groups.setdefault(p & prev, set()).add(p & view)
+            return groups
+
+        x, y = group(left), group(right)
+        cover, compact, universe = make_cover(target, tiles, view, col)
+        out = []
+        for a, b in possible:
+            for u, v in product(x[a], y[b]):
+                if not u & v and cover(universe ^ compact(u | v)):
+                    out.append((u, v))
+        cover.cache_clear()
+        possible = out
+        prev = view
+        print(n, "width", width, "pairs", len(possible), flush=True)
+        if width >= 4:
+            assert len(possible) == [1252, 1876, 1008, 0][width - 4]
+    assert not possible
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with assertions enabled")
     import sys
 
-    for size in map(int, sys.argv[1:] or [22, 17, 23, 24]):
+    for size in map(int, sys.argv[1:] or [22, 17, 23, 24, 29]):
         if size in (17, 22):
             solve(size)
         elif size in (23, 24):
             check_bands(size)
+        elif size == 29:
+            check_pair(29, 14, 7)
         else:
-            raise SystemExit("Expected a board size in 17, 22, 23, 24")
+            raise SystemExit("Expected a board size in 17, 22, 23, 24, 29")

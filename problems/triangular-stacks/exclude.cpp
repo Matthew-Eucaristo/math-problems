@@ -1,4 +1,4 @@
-// Exact exclusions for T17, T22, T23 and T24. C++20. Keep assertions enabled.
+// Exact exclusions for T17, T22, T23, T24 and T29. C++20. Keep assertions enabled.
 #ifdef NDEBUG
 #error Assertions are part of this check
 #endif
@@ -16,7 +16,7 @@
 #include <vector>
 using namespace std;
 
-using Mask = bitset<576>;
+using Mask = bitset<841>;
 using Cell = array<int,3>;
 using Shape = vector<int>;
 struct Tile { Mask cells; int loss; };
@@ -94,36 +94,41 @@ struct Board {
     vector<vector<Mask>> profiles(int rows,int limit) const {
         // Bits are relative to the next cell to scan. Check the window
         // against every actual placement before the search.
-        using Window=bitset<128>;
+        using Window=__uint128_t;  // g++ two-word integer
         int area=rows*rows;
         vector<vector<pair<Window,int>>> start(area);
         for (const auto &[p,d]:tiles) {
             for (int i=0; i<area; ++i) if (p[i]) {
-                Window m;
+                Window m=0;
                 for (int j=i; j<N; ++j) if (p[j]) {
-                    assert(j-i<int(m.size()));
-                    m.set(j-i);
+                    assert(j-i<128);
+                    m|=Window(1)<<(j-i);
                 }
                 start[i].emplace_back(m,d);
                 break;
             }
         }
-        using Levels=vector<unordered_set<Window>>;
+        using Levels=vector<vector<Window>>;
         Levels states(limit+1);
-        states[0].insert(Window());
+        states[0].push_back(0);
         for (int i=0; i<area; ++i) {
             Levels next(limit+1);
             for (int d=0; d<=limit; ++d) for (const auto &m:states[d]) {
-                if (m[0]) next[d].insert(m>>1);
+                if (m&1) next[d].push_back(m>>1);
                 else for (const auto &[p,w]:start[i])
-                    if (d+w<=limit && (p&m).none()) next[d+w].insert((p|m)>>1);
+                    if (d+w<=limit && !(p&m)) next[d+w].push_back((p|m)>>1);
+            }
+            for (auto &v:next) {
+                sort(v.begin(),v.end());
+                v.erase(unique(v.begin(),v.end()),v.end());
             }
             states.swap(next);
         }
         vector<vector<Mask>> ans(limit+1);
+        Mask prefix=tip(0,rows);
         for (int d=0; d<=limit; ++d) for (const auto &m:states[d]) {
-            Mask p=tip(0,rows);
-            for (int i=0; i<int(m.size()); ++i) if (m[i]) {
+            Mask p=prefix;
+            for (int i=0; i<128; ++i) if ((m>>i)&1) {
                 assert(i+area<N);
                 p.set(i+area);
             }
@@ -323,9 +328,61 @@ void sides(int n, size_t numTiles, const vector<size_t> &expected) {
     assert(live.empty());
 }
 
+// If the budget is 13, some side must run between two tips of
+// loss four with no outside positive footprint touching that side.
+void cleanSide(int n, int h, size_t total, const vector<size_t> &counts) {
+    Board b(n);
+    int last=3+int(counts.size());
+    Mask A=b.tip(0,h), B=b.tip(1,h), C=b.tip(2,h), core=A|B|C;
+    auto ab=b.band(2,last), bc=b.band(0,last), ca=b.band(1,last);
+    for (const auto &[p,d]:b.tiles) {
+        assert((p&A).none() || (p&B).none());
+        assert((p&C).none() || (p&ab).none());
+        if (d && (p&core).none())
+            assert((p&ab).none() || (p&bc).none() || (p&ca).none());
+    }
+    auto lists=b.profiles(h,4);
+    for (int d=0; d<4; ++d) assert(lists[d].empty());
+    auto &tips=lists[4];
+    assert(tips.size()==total);
+    cout<<"T"<<n<<" profiles at "<<h<<" rows "<<total<<endl;
+    vector<Mask> rotated;
+    rotated.reserve(total);
+    for (auto &p:tips) rotated.push_back(b.turn(p));
+
+    // Each trace on the wider view has a unique restriction to the
+    // previous one. Refine only pairs that passed the narrower test.
+    Mask old;
+    vector<pair<Mask,Mask>> live={{Mask(),Mask()}};
+    int width=3;
+    for (size_t count:counts) {
+        Mask band=b.band(2,++width)&~core;
+        Search fill(b,core,band,[](Tile t){return t.loss==0;});
+        Mask view=band;
+        for (int i:fill.order) for (const auto &t:fill.opts[i]) view|=t.cells;
+        assert((old&~view).none());
+        using Groups=unordered_map<Mask,unordered_set<Mask>>;
+        Groups left,right;
+        for (size_t i=0; i<total; ++i) {
+            left[tips[i]&old].insert(tips[i]&view);
+            right[rotated[i]&old].insert(rotated[i]&view);
+        }
+        vector<pair<Mask,Mask>> keep;
+        for (const auto &[x,y]:live)
+            for (const auto &u:left.at(x)) for (const auto &v:right.at(y))
+                if ((u&v).none() && fill.possible(u|v)) keep.emplace_back(u,v);
+        live.swap(keep);
+        cout<<"T"<<n<<" width "<<width<<", surviving trace pairs "<<live.size()<<endl;
+        assert(live.size()==count);
+        old=view;
+    }
+    assert(live.empty());
+}
+
 int main() {
     check22();
     check17();
     sides(23,28874,{7327,984,0});
     sides(24,31743,{10967,1205,653,0});
+    cleanSide(29,14,871760,{1252,1876,1008,0});
 }

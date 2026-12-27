@@ -1,4 +1,4 @@
-"""Replay four upper bounds, then run the C++ exclusions."""
+"""Replay five upper bounds, then run the C++ exclusions."""
 
 import hashlib
 import json
@@ -15,6 +15,7 @@ BOARDS = {
     22: (67, "a4d14897dd1872f60ed502e31f0dbfa658104bbf41be8385b140c7b1a2622662"),
     23: (73, "d29d6594123c2c29516088e29836bb907a7b4ea2cf7b10a94af1674ba1272135"),
     24: (79, "122e98661975a1c89a95b03f1bfb6f67a5991417093dc5949d6115906a9b0432"),
+    29: (113, "1fdc7fbefdd91abc38fee0d36a9238962e7f19ed0822044b5192f8a50e2b0779"),
 }
 
 
