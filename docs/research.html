@@ -187,12 +187,21 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 .stairKey span{border-radius:4px;padding:3px 6px}
 #stairSize{color:var(--green);font:14px var(--mono)}
 @media(max-width:520px){#stairGrid{font-size:12px;gap:3px}#stairDemo{padding:10px}}
+.rootCells,#slotRows{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.rootCells span,#slotRows span{font:600 16px/1.45 var(--mono);border-radius:6px;padding:6px 9px;white-space:pre;background:white}
+.rootCells span{min-width:2.55em;text-align:center;background:#245182;color:white}
+.rootCells small{display:block;font-size:12px;border-top:1px solid #ffffff77}
+.rootCells [data-role=fill]{background:#19624c}
+.rootCells [data-role=low]{background:#963910}
+.rootCells [data-role=end]{background:#634276}
+#padKey{font-size:14px}
+#padDemo select,#slotDemo select{max-width:calc(100% - 8px)}
 </style>
 <nav><a href="#index">● &nbsp;Proof Index</a><span>Matthew Eucaristo &nbsp;/&nbsp; 27 Dec 2026</span><a href="#archive">Earlier notes ↓</a></nav>
 <main><div id="index">
 <header><div><div class="label">RESEARCH NOTES &nbsp; / &nbsp; DECEMBER 2026</div>
-<h1>561 entries<span style="color:var(--orange)">.</span></h1>
-<p>205 questions from 82 recent papers, 14 more from earlier work, OEIS and Left to Solve, and 342 empirical series identities evaluated with one shared proof. Browse 111 notes, including earlier work.</p>
+<h1>562 entries<span style="color:var(--orange)">.</span></h1>
+<p>206 questions from 82 recent papers, 14 more from earlier work, OEIS and Left to Solve, and 342 empirical series identities evaluated with one shared proof. Browse 113 notes, including earlier work.</p>
 <p>Read every note and save its code offline. <a href="#mixed-staircase">Explore mixed classes</a>. <a href="#cylinder-weights">Join a cylinder</a>. <a href="#triangular-stacks">Replay a triangle</a>. <a href="#fixed-parity">Test a rational target</a>. <a href="#parity-bounds">Follow 32 intervals</a>. <a href="#mixed-continued-fractions">Match two intervals</a>. <a href="#four-pair-path">Try the eight bags</a>. <a href="#ore-odd-tree">Move two branches</a>. <a href="#slow-claw-free">Play slow coloring</a>. <a href="#dice-density">Join two dice cycles</a>. <a href="#hofstadter-gaussian-rate">Compare Gaussian profiles</a> or <a href="#baxter-face-bijection">color an arc</a>. <a href="#mixed-cycle-obstructions">Test three paths</a>. <a href="#shortest-palindrome-witness">Split a binary word</a> or <a href="#cycle-reflection">reflect a cycle</a>. <a href="#grid-landmark-profiles">Place grid landmarks</a>. <a href="#inversion-rotations">Rotate a walk</a>. <a href="#octal-7631-score">Score an octal game</a>, <a href="#cube-net-distance">explore the 24 nets</a> or <a href="#distinct-pair-differences">try the matching explorer</a>. External links need a connection. <a href="#checks">Reproduce the finite tests ↓</a></p></div>
 <figure><div class="label">FIG. 01 &nbsp; / &nbsp; GEOMETRY</div><h3>How many points keep six parts frozen?</h3>
 <p>Each part is a group of points. In a frozen partition every transfer would make two convex hulls intersect. Compare the sizes of two constructions.</p>
@@ -202,10 +211,31 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <div class="legend">Shared directions <strong id="new"></strong></div><div class="bar"><span id="short"></span></div>
 <p><a href="#thin-lift">See the construction and proof →</a></p></figure></header>
 <div class="band"><b>Identity</b> labels one exact substitution into a common theorem. The original conjectures are Simon Plouffe’s. OEIS data and adapted formulas © OEIS Foundation, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <b>Answer</b> covers the stated question under its assumptions. <b>Partial</b> covers a subcase, bound or restriction. <b>Open</b> gives a starting test or approach. Several questions can share a note. Formal checks apply only to the named Lean statements. These AI-assisted drafts carry no claim of priority, peer review or acceptance by Left to Solve.</div>
-<div class="actions"><input id="search" type="search" aria-label="Search the questions" placeholder="Search a question, source, author or ID…"><select id="round" aria-label="Research round"><option value="">All rounds</option><option value="recent">Latest results · 1</option><option value="3">Second collection · 446</option><option value="2">First 100</option></select><select id="subject" aria-label="Filter by subject"><option value="">All subjects</option><option>Dedekind eta</option><option>Euler products</option><option>Games &amp; strategies</option><option>Geometry &amp; numbers</option><option>Graphs</option><option>Jacobi theta</option><option>Lattice points</option><option>Lattice walks</option><option>Lattices</option><option>Left to Solve</option><option>OEIS</option><option>Permutations</option><option>Ramanujan theta</option><option>Triangular numbers</option><option>Words &amp; orders</option></select></div>
-<div class="filters"><button data-filter="" aria-pressed="true">All 561</button><button data-filter="Answer">Answers 102</button><button data-filter="Partial">Partial 41</button><button data-filter="Open">Open 76</button><button data-filter="Identity">Identities 342</button><span id="matches" aria-live="polite" class="compact"></span></div>
+<div class="actions"><input id="search" type="search" aria-label="Search the questions" placeholder="Search a question, source, author or ID…"><select id="round" aria-label="Research round"><option value="">All rounds</option><option value="recent">Latest results · 3</option><option value="3">Second collection · 446</option><option value="2">First 100</option></select><select id="subject" aria-label="Filter by subject"><option value="">All subjects</option><option>Dedekind eta</option><option>Euler products</option><option>Games &amp; strategies</option><option>Geometry &amp; numbers</option><option>Graphs</option><option>Jacobi theta</option><option>Lattice points</option><option>Lattice walks</option><option>Lattices</option><option>Left to Solve</option><option>OEIS</option><option>Permutations</option><option>Ramanujan theta</option><option>Triangular numbers</option><option>Words &amp; orders</option></select></div>
+<div class="filters"><button data-filter="" aria-pressed="true">All 562</button><button data-filter="Answer">Answers 104</button><button data-filter="Partial">Partial 41</button><button data-filter="Open">Open 75</button><button data-filter="Identity">Identities 342</button><span id="matches" aria-live="polite" class="compact"></span></div>
 <p id="empty" hidden>No matches. <button id="reset">Reset filters</button></p>
-<div id="cards"><section class="card" id="q221" data-round="11" data-recent="1" data-group="Words &amp; orders" data-status="Answer">
+<div id="cards"><section class="card" id="q222" data-round="12" data-recent="1" data-group="Words &amp; orders" data-status="Answer">
+<div class="label"><a href="#q222">Q222</a><b class="Answer">Answer</b>Words &amp; orders</div>
+<h3>On permutations avoiding 312 or avoiding 231, how hard is it to recognize an increasing root for some eligible divisor or for every eligible divisor?</h3>
+<p>Both problems are NP-complete on each class even at prime squares. Padding extends the result to any fixed prime-power exponent at least two, with separate reductions for the two quantifiers.</p>
+<details><summary>Approach and source</summary><p>At a prime square both tests ask about a single divisor. Can we reach such a length while preserving both the old decision and the avoided pattern?</p>
+<p>Equitable Increasing Decompositions of Permutations<br>Mathilde Bouvel, Guillaume Fertin, Stéphane Vialette · 2026-12-03</p></details>
+<footer><a class="cta" href="#quantified-roots">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.05879v1#page=35" target="_blank" rel="noopener noreferrer">2612.05879v1 · p. 35 ↗</a><span>Section 6, quantified recognition under pattern avoidance</span></footer></section>
+<section class="card" id="q180" data-round="3" data-recent="1" data-group="Words &amp; orders" data-status="Answer">
+<div class="label"><a href="#q180">Q180</a><b class="Answer">Answer</b>Words &amp; orders</div>
+<h3>Is the universal increasing-root problem fixed-parameter tractable in the largest prime factor of n?</h3>
+<p>W[1]-hard even at prime-power lengths on either Av(312) or Av(231). An FPT algorithm would imply FPT = W[1]. A decreasing block below the old entries reserves precisely the extra classes.</p>
+<details><summary>Approach and source</summary><p>A prime square bounds the whole input in terms of the prime. Allowing a growing exponent keeps the prime small while leaving enough room for every original entry.</p>
+<p>Equitable Increasing Decompositions of Permutations<br>Mathilde Bouvel, Guillaume Fertin, Stéphane Vialette · 2026-12-03</p></details>
+<footer><a class="cta" href="#quantified-roots">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.05879v1#page=32" target="_blank" rel="noopener noreferrer">2612.05879v1 · p. 32 ↗</a><span>§5.1, parameterized universal recognition</span></footer></section>
+<section class="card" id="q182" data-round="3" data-recent="1" data-group="Words &amp; orders" data-status="Partial">
+<div class="label"><a href="#q182">Q182</a><b class="Partial">Partial</b>Words &amp; orders</div>
+<h3>Which efficiently recognizable increasing-root problems also allow efficient counting of the unordered equal-length decompositions?</h3>
+<p>Polynomial-time exact counts on Av(132) and Av(213) for variable k. On arbitrary permutations a separate algorithm runs in polynomial time for each fixed k. The earlier two-class formula and the remaining classification are discussed in the note.</p>
+<details><summary>Approach and source</summary><p>Give each chain m numbered slots. Each new maximum sees the same total number of free slots in every partition with a given number of chains.</p>
+<p>Equitable Increasing Decompositions of Permutations<br>Mathilde Bouvel, Guillaume Fertin, Stéphane Vialette · 2026-12-03</p></details>
+<footer><a class="cta" href="#chain-counts">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.05879v1#page=36" target="_blank" rel="noopener noreferrer">2612.05879v1 · p. 36 ↗</a><span>§6, multiplicity</span></footer></section>
+<section class="card" id="q221" data-round="11" data-recent="0" data-group="Words &amp; orders" data-status="Answer">
 <div class="label"><a href="#q221">Q221</a><b class="Answer">Answer</b>Words &amp; orders</div>
 <h3>For 321-avoiding permutations with an equitable increasing partition of class size m, can the minimum number of mixed classes grow without bound even when both the partition and the two increasing sides can vary?</h3>
 <p>Yes. For every k ≥ 3 and every sufficiently large m, the construction has exactly one partition into k increasing classes of length m, up to order. All k are mixed for every bipartition. Hence μ(m) tends to infinity. Recognition in Q181 remains open here.</p>
@@ -849,13 +879,6 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <details><summary>Approach and source</summary><p>One cross-chain increasing pair can correct two odd chain lengths at once.</p>
 <p>Equitable Increasing Decompositions of Permutations<br>Mathilde Bouvel, Guillaume Fertin, Stéphane Vialette · 2026-12-03</p></details>
 <footer><a class="cta" href="#two-chain-root-obstruction">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.05879v1#page=33" target="_blank" rel="noopener noreferrer">2612.05879v1 · p. 33 ↗</a><span>§5.2, structure of witnesses</span></footer></section>
-<section class="card" id="q180" data-round="3" data-recent="0" data-group="Words &amp; orders" data-status="Open">
-<div class="label"><a href="#q180">Q180</a><b class="Open">Open</b>Words &amp; orders</div>
-<h3>Is the universal increasing-root problem fixed-parameter tractable in the largest prime factor of n?</h3>
-<p>At n = 2ᵃ the only test is a two-chain decomposition with equal sizes. Each connected component of the inversion graph has at most two proper two-color orientations, so subset sums suffice in this subfamily.</p>
-<details><summary>Approach and source</summary><p>The extremal-divisor criterion reduces the universal condition to prime root counts. The variable exponent in the known algorithm is the obstacle.</p>
-<p>Equitable Increasing Decompositions of Permutations<br>Mathilde Bouvel, Guillaume Fertin, Stéphane Vialette · 2026-12-03</p></details>
-<footer><a href="https://arxiv.org/pdf/2612.05879v1#page=32" target="_blank" rel="noopener noreferrer">2612.05879v1 · p. 32 ↗</a><span>§5.1, parameterized universal recognition</span></footer></section>
 <section class="card" id="q181" data-round="3" data-recent="0" data-group="Words &amp; orders" data-status="Open">
 <div class="label"><a href="#q181">Q181</a><b class="Open">Open</b>Words &amp; orders</div>
 <h3>Is equitable increasing-root recognition on 321-avoiding permutations polynomial-time solvable, or NP-complete?</h3>
@@ -863,13 +886,6 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 <details><summary>Approach and source</summary><p>The inversion graph is bipartite. The difficult choices are color classes using vertices from both sides.</p>
 <p>Equitable Increasing Decompositions of Permutations<br>Mathilde Bouvel, Guillaume Fertin, Stéphane Vialette · 2026-12-03</p></details>
 <footer><a href="https://arxiv.org/pdf/2612.05879v1#page=35" target="_blank" rel="noopener noreferrer">2612.05879v1 · p. 35 ↗</a><span>§6, recognition on Av(321)</span></footer></section>
-<section class="card" id="q182" data-round="3" data-recent="0" data-group="Words &amp; orders" data-status="Partial">
-<div class="label"><a href="#q182">Q182</a><b class="Partial">Partial</b>Words &amp; orders</div>
-<h3>Which efficiently recognizable increasing-root problems also allow efficient counting of the unordered equal-length decompositions?</h3>
-<p>For two color classes one coefficient of the product over bipartite components counts all ordered choices. Dividing by two forgets orientation. Brute assignment checks verify the multiplicities through length six.</p>
-<details><summary>Approach and source</summary><p>Even for a fixed root pattern, a permutation may support more than one partition.</p>
-<p>Equitable Increasing Decompositions of Permutations<br>Mathilde Bouvel, Guillaume Fertin, Stéphane Vialette · 2026-12-03</p></details>
-<footer><a class="cta" href="#two-chain-root-obstruction">Read argument and code →</a><a href="https://arxiv.org/pdf/2612.05879v1#page=36" target="_blank" rel="noopener noreferrer">2612.05879v1 · p. 36 ↗</a><span>§6, multiplicity</span></footer></section>
 <section class="card" id="q183" data-round="3" data-recent="0" data-group="Words &amp; orders" data-status="Answer">
 <div class="label"><a href="#q183">Q183</a><b class="Answer">Answer</b>Words &amp; orders</div>
 <h3>Is every unpinned bipartite component isolated in the canonical prefix graph for Hofstadter delays 3 and 6?</h3>
@@ -8030,6 +8046,699 @@ if __name__ == &quot;__main__&quot;:
 <a class="archive" href="#rajchgot-denominator"><span>2612.29788</span>A denominator for every pair of Rajchgot defects →</a>
 <a class="archive" href="#partition-offsets"><span>2612.35794</span>When the partition graphs stabilize →</a></div>
 </div>
+<article id="quantified-roots" hidden>
+<a class="back" href="#index">← Question index</a>
+<div class="label">2612.05879v1 · Sections 5.1 and 6, pages 32 and 35 <a href="#q180">Q180</a> <a href="#q222">Q222</a></div>
+<h1>Increasing roots at prime powers with a forbidden pattern</h1>
+<aside><b>Verification scope</b><br>Proposed reductions. Lean checks numerical capacity, recovery of old lengths, a local pattern exclusion and output size. The partition bijection and complexity arguments are written. The negative FPT conclusion assumes FPT differs from W[1]. <a href="#quantified-roots-files">Source files ↓</a></aside>
+<p>Take a permutation of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> entries. A <strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-root</strong> here means a partition of the entries into <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> increasing subsequences, each of length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">n/k</annotation></semantics></math>. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>R</mi><mi>k</mi></msub><annotation encoding="application/x-tex">R_k</annotation></semantics></math> for the number of such partitions with the classes unordered. For composite <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>, the universal question asks whether <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>d</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">R_d&gt;0</annotation></semantics></math> for <strong>every</strong> divisor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>&lt;</mo><mi>d</mi><mo>&lt;</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">1&lt;d&lt;n</annotation></semantics></math>. The existential question asks whether this holds for <strong>some</strong> such divisor.</p>
+<p>Two questions of <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/abs/2612.05879v1">Bouvel, Fertin and Vialette</a> have a common reduction. These are proposed written answers.</p>
+<ul>
+<li><strong>Q180, <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.05879v1#page=32">page 32</a>.</strong> Universal recognition is W[1]-hard in the largest prime divisor of the length, even for prime powers and even within either of the classes avoiding 312 or 231. An FPT algorithm would imply FPT = W[1].</li>
+<li><strong>Q222, <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.05879v1#page=35">page 35</a>.</strong> Both universal and existential recognition are NP-complete in each of those two classes, already for lengths <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>p</mi><mn>2</mn></msup><annotation encoding="application/x-tex">p^2</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> prime. This counts the two quantifiers and the inverse symmetry as one classification question.</li>
+</ul>
+<p>Why two choices of length? A prime square has only one eligible divisor, which is ideal for ordinary NP-hardness. But its largest prime factor determines the entire input length. For Q180 the exponent must be allowed to grow.</p>
+<h2 id="quantified-roots-making-more-room-without-changing-feasibility">Making more room without changing feasibility</h2>
+<p>In a direct sum <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>⊕</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">\alpha\oplus\beta</annotation></semantics></math>, write the first word followed by the second, shifting values so all entries in the first word are <strong>smaller</strong>. In a skew sum <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>⊖</mo><mi>β</mi></mrow><annotation encoding="application/x-tex">\alpha\ominus\beta</annotation></semantics></math> they are <strong>larger</strong>. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>s</mi></msub><annotation encoding="application/x-tex">D_s</annotation></semantics></math> for a decreasing block of size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mn>0</mn></msub><annotation encoding="application/x-tex">D_0</annotation></semantics></math> empty. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>D</mi><mi>s</mi><mrow><mi>⊕</mi><mi>b</mi></mrow></msubsup><annotation encoding="application/x-tex">D_s^{\oplus b}</annotation></semantics></math> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> copies in direct sum, empty when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b=0</annotation></semantics></math>.</p>
+<p>Start from a permutation <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math> on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">km</annotation></semantics></math> entries with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>,</mo><mi>m</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k,m\ge1</annotation></semantics></math>. Choose <strong>any</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>≥</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">P\ge k</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>≥</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">M\ge m</annotation></semantics></math>. Put <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mi>P</mi><mo>−</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">t=P-k</annotation></semantics></math> and form</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mi>π</mi><mo>⊕</mo><msubsup><mi>D</mi><mi>k</mi><mrow><mi>⊕</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>M</mi><mo>−</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msubsup><mo>,</mo><mspace width="2.0em"></mspace><mi>T</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>C</mi><mo>⊖</mo><msub><mi>D</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>⊕</mo><msubsup><mi>D</mi><mi>t</mi><mrow><mi>⊕</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>M</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">C=\pi\oplus D_k^{\oplus(M-m)},\qquad
+T=(C\ominus D_t)\oplus D_t^{\oplus(M-1)}.</annotation></semantics></math></p>
+<p>The core <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">kM</annotation></semantics></math> entries. The low block and the final blocks together add <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">tM</annotation></semantics></math>. We claim</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>P</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>R</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>π</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mi>!</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>M</mi><mo>−</mo><mi>m</mi></mrow></msup><mspace width="0.167em"></mspace><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mi>!</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mi>M</mi><mo>−</mo><mn>1</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">R_P(T)=R_k(\pi)\,(k!)^{M-m}\,(t!)^{M-1}.</annotation></semantics></math></p>
+<p><strong>Why the core is full.</strong> In a partition counted by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>P</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">R_P(T)</annotation></semantics></math> each of the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> low entries needs a different class. None can share a class with any core entry because all core entries are earlier and larger. So at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> classes cover <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">kM</annotation></semantics></math> core entries. All <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> must take exactly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> entries from the core and have no space left. Each added <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>k</mi></msub><annotation encoding="application/x-tex">D_k</annotation></semantics></math> inside the core uses all <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> of them once. Deleting those blocks leaves exactly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> entries per class in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>.</p>
+<p><strong>Why every old solution extends.</strong> In each added <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>k</mi></msub><annotation encoding="application/x-tex">D_k</annotation></semantics></math>, assign its entries bijectively to the old classes. Successive blocks are increasing relative to each other. Start one new class at each low entry. Give each such class one entry of every final <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>t</mi></msub><annotation encoding="application/x-tex">D_t</annotation></semantics></math> by an arbitrary bijection. All resulting classes are increasing and have length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>. The forced structure just proved shows this describes every solution. Old classes are distinguished by their nonempty intersections with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>, new ones by their low entries. Thus the independent bijections contribute exactly the factorials displayed above, even when the final classes have no names. The formula includes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=0</annotation></semantics></math>.</p>
+<p><strong>Why 312 stays absent.</strong> A 312 occurrence uses positions <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi><mo>&lt;</mo><mo>ℓ</mo></mrow><annotation encoding="application/x-tex">i&lt;j&lt;\ell</annotation></semantics></math> with values <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&gt;</mo><mi>c</mi><mo>&gt;</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a&gt;c&gt;b</annotation></semantics></math> in position order <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">a,b,c</annotation></semantics></math>. It cannot cross a direct-sum cut because the first chosen entry must be largest. In <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>⊖</mo><msub><mi>D</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">C\ominus D_t</annotation></semantics></math>, a triple ending in the low block has its middle value larger than its last, whether the middle entry is in the core or the decreasing block. Hence every 312 occurrence would have to come from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>. Taking the inverse interchanges avoidance of 312 and 231 and preserves all counts, since swapping position and value preserves increasing sets.</p>
+<h2 id="quantified-roots-a-nine-entry-example">A nine-entry example</h2>
+<p>For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi><mo>=</mo><mn>2143</mn></mrow><annotation encoding="application/x-tex">\pi=2143</annotation></semantics></math>, take <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>m</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k=m=2</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mi>M</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">P=M=3</annotation></semantics></math>. The core is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>214365</mn><annotation encoding="application/x-tex">214365</annotation></semantics></math>. Lowering the next entry below the core and then appending the last two entries gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mspace width="0.222em"></mspace><mn>2</mn><mspace width="0.222em"></mspace><mn>5</mn><mspace width="0.222em"></mspace><mn>4</mn><mspace width="0.222em"></mspace><mn>7</mn><mspace width="0.222em"></mspace><mn>6</mn><mspace width="0.222em"></mspace><mo>∣</mo><mspace width="0.222em"></mspace><mn>1</mn><mspace width="0.222em"></mspace><mo>∣</mo><mspace width="0.222em"></mspace><mn>8</mn><mspace width="0.222em"></mspace><mn>9</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">3\ 2\ 5\ 4\ 7\ 6\ \mid\ 1\ \mid\ 8\ 9.</annotation></semantics></math></p>
+<p>One partition is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>7</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>8</mn><mo>,</mo><mn>9</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(3,5,7),(2,4,6),(1,8,9)</annotation></semantics></math>. The entry 1 cannot use any of the first six entries. There are two original partitions and two ways to place 7 and 6, giving four in total. Replacing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2143</mn><annotation encoding="application/x-tex">2143</annotation></semantics></math> by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2341</mn><annotation encoding="application/x-tex">2341</annotation></semantics></math> yields none. In the original word the final 1 cannot be in any increasing pair.</p>
+<h2 id="quantified-roots-the-hardness-input">The hardness input</h2>
+<p>We use <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.05879v1#page=22">Theorem 3.8, page 22</a>, prescribed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-root recognition on 312-avoiding permutations. It is NP-complete for variable <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> and W[1]-hard with parameter <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>. The hard instances already have <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>∣</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">k\mid n</annotation></semantics></math>.</p>
+<p>To see the relevant part of <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.05879v1#page=17">the authors' reduction</a>, take exact-fill unary bin packing with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> items <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub><annotation encoding="application/x-tex">a_i</annotation></semantics></math> totaling <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">kB</annotation></semantics></math>. For each item use an increasing head of size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>i</mi></msub><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a_i+1</annotation></semantics></math> followed in skew sum by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">D_{k-1}</annotation></semantics></math>. Combine the gadgets in direct sum. In any solution, the decreasing tail uses <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k-1</annotation></semantics></math> distinct classes, so the entire head goes to the remaining one. Thus every class gets one entry per gadget plus the sizes of the items assigned to it. Reaching <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>+</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">B+r</annotation></semantics></math> is exactly filling its bin. Conversely a packing determines these head choices and the remaining classes can take the tail entries in any order. These gadgets avoid 312 by the same cut argument. The original paper observes that its longer increasing block below the core can create 312. Our low block decreases, and the remaining length is supplied above the core.</p>
+<h2 id="quantified-roots-q180-keep-the-prime-small">Q180. Keep the prime small</h2>
+<p>Pick a prime <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>p</mi><mo>&lt;</mo><mn>2</mn><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\max(2,k)\le p&lt;2\max(2,k)</annotation></semantics></math> by Bertrand's postulate and trial division. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><msup><mi>p</mi><mi>e</mi></msup></mrow><annotation encoding="application/x-tex">M=p^e</annotation></semantics></math> be the smallest <strong>positive</strong> power of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math> at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>, and set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">P=p</annotation></semantics></math>. Then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>≤</mo><mi>p</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">M\le pm</annotation></semantics></math>, including when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m=1</annotation></semantics></math>. The output length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mrow><mi>e</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>≤</mo><msup><mi>p</mi><mn>2</mn></msup><mi>m</mi></mrow><annotation encoding="application/x-tex">p^{e+1}\le p^2m</annotation></semantics></math> is polynomial in the explicit input length. Its largest prime divisor is at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2\max(2,k)</annotation></semantics></math>, independent of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>.</p>
+<p>The eligible divisors are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>,</mo><msup><mi>p</mi><mn>2</mn></msup><mo>,</mo><mi>…</mi><mo>,</mo><msup><mi>p</mi><mi>e</mi></msup></mrow><annotation encoding="application/x-tex">p,p^2,\ldots,p^e</annotation></semantics></math>. A <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>-root gives each of the others by cutting each increasing class into equally long pieces, as in <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.05879v1#page=31">Lemma 5.1</a>. The universal condition itself includes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>. Thus universal recognition on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> is equivalent to prescribed recognition on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>. This is a parameterized reduction. It gives the stated hardness for the restricted and unrestricted problems. The implication for FPT uses the usual complexity assumption.</p>
+<h2 id="quantified-roots-q222-keep-only-one-divisor">Q222. Keep only one divisor</h2>
+<p>Choose a prime <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math> between <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mi>k</mi><mo>,</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h=\max(2,k,m)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>h</mi></mrow><annotation encoding="application/x-tex">2h</annotation></semantics></math> as above, and set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mi>M</mi><mo>=</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">P=M=q</annotation></semantics></math>. Now <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>T</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><msup><mi>q</mi><mn>2</mn></msup><mo>&lt;</mo><mn>4</mn><msup><mi>h</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">|T|=q^2&lt;4h^2</annotation></semantics></math>. The only eligible divisor is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>. By the count identity, both quantified questions have the answer of the original prescribed instance. This preserves avoidance, extending the <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.05879v1#page=28">unrestricted prime-square hardness of Theorem 4.2</a> to these classes. The inverse handles 231. For NP membership, a witness lists one partition for the chosen divisor or one for each eligible divisor. There are fewer than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> divisors to check, and all sizes, comparisons and avoidance conditions can be checked in polynomial time.</p>
+<p>More generally each problem stays NP-complete at lengths <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>q</mi><mi>b</mi></msup><annotation encoding="application/x-tex">q^b</annotation></semantics></math> for any <strong>fixed</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">b\ge2</annotation></semantics></math>. Use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo>,</mo><mi>M</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>q</mi><mo>,</mo><msup><mi>q</mi><mrow><mi>b</mi><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(P,M)=(q,q^{b-1})</annotation></semantics></math> for universal recognition. For existential recognition use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>q</mi><mrow><mi>b</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>,</mo><mi>q</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(q^{b-1},q)</annotation></semantics></math>, since every eligible divisor divides <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>q</mi><mrow><mi>b</mi><mo>−</mo><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">q^{b-1}</annotation></semantics></math> and refinement gives that many classes from any witness. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>&gt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">b&gt;2</annotation></semantics></math> these are two different reductions.</p>
+<h2 id="quantified-roots-checks-and-limits">Checks and limits</h2>
+<p>Run in this directory with Lean 4.37.1 and Python 3.10 or later.</p>
+<div class="sourceCode" id="quantified-roots-cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="quantified-roots-cb1-1"><a href="#quantified-roots-cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">lean</span> <span class="at">-DwarningAsError</span><span class="op">=</span>true Padding.lean</span>
+<span id="quantified-roots-cb1-2"><a href="#quantified-roots-cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> <span class="at">-B</span> verify.py</span>
+<span id="quantified-roots-cb1-3"><a href="#quantified-roots-cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> <span class="at">-B</span> independent.py</span></code></pre></div>
+<p>Lean checks the capacity argument, recovery of the old lengths given the block contributions, the local triple exclusion given the tail order, and total size. The block structure, counting bijection, imported hardness and complexity reductions are written arguments. The first Python test uses exact covers on 312-avoiding inputs through length six, including inverse counts and divisor tests at small targets. The second uses the constructor alone and independently enumerates proper inversion-graph colorings up to renaming, including inputs containing 312. Finite checks give evidence for the construction. No claim of priority or external acceptance is made.</p>
+
+<h2 id="quantified-roots-files">Proof and verification files</h2>
+<p>Files embedded from revision <code>9461199135d71490780c1f4b856b3e88f0cc1038</code>. Save them together. Use Lean 4.37.1 and Python 3.10+ as described above. Keep assertions enabled.</p>
+<details class="file" id="quantified-roots-Padding.lean"><summary>Padding.lean</summary><button type="button" data-name="Padding.lean">Save file ↓</button><pre><code>import Std
+
+namespace Padding
+
+/-- No core class has room left when their collective capacity is used. -/
+theorem full (M : Nat) (xs : List Nat) (bound : ∀ a ∈ xs, a ≤ M)
+    (total : xs.sum = xs.length * M) : ∀ a ∈ xs, a = M := by
+  induction xs with
+  | nil =&gt; simp
+  | cons x xs ih =&gt;
+    have top : x ≤ M := bound x (by simp)
+    have rest : ∀ a ∈ xs, a ≤ M := fun a ha =&gt; bound a (by simp [ha])
+    have cap : ∀ ys : List Nat, (∀ a ∈ ys, a ≤ M) → ys.sum ≤ ys.length * M := by
+      intro ys
+      induction ys with
+      | nil =&gt; simp
+      | cons y ys h =&gt;
+        intro hle
+        have hy := hle y (by simp)
+        have hz := h (fun a ha =&gt; hle a (by simp [ha]))
+        simp only [List.sum_cons, List.length_cons, Nat.succ_mul]
+        omega
+    have h := cap xs rest
+    simp only [List.sum_cons, List.length_cons, Nat.succ_mul] at total
+    intro a ha
+    rcases List.mem_cons.mp ha with eq | mem
+    · omega
+    · exact ih rest (by omega) a mem
+
+/-- Each of the r added decreasing blocks uses each old class once.
+The list records the original contributions, allowing zero a priori. -/
+theorem recover (m r : Nat) (xs : List Nat)
+    (limit : ∀ a ∈ xs, a + r ≤ m + r)
+    (cover : (xs.map (· + r)).sum = xs.length * (m+r)) :
+    ∀ a ∈ xs, a = m := by
+  have h := full (m+r) (xs.map (· + r)) (by
+    intro b hb
+    obtain ⟨a, ha, rfl⟩ := List.mem_map.mp hb
+    exact limit a ha) (by simpa using cover)
+  intro a ha
+  have eq := h (a+r) (List.mem_map.mpr ⟨a, ha, rfl⟩)
+  omega
+
+/-- Position tags are false in the core and true in the lower tail.
+If the last entry is in the tail, the middle one exceeds it in value. -/
+theorem noCross312 (a b c : Nat) (tailA tailB tailC : Bool)
+    (pos : tailA = true → tailB = true) (pos&#x27; : tailB = true → tailC = true)
+    (desc : tailC = true → b &gt; c) (pat : a &gt; c ∧ c &gt; b) :
+    tailA = false ∧ tailB = false ∧ tailC = false := by
+  have hn : tailC ≠ true := fun t =&gt; (Nat.not_lt_of_ge (Nat.le_of_lt (desc t))) pat.2
+  cases tailA &lt;;&gt; cases tailB &lt;;&gt; cases tailC &lt;;&gt; simp_all
+
+theorem size (k m r t M : Nat) (hm : M = m+r) (pos : 0 &lt; M) :
+    k*m + r*k + t + (M-1)*t = (k+t)*M := by
+  have h : (M-1).succ = M := by omega
+  have core : k*m + r*k = k*M := by rw [hm, Nat.mul_add, Nat.mul_comm r]
+  rw [core, Nat.add_mul, Nat.add_assoc, Nat.mul_comm (M-1),
+    Nat.add_comm t (t * (M-1)), ← Nat.mul_succ, h]
+
+#print axioms full
+#print axioms recover
+#print axioms noCross312
+#print axioms size
+
+end Padding
+</code></pre></details><details class="file" id="quantified-roots-README.md"><summary>README.md</summary><button type="button" data-name="README.md">Save file ↓</button><pre><code># Increasing roots at prime powers with a forbidden pattern
+
+Take a permutation of $n$ entries. A **$k$-root** here means a partition of the entries into $k$ increasing subsequences, each of length $n/k$. Write $R_k$ for the number of such partitions with the classes unordered. For composite $n$, the universal question asks whether $R_d&gt;0$ for **every** divisor $1&lt;d&lt;n$. The existential question asks whether this holds for **some** such divisor.
+
+Two questions of [Bouvel, Fertin and Vialette](https://arxiv.org/abs/2612.05879v1) have a common reduction. These are proposed written answers.
+
+- **Q180, [page 32](https://arxiv.org/pdf/2612.05879v1#page=32).** Universal recognition is W[1]-hard in the largest prime divisor of the length, even for prime powers and even within either of the classes avoiding 312 or 231. An FPT algorithm would imply FPT = W[1].
+- **Q222, [page 35](https://arxiv.org/pdf/2612.05879v1#page=35).** Both universal and existential recognition are NP-complete in each of those two classes, already for lengths $p^2$ with $p$ prime. This counts the two quantifiers and the inverse symmetry as one classification question.
+
+Why two choices of length? A prime square has only one eligible divisor, which is ideal for ordinary NP-hardness. But its largest prime factor determines the entire input length. For Q180 the exponent must be allowed to grow.
+
+## Making more room without changing feasibility
+
+In a direct sum $\alpha\oplus\beta$, write the first word followed by the second, shifting values so all entries in the first word are **smaller**. In a skew sum $\alpha\ominus\beta$ they are **larger**. Write $D_s$ for a decreasing block of size $s$, with $D_0$ empty. Write $D_s^{\oplus b}$ for $b$ copies in direct sum, empty when $b=0$.
+
+Start from a permutation $\pi$ on $km$ entries with $k,m\ge1$. Choose **any** $P\ge k$ and $M\ge m$. Put $t=P-k$ and form
+
+$$C=\pi\oplus D_k^{\oplus(M-m)},\qquad
+T=(C\ominus D_t)\oplus D_t^{\oplus(M-1)}.$$
+
+The core $C$ has $kM$ entries. The low block and the final blocks together add $tM$. We claim
+
+$$R_P(T)=R_k(\pi)\,(k!)^{M-m}\,(t!)^{M-1}.$$
+
+**Why the core is full.** In a partition counted by $R_P(T)$ each of the $t$ low entries needs a different class. None can share a class with any core entry because all core entries are earlier and larger. So at most $k$ classes cover $kM$ core entries. All $k$ must take exactly $M$ entries from the core and have no space left. Each added $D_k$ inside the core uses all $k$ of them once. Deleting those blocks leaves exactly $m$ entries per class in $\pi$.
+
+**Why every old solution extends.** In each added $D_k$, assign its entries bijectively to the old classes. Successive blocks are increasing relative to each other. Start one new class at each low entry. Give each such class one entry of every final $D_t$ by an arbitrary bijection. All resulting classes are increasing and have length $M$. The forced structure just proved shows this describes every solution. Old classes are distinguished by their nonempty intersections with $\pi$, new ones by their low entries. Thus the independent bijections contribute exactly the factorials displayed above, even when the final classes have no names. The formula includes $t=0$.
+
+**Why 312 stays absent.** A 312 occurrence uses positions $i&lt;j&lt;\ell$ with values $a&gt;c&gt;b$ in position order $a,b,c$. It cannot cross a direct-sum cut because the first chosen entry must be largest. In $C\ominus D_t$, a triple ending in the low block has its middle value larger than its last, whether the middle entry is in the core or the decreasing block. Hence every 312 occurrence would have to come from $\pi$. Taking the inverse interchanges avoidance of 312 and 231 and preserves all counts, since swapping position and value preserves increasing sets.
+
+## A nine-entry example
+
+For $\pi=2143$, take $k=m=2$ and $P=M=3$. The core is $214365$. Lowering the next entry below the core and then appending the last two entries gives
+
+$$3\ 2\ 5\ 4\ 7\ 6\ \mid\ 1\ \mid\ 8\ 9.$$
+
+One partition is $(3,5,7),(2,4,6),(1,8,9)$. The entry 1 cannot use any of the first six entries. There are two original partitions and two ways to place 7 and 6, giving four in total. Replacing $2143$ by $2341$ yields none. In the original word the final 1 cannot be in any increasing pair.
+
+## The hardness input
+
+We use [Theorem 3.8, page 22](https://arxiv.org/pdf/2612.05879v1#page=22), prescribed $k$-root recognition on 312-avoiding permutations. It is NP-complete for variable $k$ and W[1]-hard with parameter $k$. The hard instances already have $k\mid n$.
+
+To see the relevant part of [the authors&#x27; reduction](https://arxiv.org/pdf/2612.05879v1#page=17), take exact-fill unary bin packing with $r$ items $a_i$ totaling $kB$. For each item use an increasing head of size $a_i+1$ followed in skew sum by $D_{k-1}$. Combine the gadgets in direct sum. In any solution, the decreasing tail uses $k-1$ distinct classes, so the entire head goes to the remaining one. Thus every class gets one entry per gadget plus the sizes of the items assigned to it. Reaching $B+r$ is exactly filling its bin. Conversely a packing determines these head choices and the remaining classes can take the tail entries in any order. These gadgets avoid 312 by the same cut argument. The original paper observes that its longer increasing block below the core can create 312. Our low block decreases, and the remaining length is supplied above the core.
+
+## Q180. Keep the prime small
+
+Pick a prime $p$ with $\max(2,k)\le p&lt;2\max(2,k)$ by Bertrand&#x27;s postulate and trial division. Let $M=p^e$ be the smallest **positive** power of $p$ at least $m$, and set $P=p$. Then $M\le pm$, including when $m=1$. The output length $p^{e+1}\le p^2m$ is polynomial in the explicit input length. Its largest prime divisor is at most $2\max(2,k)$, independent of $m$.
+
+The eligible divisors are $p,p^2,\ldots,p^e$. A $p$-root gives each of the others by cutting each increasing class into equally long pieces, as in [Lemma 5.1](https://arxiv.org/pdf/2612.05879v1#page=31). The universal condition itself includes $p$. Thus universal recognition on $T$ is equivalent to prescribed recognition on $\pi$. This is a parameterized reduction. It gives the stated hardness for the restricted and unrestricted problems. The implication for FPT uses the usual complexity assumption.
+
+## Q222. Keep only one divisor
+
+Choose a prime $q$ between $h=\max(2,k,m)$ and $2h$ as above, and set $P=M=q$. Now $|T|=q^2&lt;4h^2$. The only eligible divisor is $q$. By the count identity, both quantified questions have the answer of the original prescribed instance. This preserves avoidance, extending the [unrestricted prime-square hardness of Theorem 4.2](https://arxiv.org/pdf/2612.05879v1#page=28) to these classes. The inverse handles 231. For NP membership, a witness lists one partition for the chosen divisor or one for each eligible divisor. There are fewer than $n$ divisors to check, and all sizes, comparisons and avoidance conditions can be checked in polynomial time.
+
+More generally each problem stays NP-complete at lengths $q^b$ for any **fixed** $b\ge2$. Use $(P,M)=(q,q^{b-1})$ for universal recognition. For existential recognition use $(q^{b-1},q)$, since every eligible divisor divides $q^{b-1}$ and refinement gives that many classes from any witness. For $b&gt;2$ these are two different reductions.
+
+## Checks and limits
+
+Run in this directory with Lean 4.37.1 and Python 3.10 or later.
+
+```sh
+lean -DwarningAsError=true Padding.lean
+python3 -I -B verify.py
+python3 -I -B independent.py
+```
+
+Lean checks the capacity argument, recovery of the old lengths given the block contributions, the local triple exclusion given the tail order, and total size. The block structure, counting bijection, imported hardness and complexity reductions are written arguments. The first Python test uses exact covers on 312-avoiding inputs through length six, including inverse counts and divisor tests at small targets. The second uses the constructor alone and independently enumerates proper inversion-graph colorings up to renaming, including inputs containing 312. Finite checks give evidence for the construction. No claim of priority or external acceptance is made.
+</code></pre></details><details class="file" id="quantified-roots-independent.py"><summary>independent.py</summary><button type="button" data-name="independent.py">Save file ↓</button><pre><code>&quot;&quot;&quot;Test padding by coloring the inversion graph, without exact covers or block constraints.&quot;&quot;&quot;
+
+import runpy
+from itertools import permutations
+from math import factorial
+from pathlib import Path
+
+
+def graph_count(w, P, decision=False):
+    n = len(w)
+    m = n // P
+    edges = [
+        {j for j, y in enumerate(w) if (i - j) * (x - y) &lt; 0} for i, x in enumerate(w)
+    ]
+    order = sorted(range(n), key=lambda i: -len(edges[i]))
+    classes = []
+
+    def extend(i):
+        if i == n:
+            return 1
+        v = order[i]
+        count = 0
+        for group in classes:
+            if len(group) &lt; m and edges[v].isdisjoint(group):
+                group.add(v)
+                count += extend(i + 1)
+                group.remove(v)
+                if decision and count:
+                    return 1
+        if len(classes) &lt; P:
+            classes.append({v})
+            count += extend(i + 1)
+            classes.pop()
+        return count
+
+    return extend(0)
+
+
+def check():
+    pad = runpy.run_path(str(Path(__file__).with_name(&quot;verify.py&quot;)))[&quot;pad&quot;]
+    tests = 0
+    for k, m, P, M in [
+        (2, 2, 3, 3),
+        (2, 2, 4, 3),
+        (2, 3, 2, 4),
+        (3, 2, 3, 3),
+        (2, 2, 2, 8),
+        (2, 2, 8, 2),
+    ]:
+        for w in permutations(range(1, k * m + 1)):
+            x = graph_count(w, k)
+            out = pad(w, k, P, M)
+            assert graph_count(out, P) == x * factorial(k) ** (M - m) * factorial(
+                P - k
+            ) ** (M - 1)
+            if P != 4:  # The remaining targets have prime-power length.
+                profile = [
+                    bool(graph_count(out, d, decision=True))
+                    for d in range(2, len(out))
+                    if len(out) % d == 0
+                ]
+                if P in (2, 3):
+                    assert all(profile) == bool(x)
+                if M in (2, 3):
+                    assert any(profile) == bool(x)
+            tests += 1
+    print(
+        tests,
+        &quot;inversion graph comparisons including inputs outside the avoidance classes&quot;,
+    )
+
+
+if __name__ == &quot;__main__&quot;:
+    if not __debug__:
+        raise SystemExit(&quot;Enable assertions&quot;)
+    check()
+</code></pre></details><details class="file" id="quantified-roots-verify.py"><summary>verify.py</summary><button type="button" data-name="verify.py">Save file ↓</button><pre><code>&quot;&quot;&quot;Build the padding and compare exact, unordered partition counts (Python 3.10+).&quot;&quot;&quot;
+
+from functools import cache
+from itertools import combinations, permutations
+from math import factorial, isqrt
+
+
+def avoid312(w):
+    return not any(a &gt; c &gt; b for a, b, c in combinations(w, 3))
+
+
+def inverse(w):
+    return tuple(w.index(x) + 1 for x in range(1, len(w) + 1))
+
+
+def blocks(size, copies):
+    return tuple(i * size + j for i in range(copies) for j in range(size, 0, -1))
+
+
+def pad(w, k, P, M):
+    &quot;&quot;&quot;Return the permutation, with no assumptions about avoidance.&quot;&quot;&quot;
+    if (
+        sorted(w) != list(range(1, len(w) + 1))
+        or not w
+        or not 1 &lt;= k &lt;= P
+        or len(w) % k
+        or M &lt; len(w) // k
+    ):
+        raise ValueError(
+            &quot;Need a nonempty permutation, k dividing n, P &gt;= k and M &gt;= n/k&quot;
+        )
+    m = len(w) // k
+    gap = P - k
+    core = tuple(w) + tuple(len(w) + x for x in blocks(k, M - m))
+    return (
+        tuple(x + gap for x in core)
+        + blocks(gap, 1)
+        + tuple(k * M + gap + x for x in blocks(gap, M - 1))
+    )
+
+
+def prime_at_least(x):
+    p = max(2, x)
+    while any(p % d == 0 for d in range(2, isqrt(p) + 1)):
+        p += 1
+    return p
+
+
+def targets(k, m):
+    p = prime_at_least(k)
+    M = p
+    while M &lt; m:
+        M *= p
+    q = prime_at_least(max(k, m))
+    return (p, M), (q, q)
+
+
+def partitions(w, k):
+    &quot;&quot;&quot;Exact cover. Choose the unique class containing the first free entry.&quot;&quot;&quot;
+    n = len(w)
+    if k &lt; 1 or n % k:
+        raise ValueError(&quot;k must divide n&quot;)
+    m = n // k
+    groups = [[] for _ in w]
+
+    def grow(start, last, need, mask, first):
+        if not need:
+            groups[first].append(mask)
+            return
+        for j in range(start, n - need + 1):
+            if w[j] &gt; last:
+                grow(j + 1, w[j], need - 1, mask | (1 &lt;&lt; j), first)
+
+    for first, x in enumerate(w):
+        grow(first + 1, x, m - 1, 1 &lt;&lt; first, first)
+
+    @cache
+    def count(mask):
+        if not mask:
+            return 1
+        i = (mask &amp; -mask).bit_length() - 1
+        return sum(count(mask ^ g) for g in groups[i] if mask &amp; g == g)
+
+    return count((1 &lt;&lt; n) - 1)
+
+
+def check():
+    cases = quantified = 0
+    for n in range(1, 7):
+        for w in permutations(range(1, n + 1)):
+            if not avoid312(w):
+                continue
+            for k in range(1, n + 1):
+                if n % k:
+                    continue
+                m = n // k
+                old = partitions(w, k)
+                for P in range(k, k + 3):
+                    for M in range(m, m + 3):
+                        if P * M &gt; 16:
+                            continue
+                        out = pad(w, k, P, M)
+                        assert sorted(out) == list(range(1, P * M + 1)) and avoid312(
+                            out
+                        )
+                        expected = (
+                            old * factorial(k) ** (M - m) * factorial(P - k) ** (M - 1)
+                        )
+                        assert (
+                            partitions(out, P)
+                            == expected
+                            == partitions(inverse(out), P)
+                        )
+                        cases += 1
+                if max(k, m) &gt; 3:
+                    continue
+                for i, (P, M) in enumerate(targets(k, m)):
+                    out = pad(w, k, P, M)
+                    profile = [
+                        partitions(out, d) &gt; 0
+                        for d in range(2, P * M)
+                        if P * M % d == 0
+                    ]
+                    assert profile and all(profile) == bool(old)
+                    if i == 1:
+                        assert len(profile) == 1 and any(profile) == bool(old)
+                    quantified += 1
+    assert pad((2, 1, 4, 3), 2, 3, 3) == (3, 2, 5, 4, 7, 6, 1, 8, 9)
+    for k in range(1, 201):
+        for m in (1, 2, 5, 11, 71, 256, 4096):
+            (p, M), (q, Q) = targets(k, m)
+            assert max(2, k) &lt;= p &lt; 2 * max(2, k) and m &lt;= M &lt;= p * m
+            assert max(2, k, m) &lt;= q == Q &lt; 2 * max(2, k, m)
+    print(
+        cases, &quot;count identities in both orientations,&quot;, quantified, &quot;quantified tests&quot;
+    )
+
+
+if __name__ == &quot;__main__&quot;:
+    if not __debug__:
+        raise SystemExit(&quot;Enable assertions&quot;)
+    check()
+</code></pre></details>
+<p><a href="#index">← Back to the index</a></p></article>
+<article id="chain-counts" hidden>
+<a class="back" href="#index">← Question index</a>
+<div class="label">2612.05879v1 · §6, multiplicity <a href="#q182">Q182</a></div>
+<h1>Counting equal increasing classes by their free slots</h1>
+<aside><b>Verification scope</b><br>Partial result. Lean checks vacancy counts, weighted extensions and saturation. The recurrences, bijections and running times are justified in writing. Three Python counts agree through length eight on the two avoidance classes. <a href="#chain-counts-files">Source files ↓</a></aside>
+<p><strong>Partial answer to Q182.</strong> <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.05879v1#page=36">Bouvel, Fertin and Vialette, page 36</a> ask when efficient recognition extends to counting realizations of an increasing root. On permutations avoiding 132 or avoiding 213 the exact number of unordered equal-length partitions can be computed in polynomial time even with the number of classes as input. This gives a uniqueness test as well. For arbitrary permutations we also give a polynomial bound for each fixed number of classes.</p>
+<p>Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mi>k</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">n=km</annotation></semantics></math>, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>,</mo><mi>m</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k,m\ge1</annotation></semantics></math>. A chain is an increasing subsequence. Count partitions of the entries into <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> chains of size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>, ignoring the order of chains. The count is zero if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> does not divide <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>. The <a href="#two-chain-root-obstruction">earlier two-class argument</a> gives a separate formula for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k=2</annotation></semantics></math>.</p>
+<h2 id="chain-counts-a-weight-that-avoids-tracking-every-length">A weight that avoids tracking every length</h2>
+<p>Give each chain its own set of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> numbered slots. An entry can use any unoccupied slot in its chain. Slot order is unrelated to the positions of entries. A chain of length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≤</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">d\le m</annotation></semantics></math> therefore has</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>d</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>m</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>⋯</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo>−</mo><mi>d</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">w(d)=m(m-1)\cdots(m-d+1)</annotation></semantics></math></p>
+<p>slot assignments. For a subword <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> of length <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">W_A(j)</annotation></semantics></math> count unordered partitions into <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> nonempty chains of lengths at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>, with one such assignment per chain. Each underlying partition contributes the product of its chain weights. Start at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>⌀</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">W_{\varnothing}(0)=1</annotation></semantics></math> and use zero for absent indices. We keep only <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>j</mi><mo>≤</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">0\le j\le k</annotation></semantics></math>.</p>
+<p>Append an entry larger than all entries of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>. It can join any chain with a free slot. There are exactly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mi>m</mi><mo>−</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">jm-s</annotation></semantics></math> free slots, regardless of how lengths are distributed. Alternatively it starts a singleton with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> slot choices. Consequently</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mrow><mi>A</mi><mo>⊕</mo><mn>1</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>j</mi><mi>m</mi><mo>−</mo><mi>s</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>W</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>m</mi><msub><mi>W</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>j</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">W_{A\oplus 1}(j)=(jm-s)W_A(j)+mW_A(j-1).</annotation></semantics></math></p>
+<p>When <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mi>m</mi><mo>&lt;</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">jm&lt;s</annotation></semantics></math> the first term is zero because <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">W_A(j)=0</annotation></semantics></math>. Deleting the new entry and its slot recovers the previous decorated partition, including whether the chain was new. This proves the count without an ordering factor.</p>
+<p>If all entries of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> come later and are smaller than all of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>, no chain can meet both. Thus for the skew sum</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mrow><mi>A</mi><mo>⊖</mo><mi>B</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>j</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mi>j</mi></munderover><msub><mi>W</mi><mi>A</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>W</mi><mi>B</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>j</mi><mo>−</mo><mi>i</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">W_{A\ominus B}(j)=\sum_{i=0}^j W_A(i)W_B(j-i).</annotation></semantics></math></p>
+<p>There is no choice of which chain names go to the left. The entries themselves identify the sides. Neither update can decrease the number of classes retained from a child, so discarding indices above <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> is safe.</p>
+<h2 id="chain-counts-why-these-operations-suffice">Why these operations suffice</h2>
+<p>A permutation avoiding 132 has no triple of positions with values <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">a,b,c</annotation></semantics></math> satisfying <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&lt;</mo><mi>c</mi><mo>&lt;</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a&lt;c&lt;b</annotation></semantics></math>. Cut at its largest entry and write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mspace width="0.167em"></mspace><mi>n</mi><mspace width="0.167em"></mspace><mi>B</mi></mrow><annotation encoding="application/x-tex">A\,n\,B</annotation></semantics></math>. If an entry of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> were smaller than one of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>, those two entries and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> would form a 132. Hence the permutation is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>A</mi><mo>⊕</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>⊖</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">(A\oplus1)\ominus B</annotation></semantics></math> after standardizing the parts, and both parts still avoid 132. Apply the recursion from the leaves upward. This uses the same structural restriction as <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.05879v1#page=22">Theorem 3.10, pages 22–23</a> on recognition. Reversing positions and complementing values maps 213 to 132 and preserves the family of increasing subsets bijectively.</p>
+<p>At the root, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> chains of capacity <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> must all be full because <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mi>k</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">n=km</annotation></semantics></math>. Thus each underlying partition contributes exactly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mi>!</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>k</mi></msup><annotation encoding="application/x-tex">(m!)^k</annotation></semantics></math>, and the answer is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><msub><mi>W</mi><mi>π</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mi>!</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>k</mi></msup></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{W_\pi(k)}{(m!)^k}.</annotation></semantics></math></p>
+<p>In particular one must <strong>not</strong> divide again by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mi>!</mi></mrow><annotation encoding="application/x-tex">k!</annotation></semantics></math>.</p>
+<h2 id="chain-counts-try-four-entries">Try four entries</h2>
+<p>Take <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3412</mn><annotation encoding="application/x-tex">3412</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>m</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k=m=2</annotation></semantics></math>. Each half is a rising pair with weights 2 for one chain and 4 for two singletons. Across the central drop no chain can continue. To obtain two chains, use one from each half. The weight is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>⋅</mo><mn>2</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">2\cdot2=4</annotation></semantics></math>, giving <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>/</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>!</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">4/(2!)^2=1</annotation></semantics></math> partition. On <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1234</mn><annotation encoding="application/x-tex">1234</annotation></semantics></math> the last extension gives weight 12 at two chains, hence three partitions. On <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2341</mn><annotation encoding="application/x-tex">2341</annotation></semantics></math> the isolated last entry has no possible partner, so the weight at two chains vanishes.</p>
+<h2 id="chain-counts-cost-and-a-second-algorithm">Cost and a second algorithm</h2>
+<p>There are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> maximum entries processed. Direct scans for maxima and comparisons across the cuts take <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n^2)</annotation></semantics></math> operations in total. Each convolution takes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>k</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(k^2)</annotation></semantics></math> arithmetic operations, for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><mi>n</mi><msup><mi>k</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n^2+nk^2)</annotation></semantics></math> overall. The number of partitions of a subword is at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mi>n</mi></msup><annotation encoding="application/x-tex">n^n</annotation></semantics></math> by giving each entry the index of its class minimum, and there are at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>m</mi><mi>n</mi></msup><annotation encoding="application/x-tex">m^n</annotation></semantics></math> slot assignments. Thus the weights and intermediate products use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>log</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">O(n\log(n+1))</annotation></semantics></math> bits. Integer arithmetic, including the final exact division, has polynomial bit cost. The implementation uses a postorder stack so that deep trees are safe.</p>
+<p>For <strong>arbitrary</strong> permutations and fixed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>, scan from left to right. Create classes only in order of first use. For each class store the last value and current length. Append the next value to any compatible nonfull class or start the next class if fewer than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> exist. Add the multiplicities of transitions arriving at identical tuples. Each unordered partition has exactly one creation order. All terminal states are full by capacity. The total number of states per layer is at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mi>k</mi></msubsup><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>n</mi><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>j</mi></msup></mrow><annotation encoding="application/x-tex">\sum_{j=0}^k(nm)^j</annotation></semantics></math>, giving <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mrow><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>k</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></msup><annotation encoding="application/x-tex">n^{O(k)}</annotation></semantics></math> time. This extends the idea behind <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.05879v1#page=16">the scan for fixed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> in Proposition 3.1</a> to counting. The exponent depends on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>.</p>
+<p>The wider classification stays open here. For instance, in the 123-avoiding class and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">m=2</annotation></semantics></math>, one needs the number of perfect matchings of the graph of increasing pairs. The free-slot recurrence above does not resolve that case. Uniqueness here refers only to a partition for the increasing pattern. It does not decide which other shuffle-root patterns may occur.</p>
+<h2 id="chain-counts-reproduce">Reproduce</h2>
+<p>Run from this directory with Lean 4.37.1 and Python 3.10 or later.</p>
+<div class="sourceCode" id="chain-counts-cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="chain-counts-cb1-1"><a href="#chain-counts-cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">lean</span> <span class="at">-DwarningAsError</span><span class="op">=</span>true Weights.lean</span>
+<span id="chain-counts-cb1-2"><a href="#chain-counts-cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-I</span> <span class="at">-B</span> verify.py</span></code></pre></div>
+<p>In <a href="#chain-counts-verify.py">verify.py</a>, <code>weighted(w,k)</code> uses the two recurrences and <code>general(w,k)</code> uses ordered creation. A third procedure removes the entire increasing chain containing the smallest free entry and recurses on the remainder. All three agree for every eligible divisor on every permutation in the union of the two classes through length eight. The last two are compared on the remaining permutations through length six. The Lean lemmas check the number of vacancies, the weighted extension sum for a partition and final saturation. The combinatorial bijections and runtime bounds are written arguments. These results have no claim of priority.</p>
+
+<h2 id="chain-counts-files">Proof and verification files</h2>
+<p>Files embedded from revision <code>9461199135d71490780c1f4b856b3e88f0cc1038</code>. Save them together. Use Lean 4.37.1 and Python 3.10+ as described above. Keep assertions enabled.</p>
+<details class="file" id="chain-counts-README.md"><summary>README.md</summary><button type="button" data-name="README.md">Save file ↓</button><pre><code># Counting equal increasing classes by their free slots
+
+**Partial answer to Q182.** [Bouvel, Fertin and Vialette, page 36](https://arxiv.org/pdf/2612.05879v1#page=36) ask when efficient recognition extends to counting realizations of an increasing root. On permutations avoiding 132 or avoiding 213 the exact number of unordered equal-length partitions can be computed in polynomial time even with the number of classes as input. This gives a uniqueness test as well. For arbitrary permutations we also give a polynomial bound for each fixed number of classes.
+
+Here $n=km$, with $k,m\ge1$. A chain is an increasing subsequence. Count partitions of the entries into $k$ chains of size $m$, ignoring the order of chains. The count is zero if $k$ does not divide $n$. The [earlier two-class argument](../two-chain-root-obstruction/README.md) gives a separate formula for $k=2$.
+
+## A weight that avoids tracking every length
+
+Give each chain its own set of $m$ numbered slots. An entry can use any unoccupied slot in its chain. Slot order is unrelated to the positions of entries. A chain of length $d\le m$ therefore has
+
+$$w(d)=m(m-1)\cdots(m-d+1)$$
+
+slot assignments. For a subword $A$ of length $s$, let $W_A(j)$ count unordered partitions into $j$ nonempty chains of lengths at most $m$, with one such assignment per chain. Each underlying partition contributes the product of its chain weights. Start at $W_{\varnothing}(0)=1$ and use zero for absent indices. We keep only $0\le j\le k$.
+
+Append an entry larger than all entries of $A$. It can join any chain with a free slot. There are exactly $jm-s$ free slots, regardless of how lengths are distributed. Alternatively it starts a singleton with $m$ slot choices. Consequently
+
+$$W_{A\oplus 1}(j)=(jm-s)W_A(j)+mW_A(j-1).$$
+
+When $jm&lt;s$ the first term is zero because $W_A(j)=0$. Deleting the new entry and its slot recovers the previous decorated partition, including whether the chain was new. This proves the count without an ordering factor.
+
+If all entries of $B$ come later and are smaller than all of $A$, no chain can meet both. Thus for the skew sum
+
+$$W_{A\ominus B}(j)=\sum_{i=0}^j W_A(i)W_B(j-i).$$
+
+There is no choice of which chain names go to the left. The entries themselves identify the sides. Neither update can decrease the number of classes retained from a child, so discarding indices above $k$ is safe.
+
+## Why these operations suffice
+
+A permutation avoiding 132 has no triple of positions with values $a,b,c$ satisfying $a&lt;c&lt;b$. Cut at its largest entry and write $A\,n\,B$. If an entry of $A$ were smaller than one of $B$, those two entries and $n$ would form a 132. Hence the permutation is $(A\oplus1)\ominus B$ after standardizing the parts, and both parts still avoid 132. Apply the recursion from the leaves upward. This uses the same structural restriction as [Theorem 3.10, pages 22–23](https://arxiv.org/pdf/2612.05879v1#page=22) on recognition. Reversing positions and complementing values maps 213 to 132 and preserves the family of increasing subsets bijectively.
+
+At the root, $k$ chains of capacity $m$ must all be full because $n=km$. Thus each underlying partition contributes exactly $(m!)^k$, and the answer is
+
+$$\frac{W_\pi(k)}{(m!)^k}.$$
+
+In particular one must **not** divide again by $k!$.
+
+## Try four entries
+
+Take $3412$ with $k=m=2$. Each half is a rising pair with weights 2 for one chain and 4 for two singletons. Across the central drop no chain can continue. To obtain two chains, use one from each half. The weight is $2\cdot2=4$, giving $4/(2!)^2=1$ partition. On $1234$ the last extension gives weight 12 at two chains, hence three partitions. On $2341$ the isolated last entry has no possible partner, so the weight at two chains vanishes.
+
+## Cost and a second algorithm
+
+There are $n$ maximum entries processed. Direct scans for maxima and comparisons across the cuts take $O(n^2)$ operations in total. Each convolution takes $O(k^2)$ arithmetic operations, for $O(n^2+nk^2)$ overall. The number of partitions of a subword is at most $n^n$ by giving each entry the index of its class minimum, and there are at most $m^n$ slot assignments. Thus the weights and intermediate products use $O(n\log(n+1))$ bits. Integer arithmetic, including the final exact division, has polynomial bit cost. The implementation uses a postorder stack so that deep trees are safe.
+
+For **arbitrary** permutations and fixed $k$, scan from left to right. Create classes only in order of first use. For each class store the last value and current length. Append the next value to any compatible nonfull class or start the next class if fewer than $k$ exist. Add the multiplicities of transitions arriving at identical tuples. Each unordered partition has exactly one creation order. All terminal states are full by capacity. The total number of states per layer is at most $\sum_{j=0}^k(nm)^j$, giving $n^{O(k)}$ time. This extends the idea behind [the scan for fixed $k$ in Proposition 3.1](https://arxiv.org/pdf/2612.05879v1#page=16) to counting. The exponent depends on $k$.
+
+The wider classification stays open here. For instance, in the 123-avoiding class and $m=2$, one needs the number of perfect matchings of the graph of increasing pairs. The free-slot recurrence above does not resolve that case. Uniqueness here refers only to a partition for the increasing pattern. It does not decide which other shuffle-root patterns may occur.
+
+## Reproduce
+
+Run from this directory with Lean 4.37.1 and Python 3.10 or later.
+
+```sh
+lean -DwarningAsError=true Weights.lean
+python3 -I -B verify.py
+```
+
+In [verify.py](verify.py), `weighted(w,k)` uses the two recurrences and `general(w,k)` uses ordered creation. A third procedure removes the entire increasing chain containing the smallest free entry and recurses on the remainder. All three agree for every eligible divisor on every permutation in the union of the two classes through length eight. The last two are compared on the remaining permutations through length six. The Lean lemmas check the number of vacancies, the weighted extension sum for a partition and final saturation. The combinatorial bijections and runtime bounds are written arguments. These results have no claim of priority.
+</code></pre></details><details class="file" id="chain-counts-Weights.lean"><summary>Weights.lean</summary><button type="button" data-name="Weights.lean">Save file ↓</button><pre><code>import Std
+
+namespace ChainWeights
+
+/-- The labels available to a chain are exactly its unoccupied slots. -/
+theorem vacancies (m : Nat) (ds : List Nat) (bound : ∀ d ∈ ds, d ≤ m) :
+    (ds.map (m - ·)).sum + ds.sum = ds.length*m := by
+  induction ds with
+  | nil =&gt; simp
+  | cons d ds ih =&gt;
+    have hd := bound d (by simp)
+    have h := ih (fun a ha =&gt; bound a (by simp [ha]))
+    simp only [List.map_cons, List.sum_cons, List.length_cons, Nat.succ_mul]
+    omega
+
+theorem extend (m w : Nat) (ds : List Nat) (bound : ∀ d ∈ ds, d ≤ m) :
+    (ds.map (fun d =&gt; w * (m-d))).sum = w * (ds.length*m - ds.sum) := by
+  have factor : ∀ l : List Nat, (l.map (fun x =&gt; w*x)).sum = w*l.sum := by
+    intro l
+    induction l with
+    | nil =&gt; simp
+    | cons x l ih =&gt; simp [ih, Nat.mul_add]
+  have h := vacancies m ds bound
+  have eq : ds.length*m - ds.sum = (ds.map (m - ·)).sum := by omega
+  rw [eq, ← factor]
+  simp [Function.comp_def]
+
+/-- Full capacity forces every chain to have the same length. -/
+theorem terminal (m : Nat) (ds : List Nat) (bound : ∀ d ∈ ds, d ≤ m)
+    (sat : ds.sum = ds.length*m) : ∀ d ∈ ds, d = m := by
+  induction ds with
+  | nil =&gt; simp
+  | cons d ds ih =&gt;
+    have hd := bound d (by simp)
+    have rest : ∀ a ∈ ds, a ≤ m := fun a ha =&gt; bound a (by simp [ha])
+    have h := vacancies m ds rest
+    simp only [List.sum_cons, List.length_cons, Nat.succ_mul] at sat
+    intro x hx
+    rcases List.mem_cons.mp hx with eq | mem
+    · omega
+    · exact ih rest (by omega) x mem
+
+#print axioms vacancies
+#print axioms extend
+#print axioms terminal
+
+end ChainWeights
+</code></pre></details><details class="file" id="chain-counts-verify.py"><summary>verify.py</summary><button type="button" data-name="verify.py">Save file ↓</button><pre><code>&quot;&quot;&quot;Count unordered equitable increasing partitions with exact integer arithmetic.&quot;&quot;&quot;
+
+from functools import cache
+from itertools import combinations, pairwise, permutations
+from math import factorial
+
+
+def normalize(w, k):
+    w = tuple(w)
+    if not w or sorted(w) != list(range(1, len(w) + 1)) or not 1 &lt;= k &lt;= len(w):
+        raise ValueError(&quot;Use a nonempty permutation and 1 &lt;= k &lt;= n&quot;)
+    return w
+
+
+def weighted(w, k):
+    &quot;&quot;&quot;Polynomial on Av(132) union Av(213). Reject other patterns.&quot;&quot;&quot;
+    w = normalize(w, k)
+    n = len(w)
+    if n % k:
+        return 0
+    m = n // k
+
+    def combine(left, right, s, length):
+        after = [0] * (min(s + 1, k) + 1)
+        for j, v in enumerate(left):
+            if not v:
+                continue
+            assert j * m &gt;= s
+            after[j] += v * (j * m - s)
+            if j &lt; k:
+                after[j + 1] += v * m
+        out = [0] * (min(length, k) + 1)
+        for i, x in enumerate(after):
+            for j, y in enumerate(right[: k - i + 1]):
+                out[i + j] += x * y
+        return out
+
+    def visit(seq):
+        # Postorder traversal. Each pending frame stores a half-open interval.
+        stack = [(0, n, None)]
+        results = []
+        while stack:
+            lo, hi, mid = stack.pop()
+            if lo == hi:
+                results.append([1])
+            elif mid is None:
+                mid = seq.index(max(seq[lo:hi]), lo, hi)
+                if lo &lt; mid &lt; hi - 1 and min(seq[lo:mid]) &lt; max(seq[mid + 1 : hi]):
+                    raise ValueError(&quot;Contains a 132 pattern&quot;)
+                stack.extend(((lo, hi, mid), (mid + 1, hi, None), (lo, mid, None)))
+            else:
+                right = results.pop()
+                left = results.pop()
+                results.append(combine(left, right, mid - lo, hi - lo))
+        assert len(results) == 1
+        return results[0]
+
+    try:
+        values = visit(w)
+    except ValueError:
+        values = visit(tuple(n + 1 - x for x in reversed(w)))
+    count, rem = divmod(values[k], factorial(m) ** k)
+    assert rem == 0
+    return count
+
+
+def general(w, k):
+    &quot;&quot;&quot;Any permutation. Record chains in order of creation.&quot;&quot;&quot;
+    w = normalize(w, k)
+    n = len(w)
+    if n % k:
+        return 0
+    m = n // k
+    dp = {(): 1}
+    for x in w:
+        new = {}
+        for state, v in dp.items():
+            if len(state) &lt; k:
+                t = state + ((x, 1),)
+                new[t] = new.get(t, 0) + v
+            for i, (last, d) in enumerate(state):
+                if last &lt; x and d &lt; m:
+                    t = state[:i] + ((x, d + 1),) + state[i + 1 :]
+                    new[t] = new.get(t, 0) + v
+        dp = new
+    return sum(dp.values())
+
+
+def direct(w, m):
+    &quot;&quot;&quot;Independent recursion on subsets. Follow the chain containing the smallest value.&quot;&quot;&quot;
+
+    @cache
+    def solve(a):
+        if not a:
+            return 1
+        start = a.index(min(a))
+        total = 0
+        for rest in combinations(range(start + 1, len(a)), m - 1):
+            ids = (start,) + rest
+            if all(a[i] &lt; a[j] for i, j in pairwise(ids)):
+                total += solve(tuple(x for i, x in enumerate(a) if i not in ids))
+        return total
+
+    return solve(w)
+
+
+def check():
+    inputs = tests = other = 0
+    for n in range(1, 9):
+        for w in permutations(range(1, n + 1)):
+            good = not any(a &lt; c &lt; b for a, b, c in combinations(w, 3)) or not any(
+                b &lt; a &lt; c for a, b, c in combinations(w, 3)
+            )
+            if not good:
+                try:
+                    weighted(w, 1)
+                except ValueError:
+                    pass
+                else:
+                    raise AssertionError(w)
+                if n &gt; 6:
+                    continue
+            inputs += good
+            for k in range(1, n + 1):
+                if n % k:
+                    continue
+                count = direct(w, n // k)
+                assert general(w, k) == count, (w, k)
+                if good:
+                    assert weighted(w, k) == count, (w, k)
+                    tests += 1
+                else:
+                    other += 1
+    for k, m in ((4, 5), (20, 2), (7, 11), (30, 10), (2, 600)):
+        n = k * m
+        assert (
+            weighted(range(1, n + 1), k)
+            == factorial(n) // factorial(k) // factorial(m) ** k
+        )
+        assert weighted(range(n, 0, -1), k) == 0
+    print(
+        inputs,
+        &quot;permutations in the two classes,&quot;,
+        tests,
+        &quot;three-way counts,&quot;,
+        other,
+        &quot;more general checks&quot;,
+    )
+
+
+if __name__ == &quot;__main__&quot;:
+    if not __debug__:
+        raise SystemExit(&quot;Enable assertions&quot;)
+    check()
+</code></pre></details>
+<p><a href="#index">← Back to the index</a></p></article>
 <article id="mixed-staircase" hidden>
 <a class="back" href="#index">← Question index</a>
 <div class="label">2612.05879v1 · Section 3.3.3, question after Example 3.16 <a href="#q221">Q221</a></div>
@@ -32122,7 +32831,7 @@ if __name__ == &quot;__main__&quot;:
 <p><a href="#index">← Back to the index</a></p></article>
 <article id="two-chain-root-obstruction" hidden>
 <a class="back" href="#index">← Question index</a>
-<div class="label">2612.05879v1 · §5.2, structure of witnesses <a href="#q179">Q179</a> <a href="#q182">Q182</a></div>
+<div class="label">2612.05879v1 · §5.2, structure of witnesses <a href="#q179">Q179</a></div>
 <h1>The unique obstruction to pairing two odd increasing chains</h1>
 <aside><b>Verification scope</b><br>Lean checks the lemmas identified in the note. The remaining argument is written out, with a separate Python check. <a href="#two-chain-root-obstruction-files">Source files ↓</a></aside>
 <p>Bouvel, Fertin and Vialette ask for structure behind the exceptional profiles at lengths 6 and 10 in <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.05879v1#page=33"><em>Equitable Increasing Decompositions of Permutations</em>, §5.2, p. 33</a>. They also ask about <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/pdf/2612.05879v1#page=36">counting unordered realizations, p. 36</a>.</p>
@@ -65260,6 +65969,75 @@ all('button[data-name]').forEach(b=>b.onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b.nextElementSibling.textContent],{type:'text/plain;charset=utf-8'}));
  a.download=b.dataset.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 });
+// Q180 and Q222. Construct the padded word, including its forced classes.
+if ($('quantified-roots')) {
+ const demo=document.createElement('figure');
+ demo.id='padDemo';
+ demo.className='wordDemo';
+ demo.innerHTML=`<div class="label">Q180 &nbsp; / &nbsp; Q222</div>
+ <h3>Can two increasing pairs survive a change in size?</h3>
+ <div class="stackRow"><label>Input<select id="padInput"><option>2143</option><option>2341</option></select></label>
+ <label>Classes × length<select id="padTarget"><option value="3,3">3 × 3</option><option value="2,4">2 × 4</option><option value="4,2">4 × 2</option><option value="5,5">5 × 5</option></select></label></div>
+ <p>Read left to right. Letters show one possible partition when it exists. Follow a letter to see its entries increase.</p>
+ <div class="rootCells" id="padWord"></div>
+ <p id="padKey"></p>
+ <output aria-live="polite" id="padResult"></output>
+ <p id="padReason"></p>`;
+ $('quantified-roots').querySelector('h2').before(demo);
+ function showPadding(){
+   const w=Array.from($('padInput').value,Number), yes=w[0]===2&&w[1]===1;
+   const [P,M]=$('padTarget').value.split(',').map(Number), t=P-2;
+   const cells=[];
+   const cell=(v,g,role)=>cells.push(`<span data-value="${v}" data-group="${yes?g:''}" data-role="${role}">${v}<small>${yes?'ABCDE'[g]:'·'}</small></span>`);
+   w.forEach((x,i)=>cell(t+x,i%2,'input'));
+   for(let i=2;i<M;i++) for(let j=0;j<2;j++)cell(t+2*i+2-j,j,'fill');
+   for(let j=0;j<t;j++)cell(t-j,j+2,'low');
+   for(let i=1;i<M;i++) for(let j=0;j<t;j++)cell(2*M+t+i*t-j,j+2,'end');
+   $('padWord').innerHTML=cells.join('');
+   $('padKey').textContent=['Blue · original entries',M>2?'Green · added pairs':'',t?'Rust · low block':'',t?'Plum · final blocks':''].filter(Boolean).join('   /   ');
+   const fact=n=>n<2?1:n*fact(n-1);
+   const count=(yes?2:0)*2**(M-2)*fact(t)**(M-1);
+   $('padResult').textContent=count.toLocaleString('en-US')+' partitions into '+P+' classes of length '+M+'.';
+   const reason=yes?(t?'The low block takes '+t+' of the '+P+' classes. The other two must cover the first '+(2*M)+' entries.':'Each extra pair must split across the two original classes.'):'In 2341 the last 1 has no increasing partner. Removing the added blocks from any proposed solution would give it one.';
+   const scope=P===M?'The only divisor to test is '+P+'.':P===2?'At length 8 the universal test reduces to two classes.':'At length 8 the existential test reduces to four classes.';
+   $('padReason').textContent=reason+' '+scope;
+ }
+ $('padInput').onchange=$('padTarget').onchange=showPadding;
+ showPadding();
+}
+// Q182. Display all partitions for small inputs, once each in order of first use.
+if ($('chain-counts')) {
+ const demo=document.createElement('figure');
+ demo.id='slotDemo';
+ demo.className='wordDemo';
+ demo.innerHTML=`<div class="label">Q182 &nbsp; / &nbsp; Counting</div>
+ <h3>How many ways can the entries split?</h3>
+ <div class="stackRow"><label>Input<select id="slotInput"><option>3412</option><option>1234</option><option>2341</option><option>123456</option><option>456123</option><option>123654</option></select></label>
+ <label>Classes<select id="slotK"><option>2</option><option>3</option></select></label></div>
+ <output id="slotResult" aria-live="polite"></output>
+ <div id="slotRows"></div><p id="slotReason"></p>`;
+ $('chain-counts').querySelector('h2').before(demo);
+ function showCounts(){
+   const w=Array.from($('slotInput').value,Number);
+   $('slotK').options[1].disabled=w.length===4;
+   if(w.length===4)$('slotK').value='2';
+   const k=+$('slotK').value,m=w.length/k,groups=[],rows=[];
+   function visit(i){
+     if(i===w.length){rows.push(groups.map(g=>g.join(' ')).join('  /  '));return}
+     for(const g of groups){
+       if(g.length<m&&g[g.length-1]<w[i]){g.push(w[i]);visit(i+1);g.pop()}
+     }
+     if(groups.length<k){groups.push([w[i]]);visit(i+1);groups.pop()}
+   }
+   visit(0);
+   const factor=(m===2?2:6)**k;
+   $('slotRows').innerHTML=rows.map(r=>'<span>'+r+'</span>').join('');
+   $('slotResult').textContent=rows.length+(rows.length===1?' partition':' partitions')+' into '+k+' classes of length '+m+'.';
+   $('slotReason').textContent=rows.length?'Each card gives one partition. Slashes separate its classes. Each full partition allows '+factor+' slot assignments, so the final weight is '+rows.length*factor+'.':'No full partition exists. The final weight is zero.';
+ }
+ $('slotInput').onchange=$('slotK').onchange=showCounts;
+ showCounts();
+}
 // Q221. A block represents several entries with identical neighbors.
 if ($('mixed-staircase')) {
  const demo=document.createElement('figure');

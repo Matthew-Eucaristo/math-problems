@@ -3211,13 +3211,14 @@
       "page": 32,
       "section": "§5.1, parameterized universal recognition",
       "question": "Is the universal increasing-root problem fixed-parameter tractable in the largest prime factor of n?",
-      "why": "The extremal-divisor criterion reduces the universal condition to prime root counts. The variable exponent in the known algorithm is the obstacle.",
-      "test": "At n = 2ᵃ the only test is a two-chain decomposition with equal sizes. Each connected component of the inversion graph has at most two proper two-color orientations, so subset sums suffice in this subfamily.",
-      "slug": "",
-      "status": "Open",
+      "why": "A prime square bounds the whole input in terms of the prime. Allowing a growing exponent keeps the prime small while leaving enough room for every original entry.",
+      "test": "W[1]-hard even at prime-power lengths on either Av(312) or Av(231). An FPT algorithm would imply FPT = W[1]. A decreasing block below the old entries reserves precisely the extra classes.",
+      "slug": "quantified-roots",
+      "status": "Answer",
       "group": "Words & orders",
       "round": 3,
-      "number": 180
+      "number": 180,
+      "recent": true
     },
     {
       "id": "2612.05879",
@@ -3239,13 +3240,14 @@
       "page": 36,
       "section": "§6, multiplicity",
       "question": "Which efficiently recognizable increasing-root problems also allow efficient counting of the unordered equal-length decompositions?",
-      "why": "Even for a fixed root pattern, a permutation may support more than one partition.",
-      "test": "For two color classes one coefficient of the product over bipartite components counts all ordered choices. Dividing by two forgets orientation. Brute assignment checks verify the multiplicities through length six.",
-      "slug": "two-chain-root-obstruction",
+      "why": "Give each chain m numbered slots. Each new maximum sees the same total number of free slots in every partition with a given number of chains.",
+      "test": "Polynomial-time exact counts on Av(132) and Av(213) for variable k. On arbitrary permutations a separate algorithm runs in polynomial time for each fixed k. The earlier two-class formula and the remaining classification are discussed in the note.",
+      "slug": "chain-counts",
       "status": "Partial",
       "group": "Words & orders",
       "round": 3,
-      "number": 182
+      "number": 182,
+      "recent": true
     },
     {
       "id": "2612.25513",
@@ -3789,10 +3791,24 @@
       "round": 11,
       "status": "Answer",
       "slug": "mixed-staircase",
-      "recent": true,
       "question": "For 321-avoiding permutations with an equitable increasing partition of class size m, can the minimum number of mixed classes grow without bound even when both the partition and the two increasing sides can vary?",
       "why": "Give each intended class a pivot and make each protective block larger than all later entries outside the main column. A counting argument then prevents exchanges between rows.",
       "test": "Yes. For every k ≥ 3 and every sufficiently large m, the construction has exactly one partition into k increasing classes of length m, up to order. All k are mixed for every bipartition. Hence μ(m) tends to infinity. Recognition in Q181 remains open here."
+    },
+    {
+      "id": "2612.05879",
+      "version": 1,
+      "number": 222,
+      "page": 35,
+      "section": "Section 6, quantified recognition under pattern avoidance",
+      "group": "Words & orders",
+      "round": 12,
+      "status": "Answer",
+      "slug": "quantified-roots",
+      "recent": true,
+      "question": "On permutations avoiding 312 or avoiding 231, how hard is it to recognize an increasing root for some eligible divisor or for every eligible divisor?",
+      "why": "At a prime square both tests ask about a single divisor. Can we reach such a length while preserving both the old decision and the avoided pattern?",
+      "test": "Both problems are NP-complete on each class even at prime squares. Padding extends the result to any fixed prime-power exponent at least two, with separate reductions for the two quantifiers."
     }
   ],
   "companion": [

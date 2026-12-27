@@ -187,6 +187,15 @@ table{font:15px/1.45 system-ui,sans-serif;border-collapse:collapse}td,th{border-
 .stairKey span{border-radius:4px;padding:3px 6px}
 #stairSize{color:var(--green);font:14px var(--mono)}
 @media(max-width:520px){#stairGrid{font-size:12px;gap:3px}#stairDemo{padding:10px}}
+.rootCells,#slotRows{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.rootCells span,#slotRows span{font:600 16px/1.45 var(--mono);border-radius:6px;padding:6px 9px;white-space:pre;background:white}
+.rootCells span{min-width:2.55em;text-align:center;background:#245182;color:white}
+.rootCells small{display:block;font-size:12px;border-top:1px solid #ffffff77}
+.rootCells [data-role=fill]{background:#19624c}
+.rootCells [data-role=low]{background:#963910}
+.rootCells [data-role=end]{background:#634276}
+#padKey{font-size:14px}
+#padDemo select,#slotDemo select{max-width:calc(100% - 8px)}
 </style>
 <nav><a href="#index">● &nbsp;Proof Index</a><span>Matthew Eucaristo &nbsp;/&nbsp; 27 Dec 2026</span><a href="#archive">Earlier notes ↓</a></nav>
 <main><div id="index">
@@ -241,6 +250,75 @@ all('button[data-name]').forEach(b=>b.onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b.nextElementSibling.textContent],{type:'text/plain;charset=utf-8'}));
  a.download=b.dataset.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 });
+// Q180 and Q222. Construct the padded word, including its forced classes.
+if ($('quantified-roots')) {
+ const demo=document.createElement('figure');
+ demo.id='padDemo';
+ demo.className='wordDemo';
+ demo.innerHTML=`<div class="label">Q180 &nbsp; / &nbsp; Q222</div>
+ <h3>Can two increasing pairs survive a change in size?</h3>
+ <div class="stackRow"><label>Input<select id="padInput"><option>2143</option><option>2341</option></select></label>
+ <label>Classes × length<select id="padTarget"><option value="3,3">3 × 3</option><option value="2,4">2 × 4</option><option value="4,2">4 × 2</option><option value="5,5">5 × 5</option></select></label></div>
+ <p>Read left to right. Letters show one possible partition when it exists. Follow a letter to see its entries increase.</p>
+ <div class="rootCells" id="padWord"></div>
+ <p id="padKey"></p>
+ <output aria-live="polite" id="padResult"></output>
+ <p id="padReason"></p>`;
+ $('quantified-roots').querySelector('h2').before(demo);
+ function showPadding(){
+   const w=Array.from($('padInput').value,Number), yes=w[0]===2&&w[1]===1;
+   const [P,M]=$('padTarget').value.split(',').map(Number), t=P-2;
+   const cells=[];
+   const cell=(v,g,role)=>cells.push(`<span data-value="${v}" data-group="${yes?g:''}" data-role="${role}">${v}<small>${yes?'ABCDE'[g]:'·'}</small></span>`);
+   w.forEach((x,i)=>cell(t+x,i%2,'input'));
+   for(let i=2;i<M;i++) for(let j=0;j<2;j++)cell(t+2*i+2-j,j,'fill');
+   for(let j=0;j<t;j++)cell(t-j,j+2,'low');
+   for(let i=1;i<M;i++) for(let j=0;j<t;j++)cell(2*M+t+i*t-j,j+2,'end');
+   $('padWord').innerHTML=cells.join('');
+   $('padKey').textContent=['Blue · original entries',M>2?'Green · added pairs':'',t?'Rust · low block':'',t?'Plum · final blocks':''].filter(Boolean).join('   /   ');
+   const fact=n=>n<2?1:n*fact(n-1);
+   const count=(yes?2:0)*2**(M-2)*fact(t)**(M-1);
+   $('padResult').textContent=count.toLocaleString('en-US')+' partitions into '+P+' classes of length '+M+'.';
+   const reason=yes?(t?'The low block takes '+t+' of the '+P+' classes. The other two must cover the first '+(2*M)+' entries.':'Each extra pair must split across the two original classes.'):'In 2341 the last 1 has no increasing partner. Removing the added blocks from any proposed solution would give it one.';
+   const scope=P===M?'The only divisor to test is '+P+'.':P===2?'At length 8 the universal test reduces to two classes.':'At length 8 the existential test reduces to four classes.';
+   $('padReason').textContent=reason+' '+scope;
+ }
+ $('padInput').onchange=$('padTarget').onchange=showPadding;
+ showPadding();
+}
+// Q182. Display all partitions for small inputs, once each in order of first use.
+if ($('chain-counts')) {
+ const demo=document.createElement('figure');
+ demo.id='slotDemo';
+ demo.className='wordDemo';
+ demo.innerHTML=`<div class="label">Q182 &nbsp; / &nbsp; Counting</div>
+ <h3>How many ways can the entries split?</h3>
+ <div class="stackRow"><label>Input<select id="slotInput"><option>3412</option><option>1234</option><option>2341</option><option>123456</option><option>456123</option><option>123654</option></select></label>
+ <label>Classes<select id="slotK"><option>2</option><option>3</option></select></label></div>
+ <output id="slotResult" aria-live="polite"></output>
+ <div id="slotRows"></div><p id="slotReason"></p>`;
+ $('chain-counts').querySelector('h2').before(demo);
+ function showCounts(){
+   const w=Array.from($('slotInput').value,Number);
+   $('slotK').options[1].disabled=w.length===4;
+   if(w.length===4)$('slotK').value='2';
+   const k=+$('slotK').value,m=w.length/k,groups=[],rows=[];
+   function visit(i){
+     if(i===w.length){rows.push(groups.map(g=>g.join(' ')).join('  /  '));return}
+     for(const g of groups){
+       if(g.length<m&&g[g.length-1]<w[i]){g.push(w[i]);visit(i+1);g.pop()}
+     }
+     if(groups.length<k){groups.push([w[i]]);visit(i+1);groups.pop()}
+   }
+   visit(0);
+   const factor=(m===2?2:6)**k;
+   $('slotRows').innerHTML=rows.map(r=>'<span>'+r+'</span>').join('');
+   $('slotResult').textContent=rows.length+(rows.length===1?' partition':' partitions')+' into '+k+' classes of length '+m+'.';
+   $('slotReason').textContent=rows.length?'Each card gives one partition. Slashes separate its classes. Each full partition allows '+factor+' slot assignments, so the final weight is '+rows.length*factor+'.':'No full partition exists. The final weight is zero.';
+ }
+ $('slotInput').onchange=$('slotK').onchange=showCounts;
+ showCounts();
+}
 // Q221. A block represents several entries with identical neighbors.
 if ($('mixed-staircase')) {
  const demo=document.createElement('figure');

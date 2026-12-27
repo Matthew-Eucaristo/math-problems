@@ -9,6 +9,67 @@
     ],
     "date": "2026-12-03",
     "paperVersion": 1,
+    "slug": "quantified-roots",
+    "name": "Increasing roots at prime powers with a forbidden pattern",
+    "revision": "9461199135d71490780c1f4b856b3e88f0cc1038",
+    "files": [
+      "Padding.lean",
+      "README.md",
+      "independent.py",
+      "verify.py"
+    ],
+    "version": "4.37.1",
+    "question": "Is the universal increasing-root problem fixed-parameter tractable in the largest prime factor of n? On permutations avoiding 312 or avoiding 231, how hard is it to recognize an increasing root for some eligible divisor or for every eligible divisor?",
+    "section": "Sections 5.1 and 6, pages 32 and 35",
+    "answer": "W[1]-hard even at prime-power lengths on either Av(312) or Av(231). An FPT algorithm would imply FPT = W[1]. A decreasing block below the old entries reserves precisely the extra classes. Both problems are NP-complete on each class even at prime squares. Padding extends the result to any fixed prime-power exponent at least two, with separate reductions for the two quantifiers.",
+    "kind": "Proof",
+    "check": "Proposed reductions. Lean checks numerical capacity, recovery of old lengths, a local pattern exclusion and output size. The partition bijection and complexity arguments are written. The negative FPT conclusion assumes FPT differs from W[1].",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.05879"
+    ]
+  },
+  {
+    "id": "2612.05879",
+    "title": "Equitable Increasing Decompositions of Permutations",
+    "authors": [
+      "Mathilde Bouvel",
+      "Guillaume Fertin",
+      "Stéphane Vialette"
+    ],
+    "date": "2026-12-03",
+    "paperVersion": 1,
+    "slug": "chain-counts",
+    "name": "Counting equal increasing classes by their free slots",
+    "revision": "9461199135d71490780c1f4b856b3e88f0cc1038",
+    "files": [
+      "README.md",
+      "Weights.lean",
+      "verify.py"
+    ],
+    "version": "4.37.1",
+    "question": "Which efficiently recognizable increasing-root problems also allow efficient counting of the unordered equal-length decompositions?",
+    "section": "§6, multiplicity",
+    "answer": "Polynomial-time exact counts on Av(132) and Av(213) for variable k. On arbitrary permutations a separate algorithm runs in polynomial time for each fixed k. The earlier two-class formula and the remaining classification are discussed in the note.",
+    "kind": "Partial",
+    "check": "Partial result. Lean checks vacancy counts, weighted extensions and saturation. The recurrences, bijections and running times are justified in writing. Three Python counts agree through length eight on the two avoidance classes.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.05879"
+    ]
+  },
+  {
+    "id": "2612.05879",
+    "title": "Equitable Increasing Decompositions of Permutations",
+    "authors": [
+      "Mathilde Bouvel",
+      "Guillaume Fertin",
+      "Stéphane Vialette"
+    ],
+    "date": "2026-12-03",
+    "paperVersion": 1,
     "slug": "mixed-staircase",
     "name": "Equitable increasing partitions can force arbitrarily many mixed classes",
     "revision": "3ff08519b038f1180b858cf4913602fa6a9b83cd",
