@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How many involutions can Dyck paths support? · Q050 · Words &amp; orders · Proof Index</title>
+<meta name="description" content="Answer · Comparing every factor against literal row orders through n = 7 gives agreement. There are 8 maps at n = 5 and 196,608 at n = 6.">
+<link rel="canonical" href="https://matthew-eucaristo.github.io/math-problems/explore/q50.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Proof Index">
+<meta property="og:title" content="How many involutions can Dyck paths support? · Q050 · Words &amp; orders">
+<meta property="og:description" content="Answer · Comparing every factor against literal row orders through n = 7 gives agreement. There are 8 maps at n = 5 and 196,608 at n = 6.">
+<meta property="og:url" content="https://matthew-eucaristo.github.io/math-problems/explore/q50.html">
+<meta property="og:image" content="https://matthew-eucaristo.github.io/math-problems/explore/index.png">
+<meta property="og:image:alt" content="Proof Index by Matthew Eucaristo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" href="../feed.xml" type="application/atom+xml" title="Proof Index">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="explore.css"><script src="explore.js" defer></script>
+</head><body><header><nav><a href="../"><img alt="" src="../mark.svg" width="30" height="30"><strong>Proof Index</strong></a>
+<a href="index.html">All guides →</a></nav></header><main><div class="label">Q050 · Words &amp; orders <span>Answer</span></div>
+<h1>How many involutions can Dyck paths support?</h1><p class="lead">How many distinct involutions on Dyck paths of semilength n arise by independently reordering the paths in each area–bounce class? Assign each path its parity row of jump partitions as in §§1.2–1.3, eliminate over the field of two elements with largest lexicographic partition first, and match equal pivot labels in classes (A,B) and (B,A). Count each resulting map once.</p>
+<div class="spread split"><div class="outcome"><h2>Answer</h2><p>Comparing every factor against literal row orders through n = 7 gives agreement. There are 8 maps at n = 5 and 196,608 at n = 6.</p></div><div class="illustration"><figure class="viz"><div class="vlabel">Cases side by side</div><div class="vrow"><span>Size 5</span><strong>8</strong></div><div class="vrow"><span>Size 6</span><strong>196,608</strong></div><figcaption>Count the different maps, even when several choices of processing order give the same map.</figcaption></figure><h2>Key idea</h2><p>Elimination dependencies always point to larger labels. Reordering the rows by their final pivot labels permits a common sequence of rank tests on both sides and avoids counting multiple orders for the same matching.</p></div><div class="support"><div class="refs"><a href="../research.html#dyck-pivot-involutions">Read the argument →</a> <a href="../research.html#dyck-pivot-involutions-files">Code &amp; files</a> <a href="../index.html#dyck-pivot-involutions">Paper note</a></div><h2>What was checked</h2><p>Lean checks the transfer, sorting and synchronization identities. The note identifies the written steps and describes the separate Python checks.</p><h2>Original source</h2><p class="source">A proposed involution exchanging area and bounce on Dyck paths · Einar Steingrímsson · §2.2, Question 1<br><a href="https://arxiv.org/pdf/2612.37690v2#page=11">arXiv 2612.37690v2 · p. 11 →</a></p></div></div>
+<div class="actions"><button hidden id="copy-url" type="button" aria-live="polite">Copy link</button>
+<input id="address" aria-label="Page URL" readonly hidden>
+<button hidden id="share" type="button">Share</button><a href="https://twitter.com/intent/tweet?text=How+many+involutions+can+Dyck+paths+support%3F+%C2%B7+Answer+%7C+Proof+Index&amp;url=https%3A%2F%2Fmatthew-eucaristo.github.io%2Fmath-problems%2Fexplore%2Fq50.html">Share on X →</a> <a href="index.html">Browse more guides →</a></div></main><footer>Matthew Eucaristo · <a href="../">Search the archive</a> · <a href="../feed.xml">Atom feed</a> · <a href="https://github.com/Matthew-Eucaristo/math-problems">GitHub</a>
+<br>AI-assisted research notes. Check the scope of each argument and its sources. Publication here does not imply peer review or acceptance by another project.</footer></body></html>

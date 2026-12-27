@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why a fair draft can leave a large lead · Q026 · Games &amp; strategies · Proof Index</title>
+<meta name="description" content="Answer · Disproved. The log profile leaves at least 1/20 of the opening lead. In 210 simulations, the two-player ratio reached 42,882.88 at R = 4,096.">
+<link rel="canonical" href="https://matthew-eucaristo.github.io/math-problems/explore/q26.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Proof Index">
+<meta property="og:title" content="Why a fair draft can leave a large lead · Q026 · Games &amp; strategies">
+<meta property="og:description" content="Answer · Disproved. The log profile leaves at least 1/20 of the opening lead. In 210 simulations, the two-player ratio reached 42,882.88 at R = 4,096.">
+<meta property="og:url" content="https://matthew-eucaristo.github.io/math-problems/explore/q26.html">
+<meta property="og:image" content="https://matthew-eucaristo.github.io/math-problems/explore/index.png">
+<meta property="og:image:alt" content="Proof Index by Matthew Eucaristo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" href="../feed.xml" type="application/atom+xml" title="Proof Index">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="explore.css"><script src="explore.js" defer></script>
+</head><body><header><nav><a href="../"><img alt="" src="../mark.svg" width="30" height="30"><strong>Proof Index</strong></a>
+<a href="index.html">All guides →</a></nav></header><main><div class="label">Q026 · Games &amp; strategies <span>Answer</span></div>
+<h1>Why a fair draft can leave a large lead</h1><p class="lead">In a draft of M = nR positive decreasing values v_k = a_M w(k) + f(k/M), each round assigns its n values in descending order to players in ascending order of total gain. Assume f is C¹ with integrable second derivative and the first and second differences of w are O((k+1)^(β−1)) and O((k+1)^(β−2)) for 0 ≤ β &lt; 1. For fixed n ≥ 2, must the final gain range be O(v_(M−n) − v_(M−1)) as R grows?</p>
+<div class="spread split"><div class="outcome"><h2>Answer</h2><p>Disproved. The log profile leaves at least 1/20 of the opening lead. In 210 simulations, the two-player ratio reached 42,882.88 at R = 4,096.</p></div><div class="illustration"><figure class="viz"><div class="vlabel">How the argument works</div><ol class="vroute"><li>Measure the opening lead</li><li>Always give the leader less</li><li>At least 1/20 can survive</li></ol><figcaption>The logarithmic example defeats a bound based only on the final round.</figcaption></figure><h2>Key idea</h2><p>The hypothesis bounds differences only from above. Test a large first gap against the total correction budget of every later round, even when the regular part has negative slope.</p></div><div class="support"><div class="refs"><a href="../research.html#behind-first-gap">Read the argument →</a> <a href="../research.html#behind-first-gap-files">Code &amp; files</a> <a href="../index.html#behind-first-gap">Paper note</a></div><h2>What was checked</h2><p>Lean checks the gap and no-constant implications. The note identifies the written steps and describes the separate Python checks.</p><h2>Original source</h2><p class="source">Fair turn orders for N players: the Prouhet-Thue-Morse sequence, boundary terms, and when to adapt · Ian Jordy Lopez Diaz · Conjecture 18 (End-of-game law), Eq. (19) on p. 8<br><a href="https://arxiv.org/pdf/2612.33660v1#page=12">arXiv 2612.33660v1 · p. 12 →</a></p></div></div>
+<div class="actions"><button hidden id="copy-url" type="button" aria-live="polite">Copy link</button>
+<input id="address" aria-label="Page URL" readonly hidden>
+<button hidden id="share" type="button">Share</button><a href="https://twitter.com/intent/tweet?text=Why+a+fair+draft+can+leave+a+large+lead+%C2%B7+Answer+%7C+Proof+Index&amp;url=https%3A%2F%2Fmatthew-eucaristo.github.io%2Fmath-problems%2Fexplore%2Fq26.html">Share on X →</a> <a href="index.html">Browse more guides →</a></div></main><footer>Matthew Eucaristo · <a href="../">Search the archive</a> · <a href="../feed.xml">Atom feed</a> · <a href="https://github.com/Matthew-Eucaristo/math-problems">GitHub</a>
+<br>AI-assisted research notes. Check the scope of each argument and its sources. Publication here does not imply peer review or acceptance by another project.</footer></body></html>

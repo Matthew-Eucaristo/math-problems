@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minimum stacks on a triangular cylinder · Q025 · Games &amp; strategies · Proof Index</title>
+<meta name="description" content="Partial · Proposed minima for m ≥ 2 are ⌈13m/7⌉ at height seven and ⌈7m/3⌉ at height nine, with one extra stack at height nine for m = 3, 6, 15. Exact recurrences cover all heights for m = 2…">
+<link rel="canonical" href="https://matthew-eucaristo.github.io/math-problems/explore/q25.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Proof Index">
+<meta property="og:title" content="Minimum stacks on a triangular cylinder · Q025 · Games &amp; strategies">
+<meta property="og:description" content="Partial · Proposed minima for m ≥ 2 are ⌈13m/7⌉ at height seven and ⌈7m/3⌉ at height nine, with one extra stack at height nine for m = 3, 6, 15. Exact recurrences cover all heights for m = 2…">
+<meta property="og:url" content="https://matthew-eucaristo.github.io/math-problems/explore/q25.html">
+<meta property="og:image" content="https://matthew-eucaristo.github.io/math-problems/explore/q25.png">
+<meta property="og:image:alt" content="Minimum stacks on a triangular cylinder · Q025 · Games &amp; strategies">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" href="../feed.xml" type="application/atom+xml" title="Proof Index">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="explore.css"><script src="explore.js" defer></script>
+</head><body><header><nav><a href="../"><img alt="" src="../mark.svg" width="30" height="30"><strong>Proof Index</strong></a>
+<a href="index.html">All guides →</a></nav></header><main><div class="label">Q025 · Games &amp; strategies <span>Partial</span></div>
+<h1>Minimum stacks on a triangular cylinder</h1><p class="lead">Determine the minimum stack count on a triangular-cell cylinder of circumference m and odd height h≥7, and find a hand lower bound at height five. Each vertex starts with one token and a stack can merge into a neighboring stack at least as large.</p>
+<div class="spread split"><div class="outcome"><h2>Partial result</h2><p>Proposed minima for m ≥ 2 are ⌈13m/7⌉ at height seven and ⌈7m/3⌉ at height nine, with one extra stack at height nine for m = 3, 6, 15. Exact recurrences cover all heights for m = 2 through 8. The general odd-height problem and the hand proof at height five remain open here.</p></div><div class="illustration"><figure class="viz"><div class="vlabel">Worked example</div><div class="vrow"><span>Height 7</span><i><u style="width:80.000%"></u></i><strong>12</strong></div><div class="vrow"><span>Height 9</span><i><u style="width:100.000%"></u></i><strong>15</strong></div><figcaption>At circumference 6 the height-nine formula needs the exceptional extra stack. The general height question remains open.</figcaption></figure><h2>Key idea</h2><p>At height nine and circumference 15, the first bound gives 35. A scan tracks occupied cells across the seam and rules out every way to finish with 35. Replay the 234 moves that attain 36.</p></div><div class="support"><div class="refs"><a href="../research.html#cylinder-weights">Read the argument →</a> <a href="../research.html#cylinder-weights-files">Code &amp; files</a> <a href="../index.html#cylinder-weights">Paper note</a></div><h2>What was checked</h2><p>Lean checks ten blocks, assembly arithmetic and abstract walk inequalities. At height nine two exhaustive scans share an edge builder. The three exceptions use computed return tests. The note gives an explicit hand bound at all odd heights from five and optimal cell weights through 101.</p><h2>Original source</h2><p class="source">How many stacks? Total acquisition on four planar lattices · Hervé Hocquard · §9, 12, odd cylinders<br><a href="https://arxiv.org/pdf/2612.32412v3#page=129">arXiv 2612.32412v3 · p. 129 →</a></p></div></div>
+<div class="actions"><button hidden id="copy-url" type="button" aria-live="polite">Copy link</button>
+<input id="address" aria-label="Page URL" readonly hidden>
+<button hidden id="share" type="button">Share</button><a href="https://twitter.com/intent/tweet?text=Minimum+stacks+on+a+triangular+cylinder+%C2%B7+Partial+%7C+Proof+Index&amp;url=https%3A%2F%2Fmatthew-eucaristo.github.io%2Fmath-problems%2Fexplore%2Fq25.html">Share on X →</a> <a href="index.html">Browse more guides →</a></div></main><footer>Matthew Eucaristo · <a href="../">Search the archive</a> · <a href="../feed.xml">Atom feed</a> · <a href="https://github.com/Matthew-Eucaristo/math-problems">GitHub</a>
+<br>AI-assisted research notes. Check the scope of each argument and its sources. Publication here does not imply peer review or acceptance by another project.</footer></body></html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summing A226635 with exponential weights · A388800 · Ramanujan theta · Proof Index</title>
+<meta name="description" content="Series evaluation · What is the sum of b(k) × exp(−πk) for k ≥ 0, when b(k) is the term at index k of A226635?">
+<link rel="canonical" href="https://matthew-eucaristo.github.io/math-problems/explore/A388800.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Proof Index">
+<meta property="og:title" content="Summing A226635 with exponential weights · A388800 · Ramanujan theta">
+<meta property="og:description" content="Series evaluation · What is the sum of b(k) × exp(−πk) for k ≥ 0, when b(k) is the term at index k of A226635?">
+<meta property="og:url" content="https://matthew-eucaristo.github.io/math-problems/explore/A388800.html">
+<meta property="og:image" content="https://matthew-eucaristo.github.io/math-problems/explore/index.png">
+<meta property="og:image:alt" content="Proof Index by Matthew Eucaristo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" href="../feed.xml" type="application/atom+xml" title="Proof Index">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="explore.css"><script src="explore.js" defer></script>
+</head><body><header><nav><a href="../"><img alt="" src="../mark.svg" width="30" height="30"><strong>Proof Index</strong></a>
+<a href="index.html">All guides →</a></nav></header><main><div class="label">A388800 · Ramanujan theta <span>Series evaluation</span></div>
+<h1>Summing A226635 with exponential weights</h1><p class="lead">What is the sum of b(k) × exp(−πk) for k ≥ 0, when b(k) is the term at index k of A226635?</p>
+<div class="spread split"><div class="outcome"><h2>Exact value</h2><p class="formula">(1/4) * exp(11*Pi/24) * 2^(3/8) * (2-sqrt(2))^(1/2)</p>
+</div><div class="illustration"><figure class="viz"><div class="vlabel">First ten coefficients · zero at the line</div><svg role="img" aria-label="First ten coefficients by index. 1, 1, 2, 3, 6, 8, 13, 18, 27, 37" viewBox="0 0 320 164"><title>First ten coefficients by index. 1, 1, 2, 3, 6, 8, 13, 18, 27, 37</title><path d="M0 72H320" stroke="#67808c"/><rect x="6" y="70.378" width="20" height="1.622" fill="#12624c"><title>b(0) = 1</title></rect><text x="16" y="156">0</text><rect x="38" y="70.378" width="20" height="1.622" fill="#12624c"><title>b(1) = 1</title></rect><text x="48" y="156">1</text><rect x="70" y="68.757" width="20" height="3.243" fill="#12624c"><title>b(2) = 2</title></rect><text x="80" y="156">2</text><rect x="102" y="67.135" width="20" height="4.865" fill="#12624c"><title>b(3) = 3</title></rect><text x="112" y="156">3</text><rect x="134" y="62.270" width="20" height="9.730" fill="#12624c"><title>b(4) = 6</title></rect><text x="144" y="156">4</text><rect x="166" y="59.027" width="20" height="12.973" fill="#12624c"><title>b(5) = 8</title></rect><text x="176" y="156">5</text><rect x="198" y="50.919" width="20" height="21.081" fill="#12624c"><title>b(6) = 13</title></rect><text x="208" y="156">6</text><rect x="230" y="42.811" width="20" height="29.189" fill="#12624c"><title>b(7) = 18</title></rect><text x="240" y="156">7</text><rect x="262" y="28.216" width="20" height="43.784" fill="#12624c"><title>b(8) = 27</title></rect><text x="272" y="156">8</text><rect x="294" y="12.000" width="20" height="60.000" fill="#12624c"><title>b(9) = 37</title></rect><text x="304" y="156">9</text></svg><label>Last included index k<input type="range" min="0" max="19" value="4" data-sums="1.000000000000,1.043213918264,1.046948803727,1.047190902280,1.047211826334,1.047213031948,1.047213116609,1.047213121675,1.047213122003,1.047213122023,1.047213122024,1.047213122024,1.047213122024,1.047213122024,1.047213122024,1.047213122024,1.047213122024,1.047213122024,1.047213122024,1.047213122024" data-terms="1,1,2,3,6,8,13,18,27,37,53,71,100,132,179,235,313,405,531,681"></label><output>k = 4 · b(k) = 6 · sum ≈ 1.047211826334</output><figcaption>Move the slider to sum b(k) × exp(−πk) from index 0 through k. This is a rounded preview. The proof uses the exact product.</figcaption></figure><h2>Sequence and formula</h2><p>Expansion of psi(x^4) / f(-x) in powers of x where psi(), f() are Ramanujan theta functions.</p>
+<p class="source"><a href="https://oeis.org/A226635">A226635</a> by Michael Somos, Aug 31 2013. Formula for <a href="https://oeis.org/A388800">A388800</a> by Simon Plouffe, Sep 18 2025. Adapted from OEIS © OEIS Foundation under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></div><div class="support"><div class="refs"><a href="../research.html#A388800">Exact substitution →</a> <a href="../research.html#empirical-series">Shared proof</a> <a href="../research.html#empirical-series-verify.py">Code</a></div>
+<h2>Why this works</h2><p>Put q = exp(−π). Write P<sub>d</sub> for the infinite product of 1 − q<sup>dm</sup> over m ≥ 1. The generating function becomes</p>
+<p class="formula">P1^(-1) * P4^(-1) * P8^(2)</p>
+<p>The shared evaluation theorem reduces the product and the proposed value to the same expression.</p>
+<p class="formula">2^(-11/8) * V^(-1/2) * exp(Pi)^(11/24)</p><p class="source">G = Γ(3/4), U = 1 + √3, V = 1 + √2. The symbols * and ^ indicate multiplication and powers.</p></div></div>
+<div class="actions"><button hidden id="copy-url" type="button" aria-live="polite">Copy link</button>
+<input id="address" aria-label="Page URL" readonly hidden>
+<button hidden id="share" type="button">Share</button><a href="https://twitter.com/intent/tweet?text=Summing+A226635+with+exponential+weights+%C2%B7+Series+evaluation+%7C+Proof+Index&amp;url=https%3A%2F%2Fmatthew-eucaristo.github.io%2Fmath-problems%2Fexplore%2FA388800.html">Share on X →</a> <a href="index.html">Browse more guides →</a></div></main><footer>Matthew Eucaristo · <a href="../">Search the archive</a> · <a href="../feed.xml">Atom feed</a> · <a href="https://github.com/Matthew-Eucaristo/math-problems">GitHub</a>
+<br>AI-assisted research notes. Check the scope of each argument and its sources. Publication here does not imply peer review or acceptance by another project.</footer></body></html>

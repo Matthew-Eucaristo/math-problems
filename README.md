@@ -46,7 +46,11 @@ The [homepage](https://matthew-eucaristo.github.io/math-problems/) lists all 562
 
 [Try reusing colors on a path](docs/research.html#four-pair-path). For [Q124](problems/four-pair-path/) the proposed lower bound now covers independent fibers of every size over depth-four bases containing a path on eight vertices. The [two Lean lemmas](problems/four-pair-path/Blocks.lean) verify one part of the proof. The question for general fibers remains open here.
 
+[Browse the illustrated guides](https://matthew-eucaristo.github.io/math-problems/explore/index.html) or [follow the selected guides feed](https://matthew-eucaristo.github.io/math-problems/feed.xml). Each question has its own address. Try [a rook board](https://matthew-eucaristo.github.io/math-problems/explore/q175.html), [two ways of splitting a permutation](https://matthew-eucaristo.github.io/math-problems/explore/q178.html) or [a series slider](https://matthew-eucaristo.github.io/math-problems/explore/A389071.html). A guide can illustrate a paper note or one use of a theorem. Guide counts do not measure independent results.
+
 To reproduce the website, run `python3 scripts/build_research.py` with Pandoc and `python3 scripts/check_reader.py`. Run `python3 scripts/check_homepage.py` with Playwright, Chromium and full Git history to test the filters, source links and path example.
+
+Keep one entry in `scripts/guide_examples.txt` per question number and per paper note without a question. Use the number or slug, short title, figure type, data and reading tip separated by vertical bars. Open questions only need the number and title. Run `python3 scripts/build_guides.py` to regenerate the individual pages, directory, sitemap, homepage map and Atom feed. When the featured selection changes, update the feed release date and run `python3 scripts/build_previews.py` with Playwright and Chromium. Three selections rotate each UTC day. Run `python3 scripts/check_guides.py` to check the pages, previews, links, partial sums, mobile layouts and interactive controls. These tests do not verify the mathematics of every article.
 
 ### 26 December 2026
 

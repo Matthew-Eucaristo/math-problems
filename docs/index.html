@@ -5,8 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Proof Index — Matthew Eucaristo</title>
 <meta name="description" content="Search Matthew Eucaristo’s mathematics notes by arXiv ID, DOI, author or question. Read the arguments and inspect the Lean sources.">
+<link rel="canonical" href="https://matthew-eucaristo.github.io/math-problems/">
+<link rel="alternate" type="application/atom+xml" title="Proof Index · Selected guides" href="feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://matthew-eucaristo.github.io/math-problems/">
+<meta property="og:title" content="Proof Index · Matthew Eucaristo">
+<meta property="og:description" content="Explore mathematics through worked examples, open questions and proofs with reproducible checks.">
+<meta property="og:image" content="https://matthew-eucaristo.github.io/math-problems/explore/index.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<script defer src="guide-map.js"></script>
 <script defer src="index.js"></script>
 </head>
 <body>
@@ -27,6 +36,10 @@
 <input id="search" aria-label="Search by question number, OEIS ID, DOI, arXiv ID, paper title, author, abstract or question" type="search" autocomplete="off" placeholder="Search DOI, arXiv ID, author, title or question…">
 <kbd>/</kbd>
 </form>
+<section id="featured" aria-label="Featured guides">
+<div class="pick-heading"><strong>Today’s three picks</strong><div><a href="feed.xml">Atom feed</a><a href="explore/index.html">All guides →</a></div></div>
+<div id="picks"></div>
+</section>
 <div class="views" role="group" aria-label="Browse the archive">
 <button id="entries-view" aria-pressed="true">Research entries <span></span></button>
 <button id="notes-view" aria-pressed="false">Paper notes <span></span></button>
@@ -49,8 +62,8 @@
 <p id="new-scope" hidden>One Lean-verified answer per paper added since the <a href="https://github.com/Matthew-Eucaristo/math-problems/tree/744cb786c4ef1737a83de08edc32fd53ec4afca8">earlier archive</a>. Some answers settle a specific case or supply a requested proof of a known identity. Open a note to see exactly what was proved. Dates show the first arXiv submission.</p>
 <div class="bar"><strong id="count" role="status">Loading archive…</strong><button id="clear" hidden>Reset filters ×</button></div>
 <div id="results"></div>
-<noscript>Enable JavaScript to search or use the <a href="https://github.com/Matthew-Eucaristo/math-problems">repository index</a>.</noscript>
+<noscript>Browse <a href="explore/index.html">all guides</a> or the <a href="https://github.com/Matthew-Eucaristo/math-problems">repository index</a>.</noscript>
 </main>
-<footer><span>Matthew Eucaristo &nbsp; / &nbsp; <a href="https://github.com/Matthew-Eucaristo/math-problems">Source archive ↗</a></span><span>Series adapted from OEIS © OEIS Foundation · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0 ↗</a></span><a href="https://info.arxiv.org/help/api/tou.html">Paper metadata from arXiv ↗</a></footer>
+<footer><span>Matthew Eucaristo &nbsp; / &nbsp; <a href="https://github.com/Matthew-Eucaristo/math-problems">Source archive ↗</a> &nbsp; / &nbsp; <a href="sitemap.xml">Sitemap</a></span><span>Series adapted from OEIS © OEIS Foundation · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0 ↗</a></span><a href="https://info.arxiv.org/help/api/tou.html">Paper metadata from arXiv ↗</a></footer>
 <dialog aria-labelledby="heading"><div class="top"><button id="close">← Back to index</button><button id="copy">Copy link</button></div><article></article></dialog>
 </body></html>

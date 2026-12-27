@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why singletons matter in 0.76 against 0.31 · Q169 · Games &amp; strategies · Proof Index</title>
+<meta name="description" content="Answer · Alternative (iii). Only even collections of singletons are second-player wins. No mixed budget or finite outcome automaton exists. Lean checks both move recurrences, and minimax…">
+<link rel="canonical" href="https://matthew-eucaristo.github.io/math-problems/explore/q169.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Proof Index">
+<meta property="og:title" content="Why singletons matter in 0.76 against 0.31 · Q169 · Games &amp; strategies">
+<meta property="og:description" content="Answer · Alternative (iii). Only even collections of singletons are second-player wins. No mixed budget or finite outcome automaton exists. Lean checks both move recurrences, and minimax…">
+<meta property="og:url" content="https://matthew-eucaristo.github.io/math-problems/explore/q169.html">
+<meta property="og:image" content="https://matthew-eucaristo.github.io/math-problems/explore/index.png">
+<meta property="og:image:alt" content="Proof Index by Matthew Eucaristo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" href="../feed.xml" type="application/atom+xml" title="Proof Index">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="explore.css"><script src="explore.js" defer></script>
+</head><body><header><nav><a href="../"><img alt="" src="../mark.svg" width="30" height="30"><strong>Proof Index</strong></a>
+<a href="index.html">All guides →</a></nav></header><main><div class="label">Q169 · Games &amp; strategies <span>Answer</span></div>
+<h1>Why singletons matter in 0.76 against 0.31</h1><p class="lead">Does 0.76:0.31 admit a mixed budget, a finite outcome automaton, or neither?</p>
+<div class="spread split"><div class="outcome"><h2>Answer</h2><p>Alternative (iii). Only even collections of singletons are second-player wins. No mixed budget or finite outcome automaton exists. Lean checks both move recurrences, and minimax agrees on all 11,732 positions through 26 tokens.</p></div><div class="illustration"><figure class="viz"><div class="vlabel">Cases side by side</div><div class="vrow"><span>2 singleton heaps</span><strong>Second player</strong></div><div class="vrow"><span>3 singleton heaps</span><strong>Not second player</strong></div><div class="vrow"><span>4 singleton heaps</span><strong>Second player</strong></div><figcaption>An even number of singletons is the only way to get a second-player win.</figcaption></figure><h2>Key idea</h2><p>Every two contributes −1, every three contributes zero, and larger heaps contribute their size minus three. The score, total parity and presence of a nonsingleton decide both starters.</p></div><div class="support"><div class="refs"><a href="../research.html#octal-7631-score">Read the argument →</a> <a href="../research.html#octal-7631-score-files">Code &amp; files</a> <a href="../index.html#octal-7631-score">Paper note</a></div><h2>What was checked</h2><p>Lean checks the two move recurrences for the score. Python independently computes both starters through 26 tokens. The exclusions of mixed budgets and finite automata are written arguments.</p><h2>Original source</h2><p class="source">The Budgetary Hierarchy of Partizan Octal Games · Kai Liang · Problem 8.1, 0.76:0.31<br><a href="https://arxiv.org/pdf/2612.33204v1#page=19">arXiv 2612.33204v1 · p. 19 →</a></p></div></div>
+<div class="actions"><button hidden id="copy-url" type="button" aria-live="polite">Copy link</button>
+<input id="address" aria-label="Page URL" readonly hidden>
+<button hidden id="share" type="button">Share</button><a href="https://twitter.com/intent/tweet?text=Why+singletons+matter+in+0.76+against+0.31+%C2%B7+Answer+%7C+Proof+Index&amp;url=https%3A%2F%2Fmatthew-eucaristo.github.io%2Fmath-problems%2Fexplore%2Fq169.html">Share on X →</a> <a href="index.html">Browse more guides →</a></div></main><footer>Matthew Eucaristo · <a href="../">Search the archive</a> · <a href="../feed.xml">Atom feed</a> · <a href="https://github.com/Matthew-Eucaristo/math-problems">GitHub</a>
+<br>AI-assisted research notes. Check the scope of each argument and its sources. Publication here does not imply peer review or acceptance by another project.</footer></body></html>

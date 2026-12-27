@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summing A000739 with exponential weights · A388093 · Euler products · Proof Index</title>
+<meta name="description" content="Series evaluation · What is the sum of b(k) × exp(−πk) for k ≥ 0, when b(k) is the term at index k of A000739?">
+<link rel="canonical" href="https://matthew-eucaristo.github.io/math-problems/explore/A388093.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Proof Index">
+<meta property="og:title" content="Summing A000739 with exponential weights · A388093 · Euler products">
+<meta property="og:description" content="Series evaluation · What is the sum of b(k) × exp(−πk) for k ≥ 0, when b(k) is the term at index k of A000739?">
+<meta property="og:url" content="https://matthew-eucaristo.github.io/math-problems/explore/A388093.html">
+<meta property="og:image" content="https://matthew-eucaristo.github.io/math-problems/explore/index.png">
+<meta property="og:image:alt" content="Proof Index by Matthew Eucaristo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" href="../feed.xml" type="application/atom+xml" title="Proof Index">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="explore.css"><script src="explore.js" defer></script>
+</head><body><header><nav><a href="../"><img alt="" src="../mark.svg" width="30" height="30"><strong>Proof Index</strong></a>
+<a href="index.html">All guides →</a></nav></header><main><div class="label">A388093 · Euler products <span>Series evaluation</span></div>
+<h1>Summing A000739 with exponential weights</h1><p class="lead">What is the sum of b(k) × exp(−πk) for k ≥ 0, when b(k) is the term at index k of A000739?</p>
+<div class="spread split"><div class="outcome"><h2>Exact value</h2><p class="formula">(1/64) * exp(2*Pi/3) * Pi^4 / Gamma(3/4)^16</p>
+</div><div class="illustration"><figure class="viz"><div class="vlabel">First ten coefficients · zero at the line</div><svg role="img" aria-label="First ten coefficients by index. 1, -16, 104, -320, 260, 1248, -3712, 1664, 6890, -7280" viewBox="0 0 320 164"><title>First ten coefficients by index. 1, -16, 104, -320, 260, 1248, -3712, 1664, 6890, -7280</title><path d="M0 72H320" stroke="#67808c"/><rect x="6" y="71.992" width="20" height="0.008" fill="#12624c"><title>b(0) = 1</title></rect><text x="16" y="156">0</text><rect x="38" y="72.000" width="20" height="0.132" fill="#b43d18"><title>b(1) = -16</title></rect><text x="48" y="156">1</text><rect x="70" y="71.143" width="20" height="0.857" fill="#12624c"><title>b(2) = 104</title></rect><text x="80" y="156">2</text><rect x="102" y="72.000" width="20" height="2.637" fill="#b43d18"><title>b(3) = -320</title></rect><text x="112" y="156">3</text><rect x="134" y="69.857" width="20" height="2.143" fill="#12624c"><title>b(4) = 260</title></rect><text x="144" y="156">4</text><rect x="166" y="61.714" width="20" height="10.286" fill="#12624c"><title>b(5) = 1248</title></rect><text x="176" y="156">5</text><rect x="198" y="72.000" width="20" height="30.593" fill="#b43d18"><title>b(6) = -3712</title></rect><text x="208" y="156">6</text><rect x="230" y="58.286" width="20" height="13.714" fill="#12624c"><title>b(7) = 1664</title></rect><text x="240" y="156">7</text><rect x="262" y="15.214" width="20" height="56.786" fill="#12624c"><title>b(8) = 6890</title></rect><text x="272" y="156">8</text><rect x="294" y="72.000" width="20" height="60.000" fill="#b43d18"><title>b(9) = -7280</title></rect><text x="304" y="156">9</text></svg><label>Last included index k<input type="range" min="0" max="19" value="4" data-sums="1.000000000000,0.308577307780,0.502791351877,0.476967506255,0.477874215267,0.478062291023,0.478038116950,0.478038585244,0.478038669037,0.478038665211,0.478038665084,0.478038665080,0.478038665082,0.478038665082,0.478038665082,0.478038665082,0.478038665082,0.478038665082,0.478038665082,0.478038665082" data-terms="1,-16,104,-320,260,1248,-3712,1664,6890,-7280,-5568,-4160,33176,4640,-74240,29824,14035,54288,27040,-142720"></label><output>k = 4 · b(k) = 260 · sum ≈ 0.477874215267</output><figcaption>Move the slider to sum b(k) × exp(−πk) from index 0 through k. This is a rounded preview. The proof uses the exact product.</figcaption></figure><h2>Sequence and formula</h2><p>Expansion of Product_{k&gt;=1} (1 - x^k)^16.</p>
+<p class="source"><a href="https://oeis.org/A000739">A000739</a> by N. J. A. Sloane. Formula for <a href="https://oeis.org/A388093">A388093</a> by Simon Plouffe, Sep 14 2025. Adapted from OEIS © OEIS Foundation under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></div><div class="support"><div class="refs"><a href="../research.html#A388093">Exact substitution →</a> <a href="../research.html#empirical-series">Shared proof</a> <a href="../research.html#empirical-series-verify.py">Code</a></div>
+<h2>Why this works</h2><p>Put q = exp(−π). Write P<sub>d</sub> for the infinite product of 1 − q<sup>dm</sup> over m ≥ 1. The generating function becomes</p>
+<p class="formula">P1^(16)</p>
+<p>The shared evaluation theorem reduces the product and the proposed value to the same expression.</p>
+<p class="formula">2^(-6) * G^(-16) * Pi^(4) * exp(Pi)^(2/3)</p><p class="source">G = Γ(3/4), U = 1 + √3, V = 1 + √2. The symbols * and ^ indicate multiplication and powers.</p></div></div>
+<div class="actions"><button hidden id="copy-url" type="button" aria-live="polite">Copy link</button>
+<input id="address" aria-label="Page URL" readonly hidden>
+<button hidden id="share" type="button">Share</button><a href="https://twitter.com/intent/tweet?text=Summing+A000739+with+exponential+weights+%C2%B7+Series+evaluation+%7C+Proof+Index&amp;url=https%3A%2F%2Fmatthew-eucaristo.github.io%2Fmath-problems%2Fexplore%2FA388093.html">Share on X →</a> <a href="index.html">Browse more guides →</a></div></main><footer>Matthew Eucaristo · <a href="../">Search the archive</a> · <a href="../feed.xml">Atom feed</a> · <a href="https://github.com/Matthew-Eucaristo/math-problems">GitHub</a>
+<br>AI-assisted research notes. Check the scope of each argument and its sources. Publication here does not imply peer review or acceptance by another project.</footer></body></html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Replacing a wildfire clock with an event queue · Q141 · Games &amp; strategies · Proof Index</title>
+<meta name="description" content="Answer · The event queue takes O((n+m) log(2+n)) arithmetic operations per source. All dates agree with synchronous simulation on simple graphs through order five for four data sets.">
+<link rel="canonical" href="https://matthew-eucaristo.github.io/math-problems/explore/q141.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Proof Index">
+<meta property="og:title" content="Replacing a wildfire clock with an event queue · Q141 · Games &amp; strategies">
+<meta property="og:description" content="Answer · The event queue takes O((n+m) log(2+n)) arithmetic operations per source. All dates agree with synchronous simulation on simple graphs through order five for four data sets.">
+<meta property="og:url" content="https://matthew-eucaristo.github.io/math-problems/explore/q141.html">
+<meta property="og:image" content="https://matthew-eucaristo.github.io/math-problems/explore/index.png">
+<meta property="og:image:alt" content="Proof Index by Matthew Eucaristo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" href="../feed.xml" type="application/atom+xml" title="Proof Index">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="explore.css"><script src="explore.js" defer></script>
+</head><body><header><nav><a href="../"><img alt="" src="../mark.svg" width="30" height="30"><strong>Proof Index</strong></a>
+<a href="index.html">All guides →</a></nav></header><main><div class="label">Q141 · Games &amp; strategies <span>Answer</span></div>
+<h1>Replacing a wildfire clock with an event queue</h1><p class="lead">Can one compute the wildfire completion time exactly and bound the running time?</p>
+<div class="spread split"><div class="outcome"><h2>Answer</h2><p>The event queue takes O((n+m) log(2+n)) arithmetic operations per source. All dates agree with synchronous simulation on simple graphs through order five for four data sets.</p></div><div class="illustration"><figure class="viz"><div class="vlabel">How the argument works</div><ol class="vroute"><li>Find the next ignition</li><li>Advance the clock</li><li>Update affected neighbors</li></ol><figcaption>Compare the ignition times with the original simulation at every vertex.</figcaption></figure><h2>Key idea</h2><p>A forecast changes only when a new neighbor ignites. Batch ties before updating anyone’s exposure.</p></div><div class="support"><div class="refs"><a href="../research.html#wildfire-queue">Read the argument →</a> <a href="../research.html#wildfire-queue-files">Code &amp; files</a> <a href="../index.html#wildfire-queue">Paper note</a></div><h2>What was checked</h2><p>Lean checks the lemmas identified in the note. The remaining argument is written out, with a separate Python check.</p><h2>Original source</h2><p class="source">Approximating Wildfires with Graph Burning · Arianne Nantel, Erin Meger · §6, exact deterministic computation<br><a href="https://arxiv.org/pdf/2612.39958v1#page=6">arXiv 2612.39958v1 · p. 6 →</a></p></div></div>
+<div class="actions"><button hidden id="copy-url" type="button" aria-live="polite">Copy link</button>
+<input id="address" aria-label="Page URL" readonly hidden>
+<button hidden id="share" type="button">Share</button><a href="https://twitter.com/intent/tweet?text=Replacing+a+wildfire+clock+with+an+event+queue+%C2%B7+Answer+%7C+Proof+Index&amp;url=https%3A%2F%2Fmatthew-eucaristo.github.io%2Fmath-problems%2Fexplore%2Fq141.html">Share on X →</a> <a href="index.html">Browse more guides →</a></div></main><footer>Matthew Eucaristo · <a href="../">Search the archive</a> · <a href="../feed.xml">Atom feed</a> · <a href="https://github.com/Matthew-Eucaristo/math-problems">GitHub</a>
+<br>AI-assisted research notes. Check the scope of each argument and its sources. Publication here does not imply peer review or acceptance by another project.</footer></body></html>

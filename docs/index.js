@@ -68,6 +68,25 @@ let entries=[], category=params.get("status") || "All";
 let onNotes=params.get("view")==="notes" ||
   (!params.has("view") && ["filter","q","sort"].some(key=>params.has(key)));
 
+function showPicks() {
+  const picks = window.proofGuides?.daily;
+  if (!picks) return;
+  const day = Math.floor((Date.now() - Date.UTC(2026,11,27)) / 86400000);
+  for (let i=0; i<3; i++) {
+    const p = picks[((day*3+i) % picks.length + picks.length) % picks.length];
+    const item = link(null,"explore/"+p.key+".html");
+    const img = node("img");
+    img.alt = "";
+    img.src = "explore/"+p.key+".png";
+    img.width = 1200;
+    img.height = 630;
+    const caption = node("div");
+    caption.append(node("small",p.label.split(" · ")[0]+" · "+p.status), node("span",p.title));
+    item.append(img,caption);
+    el("#picks").append(item);
+  }
+}
+
 function loadEntries({questions,papers},series) {
   const sources=new Map(papers.map(r=>[r.id,r]));
   const questionID=n=>"Q"+String(n).padStart(3,"0");
@@ -75,8 +94,9 @@ function loadEntries({questions,papers},series) {
   entries=questions.map(q=>{
     const paper=sources.get(q.id);
     const byline=[q.id,q.section, paper?.authors.join(", ") || q.source].join(" · ");
-    const text=clean([q.question,byline,q.status,q.group,q.slug,q.why,q.test,paper?.title].join(" "));
-    return {id:questionID(q.number),key:byNumber.get(q.number),title:q.question,byline,text,
+    const lead=window.proofGuides?.titles["q"+q.number];
+    const text=clean([lead,q.question,byline,q.status,q.group,q.slug,q.why,q.test,paper?.title].join(" "));
+    return {id:questionID(q.number),key:byNumber.get(q.number),title:lead||q.question,byline,text,
       status:q.status,group:q.group,recent:q.recent,round:q.round || 2};
   }).sort((a,b)=>Number(!!b.recent)-Number(!!a.recent) || b.round-a.round);
   for (const r of series) entries.push({
@@ -108,7 +128,7 @@ function loadEntries({questions,papers},series) {
     el("#summary").textContent=questions.length+" research questions and "+series.length+
       " series evaluations using one theorem. Answers include prior work with attribution.";
     const rows=selected.map(e=>{
-      const a=link(null,"research.html#"+e.key);
+      const a=link(null,"explore/"+e.key+".html");
       a.className="entry catalog";
       const info=node("div",e.id,"number");
       info.append(node("span",e.group));
@@ -142,6 +162,7 @@ function update() {
   el(".tools").hidden=!onNotes;
   el("#scope").hidden=!onNotes || filter!=="Verified";
   el("#new-scope").hidden=!onNotes || filter!=="New";
+  el("#featured").hidden = onNotes || !!search.value || category!=="All";
   placeholder();
   if(!onNotes) return displayEntries();
   const papers=new Set(records.map(r=>r.id)).size;
@@ -727,6 +748,11 @@ function showRecord(article,r) {
   const meta=node("div",r.section,"meta");
   meta.append(...label(r).children);
   article.append(meta,node("h2",r.name),node("h3","Question"),node("p",r.question,"question"),node("h3","Answer"),node("p",r.answer));
+  const guides = window.proofGuides?.notes[r.slug] || [];
+  for (const key of guides) {
+    const name = window.proofGuides.titles[key] || "See the illustrated guide";
+    article.append(link(name+" →","explore/"+key+".html"),node("br"));
+  }
   if (r.slug==="hexagon-three-pieces") article.append(hexagonView(),pellView());
   if (r.slug==="litt-two-reversals") article.append(leadChart());
   if (r.slug==="two-degree-reversal") article.append(reversalView());
@@ -852,6 +878,7 @@ document.addEventListener("keydown",e=>{
 window.addEventListener("hashchange",route);
 el("form").onsubmit=e=>e.preventDefault();
 function setup(data,catalog) {
+  showPicks();
   notesButton.querySelector("span").textContent=data.length;
   if(catalog) displayEntries=loadEntries(...catalog);
   else {

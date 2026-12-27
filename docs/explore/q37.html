@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When one more vertex changes a game value · Q037 · Games &amp; strategies · Proof Index</title>
+<meta name="description" content="Partial · The formula jumps from 2 to 8 for three unavailable vertices and two common neighbors as the other available count changes from 2 to 3. All 6,534 qualifying states through five…">
+<link rel="canonical" href="https://matthew-eucaristo.github.io/math-problems/explore/q37.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Proof Index">
+<meta property="og:title" content="When one more vertex changes a game value · Q037 · Games &amp; strategies">
+<meta property="og:description" content="Partial · The formula jumps from 2 to 8 for three unavailable vertices and two common neighbors as the other available count changes from 2 to 3. All 6,534 qualifying states through five…">
+<meta property="og:url" content="https://matthew-eucaristo.github.io/math-problems/explore/q37.html">
+<meta property="og:image" content="https://matthew-eucaristo.github.io/math-problems/explore/index.png">
+<meta property="og:image:alt" content="Proof Index by Matthew Eucaristo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" href="../feed.xml" type="application/atom+xml" title="Proof Index">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="explore.css"><script src="explore.js" defer></script>
+</head><body><header><nav><a href="../"><img alt="" src="../mark.svg" width="30" height="30"><strong>Proof Index</strong></a>
+<a href="index.html">All guides →</a></nav></header><main><div class="label">Q037 · Games &amp; strategies <span>Partial</span></div>
+<h1>When one more vertex changes a game value</h1><p class="lead">Subcase of the Grundy question. In a LinkStones position after the opening, a move takes any nonempty subset of currently available vertices, meaning vacant vertices adjacent to occupied ones. Suppose the unavailable vertices have the same nonempty neighborhood among available vertices. What is the least excluded option value recursively, with terminal value zero, for all sizes of these three groups (unavailable, common neighbors, other available)?</p>
+<div class="spread split"><div class="outcome"><h2>Partial result</h2><p>The formula jumps from 2 to 8 for three unavailable vertices and two common neighbors as the other available count changes from 2 to 3. All 6,534 qualifying states through five vertices agreed.</p></div><div class="illustration"><figure class="viz"><div class="vlabel">Worked example</div><div class="vrow"><span>2 available</span><i><u style="width:25.000%"></u></i><strong>2</strong></div><div class="vrow"><span>3 available</span><i><u style="width:100.000%"></u></i><strong>8</strong></div><figcaption>Hold three unavailable vertices and two common neighbors fixed. The two bars are Grundy values.</figcaption></figure><h2>Key idea</h2><p>Taking a common neighbor exposes every unavailable vertex together. Taking only other available vertices preserves the shape, so a mex recurrence uses just three counts.</p></div><div class="support"><div class="refs"><a href="../research.html#linkstones-common-grundy">Read the argument →</a> <a href="../research.html#linkstones-common-grundy-files">Code &amp; files</a> <a href="../index.html#linkstones-common-grundy">Paper note</a></div><h2>What was checked</h2><p>Lean checks the Grundy recurrence for the stated position family. The note identifies the written steps and describes the separate Python checks.</p><h2>Original source</h2><p class="source">A New Combinatorial Game, LinkStones: Definition and Properties · Hiromi Oginuma, Masato Shinoda · §6, Sprague–Grundy direction, common-neighborhood subcase<br><a href="https://arxiv.org/pdf/2612.31793v1#page=12">arXiv 2612.31793v1 · p. 12 →</a></p></div></div>
+<div class="actions"><button hidden id="copy-url" type="button" aria-live="polite">Copy link</button>
+<input id="address" aria-label="Page URL" readonly hidden>
+<button hidden id="share" type="button">Share</button><a href="https://twitter.com/intent/tweet?text=When+one+more+vertex+changes+a+game+value+%C2%B7+Partial+%7C+Proof+Index&amp;url=https%3A%2F%2Fmatthew-eucaristo.github.io%2Fmath-problems%2Fexplore%2Fq37.html">Share on X →</a> <a href="index.html">Browse more guides →</a></div></main><footer>Matthew Eucaristo · <a href="../">Search the archive</a> · <a href="../feed.xml">Atom feed</a> · <a href="https://github.com/Matthew-Eucaristo/math-problems">GitHub</a>
+<br>AI-assisted research notes. Check the scope of each argument and its sources. Publication here does not imply peer review or acceptance by another project.</footer></body></html>

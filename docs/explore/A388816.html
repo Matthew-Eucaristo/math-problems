@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summing A230442 with exponential weights · A388816 · Dedekind eta · Proof Index</title>
+<meta name="description" content="Series evaluation · What is the sum of b(k) × exp(−πk) for k ≥ 0, when b(k) is the term at index k of A230442?">
+<link rel="canonical" href="https://matthew-eucaristo.github.io/math-problems/explore/A388816.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Proof Index">
+<meta property="og:title" content="Summing A230442 with exponential weights · A388816 · Dedekind eta">
+<meta property="og:description" content="Series evaluation · What is the sum of b(k) × exp(−πk) for k ≥ 0, when b(k) is the term at index k of A230442?">
+<meta property="og:url" content="https://matthew-eucaristo.github.io/math-problems/explore/A388816.html">
+<meta property="og:image" content="https://matthew-eucaristo.github.io/math-problems/explore/index.png">
+<meta property="og:image:alt" content="Proof Index by Matthew Eucaristo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" href="../feed.xml" type="application/atom+xml" title="Proof Index">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="explore.css"><script src="explore.js" defer></script>
+</head><body><header><nav><a href="../"><img alt="" src="../mark.svg" width="30" height="30"><strong>Proof Index</strong></a>
+<a href="index.html">All guides →</a></nav></header><main><div class="label">A388816 · Dedekind eta <span>Series evaluation</span></div>
+<h1>Summing A230442 with exponential weights</h1><p class="lead">What is the sum of b(k) × exp(−πk) for k ≥ 0, when b(k) is the term at index k of A230442?</p>
+<div class="spread split"><div class="outcome"><h2>Exact value</h2><p class="formula">(1/4) * exp(Pi/6) * Pi^(3/4) * 2^(3/4) / Gamma(3/4)^3</p>
+</div><div class="illustration"><figure class="viz"><div class="vlabel">First ten coefficients · zero at the line</div><svg role="img" aria-label="First ten coefficients by index. 1, -2, -2, 4, 1, 2, -2, -4, -1, -4" viewBox="0 0 320 164"><title>First ten coefficients by index. 1, -2, -2, 4, 1, 2, -2, -4, -1, -4</title><path d="M0 72H320" stroke="#67808c"/><rect x="6" y="57.000" width="20" height="15.000" fill="#12624c"><title>b(0) = 1</title></rect><text x="16" y="156">0</text><rect x="38" y="72.000" width="20" height="30.000" fill="#b43d18"><title>b(1) = -2</title></rect><text x="48" y="156">1</text><rect x="70" y="72.000" width="20" height="30.000" fill="#b43d18"><title>b(2) = -2</title></rect><text x="80" y="156">2</text><rect x="102" y="12.000" width="20" height="60.000" fill="#12624c"><title>b(3) = 4</title></rect><text x="112" y="156">3</text><rect x="134" y="57.000" width="20" height="15.000" fill="#12624c"><title>b(4) = 1</title></rect><text x="144" y="156">4</text><rect x="166" y="42.000" width="20" height="30.000" fill="#12624c"><title>b(5) = 2</title></rect><text x="176" y="156">5</text><rect x="198" y="72.000" width="20" height="30.000" fill="#b43d18"><title>b(6) = -2</title></rect><text x="208" y="156">6</text><rect x="230" y="72.000" width="20" height="60.000" fill="#b43d18"><title>b(7) = -4</title></rect><text x="240" y="156">7</text><rect x="262" y="72.000" width="20" height="15.000" fill="#b43d18"><title>b(8) = -1</title></rect><text x="272" y="156">8</text><rect x="294" y="72.000" width="20" height="60.000" fill="#b43d18"><title>b(9) = -4</title></rect><text x="304" y="156">9</text></svg><label>Last included index k<input type="range" min="0" max="19" value="4" data-sums="1.000000000000,0.913572163472,0.909837278009,0.910160076079,0.910163563422,0.910163864825,0.910163851800,0.910163850675,0.910163850662,0.910163850660,0.910163850660,0.910163850660,0.910163850660,0.910163850660,0.910163850660,0.910163850660,0.910163850660,0.910163850660,0.910163850660,0.910163850660" data-terms="1,-2,-2,4,1,2,-2,-4,-1,-4,6,0,0,6,4,-4,-4,2,-6,0"></label><output>k = 4 · b(k) = 1 · sum ≈ 0.910163563422</output><figcaption>Move the slider to sum b(k) × exp(−πk) from index 0 through k. This is a rounded preview. The proof uses the exact product.</figcaption></figure><h2>Sequence and formula</h2><p>Expansion of q^(-1/6) * eta(q)^2 * eta(q^2) in powers of q.</p>
+<p class="source"><a href="https://oeis.org/A230442">A230442</a> by Michael Somos, Oct 18 2013. Formula for <a href="https://oeis.org/A388816">A388816</a> by Simon Plouffe, Sep 18 2025. Adapted from OEIS © OEIS Foundation under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></div><div class="support"><div class="refs"><a href="../research.html#A388816">Exact substitution →</a> <a href="../research.html#empirical-series">Shared proof</a> <a href="../research.html#empirical-series-verify.py">Code</a></div>
+<h2>Why this works</h2><p>Put q = exp(−π). Write P<sub>d</sub> for the infinite product of 1 − q<sup>dm</sup> over m ≥ 1. The generating function becomes</p>
+<p class="formula">P1^(2) * P2</p>
+<p>The shared evaluation theorem reduces the product and the proposed value to the same expression.</p>
+<p class="formula">2^(-5/4) * G^(-3) * Pi^(3/4) * exp(Pi)^(1/6)</p><p class="source">G = Γ(3/4), U = 1 + √3, V = 1 + √2. The symbols * and ^ indicate multiplication and powers.</p></div></div>
+<div class="actions"><button hidden id="copy-url" type="button" aria-live="polite">Copy link</button>
+<input id="address" aria-label="Page URL" readonly hidden>
+<button hidden id="share" type="button">Share</button><a href="https://twitter.com/intent/tweet?text=Summing+A230442+with+exponential+weights+%C2%B7+Series+evaluation+%7C+Proof+Index&amp;url=https%3A%2F%2Fmatthew-eucaristo.github.io%2Fmath-problems%2Fexplore%2FA388816.html">Share on X →</a> <a href="index.html">Browse more guides →</a></div></main><footer>Matthew Eucaristo · <a href="../">Search the archive</a> · <a href="../feed.xml">Atom feed</a> · <a href="https://github.com/Matthew-Eucaristo/math-problems">GitHub</a>
+<br>AI-assisted research notes. Check the scope of each argument and its sources. Publication here does not imply peer review or acceptance by another project.</footer></body></html>

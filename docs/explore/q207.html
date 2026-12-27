@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three ways to count increasing cycles · Q207 · Permutations · Proof Index</title>
+<meta name="description" content="Answer · Yes. The three contributions sum to the conjectured expression. For size six they give 20 + 12 + 1 = 33 permutations. The formula matches all 35 terms in the main OEIS entry.">
+<link rel="canonical" href="https://matthew-eucaristo.github.io/math-problems/explore/q207.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Proof Index">
+<meta property="og:title" content="Three ways to count increasing cycles · Q207 · Permutations">
+<meta property="og:description" content="Answer · Yes. The three contributions sum to the conjectured expression. For size six they give 20 + 12 + 1 = 33 permutations. The formula matches all 35 terms in the main OEIS entry.">
+<meta property="og:url" content="https://matthew-eucaristo.github.io/math-problems/explore/q207.html">
+<meta property="og:image" content="https://matthew-eucaristo.github.io/math-problems/explore/index.png">
+<meta property="og:image:alt" content="Proof Index by Matthew Eucaristo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" href="../feed.xml" type="application/atom+xml" title="Proof Index">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="explore.css"><script src="explore.js" defer></script>
+</head><body><header><nav><a href="../"><img alt="" src="../mark.svg" width="30" height="30"><strong>Proof Index</strong></a>
+<a href="index.html">All guides →</a></nav></header><main><div class="label">Q207 · Permutations <span>Answer</span></div>
+<h1>Three ways to count increasing cycles</h1><p class="lead">Does the proposed generating function count permutations avoiding 123 with every cycle increasing from its smallest element?</p>
+<div class="spread split"><div class="outcome"><h2>Answer</h2><p>Yes. The three contributions sum to the conjectured expression. For size six they give 20 + 12 + 1 = 33 permutations. The formula matches all 35 terms in the main OEIS entry.</p></div><div class="illustration"><figure class="viz"><div class="vlabel">Worked example</div><div class="vrow"><span>First contribution</span><i><u style="width:100.000%"></u></i><strong>20</strong></div><div class="vrow"><span>Second contribution</span><i><u style="width:60.000%"></u></i><strong>12</strong></div><div class="vrow"><span>Third contribution</span><i><u style="width:5.000%"></u></i><strong>1</strong></div><figcaption>At size six these disjoint contributions give 33 permutations.</figcaption></figure><h2>Key idea</h2><p>A third three-cycle would force a 123. Split into zero, one and two three-cycles, then count the remaining symmetric blocks with Catalan series.</p></div><div class="support"><div class="refs"><a href="../research.html#increasing-cycle-series">Read the argument →</a> <a href="../research.html#increasing-cycle-series-files">Code &amp; files</a></div><h2>What was checked</h2><p>Lean proves the obstruction to three increasing three-cycles. Python checks the finite grids, all 35 published initial terms, small cases through size 12 and the final algebra. The enumeration is a written proof.</p><h2>Original source</h2><p class="source">Ayman Sulaiman Al Adawi · OEIS · 3 December 2026 · Generating function<br><a href="https://oeis.org/A403164">A403164 →</a></p></div></div>
+<div class="actions"><button hidden id="copy-url" type="button" aria-live="polite">Copy link</button>
+<input id="address" aria-label="Page URL" readonly hidden>
+<button hidden id="share" type="button">Share</button><a href="https://twitter.com/intent/tweet?text=Three+ways+to+count+increasing+cycles+%C2%B7+Answer+%7C+Proof+Index&amp;url=https%3A%2F%2Fmatthew-eucaristo.github.io%2Fmath-problems%2Fexplore%2Fq207.html">Share on X →</a> <a href="index.html">Browse more guides →</a></div></main><footer>Matthew Eucaristo · <a href="../">Search the archive</a> · <a href="../feed.xml">Atom feed</a> · <a href="https://github.com/Matthew-Eucaristo/math-problems">GitHub</a>
+<br>AI-assisted research notes. Check the scope of each argument and its sources. Publication here does not imply peer review or acceptance by another project.</footer></body></html>

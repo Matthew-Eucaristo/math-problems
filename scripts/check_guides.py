@@ -1,0 +1,139 @@
+"""Audit every generated guide and run the interactive examples in Chromium."""
+from html import unescape
+from math import exp, pi, fsum, isclose
+import json
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import xml.etree.ElementTree as ET
+from urllib.parse import parse_qs, urlsplit
+
+from playwright.sync_api import sync_playwright
+
+root = Path(__file__).resolve().parents[1]
+docs = root/'docs'
+folder = docs/'explore'
+base = 'https://matthew-eucaristo.github.io/math-problems/'
+test = 'https://test.invalid/'
+data = json.loads((docs/'questions.json').read_text())
+cases = json.loads((root/'problems/empirical-series/cases.json').read_text())
+names = {'q'+str(q['number']):q['status'] for q in data['questions']}
+slugs = {q['slug'] for q in data['questions']}
+records = json.loads((docs/'records.json').read_text())
+names.update({'n-'+r['slug']:r['kind'] for r in records if r['slug'] not in slugs})
+names.update({c['id']:'Series' for c in cases})
+reader = (docs/'research.html').read_text()
+ids = set(re.findall(' id="([^"]+)"', reader))
+index = (folder/'index.html').read_text()
+assert {p.stem for p in folder.glob('*.html')} == set(names)|{'index'}
+assert set(re.findall('href="([Aqn][^"]+)\\.html"', index)) == set(names)
+sitemap = [x.text for x in ET.parse(docs/'sitemap.xml').iterfind('.//{*}loc')]
+assert len(sitemap) == len(names)+3 == len(set(sitemap))
+assert set(sitemap) == {base,base+'research.html'} | {base+'explore/'+k+'.html' for k in set(names)|{'index'}}
+feed = ET.parse(docs/'feed.xml')
+picks = json.loads((docs/'guide-map.js').read_text().split(' = ',1)[1].strip()[:-1])['daily']
+assert [x.text for x in feed.iterfind('.//{*}entry/{*}id')] == [base+'explore/'+p['key']+'.html' for p in picks]
+assert len(picks)%3 == 0 and len(set(r['key'] for r in picks)) == len(picks)
+paths, previews, bodies = set(),set(),{}
+for key, status in names.items():
+    doc = (folder/(key+'.html')).read_text()
+    canonical = base+'explore/'+key+'.html'
+    assert f'rel="canonical" href="{canonical}"' in doc
+    assert f'property="og:url" content="{canonical}"' in doc
+    assert doc.count('<h1>') == doc.split('</head>')[0].count('<title>') == 1, key
+    assert doc.count('<figure class="viz">') == int(status!='Open'), key
+    if status=='Open':
+        assert 'Open here' in doc and 'What to test' in doc and 'Read the argument' not in doc
+    elif status=='Series':
+        assert 'CC BY-SA 4.0' in doc and 'empirical-series-verify.py' in doc
+    else:
+        assert 'What was checked' in doc and 'Code &amp; files' in doc
+    preview = re.search('property="og:image" content="([^"]+)"',doc)[1]
+    assert preview.startswith(base)
+    previews.add(docs/preview[len(base):])
+    links = [unescape(x) for x in re.findall('(?:href|src)="([^"]+)"',doc)]
+    shares = [urlsplit(url) for url in links if 'twitter.com/intent/' in url]
+    assert len(shares)==1 and parse_qs(shares[0].query)['url'] == [canonical]
+    for link in links:
+        u = urlsplit(link)
+        if u.netloc:
+            assert u.scheme == 'https'
+            if u.netloc=='github.com' and '/problems/' in u.path:
+                revision, name = u.path.split('/')[4], u.path.split('/problems/')[1]
+                paths.add(('HEAD' if revision=='main' else revision)+':problems/'+name)
+        elif u.path=='../research.html':
+            assert u.fragment in ids, link
+        elif u.path=='../index.html':
+            assert u.fragment in {r['slug'] for r in records}
+        elif u.path!='../':
+            assert (folder/u.path).is_file(), link
+    bodies[key] = doc.split('<main>')[1].split('</main>')[0]
+
+for image in previews:
+    assert image.read_bytes()[16:24] == b'\x00\x00\x04\xb0\x00\x00\x02v'
+objects = subprocess.check_output(['git','cat-file','--batch-check'],cwd=root,text=True,input='\n'.join(paths)+'\n')
+assert 'missing' not in objects
+for c in cases:
+    doc = bodies[c['id']]
+    vals = list(map(int,re.search('data-terms="([^"]+)"',doc)[1].split(',')))
+    sums = list(map(float,re.search('data-sums="([^"]+)"',doc)[1].split(',')))
+    assert vals == c['prefix'] and len(vals)==len(sums)
+    for k, total in enumerate(sums):
+        ref = fsum(v * exp(-pi*i) for i,v in enumerate(vals[:k+1]))
+        assert isclose(ref, total, rel_tol=1e-13, abs_tol=2e-12), (c['id'],k,ref,total)
+print(len(names),'guides, all canonical URLs, figures, local links, previews, feed and series prefixes passed')
+
+
+def serve(route):
+    u = urlsplit(route.request.url)
+    assert u.netloc == 'test.invalid', u.netloc
+    route.fulfill(path=docs/(u.path[1:] or 'index.html'))
+
+
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(executable_path=shutil.which('chromium'))
+    page = browser.new_page()
+    page.route('**/*',serve)
+    errors = []
+    page.on('pageerror',lambda err: errors.append(str(err)))
+    page.goto(test+'explore/q175.html')
+    for width in (390,1280):
+        page.set_viewport_size(dict(width=width,height=850))
+        page.goto(test+'explore/index.html')
+        assert page.evaluate('document.documentElement.scrollWidth') <= width
+        for start in range(0,len(bodies),40):
+            batch = list(bodies.items())[start:start+40]
+            failures = page.evaluate("""items => {
+              document.querySelector('main').innerHTML = items.map(
+                ([key,doc])=>'<section data-key="'+key+'">'+doc+'</section>').join('');
+              return [...document.querySelectorAll('section')].filter(
+                el => el.scrollWidth > el.offsetWidth + 2).map(el=>el.dataset.key);
+            }""",batch)
+            assert not failures, (width,failures)
+        page.goto(test)
+        page.wait_for_selector('#picks a')
+        assert page.locator('#picks a').count()==3
+        page.fill('#search','Q175')
+        assert not page.locator('#featured').is_visible()
+        page.click('.entry')
+        page.click('.viz button[data-color="2"]')
+        assert '3 squares × 2 = 6' in page.inner_text('output')
+        assert page.locator('.viz [aria-pressed=true]').count()==3
+        page.goto(test+'explore/q178.html')
+        page.click('[data-groups="4"]')
+        assert '2 + 3 = 5' in page.inner_text('output')
+        page.click('[data-groups="3"]')
+        assert '1 + 2 = 3' in page.inner_text('output')
+        page.goto(test+'explore/A389071.html')
+        page.locator('input[type=range]').press('Home')
+        assert 'k = 0 · b(k) = 1 · sum ≈ 1.000000000000' in page.inner_text('output')
+        page.locator('input[type=range]').press('End')
+        assert 'k = 19 ' in page.inner_text('output')
+        print(width,'px, layouts, homepage picks, search, board, profile and slider passed')
+    page.goto(test+'research.html#q175',timeout=120000)
+    page.click('#q175 .vfold summary')
+    page.click('#q175 .viz button[data-color="3"]')
+    assert '3 squares × 3 = 9' in page.inner_text('#q175 .viz output')
+    assert not errors,errors
+    browser.close()

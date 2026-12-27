@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rounding exceptions in a coloring threshold · Q088 · Graphs · Proof Index</title>
+<meta name="description" content="Answer · The exact integer test gives exceptions 10 and 11 at the first crossing. Exhaustive enumeration checks this window independently. The proof also gives an asymptotic exception count…">
+<link rel="canonical" href="https://matthew-eucaristo.github.io/math-problems/explore/q88.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Proof Index">
+<meta property="og:title" content="Rounding exceptions in a coloring threshold · Q088 · Graphs">
+<meta property="og:description" content="Answer · The exact integer test gives exceptions 10 and 11 at the first crossing. Exhaustive enumeration checks this window independently. The proof also gives an asymptotic exception count…">
+<meta property="og:url" content="https://matthew-eucaristo.github.io/math-problems/explore/q88.html">
+<meta property="og:image" content="https://matthew-eucaristo.github.io/math-problems/explore/index.png">
+<meta property="og:image:alt" content="Proof Index by Matthew Eucaristo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" href="../feed.xml" type="application/atom+xml" title="Proof Index">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="explore.css"><script src="explore.js" defer></script>
+</head><body><header><nav><a href="../"><img alt="" src="../mark.svg" width="30" height="30"><strong>Proof Index</strong></a>
+<a href="index.html">All guides →</a></nav></header><main><div class="label">Q088 · Graphs <span>Answer</span></div>
+<h1>Rounding exceptions in a coloring threshold</h1><p class="lead">Let τ(G) be the least k ≥ χ(G) such that for every q ≥ k, no assignment of q allowed colors per vertex gives fewer proper colorings than the common q-color palette. For which integers t ≥ 4 does τ(K₂,ₜ) differ from ⌈1 + (1−2^(−4/t))^(−1/2)⌉?</p>
+<div class="spread split"><div class="outcome"><h2>Answer</h2><p>The exact integer test gives exceptions 10 and 11 at the first crossing. Exhaustive enumeration checks this window independently. The proof also gives an asymptotic exception count of √T/(4√(log 2)) up to T.</p></div><div class="illustration"><figure class="viz"><div class="vlabel">How the argument works</div><ol class="vroute"><li>Locate the first crossing</li><li>Test 10 and 11</li><li>Check the whole window</li></ol><figcaption>The two exceptions require an integer test at the crossing.</figcaption></figure><h2>Key idea</h2><p>The paper narrows the uncertainty to three integers per crossing. Only two missing occurrences of shared colors and a bounded imbalance of the four private-color list types need testing.</p></div><div class="support"><div class="refs"><a href="../research.html#bipartite-rounding-exceptions">Read the argument →</a> <a href="../research.html#bipartite-rounding-exceptions-files">Code &amp; files</a> <a href="../index.html#bipartite-rounding-exceptions">Paper note</a></div><h2>What was checked</h2><p>Lean checks local counting and exchange lemmas. Python checks seven crossing windows with independent exhaustion at q = 3. The uniform bounds and asymptotic count have written proofs.</p><h2>Original source</h2><p class="source">List-color function thresholds for K₂,ₜ and general graphs · Xiamiao Zhao, Xuyang Yan, Mei Lu · Section 6, first closing question<br><a href="https://arxiv.org/pdf/2612.35800v1#page=21">arXiv 2612.35800v1 · p. 21 →</a></p></div></div>
+<div class="actions"><button hidden id="copy-url" type="button" aria-live="polite">Copy link</button>
+<input id="address" aria-label="Page URL" readonly hidden>
+<button hidden id="share" type="button">Share</button><a href="https://twitter.com/intent/tweet?text=Rounding+exceptions+in+a+coloring+threshold+%C2%B7+Answer+%7C+Proof+Index&amp;url=https%3A%2F%2Fmatthew-eucaristo.github.io%2Fmath-problems%2Fexplore%2Fq88.html">Share on X →</a> <a href="index.html">Browse more guides →</a></div></main><footer>Matthew Eucaristo · <a href="../">Search the archive</a> · <a href="../feed.xml">Atom feed</a> · <a href="https://github.com/Matthew-Eucaristo/math-problems">GitHub</a>
+<br>AI-assisted research notes. Check the scope of each argument and its sources. Publication here does not imply peer review or acceptance by another project.</footer></body></html>

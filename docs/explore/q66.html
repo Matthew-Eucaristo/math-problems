@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log-concavity for hook-shaped tableaux · Q066 · Words &amp; orders · Proof Index</title>
+<meta name="description" content="Partial · The hook assertion holds for all e ≥ 3 by a three-weight sampling inequality. The distinguished two-row case and arbitrary shapes at e = 2 remain unresolved here.">
+<link rel="canonical" href="https://matthew-eucaristo.github.io/math-problems/explore/q66.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Proof Index">
+<meta property="og:title" content="Log-concavity for hook-shaped tableaux · Q066 · Words &amp; orders">
+<meta property="og:description" content="Partial · The hook assertion holds for all e ≥ 3 by a three-weight sampling inequality. The distinguished two-row case and arbitrary shapes at e = 2 remain unresolved here.">
+<meta property="og:url" content="https://matthew-eucaristo.github.io/math-problems/explore/q66.html">
+<meta property="og:image" content="https://matthew-eucaristo.github.io/math-problems/explore/index.png">
+<meta property="og:image:alt" content="Proof Index by Matthew Eucaristo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" href="../feed.xml" type="application/atom+xml" title="Proof Index">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="explore.css"><script src="explore.js" defer></script>
+</head><body><header><nav><a href="../"><img alt="" src="../mark.svg" width="30" height="30"><strong>Proof Index</strong></a>
+<a href="index.html">All guides →</a></nav></header><main><div class="label">Q066 · Words &amp; orders <span>Partial</span></div>
+<h1>Log-concavity for hook-shaped tableaux</h1><p class="lead">In a standard Young tableau remove the largest entry repeatedly. At each step count addable minus removable cells strictly below that cell in the current diagram with the same column-minus-row residue mod e. Sum these counts for the degree. Let Gλ(q) sum q^degree over tableaux of shape λ. Is Gλ log-concave in the occupied parity for e = 2, and for e ≥ 3 in ordinary degrees when λ is a hook or a two-row shape (m,n) with m−n ≡ −1 mod e?</p>
+<div class="spread split"><div class="outcome"><h2>Partial result</h2><p>The hook assertion holds for all e ≥ 3 by a three-weight sampling inequality. The distinguished two-row case and arbitrary shapes at e = 2 remain unresolved here.</p></div><div class="illustration"><figure class="viz"><div class="vlabel">How the argument works</div><ol class="vroute"><li>Remove the largest cell</li><li>Track the residue</li><li>Compare neighboring coefficients</li></ol><figcaption>The hook case is established for e ≥ 3. Other shapes need separate arguments.</figcaption></figure><h2>Key idea</h2><p>Count ordered pairs of samples using zeros and two signs. Pair each potentially negative boundary contribution with a different even group.</p></div><div class="support"><div class="refs"><a href="../research.html#hook-log-concavity">Read the argument →</a> <a href="../research.html#hook-log-concavity-files">Code &amp; files</a> <a href="../index.html#hook-log-concavity">Paper note</a></div><h2>What was checked</h2><p>Written proof for hooks using Theorem 5.10. Lean evaluates the packed inequalities for all 1,428 small rows. Python also checks those rows twice and compares 17,150 hook and modulus pairs to a separate corner recursion.</p><h2>Original source</h2><p class="source">Graded dimensions of Specht modules: formulas and coefficient properties · Byung-Hak Hwang, Jihyeug Jang, Jaeseong Oh, Se-jin Oh · Conjecture 2<br><a href="https://arxiv.org/pdf/2612.40405v1#page=3">arXiv 2612.40405v1 · p. 3 →</a></p></div></div>
+<div class="actions"><button hidden id="copy-url" type="button" aria-live="polite">Copy link</button>
+<input id="address" aria-label="Page URL" readonly hidden>
+<button hidden id="share" type="button">Share</button><a href="https://twitter.com/intent/tweet?text=Log-concavity+for+hook-shaped+tableaux+%C2%B7+Partial+%7C+Proof+Index&amp;url=https%3A%2F%2Fmatthew-eucaristo.github.io%2Fmath-problems%2Fexplore%2Fq66.html">Share on X →</a> <a href="index.html">Browse more guides →</a></div></main><footer>Matthew Eucaristo · <a href="../">Search the archive</a> · <a href="../feed.xml">Atom feed</a> · <a href="https://github.com/Matthew-Eucaristo/math-problems">GitHub</a>
+<br>AI-assisted research notes. Check the scope of each argument and its sources. Publication here does not imply peer review or acceptance by another project.</footer></body></html>

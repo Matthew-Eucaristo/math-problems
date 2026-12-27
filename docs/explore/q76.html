@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which graph has the smallest landmark variance? · Q076 · Graphs · Proof Index</title>
+<meta name="description" content="Partial · For both single types the path minimizes at orders 2, 4, 6, 8 and 10. At order 3 the path and cycle tie. The cycle wins at every other order. Mixed variance is largest exactly when…">
+<link rel="canonical" href="https://matthew-eucaristo.github.io/math-problems/explore/q76.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Proof Index">
+<meta property="og:title" content="Which graph has the smallest landmark variance? · Q076 · Graphs">
+<meta property="og:description" content="Partial · For both single types the path minimizes at orders 2, 4, 6, 8 and 10. At order 3 the path and cycle tie. The cycle wins at every other order. Mixed variance is largest exactly when…">
+<meta property="og:url" content="https://matthew-eucaristo.github.io/math-problems/explore/q76.html">
+<meta property="og:image" content="https://matthew-eucaristo.github.io/math-problems/explore/index.png">
+<meta property="og:image:alt" content="Proof Index by Matthew Eucaristo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" href="../feed.xml" type="application/atom+xml" title="Proof Index">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="explore.css"><script src="explore.js" defer></script>
+</head><body><header><nav><a href="../"><img alt="" src="../mark.svg" width="30" height="30"><strong>Proof Index</strong></a>
+<a href="index.html">All guides →</a></nav></header><main><div class="label">Q076 · Graphs <span>Partial</span></div>
+<h1>Which graph has the smallest landmark variance?</h1><p class="lead">For connected graphs of order n, which graphs minimize or maximize the variance of the number of independent uniform vertex draws with replacement until landmarks distinguish vertices, edges, or both by distances? Edge distance is minimum endpoint distance.</p>
+<div class="spread split"><div class="outcome"><h2>Partial result</h2><p>For both single types the path minimizes at orders 2, 4, 6, 8 and 10. At order 3 the path and cycle tie. The cycle wins at every other order. Mixed variance is largest exactly when at most one landmark can be omitted individually. The mixed minimum and the two single-type maxima remain open here.</p></div><div class="illustration"><figure class="viz"><div class="vlabel">Cases side by side</div><div class="vrow"><span>Orders 2, 4, 6, 8, 10</span><strong>Path</strong></div><div class="vrow"><span>Order 3</span><strong>Tie</strong></div><div class="vrow"><span>Other orders ≥ 2</span><strong>Cycle</strong></div><figcaption>This comparison applies to vertex-only and edge-only resolution. Mixed resolution has a different extremal problem.</figcaption></figure><h2>Key idea</h2><p>Separate the waiting times for new landmarks from their discovery order. At a branching vertex, ties among four nearby vertices force many pairs of landmarks to fail. For the mixed maximum, compare the continuous waiting time with an ordinary coupon collector of equal mean using a biased isoperimetric inequality.</p></div><div class="support"><div class="refs"><a href="../research.html#minimum-landmark-variance">Read the argument →</a> <a href="../research.html#minimum-landmark-variance-files">Code &amp; files</a> <a href="../index.html#minimum-landmark-variance">Paper note</a></div><h2>What was checked</h2><p>Written proofs of two minima and the mixed maximum. Lean checks local distance ties, counting and algebra. Exact recursions check connected graphs through order six, paths and cycles through 80, and every nonconstant increasing rule on up to five labels starting at two.</p><h2>Original source</h2><p class="source">Probabilistic metric dimension of graphs · Jesse Geneson, Haojun Lu, Kyle Worley · Question 8.6<br><a href="https://arxiv.org/pdf/2612.35538v1#page=30">arXiv 2612.35538v1 · p. 30 →</a></p></div></div>
+<div class="actions"><button hidden id="copy-url" type="button" aria-live="polite">Copy link</button>
+<input id="address" aria-label="Page URL" readonly hidden>
+<button hidden id="share" type="button">Share</button><a href="https://twitter.com/intent/tweet?text=Which+graph+has+the+smallest+landmark+variance%3F+%C2%B7+Partial+%7C+Proof+Index&amp;url=https%3A%2F%2Fmatthew-eucaristo.github.io%2Fmath-problems%2Fexplore%2Fq76.html">Share on X →</a> <a href="index.html">Browse more guides →</a></div></main><footer>Matthew Eucaristo · <a href="../">Search the archive</a> · <a href="../feed.xml">Atom feed</a> · <a href="https://github.com/Matthew-Eucaristo/math-problems">GitHub</a>
+<br>AI-assisted research notes. Check the scope of each argument and its sources. Publication here does not imply peer review or acceptance by another project.</footer></body></html>

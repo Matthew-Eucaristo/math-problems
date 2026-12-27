@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An odd spanning tree under a degree-sum condition · Q085 · Graphs · Proof Index</title>
+<meta name="description" content="Answer · Yes, by a proposed extension of the Wang–Wu starting construction. Once an admissible tree exists, only nonedges inside the prescribed set need the degree-sum bound.">
+<link rel="canonical" href="https://matthew-eucaristo.github.io/math-problems/explore/q85.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Proof Index">
+<meta property="og:title" content="An odd spanning tree under a degree-sum condition · Q085 · Graphs">
+<meta property="og:description" content="Answer · Yes, by a proposed extension of the Wang–Wu starting construction. Once an admissible tree exists, only nonedges inside the prescribed set need the degree-sum bound.">
+<meta property="og:url" content="https://matthew-eucaristo.github.io/math-problems/explore/q85.html">
+<meta property="og:image" content="https://matthew-eucaristo.github.io/math-problems/explore/index.png">
+<meta property="og:image:alt" content="Proof Index by Matthew Eucaristo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" href="../feed.xml" type="application/atom+xml" title="Proof Index">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="explore.css"><script src="explore.js" defer></script>
+</head><body><header><nav><a href="../"><img alt="" src="../mark.svg" width="30" height="30"><strong>Proof Index</strong></a>
+<a href="index.html">All guides →</a></nav></header><main><div class="label">Q085 · Graphs <span>Answer</span></div>
+<h1>An odd spanning tree under a degree-sum condition</h1><p class="lead">Suppose a graph on n ≥ 2 vertices satisfies deg(x)+deg(y) ≥ n+1 for every distinct nonadjacent pair. For each nonempty even-cardinality vertex set S, is there a spanning tree with degree one or three on S and degree two elsewhere?</p>
+<div class="spread split"><div class="outcome"><h2>Answer</h2><p>Yes, by a proposed extension of the Wang–Wu starting construction. Once an admissible tree exists, only nonedges inside the prescribed set need the degree-sum bound.</p></div><div class="illustration"><figure class="viz"><div class="vlabel">How the argument works</div><ol class="vroute"><li>Find an admissible tree</li><li>Identify the relevant nonedges</li><li>Apply the degree-sum test</li></ol><figcaption>The argument starts from the Wang–Wu construction and then restricts which nonedges need attention.</figcaption></figure><h2>Key idea</h2><p>If an omitted vertex cannot be inserted, count the unavailable children in a rooted tree. Two whole branches can move to a linked leaf, decreasing the number of such leaves without changing the prescribed parities.</p></div><div class="support"><div class="refs"><a href="../research.html#ore-odd-tree">Read the argument →</a> <a href="../research.html#ore-odd-tree-files">Code &amp; files</a> <a href="../index.html#ore-odd-tree">Paper note</a></div><h2>What was checked</h2><p>Written proof for review. Six Lean lemmas check the counting argument and decrease in linked leaves given the local tree data. Python constructs and checks 19,624 cases through order eight, 881 stalled configurations and 360 seeded cases. The full graph theorem is not formalized.</p><h2>Original source</h2><p class="source">Subcubic spanning trees with a prescribed set of odd-degree vertices · Tao Wang, Baoyindureng Wu · Question 4.2<br><a href="https://arxiv.org/pdf/2612.41223v1#page=12">arXiv 2612.41223v1 · p. 12 →</a></p></div></div>
+<div class="actions"><button hidden id="copy-url" type="button" aria-live="polite">Copy link</button>
+<input id="address" aria-label="Page URL" readonly hidden>
+<button hidden id="share" type="button">Share</button><a href="https://twitter.com/intent/tweet?text=An+odd+spanning+tree+under+a+degree-sum+condition+%C2%B7+Answer+%7C+Proof+Index&amp;url=https%3A%2F%2Fmatthew-eucaristo.github.io%2Fmath-problems%2Fexplore%2Fq85.html">Share on X →</a> <a href="index.html">Browse more guides →</a></div></main><footer>Matthew Eucaristo · <a href="../">Search the archive</a> · <a href="../feed.xml">Atom feed</a> · <a href="https://github.com/Matthew-Eucaristo/math-problems">GitHub</a>
+<br>AI-assisted research notes. Check the scope of each argument and its sources. Publication here does not imply peer review or acceptance by another project.</footer></body></html>

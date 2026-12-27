@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How many colors stabilize recoloring? · Q114 · Graphs · Proof Index</title>
+<meta name="description" content="Answer · An exact exponential algorithm suffices. Every noncomplete graph stabilizes by n colors, sharp for stars. With at least n + 1 colors the distance equals the number of changed…">
+<link rel="canonical" href="https://matthew-eucaristo.github.io/math-problems/explore/q114.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Proof Index">
+<meta property="og:title" content="How many colors stabilize recoloring? · Q114 · Graphs">
+<meta property="og:description" content="Answer · An exact exponential algorithm suffices. Every noncomplete graph stabilizes by n colors, sharp for stars. With at least n + 1 colors the distance equals the number of changed…">
+<meta property="og:url" content="https://matthew-eucaristo.github.io/math-problems/explore/q114.html">
+<meta property="og:image" content="https://matthew-eucaristo.github.io/math-problems/explore/index.png">
+<meta property="og:image:alt" content="Proof Index by Matthew Eucaristo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" href="../feed.xml" type="application/atom+xml" title="Proof Index">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="explore.css"><script src="explore.js" defer></script>
+</head><body><header><nav><a href="../"><img alt="" src="../mark.svg" width="30" height="30"><strong>Proof Index</strong></a>
+<a href="index.html">All guides →</a></nav></header><main><div class="label">Q114 · Graphs <span>Answer</span></div>
+<h1>How many colors stabilize recoloring?</h1><p class="lead">How can one determine the least k(G) for which every palette of size at least k(G) gives recoloring diameter n+ν(G), with ν the matching number?</p>
+<div class="spread split"><div class="outcome"><h2>Answer</h2><p>An exact exponential algorithm suffices. Every noncomplete graph stabilizes by n colors, sharp for stars. With at least n + 1 colors the distance equals the number of changed vertices plus the minimum size of a set meeting all directed color-shift cycles.</p></div><div class="illustration"><figure class="viz"><div class="vlabel">How the argument works</div><ol class="vroute"><li>Start with a noncomplete graph</li><li>Try up to n colors</li><li>Use a star to test sharpness</li></ol><figcaption>The exact algorithm can take exponential time.</figcaption></figure><h2>Key idea</h2><p>Track which vertices at either endpoint share a color. For each joint partition, compute the smallest palette needed with a given move budget.</p></div><div class="support"><div class="refs"><a href="../research.html#recoloring-threshold">Read the argument →</a> <a href="../research.html#recoloring-threshold-files">Code &amp; files</a> <a href="../index.html#recoloring-threshold">Paper note</a></div><h2>What was checked</h2><p>Written proofs and an exact algorithm for small graphs. Python checks 147 graph and palette cases, 1,977,363 ordered distances and 50,300 permutation tours. The planar extremal problem remains open here.</p><h2>Original source</h2><p class="source">The stability threshold for colouring reconfiguration · Wouter Cames van Batenburg · §6, individual graphs<br><a href="https://arxiv.org/pdf/2612.41364v1#page=7">arXiv 2612.41364v1 · p. 7 →</a></p></div></div>
+<div class="actions"><button hidden id="copy-url" type="button" aria-live="polite">Copy link</button>
+<input id="address" aria-label="Page URL" readonly hidden>
+<button hidden id="share" type="button">Share</button><a href="https://twitter.com/intent/tweet?text=How+many+colors+stabilize+recoloring%3F+%C2%B7+Answer+%7C+Proof+Index&amp;url=https%3A%2F%2Fmatthew-eucaristo.github.io%2Fmath-problems%2Fexplore%2Fq114.html">Share on X →</a> <a href="index.html">Browse more guides →</a></div></main><footer>Matthew Eucaristo · <a href="../">Search the archive</a> · <a href="../feed.xml">Atom feed</a> · <a href="https://github.com/Matthew-Eucaristo/math-problems">GitHub</a>
+<br>AI-assisted research notes. Check the scope of each argument and its sources. Publication here does not imply peer review or acceptance by another project.</footer></body></html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scheduling a draft with an unknown stopping time · Q041 · Games &amp; strategies · Proof Index</title>
+<meta name="description" content="Answer · Bounded for both profiles. A direct minimax check for three players and seven rounds enumerated 46,656 schedules up to relabeling, with ratios 1.9989 (exponential) and 4.1459…">
+<link rel="canonical" href="https://matthew-eucaristo.github.io/math-problems/explore/q41.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Proof Index">
+<meta property="og:title" content="Scheduling a draft with an unknown stopping time · Q041 · Games &amp; strategies">
+<meta property="og:description" content="Answer · Bounded for both profiles. A direct minimax check for three players and seven rounds enumerated 46,656 schedules up to relabeling, with ratios 1.9989 (exponential) and 4.1459…">
+<meta property="og:url" content="https://matthew-eucaristo.github.io/math-problems/explore/q41.html">
+<meta property="og:image" content="https://matthew-eucaristo.github.io/math-problems/explore/index.png">
+<meta property="og:image:alt" content="Proof Index by Matthew Eucaristo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" href="../feed.xml" type="application/atom+xml" title="Proof Index">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="explore.css"><script src="explore.js" defer></script>
+</head><body><header><nav><a href="../"><img alt="" src="../mark.svg" width="30" height="30"><strong>Proof Index</strong></a>
+<a href="index.html">All guides →</a></nav></header><main><div class="label">Q041 · Games &amp; strategies <span>Answer</span></div>
+<h1>Scheduling a draft with an unknown stopping time</h1><p class="lead">For fixed n ≥ 2, one permutation of the players per round, and unknown stop R/2 &lt; r ≤ R, score each order by the maximum of (r/R)² times gain range divided by mean gain. At stop r pick k has value f(k/(nr)), starting at zero. Does the score ratio of the base-n digit-sum order modulo n to the optimum stay bounded for f(x) = exp(−x) and (1−x)²?</p>
+<div class="spread split"><div class="outcome"><h2>Answer</h2><p>Bounded for both profiles. A direct minimax check for three players and seven rounds enumerated 46,656 schedules up to relabeling, with ratios 1.9989 (exponential) and 4.1459 (quadratic).</p></div><div class="illustration"><figure class="viz"><div class="vlabel">How the argument works</div><ol class="vroute"><li>Pick each round’s order</li><li>Allow a late stop</li><li>Minimize the worst imbalance</li></ol><figcaption>With three players there are six possible orders per round. Fixing the first leaves 6⁶ schedules over seven rounds.</figcaption></figure><h2>Key idea</h2><p>Compare the last two possible stops of the same order. At a quadratic profile the old squared distances change by a common term plus an even integer, constraining exact ties.</p></div><div class="support"><div class="refs"><a href="../research.html#prouhet-stopping-ratio">Read the argument →</a> <a href="../research.html#prouhet-stopping-ratio-files">Code &amp; files</a> <a href="../index.html#prouhet-stopping-ratio">Paper note</a></div><h2>What was checked</h2><p>Lean checks the two-stop drift estimates. The note identifies the written steps and describes the separate Python checks.</p><h2>Original source</h2><p class="source">Fair turn orders for N players: the Prouhet-Thue-Morse sequence, boundary terms, and when to adapt · Ian Jordy Lopez Diaz · §IV E, unknown game length and Fig. 9<br><a href="https://arxiv.org/pdf/2612.33660v1#page=17">arXiv 2612.33660v1 · p. 17 →</a></p></div></div>
+<div class="actions"><button hidden id="copy-url" type="button" aria-live="polite">Copy link</button>
+<input id="address" aria-label="Page URL" readonly hidden>
+<button hidden id="share" type="button">Share</button><a href="https://twitter.com/intent/tweet?text=Scheduling+a+draft+with+an+unknown+stopping+time+%C2%B7+Answer+%7C+Proof+Index&amp;url=https%3A%2F%2Fmatthew-eucaristo.github.io%2Fmath-problems%2Fexplore%2Fq41.html">Share on X →</a> <a href="index.html">Browse more guides →</a></div></main><footer>Matthew Eucaristo · <a href="../">Search the archive</a> · <a href="../feed.xml">Atom feed</a> · <a href="https://github.com/Matthew-Eucaristo/math-problems">GitHub</a>
+<br>AI-assisted research notes. Check the scope of each argument and its sources. Publication here does not imply peer review or acceptance by another project.</footer></body></html>

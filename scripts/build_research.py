@@ -1,5 +1,6 @@
 """Rebuild the portable reader with Python 3.10+ and pandoc. No network calls."""
 import json
+import runpy
 import base64
 import subprocess
 from ast import literal_eval
@@ -9,6 +10,8 @@ from html import escape as e
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+guides = runpy.run_path(str(ROOT/'scripts/proof_guides.py'))
+fold = guides['fold']
 DOCS = ROOT / 'docs'
 rows = json.loads((DOCS / 'records.json').read_text())
 items = json.loads((DOCS / 'questions.json').read_text())
@@ -58,6 +61,7 @@ def card(i,x):
 <div class="label"><a href="#q{i}">Q{i:03d}</a>{aliases}<b class="{status}">{status}</b>{e(x['group'])}</div>
 <h3>{e(x['question'])}</h3>
 <p>{e(x['test'])}</p>
+{fold(str(i))}
 <details><summary>Approach and source</summary><p>{e(x['why'])}</p>
 <p>{src}</p></details>
 <footer>{proof}{link(url,ref)}<span>{e(x['section'])}</span></footer></section>"""
@@ -70,6 +74,7 @@ def identity(r):
 <div class="label"><a href="#{a}">{a}</a><b class="Identity">Identity</b>{e(r['group'])}</div>
 <h3>Sum of {b}(k) × e<sup>−πk</sup> for k ≥ 0</h3>
 <p>{e(r['title'])}</p><div class="formula">{e(r['rhs'])}</div>
+{fold(a,r)}
 <details><summary>Follow the exact substitution</summary>
 <p>Read q as e<sup>−π</sup>. Each Pd means the product of 1 − q<sup>dm</sup> over m ≥ 1.</p>
 <ol><li>Generating function<div class="formula">{e(r['lhs'])}</div></li>
@@ -109,7 +114,7 @@ def render(slug,r):
 <div class="label">{e(label)} · {e(r['section'])} {refs}</div>
 <h1>{e(r['name'])}</h1>
 <aside><b>Verification scope</b><br>{e(r['check'])} <a href="#{slug}-files">Source files ↓</a></aside>
-{update}{body}
+{update}{fold(slug)}{body}
 <h2 id="{slug}-files">Proof and verification files</h2>
 <p>Files embedded from revision <code>{r['revision']}</code>. Save them together. Use {lean}Python 3.10+ as described above. Keep assertions enabled.</p>
 {''.join(sources)}
@@ -167,6 +172,8 @@ parts = {
 page=Path(__file__).with_name('reader.html').read_text()
 for key,val in parts.items():
     page=page.replace('@@'+key+'@@',str(val))
+page = page.replace('</style>', (ROOT/'scripts/guide.css').read_text() + '</style>', 1)
+page = page.replace('</html>', '<script>' + (ROOT/'scripts/guide.js').read_text() + '</script></html>')
 assert '@@' not in page
 (DOCS/'research.html').write_text(page)
 if (DOCS/'index.js').exists():

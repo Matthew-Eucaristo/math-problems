@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choosing the smallest possible next term · Q208 · Left to Solve · Proof Index</title>
+<meta name="description" content="Partial · A stronger algorithm always constructs the lexicographic minimum. The first 100,000 positions of the original rule are certified extendible. Keeping only its short check for all…">
+<link rel="canonical" href="https://matthew-eucaristo.github.io/math-problems/explore/q208.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Proof Index">
+<meta property="og:title" content="Choosing the smallest possible next term · Q208 · Left to Solve">
+<meta property="og:description" content="Partial · A stronger algorithm always constructs the lexicographic minimum. The first 100,000 positions of the original rule are certified extendible. Keeping only its short check for all…">
+<meta property="og:url" content="https://matthew-eucaristo.github.io/math-problems/explore/q208.html">
+<meta property="og:image" content="https://matthew-eucaristo.github.io/math-problems/explore/index.png">
+<meta property="og:image:alt" content="Proof Index by Matthew Eucaristo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" href="../feed.xml" type="application/atom+xml" title="Proof Index">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="explore.css"><script src="explore.js" defer></script>
+</head><body><header><nav><a href="../"><img alt="" src="../mark.svg" width="30" height="30"><strong>Proof Index</strong></a>
+<a href="index.html">All guides →</a></nav></header><main><div class="label">Q208 · Left to Solve <span>Partial</span></div>
+<h1>Choosing the smallest possible next term</h1><p class="lead">Does the short greedy rule for a(a(n)) = n a(n) always work and give the lexicographically first positive sequence? Is every free gap at most two?</p>
+<div class="spread split"><div class="outcome"><h2>Partial result</h2><p>A stronger algorithm always constructs the lexicographic minimum. The first 100,000 positions of the original rule are certified extendible. Keeping only its short check for all future steps is still conjectural.</p></div><div class="illustration"><figure class="viz"><div class="vlabel">How the argument works</div><ol class="vroute"><li>Locate a free position</li><li>Check the forced image</li><li>Commit the least valid choice</li></ol><figcaption>If a(n) = m then a(m) must equal nm. A small candidate may force a later conflict.</figcaption></figure><h2>Key idea</h2><p>A free choice creates an infinite chain. A Fibonacci determinant bounds the first possible collision, allowing exact tests of disjointness for entire chains.</p></div><div class="support"><div class="refs"><a href="../research.html#greedy-orbit-test">Read the argument →</a> <a href="../research.html#greedy-orbit-test-files">Code &amp; files</a></div><h2>What was checked</h2><p>Partial result. Lean checks the recurrence determinant, a coordinate bound and injectivity. Python certifies the first 100,000 choices using disjoint infinite chains. The original shortcut and unrestricted gap claim remain open here.</p><h2>Original source</h2><p class="source">Thomas Scheuerle · OEIS A381464 · Left to Solve · A381464, greedy rule<br><a href="https://lefttosolve.com/p/oeis-a381464">oeis-a381464 →</a></p></div></div>
+<div class="actions"><button hidden id="copy-url" type="button" aria-live="polite">Copy link</button>
+<input id="address" aria-label="Page URL" readonly hidden>
+<button hidden id="share" type="button">Share</button><a href="https://twitter.com/intent/tweet?text=Choosing+the+smallest+possible+next+term+%C2%B7+Partial+%7C+Proof+Index&amp;url=https%3A%2F%2Fmatthew-eucaristo.github.io%2Fmath-problems%2Fexplore%2Fq208.html">Share on X →</a> <a href="index.html">Browse more guides →</a></div></main><footer>Matthew Eucaristo · <a href="../">Search the archive</a> · <a href="../feed.xml">Atom feed</a> · <a href="https://github.com/Matthew-Eucaristo/math-problems">GitHub</a>
+<br>AI-assisted research notes. Check the scope of each argument and its sources. Publication here does not imply peer review or acceptance by another project.</footer></body></html>

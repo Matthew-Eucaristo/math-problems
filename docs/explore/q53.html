@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two different cycle patterns with equal counts · Q053 · Words &amp; orders · Proof Index</title>
+<meta name="description" content="Answer · Yes. The patterns (1)(23465) and (1)(23654) are equivalent for every host size. A general bijection resolves all four ties in the finite classification, giving 226 classes of size six.">
+<link rel="canonical" href="https://matthew-eucaristo.github.io/math-problems/explore/q53.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Proof Index">
+<meta property="og:title" content="Two different cycle patterns with equal counts · Q053 · Words &amp; orders">
+<meta property="og:description" content="Answer · Yes. The patterns (1)(23465) and (1)(23654) are equivalent for every host size. A general bijection resolves all four ties in the finite classification, giving 226 classes of size six.">
+<meta property="og:url" content="https://matthew-eucaristo.github.io/math-problems/explore/q53.html">
+<meta property="og:image" content="https://matthew-eucaristo.github.io/math-problems/explore/index.png">
+<meta property="og:image:alt" content="Proof Index by Matthew Eucaristo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" href="../feed.xml" type="application/atom+xml" title="Proof Index">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="explore.css"><script src="explore.js" defer></script>
+</head><body><header><nav><a href="../"><img alt="" src="../mark.svg" width="30" height="30"><strong>Proof Index</strong></a>
+<a href="index.html">All guides →</a></nav></header><main><div class="label">Q053 · Words &amp; orders <span>Answer</span></div>
+<h1>Two different cycle patterns with equal counts</h1><p class="lead">Can two patterns unrelated by inverse and reverse-complement have identical cycle-avoidance counts for every size n? Cycle-containment deletes entries from disjoint cycles, drops empty cycles and relabels survivors in increasing order. Reverse-complement on [m] conjugates by i ↦ m+1−i.</p>
+<div class="spread split"><div class="outcome"><h2>Answer</h2><p>Yes. The patterns (1)(23465) and (1)(23654) are equivalent for every host size. A general bijection resolves all four ties in the finite classification, giving 226 classes of size six.</p></div><div class="illustration"><figure class="viz"><div class="vlabel">Cases side by side</div><div class="vrow"><span>First pattern</span><strong>(1)(23465)</strong></div><div class="vrow"><span>Second pattern</span><strong>(1)(23654)</strong></div><figcaption>Both fix 1. A bijection explains the tie at every host size.</figcaption></figure><h2>Key idea</h2><p>In each cycle reverse the ranks of the labels greater than the smallest outside label. This involution preserves all cycle supports.</p></div><div class="support"><div class="refs"><a href="../research.html#cycle-reflection">Read the argument →</a> <a href="../research.html#cycle-reflection-files">Code &amp; files</a> <a href="../index.html#cycle-reflection">Paper note</a></div><h2>What was checked</h2><p>The all-size pair is proved in writing. Lean checks the rank transformation and match equivalence at fixed cutoffs. Two C++20 searches check the size-six ties. One size-seven pair remains experimental.</p><h2>Original source</h2><p class="source">Cycle-avoidance in permutations · Sergi Elizalde, Jeremy Quail, Puck Rombach · §7, Question 7.1<br><a href="https://arxiv.org/pdf/2612.29990v1#page=32">arXiv 2612.29990v1 · p. 32 →</a></p></div></div>
+<div class="actions"><button hidden id="copy-url" type="button" aria-live="polite">Copy link</button>
+<input id="address" aria-label="Page URL" readonly hidden>
+<button hidden id="share" type="button">Share</button><a href="https://twitter.com/intent/tweet?text=Two+different+cycle+patterns+with+equal+counts+%C2%B7+Answer+%7C+Proof+Index&amp;url=https%3A%2F%2Fmatthew-eucaristo.github.io%2Fmath-problems%2Fexplore%2Fq53.html">Share on X →</a> <a href="index.html">Browse more guides →</a></div></main><footer>Matthew Eucaristo · <a href="../">Search the archive</a> · <a href="../feed.xml">Atom feed</a> · <a href="https://github.com/Matthew-Eucaristo/math-problems">GitHub</a>
+<br>AI-assisted research notes. Check the scope of each argument and its sources. Publication here does not imply peer review or acceptance by another project.</footer></body></html>

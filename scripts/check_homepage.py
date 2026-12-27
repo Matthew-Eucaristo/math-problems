@@ -58,14 +58,14 @@ with sync_playwright() as p:
         for status in ['Answer', 'Partial', 'Identity', 'Open', 'All']:
             page.click(f'[data-status="{status}"]')
             actual = page.locator('.entry').evaluate_all('xs=>xs.map(x=>x.getAttribute("href"))')
-            assert sorted(actual) == sorted('research.html#'+key for key, s in cards.items()
+            assert sorted(actual) == sorted('explore/'+key+'.html' for key, s in cards.items()
                                             if status in (s, 'All'))
         for query, target in [('Q178', 'q178'), ('Q222', 'q222'), ('Q180', 'q180'), ('Q182', 'q182'),
                               ('Q221', 'q221'), ('Q220', 'q220'), ('Q13', 'q13'), ('Q218', 'q218'), ('Q219', 'q219'),
                               ('Q124', 'q124'), ('Q085', 'q85'), ('Q136', 'q175'),
                               ('Q137', 'q177'), ('A389066', 'A389066')]:
             page.fill('#search', query)
-            assert page.locator('.entry').get_attribute('href') == 'research.html#'+target
+            assert page.locator('.entry').get_attribute('href') == 'explore/'+target+'.html'
         page.reload()
         page.wait_for_selector('.catalog')
         assert page.locator('.entry').count() == 1
@@ -100,6 +100,8 @@ with sync_playwright() as p:
                 else:
                     rev = record.get('revision') or 'main'
                     assert f'https://github.com/Matthew-Eucaristo/math-problems/blob/{rev}/problems/{key}/{f}' in targets
+            assert any(t.startswith('explore/') for t in targets)
+            assert all((docs/t).is_file() for t in targets if t.startswith('explore/'))
             assert all(t.split('#')[1] in ids for t in targets if t.startswith('research.html#'))
         print(width, 'px, all status filters, aliases, legacy routes and note links passed')
     page.goto(home+'research.html#four-pair-path', timeout=150000)

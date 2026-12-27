@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How many pieces can one probe create? · Q046 · Games &amp; strategies · Proof Index</title>
+<meta name="description" content="Partial · One first probe creates k independent pairs on 3k inputs. The maximal increase through n = 12 is max(0, floor(n/3) minus one). With general prior restrictions the exact increase is…">
+<link rel="canonical" href="https://matthew-eucaristo.github.io/math-problems/explore/q46.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Proof Index">
+<meta property="og:title" content="How many pieces can one probe create? · Q046 · Games &amp; strategies">
+<meta property="og:description" content="Partial · One first probe creates k independent pairs on 3k inputs. The maximal increase through n = 12 is max(0, floor(n/3) minus one). With general prior restrictions the exact increase is…">
+<meta property="og:url" content="https://matthew-eucaristo.github.io/math-problems/explore/q46.html">
+<meta property="og:image" content="https://matthew-eucaristo.github.io/math-problems/explore/index.png">
+<meta property="og:image:alt" content="Proof Index by Matthew Eucaristo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" href="../feed.xml" type="application/atom+xml" title="Proof Index">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="explore.css"><script src="explore.js" defer></script>
+</head><body><header><nav><a href="../"><img alt="" src="../mark.svg" width="30" height="30"><strong>Proof Index</strong></a>
+<a href="index.html">All guides →</a></nav></header><main><div class="label">Q046 · Games &amp; strategies <span>Partial</span></div>
+<h1>How many pieces can one probe create?</h1><p class="lead">At each length n, how much can one three-color probe increase the number of nonsingleton components of a divisor recovery problem with known signs and operators? Vertices are division gaps i. Join i &lt; j if feasible right endpoints u and v respectively can satisfy j &lt; u &lt; v. A probe compares each gap color with its endpoint color and restricts feasibility by the response.</p>
+<div class="spread split"><div class="outcome"><h2>Partial result</h2><p>One first probe creates k independent pairs on 3k inputs. The maximal increase through n = 12 is max(0, floor(n/3) minus one). With general prior restrictions the exact increase is max(0, floor((n−2)/2) minus one). Full ternary histories cannot reach that bound at even n ≥ 8.</p></div><div class="illustration"><figure class="viz"><div class="vlabel">Worked example</div><div class="vrow"><span>3 inputs</span><i><u style="width:0.000%"></u></i><strong>0</strong></div><div class="vrow"><span>6 inputs</span><i><u style="width:33.333%"></u></i><strong>1</strong></div><div class="vrow"><span>9 inputs</span><i><u style="width:66.667%"></u></i><strong>2</strong></div><div class="vrow"><span>12 inputs</span><i><u style="width:100.000%"></u></i><strong>3</strong></div><figcaption>The bars show the largest increase in nonsingleton components in the verified small range.</figcaption></figure><h2>Key idea</h2><p>Use a nested stack of pairs. The inner left starts alternate colors and require equality. Count how many right starts remain available to close them.</p></div><div class="support"><div class="refs"><a href="../research.html#probe-splitting">Read the argument →</a> <a href="../research.html#probe-splitting-files">Code &amp; files</a> <a href="../index.html#probe-splitting">Paper note</a></div><h2>What was checked</h2><p>First-probe bounds with an exhaustive C++ check through length 12. The unrestricted prior-set variant is solved in writing. Python tests 1,274 operator and sign classes through seven inputs. Lean checks a ternary implication and two arithmetic facts.</p><h2>Original source</h2><p class="source">Recovering divisor intervals from output-preserving changes · ChangBeom Woo · §21.3, question 3, and §§8.5–8.6<br><a href="https://arxiv.org/pdf/2612.31624v2#page=77">arXiv 2612.31624v2 · p. 77 →</a></p></div></div>
+<div class="actions"><button hidden id="copy-url" type="button" aria-live="polite">Copy link</button>
+<input id="address" aria-label="Page URL" readonly hidden>
+<button hidden id="share" type="button">Share</button><a href="https://twitter.com/intent/tweet?text=How+many+pieces+can+one+probe+create%3F+%C2%B7+Partial+%7C+Proof+Index&amp;url=https%3A%2F%2Fmatthew-eucaristo.github.io%2Fmath-problems%2Fexplore%2Fq46.html">Share on X →</a> <a href="index.html">Browse more guides →</a></div></main><footer>Matthew Eucaristo · <a href="../">Search the archive</a> · <a href="../feed.xml">Atom feed</a> · <a href="https://github.com/Matthew-Eucaristo/math-problems">GitHub</a>
+<br>AI-assisted research notes. Check the scope of each argument and its sources. Publication here does not imply peer review or acceptance by another project.</footer></body></html>

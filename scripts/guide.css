@@ -1,0 +1,27 @@
+.vfold>summary{color:#145d4b;font-weight:650}
+figure.viz{display:block;margin:1.25rem 0 1.5rem;padding:clamp(16px,3vw,28px);border:1px solid #ccdcd7;background:#f0f6f2;color:#13243a;border-radius:12px;font:normal 16px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+.viz .vlabel{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:#235b50;font-weight:750;margin:0 0 1.2rem}
+.viz figcaption{border-top:1px solid #c6d9d2;margin:20px 0 0;padding:14px 0 0;color:#224736;font-size:1rem}
+.viz svg{width:100%;max-width:445px;display:block;height:auto;margin:0 auto 12px}
+.viz svg text{font:15px system-ui;fill:#13243a;text-anchor:middle}
+.viz .vrow{display:flex;gap:12px;align-items:center;padding:8px 0;font-variant-numeric:tabular-nums}
+.viz .vrow>span{width:39%;flex-shrink:0}
+.viz .vrow i{background:#dae6df;height:14px;flex:auto;border-radius:4px}
+.viz .vrow u{display:block;height:100%;background:#14694f;border-radius:4px}
+.viz .vrow:nth-child(odd) u{background:#d74a23}
+.viz .vrow strong{margin-left:auto;text-align:right}
+.viz .vrow+.vrow{border-top:1px solid #d5e3da}
+.viz .vroute{counter-reset:step;list-style:none;padding:0;margin:0}
+.viz .vroute li{display:flex;align-items:center;gap:14px;position:relative;padding:10px 0;margin:0}
+.viz .vroute li:before{flex:0 0 34px;text-align:center;line-height:34px;counter-increment:step;content:counter(step);background:#12624c;color:white;font-weight:700;border-radius:50%;z-index:1}
+.viz .vroute li:last-child:before{background:#b33c17}
+.viz .vroute li:not(:last-child):after{position:absolute;top:50%;height:100%;left:16px;border-left:2px solid #a2beb3;content:""}
+.viz .vboard{display:grid;gap:5px;grid-template-columns:repeat(var(--cols),1fr);max-width:310px;margin:auto}
+.viz .vboard strong,.viz button,.viz .vchips span{font:bold 1rem/1.35 system-ui;text-align:center;color:#13243a;background:white;padding:11px 8px;border:1px solid #91aea5;border-radius:6px;margin:0}
+.viz button{cursor:pointer;min-height:44px}
+.viz button:hover{border-color:#12624c}
+.viz button[aria-pressed=true],.viz .vchips span:nth-child(odd){background:#12624c;color:white;border-color:#12624c}
+.viz .vchoose,.viz .vchips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.viz output{display:block;margin-top:14px;text-align:center;line-height:1.6;font-variant-numeric:tabular-nums}
+.viz label{display:block;font-weight:600}
+.viz input[type=range]{display:block;width:100%;height:32px;accent-color:#116247;margin:6px 0}

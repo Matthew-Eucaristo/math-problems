@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding outer boundaries with adaptive probes · Q031 · Games &amp; strategies · Proof Index</title>
+<meta name="description" content="Open here · Given multiplication and division operators on n ordered inputs and their exponent signs, determine the worst-case minimum number of adaptive probes that recover the outer…">
+<link rel="canonical" href="https://matthew-eucaristo.github.io/math-problems/explore/q31.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Proof Index">
+<meta property="og:title" content="Finding outer boundaries with adaptive probes · Q031 · Games &amp; strategies">
+<meta property="og:description" content="Open here · Given multiplication and division operators on n ordered inputs and their exponent signs, determine the worst-case minimum number of adaptive probes that recover the outer…">
+<meta property="og:url" content="https://matthew-eucaristo.github.io/math-problems/explore/q31.html">
+<meta property="og:image" content="https://matthew-eucaristo.github.io/math-problems/explore/index.png">
+<meta property="og:image:alt" content="Proof Index by Matthew Eucaristo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" href="../feed.xml" type="application/atom+xml" title="Proof Index">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="explore.css"><script src="explore.js" defer></script>
+</head><body><header><nav><a href="../"><img alt="" src="../mark.svg" width="30" height="30"><strong>Proof Index</strong></a>
+<a href="index.html">All guides →</a></nav></header><main><div class="label">Q031 · Games &amp; strategies <span>Open here</span></div>
+<h1>Finding outer boundaries with adaptive probes</h1><p class="lead">Given multiplication and division operators on n ordered inputs and their exponent signs, determine the worst-case minimum number of adaptive probes that recover the outer boundaries of each division subexpression. A probe colors boundaries 0 through n with equal colors at 0 and n and reports one bit per division telling whether its two outer boundary colors differ.</p>
+<div class="spread"><div><h2>A starting point</h2><p>Theorem 13.2 places the cost between ceil(log₂(n−1)) and 2 ceil(log₂ n). Test whether nesting permits reuse of a boundary label across several quotient observations.</p><h2>Original source</h2><p class="source">Recovering divisor intervals from output-preserving changes · ChangBeom Woo · §21.3, question 5, and Theorem 13.2<br><a href="https://arxiv.org/pdf/2612.31624v2#page=77">arXiv 2612.31624v2 · p. 77 →</a></p></div><div><h2>What to test</h2><p>At n = 3 the expressions (ab)/c and a(b/c) have the same signs (++−) and operators (×, ÷). Coloring only boundary 1 differently distinguishes the outer intervals, so this class costs exactly one probe.</p><p class="source">No complete answer is recorded here. Check the latest literature before starting.</p><a href="../research.html#q31">Open the research card →</a></div></div>
+<div class="actions"><button hidden id="copy-url" type="button" aria-live="polite">Copy link</button>
+<input id="address" aria-label="Page URL" readonly hidden>
+<button hidden id="share" type="button">Share</button><a href="https://twitter.com/intent/tweet?text=Finding+outer+boundaries+with+adaptive+probes+%C2%B7+Open+here+%7C+Proof+Index&amp;url=https%3A%2F%2Fmatthew-eucaristo.github.io%2Fmath-problems%2Fexplore%2Fq31.html">Share on X →</a> <a href="index.html">Browse more guides →</a></div></main><footer>Matthew Eucaristo · <a href="../">Search the archive</a> · <a href="../feed.xml">Atom feed</a> · <a href="https://github.com/Matthew-Eucaristo/math-problems">GitHub</a>
+<br>AI-assisted research notes. Check the scope of each argument and its sources. Publication here does not imply peer review or acceptance by another project.</footer></body></html>

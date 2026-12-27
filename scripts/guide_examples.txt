@@ -1,0 +1,309 @@
+# Question | short title | figure | data | reading tip
+2|How few points can freeze a partition?|bars|Lift=17;Earlier threshold=24|Set d = 4 and k = 6. One part uses two points and five use three each. No single transfer works.
+3|A disconnected graph below the cutoff|bars|Witness=18;Cutoff=23|At dimension five, six parts of three points already fit strictly below the proposed threshold.
+5|A partition can move and still be trapped|flow|Six pairs;Place the apex;Six choices in one clique|Moving the apex gives another valid partition. All such moves can stay inside the same component.
+6|Lifting a disconnected partition graph|flow|Find a flat example;Embed the slice;Keep the separation|The original dimension k(k−1)/2 is already 15 at k = 6.
+7|Which dimensions keep radial partitions connected?|compare|2 and 3=Connected;4 through 14=Can fail;1=Check the convention|In dimension one, three or more parts can give an empty graph.
+8|How many parts can break radial connectivity?|flow|One part gives one vertex;Two parts use one separator;Six parts can break connectivity|The last step applies in ambient dimension at least four.
+9|Does connectivity have a single tipping point?|compare|Dimensions 2 and 3=All k;Dimension ≥ 4, k ≥ 6=Fails in general;k = 4 or 5 in higher dimensions=Unresolved here|The two middle cases prevent a full monotonicity conclusion.
+10|Pairing signed overpartitions|flow|Group into packets;Check exponent parity;Choose the cancelling flip|For the smallest congruence class example use N = 3 and k = 4. The ordered positive squares have only the triple (1, 1, 1).
+11|Can a tiling probability have an atom?|flow|Fix the subset size;Bound concentration;Rule out a point mass|An atom would keep a positive amount of probability at a single value.
+12|Prime factors and the support of a tiling law|flow|Take m = 7;Only prime q = 7;Dimension bound 1/4|Here 1/(7 − 7/7 − 2) = 1/4. A bound below one makes the support a null set.
+13|The fractional part two continued fractions miss|flow|τ ≈ 0.618;Open interval (τ − 1, τ);Translate by integers|Both endpoints have fractional part τ. Adjacent open intervals leave exactly those shared endpoints uncovered.
+14|How quickly do tiling corrections shrink?|flow|One gap contributes L;Keep r layers;Bound the remaining tail|Compare the tail beyond the first omitted layer with that layer itself.
+18|How many stacks survive on a triangle?|bars|17 rows=42;22 rows=67;23 rows=73;24 rows=79;29 rows=113|Each bar is a proposed minimum stack count for that board. Open the argument to replay the moves.
+25|Minimum stacks on a triangular cylinder|bars|Height 7=12;Height 9=15|At circumference 6 the height-nine formula needs the exceptional extra stack. The general height question remains open.
+26|Why a fair draft can leave a large lead|flow|Measure the opening lead;Always give the leader less;At least 1/20 can survive|The logarithmic example defeats a bound based only on the final round.
+27|Two hidden traps on a six-arm star|star|1,1,1,1,1,1|Each arm has length 1/6. The value 10/87 is the expected reward under optimal play.
+28|Comparing games where the last move loses|flow|Check both starting players;Test the zero game;Recurse on options|The comparison uses the stated restriction on the added games.
+37|When one more vertex changes a game value|bars|2 available=2;3 available=8|Hold three unavailable vertices and two common neighbors fixed. The two bars are Grundy values.
+38|Can large Grundy values stay neighbors forever?|flow|Choose x < y < z;Compare n and n − y;Look in a repeating block|Both values would have to be at least two. A long finite search alone cannot rule out an infinite family.
+39|Bounding the excess in a subtraction game|flow|Find the period;Test divisibility;Use the x + y bound|The divisibility test concerns x + y or x + z. The unrestricted bound is a separate question.
+41|Scheduling a draft with an unknown stopping time|flow|Pick each round’s order;Allow a late stop;Minimize the worst imbalance|With three players there are six possible orders per round. Fixing the first leaves 6⁶ schedules over seven rounds.
+44|Realizing every rational cop-number ratio|flow|Choose k = 3;Choose ℓ = 5;Ratio 5/3|The construction covers every pair with k ≤ ℓ ≤ 2k. Here it gives a graph with ratio 5/3.
+46|How many pieces can one probe create?|bars|3 inputs=0;6 inputs=1;9 inputs=2;12 inputs=3|The bars show the largest increase in nonsingleton components in the verified small range.
+48|Why pure division stops at 85 singletons|bars|Singletons=85;Other records=16|The construction has 101 records. The separate upper bound shows that 85 singletons is optimal.
+49|Two gaps between permutation statistics|bars|I = 2=4315;J = 2=3845|The bars count permutations of eight letters. A permutation can contribute to both bars.
+50|How many involutions can Dyck paths support?|compare|Size 5=8;Size 6=196,608|Count the different maps, even when several choices of processing order give the same map.
+53|Two different cycle patterns with equal counts|compare|First pattern=(1)(23465);Second pattern=(1)(23654)|Both fix 1. A bijection explains the tie at every host size.
+54|Avoiding three fixed points in cycle patterns|bars|Size 2=2;Size 3=5;Size 4=17;Size 5=74|A permutation avoids the pattern exactly when it has at most two cycles. The bars count those permutations.
+55|Möbius values between alternating cycles|bars|4 to 6=4;5 to 7=5;6 to 8=6|Keep the size gap equal to two. The interval value is the smaller size.
+56|The shortest word with a hard palindrome factor|bars|n = 1=1;n = 2=7;n = 3=14;n = 4=24;n = 5=32;n = 6=42|The first five minima are separate cases. At n = 6 the proposed linear rule gives 9 × 6 − 12.
+59|Which legal set families maximize the sum?|bars|n = 4=6;n = 5=20|The bars count maximizers among 374 and 11,479 legal families respectively.
+60|A row factor below the proposed bound|flow|Row (201/200, 1, 1);Use a 3 × 3 witness;Beat the proposed R|Only the first coordinate differs from one. The example tests the sharpness of the factor.
+66|Log-concavity for hook-shaped tableaux|flow|Remove the largest cell;Track the residue;Compare neighboring coefficients|The hook case is established for e ≥ 3. Other shapes need separate arguments.
+67|Seeing powers of three in a counting problem|bars|1 choice=3;2 choices=9;4 choices=81;5 choices=243|The board model gives three options at each independent choice. Only n not divisible by three is shown.
+69|Two walkers separated by the graph radius|flow|Keep pairs far enough apart;Connect legal turns;Check every vertex label|A single component of the state graph must see every original vertex at least once.
+70|Can each walker cover the whole graph?|flow|Find a full component;Test for an odd cycle;Otherwise check both sides|A bipartite component needs all labels on each side for the individual coverage test.
+71|Moving together or taking turns|compare|Independent=Either can wait;Active=Both must move;Lazy=Exactly one moves|Compare the reachable components at the best independent separation.
+72|Do cycles reveal their landmarks fastest?|flow|Draw a vertex;Measure distances to objects;Stop when all signatures differ|Vertices and edges compete in the same test. An edge uses its nearer endpoint.
+73|When do random landmarks resolve a grid?|bars|Vertices=11;Edges=11;Mixed=25|These are the numerators of the limiting means divided by N on an N × N square. The common denominator is 12.
+74|How an edit changes landmark waiting times|compare|New vertex=Update distances;New edge=Check shortcuts;Deleted bridge=Separate components|The update distinguishes vertex, edge and mixed resolution.
+75|How branch lengths change resolving pairs|bars|Arms 1, 1, 3=7;Arms 1, 2, 2=8|Each spider has five vertices outside the center. Redistributing one changes the pair count.
+76|Which graph has the smallest landmark variance?|compare|Orders 2, 4, 6, 8, 10=Path;Order 3=Tie;Other orders ≥ 2=Cycle|This comparison applies to vertex-only and edge-only resolution. Mixed resolution has a different extremal problem.
+78|What if two sensors fail?|bipartite|3,3|On K₃,₃ place two sensors on each side. Green vertices are the starting sensors. After two failures the survivors still suffice.
+79|When two squares give the same polynomial|flow|Two squares share a vertex;Four imbalance choices;Three distinct polynomials|Exchanging the squares identifies two choices, so counting orders overestimates the number of polynomials.
+80|Colors that distinguish vertex orders|clique|5|Every pair of vertices is adjacent. The color-word bound certifies five colors for this example.
+83|The cost of lowering Roman domination|bars|Drop 0=0;Drop 1=2;Drop 2=3|On two disjoint triangles the first unit of improvement costs two edges. The next costs only one more.
+85|An odd spanning tree under a degree-sum condition|flow|Find an admissible tree;Identify the relevant nonedges;Apply the degree-sum test|The argument starts from the Wang–Wu construction and then restricts which nonedges need attention.
+86|When can two moving walkers stay one step apart?|compare|Lazy span one=Disconnected complement;Active span one=Consistent missing vertices|Requiring both walkers to move changes the criterion.
+88|Rounding exceptions in a coloring threshold|flow|Locate the first crossing;Test 10 and 11;Check the whole window|The two exceptions require an integer test at the crossing.
+90|A leaf at the center or at the end?|compare|Center=1 + 4x + 3x² + x³;End=1 + 4x + 3x²|The lower coefficients agree. Only a leaf at the center creates the cubic term.
+91|When a coefficient breaks log-concavity|bars|Constant=1;x=9;x²=3;x³=1|For λ = 6 the middle check is tight because 3² = 9 × 1. Increasing λ breaks it.
+94|Starting a four-vertex path infection in a cube|flow|Mark two edges;Check endpoints;Complete a four-vertex path|The starting edges may meet or have adjacent endpoints. The proof shows why this local test suffices.
+101|Growth of the longest directed dice cycle|flow|Adjust pairs of colors;Construct long cycles;Take the base-two growth rate|The exponent approaches two. The finite constructions and the limit argument serve different roles.
+102|How much of the dice graph fits in one cycle?|flow|Build a directed cycle;Count omitted dice;Bound the missing fraction|For any fixed power, the uncovered fraction eventually falls faster than its reciprocal.
+103|Packing disjoint cycles of dice|flow|Take one long cycle;Allow more disjoint cycles;Cover at most all dice|The coverage of the largest packing is squeezed between the one-cycle fraction and one.
+104|Longest cycle versus maximum packing|compare|Ratio in the limit=1;Equality at every n ≥ 7=Open here|A ratio tending to one can still leave a nonzero gap at each finite size.
+105|Which cycle lengths occur among dice?|flow|Start at length 3;Fill an initial interval;Leave a short upper tail|The last lengths near the circumference are the unresolved part.
+106|Minimum degree forcing a 4-block|flow|Assume minimum degree four;Choose a smallest side;Extract a 4-block|The threshold is established for k = 4. Larger blocks require more work.
+107|When the forced block is connected|flow|Set k = 4;Require minimum degree four;Obtain a connected witness|An average-degree hypothesis would need a separate argument.
+108|A small graph that beats a proposed maximizer|fan|4|Join a new vertex to all four vertices of a path. This five-vertex graph beats the proposed family.
+109|Sharp upper bounds for the tree Sigma index|flow|Fix the maximum degree Δ;Compute the recurrence;Test n ≡ 1 modulo Δ|The linear bound is attained along this congruence class.
+110|Minimizing the tree Sigma index|bars|n = 6=16;n = 7=14;n = 8=12;n = 9=10;n = 10=8|Fix four leaves. The formula becomes 8 + 2 max(0, 10 − n) from order six onwards.
+111|Why eleven vertices cannot give excess five|flow|Excess at least 5;Basis size at least 8;Order at least 12|The repair bound already rules out the proposed eleven-vertex example.
+112|Repairing adjacency generators in a cone|compare|Disjoint traces=Charge to the basis;Intersecting traces at k = 5=Share a repair|Keeping track of overlaps prevents charging twice.
+113|The increase in 4-adjacency dimension|bars|s = 8=5;s = 9=5;s = 10=6;s = 11=6;s = 12=7|The formula 1 + ⌊s/2⌋ increases every second step for s ≥ 8.
+114|How many colors stabilize recoloring?|flow|Start with a noncomplete graph;Try up to n colors;Use a star to test sharpness|The exact algorithm can take exponential time.
+116|Which doublings preserve the minimum palette?|flow|Pick a factorization;Build binary constraints;Test satisfiability|Each test is 2-SAT. The number of tests can still grow exponentially.
+117|An unexpected spectrum on 2,047 points|compare|10 colors=Feasible;11 colors=Feasible;Other counts=Excluded|The attached certificate checks the triples of this system.
+118|Which gaps can a doubling fill?|flow|Take a missing interior t;Try extending t + 1;Check the old palette|Two consecutive holes obstruct this criterion.
+119|A twist that shifts every feasible color count|flow|Start with a feasible t;Apply the twist;Obtain t + 1|The construction translates the whole set of feasible counts.
+120|Predicting the spectrum of a product|flow|List both spectra;Form their sumset;Compare with the product|A sufficient condition for equality is that either spectrum has no consecutive counts.
+121|How far apart can feasible color counts be?|flow|Take order 2ʰ − 1;Compare extreme palettes;Spread h minus a bounded term|The asymptotic estimate concerns this family of orders.
+124|How a path forces extra colors|bars|m = 1=4;m = 2=7;m = 3=10;m = 4=13|Each vertex is replaced by m independent vertices. The path witness gives 3m + 1 colors under the stated hypotheses.
+130|Distinguishing adjacent vertices in clique products|bars|3 by 3=6;3 by 5=10;5 by 5=18|For these odd clique orders use (m − 1)(n − 1) + 2.
+141|Replacing a wildfire clock with an event queue|flow|Find the next ignition;Advance the clock;Update affected neighbors|Compare the ignition times with the original simulation at every vertex.
+142|The slowest wildfire at a fixed drying rate|bars|4 vertices=26;5 vertices=37;6 vertices=48;7 vertices=59|At rate 1/20 each additional vertex adds eleven ticks to the sharp time.
+143|Wildfire times on a tree|flow|Compute local delays;Sum along each path;Keep the largest total|Two passes through the tree give the times for all starting vertices.
+144|When a wildfire can stall|flow|Set individual edge rates;Schedule the next event;Check who remains unburnt|Zero rates are allowed, so the process can leave vertices behind.
+145|Two similar trees with different burning times|bars|Faster family, m = 1=27;Slower family, m = 1=31|At drying rate 1/20 both trees have nine vertices. Their completion times differ by four ticks.
+146|A block cover for the second player|flow|Decompose into blocks;Find a suitable cover;Check private vertices|Each chosen block needs two private vertices in the stated criterion.
+147|Finding a winning move on a block graph|flow|Read the child messages;Identify winning senders;Fill their frontier vertices|The proof handles the case with no winning sender separately.
+148|A repeating tail for 0.42 and 0.4|period|54,34|Compare the same offset in successive blocks of the common game 0.4.
+149|A repeating tail for 0.43 and 0.41|period|34,34|The common game 0.41 repeats after 34 steps throughout this tail.
+150|A repeating tail for 0.46 and 0.44|period|143,24|The common game 0.44 has a longer initial segment before the verified tail.
+151|A repeating tail for 0.47 and 0.45|period|498,20|The common game 0.45 repeats in blocks of 20 from size 498.
+152|A repeating tail for 4.6 and 4.4|period|72,12|Each pair of marked positions is one period apart in the common game 4.4.
+153|Searching for repetition in games 0.6 to 0.63|flow|Heaps through 1,024;31 distinct values;No short period in the last half|The search tests periods through 256. It does not exclude eventual repetition.
+154|Searching for repetition in games 0.64 to 0.67|flow|Heaps through 1,024;94 distinct values;No short period in the last half|A period starting later than the search window could still exist.
+155|What a counter automaton can remember|flow|Force a collision;Bound the values;Test periodic fibers|Once only finitely many values occur, the recognition problem reduces to their individual fibers.
+156|A heap formula with a parity correction|compare|4 stones=Zero;5 stones=Up plus star;6 stones=Two copies of up|Starting at four, each new stone adds one copy of up. The star appears only at odd sizes.
+157|Balancing heaps in 0.53 against 0.31|compare|One side=2 + 2;Other side=6|Count pairs of size-two heaps against size-six heaps. Equal counts cancel in the tested family.
+158|Balancing heaps in 0.55 against 0.31|compare|One side=2 + 2;Other side=7|Here each pair of size-two heaps balances one size-seven heap.
+159|Who wins large heaps in 0.31 against 0.17?|tail|11,R|The single-heap tail and the finite prefix both matter to the classification.
+160|Who wins large heaps in 0.53 against 0.33?|tail|7,L|The single-heap tail and the finite prefix both matter to the classification.
+161|Who wins large heaps in 0.54 against 0.32?|tail|10,L|The single-heap tail and the finite prefix both matter to the classification.
+162|Who wins large heaps in 0.55 against 0.17?|tail|21,L|The single-heap tail and the finite prefix both matter to the classification.
+163|Who wins large heaps in 0.57 against 0.31?|tail|3,L|Every marked size belongs to the same single-heap outcome class.
+164|Who wins large heaps in 0.72 against 0.55?|tail|16,R|Every marked size belongs to the same single-heap outcome class.
+165|Who wins large heaps in 0.74 against 0.32?|tail|5,L|Every marked size belongs to the same single-heap outcome class.
+166|What remains for 0.35 against 0.33?|options|i,iii|The order comparisons exclude a finite outcome automaton. Two possibilities remain.
+167|What remains for 0.51 against 0.17?|options|i,iii|The order comparisons exclude a finite outcome automaton. Two possibilities remain.
+168|Which side of four ups does 0.55 against 0.33 reach?|flow|Two size-11 heaps;Compare with four ups;Strictly above|The strict inequality matters even when the error is very small.
+169|Why singletons matter in 0.76 against 0.31|compare|2 singleton heaps=Second player;3 singleton heaps=Not second player;4 singleton heaps=Second player|An even number of singletons is the only way to get a second-player win.
+170|Which side of four ups does 0.76 against 0.33 reach?|flow|Two size-11 heaps;Compare with four ups;Strictly below|The direction reverses relative to the 0.55 against 0.33 comparison.
+171|What remains for 0.76 against 0.55?|options|i,iii|The order comparisons exclude a finite outcome automaton. Two possibilities remain.
+172|Finding roots of the Lyndon factorization forest|flow|Start with a single cycle;Split at ranks 0 and 1;Look for a block end on each arc|Keep the cycle only when both directed arcs pass the test.
+173|Matching cuts can still split a letter|word|cbccaa|Sort the rotations of acbacc and read their final letters. The first three already separate two c’s with a b.
+174|Counting permutations with no extra overlap|flow|Specify the allowed lengths;Find the first extra overlap;Subtract that class|Using the first violation avoids counting one permutation several times.
+175|How much does a rook board cost to color?|rook|3,4|Group equal labels into one color. Each row uses 1, 2, 3 and 4 once, giving total cost 30.
+176|When the rectangular coloring formula survives|rook|2,3|For H = K₂, two copies of each color have total weight 12. The result extends to any H with at most n vertices.
+177|Coloring an irregular rook board|board|4,3,1|Each square is a vertex. Two squares in the same row or column conflict. The equality extends to arbitrary finite boards.
+178|Can a permutation realize every allowed profile?|root|8,9,10,11,1,2,3,4,5,6,7,12|Try three classes of four, then four classes of three. No class can touch both of the first two rising blocks. The final 12 can fill one vacancy.
+179|Two rising blocks that cannot split into pairs|rank|4,5,6,1,2,3|Each block has three entries. A pair cannot cross the drop, so at least one entry in each block would be left over.
+180|Does a small largest prime make recognition easy?|flow|Choose a small prime p;Raise the exponent a;Length pᵃ can grow|The exponent lets the input grow even with a fixed largest prime. The proof uses a parameterized reduction.
+182|Counting equal increasing classes|rank|2,1,4,3|Choose one entry from each descending pair. There are two ways to partition the four entries into two unlabeled increasing pairs.
+183|Which parts of a Hofstadter prefix are free?|bars|M = 1=9;M = 2=21;M = 3=33;M = 4=45|The expression 12M − 3 counts the positions that are never read.
+184|How quickly a Hofstadter profile becomes Gaussian|flow|Fix a seed;Count half-steps k;Bound the largest error|The logarithmic factor still allows a power bound with exponent 3/4.
+188|A stricter growth bound for avoiding 1324|flow|Choose a positive weight;Compute λ below one;Add the negative correction|The correction 2 log λ is negative. At unit weight this improves the upper bound.
+189|Counting almost-full avoiding matrices|flow|Add allowed ones;Reach a maximum matrix;Count possible deletions|This argument assumes that every avoiding matrix admits such a completion.
+196|Shortening two inversion-sequence sums|bars|n = 3=10;n = 4=12;n = 5=14;n = 6=16|The simplified sum has 2n + 4 terms. Finding a formula without a sum remains open here.
+197|How to rotate an inversion-sequence walk|flow|Encode the walk;Rotate at a chosen cut;Undo the cancellation|Reversibility is what lets the counting identity become a bijection.
+198|A central count for Class 10 permutations|flow|Find the saddle scale;Take the central count;Correct for parity|The central term needs the scale factor in the proposed asymptotic.
+199|The shape of a centered permutation statistic|flow|Solve x log(2x) = n;Subtract x;Divide by σ|The proposed limit uses this specific center and scale. The full note compares finite distributions.
+200|When deletions force a loss in growth|flow|Choose disjoint windows;Test deletion events;Bound simultaneous avoidance|The growth hypothesis is essential to the estimate.
+201|The exchange gap on Dyck paths|bars|n = 2=2;n = 3=3;n = 4=4;n = 5=5|The unnormalized gap equals n by the earlier result of Chen and Peres.
+202|Matching free positions of Baxter faces|flow|Choose a free direction;Insert its colored arc;Recover the direction|The correspondence tracks positions individually, which is stronger than counting faces by dimension.
+204|How closely can cube nets fill a square?|compare|Missing cells=2;Protruding cells=2;Total difference=4|The construction uses 24 nets. Open the full note to locate the four exceptional cells on the board.
+205|Can every pair have a different distance?|arcs|1,4;2,3|The outside arc has length three and the inside arc has length one. This is the only matching of four ordered points with distinct distances.
+206|When does a rolling cube return to its orientation?|flow|Close the lattice walk;Track the cube’s orientation;Compare with its start|Returning to the same square alone leaves the possible orientations to check.
+207|Three ways to count increasing cycles|bars|First contribution=20;Second contribution=12;Third contribution=1|At size six these disjoint contributions give 33 permutations.
+208|Choosing the smallest possible next term|flow|Locate a free position;Check the forced image;Commit the least valid choice|If a(n) = m then a(m) must equal nm. A small candidate may force a later conflict.
+209|How shifting two seeds changes an entire triangle|flow|Raise both seeds by one;Subtract the old rows;Start the difference at 1 and x|A linear recurrence propagates the new initial values into a Chebyshev correction.
+210|When consecutive cubes sum to a cube|flow|Choose the parity;Substitute the start;Telescope the cube sum|The formulas concern the parametrized family, including negative starting values.
+211|The first valid index of two digit recurrences|compare|Index 5=Both short by one;Index 6 onward=Both exact|Testing the boundary index prevents an otherwise correct recurrence from starting one step early.
+212|Reading the same Rule 233 row two ways|flow|Locate six missing cells;Read in both directions;Accumulate the live cells|The same missing positions determine the row values and the cumulative count.
+213|A correction in the A000382 recurrence|flow|Take the last three terms;Add them;Subtract two|This is the program recurrence from index eight. See the credited Left to Solve solution.
+214|How many terms must a comparison recurrence remember?|bars|k = 3=7;k = 4=9;k = 5=11|The least order is one more than the polynomial degree 2k. This result was previously solved.
+215|Counting rank-three lattices with four coatoms|flow|Fix the four coatoms;Form the generating series;Extract the recurrence|The constant term convention affects where the recurrence starts. See the earlier solution.
+216|When two lattice pieces can be glued|flow|Choose both pieces;Test compatibility both ways;Count valid gluings|Arbitrary gluing need not preserve a lattice. The tests remove incompatible pairs.
+217|Finding one lattice without listing all earlier ones|flow|Choose a one-based index;Skip entire counted groups;Return compressed incidences|The requested object is recovered directly from its position in the count.
+218|Factoring a positive real into two continued fractions|flow|Fix a positive target;Choose the first factor;Fit the second factor|The construction fixes the integer part of the second factor at zero.
+219|Testing rational targets with fixed digits|flow|Choose the restrictions;Locate the rational target;Run the finite test|The exclusions depend on which parity of positions is fixed.
+220|How digit bounds change continued-fraction sums|bars|Odd and odd=1;Mixed=3;Even and even=5|The bars show the largest universal thresholds for lower bounds. Upper bounds use a different set of numbers.
+221|How a unique partition can force mixing|flow|Fix k ≥ 3;Choose a large class size;Force a unique partition|Uniqueness rules out finding a different partition with less mixing.
+222|Why a prime square can encode a hard decision|flow|Take length p²;Only p is eligible;Both quantifiers agree|For example, at length 49 the only proper nontrivial divisor is 7.
+# Open questions have a short guide title. The exact starting test comes from questions.json.
+1|Connecting partitions one point at a time
+4|How few parts can freeze a partition?
+15|When lattice counts hide a polygon’s denominators
+16|Which monochromatic triangles force other shapes?
+17|Gathering stacks on triangular cells
+19|Why do two narrow grids need so many stacks?
+20|Stacking on a nine-row hexagonal board
+21|Can seven stacks cover a 10 by 22 board?
+22|A six-column pattern on hexagonal cells
+23|How far can king moves gather stacks?
+24|When the torus volume bound falls short
+29|Can three fixed colorings recover the endpoints?
+30|The information cost of parity probes
+31|Finding outer boundaries with adaptive probes
+32|Can a few evaluations recover a binary tree?
+33|Recognizing heap outcomes with counters
+34|How often is a heap a nonzero number?
+35|Who wins LinkStones on a chessboard?
+36|LinkStones on the six-dimensional cube
+40|Hiding one point trap in a network
+42|Can a robber double the cost on triangle-free graphs?
+43|The smallest graph where attacking cops pays off
+45|Do forced closures determine the probe count?
+47|Finding exactly which divisor endpoints changed
+51|Reading a pivot directly from a Dyck path
+52|Changing the processing order of Dyck paths
+57|Can corner removals recover a Young diagram?
+58|Exponential growth of pure threshold words
+61|An odd-order extremal problem for permanents
+62|Keeping color hulls together after deletions
+63|Can the moment curve model every worst case?
+64|How long a sequence forces a common point?
+65|Log-concavity in the degrees of tableaux
+68|How quickly do perfect square tilings multiply?
+77|Two irregular color classes in cubic graphs
+81|How much can minimal Roman repairs differ?
+82|Using eigenvalues to bound Roman reinforcement
+84|Cutting edges into connected groups of equal size
+87|Isolating cliques with a small vertex set
+89|When does a coloring threshold stabilize?
+92|Can a 4-regular graph have just one Hamilton cycle?
+93|Comparing a graph and its complement by eigenvalues
+95|Orienting a Hamiltonian graph for short routes
+96|Ramsey numbers with a flexible matching
+97|Selecting independent representatives
+98|Maximizing spanning trees at a fixed diameter
+99|Moving pebbles between disjoint sets
+100|Packing distant planar minors or hitting them all
+115|How many colors stabilize planar recoloring?
+122|Linear coloring on rectangular grids
+123|Tree depth in a product of two trees
+125|The online cost of forcing a monochromatic clique
+126|How many random queries give even odds?
+127|The best chance of finding a random clique
+128|Total coloring for products of class II graphs
+129|Distinguishing neighbors in direct products
+131|A balanced split of a bridgeless cubic graph
+132|How close to balanced can a cubic split be?
+133|Acyclic coloring of a hypercube
+134|Star coloring of a hypercube
+135|Do tree domination coefficients have a single peak?
+138|The Ramsey number of a tree against a wheel
+139|Finding a complete bipartite minor in a layered wheel
+140|Counting critical signed graphs up to switching
+181|Finding equal increasing classes without a decreasing triple
+185|How quickly do rich words multiply?
+186|Restricting 132546-avoiders to a single skew block
+187|Can two permutation growth constants stay apart?
+190|A mathematical explanation for hypersimplex unimodality
+191|Which superpromotion orbits have the global average?
+192|Counting the longest binary words avoiding Z₄
+193|Making Zimin avoidance computations practical
+194|How often do triple products vanish?
+195|Counting t-norms on a chain efficiently
+203|Extending tableau operations to d-complete posets
+# Older paper notes. Each has its own illustration and a link to its full source.
+profile-powers|Two exponent patterns left by the cut argument|compare|First family=p³ q² r;Second family=p⁴ q² r|These are the two residual shapes in this earlier step. Follow the update for the larger checked range.
+profile-cuts|How many prime factors are enough?|compare|One or two=Universal;Three=Needs more tests;Four or more=Never universal|Count distinct prime factors, ignoring repetitions.
+profile-sums|Why two roots can force a third|flow|2 classes of 15;3 classes of 10;5 classes of 6 are forced|At length 30, requesting both 2 and 3 also forces 5 by the addition theorem.
+ferrers-rook-four|Counting the cost of a four-row board|bars|4 by 4=40;4 by 5=60|Adding one column increases the exact minimax score by twenty.
+prime-strip-profiles|Building profiles at prime-power times prime lengths|flow|Take 2² × 3;Length 12;Eligible counts 2, 3, 4, 6|Choose any set closed under eligible multiples. The construction builds a word for that set.
+mixed-grid-landmarks|Landmarks on a mixed grid|flow|Compress the landmark matrix;Check the boundary;Count distinguishing draws|Vertices and edges must both be identified.
+pendant-landmark-update|What changes when one leaf is added?|compare|Vertex distances=Old and new vertices;Edge distances=Nearer endpoint;Mixed distances=Both object types|A new leaf creates one new vertex and one new edge.
+excedance-order-rigidity|When does the vertex order matter?|flow|Separate into blocks;Check each for completeness;Test order independence|The criterion excludes the special values 0, 1 and −1.
+frobenius-joint|Comparing two Frobenius drops|flow|Locate a Farey rectangle;Separate the shared affine term;Compare the remaining terms|Working inside the same rectangle keeps the common contribution visible.
+subtraction-losing-gaps|Two ways to bound gaps in subtraction games|compare|Larger move kx=Bound k + 2;Difference 2qx=Bound 2q + 1|Read both estimates in units of the smallest move x.
+mesh-bond-bijection|Recoloring a mesh pattern|flow|Find the color blocks;Mark the smallest values;Recolor unmarked entries|The marks preserve the information needed to reverse the map.
+roman-price-threshold|When is a Roman repair worth its price?|flow|Fix the minimum size;Measure edges outside the target;Compare the price|The full criterion separates the number of changes from their cost.
+octal-one-counter|Tracking an octal game with one counter|flow|Read heap sizes;Update one counter;Handle the finite exceptions|In the fourth game, shift each heap size by one before applying the comparison.
+linkstones-split|A LinkStones test on split graphs|flow|Separate clique and independent vertices;Check cross-neighbors;Apply the winning criterion|The clique structure reduces the set of moves to test.
+divisor-mismatch-125|Spotting changed division endpoints|bars|First=100;Second=100;Third=100;Fourth=6;Fifth=6|The bars show the first five chosen endpoints in the construction.
+missing-residues|Reading a valuation from a divisor count|flow|Extract the powers of two;Write k = 2ᵅu;Check the parity of a count|Only the odd part u remains after extracting the power of two.
+rajchgot-denominator|Compressing runs in a permutation|flow|Locate record maxima;Compress runs of minima;Reverse the compression|Keeping the inverse map makes it possible to count without losing multiplicities.
+partition-offsets|When partition offsets stabilize|compare|Squares=k starts at h + 2;Products=k starts at h + 1|The thresholds differ by one for the same h.
+litt-two-reversals|When the leader in a coin race changes twice|compare|Alice=HTTTTH;Bob=TTHHTT|Scan the same sequence of flips for both patterns, allowing overlaps.
+pisano-defective-moduli|Which residues do Fibonacci numbers miss?|flow|Choose modulus m;Read the first m² terms from F₀;Check all residue classes|The test uses the first m² values including the initial zero.
+slope-flexibility|How to separate tree and non-tree slopes|flow|Choose a spanning tree;Place the slopes in separate rows;Test the enlarged matrix|The two edge classes play different roles in the construction.
+waite-extremal-centres|How many centers can a word have?|bars|Length 3=1;Length 5=2;Length 7=3;Length 9=4|Evaluate the maximum ⌊(n − 1)/2⌋ along the odd lengths.
+bounded-shift-intersections|Bounding intersections of shifted sets|flow|Choose a family of translates;Try one more offset;Check the intersection|The extra offset must be distinct from all previous ones.
+aldous-transition|Locating an eigenvalue transition|flow|Scale the difference;Include forced contributions;Compare optional contributions|The proof treats the sign of the resulting difference.
+laplacian-extensions|Extending a diameter path|flow|Take d vertices on a diameter;Choose k more vertices;Test the resulting set|The construction fixes the initial path segment first.
+snapper-hankel-test|Sampling a polynomial for a Hankel test|compare|m = 0=1/3;m = 1=1/7;m = 2=1/15|These are the first sample points 1/(2ᵐ⁺² − 1). A degree d test uses 2d + 1 points.
+fault-tolerant-visibility|Visibility when vertices fail|flow|Find path packings;Select internal vertices;Collect local obstructions|The test rules out arrangements that cannot survive the allowed failures.
+conversion-gap|When a conversion problem becomes hard|compare|Values=Identical positive integers;Retention=One half;Complexity=Strongly NP-hard|The hardness survives these restrictions.
+degree-eccentricity-extrema|Why a maximizer must be a caterpillar|flow|Find the spine;Locate off-spine branches;Compare an edge transfer|The caterpillar conclusion concerns positive eccentricity exponents.
+spider-arm-transfer|Growing a labeled spider from its leaves|star|1,2,3|A sample spider has three arms of lengths one, two and three. The transfer records the used labels and the last edge.
+vincular-13-24-24-13|Matching two vincular patterns|flow|Find increasing runs;Transform the run data;Recover the original word|The correspondence also includes the empty permutation.
+cry-index|Which entries control the index?|flow|Locate the letter 2;Count relevant larger entries;Use the affine formula|Moving the letter 1 alone leaves the index unchanged.
+antimagic-two-weight-criterion|Can two weights cover the graph?|flow|Assign edge labels;Fix one side’s weight;Recover vertex labels|The final labels must exhaust the unused labels exactly once.
+star-conflict-moments|Choosing rows without shared columns|flow|Pick b rows;Choose columns within each;Exclude repeated columns|Each chosen row must meet at least two selected columns.
+hexagon-three-pieces|Where should a hexagon be cut?|compare|n = 4, x = ⌊√48⌋=6;Next candidate x + 1=7|Compare the T-shaped and parallel cuts at these two lengths.
+f3-forest-edge-indifference|Switching signs along a forest|flow|Choose a root in each tree;Set its sign;Propagate along edges|Every non-root vertex has one parent, so the recursion encounters no cycle.
+infinite-cycle-extensions|Extending a family of cycles indefinitely|flow|Choose one sequence of bounds;Check each finite stage;Pass to the extension|The same bounds must work throughout the sequence of tests.
+chung-conj-odd-counterexample|An odd counterexample to a divisibility formula|flow|Set n = 4,782,975;Test divisibility by 9;Compare with the proposed product|The exponent of three separates the two quantities.
+dual-server-classes|Refining the server classes|flow|Start with singletons;Check outside vertices;Update the blocks|The proof describes which blocks can be combined.
+black-spectrum-counterexample|Why two black counts disappear|spectrum|8,10,12|On a dodecahedron, 8, 10 and 12 black vertices are possible under the stated rules. Counts 9 and 11 are missing.
+picf-nondegenerate|Nondegeneracy under two hypotheses|flow|Assume the paper’s Theorem 1;Use the continued-fraction criterion;Deduce nondegeneracy|Both dependencies are part of this conditional conclusion.
+mex-color-bijection|Turning a missing part into two partitions|flow|Find missing part m;Choose j from 0 through m − 1;Build two distinct-part partitions|The location of the mark is retained in the image.
+well-ve-covered-girth-eight|The nine-cycle that survives the test|cycle|9|Each vertex has two neighbors. Following the edges once takes nine steps.
+kneser-graph-tameness-classification|Tameness at two neighboring Kneser orders|compare|n = 2k + 1=Always;n = 2k + 2=Except k ≡ 3 mod 4|Tameness and strong tameness agree in the classification.
+two-degree-reversal|Reversing a degree comparison|flow|Begin with an edge;Join both ends to three vertices;Repeat on the other side|The two sides start from the same local construction.
+outerplanar-precursors|Coloring chords of a Hamiltonian cycle|flow|Choose a Hamiltonian cycle;Build its chord crossing graph;Try a two-coloring|Crossing chords impose opposite color choices.
+vincular-integrality|Testing integrality of a vincular pattern|flow|Index positions from zero;Locate the smallest letter;Apply the position criterion|The test in the note is for length at least three.
+line-graph-randic-two-ninths-bound|A layered example beyond the quarter bound|flow|Build four layers;Form the line graph;Test the proposed inequality|A separate construction studies what happens with more layers.
+subtraction-game-minimum-set-disproof|Which moves force a periodic winning set?|compare|Residues in W=0 and 1 modulo 5;Moves=2 and 3|The positions 2 and 4 force the two moves in the argument.
+k4-six-goods-efx-menu-number|Why two choices do not suffice for six goods|flow|Take six profiles;Exclude every pair;Use the upper bound of three|The lower and upper bounds meet at three.
+threshold-distance-two-level-inertia|Testing four block sizes at once|flow|Read four sizes;Compare with 15 signatures;Check coordinatewise dominance|An entire signature must fit at once.
+weighted-spinal-tree-fiedler-extrema|How close can two spectral extrema get?|flow|Use unit spine weights;Attach single-edge paths;Compare distance to diameter|The ratio can approach zero even in this restricted family.
+mesh-pattern-fibers|Counting a fiber of mesh patterns|flow|Fix the length n;Choose nested thresholds;Check each position|The jth threshold lies between zero and j.
+dow-pattern-recurrence-index-two|A cubic count for double occurrence words|bars|n = 3=12;n = 4=54;n = 5=140|These values come from the degree-three formula beginning at n = 3.
+cayley-avoidance|Tracking an avoided pattern in a Cayley word|flow|Fix the alphabet;Track unused letters;Update the unmatched suffix|The suffix determines which extensions are still allowed.
+universal-efx-draft-classification|Two families of fair drafts|compare|First family, n = 3=24;Second family, n = 3=6|The two formulas are n! × 2ⁿ⁻¹ and n! respectively.
+bifix-free-shift-invariant-cycles|Which cycle lengths are possible?|flow|Start from a shift;Follow its orbit;Check for a power of two|The result restricts possible lengths without asserting that every length occurs.
+perfect-code-edge-repair-bounds|How many edges can a code repair require?|flow|Start from the order n;Compute 2n − 1;Divide by three and round up|This evaluates the extremal formula in the note.
+good-vertex-edge-ideal-regularity|Reducing the graph to its bad vertices|flow|Classify the vertices;Keep the bad ones;Take the induced subgraph|The reduced problem only needs the edges between retained vertices.
+ornamentation-lattice-min-chains|When a rooted path stops winning|compare|Up to 5 vertices=Rooted path;6 vertices=A competing branch shape|The six-vertex construction combines two leaves with a three-edge branch.
+degree-forcing-abelian-cayley-hosts|Deleting one edge to obstruct a Cayley host|flow|Start with a clique;Remove one edge;Test the host requirement|The obstruction family works in every degree at least three.
+double-star-abelian-cayley-hosts|Matching the bounds for double stars|compare|Lower bound=Rounded Kneser estimate;Upper bound=Monotone envelope|The two estimates agree for the parameter pairs covered by the result.
+alon-tarsi-ohba-extremal-and-multigraph-gap|Balanced bipartite extremizers|bipartite|3,3|K₃,₃ illustrates the balanced family. Each vertex has all three opposite-side neighbors.
+reversible-threshold-conversion-bounds|Counting the capacity of the initial set|flow|Compare threshold with degree plus one;Take the smaller at each vertex;Sum over the initial set|The total must reach at least the graph order.
+unipolar-cover-complexity|The complexity of finding a unipolar cover|flow|Specify a candidate size;Ask whether a cover exists;Test the supplied certificate|The full decision problem is NP-complete.
+one-joined-path-trees-classification|Which trees have the joined-path property?|flow|Check maximum degree ≤ 3;Locate degree-three vertices;Fit them on one path|Both conditions must hold for the tree to qualify.
+permutohedron-nmp-failure-thresholds|When a permutohedron level fails the matching test|flow|Fix a level j ≥ 2;Increase n;Reach a failure threshold|The threshold depends on the chosen level.
+directed-weak-coloring-numbers|A four-vertex path separates two scores|path|4|At radius two the two-sided value is three. The outgoing scores can be kept at most one in each orientation.
+oriented-weak-coloring-gap|Why orientation changes the coloring bound|path|7|A path illustrates the family where the outgoing parameter stays at one as the two-sided value grows.
+av-3421-4312-cycle-type|Recovering cycle type from an isomorphism|flow|Avoid 3421 and 4312;Compare the graphs;Recover equal cycle types|The two forbidden patterns are part of the hypotheses.
+chromatic-real-logconcavity-classes|Odd and even cycles give different answers|compare|Odd cycles=Pass;Four-cycle=Pass;Even cycles from six=Fail|The four-cycle is the small even exception.
+biconnected-rooted-connected-subgraphs|Balancing vertices among roots|flow|Fix the roots;Divide remaining vertices evenly;Distribute the remainder|Part sizes in a balanced allocation differ by at most one.
+distance-hereditary-odd-chromatic|How large can the odd chromatic number be?|flow|Find a maximum clique;Call its size ω;Use at most 3ω colors|The full proof shows when the bound can be attained.
+unicyclic-sqrt-spectral-radius-degrees|Which degrees occur at a given spectral radius?|compare|Nonsquare k = 5=3 and 4;Nonsquare k = 6=4 and 5|These degrees lie in the guaranteed interval from ⌈(k + 1)/2⌉ to k − 1.
+connected-cayley-density-abelian|Counting connected abelian Cayley graphs|flow|Split into local counts;Sort the weights;Enforce generation|The generation condition is what ensures connectivity.
+non-overlapping-unidomination-thresholds|Where the domination problem becomes hard|compare|Threshold ≤ 1=Trivial;Fixed rational threshold > 1=NP-complete|The distinction concerns fixed rational thresholds.
+esi-set-interval-graphs-poly|A dynamic program for interval graphs|compare|Time=O(n⁴);Space=O(n³)|The algorithm also covers the weighted version.
+pyranim-isomorphism-collision-limit|How fast do Pyranim collisions disappear?|flow|Bound the probability from below;Bound it from above;Compare the decay rates|Together the estimates give subexponential decay.
+almost-symmetric-symmetrization-image|Testing which targets can occur|flow|Read the target;Check for 1;Reject if present|Passing this first filter leaves the remaining conditions to test.
+inherent-two-rooted-leaf-deletion-disproof|When deleting an edge loses inherence|flow|Start with an even path;Remove the specified edge;Check the isolated vertex|The proof uses a whole family of two-rooted paths.
+constant-sum-gap-partitions-union|Avoiding double counts in a partition union|flow|Combine the families;Locate common singletons;Subtract duplicate occurrences|At even length the middle gap requires separate care.
+bruhat-intervals-polytopal-lean4|From a Bruhat interval to a convex polytope|flow|Take a nontrivial interval;Construct a convex polytope;Check full dimension|The Lean files give the precise hypotheses of the construction.
+carousel-tournament-cyclic-hamilton|Testing cyclic Hamilton decompositions|compare|Nontrivial odd prime powers=Fail;Orders 15 and 21=Fail|The argument for order 3q treats additional cases separately.
+bipartite-even-q-kernels|How large can a 4-kernel be forced to be?|flow|Choose parameter s;Build 24s + 2 vertices;Require at least 5s in a kernel|The gap grows with the construction parameter.
+flow-reconfiguration-zk-to-k|When a modular flow move lifts|compare|k from 2 to 5=Lift available;k ≥ 6=Can fail|At large k a single modular move can already be an obstruction.
+strong-2kernel-split-digraphs|A strong kernel larger than half the graph|bars|Largest integer at most half=21;Forced minimum bound=22|The example has 43 vertices. Half its order is 21.5.
