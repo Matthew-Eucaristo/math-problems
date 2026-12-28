@@ -3,11 +3,15 @@ from pathlib import Path
 import json
 from html import escape
 import shutil
+import sys
+import runpy
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 docs = ROOT/'docs'
 picks = json.loads((docs/'guide-map.js').read_text().split(' = ',1)[1].strip()[:-1])['daily']
+boards = [dict(key='q'+str(q['number']), title=title, status='OEIS · Binary boards')
+          for q, (title, _) in runpy.run_path(str(ROOT/'scripts/strip_guides.py'))['cards']]
 style = """
 *{box-sizing:border-box}
 body{margin:0;background:#13243a;color:#faf9f6;padding:65px;display:grid;grid-template-columns:560px 1fr;gap:35px;align-items:center;height:630px;font:26px system-ui}
@@ -24,11 +28,22 @@ body .viz .vrow{padding:6px 0}
 body .viz .vrow i{height:20px}
 body .viz .vchips span{font-size:32px}
 body .viz svg{margin:0 auto}
+body .strip button[data-restore],body .strip details{display:none}
+body .strip p{color:#13243a;font-size:20px;margin:0 0 16px}
+body .stripboard button small{color:inherit}
+body .stripboard button b{font-size:24px}
 """
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=shutil.which('chromium'))
     page = browser.new_page(viewport={'width':1200,'height':630})
-    for row in [dict(key='index',title='Proof Index',status='Questions, proofs & examples')]+picks:
+    queue = [dict(key='index',title='Proof Index',status='Questions, proofs & examples')]+picks
+    if '--boards-only' in sys.argv:
+        queue = []
+    seen = set()
+    for row in queue+boards:
+        if row['key'] in seen:
+            continue
+        seen.add(row['key'])
         key = row['key']
         target = 'q78' if key == 'index' else key
         doc = (docs/'explore'/(target+'.html')).read_text()

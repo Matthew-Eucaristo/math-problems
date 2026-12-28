@@ -29,3 +29,18 @@ figure.viz{display:block;margin:1.25rem 0 1.5rem;padding:clamp(16px,3vw,28px);bo
 .viz .vpanel[hidden]{display:none}
 .viz .vvisits strong.chosen{background:#135d48;color:white}
 .viz .vvisits strong.empty{border:2px dashed #ac421d;background:#ffe7da;color:#812504}
+
+.strip{text-align:center}
+.stripboard{display:grid;grid-template-columns:repeat(var(--w),minmax(0,1fr));max-width:calc(var(--w)*58px);gap:4px;margin:auto}
+.viz .stripboard button{position:relative;display:grid;place-items:center;padding:0 4px 6px 0;height:50px;background:white;color:#13243a;border:1px solid #91aea5;border-radius:6px;font:700 21px/1 system-ui}
+.viz .stripboard button[aria-pressed=true]{background:#12624c;color:white;border-color:#12624c}
+.stripboard button small{position:absolute;right:3px;bottom:2px;font:650 12px/1 system-ui}
+.stripboard button:disabled{opacity:1;cursor:default;box-shadow:inset 0 0 0 2px #13243a}
+.viz .stripboard button[data-bit].outside{background:#ffdebd;color:#752508;border:2px dashed #9e3a12}
+.strip button[data-restore]{padding:4px 12px;background:transparent;color:#125c46;border:1px solid #79978f;border-radius:8px;font-size:15px;margin:6px auto 17px}
+.strip details{margin-top:15px;text-align:left}
+.strip details summary{cursor:pointer;color:#125c46;font-weight:600}
+.strip details p{margin:12px 0;line-height:1.6}
+.strip .stripvalue{margin:0;overflow-wrap:anywhere;font-weight:650}
+.strip label{font-size:15px}
+@media(max-width:440px){.viz .stripboard button{font-size:17px}.stripboard button small{font-size:11px;right:2px}}

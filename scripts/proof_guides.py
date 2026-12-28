@@ -3,9 +3,11 @@ from decimal import Decimal, localcontext
 from html import escape as e
 from math import cos, sin, pi
 from pathlib import Path
+import runpy
 
 HERE = Path(__file__).resolve().parent
-examples = {}
+strips = runpy.run_path(str(HERE / 'strip_guides.py'))
+examples = {str(q['number']): example for q, example in strips['cards']}
 for line in (HERE / 'guide_examples.txt').read_text().splitlines():
     if line and not line.startswith('#'):
         key, title, *spec = line.split('|')
@@ -113,6 +115,8 @@ def roman_chart(kind):
 
 
 def chart(kind, data, key):
+    if kind == 'strip':
+        return strips['render'](data)
     if kind in ('repairs','visits'):
         return roman_chart(kind)
     rows = data.split(';')
@@ -224,7 +228,7 @@ def visual(key, case=None):
             return ''
         kind, data, tip = spec
         body = chart(kind, data, key)
-        heading = {'repairs':'Two minimal repairs · eight vertices',
+        heading = {'strip':'Try the rule · flip a bit', 'repairs':'Two minimal repairs · eight vertices',
                    'visits':'Visits per square · three centers', 'flow':'How the argument works', 'compare':'Cases side by side',
                    'rank':'Read left to right · height gives rank', 'root':'Read left to right · height gives rank',
                    'tail':'Heap size and winner', 'period':'Heap sizes one period apart',

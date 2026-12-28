@@ -20,9 +20,17 @@ problems/
 
 [Search the Proof Index](https://matthew-eucaristo.github.io/math-problems/) by DOI, arXiv ID, question or author. Browse [all Lean-verified answers](https://matthew-eucaristo.github.io/math-problems/?filter=Verified) or [newly covered papers](https://matthew-eucaristo.github.io/math-problems/?filter=New) since [the first ten verified answers](https://github.com/Matthew-Eucaristo/math-problems/tree/744cb786c4ef1737a83de08edc32fd53ec4afca8). Each verified entry identifies the question, theorem and checked source revision. Related questions have their own verification scope.
 
+### 28 December 2026
+
+[Explore 100 binary board problems](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=binary+boards). Flip a cell to see which neighbors break the rule. Move the slider to count all valid boards of a given length. In [Q263](https://matthew-eucaristo.github.io/math-problems/explore/q263.html), two previous counts suffice from length four on. In [Q272](https://matthew-eucaristo.github.io/math-problems/explore/q272.html), even the shortest linear recurrence with constant coefficients needs 61 previous positions.
+
+One [transfer matrix proof and two independent checks](problems/binary-neighbor-recurrences/) establish the start and minimum order of 100 empirical OEIS recurrences. These 2018 sequences by R. H. Hardin have 95 different coefficient lists. The [audit](docs/research-audit.md) explains how they were checked and the limits of the literature search.
+
+The Proof Index now lists **662 entries**. Its 320 questions include 205 answers (including earlier work with attribution), 42 partial results and 73 open questions here. The other 342 entries are series evaluated using one theorem. The 175 paper notes and 13 companion notes overlap these entries.
+
 ### 27 December 2026
 
-The [homepage](https://matthew-eucaristo.github.io/math-problems/) lists all 562 entries. Its 220 questions comprise 105 answers including earlier work with attribution, 42 partial results and 73 open questions here. The remaining 342 entries evaluate different series by one theorem. The [paper notes tab](https://matthew-eucaristo.github.io/math-problems/?view=notes) counts 175 notes on 121 papers separately. These views overlap.
+At the end of this round the homepage listed 562 entries. The [paper notes tab](https://matthew-eucaristo.github.io/math-problems/?view=notes) counted 175 notes on 121 papers separately.
 
 [Compare two graphs with the same eigenvalues](https://matthew-eucaristo.github.io/math-problems/explore/q82.html). On a four-by-four board, three centers make 21 visits. The best rook placement covers 15 squares. A different adjacency rule covers all 16. The [Q82 proof](problems/roman-spectral/) derives two bounds and their equality tests. On the Petersen graph both bounds give exactly two new edges.
 
@@ -119,6 +127,7 @@ The [source audit](docs/research-audit.md) records the scope of verification, PD
 | [`av-3421-4312-cycle-type`](problems/av-3421-4312-cycle-type/) | Cycle Type Is a Graph Invariant for $\mathrm{Av}(3421, 4312)$ | [`Matthew-Eucaristo/av-3421-4312-cycle-type`](https://github.com/Matthew-Eucaristo/av-3421-4312-cycle-type) |
 | [`biconnected-rooted-connected-subgraphs`](problems/biconnected-rooted-connected-subgraphs/) | Lower Bound on Rooted Connected Induced Subgraphs in 2-Connected Graphs (`arXiv:2612.00029`) | [`Matthew-Eucaristo/biconnected-rooted-connected-subgraphs`](https://github.com/Matthew-Eucaristo/biconnected-rooted-connected-subgraphs) |
 | [`bifix-free-shift-invariant-cycles`](problems/bifix-free-shift-invariant-cycles/) | Cycle Structure of Bifix-Free Shift-Invariant Maps (`arXiv:2611.41513`) | [`Matthew-Eucaristo/bifix-free-shift-invariant-cycles`](https://github.com/Matthew-Eucaristo/bifix-free-shift-invariant-cycles) |
+| [`binary-neighbor-recurrences`](problems/binary-neighbor-recurrences/) | Sharp starts and minimum orders for 100 binary board recurrences | [Q223–Q322](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=binary+boards) |
 | [`bipartite-even-q-kernels`](problems/bipartite-even-q-kernels/) | Linear-Excess Counterexamples for Even $q$-Kernels in Strongly Connected Bipartite Digraphs | [`Matthew-Eucaristo/bipartite-even-q-kernels`](https://github.com/Matthew-Eucaristo/bipartite-even-q-kernels) |
 | [`black-spectrum-counterexample`](problems/black-spectrum-counterexample/) | The dodecahedron refutes the black-spectrum conjecture for cubic graphs | [`Matthew-Eucaristo/black-spectrum-counterexample`](https://github.com/Matthew-Eucaristo/black-spectrum-counterexample) |
 | [`bounded-shift-intersections`](problems/bounded-shift-intersections/) | When a common shift controls intersections ([arXiv:2612.27646](https://arxiv.org/abs/2612.27646)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#bounded-shift-intersections) |

@@ -109,6 +109,8 @@ def render(slug,r):
     if r.get('followup'):
         links = [f'<a href="#{slug_id}">{e(notes[slug_id]["name"])}</a>' for slug_id in r['followup']]
         update = '<aside>Follow-up · ' + ' · '.join(links) + '</aside>'
+    if refs.count('</a>') > 10:
+        refs = '<details><summary>All questions in this note</summary>'+refs+'</details>'
     return f"""<article id="{slug}" hidden>
 <a class="back" href="#index">← Question index</a>
 <div class="label">{e(label)} · {e(r['section'])} {refs}</div>
@@ -116,7 +118,7 @@ def render(slug,r):
 <aside><b>Verification scope</b><br>{e(r['check'])} <a href="#{slug}-files">Source files ↓</a></aside>
 {update}{fold(slug)}{body}
 <h2 id="{slug}-files">Proof and verification files</h2>
-<p>Files embedded from revision <code>{r['revision']}</code>. Save them together. Use {lean}Python 3.10+ as described above. Keep assertions enabled.</p>
+<p>Files embedded from revision <code>{r['revision']}</code>. Save them together. Use {lean}Python 3.10+{' and Node.js 18+' if 'reverse.mjs' in files else ''} as described above. Keep assertions enabled.</p>
 {''.join(sources)}
 <p><a href="#index">← Back to the index</a></p></article>"""
 

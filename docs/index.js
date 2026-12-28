@@ -126,7 +126,9 @@ function loadEntries({questions,papers},series) {
     for (const b of el("#entry-filters").children)
       b.setAttribute("aria-pressed",b.dataset.status===category);
     el("#summary").textContent=questions.length+" research questions and "+series.length+
-      " series evaluations using one theorem. Answers include prior work with attribution.";
+      " series evaluations using one theorem. Answers include prior work with attribution. ";
+    el("#summary").append(link("100 binary board problems", "?view=entries&q=binary+boards"),
+      " share a transfer matrix proof.");
     const rows=selected.map(e=>{
       const a=link(null,"explore/"+e.key+".html");
       a.className="entry catalog";

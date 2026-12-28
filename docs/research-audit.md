@@ -1,4 +1,23 @@
-# Proof Index research audit · 27 December 2026
+# Proof Index research audit · 28 December 2026
+
+## Q223–Q322 · Binary boards
+
+**Scope.** [These 100 questions](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=binary+boards) concern 100 distinct OEIS sequences by R. H. Hardin. Each first-twelve-term vector is different. There are 95 distinct lists of recurrence coefficients and one transfer matrix argument. The index now has 320 questions (205 answers including attributed work, 42 partial results and 73 open here) and 342 separate series evaluations.
+
+**Source.** The 100 records match [OEIS revision 60567c3](https://github.com/oeis/oeisdata/tree/60567c3605c2f31af858d85360bd6401a7f0112d/seq) byte for byte. Each 2018 record labels its formula empirical. Searches for A297810, A301791, A302064 and A302214 on arXiv and a search by board restrictions did not establish priority. Related work on [Hardinian arrays](https://arxiv.org/abs/2309.00487) uses a different rule. We make no claim of a first proof, formal Lean verification or acceptance by OEIS or Left to Solve.
+
+**Proof.** The [argument and certificates](https://github.com/Matthew-Eucaristo/math-problems/tree/5fae26c601335813ec35bda030ef2485d89c2a5f/problems/binary-neighbor-recurrences) prove each formula from its stated index onward, exhibit a failure one step earlier and exclude shorter eventual homogeneous linear recurrences with constant coefficients. In [Q263](https://matthew-eucaristo.github.io/math-problems/explore/q263.html) the order-two rule would predict 152 at length three, where only 148 boards are valid. In [Q272](https://matthew-eucaristo.github.io/math-problems/explore/q272.html) the 61-lag rule starts at length 63.
+
+**Reproduction.** From the math-problems checkout, use Python 3.10+ and Node.js 18+. The final test requires Playwright and Chromium.
+
+```sh
+python3 -IB scripts/check_research.py binary-neighbor-recurrences
+python3 -IB scripts/check_board_widgets.py
+```
+
+The two counting directions agreed. The checks covered 13,072 residuals in the proof windows, 2,770 published sequence terms, 597 example boards and 1,492,910 small boards across all cases. The browser test compared 10,000 slider values with direct matrix counts and exercised the board controls at each question. The [portable reader](https://matthew-eucaristo.github.io/math-problems/research.html#binary-neighbor-recurrences) includes the sources, checks and results.
+
+## Earlier review · 27 December 2026
 
 ## Q81 and Q82 · Roman reinforcement
 

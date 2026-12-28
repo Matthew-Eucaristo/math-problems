@@ -36,3 +36,56 @@
     }
   });
 })();
+
+// Count relative to the printed row and column axes, including edge cells.
+(() => {
+  const steps = {H:[0,1], V:[1,0], D:[1,1], A:[1,-1]};
+  document.addEventListener('click', event => {
+    const button = event.target.closest('.strip button');
+    if (!button || button.disabled) return;
+    const strip = button.closest('.strip');
+    const rule = strip.dataset, width = Number(rule.cols);
+    const allowed = rule.allowed.split(',').map(Number);
+    const cells = [...strip.querySelectorAll('[data-bit]')];
+    const bits = button.hasAttribute('data-restore')
+      ? [...rule.initial].map(Number)
+      : cells.map(b => Number(b.dataset.bit) ^ Number(b === button));
+    let bad = 0;
+    cells.forEach((b,i) => {
+      const row = Math.floor(i / width), col = i % width;
+      let count = 0;
+      for (const move of rule.moves) for (const sign of [-1,1]) {
+        const [dr,dc] = steps[move];
+        const x = row + sign*dr, y = col + sign*dc;
+        if (x < 0 || x >= Number(rule.rows) || y < 0 || y >= width) continue;
+        if ((bits[x*width+y] ^ bits[i]) === Number(rule.diff)) count++;
+      }
+      const fail = !allowed.includes(count);
+      if (fail) bad++;
+      b.dataset.bit = bits[i];
+      b.querySelector('b').textContent = bits[i];
+      b.querySelector('small').textContent = (fail ? '×' : '') + count;
+      b.setAttribute('aria-pressed', String(Boolean(bits[i])));
+      b.classList.toggle('outside',fail);
+      b.setAttribute('aria-label','Row '+(row+1)+', column '+(col+1)+', bit '+bits[i]+
+        ', count '+count+(fail ? ', outside rule' : ''));
+    });
+    strip.querySelector('output').textContent = bad
+      ? bad + (bad === 1 ? ' cell fails.' : ' cells fail.')
+      : 'All '+cells.length+' cells pass.';
+  });
+  document.addEventListener('input', event => {
+    const input = event.target.closest('.strip input[data-length]');
+    if (!input) return;
+    const strip = input.closest('.strip');
+    const c = strip.dataset.lag.split(',').map(BigInt);
+    const num = strip.dataset.num.split(',').map(BigInt);
+    const n = Number(input.value), a = [0n];
+    for (let i = 1; i <= n; ++i) {
+      let next = num[i] ?? 0n;
+      for (let j = 1; j <= Math.min(i-1,c.length); ++j) next += c[j-1]*a[i-j];
+      a.push(next);
+    }
+    strip.querySelector('.stripvalue').textContent = 'a('+n+') = '+a[n];
+  });
+})();

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A302225 · 2 × n boards with 1, 2, 3 matching neighbors · Q274 · Binary boards · Proof Index</title>
+<meta name="description" content="Answer · Yes. The rule first holds permanently at n = 7. Its order 5 is minimal even if the start is delayed. The first four board counts are 0, 3, 14, 45.">
+<link rel="canonical" href="https://matthew-eucaristo.github.io/math-problems/explore/q274.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Proof Index">
+<meta property="og:title" content="A302225 · 2 × n boards with 1, 2, 3 matching neighbors · Q274 · Binary boards">
+<meta property="og:description" content="Answer · Yes. The rule first holds permanently at n = 7. Its order 5 is minimal even if the start is delayed. The first four board counts are 0, 3, 14, 45.">
+<meta property="og:url" content="https://matthew-eucaristo.github.io/math-problems/explore/q274.html">
+<meta property="og:image" content="https://matthew-eucaristo.github.io/math-problems/explore/q274.png">
+<meta property="og:image:alt" content="A302225 · 2 × n boards with 1, 2, 3 matching neighbors · Q274 · Binary boards">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" href="../feed.xml" type="application/atom+xml" title="Proof Index">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="explore.css"><script src="explore.js" defer></script>
+</head><body><header><nav><a href="../"><img alt="" src="../mark.svg" width="30" height="30"><strong>Proof Index</strong></a>
+<a href="index.html">All guides →</a></nav></header><main><div class="label">Q274 · Binary boards <span>Answer</span></div>
+<h1>A302225 · 2 × n boards with 1, 2, 3 matching neighbors</h1><p class="lead">On a binary board of size 2 × n, fix the top left bit to 0. Each cell counts neighbors with the same bit in these directions — left, right and all four diagonals. Only counts in {1, 2, 3} are allowed, including at the boundary. Does the proposed recurrence for A302225 hold for all n ≥ 7?</p>
+<div class="spread split"><div class="outcome"><h2>Answer</h2><p>Yes. The rule first holds permanently at n = 7. Its order 5 is minimal even if the start is delayed. The first four board counts are 0, 3, 14, 45.</p></div><div class="illustration"><figure class="viz"><div class="vlabel">Try the rule · flip a bit</div><div class="strip" data-rows="2" data-cols="5" data-moves="HDA" data-allowed="1, 2, 3" data-diff="0" data-initial="0001001101" data-lag="2, 3, 6, 10, 4" data-num="0, 0, 3, 8, 8, -4, -4">
+<p>Matching neighbors ∈ {1, 2, 3}</p>
+<div class="stripboard" style="--w:5" role="group" aria-label="Bit board with neighbor counts"><button type="button" data-bit="0" aria-pressed="false" aria-label="Row 1, column 1, bit 0, count 1" disabled><b>0</b><small>1</small></button><button type="button" data-bit="0" aria-pressed="false" aria-label="Row 1, column 2, bit 0, count 3"><b>0</b><small>3</small></button><button type="button" data-bit="0" aria-pressed="false" aria-label="Row 1, column 3, bit 0, count 2"><b>0</b><small>2</small></button><button type="button" data-bit="1" aria-pressed="true" aria-label="Row 1, column 4, bit 1, count 2"><b>1</b><small>2</small></button><button type="button" data-bit="0" aria-pressed="false" aria-label="Row 1, column 5, bit 0, count 1"><b>0</b><small>1</small></button><button type="button" data-bit="0" aria-pressed="false" aria-label="Row 2, column 1, bit 0, count 1"><b>0</b><small>1</small></button><button type="button" data-bit="1" aria-pressed="true" aria-label="Row 2, column 2, bit 1, count 1"><b>1</b><small>1</small></button><button type="button" data-bit="1" aria-pressed="true" aria-label="Row 2, column 3, bit 1, count 2"><b>1</b><small>2</small></button><button type="button" data-bit="0" aria-pressed="false" aria-label="Row 2, column 4, bit 0, count 2"><b>0</b><small>2</small></button><button type="button" data-bit="1" aria-pressed="true" aria-label="Row 2, column 5, bit 1, count 1"><b>1</b><small>1</small></button></div>
+<output aria-live="polite">All 10 cells pass.</output>
+<button type="button" data-restore>Reset board</button>
+<label>Count all boards at length n
+<input type="range" min="1" max="100" value="5" data-length></label>
+<output class="stripvalue">a(5) = 146</output>
+<details><summary>Recurrence and generating function</summary>
+<p>For n ≥ 7,</p><p>a(n) = 2a(n−1) + 3a(n−2) + 6a(n−3) + 10a(n−4) + 4a(n−5).</p>
+<p>The count a(n) is the coefficient of x<sup>n</sup> in P(x) / Q(x).</p>
+<p>P(x) = 3x<sup>2</sup> + 8x<sup>3</sup> + 8x<sup>4</sup> − 4x<sup>5</sup> − 4x<sup>6</sup></p><p>Q(x) = 1 − 2x − 3x<sup>2</sup> − 6x<sup>3</sup> − 10x<sup>4</sup> − 4x<sup>5</sup></p>
+<p>Source and example by R. H. Hardin, A302225. Adapted from OEIS © OEIS Foundation and contributors under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+</details></div><figcaption>Flip a bit. Each small number counts neighbors with the same bit. The × symbol marks a count outside the allowed set. The top left bit stays zero.</figcaption></figure><h2>Key idea</h2><p>Two consecutive slices give 16 states. The recurrence fails at n = 6 and passes from 7 through 22. Cayley–Hamilton then forces it forever. The 5 × 5 Hankel determinant starting at n = 2 is 160195 modulo 1,000,003. Its nonzero value rules out every smaller order.</p></div><div class="support"><div class="refs"><a href="../research.html#binary-neighbor-recurrences">Read the argument →</a> <a href="../research.html#binary-neighbor-recurrences-files">Code &amp; files</a></div><h2>What was checked</h2><p>One transfer matrix proof covers 100 different sequences. Python counts prefixes. An independent JavaScript program counts suffixes and computes exact determinants. The two programs check every recurrence, its first valid index and its minimum order. No formal Lean certification is claimed.</p><h2>Original source</h2><p class="source">R. H. Hardin · OEIS · 2018 · Empirical recurrence<br><a href="https://oeis.org/A302225">A302225 →</a></p><p class="source"><a href="../?view=entries&amp;q=binary+boards">All 100 board problems</a></p></div></div>
+<div class="actions"><button hidden id="copy-url" type="button" aria-live="polite">Copy link</button>
+<input id="address" aria-label="Page URL" readonly hidden>
+<button hidden id="share" type="button">Share</button><a href="https://twitter.com/intent/tweet?text=A302225+%C2%B7+2+%C3%97+n+boards+with+1%2C+2%2C+3+matching+neighbors+%C2%B7+Answer+%7C+Proof+Index&amp;url=https%3A%2F%2Fmatthew-eucaristo.github.io%2Fmath-problems%2Fexplore%2Fq274.html">Share on X →</a> <a href="index.html">Browse more guides →</a></div></main><footer>Matthew Eucaristo · <a href="../">Search the archive</a> · <a href="../feed.xml">Atom feed</a> · <a href="https://github.com/Matthew-Eucaristo/math-problems">GitHub</a>
+<br>AI-assisted research notes. Check the scope of each argument and its sources. Publication here does not imply peer review or acceptance by another project.</footer></body></html>

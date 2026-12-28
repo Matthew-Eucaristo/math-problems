@@ -21,6 +21,9 @@ record_slugs = {r['slug'] for r in records}
 notes = {r['slug']: r for r in records + catalog['companion']}
 series = json.loads((HERE.parent/'problems/empirical-series/cases.json').read_text())
 questions = catalog['questions']
+boards = {'q'+str(q['number']) for q, _ in GUIDES['strips']['cards']}
+assert [q for q in questions if q['slug']==GUIDES['strips']['SLUG']] == [
+    q for q, _ in GUIDES['strips']['cards']]
 lookup = defaultdict(list)
 for q in questions:
     if q['slug']:
@@ -32,9 +35,9 @@ for r in older:
     lookup[r['slug']].append('n-'+r['slug'])
 OUT.mkdir(exist_ok=True)
 pages = {}
-picks = ['q82', 'q81', 'q83', 'q175', 'q178', 'q205', 'q78', 'q179', 'A389071', 'q108', 'q27', 'q173',
+picks = ['q263', 'q272', 'q254', 'q82', 'q81', 'q83', 'q175', 'q178', 'q205', 'q78', 'q179', 'A389071', 'q108', 'q27', 'q173',
          'q177', 'q25', 'q182', 'q110', 'q54', 'q80']
-release = '2026-12-27T09:30:00Z'
+release = '2026-12-28T23:20:00Z'
 
 
 def a(url, text):
@@ -46,7 +49,7 @@ def head(key, title, description):
     desc = ' '.join(description.split())
     if len(desc) > 195:
         desc = desc[:192].rsplit(' ', 1)[0]+'…'
-    image = BASE+'explore/'+(key if key in picks else 'index')+'.png'
+    image = BASE+'explore/'+(key if key in picks or key in boards else 'index')+'.png'
     return f"""<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -59,7 +62,7 @@ def head(key, title, description):
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{image}">
-<meta property="og:image:alt" content="{e(title) if key in picks else 'Proof Index by Matthew Eucaristo'}">
+<meta property="og:image:alt" content="{e(title) if key in picks or key in boards else 'Proof Index by Matthew Eucaristo'}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" href="../feed.xml" type="application/atom+xml" title="Proof Index">
 <link rel="icon" href="../mark.svg">
@@ -128,6 +131,8 @@ for q in questions:
         ref = q['id']+'v'+str(q['version'])
         src = source(p['title']+' · '+', '.join(p['authors'])+' · '+q['section'],
                      f"https://arxiv.org/pdf/{ref}#page={q['page']}", 'arXiv '+ref+' · p. '+str(q['page']))
+    if 'q'+key in boards:
+        src += '<p class="source">'+a('../?view=entries&q=binary+boards','All 100 board problems')+'</p>'
     if q['slug']:
         left = ('<h2>'+('Partial result' if q['status']=='Partial' else 'Answer')+'</h2><p>'+
                 e(q['test'])+'</p>'+references(notes[q['slug']]))
@@ -191,7 +196,8 @@ feed = f"""<?xml version="1.0" encoding="UTF-8"?>
 for k in picks:
     item = pages[k]
     url = BASE+'explore/'+k+'.html'
-    stamp = release if k in ('q82','q81','q83') else '2026-12-27T08:00:00Z'
+    stamp = release if k in boards else (
+        '2026-12-27T09:30:00Z' if k in ('q82','q81','q83') else '2026-12-27T08:00:00Z')
     feed += f"""<entry><id>{url}</id><link href="{url}"/><updated>{stamp}</updated>
 <title>{e(item['title'])}</title><summary>{e(item['status']+' · '+item['summary'])}</summary></entry>
 """

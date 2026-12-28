@@ -44,10 +44,11 @@ def run():
     notes+=json.loads((DOCS/'questions.json').read_text())['companion']
     want=set(args.slugs)
     if want-set(x['slug'] for x in notes): parser.error('Unknown note')
-    version=subprocess.check_output(['lean','--version'],text=True)
-    if not re.search(r'version 4\.37\.1\b',version):
-        raise SystemExit('Lean 4.37.1 is required for this replay')
-    print(version)
+    if any(f.endswith('.lean') for x in notes if not want or x['slug'] in want for f in x['files']):
+        version=subprocess.check_output(['lean','--version'],text=True)
+        if not re.search(r'version 4\.37\.1\b',version):
+            raise SystemExit('Lean 4.37.1 is required for this replay')
+        print(version)
     total=count=0
     for x in notes:
         if want and x['slug'] not in want: continue
@@ -61,6 +62,8 @@ def run():
                 total+=check_lean(d,f,Path(t))
                 count+=1
         subprocess.run([sys.executable,'-I','-B','verify.py'],cwd=d,check=True)
+        if 'reverse.mjs' in x['files']:
+            subprocess.run(['node','reverse.mjs'],cwd=d,check=True)
         if 'lower.py' in x['files']:
             if args.sat:
                 subprocess.run([sys.executable,'-I','-B','lower.py'],cwd=d,check=True)
