@@ -1,9 +1,11 @@
 """Check the 100 illustrated recurrences with local Chromium and Playwright."""
+import csv
 import json
 from pathlib import Path
 import runpy
 import shutil
 from urllib.parse import urlsplit
+from zipfile import ZipFile
 
 from playwright.sync_api import sync_playwright
 
@@ -68,7 +70,8 @@ with sync_playwright() as pw:
     for width in (390, 1280):
         page.set_viewport_size(dict(width=width, height=850))
         page.goto(base)
-        page.locator('#summary a[href*="binary"]').click()
+        assert page.locator('#summary a[href="binary-boards.zip"]').count() == 1
+        page.locator('#summary a[href*="binary+boards"]').click()
         page.wait_for_selector('#results .entry')
         assert set(page.locator('#results .entry').evaluate_all(
             'links=>links.map(a=>a.getAttribute("href"))')) == paths
@@ -80,6 +83,8 @@ with sync_playwright() as pw:
         bits = ''.join(examples[0])
         alt = '0'+str(1-int(bits[1]))+bits[2:]
         page.goto(base+f"explore/q{q['number']}.html")
+        source = page.locator('a[href*="raw.githubusercontent.com/oeis/"]').get_attribute('href')
+        assert source.endswith(f'/seq/{key[:4]}/{key}.seq'), key
         result = page.locator('.strip').evaluate(exercise)
         assert result['formula'] and result['initial'] == result['restored'], key
         for state, target in [('initial', bits), ('flipped', alt)]:
@@ -93,6 +98,25 @@ with sync_playwright() as pw:
         for width in (390, 1280):
             page.set_viewport_size(dict(width=width, height=850))
             assert page.evaluate('document.documentElement.scrollWidth') <= width, (width, key)
+    with ZipFile(docs/'binary-boards.zip') as z:
+        assert z.testzip() is None
+        for f in ('README.md','verify.py','reverse.mjs','sources.txt','results.json'):
+            assert z.read(f) == (guides['folder']/f).read_bytes(), f
+        assert [r['OEIS'] for r in csv.DictReader(z.read('index.csv').decode().splitlines())] == [
+            q['id'] for q in cards]
+        offline = browser.new_page(offline=True, viewport=dict(width=390,height=850))
+        offline.on('pageerror', lambda err: errors.append(str(err)))
+        offline.set_content(z.read('index.html').decode())
+        assert offline.locator('.case .strip').count() == 100
+        for n in (263, 272):
+            offline.click(f'a[href="#q{n}"]')
+            strip = offline.locator(f'#q{n}[open] .strip')
+            strip.locator('input').press('End')
+            q = next(q for q in cards if q['number'] == n)
+            rule = lib['parse'](guides['sources'][q['id']])
+            assert strip.locator('.stripvalue').inner_text() == f"a(100) = {lib['count'](rule,100)[100]}"
+        assert offline.evaluate('document.documentElement.scrollWidth') <= 390
+        offline.close()
     assert not errors, errors
     browser.close()
 print('Verified 100 boards, flips, resets, 10,000 counts, expanded formulas and catalog links.')

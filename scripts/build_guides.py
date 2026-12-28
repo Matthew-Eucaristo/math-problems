@@ -132,6 +132,9 @@ for q in questions:
         src = source(p['title']+' · '+', '.join(p['authors'])+' · '+q['section'],
                      f"https://arxiv.org/pdf/{ref}#page={q['page']}", 'arXiv '+ref+' · p. '+str(q['page']))
     if 'q'+key in boards:
+        revision = '60567c3605c2f31af858d85360bd6401a7f0112d'
+        record = f"https://raw.githubusercontent.com/oeis/oeisdata/{revision}/seq/{q['id'][:4]}/{q['id']}.seq"
+        src += '<p class="source">'+a(record, 'Original definition, examples and formula (text)')+'</p>'
         src += '<p class="source">'+a('../?view=entries&q=binary+boards','All 100 board problems')+'</p>'
     if q['slug']:
         left = ('<h2>'+('Partial result' if q['status']=='Partial' else 'Answer')+'</h2><p>'+

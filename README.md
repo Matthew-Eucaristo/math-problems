@@ -26,6 +26,8 @@ problems/
 
 One [transfer matrix proof and two independent checks](problems/binary-neighbor-recurrences/) establish the start and minimum order of 100 empirical OEIS recurrences. These 2018 sequences by R. H. Hardin have 95 different coefficient lists. The [audit](docs/research-audit.md) explains how they were checked and the limits of the literature search.
 
+[Download the 100-board offline edition](https://matthew-eucaristo.github.io/math-problems/binary-boards.zip). Extract the files and open `index.html` to explore the boards and read the proof. The archive includes the two checkers and a CSV table. Rebuild it with Pandoc and `python3 -IB scripts/build_board_bundle.py`.
+
 The Proof Index now lists **662 entries**. Its 320 questions include 205 answers (including earlier work with attribution), 42 partial results and 73 open questions here. The other 342 entries are series evaluated using one theorem. The 175 paper notes and 13 companion notes overlap these entries.
 
 ### 27 December 2026

@@ -128,7 +128,7 @@ function loadEntries({questions,papers},series) {
     el("#summary").textContent=questions.length+" research questions and "+series.length+
       " series evaluations using one theorem. Answers include prior work with attribution. ";
     el("#summary").append(link("100 binary board problems", "?view=entries&q=binary+boards"),
-      " share a transfer matrix proof.");
+      " share a transfer matrix proof. ", link("Download boards and code (ZIP)", "binary-boards.zip"));
     const rows=selected.map(e=>{
       const a=link(null,"explore/"+e.key+".html");
       a.className="entry catalog";
