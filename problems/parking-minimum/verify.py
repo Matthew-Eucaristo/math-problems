@@ -12,7 +12,8 @@ TABLE = [
     (75,['5463217','5463271']), (160,['65473218','65473281']),
     (351,['654873219','654873291']), (726,['765984321A','76598432A1']),
     (1600,['876A954321B','876A95432B1']), (3365,['876A954B3C21']),
-    (7326,['987BA654C3D21']), (15731,['987BA65DC2E431'])]
+    (7326,['987BA654C3D21']), (15731,['987BA65DC2E431']),
+    (33817,['A98CB765ED2F431'])]
 
 
 def forward(prefs):
@@ -91,7 +92,7 @@ def exp_upper(x):
 def main():
     z = Fraction(2,5)
     assert exp_upper(z+exp_upper(z)-1)/z < Fraction(247,100)**2
-    assert sum(v for v,_ in TABLE) == 29403
+    assert sum(v for v,_ in TABLE) == 63220
     for n,(v,words) in enumerate(TABLE[1:],1):
         if n<=8:
             exhaustive(n)
@@ -103,7 +104,7 @@ def main():
             assert all(forward(x)==p for x in histories)
         assert v <= average(n) < Fraction(247,100)**n
         print(n,v,' '.join(words))
-    print('All outcomes to 8, direct simulation to 7, each listed witness to 14. Run C++ for larger lower bounds.')
+    print('All outcomes to 8, direct simulation to 7, each listed witness to 15. Run C++ for larger lower bounds.')
 
 
 if __name__ == '__main__':

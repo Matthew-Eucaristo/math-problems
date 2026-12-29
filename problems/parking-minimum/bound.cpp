@@ -14,7 +14,7 @@ struct Entry {
     unsigned value;
 };
 constexpr int limit = 15;
-constexpr Word table_size = Word{1} << 25;
+constexpr Word table_size = Word{1} << 26;
 std::unique_ptr<Entry[]> table;
 unsigned minimums[limit+1] = {1};
 long long nodes = 0;
@@ -28,7 +28,7 @@ unsigned bound(int n, int k, Word w) {
     if (!w) return k < length ? minimums[k] : 0;
     // The last word of length 15 is never stored.
     Word key = w | (Word(n) << 60) | (Word(k) << 56);
-    Word h = ((key ^ (key >> 32)) * 0x9e3779b97f4a7c15ULL) >> (64-25);
+    Word h = ((key ^ (key >> 32)) * 0x9e3779b97f4a7c15ULL) >> (64-26);
     Entry& entry = table[h];
     if (k <= limit-1 && entry.key == key) return entry.value;
     unsigned total = 0;
@@ -71,7 +71,7 @@ int main(int argc, char** argv) {
     descending = argc > 2 && std::string(argv[2]) == "descending";
     table = std::make_unique<Entry[]>(table_size);
     // Upper bounds only. Each bound must be witnessed, or the run fails.
-    const unsigned caps[] = {1,1,2,4,8,17,36,75,160,351,726,1600,3365,7326,16104,35721};
+    const unsigned caps[] = {1,1,2,4,8,17,36,75,160,351,726,1600,3365,7326,15731,33817};
     for (length=1;length<=last;++length) {
         nodes = 0;
         best = caps[length];

@@ -1,8 +1,8 @@
-# The rarest parking orders through fourteen cars
+# The rarest parking orders through fifteen cars
 
 **Q363 · partial result.** In backgammon parking each arriving car takes its preference. A displaced occupant moves to the first vacancy. [Clifton, Harris and Khaqan, Question 5.1 and Table 1](https://arxiv.org/pdf/2611.29890v1#page=27) ask for the minimum $L_n$ of the number of preference lists producing an order of $n$ cars and for all orders attaining it. Their table ends at ten cars.
 
-Here are the next four proposed exact values. The entries in an order are car labels read from the first parking spot to the last. There are two minimizers at each size from six through eleven. **There is just one at twelve.**
+Here are the next five proposed exact values. The entries in an order are car labels read from the first parking spot to the last. There are two minimizers at each size from six through eleven. **There is just one at each size from twelve through fifteen.**
 
 | Cars | Minimum | All minimizing orders |
 |---:|---:|---|
@@ -10,11 +10,12 @@ Here are the next four proposed exact values. The entries in an order are car la
 | 12 | 3,365 | 8 7 6 10 9 5 4 11 3 12 2 1 |
 | 13 | 7,326 | 9 8 7 11 10 6 5 4 12 3 13 2 1 |
 | 14 | 15,731 | 9 8 7 11 10 6 5 13 12 2 14 4 3 1 |
+| 15 | 33,817 | 10 9 8 12 11 7 6 5 14 13 2 15 4 3 1 |
 
 We also obtain
 $$
  L_n < 2.47^n \quad(n\ge1),\qquad
- L_n \ge 29403\cdot 2^{n-15}\quad(n\ge15).
+ L_n \ge 63220\cdot 2^{n-16}\quad(n\ge16).
 $$
 The upper bound sharpens the $e^n$ estimate in [Remark 4](https://arxiv.org/pdf/2611.29890v1#page=15). The lower bound inserts the finite table into the recurrence used in the paper. Neither bound determines the minimum for general $n$.
 
@@ -51,7 +52,7 @@ $$
 $$
 Omit the last term when $N$ belongs to $P$. This proves by induction that the rest of the arrangement does not affect the count. See [Q367](https://matthew-eucaristo.github.io/math-problems/explore/q367.html) for a worked example.
 
-If $P$ has length $k$, then $F(N,P)\ge L_k$. Let all cars beyond the gap request their own spots directly, and run any successful history on the $k$ active cars in their relative arrival order. Applying this observation to each reopening on a full street gives $L_n\ge\sum_{k=0}^{n-1}L_k$, where $L_0=1$. Through 14 the minima sum to 29,403. Iterating proves the stated lower bound.
+If $P$ has length $k$, then $F(N,P)\ge L_k$. Let all cars beyond the gap request their own spots directly, and run any successful history on the $k$ active cars in their relative arrival order. Applying this observation to each reopening on a full street gives $L_n\ge\sum_{k=0}^{n-1}L_k$, where $L_0=1$. Through 15 the minima sum to 63,220. Iterating proves the stated lower bound.
 
 ## Why the finite search cannot discard a winner
 
@@ -69,5 +70,5 @@ The sum remains a lower bound even when different branches achieve their minima 
 ## Independent checks and limits
 
 * `python3 -IB verify.py` parks the cars forward for all words through seven, checks all orders through eight and tests the restricted average. For **every displayed order** it physically reopens spots, enumerates the distinct preference lists and runs every list forward. This confirms attainability. The claim of minimality for the larger sizes requires the C++ search.
-* Compile with `c++ -O3 -std=c++17 bound.cpp -o bound` and run `./bound 14 descending`. It uses about 512 MiB for a fixed-size cache. Run `./bound 14` for the other branching order. Sizes are solved in order from one. The programs write A through E for car labels 10 through 14.
-* A separate [dense.cpp](dense.cpp) evaluates **all** permutations without pruning. It indexes every shorter injective word by its lexicographic rank, updating the rank for every possible replacement of the largest label. It checks both the permutation count and the sum of the preimage sizes, which must be $n^n$. Compile with `c++ -O3 -std=c++17 dense.cpp -o dense`. Try `./dense 11` first. The full `./dense 13` needs about 5.3 GiB and visits all 6,227,020,800 orders at size thirteen. It agrees on every minimum and tie through thirteen. At fourteen only the pruned approach is used.
+* Compile with `c++ -O3 -std=c++17 bound.cpp -o bound` and run `./bound 15 descending`. It uses about 1 GiB for a fixed-size cache. Run `./bound 15` for the other branching order. Sizes are solved in order from one. The programs write A through F for car labels 10 through 15. For fifteen cars both orders find exactly one winner. The descending search visits 1,442,560,865 nodes at that size and the other visits 1,560,267,093. For a short replay use 11 in place of 15.
+* A separate [dense.cpp](dense.cpp) evaluates **all** permutations without pruning. It indexes every shorter injective word by its lexicographic rank, updating the rank for every possible replacement of the largest label. It checks both the permutation count and the sum of the preimage sizes, which must be $n^n$. Compile with `c++ -O3 -std=c++17 dense.cpp -o dense`. Try `./dense 11` first. The full `./dense 13` needs about 5.3 GiB and visits all 6,227,020,800 orders at size thirteen. It agrees on every minimum and tie through thirteen. At fourteen and fifteen only the pruned approach is used.
