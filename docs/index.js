@@ -130,6 +130,8 @@ function loadEntries({questions,papers},series) {
       b.setAttribute("aria-pressed",b.dataset.status===category);
     el("#summary").textContent=questions.length+" research questions and "+series.length+
       " series evaluations using one theorem. Answers include prior work with attribution. ";
+    el("#summary").append(link("Six results on graphs and box colorings", "?view=entries&q=Q338-Q343"),
+      " include a ",link("52-layer counterexample", "explore/q339.html"),". ");
     el("#summary").append(link("Baca rangkuman dalam bahasa Indonesia", "cerita/desember.html"), " · ");
     el("#summary").append(link("15 questions from five December papers", "?view=entries&q=Q323-Q337"),
       " include 14 proposed answers and one partial result. ");

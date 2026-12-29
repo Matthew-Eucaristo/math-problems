@@ -1,5 +1,170 @@
 [
   {
+    "id": "2612.43533",
+    "title": "Discounted domination and the limit points of its thresholds",
+    "authors": [
+      "Julian Allagan",
+      "Shanzhen Gao",
+      "Kevin Pereyra"
+    ],
+    "date": "2026-12-27",
+    "paperVersion": 1,
+    "slug": "jump-interval",
+    "name": "No gaps near zero for discounted domination thresholds",
+    "revision": "c5e2b63603f75498cd375f3f6ceeed426aa53e55",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Fix a degree of at least three and a discount between zero and one. Does the closure of the discounted domination jump thresholds on finite connected regular graphs contain a full interval starting at zero?",
+    "section": "Section 7 · second question",
+    "answer": "Yes, by a proposed proof using the fixed-slope tree family of Lemma 6.2. Every sufficiently small positive number is a limit of finite thresholds. The interval is in the closure, since the finite graphs give only countably many thresholds.",
+    "kind": "Proof",
+    "check": "Exact rational checks on 24 layered pieces and 8 tree cores, 1,120 interval comparisons and all 2,704 source placements in four completed graphs. The limiting argument is a written proof.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.43533"
+    ]
+  },
+  {
+    "id": "2611.19635",
+    "title": "Constructive and computational methods for extremal and near-extremal box colorings",
+    "authors": [
+      "Jeremy F. Alm",
+      "Alex Miller"
+    ],
+    "date": "2026-11-14",
+    "paperVersion": 1,
+    "slug": "box-52",
+    "name": "A box-free 5 × 7 × 52 grid",
+    "revision": "c5e2b63603f75498cd375f3f6ceeed426aa53e55",
+    "files": [
+      "README.md",
+      "verify.py",
+      "layers.txt"
+    ],
+    "question": "How many two-color layers of size 5 × 7 can we stack without making a box whose eight corners have the same color? The paper conjectures that 50 is the maximum.",
+    "section": "Section 6 · conjecture on N(5,7)",
+    "answer": "The exact maximum is 52. The published counting bound allows 420 colored rectangle positions and every layer needs at least eight. The construction uses 416 distinct positions, so it reaches the bound and disproves the conjecture in version 1.",
+    "kind": "Counterexample",
+    "check": "The 14 seeds reproduce the full 52-layer text file. The checker tests all 416 marks for repetitions, then separately reads the eight corners of all 278,460 boxes.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2611.19635"
+    ]
+  },
+  {
+    "id": "2611.19635",
+    "title": "Constructive and computational methods for extremal and near-extremal box colorings",
+    "authors": [
+      "Jeremy F. Alm",
+      "Alex Miller"
+    ],
+    "date": "2026-11-14",
+    "paperVersion": 1,
+    "slug": "fano-stack",
+    "name": "Forty-two layers from seven triples",
+    "revision": "c5e2b63603f75498cd375f3f6ceeed426aa53e55",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Can a 7 × 7 stack really reach the upper bound of 42 layers without a monochromatic box?",
+    "section": "Table 3 · the 7 × 7 base",
+    "answer": "Yes. The first 21 layers use every possible zero rectangle exactly once. Their 21 color reversals use every one rectangle exactly once. The counting bound rules out a 43rd layer.",
+    "kind": "Proof",
+    "check": "The script constructs all layers and checks each of 882 colored positions exactly once, then tests all 379,701 boxes.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2611.19635"
+    ]
+  },
+  {
+    "id": "2611.19635",
+    "title": "Constructive and computational methods for extremal and near-extremal box colorings",
+    "authors": [
+      "Jeremy F. Alm",
+      "Alex Miller"
+    ],
+    "date": "2026-11-14",
+    "paperVersion": 1,
+    "slug": "thin-stacks",
+    "name": "From six symbols to stacks with three or four rows",
+    "revision": "c5e2b63603f75498cd375f3f6ceeed426aa53e55",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "How tall can a box-free stack with three or four rows be when its width is between 7 and 12?",
+    "section": "Problem 3 · three and four rows through width 12",
+    "answer": "The maximum heights in order are 126, 84, 72, 67, 66 and 66 for either row count. The construction reaches the integer layer bound throughout the range. The proof compares the formula with the earlier grid construction of Fenner and coauthors.",
+    "kind": "Proof",
+    "check": "The verifier builds 54 schedules for 2 through 10 symbols. At six symbols it checks every pair of layers and rows in each binary grid.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2611.19635"
+    ]
+  },
+  {
+    "id": "2611.19635",
+    "title": "Constructive and computational methods for extremal and near-extremal box colorings",
+    "authors": [
+      "Jeremy F. Alm",
+      "Alex Miller"
+    ],
+    "date": "2026-11-14",
+    "paperVersion": 1,
+    "slug": "box-asymptotic",
+    "name": "How far below the random box count can a coloring go?",
+    "revision": "c5e2b63603f75498cd375f3f6ceeed426aa53e55",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "What fraction of all boxes must be monochromatic in a large two-colored cube? How much can one save compared with choosing every color independently?",
+    "section": "Problem 2 · box density",
+    "answer": "The limiting fraction 1/128 already follows from Cooper, Fenner and Purewal. The gap below the random mean has order n⁵. At sides n = 2ᵏ − 1, the relative saving times n lies asymptotically between 19 and 25. The exact coefficient remains open here.",
+    "kind": "Proof",
+    "check": "Direct box counts at sides 7, 15, 31 and 63, five independent ratio tables and rational comparisons. The limit is a previously known consequence. The bounds on the correction are derived in the note.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2611.19635"
+    ]
+  },
+  {
+    "id": "2611.19635",
+    "title": "Constructive and computational methods for extremal and near-extremal box colorings",
+    "authors": [
+      "Jeremy F. Alm",
+      "Alex Miller"
+    ],
+    "date": "2026-11-14",
+    "paperVersion": 1,
+    "slug": "first-layer-gap",
+    "name": "The first failure of the layer bound with three rows",
+    "revision": "c5e2b63603f75498cd375f3f6ceeed426aa53e55",
+    "files": [
+      "README.md",
+      "verify.py",
+      "words.txt"
+    ],
+    "question": "For three rows, what is the first width where counting all available colored rectangles gives a height that cannot be reached?",
+    "section": "Problem 3 · first unattainable layer bound",
+    "answer": "Width 17. The integer bound is 51 but at most 50 layers can work. Widths 13 through 16 reach 58, 54, 52 and 51. Together with Q341 this makes (3, 17) first in lexicographic order. The exact height at 17 is a separate question.",
+    "kind": "Proof",
+    "check": "The verifier checks four word certificates covering 215 layers and the corresponding binary grids. Q341 supplies the earlier widths. The parity argument rules out 51 at width 17.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2611.19635"
+    ]
+  },
+  {
     "id": "2612.38378",
     "title": "Convex extraction and boundary determinants of order-ideal polynomials, with applications to type A friezes and alternating sign matrices",
     "authors": [

@@ -1,5 +1,11 @@
 window.proofGuides = {
   "titles": {
+    "q338": "Do discounted domination thresholds leave gaps near zero?",
+    "q339": "52 layers beat a conjectured limit of 50",
+    "q340": "Seven triples build a 42-layer stack",
+    "q341": "Why three and four rows give the same heights",
+    "q342": "How much better than a random coloring?",
+    "q343": "Where does counting rectangles first fall short?",
     "q323": "How does a longer path fit in a smaller poset?",
     "q324": "When do all boundary coefficients stay nonnegative?",
     "q325": "Can an algebra have exactly five multiplicative bases?",
@@ -337,6 +343,24 @@ window.proofGuides = {
     "q322": "A318039 · n × 2 boards with 0, 2, 3, 4 different neighbors"
   },
   "notes": {
+    "jump-interval": [
+      "q338"
+    ],
+    "box-52": [
+      "q339"
+    ],
+    "fano-stack": [
+      "q340"
+    ],
+    "thin-stacks": [
+      "q341"
+    ],
+    "box-asymptotic": [
+      "q342"
+    ],
+    "first-layer-gap": [
+      "q343"
+    ],
     "convex-run-paths": [
       "q323"
     ],
@@ -1081,6 +1105,27 @@ window.proofGuides = {
     ]
   },
   "daily": [
+    {
+      "key": "q339",
+      "title": "52 layers beat a conjectured limit of 50",
+      "label": "Q339 · Combinatorics",
+      "status": "Answer",
+      "summary": "The exact maximum is 52. The published counting bound allows 420 colored rectangle positions and every layer needs at least eight. The construction uses 416 distinct positions, so it reaches the bound and disproves the conjecture in version 1."
+    },
+    {
+      "key": "q338",
+      "title": "Do discounted domination thresholds leave gaps near zero?",
+      "label": "Q338 · Graphs",
+      "status": "Answer",
+      "summary": "Yes, by a proposed proof using the fixed-slope tree family of Lemma 6.2. Every sufficiently small positive number is a limit of finite thresholds. The interval is in the closure, since the finite graphs give only countably many thresholds."
+    },
+    {
+      "key": "q343",
+      "title": "Where does counting rectangles first fall short?",
+      "label": "Q343 · Combinatorics",
+      "status": "Answer",
+      "summary": "Width 17. The integer bound is 51 but at most 50 layers can work. Widths 13 through 16 reach 58, 54, 52 and 51. Together with Q341 this makes (3, 17) first in lexicographic order. The exact height at 17 is a separate question."
+    },
     {
       "key": "q325",
       "title": "Can an algebra have exactly five multiplicative bases?",

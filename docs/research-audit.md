@@ -1,5 +1,26 @@
 # Proof Index research audit · 29 December 2026
 
+## Q338–Q343 · Discounted domination and box colorings
+
+[Six indexed results](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q338-Q343) come from **two source papers**. Several results treat one general problem. They have written arguments and executable checks. No formal verification, exhaustive priority search or peer review is implied.
+
+* [Q338](../problems/jump-interval/) answers the second question in [Allagan, Gao and Pereyra, Section 7](https://arxiv.org/pdf/2612.43533v1#page=21). The proof relies on their Lemma 6.2 and adapts the forcing argument of Lemma 6.3. It adds a layer recurrence with overlapping forcing ranges and a uniform bound on the effect of one branch. Rational calculations check finite examples. The existence of a whole interval in the closure uses the written limit argument. The first question, about finite attainment of a volume ratio, remains separate.
+* [Q339](../problems/box-52/), [Q340](../problems/fano-stack/), [Q341](../problems/thin-stacks/) and [Q343](../problems/first-layer-gap/) address [Alm and Miller, Problem 3](https://arxiv.org/pdf/2611.19635v1#page=14). The 52-layer certificate refutes the specific [Section 6 conjecture](https://arxiv.org/pdf/2611.19635v1#page=8), compared with the authors’ [50-layer example](https://github.com/algorithmachine/box-free-colorings/blob/main/README.txt). The 42-layer result uses a Fano plane. Thin grids reduce to six-symbol rectangle avoidance. The earlier grid construction of [Fenner et al., Theorem 3.6](https://arxiv.org/pdf/1005.3750v2#page=16) already gives some of these heights. The first failure is in lexicographic order. Its parity obstruction also illustrates Problem 5. We leave the classification of arbitrary bases open.
+* [Q342](../problems/box-asymptotic/) treats [Problem 2](https://arxiv.org/pdf/2611.19635v1#page=13). The leading limit follows from [Cooper et al., Theorem 3.1](https://arxiv.org/pdf/0810.3019v1#page=4). The additional estimates concern the order of the saving and its coefficient along a subsequence. The exact coefficient and the minimum at side 11 are unresolved here.
+
+Searches on arXiv used the authors, “discounted domination”, “monochromatic boxes”, “box-free”, “rectangle-free” and “grid coloring”, among related terms. These searches and the authors’ certificate list are limited checks against duplication. The four linked arXiv editions matched the unversioned downloads byte for byte on 29 December 2026. The two primary PDF SHA-256 values are below.
+
+```text
+d20f22784d54f6fadb59716678860883aa258b94917893216058987293fa91a3  2612.43533v1.pdf
+3009ee3d1040575d49e8e4cde40deb0c2ba0022b68875fc8e93a5d5b317c314f  2611.19635v1.pdf
+```
+
+Run all six checks from the root with the standard library.
+
+```sh
+python3 -IB scripts/check_research.py jump-interval box-52 fano-stack thin-stacks box-asymptotic first-layer-gap
+```
+
 ## Q323–Q337 · Five December preprints
 
 The [15 questions](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q323-Q337) have **14 proposed answers and one partial result** in ten notes. The question numbers here specify the claims. A question and its equivalent conjecture count once. Multiple applications of one construction are labelled. None of the ten notes claims Lean verification, peer review, priority or acceptance by an upstream project.

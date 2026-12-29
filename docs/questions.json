@@ -2,6 +2,27 @@
   "date": "2026-12-29",
   "papers": [
     {
+      "id": "2612.43533",
+      "title": "Discounted domination and the limit points of its thresholds",
+      "authors": [
+        "Julian Allagan",
+        "Shanzhen Gao",
+        "Kevin Pereyra"
+      ],
+      "date": "2026-12-27",
+      "paperVersion": 1
+    },
+    {
+      "id": "2611.19635",
+      "title": "Constructive and computational methods for extremal and near-extremal box colorings",
+      "authors": [
+        "Jeremy F. Alm",
+        "Alex Miller"
+      ],
+      "date": "2026-11-14",
+      "paperVersion": 1
+    },
+    {
       "id": "2612.38378",
       "title": "Convex extraction and boundary determinants of order-ideal polynomials, with applications to type A friezes and alternating sign matrices",
       "authors": [
@@ -868,6 +889,96 @@
     }
   ],
   "questions": [
+    {
+      "id": "2612.43533",
+      "version": 1,
+      "number": 338,
+      "page": 21,
+      "section": "Section 7 · second question",
+      "group": "Graphs",
+      "round": 14,
+      "recent": true,
+      "status": "Answer",
+      "slug": "jump-interval",
+      "question": "Fix a degree of at least three and a discount between zero and one. Does the closure of the discounted domination jump thresholds on finite connected regular graphs contain a full interval starting at zero?",
+      "why": "One graph forces an optimal placement of sources. Changing just one branch of a tree at a time lets the attainable intervals overlap. A separate recurrence makes the forcing ranges overlap too.",
+      "test": "Yes, by a proposed proof using the fixed-slope tree family of Lemma 6.2. Every sufficiently small positive number is a limit of finite thresholds. The interval is in the closure, since the finite graphs give only countably many thresholds."
+    },
+    {
+      "id": "2611.19635",
+      "version": 1,
+      "number": 339,
+      "page": 8,
+      "section": "Section 6 · conjecture on N(5,7)",
+      "group": "Combinatorics",
+      "round": 14,
+      "recent": true,
+      "status": "Answer",
+      "slug": "box-52",
+      "question": "How many two-color layers of size 5 × 7 can we stack without making a box whose eight corners have the same color? The paper conjectures that 50 is the maximum.",
+      "why": "Two layers make a forbidden box exactly when the same rectangle appears in the same color twice. Move the rows and columns as well as swapping colors. This lets 14 patterns expand to 52 compatible layers.",
+      "test": "The exact maximum is 52. The published counting bound allows 420 colored rectangle positions and every layer needs at least eight. The construction uses 416 distinct positions, so it reaches the bound and disproves the conjecture in version 1."
+    },
+    {
+      "id": "2611.19635",
+      "version": 1,
+      "number": 340,
+      "page": 5,
+      "section": "Table 3 · the 7 × 7 base",
+      "group": "Combinatorics",
+      "round": 14,
+      "recent": true,
+      "status": "Answer",
+      "slug": "fano-stack",
+      "question": "Can a 7 × 7 stack really reach the upper bound of 42 layers without a monochromatic box?",
+      "why": "Use the seven triples of the Fano plane. Any two rows share exactly two zeros and one 1. Move their zero pair through every column pair by multiplying and translating modulo seven.",
+      "test": "Yes. The first 21 layers use every possible zero rectangle exactly once. Their 21 color reversals use every one rectangle exactly once. The counting bound rules out a 43rd layer."
+    },
+    {
+      "id": "2611.19635",
+      "version": 1,
+      "number": 341,
+      "page": 14,
+      "section": "Problem 3 · three and four rows through width 12",
+      "group": "Combinatorics",
+      "round": 14,
+      "recent": true,
+      "status": "Answer",
+      "slug": "thin-stacks",
+      "question": "How tall can a box-free stack with three or four rows be when its width is between 7 and 12?",
+      "why": "One symbol specifies a same-color pair among the top three cells of a column. Divide pairs of positions into matchings of equal size, then assign the six symbols by coloring a bipartite graph.",
+      "test": "The maximum heights in order are 126, 84, 72, 67, 66 and 66 for either row count. The construction reaches the integer layer bound throughout the range. The proof compares the formula with the earlier grid construction of Fenner and coauthors."
+    },
+    {
+      "id": "2611.19635",
+      "version": 1,
+      "number": 342,
+      "page": 13,
+      "section": "Problem 2 · box density",
+      "group": "Combinatorics",
+      "round": 14,
+      "recent": true,
+      "status": "Answer",
+      "slug": "box-asymptotic",
+      "question": "What fraction of all boxes must be monochromatic in a large two-colored cube? How much can one save compared with choosing every color independently?",
+      "why": "Count pairs of slices twice agreeing in one color. In the other direction, balance the colors on each line. An explicit array indexed by nonzero field elements gives a larger saving at selected sizes.",
+      "test": "The limiting fraction 1/128 already follows from Cooper, Fenner and Purewal. The gap below the random mean has order n⁵. At sides n = 2ᵏ − 1, the relative saving times n lies asymptotically between 19 and 25. The exact coefficient remains open here."
+    },
+    {
+      "id": "2611.19635",
+      "version": 1,
+      "number": 343,
+      "page": 14,
+      "section": "Problem 3 · first unattainable layer bound",
+      "group": "Combinatorics",
+      "round": 14,
+      "recent": true,
+      "status": "Answer",
+      "slug": "first-layer-gap",
+      "question": "For three rows, what is the first width where counting all available colored rectangles gives a height that cannot be reached?",
+      "why": "At width 17, equality forces a specified symbol to occur twice or three times per layer. It then consumes one or three position pairs. An odd number of these odd contributions cannot add to 136.",
+      "test": "Width 17. The integer bound is 51 but at most 50 layers can work. Widths 13 through 16 reach 58, 54, 52 and 51. Together with Q341 this makes (3, 17) first in lexicographic order. The exact height at 17 is a separate question."
+    },
     {
       "id": "2612.38378",
       "version": 1,

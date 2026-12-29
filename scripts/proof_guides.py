@@ -114,7 +114,74 @@ def roman_chart(kind):
     return f'<div class="vchoose">{controls}</div><div aria-live="polite">{views}</div>'
 
 
+def layer_chart(slug):
+    """Read the published grids so the interactive examples share their certificates."""
+    from itertools import combinations
+    root = HERE.parent
+    folder = (root/'problems' if (root/'problems').exists() else root)/slug
+    if slug == 'box-52':
+        layers = [b.splitlines() for b in (folder/'layers.txt').read_text().strip().split('\n\n')]
+    else:
+        layers = [[''.join(map(str, row)) for row in g]
+                  for g in runpy.run_path(str(folder/'verify.py'))['layers']()]
+    rows, cols = len(layers[0]), len(layers[0][0])
+    masks = [''.join(layer) for layer in layers]
+    marks = []
+    for a, b in combinations(range(rows), 2):
+        for i, j in combinations(range(cols), 2):
+            if len({layers[0][v][u] for v in (a, b) for u in (i, j)}) == 1:
+                marks.append((a,b,i,j))
+    top, bottom, left, right = marks[0]
+    cells = ''
+    for i in range(rows):
+        for j in range(cols):
+            x, y = 30 + 40*j, 30 + i*40
+            bit = int(layers[0][i][j])
+            color = '#17614f' if bit else '#f9fffa'
+            text = 'white' if bit else '#13243a'
+            cells += (f'<g data-cell="{i*cols+j}"><rect x="{x}" y="{y}" width="33" height="33" '
+                      f'rx="6" fill="{color}" stroke="#96b4aa"/><text x="{x+16.5}" y="{y+22}" '
+                      f'style="fill:{text}">{bit}</text></g>')
+    ticks = ''.join(f'<text x="{46+j*40}" y="19">{j}</text>' for j in range(cols))
+    ticks += ''.join(f'<text x="15" y="{52+i*40}">{i}</text>' for i in range(rows))
+    box = (f'<rect data-frame="" x="{29+40*left}" y="{29+40*top}" width="{35+40*(right-left)}" '
+           f'height="{35+40*(bottom-top)}" fill="none" stroke="#e05b23" stroke-width="4" rx="7"/>')
+    title = (f'Layer 1 of {len(layers)} · rectangle 1 of {len(marks)} · rows {top} and {bottom} '
+             f'· columns {left} and {right} · color {layers[0][top][left]}')
+    image = svg(title,ticks+cells+box,40+40*rows)
+    return (f'<div data-layers="{",".join(masks)}" data-cols="{cols}">{image}'
+            f'<label>Layer<input type="range" data-level max="{len(layers)}" min="1" value="1"></label>'
+            f'<label>Rectangle<input type="range" data-mark max="{len(marks)}" min="1" value="1"></label>'
+            f'<output aria-live="polite">{title}</output>'
+            f'<div class="vchoose"><button type="button" data-test-stack>Check all {len(layers)} layers</button></div>'
+            '<output data-result aria-live="polite"></output></div>')
+
+
+def interval_chart():
+    # In degree 4 and discount 4/5 the first forcing ranges are [2/57,1/13], [1/13,1/6].
+    x = 24 + 272*6/13
+    start = 24 + 272*12/57
+    graphic = ('<text x="160" y="21">Degree 4 · two forcing ranges</text>'
+               '<path d="M24 108H296" stroke="#859392" stroke-width="1.5"/>'
+               f'<rect data-first x="{x}" y="40" width="{296-x}" height="19" rx="4" fill="#14694f"/>'
+               f'<rect data-second x="{start}" y="78" width="{x-start}" height="19" rx="4" fill="#c94619"/>'
+               f'<line data-join x1="{x}" y1="32" x2="{x}" y2="112" stroke="#102e32" stroke-dasharray="4 2" stroke-width="2"/>'
+               '<text x="24" y="130">0</text><text data-end x="280" y="130">0.167</text>'
+               '<text data-touch x="160" y="159">Shared endpoint · 0.07692</text>')
+    return (svg('Two consecutive intervals meeting in degree four',graphic,170)
+            + '<label>Discount<input type="range" data-discount min="50" max="95" value="80"></label>'
+            + '<output>λ = 0.80 · the two ranges meet at 0.07692</output>')
+
+
 def chart(kind, data, key):
+    if kind == 'layers':
+        return layer_chart(data)
+    if kind == 'touch':
+        return interval_chart()
+    if kind == 'parity':
+        return (chart('compare', 'Goal=136;Nearest below=135;Nearest above=137', key)
+                + '<label>Layers with a triple<input type="range" min="0" max="51" data-triples value="42"></label>'
+                + '<output>42 triples and 9 pairs give 135 marks · 1 short</output>')
     if kind == 'bases':
         pts = [(160,25), (260,90), (160,155), (60,90)]
         lines = ''.join(f'<path d="M{x} {y}L{u} {v}" stroke="#67808c" stroke-width="2"/>'
@@ -258,7 +325,8 @@ def visual(key, case=None):
             return ''
         kind, data, tip = spec
         body = chart(kind, data, key)
-        heading = {'strip':'Try the rule · flip a bit', 'repairs':'Two minimal repairs · eight vertices',
+        heading = {'layers':'Move the sliders to inspect the stack',
+                   'touch':'When the endpoints meet', 'parity':'Can 51 odd counts total 136?', 'strip':'Try the rule · flip a bit', 'repairs':'Two minimal repairs · eight vertices',
                    'visits':'Visits per square · three centers', 'flow':'How the argument works', 'compare':'Cases side by side',
                    'rank':'Read left to right · height gives rank', 'root':'Read left to right · height gives rank',
                    'tail':'Heap size and winner', 'period':'Heap sizes one period apart',

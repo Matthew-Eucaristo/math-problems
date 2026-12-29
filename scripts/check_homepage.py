@@ -60,6 +60,10 @@ with sync_playwright() as p:
             actual = page.locator('.entry').evaluate_all('xs=>xs.map(x=>x.getAttribute("href"))')
             assert sorted(actual) == sorted('explore/'+key+'.html' for key, s in cards.items()
                                             if status in (s, 'All'))
+        page.click('#summary a[href*="Q338-Q343"]')
+        page.wait_for_selector('.catalog')
+        assert set(page.locator('.entry').evaluate_all('xs=>xs.map(x=>x.getAttribute("href"))')) == {
+            f'explore/q{i}.html' for i in range(338, 344)}
         page.click('#summary a[href*="Q323-Q337"]')
         page.wait_for_selector('.catalog')
         assert set(page.locator('.entry').evaluate_all('xs=>xs.map(x=>x.getAttribute("href"))')) == {

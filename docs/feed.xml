@@ -2,7 +2,13 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
 <title>Proof Index · Selected guides</title><id>https://matthew-eucaristo.github.io/math-problems/feed.xml</id>
 <link rel="self" href="https://matthew-eucaristo.github.io/math-problems/feed.xml"/><link href="https://matthew-eucaristo.github.io/math-problems/"/>
-<author><name>Matthew Eucaristo</name></author><updated>2026-12-29T09:00:00Z</updated>
+<author><name>Matthew Eucaristo</name></author><updated>2026-12-29T12:07:00Z</updated>
+<entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q339.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q339.html"/><updated>2026-12-29T12:07:00Z</updated>
+<title>52 layers beat a conjectured limit of 50</title><summary>Answer · The exact maximum is 52. The published counting bound allows 420 colored rectangle positions and every layer needs at least eight. The construction uses 416 distinct positions, so it reaches the bound and disproves the conjecture in version 1.</summary></entry>
+<entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q338.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q338.html"/><updated>2026-12-29T12:07:00Z</updated>
+<title>Do discounted domination thresholds leave gaps near zero?</title><summary>Answer · Yes, by a proposed proof using the fixed-slope tree family of Lemma 6.2. Every sufficiently small positive number is a limit of finite thresholds. The interval is in the closure, since the finite graphs give only countably many thresholds.</summary></entry>
+<entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q343.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q343.html"/><updated>2026-12-29T12:07:00Z</updated>
+<title>Where does counting rectangles first fall short?</title><summary>Answer · Width 17. The integer bound is 51 but at most 50 layers can work. Widths 13 through 16 reach 58, 54, 52 and 51. Together with Q341 this makes (3, 17) first in lexicographic order. The exact height at 17 is a separate question.</summary></entry>
 <entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q325.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q325.html"/><updated>2026-12-29T09:00:00Z</updated>
 <title>Can an algebra have exactly five multiplicative bases?</title><summary>Answer · Yes. Use a complete graph on k − 1 vertices. Its independent sets are the empty set and the k − 1 singletons. The construction uses 2k dimensions and excludes all other bases. The algebra need not be associative.</summary></entry>
 <entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q323.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q323.html"/><updated>2026-12-29T09:00:00Z</updated>

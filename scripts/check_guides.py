@@ -138,6 +138,54 @@ with sync_playwright() as pw:
                 assert (docs/(parsed.path[1:] or 'index.html')).is_file()
                 if parsed.fragment:
                     assert page.locator('#'+parsed.fragment).count() == 1
+        for q, count, rects in ((339, 52, 8), (340, 42, 21)):
+            page.goto(test+f'explore/q{q}.html')
+            panel = page.locator('[data-layers]')
+            raw = panel.get_attribute('data-layers').split(',')
+            assert len(raw) == count
+            if q == 339:
+                cert = (root/'problems/box-52/layers.txt').read_text().strip().split('\n\n')
+                assert raw == [s.replace('\n','') for s in cert]
+            visited = panel.evaluate("""(root,n) => {
+                const level=root.querySelector('[data-level]'), mark=root.querySelector('[data-mark]');
+                const move=(el,x)=>{el.value=x;el.dispatchEvent(new Event('input',{bubbles:true}))};
+                const output=[];
+                for(let i=1; i<=+level.max; i++){
+                  move(level,i);
+                  const actual=Array.from(root.querySelectorAll('[data-cell] text'),x=>x.textContent).join('');
+                  const picks=[];
+                  for(let j=1; j<=n; j++){
+                    move(mark,j);
+                    const r=root.querySelector('[data-frame]');
+                    const a=(r.y.baseVal.value-29)/40, b=a+(r.height.baseVal.value-35)/40;
+                    const u=(r.x.baseVal.value-29)/40, v=u+(r.width.baseVal.value-35)/40;
+                    picks.push([a,b,u,v]);
+                  }
+                  output.push([actual,picks]);
+                }
+                return output;
+            }""",rects)
+            seen = set()
+            for layer, (array, picks) in zip(raw, visited, strict=True):
+                assert array == layer
+                for a, b, u, v in picks:
+                    assert 0 <= a < b < len(layer)//7 and 0 <= u < v < 7
+                    colors = {array[r*7+c] for r in (a,b) for c in (u,v)}
+                    assert len(colors) == 1
+                    seen.add((a,b,u,v,colors.pop()))
+            assert len(seen) == count*rects
+            panel.locator('[data-test-stack]').click()
+            assert panel.locator('[data-result]').inner_text() == f'{len(seen)} distinct colored rectangles · 0 repeats'
+        page.goto(test+'explore/q338.html')
+        for percent in (50,70,80,95):
+            page.locator('[data-discount]').fill(str(percent))
+            a = 400/percent - 4
+            expected = 2/(a**3+8*a**2+15*a+2)
+            assert page.inner_text('.viz output').endswith(f'{expected:.5f}')
+        page.goto(test+'explore/q343.html')
+        for triples in (0,42,43,51):
+            page.locator('[data-triples]').fill(str(triples))
+            assert f'give {51+2*triples} marks' in page.inner_text('.viz output')
         page.goto(test+'explore/q325.html')
         for mask in range(16):
             for i in range(4):

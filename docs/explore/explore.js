@@ -117,6 +117,83 @@
   });
 })();
 
+// Jump thresholds and two-color stacks
+(() => {
+  function marks(layer, w) {
+    const found = [];
+    for (let a = 0; a < layer.length/w; a++)
+      for (let b = a+1; b < layer.length/w; b++)
+        for (let i = 0; i < w; i++)
+          for (let j = i+1; j < w; j++) {
+            const value = layer[a*w+i];
+            if (value === layer[a*w+j] && value === layer[b*w+i] && value === layer[b*w+j])
+              found.push([a, b, i, j, value]);
+          }
+    return found;
+  }
+  document.addEventListener('input', event => {
+    const target = event.target;
+    if (target.matches('.viz [data-discount]')) {
+      const fig = target.closest('.viz'), discount = Number(target.value)/100;
+      const a = 4/discount-4, d1 = 1+4*a+a*a, p2 = (3+a)*(1+a/2)-2;
+      const d2 = (3+a)*p2-2*(1+a/2);
+      const lower = 2/((4+a)*d2-2*p2);
+      const x = 24+272*d1/d2, start = 24+272*lower*d1;
+      for (const [selector, pos, size] of [['[data-first]',x,296-x],['[data-second]',start,x-start]]) {
+        const line = fig.querySelector(selector);
+        line.setAttribute('x', pos);
+        line.setAttribute('width', size);
+      }
+      for (const attr of ['x1','x2']) fig.querySelector('[data-join]').setAttribute(attr,x);
+      fig.querySelector('[data-touch]').textContent = 'Shared endpoint · '+(1/d2).toFixed(5);
+      fig.querySelector('[data-end]').textContent = (1/d1).toFixed(3);
+      fig.querySelector('output').textContent = 'λ = '+discount.toFixed(2)+' · the two ranges meet at '+(1/d2).toFixed(5);
+    }
+    if (target.matches('.viz [data-triples]')) {
+      const t = Number(target.value), fig = target.closest('.viz'), total = 51+2*t;
+      fig.querySelector('output').textContent = t+' triples and '+(51-t)+' pairs give '+total+
+        ' marks · '+Math.abs(136-total)+(total < 136 ? ' short' : ' over');
+    }
+    if (!target.matches('.viz [data-level], .viz [data-mark]')) return;
+    const root = target.closest('[data-layers]'), layers = root.dataset.layers.split(',');
+    const level = Number(root.querySelector('[data-level]').value), layer = layers[level-1];
+    const slots = marks(layer, Number(root.dataset.cols)), pick = root.querySelector('[data-mark]');
+    pick.max = slots.length;
+    const index = Number(pick.value);
+    const [a,b,i,j,value] = slots[index-1];
+    root.querySelectorAll('g[data-cell]').forEach(cell => {
+      const bit = layer[Number(cell.dataset.cell)];
+      cell.querySelector('rect').setAttribute('fill', bit === '1' ? '#17614f' : '#f9fffa');
+      const label = cell.querySelector('text');
+      label.textContent = bit;
+      label.style.fill = bit === '1' ? 'white' : '#13243a';
+    });
+    const frame = root.querySelector('[data-frame]');
+    for (const [key, v] of Object.entries({x:29+40*i, y:29+40*a, width:35+40*(j-i), height:35+40*(b-a)}))
+      frame.setAttribute(key,v);
+    const summary = 'Layer '+level+' of '+layers.length+' · rectangle '+index+' of '+slots.length+
+      ' · rows '+a+' and '+b+' · columns '+i+' and '+j+' · color '+value;
+    root.querySelector('output').textContent = summary;
+    root.querySelector('svg').setAttribute('aria-label', summary);
+    root.querySelector('title').textContent = summary;
+  });
+  document.addEventListener('click', event => {
+    const button = event.target.closest('[data-test-stack]');
+    if (!button) return;
+    const root = button.closest('[data-layers]'), used = new Set();
+    let repeats = 0;
+    for (const layer of root.dataset.layers.split(',')) {
+      for (const slot of marks(layer, Number(root.dataset.cols))) {
+        const key = slot.join(',');
+        if (used.has(key)) repeats++;
+        used.add(key);
+      }
+    }
+    root.querySelector('[data-result]').textContent =
+      used.size+' distinct colored rectangles · '+repeats+' repeats';
+  });
+})();
+
 // December paper examples
 (() => {
   document.addEventListener('click', event => {
