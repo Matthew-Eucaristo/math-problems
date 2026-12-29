@@ -1,4 +1,46 @@
-# Proof Index research audit · 28 December 2026
+# Proof Index research audit · 29 December 2026
+
+## Q323–Q337 · Five December preprints
+
+The [15 questions](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q323-Q337) have **14 proposed answers and one partial result** in ten notes. The question numbers here specify the claims. A question and its equivalent conjecture count once. Multiple applications of one construction are labelled. None of the ten notes claims Lean verification, peer review, priority or acceptance by an upstream project.
+
+| Index | Primary source | Scope and dependencies |
+|---|---|---|
+| Q323–324 | [Kogiso, pp. 11 and 14](https://arxiv.org/pdf/2612.38378v1#page=11) | Minimum order and classification of paths, then a weighted boundary formula. For the rigidity of a monotone segment we credit [Kogiso's later Lemma 5.5](https://arxiv.org/pdf/2612.42672v1#page=10). The new argument uses extreme displacements across runs. The second result uses the random-cluster expansion on a graph of contacts. |
+| Q325–330, Q334 and Q337 | [Kaygorodov, Khudoyberdiyev and Yusupov, pp. 29–37](https://arxiv.org/pdf/2612.38449v1#page=29) | Scalar multiples, strict products and quasi-multiplicative bases are distinct notions. Q329 answers Conjecture 9 alone. Q330 gives only the first embedding dimension. Q334 includes the least counterexample dimension. Q337 improves the universal upper bound, using a table independent of the law and allowing law-dependent scalars. The exact minimum is unknown here. |
+| Q331 | [Gowda, p. 10](https://arxiv.org/pdf/2612.32806v1#page=10) | A model for A116986 using Whitney's broken-circuit theorem and Zaslavsky's region count. The packet ordering is artificial. The verification uses the paper's threshold counts for larger dimensions. |
+| Q332–333 | [Tien, p. 18](https://arxiv.org/pdf/2612.35329v1#page=18) | A series with an explicit truncation error and a separate geometric bijection. The density uses the fixed-point denominator in [Yang, Section 5.2](https://arxiv.org/abs/1605.08739). The pairing requires a norm ball containing the indicated square. |
+| Q335–336 | [Mojallal, pp. 16–17](https://arxiv.org/pdf/2612.08785v1#page=16) | One operation proves both connected extensions. Base values come from Theorem 5.2. The code checks the fort certificates independently. The examples do not decide Question 6.3. |
+
+**Literature check.** Compared the source statements in the pinned PDFs against the index and reviewed relevant prior results in those papers. Searches of arXiv metadata included the titles, “multiplicative bases” with “degeneration”, “fractional zero forcing” with “connected”, “zero forcing” with “fort number”, “Farey” with “Yang” and “toric surfaces”, A116986, and “boundary determinants” with “convex”. The five source identifiers were absent from the previous catalog. These are candidates for further review. A title or abstract search can miss a differently phrased result, an unindexed article, an answer inside a paper, or a recent revision.
+
+**Unresolved cases.** For the separate three-symbol conjecture after Question 6, checking selected two-dimensional laws against candidate tables cannot certify that a table accepts every law. No universality conclusion in dimension two is counted. For Question 2 the one-line extension proves the bound for Nq but gives no matching bound for Nqm.
+
+**Reproduction.** Use Python 3.10+ with SymPy 1.14.0. For the site checks use Pandoc, Playwright and Chromium. The code checks finite instances and exact certificates. Each general argument must also be read.
+
+```sh
+python3 -IB scripts/check_research.py convex-run-paths weighted-asm-components basis-counts strict-magma multiplicative-loci threshold-blocks farey-density basis-cancellation connected-fort-gaps universal-table
+python3 -IB scripts/build_guides.py
+python3 -IB scripts/build_previews.py --papers-only
+python3 -IB scripts/build_story.py
+python3 -IB scripts/build_research.py
+python3 -IB scripts/check_reader.py
+python3 -IB scripts/check_guides.py
+python3 -IB scripts/check_homepage.py
+```
+
+**Source fingerprints.** For each identifier the unversioned and v1 PDFs compared byte for byte at retrieval. SHA-256 digests of the downloaded PDFs follow.
+
+```text
+49ce85eee16efdb196140c6f7666d3244597810971970e3c1fe3f0fc8b411624  2612.38378v1
+78972a98ba7c252655df400a1e2ddc8b825f36ac002094caee0a37a0da7b3712  2612.42672v1
+84bc8e0a093f4470dcd0f8880127312ffa43e55aff8f50976c71c54839b17844  2612.38449v1
+31afe60b83bc937dc870ae246abb8f224ea755df820c1bf64a38a5f254670ec8  2612.32806v1
+9fd36487fc7eadac377c11be53c5d8cb5c59e7e2637846f3b0f7b29e93b3fc4c  2612.35329v1
+81727ee1535822f4ea77a66eef6d67816387a56c5af1a5cf3b4eb6ce6e80a6ae  2612.08785v1
+```
+
+## Earlier review · 28 December 2026
 
 ## Q223–Q322 · Binary boards
 

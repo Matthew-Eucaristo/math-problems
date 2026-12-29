@@ -1,5 +1,20 @@
 window.proofGuides = {
   "titles": {
+    "q323": "How does a longer path fit in a smaller poset?",
+    "q324": "When do all boundary coefficients stay nonnegative?",
+    "q325": "Can an algebra have exactly five multiplicative bases?",
+    "q326": "One table that contains every product of dimension n",
+    "q327": "Can every scaled table be a limit of strict ones?",
+    "q328": "How much space do multiplicative tables occupy?",
+    "q329": "Can a limit lose even a quasi-multiplicative basis?",
+    "q330": "How many extra dimensions does an embedding need?",
+    "q331": "What does the square root count?",
+    "q332": "How often does a singular point survive?",
+    "q333": "A direct pairing between two kinds of rays",
+    "q334": "Can dropping one dimension destroy every basis of a given kind?",
+    "q335": "How far can fractional forcing exceed nullity?",
+    "q336": "Can forcing equal its fractional value yet exceed fort packing?",
+    "q337": "Can a universal table fit in fewer than n² symbols?",
     "q1": "Connecting partitions one point at a time",
     "q2": "How few points can freeze a partition?",
     "q3": "A disconnected graph below the cutoff",
@@ -322,6 +337,41 @@ window.proofGuides = {
     "q322": "A318039 · n × 2 boards with 0, 2, 3, 4 different neighbors"
   },
   "notes": {
+    "convex-run-paths": [
+      "q323"
+    ],
+    "weighted-asm-components": [
+      "q324"
+    ],
+    "basis-counts": [
+      "q325"
+    ],
+    "strict-magma": [
+      "q326",
+      "q327"
+    ],
+    "multiplicative-loci": [
+      "q328",
+      "q329",
+      "q330"
+    ],
+    "threshold-blocks": [
+      "q331"
+    ],
+    "farey-density": [
+      "q332",
+      "q333"
+    ],
+    "basis-cancellation": [
+      "q334"
+    ],
+    "connected-fort-gaps": [
+      "q335",
+      "q336"
+    ],
+    "universal-table": [
+      "q337"
+    ],
     "thin-lift": [
       "q2",
       "q3"
@@ -1031,6 +1081,27 @@ window.proofGuides = {
     ]
   },
   "daily": [
+    {
+      "key": "q325",
+      "title": "Can an algebra have exactly five multiplicative bases?",
+      "label": "Q325 · Algebra",
+      "status": "Answer",
+      "summary": "Yes. Use a complete graph on k − 1 vertices. Its independent sets are the empty set and the k − 1 singletons. The construction uses 2k dimensions and excludes all other bases. The algebra need not be associative."
+    },
+    {
+      "key": "q323",
+      "title": "How does a longer path fit in a smaller poset?",
+      "label": "Q323 · Words & orders",
+      "status": "Answer",
+      "summary": "Minimize two plus the total initial stock over feasible run labels. Every spare unit can go into any of four bins. This also counts every labelled embedding. For three runs of lengths 3, 3, 3 the minimum is 8. Lengthening the middle run by one drops it to 6."
+    },
+    {
+      "key": "q336",
+      "title": "Can forcing equal its fractional value yet exceed fort packing?",
+      "label": "Q336 · Graphs",
+      "status": "Answer",
+      "summary": "Yes. Join t copies of the paper’s 11-vertex graph to the same hub with two leaves. On 11t + 3 vertices we get Z* = Z = 1 + 2t and ft = 1 + t. The gap is t. The half-bound of Question 6.3 remains open here."
+    },
     {
       "key": "q263",
       "title": "Why do two past counts suffice?",

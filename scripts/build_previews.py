@@ -39,8 +39,16 @@ with sync_playwright() as pw:
     queue = [dict(key='index',title='Proof Index',status='Questions, proofs & examples')]+picks
     if '--boards-only' in sys.argv:
         queue = []
+    guides = runpy.run_path(str(ROOT/'scripts/proof_guides.py'))
+    batch = [dict(key='q'+str(q['number']),title=guides['examples'][str(q['number'])][0],
+                  status=q['status']+' · '+q['group'])
+             for q in json.loads((docs/'questions.json').read_text())['questions'] if q.get('round')==13]
+    if '--papers-only' in sys.argv:
+        queue, boards = [], []
+    elif '--boards-only' in sys.argv:
+        batch = []
     seen = set()
-    for row in queue+boards:
+    for row in batch+queue+boards:
         if row['key'] in seen:
             continue
         seen.add(row['key'])

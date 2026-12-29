@@ -118,8 +118,11 @@ function loadEntries({questions,papers},series) {
   function select() {
     const words=clean(search.value).split(" ");
     const q=search.value.trim().match(/^q\s*0*(\d+)$/i);
+    const range=search.value.trim().match(/^q(\d+)\s*[-–]\s*q?(\d+)$/i);
+    const inRange=range && new Set([...byNumber].filter(([n])=>n>=Number(range[1]) &&
+      n<=Number(range[2])).map(([,key])=>key));
     const selected=entries.filter(e=>(category==="All" || category===e.status) &&
-      (q ? e.key===byNumber.get(Number(q[1])) : words.every(w=>e.text.includes(w))));
+      (inRange ? inRange.has(e.key) : q ? e.key===byNumber.get(Number(q[1])) : words.every(w=>e.text.includes(w))));
     const n=selected.length;
     el("#count").textContent=n+" "+(n===1?"entry":"entries")+" / "+entries.length;
     el("#clear").hidden=!search.value && category==="All";
@@ -127,6 +130,9 @@ function loadEntries({questions,papers},series) {
       b.setAttribute("aria-pressed",b.dataset.status===category);
     el("#summary").textContent=questions.length+" research questions and "+series.length+
       " series evaluations using one theorem. Answers include prior work with attribution. ";
+    el("#summary").append(link("Baca rangkuman dalam bahasa Indonesia", "cerita/desember.html"), " · ");
+    el("#summary").append(link("15 questions from five December papers", "?view=entries&q=Q323-Q337"),
+      " include 14 proposed answers and one partial result. ");
     el("#summary").append(link("100 binary board problems", "?view=entries&q=binary+boards"),
       " share a transfer matrix proof. ", link("Download boards and code (ZIP)", "binary-boards.zip"));
     const rows=selected.map(e=>{

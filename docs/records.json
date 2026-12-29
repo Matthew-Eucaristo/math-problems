@@ -1,5 +1,275 @@
 [
   {
+    "id": "2612.38378",
+    "title": "Convex extraction and boundary determinants of order-ideal polynomials, with applications to type A friezes and alternating sign matrices",
+    "authors": [
+      "Takeyoshi Kogiso"
+    ],
+    "date": "2026-12-23",
+    "paperVersion": 1,
+    "slug": "convex-run-paths",
+    "name": "How can a longer path fit in a smaller ASM poset?",
+    "revision": "c2499c74937fc15c886486271aec79679cae212d",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "What is the smallest order of an alternating sign matrix poset that contains a specified oriented path as a convex induced subposet? Which embeddings work?",
+    "section": "Question 7.8",
+    "answer": "Minimize two plus the total initial stock over feasible run labels. Every spare unit can go into any of four bins. This also counts every labelled embedding. For three runs of lengths 3, 3, 3 the minimum is 8. Lengthening the middle run by one drops it to 6.",
+    "kind": "Proof",
+    "check": "Direct interval enumeration checks 1,785 counts against the run formula and checks 1,000 three-run minima. The proof uses the rigidity lemma in Kogiso’s follow-up.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.38378"
+    ]
+  },
+  {
+    "id": "2612.38378",
+    "title": "Convex extraction and boundary determinants of order-ideal polynomials, with applications to type A friezes and alternating sign matrices",
+    "authors": [
+      "Takeyoshi Kogiso"
+    ],
+    "date": "2026-12-23",
+    "paperVersion": 1,
+    "slug": "weighted-asm-components",
+    "name": "When do two boundary events reinforce one another?",
+    "revision": "c2499c74937fc15c886486271aec79679cae212d",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Does the connected-component formula for two boundary events extend to the reweighted alternating sign matrix polynomial Hₙ?",
+    "section": "§9, question (3)",
+    "answer": "Yes. A sum over connected pairs of owners gives the determinant. For positive weights and order at least three, all its coefficients in threshold variables are nonnegative exactly when v ≥ max(1,u). Two coefficients in order three force both inequalities.",
+    "kind": "Proof",
+    "check": "Exhaustive enumeration in orders three through five compares 1,050,810 determinant coefficients as polynomials in both weights. The formula for arbitrary order is proved in the note.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.38378"
+    ]
+  },
+  {
+    "id": "2612.38449",
+    "title": "Algebras with a multiplicative basis: 2-dimensional algebras, embeddings, and open questions",
+    "authors": [
+      "Ivan Kaygorodov",
+      "Abror Khudoyberdiyev",
+      "Ramziddin Yusupov"
+    ],
+    "date": "2026-12-23",
+    "paperVersion": 1,
+    "slug": "basis-counts",
+    "name": "Exactly five multiplicative bases, or any number you want",
+    "revision": "c2499c74937fc15c886486271aec79679cae212d",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Can a complex algebra have exactly k multiplicative bases up to reordering and rescaling, for any positive integer k?",
+    "section": "Question 5 and Conjecture 5",
+    "answer": "Yes. Use a complete graph on k − 1 vertices. Its independent sets are the empty set and the k − 1 singletons. The construction uses 2k dimensions and excludes all other bases. The algebra need not be associative.",
+    "kind": "Proof",
+    "check": "Table multiplication checks 16,933 choices on 76 labelled graphs. The argument excluding arbitrary additional complex bases is written.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.38449"
+    ]
+  },
+  {
+    "id": "2612.38449",
+    "title": "Algebras with a multiplicative basis: 2-dimensional algebras, embeddings, and open questions",
+    "authors": [
+      "Ivan Kaygorodov",
+      "Abror Khudoyberdiyev",
+      "Ramziddin Yusupov"
+    ],
+    "date": "2026-12-23",
+    "paperVersion": 1,
+    "slug": "strict-magma",
+    "name": "Embedding and degeneration give opposite answers",
+    "revision": "c2499c74937fc15c886486271aec79679cae212d",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Can every finite-dimensional complex algebra be embedded in an algebra whose basis products are always basis vectors? If basis products may be scalar multiples, can one always obtain the algebra as a limit of strict multiplication tables under changes of basis in the same dimension?",
+    "section": "Question 7 · Question 10 and Conjecture 10",
+    "answer": "Yes. A single finite multiplication table of size 1 + n + n⁴ works for all n-dimensional bilinear products. One extra absorbing element makes every table entry an actual basis vector. No, in every dimension n ≥ 2. Multiply y by the diagonal matrix with entries 1 through n and scale by the sum of the coordinates of x. This law has a multiplicative basis and a trivial stabilizer, but no strict basis.",
+    "kind": "Proof",
+    "check": "Python checks 108 embedding products and all 16 two-element magma tables. The proof of the orbit obstruction uses dimension theory.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.38449"
+    ]
+  },
+  {
+    "id": "2612.38449",
+    "title": "Algebras with a multiplicative basis: 2-dimensional algebras, embeddings, and open questions",
+    "authors": [
+      "Ivan Kaygorodov",
+      "Abror Khudoyberdiyev",
+      "Ramziddin Yusupov"
+    ],
+    "date": "2026-12-23",
+    "paperVersion": 1,
+    "slug": "multiplicative-loci",
+    "name": "How large is the locus of multiplicative tables?",
+    "revision": "c2499c74937fc15c886486271aec79679cae212d",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "How large is the closure of the complex algebra laws with a multiplicative basis, generally and under commutativity or anticommutativity? Is the general locus closed? Must a degeneration of a law with a multiplicative basis have a quasi-multiplicative basis in dimension at least three? What dimensions Nq and Nqm suffice to embed all laws in quasi-multiplicative ones and all quasi-multiplicative laws in multiplicative ones, respectively?",
+    "section": "Conjecture 3 · Conjecture 9 · Question 2",
+    "answer": "The dimensions are 2n² − n in general and (3n² − n)/2 for commutative laws when n ≥ 2, and 3n(n − 1)/2 for alternating laws when n ≥ 3. The general locus is neither dense nor closed for n ≥ 2. No. In every dimension n ≥ 3 a single multiplicative table degenerates to a counterexample. This settles the conjectured inclusion. Classifying all degenerations in Question 9 remains open here. Nq(n) = n + 1 for n ≥ 2, including the proposed extension to every n ≥ 4. The second dimension Nqm is unresolved here.",
+    "kind": "Proof",
+    "check": "Python checks 26 tangent ranks and 24 rational basis changes. The dimension argument and the obstruction hold in the stated ranges. Only the first function in Question 2 is determined.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.38449"
+    ]
+  },
+  {
+    "id": "2612.32806",
+    "title": "The Threshold-Function Sequences: Relations, New Terms and Independent Checks",
+    "authors": [
+      "Tejaswi Gowda"
+    ],
+    "date": "2026-12-20",
+    "paperVersion": 1,
+    "slug": "threshold-blocks",
+    "name": "A positive counting model for a square root",
+    "revision": "c2499c74937fc15c886486271aec79679cae212d",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "What objects count the coefficients of the square root of the generating function for half the Boolean threshold-function counts, OEIS A116986?",
+    "section": "§9, problem 5",
+    "answer": "Use a list of tokens, a balanced walk and integer labels on its vertices. The model gives 1, 1, 3, 23, 443 through size four. The grouping of four is explicit but depends on the chosen order.",
+    "kind": "Proof",
+    "check": "Exact linear algebra enumerates sets without broken circuits through dimension four. Convolution uses the paper’s threshold counts through dimension ten.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.32806"
+    ]
+  },
+  {
+    "id": "2612.35329",
+    "title": "Farey fractions, triangular numbers, and two conjectures of Yang on random toric surfaces",
+    "authors": [
+      "Doan Quang Tien"
+    ],
+    "date": "2026-12-21",
+    "paperVersion": 1,
+    "slug": "farey-density",
+    "name": "Counting gaps in a thinned fan and pairing two kinds of rays",
+    "revision": "c2499c74937fc15c886486271aec79679cae212d",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "After each ray is independently deleted with probability q, what is the limiting fraction of toric fixed points having index at least k? Can we pair index-one rays directly with rays of index at least three, and does the identity survive a change of norm?",
+    "section": "Question 7.2 · Question 7.3",
+    "answer": "For fixed 0 < q < 1 and k ≥ 2 the limit in probability is the sum of (1 − q)qʳ times the normalized area passing the determinant test for r deletions. Exact clipping and two tail estimates put the answer between 23.868% and 24.660% at q = 1/3 and k = 2. Yes for every norm ball containing the square [−2,2]². A low-index ray uses its predecessor as the direction. A high-index ray uses the predecessor minus itself. This gives an invertible pairing without induction.",
+    "kind": "Proof",
+    "check": "Rational clipping checks polygon areas and determinant recurrences. A separate enumeration pairs 31,000 pairs across 161 fans. Convergence in probability is proved in the text.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.35329"
+    ]
+  },
+  {
+    "id": "2612.38449",
+    "title": "Algebras with a multiplicative basis: 2-dimensional algebras, embeddings, and open questions",
+    "authors": [
+      "Ivan Kaygorodov",
+      "Abror Khudoyberdiyev",
+      "Ramziddin Yusupov"
+    ],
+    "date": "2026-12-23",
+    "paperVersion": 1,
+    "slug": "basis-cancellation",
+    "name": "Removing one dimension can destroy every multiplicative basis",
+    "revision": "c2499c74937fc15c886486271aec79679cae212d",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "If a direct sum of algebras admits a multiplicative basis, must its summands do so? What is the smallest obstruction?",
+    "section": "Question 8 and Conjecture 8",
+    "answer": "No. A four-dimensional strict table splits into an idempotent line and a three-dimensional summand with no multiplicative basis. This is minimal in total dimension. An annihilating line can always be removed.",
+    "kind": "Counterexample",
+    "check": "SymPy 1.14 checks four polynomial systems by exact elimination and tests the Fourier coordinates and all twelve Latin squares of order three. Minimality is proved by cases.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.38449"
+    ]
+  },
+  {
+    "id": "2612.08785",
+    "title": "On two open problems concerning fractional zero forcing",
+    "authors": [
+      "Seyed Ahmad Mojallal"
+    ],
+    "date": "2026-12-05",
+    "paperVersion": 1,
+    "slug": "connected-fort-gaps",
+    "name": "Connect the components without changing either gap",
+    "revision": "c2499c74937fc15c886486271aec79679cae212d",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Can the fractional zero forcing number Z* exceed the maximum nullity M by arbitrarily much on connected graphs? On connected graphs with fractional and ordinary zero forcing equal, can the zero forcing number Z exceed the maximum number of disjoint forts by arbitrarily much?",
+    "section": "Question 6.1 · Question 6.2",
+    "answer": "Yes. For t copies of the paper’s 17-vertex graph the resulting connected graph has 17t + 3 vertices, Z* = 1 + 10t/3 and M = 1 + 3t. The gap is t/3. Yes. Join t copies of the paper’s 11-vertex graph to the same hub with two leaves. On 11t + 3 vertices we get Z* = Z = 1 + 2t and ft = 1 + t. The gap is t. The half-bound of Question 6.3 remains open here.",
+    "kind": "Proof",
+    "check": "Exact fort and fractional certificates on both bases, 46 doubled graphs and 7,776 matrices over the field of three elements. The real nullity argument uses Theorem 5.2 of the source for the base value.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.08785"
+    ]
+  },
+  {
+    "id": "2612.38449",
+    "title": "Algebras with a multiplicative basis: 2-dimensional algebras, embeddings, and open questions",
+    "authors": [
+      "Ivan Kaygorodov",
+      "Abror Khudoyberdiyev",
+      "Ramziddin Yusupov"
+    ],
+    "date": "2026-12-23",
+    "paperVersion": 1,
+    "slug": "universal-table",
+    "name": "A universal multiplication table can use fewer than n² symbols",
+    "revision": "11f2c50d10f1126418e08fb1dd48b422051fab38",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Does one fixed binary table for embedding all n-dimensional complex algebras always need n² symbols if its scalar multipliers can vary?",
+    "section": "Question 6",
+    "answer": "No. For n ≥ 6 the table can save at least one symbol, and for n ≥ 8 it can save at least the integer part of n/8. For example 35 symbols suffice at n = 6. The exact minimum and the separate two-dimensional conjecture remain open here.",
+    "kind": "Counterexample",
+    "check": "SymPy 1.14 checks 614,038 ordered slots in seven routing tests, two Jordan examples and three dense laws under exact basis changes. General existence is proved in the text.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.38449"
+    ]
+  },
+  {
     "id": "2612.33352",
     "title": "Cost-Constrained Roman Reinforcement in Graphs",
     "authors": [

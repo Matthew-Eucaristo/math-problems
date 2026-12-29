@@ -1,6 +1,53 @@
 {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "papers": [
+    {
+      "id": "2612.38378",
+      "title": "Convex extraction and boundary determinants of order-ideal polynomials, with applications to type A friezes and alternating sign matrices",
+      "authors": [
+        "Takeyoshi Kogiso"
+      ],
+      "date": "2026-12-23",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.38449",
+      "title": "Algebras with a multiplicative basis: 2-dimensional algebras, embeddings, and open questions",
+      "authors": [
+        "Ivan Kaygorodov",
+        "Abror Khudoyberdiyev",
+        "Ramziddin Yusupov"
+      ],
+      "date": "2026-12-23",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.32806",
+      "title": "The Threshold-Function Sequences: Relations, New Terms and Independent Checks",
+      "authors": [
+        "Tejaswi Gowda"
+      ],
+      "date": "2026-12-20",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.35329",
+      "title": "Farey fractions, triangular numbers, and two conjectures of Yang on random toric surfaces",
+      "authors": [
+        "Doan Quang Tien"
+      ],
+      "date": "2026-12-21",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.08785",
+      "title": "On two open problems concerning fractional zero forcing",
+      "authors": [
+        "Seyed Ahmad Mojallal"
+      ],
+      "date": "2026-12-05",
+      "paperVersion": 1
+    },
     {
       "id": "2612.29453",
       "title": "Pure threshold words and Ochem's exponential growth conjecture",
@@ -821,6 +868,231 @@
     }
   ],
   "questions": [
+    {
+      "id": "2612.38378",
+      "version": 1,
+      "number": 323,
+      "page": 11,
+      "section": "Question 7.8",
+      "group": "Words & orders",
+      "round": 13,
+      "recent": true,
+      "status": "Answer",
+      "slug": "convex-run-paths",
+      "question": "What is the smallest order of an alternating sign matrix poset that contains a specified oriented path as a convex induced subposet? Which embeddings work?",
+      "why": "A monotone run moves units between two fixed bins. Test just the two extreme displacements across every pair of runs to exclude unintended comparisons.",
+      "test": "Minimize two plus the total initial stock over feasible run labels. Every spare unit can go into any of four bins. This also counts every labelled embedding. For three runs of lengths 3, 3, 3 the minimum is 8. Lengthening the middle run by one drops it to 6."
+    },
+    {
+      "id": "2612.38378",
+      "version": 1,
+      "number": 324,
+      "page": 14,
+      "section": "§9, question (3)",
+      "group": "Words & orders",
+      "round": 13,
+      "recent": true,
+      "status": "Answer",
+      "slug": "weighted-asm-components",
+      "question": "Does the connected-component formula for two boundary events extend to the reweighted alternating sign matrix polynomial Hₙ?",
+      "why": "Compare two triangles. When the upper end of one entry’s range touches the lower end of another, join the owners. Expand over subsets of those edges. Disconnected terms cancel in pairs.",
+      "test": "Yes. A sum over connected pairs of owners gives the determinant. For positive weights and order at least three, all its coefficients in threshold variables are nonnegative exactly when v ≥ max(1,u). Two coefficients in order three force both inequalities."
+    },
+    {
+      "id": "2612.38449",
+      "version": 1,
+      "number": 325,
+      "page": 34,
+      "section": "Question 5 and Conjecture 5",
+      "group": "Algebra",
+      "round": 13,
+      "recent": true,
+      "status": "Answer",
+      "slug": "basis-counts",
+      "question": "Can a complex algebra have exactly k multiplicative bases up to reordering and rescaling, for any positive integer k?",
+      "why": "Make each extra basis line admit exactly two choices. Products forbid selecting adjacent vertices together. The possible bases now correspond to independent sets of a graph.",
+      "test": "Yes. Use a complete graph on k − 1 vertices. Its independent sets are the empty set and the k − 1 singletons. The construction uses 2k dimensions and excludes all other bases. The algebra need not be associative."
+    },
+    {
+      "id": "2612.38449",
+      "version": 1,
+      "number": 326,
+      "page": 34,
+      "section": "Question 7",
+      "group": "Algebra",
+      "round": 13,
+      "recent": true,
+      "status": "Answer",
+      "slug": "strict-magma",
+      "question": "Can every finite-dimensional complex algebra be embedded in an algebra whose basis products are always basis vectors?",
+      "why": "Use one copy of the input for each structure constant. The second input selects the required coefficient and the multiplication table routes it to its output coordinate.",
+      "test": "Yes. A single finite multiplication table of size 1 + n + n⁴ works for all n-dimensional bilinear products. One extra absorbing element makes every table entry an actual basis vector."
+    },
+    {
+      "id": "2612.38449",
+      "version": 1,
+      "number": 327,
+      "page": 37,
+      "section": "Question 10 and Conjecture 10",
+      "group": "Algebra",
+      "round": 13,
+      "recent": true,
+      "status": "Answer",
+      "slug": "strict-magma",
+      "question": "If basis products may be scalar multiples, can one always obtain the algebra as a limit of strict multiplication tables under changes of basis in the same dimension?",
+      "why": "A strict basis would be permuted by an invertible left multiplication. Its eigenvalues could not have ratio two. A maximal orbit dimension also excludes a limit from another orbit.",
+      "test": "No, in every dimension n ≥ 2. Multiply y by the diagonal matrix with entries 1 through n and scale by the sum of the coordinates of x. This law has a multiplicative basis and a trivial stabilizer, but no strict basis."
+    },
+    {
+      "id": "2612.38449",
+      "version": 1,
+      "number": 328,
+      "page": 30,
+      "section": "Conjecture 3",
+      "group": "Algebra",
+      "round": 13,
+      "recent": true,
+      "status": "Answer",
+      "slug": "multiplicative-loci",
+      "question": "How large is the closure of the complex algebra laws with a multiplicative basis, generally and under commutativity or anticommutativity? Is the general locus closed?",
+      "why": "Count freely varying scalars and basis lines. To prove the upper bound sharp, keep only the differential outside each prescribed output line. Separate cyclic shifts for alternating products.",
+      "test": "The dimensions are 2n² − n in general and (3n² − n)/2 for commutative laws when n ≥ 2, and 3n(n − 1)/2 for alternating laws when n ≥ 3. The general locus is neither dense nor closed for n ≥ 2."
+    },
+    {
+      "id": "2612.38449",
+      "version": 1,
+      "number": 329,
+      "page": 37,
+      "section": "Conjecture 9",
+      "group": "Algebra",
+      "round": 13,
+      "recent": true,
+      "status": "Answer",
+      "slug": "multiplicative-loci",
+      "question": "Must a degeneration of a law with a multiplicative basis have a quasi-multiplicative basis in dimension at least three?",
+      "why": "Scale a string of vectors towards zero after changing the first vector. A Jordan block survives in the limit. Its invariant subspaces rule out both ways the quasi-multiplicative decomposition could work.",
+      "test": "No. In every dimension n ≥ 3 a single multiplicative table degenerates to a counterexample. This settles the conjectured inclusion. Classifying all degenerations in Question 9 remains open here."
+    },
+    {
+      "id": "2612.38449",
+      "version": 1,
+      "number": 330,
+      "page": 29,
+      "section": "Question 2",
+      "group": "Algebra",
+      "round": 13,
+      "recent": true,
+      "status": "Partial",
+      "slug": "multiplicative-loci",
+      "question": "What dimensions Nq and Nqm suffice to embed all laws in quasi-multiplicative ones and all quasi-multiplicative laws in multiplicative ones, respectively?",
+      "why": "One new annihilating direction gives a quasi-multiplicative decomposition. A law without such a decomposition cannot embed in the same dimension because that embedding would be an isomorphism.",
+      "test": "Nq(n) = n + 1 for n ≥ 2, including the proposed extension to every n ≥ 4. The second dimension Nqm is unresolved here."
+    },
+    {
+      "id": "2612.32806",
+      "version": 1,
+      "number": 331,
+      "page": 10,
+      "section": "§9, problem 5",
+      "group": "Combinatorics",
+      "round": 13,
+      "recent": true,
+      "status": "Answer",
+      "slug": "threshold-blocks",
+      "question": "What objects count the coefficients of the square root of the generating function for half the Boolean threshold-function counts, OEIS A116986?",
+      "why": "Cut sets of cube vertices at every position that no chosen string crosses. Group indecomposable blocks of length at least three into packets of four in lexicographic order.",
+      "test": "Use a list of tokens, a balanced walk and integer labels on its vertices. The model gives 1, 1, 3, 23, 443 through size four. The grouping of four is explicit but depends on the chosen order."
+    },
+    {
+      "id": "2612.35329",
+      "version": 1,
+      "number": 332,
+      "page": 18,
+      "section": "Question 7.2",
+      "group": "Geometry & numbers",
+      "round": 13,
+      "recent": true,
+      "status": "Answer",
+      "slug": "farey-density",
+      "question": "After each ray is independently deleted with probability q, what is the limiting fraction of toric fixed points having index at least k?",
+      "why": "Sort the gaps by the number r of deletions. Consecutive Farey denominators describe each gap by a region in a triangle. Windows with disjoint rays are independent.",
+      "test": "For fixed 0 < q < 1 and k ≥ 2 the limit in probability is the sum of (1 − q)qʳ times the normalized area passing the determinant test for r deletions. Exact clipping and two tail estimates put the answer between 23.868% and 24.660% at q = 1/3 and k = 2."
+    },
+    {
+      "id": "2612.35329",
+      "version": 1,
+      "number": 333,
+      "page": 18,
+      "section": "Question 7.3",
+      "group": "Geometry & numbers",
+      "round": 13,
+      "recent": true,
+      "status": "Answer",
+      "slug": "farey-density",
+      "question": "Can we pair index-one rays directly with rays of index at least three, and does the identity survive a change of norm?",
+      "why": "Fix a primitive direction and examine the last points of two parallel arithmetic progressions inside the ball. The same missing point signals the existence of each partner.",
+      "test": "Yes for every norm ball containing the square [−2,2]². A low-index ray uses its predecessor as the direction. A high-index ray uses the predecessor minus itself. This gives an invertible pairing without induction."
+    },
+    {
+      "id": "2612.38449",
+      "version": 1,
+      "number": 334,
+      "page": 35,
+      "section": "Question 8 and Conjecture 8",
+      "group": "Algebra",
+      "round": 13,
+      "recent": true,
+      "status": "Answer",
+      "slug": "basis-cancellation",
+      "question": "If a direct sum of algebras admits a multiplicative basis, must its summands do so? What is the smallest obstruction?",
+      "why": "Adjoin one element to a cyclic table on three symbols. The average of the original three gives an idempotent direction. In its complement only four candidate pairs of basis lines can occur in the product space.",
+      "test": "No. A four-dimensional strict table splits into an idempotent line and a three-dimensional summand with no multiplicative basis. This is minimal in total dimension. An annihilating line can always be removed."
+    },
+    {
+      "id": "2612.08785",
+      "version": 1,
+      "number": 335,
+      "page": 17,
+      "section": "Question 6.1",
+      "group": "Graphs",
+      "round": 13,
+      "recent": true,
+      "status": "Answer",
+      "slug": "connected-fort-gaps",
+      "question": "Can the fractional zero forcing number Z* exceed the maximum nullity M by arbitrarily much on connected graphs?",
+      "why": "Connect the disjoint copies to one hub with two leaves. The leaves give one extra minimal fort, and the kernel equations at the hub and leaves permit exactly one extra dimension.",
+      "test": "Yes. For t copies of the paper’s 17-vertex graph the resulting connected graph has 17t + 3 vertices, Z* = 1 + 10t/3 and M = 1 + 3t. The gap is t/3."
+    },
+    {
+      "id": "2612.08785",
+      "version": 1,
+      "number": 336,
+      "page": 17,
+      "section": "Question 6.2",
+      "group": "Graphs",
+      "round": 13,
+      "recent": true,
+      "status": "Answer",
+      "slug": "connected-fort-gaps",
+      "question": "On connected graphs with fractional and ordinary zero forcing equal, can the zero forcing number Z exceed the maximum number of disjoint forts by arbitrarily much?",
+      "why": "Every minimal fort stays inside an old component or is the pair of new leaves. Thus the minimum hitting number, maximum packing number and fractional optimum all increase by exactly one.",
+      "test": "Yes. Join t copies of the paper’s 11-vertex graph to the same hub with two leaves. On 11t + 3 vertices we get Z* = Z = 1 + 2t and ft = 1 + t. The gap is t. The half-bound of Question 6.3 remains open here."
+    },
+    {
+      "id": "2612.38449",
+      "version": 1,
+      "number": 337,
+      "page": 34,
+      "section": "Question 6",
+      "group": "Algebra",
+      "round": 13,
+      "recent": true,
+      "status": "Answer",
+      "slug": "universal-table",
+      "question": "Does one fixed binary table for embedding all n-dimensional complex algebras always need n² symbols if its scalar multipliers can vary?",
+      "why": "Shorten blocks of repeated coordinates. In a carefully chosen basis, the same output positions always vanish. Their unused slots pay for the shorter inputs without changing the table.",
+      "test": "No. For n ≥ 6 the table can save at least one symbol, and for n ≥ 8 it can save at least the integer part of n/8. For example 35 symbols suffice at n = 6. The exact minimum and the separate two-dimensional conjecture remain open here."
+    },
     {
       "id": "2612.34065",
       "version": 1,

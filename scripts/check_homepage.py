@@ -60,6 +60,13 @@ with sync_playwright() as p:
             actual = page.locator('.entry').evaluate_all('xs=>xs.map(x=>x.getAttribute("href"))')
             assert sorted(actual) == sorted('explore/'+key+'.html' for key, s in cards.items()
                                             if status in (s, 'All'))
+        page.click('#summary a[href*="Q323-Q337"]')
+        page.wait_for_selector('.catalog')
+        assert set(page.locator('.entry').evaluate_all('xs=>xs.map(x=>x.getAttribute("href"))')) == {
+            f'explore/q{i}.html' for i in range(323,338)}
+        page.click('[data-status="Partial"]')
+        assert page.locator('.entry').get_attribute('href') == 'explore/q330.html'
+        page.click('[data-status="All"]')
         for query, target in [('Q178', 'q178'), ('Q222', 'q222'), ('Q180', 'q180'), ('Q182', 'q182'),
                               ('Q221', 'q221'), ('Q220', 'q220'), ('Q13', 'q13'), ('Q218', 'q218'), ('Q219', 'q219'),
                               ('Q124', 'q124'), ('Q085', 'q85'), ('Q136', 'q175'),

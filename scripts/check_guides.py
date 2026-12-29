@@ -1,5 +1,6 @@
 """Audit every generated guide and run the interactive examples in Chromium."""
 from html import unescape
+from fractions import Fraction
 from math import exp, pi, fsum, isclose
 import json
 from pathlib import Path
@@ -29,8 +30,8 @@ index = (folder/'index.html').read_text()
 assert {p.stem for p in folder.glob('*.html')} == set(names)|{'index'}
 assert set(re.findall('href="([Aqn][^"]+)\\.html"', index)) == set(names)
 sitemap = [x.text for x in ET.parse(docs/'sitemap.xml').iterfind('.//{*}loc')]
-assert len(sitemap) == len(names)+3 == len(set(sitemap))
-assert set(sitemap) == {base,base+'research.html'} | {base+'explore/'+k+'.html' for k in set(names)|{'index'}}
+assert len(sitemap) == len(names)+4 == len(set(sitemap))
+assert set(sitemap) == {base,base+'research.html',base+'cerita/desember.html'} | {base+'explore/'+k+'.html' for k in set(names)|{'index'}}
 feed = ET.parse(docs/'feed.xml')
 picks = json.loads((docs/'guide-map.js').read_text().split(' = ',1)[1].strip()[:-1])['daily']
 assert [x.text for x in feed.iterfind('.//{*}entry/{*}id')] == [base+'explore/'+p['key']+'.html' for p in picks]
@@ -120,6 +121,45 @@ with sync_playwright() as pw:
         page.click('.viz button[data-color="2"]')
         assert '3 squares × 2 = 6' in page.inner_text('output')
         assert page.locator('.viz [aria-pressed=true]').count()==3
+        page.goto(test+'cerita/desember.html')
+        assert page.locator('section').count()==23
+        assert page.evaluate('document.documentElement.scrollWidth') <= width
+        page.locator('[data-run]').fill('4')
+        assert page.inner_text('#p1 output').endswith('orde 6')
+        page.locator('[data-vertex="4"]').click()
+        assert 'basis sah 5 dari 5' in page.inner_text('#p6 output')
+        page.locator('[data-vertex="1"]').click()
+        assert 'gagal' in page.inner_text('#p6 output')
+        page.locator('[data-hub]').fill('19')
+        assert '212 titik · selisih 19' in page.inner_text('#p17 output')
+        for href in page.locator('a').evaluate_all('xs=>xs.map(x=>x.href)'):
+            parsed = urlsplit(href)
+            if parsed.netloc=='test.invalid':
+                assert (docs/(parsed.path[1:] or 'index.html')).is_file()
+                if parsed.fragment:
+                    assert page.locator('#'+parsed.fragment).count() == 1
+        page.goto(test+'explore/q325.html')
+        for mask in range(16):
+            for i in range(4):
+                vertex = page.locator(f'[data-vertex="{i+1}"]')
+                if (vertex.get_attribute('aria-pressed')=='true') != bool(mask & (1<<i)):
+                    vertex.click()
+            label = page.inner_text('.viz output')
+            assert ('invalid' in label) == (mask.bit_count()>1), (mask,label)
+            if mask.bit_count() <= 1:
+                assert f'basis {mask.bit_length()+1} of 5' in label
+        page.goto(test+'explore/q323.html')
+        for n, order in enumerate([8,8,8,6,7,8,9,10,11,12],1):
+            page.locator('[data-run]').fill(str(n))
+            assert page.inner_text('.viz output').endswith('order '+str(order))
+        for q, size in [(335, 17), (336, 11)]:
+            page.goto(test+f'explore/q{q}.html')
+            for n in range(1,31):
+                page.locator('[data-hub]').fill(str(n))
+                gap = Fraction(n,3) if q==335 else Fraction(n)
+                assert f'{size*n+3} vertices · gap {gap}' in page.inner_text('.viz output')
+                values = list(map(Fraction, page.locator('.vrow strong').all_inner_texts()))
+                assert values == [1 + (3*n if q==335 else n) + gap, 1 + (3*n if q==335 else n)]
         page.goto(test+'explore/q81.html')
         assert 'Join z to b' in page.inner_text('.vpanel:visible output')
         page.click('button[data-panel="1"]')

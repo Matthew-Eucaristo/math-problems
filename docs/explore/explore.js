@@ -116,3 +116,40 @@
     strip.querySelector('.stripvalue').textContent = 'a('+n+') = '+a[n];
   });
 })();
+
+// December paper examples
+(() => {
+  document.addEventListener('click', event => {
+    const button = event.target.closest('.viz button[data-vertex]');
+    if (!button) return;
+    const box = button.closest('.viz');
+    button.setAttribute('aria-pressed', button.getAttribute('aria-pressed') !== 'true');
+    const selected = Array.from(box.querySelectorAll('[data-vertex][aria-pressed=true]'),
+                                b => Number(b.dataset.vertex));
+    const valid = selected.length <= 1;
+    box.querySelectorAll('circle').forEach((dot,i) => dot.setAttribute('fill',
+      selected.includes(i + 1) ? (valid ? '#94dfba' : '#ffac93') : 'white'));
+    box.querySelector('output').textContent =
+      (selected.length ? '{'+selected.join(', ')+'}' : 'Empty set') +
+      (valid ? ' · valid basis '+((selected[0] || 0)+1)+' of 5' : ' · invalid, two selected vertices share an edge');
+  });
+  document.addEventListener('input', event => {
+    const slider = event.target.closest('.viz input[data-run], .viz input[data-hub]');
+    if (!slider) return;
+    const box = slider.closest('.viz'), t = Number(slider.value);
+    const out = box.querySelector('output');
+    if (slider.hasAttribute('data-run')) {
+      out.textContent = '+++ '+'−'.repeat(t)+' +++ · order '+(t <= 3 ? 8 : t+2);
+      return;
+    }
+    const first = slider.dataset.hub === 'D';
+    const den = first ? 3 : 1, upper = first ? 3+10*t : 1+2*t, lower = first ? 3+9*t : 1+t;
+    const fmt = n => n%den === 0 ? String(n/den) : n+'/'+den;
+    box.querySelectorAll('.vrow').forEach((row,i) => {
+      const numerator = i === 0 ? upper : lower;
+      row.querySelector('strong').textContent = fmt(numerator);
+      row.querySelector('u').style.width = (100*numerator/upper)+'%';
+    });
+    out.textContent = t+(t===1?' copy':' copies')+' · '+((first?17:11)*t+3)+' vertices · gap '+fmt(upper-lower);
+  });
+})();

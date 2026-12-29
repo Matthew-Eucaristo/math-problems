@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jalurnya tambah panjang, kok tempatnya malah lebih kecil? · Math Problems</title>
+<link rel="canonical" href="https://matthew-eucaristo.github.io/math-problems/cerita/desember.html"><link rel="icon" href="../mark.svg">
+<meta name="description" content="Dari empat wadah koin ke 15 pertanyaan di lima makalah dan 100 teka-teki papan biner. Coba contohnya, lalu periksa bukti dan kodenya.">
+<meta property="og:type" content="article"><meta property="og:title" content="Jalurnya tambah panjang, kok tempatnya malah lebih kecil?">
+<meta property="og:description" content="Dari empat wadah koin ke 15 pertanyaan di lima makalah dan 100 teka-teki papan biner. Coba contohnya, lalu periksa bukti dan kodenya."><meta property="og:url" content="https://matthew-eucaristo.github.io/math-problems/cerita/desember.html">
+<meta property="og:image" content="https://matthew-eucaristo.github.io/math-problems/explore/q323.png"><meta name="twitter:card" content="summary_large_image">
+<style>.vfold>summary{color:#145d4b;font-weight:650}
+figure.viz{display:block;margin:1.25rem 0 1.5rem;padding:clamp(16px,3vw,28px);border:1px solid #ccdcd7;background:#f0f6f2;color:#13243a;border-radius:12px;font:normal 16px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+.viz .vlabel{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:#235b50;font-weight:750;margin:0 0 1.2rem}
+.viz figcaption{border-top:1px solid #c6d9d2;margin:20px 0 0;padding:14px 0 0;color:#224736;font-size:1rem}
+.viz svg{width:100%;max-width:445px;display:block;height:auto;margin:0 auto 12px}
+.viz svg text{font:15px system-ui;fill:#13243a;text-anchor:middle}
+.viz .vrow{display:flex;gap:12px;align-items:center;padding:8px 0;font-variant-numeric:tabular-nums}
+.viz .vrow>span{width:39%;flex-shrink:0}
+.viz .vrow i{background:#dae6df;height:14px;flex:auto;border-radius:4px}
+.viz .vrow u{display:block;height:100%;background:#14694f;border-radius:4px}
+.viz .vrow:nth-child(odd) u{background:#d74a23}
+.viz .vrow strong{margin-left:auto;text-align:right}
+.viz .vrow+.vrow{border-top:1px solid #d5e3da}
+.viz .vroute{counter-reset:step;list-style:none;padding:0;margin:0}
+.viz .vroute li{display:flex;align-items:center;gap:14px;position:relative;padding:10px 0;margin:0}
+.viz .vroute li:before{flex:0 0 34px;text-align:center;line-height:34px;counter-increment:step;content:counter(step);background:#12624c;color:white;font-weight:700;border-radius:50%;z-index:1}
+.viz .vroute li:last-child:before{background:#b33c17}
+.viz .vroute li:not(:last-child):after{position:absolute;top:50%;height:100%;left:16px;border-left:2px solid #a2beb3;content:""}
+.viz .vboard{display:grid;gap:5px;grid-template-columns:repeat(var(--cols),1fr);max-width:310px;margin:auto}
+.viz .vboard strong,.viz button,.viz .vchips span{font:bold 1rem/1.35 system-ui;text-align:center;color:#13243a;background:white;padding:11px 8px;border:1px solid #91aea5;border-radius:6px;margin:0}
+.viz button{cursor:pointer;min-height:44px}
+.viz button:hover{border-color:#12624c}
+.viz button[aria-pressed=true],.viz .vchips span:nth-child(odd){background:#12624c;color:white;border-color:#12624c}
+.viz .vchoose,.viz .vchips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.viz output{display:block;margin-top:14px;text-align:center;line-height:1.6;font-variant-numeric:tabular-nums}
+.viz label{display:block;font-weight:600}
+.viz input[type=range]{display:block;width:100%;height:32px;accent-color:#116247;margin:6px 0}
+.viz .vpanel{margin-top:14px}
+.viz .vpanel[hidden]{display:none}
+.viz .vvisits strong.chosen{background:#135d48;color:white}
+.viz .vvisits strong.empty{border:2px dashed #ac421d;background:#ffe7da;color:#812504}
+
+.strip{text-align:center}
+.stripboard{display:grid;grid-template-columns:repeat(var(--w),minmax(0,1fr));max-width:calc(var(--w)*58px);gap:4px;margin:auto}
+.viz .stripboard button{position:relative;display:grid;place-items:center;padding:0 4px 6px 0;height:50px;background:white;color:#13243a;border:1px solid #91aea5;border-radius:6px;font:700 21px/1 system-ui}
+.viz .stripboard button[aria-pressed=true]{background:#12624c;color:white;border-color:#12624c}
+.stripboard button small{position:absolute;right:3px;bottom:2px;font:650 12px/1 system-ui}
+.stripboard button:disabled{opacity:1;cursor:default;box-shadow:inset 0 0 0 2px #13243a}
+.viz .stripboard button[data-bit].outside{background:#ffdebd;color:#752508;border:2px dashed #9e3a12}
+.strip button[data-restore]{padding:4px 12px;background:transparent;color:#125c46;border:1px solid #79978f;border-radius:8px;font-size:15px;margin:6px auto 17px}
+.strip details{margin-top:15px;text-align:left}
+.strip details summary{cursor:pointer;color:#125c46;font-weight:600}
+.strip details p{margin:12px 0;line-height:1.6}
+.strip .stripvalue{margin:0;overflow-wrap:anywhere;font-weight:650}
+.strip label{font-size:15px}
+@media(max-width:440px){.viz .stripboard button{font-size:17px}.stripboard button small{font-size:11px;right:2px}}
+
+*{box-sizing:border-box}body{margin:0;background:#fbfaf6;color:#13243a;font:18px/1.68 system-ui,sans-serif}
+main,header,footer{max-width:760px;margin:auto;padding:0 clamp(16px,4vw,32px)}
+header{padding-block:24px 16px}header div,nav,footer{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+header div{justify-content:space-between;font-size:15px}header div a{display:flex;align-items:center;gap:10px}
+h1,h2{font:normal clamp(39px,7vw,68px)/1.07 Georgia,serif;letter-spacing:-.035em}
+h1{margin:46px 0 20px}h2{font-size:clamp(28px,5vw,39px);margin:40px 0 15px}
+a{color:#125f4e;text-underline-offset:4px;font-weight:630}nav,footer,.action{font-size:.9rem}
+nav{margin-top:26px}section{display:grid;grid-template-columns:2ch minmax(0,1fr);gap:clamp(12px,4vw,32px);padding:23px 0;border-top:1px solid #d2dcd7}
+section:target{border-top-color:#bf4423}.counter{color:#aa3b17;font:600 15px/2 monospace;text-decoration:none}
+section p{margin:0 0 1em}section p:last-child,figure.viz{margin-bottom:0}.viz{max-width:510px}
+footer{border-top:2px solid #13243a;padding-block:24px 60px}footer p{margin:0}
+</style></head>
+<body><header><div><a href="../"><img width="30" height="30" src="../mark.svg" alt="">Math Problems</a>
+<span>Matthew Eucaristo · 29 Desember 2026</span></div><h1>Jalurnya tambah panjang, kok tempatnya malah lebih kecil?</h1>
+<p>Dari empat wadah koin ke 15 pertanyaan di lima makalah dan 100 teka-teki papan biner. Coba contohnya, lalu periksa bukti dan kodenya.</p><nav aria-label="Daftar isi"><a href="#bagian-1">Empat wadah koin</a> <a href="#bagian-6">Ada berapa pilihan?</a> <a href="#bagian-13">Dari kubus ke kipas</a> <a href="#bagian-16">Satu pusat, dua daun</a> <a href="#bagian-18">Selisih empat papan</a> <a href="#bagian-22">Apa yang sudah diperiksa?</a></nav></header>
+<main><h2 id="bagian-1">Empat wadah koin</h2><section id="p1"><a class="counter" href="#p1" aria-label="Bagian 1">01</a><div><p>Aku punya satu pertanyaan yang agak ngeselin wkwk.</p><p>Kalau sebuah jalur dibikin LEBIH PANJANG, bisa nggak ukuran minimum tempat yang dibutuhin malah jadi LEBIH KECIL?</p><p>Coba buka ini, geser angka 3 ke 4. Hasilnya turun dari 8 ke 6 👇</p><a class="action" href="../explore/q323.html">Coba Q323 dan baca buktinya →</a><figure class="viz"><div class="vrow"><span>3 naik, 3 turun, 3 naik</span><i><u style="width:100.000%"></u></i><strong>8</strong></div><div class="vrow"><span>3 naik, 4 turun, 3 naik</span><i><u style="width:75.000%"></u></i><strong>6</strong></div><label>Panjang bagian turun<input type="range" data-run min="1" max="10" value="3"></label><output>+++ −−− +++ · orde 8</output><figcaption>Geser panjang bagian turun dari 3 ke 4.</figcaption></figure></div></section>
+<section id="p2"><a class="counter" href="#p2" aria-label="Bagian 2">02</a><div><p>Jalurnya kayak gini.</p><p>+++ −−− +++<br>+++ −−−− +++</p><p>Plus berarti naik satu langkah, minus berarti turun. Kita mau naruh jalur itu di struktur matematika yang namanya poset. Ada aturan tentang titik mana yang boleh saling dibandingkan.</p></div></section>
+<section id="p3"><a class="counter" href="#p3" aria-label="Bagian 3">03</a><div><p>Bayangin empat wadah. Tiap langkah mindahin satu koin antarwadah.</p><p>Kalau turunnya cuma 3, dua bagian naik tadi harus pakai total 6 koin. Pas turunnya 4, sebagian koin bisa dipakai lagi. Jadi cukup 4.</p><p>Orde matriksnya sama dengan jumlah koin + 2.</p></div></section>
+<section id="p4"><a class="counter" href="#p4" aria-label="Bagian 4">04</a><div><p>Ini Q323 di Math Problems, website yang aku bikin buat ngerjain soal matematika bareng AI.</p><p>Dari 5 paper Desember ini, kami tulis 14 usulan jawaban lengkap dan 1 hasil parsial. Di tiap soal ada link paper, argumen, dan kode buat dicek.</p><a class="action" href="../?view=entries&amp;q=Q323-Q337">Lihat semua 15 pertanyaan →</a></div></section>
+<section id="p5"><a class="counter" href="#p5" aria-label="Bagian 5">05</a><div><p>Di paper Kogiso yang sama, ada pertanyaan soal dua kejadian di matriks.</p><p>Kalau bobotnya diubah, kapan semua koefisien yang kita cek tetap ≥ 0?</p><p>Ternyata cukup dua syarat, v ≥ 1 dan v ≥ u. Dua-duanya sudah kelihatan di matriks 3 × 3.</p><a class="action" href="../explore/q324.html">Coba Q324 dan baca buktinya →</a></div></section>
+<h2 id="bagian-6">Ada berapa pilihan?</h2><section id="p6"><a class="counter" href="#p6" aria-label="Bagian 6">06</a><div><p>Yang ini bisa dicoba tanpa baca aljabarnya dulu.</p><p>Ada 4 titik. Semua pasangan titik tersambung. Kamu boleh pilih titik sebanyak apa pun asal nggak ada dua yang tersambung.</p><p>Ada berapa cara?</p><p>Kalau jawaban kamu 4, coba pikirin satu lagi 😭</p><a class="action" href="../explore/q325.html">Coba Q325 dan baca buktinya →</a><figure class="viz"><svg role="img" aria-label="Keempat titik saling terhubung" viewBox="0 0 320 180"><title>Keempat titik saling terhubung</title><path d="M260 90L160 25" stroke="#67808c" stroke-width="2"/><path d="M160 155L160 25" stroke="#67808c" stroke-width="2"/><path d="M160 155L260 90" stroke="#67808c" stroke-width="2"/><path d="M60 90L160 25" stroke="#67808c" stroke-width="2"/><path d="M60 90L260 90" stroke="#67808c" stroke-width="2"/><path d="M60 90L160 155" stroke="#67808c" stroke-width="2"/><circle cx="160" cy="25" r="19" stroke="#124a38" fill="white"/><text x="160" y="30">1</text><circle cx="260" cy="90" r="19" stroke="#124a38" fill="white"/><text x="260" y="95">2</text><circle cx="160" cy="155" r="19" stroke="#124a38" fill="white"/><text x="160" y="160">3</text><circle cx="60" cy="90" r="19" stroke="#124a38" fill="white"/><text x="60" y="95">4</text></svg><div class="vchoose"><button type="button" data-vertex="1" aria-pressed="false">Titik 1</button><button type="button" data-vertex="2" aria-pressed="false">Titik 2</button><button type="button" data-vertex="3" aria-pressed="false">Titik 3</button><button type="button" data-vertex="4" aria-pressed="false">Titik 4</button></div><output>Pilihan kosong · basis sah 1 dari 5</output><figcaption>Pilih satu titik, lalu coba tambahkan titik kedua.</figcaption></figure></div></section>
+<section id="p7"><a class="counter" href="#p7" aria-label="Bagian 7">07</a><div><p>Nggak milih apa pun juga sah. Jadi totalnya 5.</p><p>Nah, pertanyaan aslinya justru soal aljabar. Bisa nggak kita bikin aljabar yang punya persis 5 basis multiplikatif, setelah urutan dan skala diabaikan?</p><p>Caranya, tiap titik yang dipilih mengubah satu garis basis.</p></div></section>
+<section id="p8"><a class="counter" href="#p8" aria-label="Bagian 8">08</a><div><p>Kalau dua titik yang nyambung sama-sama dipilih, hasil kalinya keluar dari garis yang diizinkan. Itulah kenapa aturan graf tadi muncul.</p><p>Yang susah justru buktiin nggak ada basis lain yang kelewat. Begitu itu beres, konstruksinya bisa dipakai buat angka berapa pun.</p></div></section>
+<section id="p9"><a class="counter" href="#p9" aria-label="Bagian 9">09</a><div><p>Masih dari paper aljabar yang sama, satu tabel perkalian bisa menampung semua aljabar dimensi n kalau kita boleh menyesuaikan pengalinya.</p><p>Apa harus ada n² simbol? Buat n = 6, kami dapat cara pakai 35. Biasanya 36.</p><a class="action" href="../explore/q337.html">Coba Q337 dan baca buktinya →</a></div></section>
+<section id="p10"><a class="counter" href="#p10" aria-label="Bagian 10">10</a><div><p>Kalau semua pengalinya harus 1, satu tabel besar juga bisa menampung semuanya sebagai subaljabar.</p><p>Tapi lewat limit perubahan basis dalam dimensi yang sama, ada contoh yang gagal di dimensi 2.</p><a class="action" href="../explore/q326.html">Coba Q326 dan baca buktinya →</a></div></section>
+<section id="p11"><a class="counter" href="#p11" aria-label="Bagian 11">11</a><div><p>Q328 menghitung dimensi penutupan himpunan tabel multiplikatif. Di Q329, sifat basisnya bahkan bisa hilang saat diambil limit.</p><p>Q330 masih separuh jalan. Dari dua ukuran minimum yang ditanya, baru satu yang kami tentukan.</p><a class="action" href="../explore/q330.html">Coba Q330 dan baca buktinya →</a></div></section>
+<section id="p12"><a class="counter" href="#p12" aria-label="Bagian 12">12</a><div><p>Yang paling aneh buatku di aljabar ini Q334.</p><p>Ada tabel dimensi 4 yang perkaliannya rapi banget. Lepas satu komponen dimensi 1, sisanya malah nggak punya satu pun basis multiplikatif.</p><p>Empat juga dimensi total terkecil yang bisa kejadian.</p><a class="action" href="../explore/q334.html">Coba Q334 dan baca buktinya →</a></div></section>
+<h2 id="bagian-13">Dari kubus ke kipas</h2><section id="p13"><a class="counter" href="#p13" aria-label="Bagian 13">13</a><div><p>Terus ada barisan 1, 1, 3, 23, 443, …</p><p>Gowda tanya sebenarnya angka-angka ini menghitung apa. Kami dapat satu cara pakai kelompok titik kubus, langkah naik-turun, dan label angka.</p><p>Contoh ukuran 3 bisa dipecah jadi 1 + 6 + 16 = 23.</p><a class="action" href="../explore/q331.html">Coba Q331 dan baca buktinya →</a></div></section>
+<section id="p14"><a class="counter" href="#p14" aria-label="Bagian 14">14</a><div><p>Di Q332, tiap sinar pada kipas torik dihapus secara independen dengan peluang 1/3. Berapa proporsi titik tetap yang akhirnya singular?</p><p>Kami dapat batas untuk nilai limitnya, antara 23,868% dan 24,660%. Ada juga hitungan buat galatnya.</p><a class="action" href="../explore/q332.html">Coba Q332 dan baca buktinya →</a></div></section>
+<section id="p15"><a class="counter" href="#p15" aria-label="Bagian 15">15</a><div><p>Q333 dari paper Tien nanya kenapa dua kelompok sinar yang definisinya beda bisa sama banyak.</p><p>Kami dapat cara masangin satu per satu. Pas bentuk batas luarnya diganti, pasangan ini masih bekerja kalau bolanya cukup besar.</p><a class="action" href="../explore/q333.html">Coba Q333 dan baca buktinya →</a></div></section>
+<h2 id="bagian-16">Satu pusat, dua daun</h2><section id="p16"><a class="counter" href="#p16" aria-label="Bagian 16">16</a><div><p>Dua soal dari Mojallal punya satu kendala yang sama.</p><p>Kita udah punya banyak contoh graf yang terpisah-pisah. Gimana kalau semuanya harus tersambung?</p><p>Tambahin satu titik pusat yang nyambung ke semua titik lama. Terus kasih dua daun.</p></div></section>
+<section id="p17"><a class="counter" href="#p17" aria-label="Bagian 17">17</a><div><p>Dua daun itu penting banget. Ada empat angka yang mau dibandingkan dan semuanya naik tepat satu. Jadi selisihnya tetap.</p><p>Coba pilih 6 salinan. Di Q335 selisihnya 2, di Q336 selisihnya 6. Makin banyak salinan, makin besar selisihnya.</p><a class="action" href="../explore/q336.html">Coba Q336 dan baca buktinya →</a><figure class="viz"><svg role="img" aria-label="Contoh enam salinan. Garis ke satu salinan mewakili sambungan ke semua titiknya." viewBox="0 0 320 178"><title>Contoh enam salinan. Garis ke satu salinan mewakili sambungan ke semua titiknya.</title><path d="M160 64L35 125" stroke="#67808c" stroke-width="2"/><path d="M160 64L85 125" stroke="#67808c" stroke-width="2"/><path d="M160 64L135 125" stroke="#67808c" stroke-width="2"/><path d="M160 64L185 125" stroke="#67808c" stroke-width="2"/><path d="M160 64L235 125" stroke="#67808c" stroke-width="2"/><path d="M160 64L285 125" stroke="#67808c" stroke-width="2"/><path d="M119 20L160 64L201 20" fill="none" stroke="#67808c" stroke-width="2"/><circle cx="119" cy="20" r="10" fill="#df5a32"/><circle cx="201" cy="20" r="10" fill="#df5a32"/><circle cx="160" cy="64" r="14" fill="#12624c"/><rect x="16" y="109" width="38" height="32" rx="6" fill="#c3e4d7"/><text x="35" y="130">E</text><rect x="66" y="109" width="38" height="32" rx="6" fill="#c3e4d7"/><text x="85" y="130">E</text><rect x="116" y="109" width="38" height="32" rx="6" fill="#c3e4d7"/><text x="135" y="130">E</text><rect x="166" y="109" width="38" height="32" rx="6" fill="#c3e4d7"/><text x="185" y="130">E</text><rect x="216" y="109" width="38" height="32" rx="6" fill="#c3e4d7"/><text x="235" y="130">E</text><rect x="266" y="109" width="38" height="32" rx="6" fill="#c3e4d7"/><text x="285" y="130">E</text><text x="160" y="166">6 salinan + pusat + 2 daun</text></svg><div class="vrow"><span>Z = Z*</span><i><u style="width:100.000%"></u></i><strong>13</strong></div><div class="vrow"><span>ft</span><i><u style="width:53.846%"></u></i><strong>7</strong></div><label>Jumlah salinan graf E<input type="range" data-hub="E" min="1" max="30" value="6"></label><output>6 salinan · 69 titik · selisih 6</output><figcaption>Geser jumlah salinan. Gambar memperlihatkan contoh dengan enam salinan.</figcaption></figure></div></section>
+<h2 id="bagian-18">Selisih empat papan</h2><section id="p18"><a class="counter" href="#p18" aria-label="Bagian 18">18</a><div><p>Suka puzzle? Sebelumnya kami juga ngerjain 100 barisan OEIS.</p><p>Di Q263, isi papan tiga kolom pakai 0 dan 1. Kalau tepat 3 dari 4 arah punya angka yang sama dengan kotak itu, gagal. Kalau 4 malah boleh.</p><p>Coba klik satu kotak 👇</p><a class="action" href="../explore/q263.html">Coba Q263 dan baca buktinya →</a></div></section>
+<section id="p19"><a class="counter" href="#p19" aria-label="Bagian 19">19</a><div><p>Jumlah papan valid buat 1, 2, 3, 4 baris berturut-turut adalah 4, 25, 148, 884.</p><p>Coba hitung<br>8 × 148 − 12 × 25 = 884 ✅</p><p>Sekarang mundur satu baris<br>8 × 25 − 12 × 4 = 152</p><p>Loh kok beda 4? R. H. Hardin memang menulis rumusnya berlaku mulai baris ke-4.</p></div></section>
+<section id="p20"><a class="counter" href="#p20" aria-label="Bagian 20">20</a><div><p>Terus gimana kita tahu rumus itu nggak bakal gagal lagi?</p><p>Cukup ingat dua baris terakhir. Ada 8 × 8 = 64 keadaan. Teorema Cayley–Hamilton bikin 64 pengecekan berurutan dari baris ke-4 cukup untuk membuktikan sisanya.</p><p>Detailnya ada di bukti Q263.</p></div></section>
+<section id="p21"><a class="counter" href="#p21" aria-label="Bagian 21">21</a><div><p>Di soal lain yang papannya cuma 4 baris, rumus linear terpendek dengan koefisien tetap perlu mundur sampai 61 langkah.</p><p>Ada 100 barisan, 95 daftar koefisien berbeda, satu metode bukti utama. Python dan JavaScript cek dari arah berbeda.</p><a class="action" href="../explore/q272.html">Coba Q272 dan baca buktinya →</a></div></section>
+<h2 id="bagian-22">Apa yang sudah diperiksa?</h2><section id="p22"><a class="counter" href="#p22" aria-label="Bagian 22">22</a><div><p>Sekarang di website ada 335 pertanyaan dan 342 evaluasi deret yang pakai satu teorema.</p><p>Ada yang sudah ada jawabannya di literatur, ada usulan kami, ada yang parsial, dan ada yang masih terbuka. Jadi angka 677 itu jumlah entri di website.</p></div></section>
+<section id="p23"><a class="counter" href="#p23" aria-label="Bagian 23">23</a><div><p>Aku bikin Math Problems biar orang bisa mainin contoh dan cek buktinya sendiri.</p><p>Jawaban terbaru ini belum peer review. Kalau ada argumen yang bolong atau kamu tahu paper yang udah jawab duluan, kasih tahu nomor Q-nya ya. Aku mau cek.</p><a class="action" href="../">Buka Math Problems →</a></div></section></main>
+<footer><p>Catatan riset berbantuan AI. Untuk tiap pertanyaan, lihat sumber asli dan batas pemeriksaan pada halaman buktinya.</p>
+<a href="../research-audit.md">Catatan verifikasi</a><a href="desember.txt" download>Unduh teks utas</a>
+<a href="https://twitter.com/intent/tweet?text=Jalurnya+tambah+panjang%2C+kok+tempatnya+malah+lebih+kecil%3F&amp;url=https%3A%2F%2Fmatthew-eucaristo.github.io%2Fmath-problems%2Fcerita%2Fdesember.html" rel="noopener noreferrer">Bagikan artikel di X ↗</a></footer>
+<script>(() => {
+  document.addEventListener('click', event => {
+    const button = event.target.closest('.viz button[data-vertex]');
+    if (!button) return;
+    const box = button.closest('.viz');
+    button.setAttribute('aria-pressed', button.getAttribute('aria-pressed') !== 'true');
+    const selected = Array.from(box.querySelectorAll('[data-vertex][aria-pressed=true]'),
+                                b => Number(b.dataset.vertex));
+    const valid = selected.length <= 1;
+    box.querySelectorAll('circle').forEach((dot,i) => dot.setAttribute('fill',
+      selected.includes(i + 1) ? (valid ? '#94dfba' : '#ffac93') : 'white'));
+    box.querySelector('output').textContent =
+      (selected.length ? '{'+selected.join(', ')+'}' : 'Pilihan kosong') +
+      (valid ? ' · basis sah '+((selected[0] || 0)+1)+' dari 5' : ' · gagal, dua titik pilihanmu terhubung');
+  });
+  document.addEventListener('input', event => {
+    const slider = event.target.closest('.viz input[data-run], .viz input[data-hub]');
+    if (!slider) return;
+    const box = slider.closest('.viz'), t = Number(slider.value);
+    const out = box.querySelector('output');
+    if (slider.hasAttribute('data-run')) {
+      out.textContent = '+++ '+'−'.repeat(t)+' +++ · orde '+(t <= 3 ? 8 : t+2);
+      return;
+    }
+    const first = slider.dataset.hub === 'D';
+    const den = first ? 3 : 1, upper = first ? 3+10*t : 1+2*t, lower = first ? 3+9*t : 1+t;
+    const fmt = n => n%den === 0 ? String(n/den) : n+'/'+den;
+    box.querySelectorAll('.vrow').forEach((row,i) => {
+      const numerator = i === 0 ? upper : lower;
+      row.querySelector('strong').textContent = fmt(numerator);
+      row.querySelector('u').style.width = (100*numerator/upper)+'%';
+    });
+    out.textContent = t+(t===1?' salinan':' salinan')+' · '+((first?17:11)*t+3)+' titik · selisih '+fmt(upper-lower);
+  });
+})();
+</script></body></html>

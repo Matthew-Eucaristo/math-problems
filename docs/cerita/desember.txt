@@ -1,0 +1,175 @@
+1/23
+Aku punya satu pertanyaan yang agak ngeselin wkwk.
+
+Kalau sebuah jalur dibikin LEBIH PANJANG, bisa nggak ukuran minimum tempat yang dibutuhin malah jadi LEBIH KECIL?
+
+Coba buka ini, geser angka 3 ke 4. Hasilnya turun dari 8 ke 6 👇
+
+https://matthew-eucaristo.github.io/math-problems/explore/q323.html
+
+2/23
+Jalurnya kayak gini.
+
++++ −−− +++
++++ −−−− +++
+
+Plus berarti naik satu langkah, minus berarti turun. Kita mau naruh jalur itu di struktur matematika yang namanya poset. Ada aturan tentang titik mana yang boleh saling dibandingkan.
+
+3/23
+Bayangin empat wadah. Tiap langkah mindahin satu koin antarwadah.
+
+Kalau turunnya cuma 3, dua bagian naik tadi harus pakai total 6 koin. Pas turunnya 4, sebagian koin bisa dipakai lagi. Jadi cukup 4.
+
+Orde matriksnya sama dengan jumlah koin + 2.
+
+4/23
+Ini Q323 di Math Problems, website yang aku bikin buat ngerjain soal matematika bareng AI.
+
+Dari 5 paper Desember ini, kami tulis 14 usulan jawaban lengkap dan 1 hasil parsial. Di tiap soal ada link paper, argumen, dan kode buat dicek.
+
+https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q323-Q337
+
+5/23
+Di paper Kogiso yang sama, ada pertanyaan soal dua kejadian di matriks.
+
+Kalau bobotnya diubah, kapan semua koefisien yang kita cek tetap ≥ 0?
+
+Ternyata cukup dua syarat, v ≥ 1 dan v ≥ u. Dua-duanya sudah kelihatan di matriks 3 × 3.
+
+https://matthew-eucaristo.github.io/math-problems/explore/q324.html
+
+6/23
+Yang ini bisa dicoba tanpa baca aljabarnya dulu.
+
+Ada 4 titik. Semua pasangan titik tersambung. Kamu boleh pilih titik sebanyak apa pun asal nggak ada dua yang tersambung.
+
+Ada berapa cara?
+
+Kalau jawaban kamu 4, coba pikirin satu lagi 😭
+
+https://matthew-eucaristo.github.io/math-problems/explore/q325.html
+
+7/23
+Nggak milih apa pun juga sah. Jadi totalnya 5.
+
+Nah, pertanyaan aslinya justru soal aljabar. Bisa nggak kita bikin aljabar yang punya persis 5 basis multiplikatif, setelah urutan dan skala diabaikan?
+
+Caranya, tiap titik yang dipilih mengubah satu garis basis.
+
+8/23
+Kalau dua titik yang nyambung sama-sama dipilih, hasil kalinya keluar dari garis yang diizinkan. Itulah kenapa aturan graf tadi muncul.
+
+Yang susah justru buktiin nggak ada basis lain yang kelewat. Begitu itu beres, konstruksinya bisa dipakai buat angka berapa pun.
+
+9/23
+Masih dari paper aljabar yang sama, satu tabel perkalian bisa menampung semua aljabar dimensi n kalau kita boleh menyesuaikan pengalinya.
+
+Apa harus ada n² simbol? Buat n = 6, kami dapat cara pakai 35. Biasanya 36.
+
+https://matthew-eucaristo.github.io/math-problems/explore/q337.html
+
+10/23
+Kalau semua pengalinya harus 1, satu tabel besar juga bisa menampung semuanya sebagai subaljabar.
+
+Tapi lewat limit perubahan basis dalam dimensi yang sama, ada contoh yang gagal di dimensi 2.
+
+https://matthew-eucaristo.github.io/math-problems/explore/q326.html
+
+11/23
+Q328 menghitung dimensi penutupan himpunan tabel multiplikatif. Di Q329, sifat basisnya bahkan bisa hilang saat diambil limit.
+
+Q330 masih separuh jalan. Dari dua ukuran minimum yang ditanya, baru satu yang kami tentukan.
+
+https://matthew-eucaristo.github.io/math-problems/explore/q330.html
+
+12/23
+Yang paling aneh buatku di aljabar ini Q334.
+
+Ada tabel dimensi 4 yang perkaliannya rapi banget. Lepas satu komponen dimensi 1, sisanya malah nggak punya satu pun basis multiplikatif.
+
+Empat juga dimensi total terkecil yang bisa kejadian.
+
+https://matthew-eucaristo.github.io/math-problems/explore/q334.html
+
+13/23
+Terus ada barisan 1, 1, 3, 23, 443, …
+
+Gowda tanya sebenarnya angka-angka ini menghitung apa. Kami dapat satu cara pakai kelompok titik kubus, langkah naik-turun, dan label angka.
+
+Contoh ukuran 3 bisa dipecah jadi 1 + 6 + 16 = 23.
+
+https://matthew-eucaristo.github.io/math-problems/explore/q331.html
+
+14/23
+Di Q332, tiap sinar pada kipas torik dihapus secara independen dengan peluang 1/3. Berapa proporsi titik tetap yang akhirnya singular?
+
+Kami dapat batas untuk nilai limitnya, antara 23,868% dan 24,660%. Ada juga hitungan buat galatnya.
+
+https://matthew-eucaristo.github.io/math-problems/explore/q332.html
+
+15/23
+Q333 dari paper Tien nanya kenapa dua kelompok sinar yang definisinya beda bisa sama banyak.
+
+Kami dapat cara masangin satu per satu. Pas bentuk batas luarnya diganti, pasangan ini masih bekerja kalau bolanya cukup besar.
+
+https://matthew-eucaristo.github.io/math-problems/explore/q333.html
+
+16/23
+Dua soal dari Mojallal punya satu kendala yang sama.
+
+Kita udah punya banyak contoh graf yang terpisah-pisah. Gimana kalau semuanya harus tersambung?
+
+Tambahin satu titik pusat yang nyambung ke semua titik lama. Terus kasih dua daun.
+
+17/23
+Dua daun itu penting banget. Ada empat angka yang mau dibandingkan dan semuanya naik tepat satu. Jadi selisihnya tetap.
+
+Coba pilih 6 salinan. Di Q335 selisihnya 2, di Q336 selisihnya 6. Makin banyak salinan, makin besar selisihnya.
+
+https://matthew-eucaristo.github.io/math-problems/explore/q336.html
+
+18/23
+Suka puzzle? Sebelumnya kami juga ngerjain 100 barisan OEIS.
+
+Di Q263, isi papan tiga kolom pakai 0 dan 1. Kalau tepat 3 dari 4 arah punya angka yang sama dengan kotak itu, gagal. Kalau 4 malah boleh.
+
+Coba klik satu kotak 👇
+
+https://matthew-eucaristo.github.io/math-problems/explore/q263.html
+
+19/23
+Jumlah papan valid buat 1, 2, 3, 4 baris berturut-turut adalah 4, 25, 148, 884.
+
+Coba hitung
+8 × 148 − 12 × 25 = 884 ✅
+
+Sekarang mundur satu baris
+8 × 25 − 12 × 4 = 152
+
+Loh kok beda 4? R. H. Hardin memang menulis rumusnya berlaku mulai baris ke-4.
+
+20/23
+Terus gimana kita tahu rumus itu nggak bakal gagal lagi?
+
+Cukup ingat dua baris terakhir. Ada 8 × 8 = 64 keadaan. Teorema Cayley–Hamilton bikin 64 pengecekan berurutan dari baris ke-4 cukup untuk membuktikan sisanya.
+
+Detailnya ada di bukti Q263.
+
+21/23
+Di soal lain yang papannya cuma 4 baris, rumus linear terpendek dengan koefisien tetap perlu mundur sampai 61 langkah.
+
+Ada 100 barisan, 95 daftar koefisien berbeda, satu metode bukti utama. Python dan JavaScript cek dari arah berbeda.
+
+https://matthew-eucaristo.github.io/math-problems/explore/q272.html
+
+22/23
+Sekarang di website ada 335 pertanyaan dan 342 evaluasi deret yang pakai satu teorema.
+
+Ada yang sudah ada jawabannya di literatur, ada usulan kami, ada yang parsial, dan ada yang masih terbuka. Jadi angka 677 itu jumlah entri di website.
+
+23/23
+Aku bikin Math Problems biar orang bisa mainin contoh dan cek buktinya sendiri.
+
+Jawaban terbaru ini belum peer review. Kalau ada argumen yang bolong atau kamu tahu paper yang udah jawab duluan, kasih tahu nomor Q-nya ya. Aku mau cek.
+
+https://matthew-eucaristo.github.io/math-problems/

@@ -115,6 +115,36 @@ def roman_chart(kind):
 
 
 def chart(kind, data, key):
+    if kind == 'bases':
+        pts = [(160,25), (260,90), (160,155), (60,90)]
+        lines = ''.join(f'<path d="M{x} {y}L{u} {v}" stroke="#67808c" stroke-width="2"/>'
+                        for i,(x,y) in enumerate(pts) for u,v in pts[:i])
+        dots = ''.join(f'<circle cx="{x}" cy="{y}" r="19" stroke="#124a38" fill="white"/>'
+                       f'<text x="{x}" y="{y+5}">{i}</text>' for i,(x,y) in enumerate(pts,1))
+        buttons = ''.join(f'<button type="button" data-vertex="{i}" aria-pressed="false">Vertex {i}</button>'
+                          for i in range(1,5))
+        return (svg('Every pair of the four vertices is joined',lines+dots,180)
+                +f'<div class="vchoose">{buttons}</div><output>Empty set · valid basis 1 of 5</output>')
+    if kind == 'runs':
+        return (chart('bars', '3 up, 3 down, 3 up=8;3 up, 4 down, 3 up=6',key)
+                + '<label>Length of the downward run<input type="range" data-run min="1" max="10" value="3"></label>'
+                + '<output>+++ −−− +++ · order 8</output>')
+    if kind == 'hub':
+        first = data == 'D'
+        labels = 'Z*;M' if first else 'Z = Z*;ft'
+        high, low = (21,19) if first else (13,7)
+        lines = ''.join(f'<path d="M160 64L{x} 125" stroke="#67808c" stroke-width="2"/>'
+                        for x in range(35,286,50))
+        copies = ''.join(f'<rect x="{x-19}" y="109" width="38" height="32" rx="6" fill="#c3e4d7"/>'
+                         f'<text x="{x}" y="130">{data}</text>' for x in range(35,286,50))
+        hub = ('<path d="M119 20L160 64L201 20" fill="none" stroke="#67808c" stroke-width="2"/>'
+               '<circle cx="119" cy="20" r="10" fill="#df5a32"/><circle cx="201" cy="20" r="10" fill="#df5a32"/>'
+               '<circle cx="160" cy="64" r="14" fill="#12624c"/>')
+        picture = svg('Example with six blocks. Each line to a block joins the hub to every vertex in it.',
+                      lines+hub+copies+'<text x="160" y="166">Example · 6 copies + hub + 2 leaves</text>')
+        rows = chart('bars', ';'.join(f'{name}={value}' for name,value in zip(labels.split(';'),(high,low))),key)
+        return (picture + rows + f'<label>Copies of {data}<input type="range" data-hub="{data}" min="1" max="30" value="6"></label>'
+                + f'<output>6 copies · {105 if first else 69} vertices · gap {high-low}</output>')
     if kind == 'strip':
         return strips['render'](data)
     if kind in ('repairs','visits'):
