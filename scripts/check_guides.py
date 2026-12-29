@@ -327,6 +327,33 @@ with sync_playwright() as pw:
                     assert labels.count('4')==3 and len(labels)==15
                     assert panel.locator('line[stroke="#1a7556"]').count()==6
         page.goto(test+'explore/index.html')
+        for number, expected in {
+            416:['Safe forever','Repeated cell','Unwanted contact'],
+            417:['12 steps','24 steps','60 steps','144 steps'],
+            418:['24 steps','624 steps'],
+            419:['Still moving','Still moving','Head halted','Head halted'],
+            420:['2 through 3','4 through 7','8 through 15','16 through 31']
+        }.items():
+            page.goto(test+f'explore/q{number}.html')
+            for i,word in enumerate(expected):
+                page.locator(f'button[data-panel="{i}"]').click()
+                panel=page.locator('.vpanel:visible')
+                assert panel.count()==1 and word in panel.locator('output').text_content()
+                if number in (416,417,418):
+                    pts=panel.locator('polyline').first.get_attribute('points').split()
+                    if number==418:
+                        assert len(set(pts))==len(pts)==[25,625][i]
+                    if number==417:
+                        assert len(pts)==[13,25,61,145][i]
+                    if number==416:
+                        rest=panel.locator('polyline').last.get_attribute('points').split()
+                        visits=pts+rest[1:]
+                        assert len(visits)==[11,6,8][i] and len(set(visits))==[11,5,8][i]
+                elif number==419:
+                    assert panel.locator('svg text').all_text_contents().count('H')==[0,0,1,3][i]
+                else:
+                    assert panel.locator('rect[stroke-width="3"]').count()==2**(i+1)
+        page.goto(test+'explore/index.html')
         for start in range(0,len(bodies),40):
             batch = list(bodies.items())[start:start+40]
             failures = page.evaluate("""items => {

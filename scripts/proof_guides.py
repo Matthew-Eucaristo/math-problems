@@ -1725,7 +1725,147 @@ def star_spectrum_chart(key):
     return panels(rows)
 
 
+def snake_grid_chart(key):
+    teal,navy,orange = '#12624e','#2b5896','#bb471a'
+
+    def text(x,y,label,size=15):
+        return (f'<text x="{x}" y="{y}" style="font-size:{size}px;font-weight:700">'
+                f'{e(str(label))}</text>')
+
+    def line(a,b,ink,sw):
+        return (f'<line x1="{a[0]}" y1="{a[1]}" x2="{b[0]}" y2="{b[1]}" '
+                f'stroke="{ink}" stroke-width="{sw}" stroke-linecap="round"/>')
+
+    def dot(pt,bg,r):
+        return (f'<circle cx="{pt[0]}" cy="{pt[1]}" r="{r}" fill="{bg}" '
+                'stroke="#19304a" stroke-width="1"/>')
+
+    def rect(x,y,w,h,fill,stroke='#9fbdba',sw=1):
+        return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{fill}" '
+                f'stroke="{stroke}" stroke-width="{sw}"/>')
+
+    def curve(pts,ink,sw):
+        coords=' '.join(f'{round(x,2)},{round(y,2)}' for x,y in pts)
+        return (f'<polyline points="{coords}" stroke="{ink}" stroke-width="{sw}" '
+                'stroke-linejoin="round" fill="none" stroke-linecap="round"/>')
+
+    def panels(rows):
+        return ('<div class="vchoose">'+''.join(
+            f'<button type="button" data-panel="{i}" aria-pressed="{str(i==0).lower()}">{label}</button>'
+            for i,(label,_,_) in enumerate(rows))+'</div><div aria-live="polite">'+''.join(
+            f'<div class="vpanel"{" hidden" if i else ""}>{drawing}<output>{note}</output></div>'
+            for i,(_,drawing,note) in enumerate(rows))+'</div>')
+
+    def positions(word):
+        pts=[(0,0)]
+        for c in word:
+            x,y=pts[-1]
+            dx,dy={'E':(1,0),'N':(0,1),'W':(-1,0),'S':(0,-1)}[c]
+            pts.append((x+dx,y+dy))
+        return pts
+
+    rows=[]
+    if key=='416':
+        for word,steps,title,note in [
+            ('EENNE',10,'Safe forever','After two copies no new test is needed.'),
+            ('ENNW',5,'Repeated cell','Step 5 returns to the cell at step 3.'),
+            ('ENEES',7,'Unwanted contact','Steps 4 and 7 land on neighboring cells.')]:
+            pts=positions((word*2)[:steps])
+            h,w=max(y for x,y in pts),max(x for x,y in pts)
+            scale=min(54,264//w,152//h)
+            def point(x,y):
+                return 160+round((x-w/2)*scale),122-round((y-h/2)*scale)
+            art=text(160,18,'First copy  ·  '+' '.join(word))
+            for x in range(w+1):
+                art+=line(point(x,0),point(x,h),'#c9d9d9',1)
+            for y in range(h+1):
+                art+=line(point(0,y),point(w,y),'#c9d9d9',1)
+            p=[point(x,y) for x,y in pts]
+            j=len(word)
+            art+=curve(p[:j+1],navy,6)+curve(p[j:],teal,5)
+            if steps==7:
+                art+=line(p[4],p[7],orange,4)
+            for i,pt in enumerate(p):
+                mark=steps!=10 and (pt==p[-1] or (steps==7 and i==4))
+                art+=dot(pt,'#ffca93' if mark else '#fff',12)
+                art+=text(pt[0],pt[1]+5,i,14)
+            rows.append((word,svg(title,art,228),f'<strong>{title}</strong><br>{note}'))
+    elif key=='417':
+        for k in (2,3,5,8):
+            word=''.join(('E' if i%2 else 'W')*(2*i)+('N' if i%2 else 'S')*(2*i)
+                         for i in range(1,k+1))
+            pts=positions(word)
+            lx,ly=min(x for x,y in pts),min(y for x,y in pts)
+            step=104/k
+            pts=[(round(56+(x-lx)*step,1),round(224-(y-ly)*step,1)) for x,y in pts]
+            art=curve(pts,teal,4)+dot(pts[0],'#8ab6fc',8)+dot(pts[-1],'#ffcb91',8)
+            for i in range(1,len(word)):
+                if word[i-1]!=word[i]:
+                    art+=dot(pts[i],'white',4)
+            rows.append((f'{k} pairs',svg('Square spiral with '+str(k)+' pairs of runs',art,244),
+                         f'<strong>{len(word)} steps · {2*k-1} left turns</strong><br>Last run length {2*k}.'))
+    elif key=='418':
+        directions='ENWS'
+        word='EEESWWWSEEEENNNNWSWWWNEE'
+        def route(entry,exit_):
+            r=(directions.index(entry)-2)%4
+            d=(directions.index(exit_)-r)%4
+            raw=word if d else 'EENWWNEEEESWSSWWWSEEEENN'
+            return ''.join(directions[((-1 if d==3 else 1)*directions.index(c)+r)%4] for c in raw)
+        full=''
+        for i in range(25):
+            if i:
+                full+=word[i-1]
+            a=directions[(directions.index(('E'+word)[i])+2)%4]
+            full+=route(a,(word+'N')[i])
+        for w,n,title in ((word,5,'One square'),(full,25,'Expand all 25')):
+            step=250//n
+            pts=[(35+(x+0.5)*step,135-y*step) for x,y in positions(w)]
+            assert len(set(pts))==n*n and all(35<x<285 and 10<y<260 for x,y in pts)
+            art=''.join(rect(35+50*i,10+50*j,50,50,'#d8e8f7' if (i+j)%2 else '#ffffff')
+                        for i in range(5) for j in range(5))
+            art+=curve(pts,teal,5 if n==5 else 2.8)
+            if n==5:
+                art+=''.join(dot(pt,'white',5) for pt in pts)
+            art+=dot(pts[0],'#87aff4',7)+dot(pts[-1],'#ffcd8a',7)
+            rows.append((title,svg(f'A path visiting {n*n} cells',art,273),
+                        f'<strong>{n} × {n} cells · {n*n-1} steps</strong><br>One visit per cell.'))
+    elif key=='419':
+        for height in (1,2,3,5):
+            art=''
+            for j in range(5):
+                for i in range(5):
+                    active=j<height and i==min(j,2)
+                    fill=('#ffe09e' if j<2 else '#9adcae') if active else ('white' if j<height else '#e1eae7')
+                    x,y=60+40*i,172-40*j
+                    art+=rect(x,y,40,40,fill)
+                    if active:
+                        art+=text(x+20,y+26,'H' if j>=2 else '→',20)
+                art+=text(33,198-40*j,'t'+str(j),13)
+            art+=rect(60,212-height*40,200,height*40,'none',teal if height>=3 else orange,3)
+            msg='Head halted' if height>=3 else 'Still moving'
+            desc='A successful table.' if height>=3 else 'The top test fails.'
+            rows.append((f't{height-1}',svg(msg+' after '+str(height-1)+' steps',art,226),
+                         f'<strong>{msg}</strong><br>{desc}'))
+    elif key=='420':
+        for n in range(1,5):
+            low=2**n
+            art=text(160,19,'Possible print columns',15)
+            for i in range(32):
+                x,y=7+38*(i%8),37+38*(i//8)
+                live=i>=2 and i&(i-1)==0
+                chosen=low<=i<2*low
+                color='#ace2bf' if i==low else '#fbe4bc' if live else '#fff'
+                art+=rect(x,y,34,34,color,teal if chosen else '#b0c1c7',3 if chosen else 1)
+                art+=text(x+17,y+22,i,14)
+            rows.append((f'n = {n}',svg('Position '+str(low)+' isolated',art,196),
+                         f'<strong>Columns {low} through {2*low-1}</strong><br>Only column {low} can carry a one.'))
+    return panels(rows)
+
+
 def chart(kind, data, key):
+    if kind == 'snakegrid':
+        return snake_grid_chart(key)
     if kind == 'graphcase':
         return star_spectrum_chart(key)
     if kind == 'antimagic':
@@ -1909,7 +2049,7 @@ def visual(key, case=None):
             return ''
         kind, data, tip = spec
         body = chart(kind, data, key)
-        heading = {'graphcase':data, 'antimagic':data, 'dilation':data, 'rainbow':data, 'hubs':data, 'paun':data, 'doubles':data, 'clockstory':data, 'monotone':data, 'granular':data, 'graphdeck':data, 'hamming':data, 'parking':data, 'kneser':data, 'sensors':data, 'spectral':{'matrix':'Two ways to get the same eigenvalue', 'match':'Select a matching',
+        heading = {'snakegrid':data, 'graphcase':data, 'antimagic':data, 'dilation':data, 'rainbow':data, 'hubs':data, 'paun':data, 'doubles':data, 'clockstory':data, 'monotone':data, 'granular':data, 'graphdeck':data, 'hamming':data, 'parking':data, 'kneser':data, 'sensors':data, 'spectral':{'matrix':'Two ways to get the same eigenvalue', 'match':'Select a matching',
                     'word':'Two different starts', 'gap':'Approach the boundary', 'swap':'An exchange on 28 vertices',
                     'cubic':'Compare two triples','pair':'Two graphs on seven vertices', 'edges':'Build a graph from pairs',
                     'width':'Width and multiplicity', 'seidel':'The sharp interval'}.get(data),

@@ -1,5 +1,10 @@
 window.proofGuides = {
   "titles": {
+    "q416": "A join that works forever",
+    "q417": "A spiral with room for one more turn",
+    "q418": "A square that expands into a path",
+    "q419": "What lets the squares stop growing?",
+    "q420": "One output bit among many columns",
     "q411": "When 19 components beat 18 and then lose again",
     "q412": "Two large stars without a long path",
     "q413": "A switch that returns after two steps",
@@ -415,6 +420,17 @@ window.proofGuides = {
     "q322": "A318039 · n × 2 boards with 0, 2, 3, 4 different neighbors"
   },
   "notes": {
+    "two-snake-copies": [
+      "q416"
+    ],
+    "snake-turns": [
+      "q417"
+    ],
+    "snake-tiles": [
+      "q418",
+      "q419",
+      "q420"
+    ],
     "star-components": [
       "q411"
     ],
@@ -1371,6 +1387,27 @@ window.proofGuides = {
     ]
   },
   "daily": [
+    {
+      "key": "q416",
+      "title": "A join that works forever",
+      "label": "Q416 · Lattice walks",
+      "status": "Answer",
+      "summary": "Yes, even in both directions. A shortest return or an extra edge of contact would give a simple loop winding at least twice around a cylinder. This proves the assertion attributed to Yann David."
+    },
+    {
+      "key": "q417",
+      "title": "A spiral with room for one more turn",
+      "label": "Q417 · Lattice walks",
+      "status": "Answer",
+      "summary": "Yes. Eight times the square root of n works even when side contacts are allowed, as long as cells are distinct. A square spiral shows that the square-root order is sharp."
+    },
+    {
+      "key": "q418",
+      "title": "A square that expands into a path",
+      "label": "Q418 · Lattice walks",
+      "status": "Answer",
+      "summary": "Yes. A finite list defined by a circuit forces whole squares of tiles to behave like single tiles. Contraction repeats at every scale. An eventually periodic path would stay inside a strip of fixed width."
+    },
     {
       "key": "q411",
       "title": "When 19 components beat 18 and then lose again",

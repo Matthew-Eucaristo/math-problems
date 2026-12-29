@@ -22,6 +22,8 @@ problems/
 
 ### 29 December 2026
 
+[Explore Q416–Q420](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q416-Q420). [Test two copies of a path](https://matthew-eucaristo.github.io/math-problems/explore/q416.html), [count turns in a spiral](https://matthew-eucaristo.github.io/math-problems/explore/q417.html) and [expand a square of tiles](https://matthew-eucaristo.github.io/math-problems/explore/q418.html). Five proposed answers to the closing problems in Marikov’s paper. Three share a construction with finite local rules.
+
 [Explore Q411–Q415](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q411-Q415). [Find three changes of winner](https://matthew-eucaristo.github.io/math-problems/explore/q411.html), [switch five vertices](https://matthew-eucaristo.github.io/math-problems/explore/q413.html) and [trace two paths with the same spectra](https://matthew-eucaristo.github.io/math-problems/explore/q415.html). Five answers from three December papers, with proofs and reproducible checks.
 
 [Explore Q406–Q410](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q406-Q410). [Change the cycle through nine hubs](https://matthew-eucaristo.github.io/math-problems/explore/q407.html), [pair labels to sum to 19](https://matthew-eucaristo.github.io/math-problems/explore/q408.html) and [count a star’s six weights](https://matthew-eucaristo.github.io/math-problems/explore/q410.html). Two answers including a credited earlier result, and three partial results. [Q363](https://matthew-eucaristo.github.io/math-problems/explore/q363.html) also reaches fifteen cars.
@@ -58,7 +60,7 @@ problems/
 
 Try making a path longer in [Q323](https://matthew-eucaristo.github.io/math-problems/explore/q323.html), find exactly five bases in [Q325](https://matthew-eucaristo.github.io/math-problems/explore/q325.html), or connect graphs in [Q336](https://matthew-eucaristo.github.io/math-problems/explore/q336.html). Ten notes present **14 proposed answers and one partial result**. The [audit](docs/research-audit.md) records the prior work, remaining questions, source fingerprints and replay commands. Use SymPy 1.14.0 for the two symbolic checks.
 
-The index now contains **755 entries**. Its 413 questions include 286 answers with prior work credited, 54 partial results and 73 open questions here. One shared theorem evaluates 342 other series entries. The 252 paper notes on 156 distinct papers and the 13 companion notes overlap those entries.
+The index now contains **760 entries**. Its 418 questions include 291 answers with prior work credited, 54 partial results and 73 open questions here. One shared theorem evaluates 342 other series entries. The 255 paper notes on 157 distinct papers and the 13 companion notes overlap those entries.
 
 ### 28 December 2026
 
@@ -297,6 +299,8 @@ The [source audit](docs/research-audit.md) records the scope of verification, PD
 | [`seidel-repeats`](problems/seidel-repeats/) | A six-step ceiling for switching at repeated degrees | [Q413](https://matthew-eucaristo.github.io/math-problems/explore/q413.html) |
 | [`skew-support`](problems/skew-support/) | Can one skew matrix replace all the vertex orders? | [Q374](https://matthew-eucaristo.github.io/math-problems/explore/q374.html) |
 | [`slope-flexibility`](problems/slope-flexibility/) | The flexibility ideal is radical ([arXiv:2612.29105](https://arxiv.org/abs/2612.29105)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#slope-flexibility) |
+| [`snake-tiles`](problems/snake-tiles/) | A snake that has to fill larger and larger squares | [Q418](https://matthew-eucaristo.github.io/math-problems/explore/q418.html), [Q419](https://matthew-eucaristo.github.io/math-problems/explore/q419.html), [Q420](https://matthew-eucaristo.github.io/math-problems/explore/q420.html) |
+| [`snake-turns`](problems/snake-turns/) | How much can a lattice path turn? | [Q417](https://matthew-eucaristo.github.io/math-problems/explore/q417.html) |
 | [`snapper-hankel-test`](problems/snapper-hankel-test/) | Magic positivity from rational samples ([arXiv:2612.20745](https://arxiv.org/abs/2612.20745)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#snapper-hankel-test) |
 | [`spider-arm-transfer`](problems/spider-arm-transfer/) | An exact transfer for spider labelings ([arXiv:2612.16288](https://arxiv.org/abs/2612.16288)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#spider-arm-transfer) |
 | [`star-centers`](problems/star-centers/) | Which vertices can be centers of two large stars? | [Q412](https://matthew-eucaristo.github.io/math-problems/explore/q412.html) |
@@ -316,6 +320,7 @@ The [source audit](docs/research-audit.md) records the scope of verification, PD
 | [`threshold-eccentricity`](problems/threshold-eccentricity/) | Spectral twins on different sides of the threshold | [Q351](https://matthew-eucaristo.github.io/math-problems/explore/q351.html), [Q355](https://matthew-eucaristo.github.io/math-problems/explore/q355.html) |
 | [`tricyclic-distance`](problems/tricyclic-distance/) | Three independent cycles and three distance eigenvalues | [Q372](https://matthew-eucaristo.github.io/math-problems/explore/q372.html) |
 | [`two-degree-reversal`](problems/two-degree-reversal/) | Two degrees, three exact rank reversals ([arXiv:2612.25511](https://arxiv.org/abs/2612.25511)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#two-degree-reversal) |
+| [`two-snake-copies`](problems/two-snake-copies/) | Why two copies suffice for a periodic snake | [Q416](https://matthew-eucaristo.github.io/math-problems/explore/q416.html) |
 | [`unicyclic-deck`](problems/unicyclic-deck/) | Recover a unicyclic graph’s average polynomial from vertex deletions | [Q375](https://matthew-eucaristo.github.io/math-problems/explore/q375.html) |
 | [`unicyclic-sqrt-spectral-radius-degrees`](problems/unicyclic-sqrt-spectral-radius-degrees/) | Square-Root Spectral Radii and Maximum Degrees of Unicyclic Graphs (`arXiv:2611.28588`) | [`Matthew-Eucaristo/unicyclic-sqrt-spectral-radius-degrees`](https://github.com/Matthew-Eucaristo/unicyclic-sqrt-spectral-radius-degrees) |
 | [`unipolar-cover-complexity`](problems/unipolar-cover-complexity/) | Complexity and Chromatic Bounds for Unipolar and Co-Unipolar Graph Covers | [`Matthew-Eucaristo/unipolar-cover-complexity`](https://github.com/Matthew-Eucaristo/unipolar-cover-complexity) |

@@ -2,7 +2,13 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
 <title>Proof Index · Selected guides</title><id>https://matthew-eucaristo.github.io/math-problems/feed.xml</id>
 <link rel="self" href="https://matthew-eucaristo.github.io/math-problems/feed.xml"/><link href="https://matthew-eucaristo.github.io/math-problems/"/>
-<author><name>Matthew Eucaristo</name></author><updated>2026-12-29T20:46:00Z</updated>
+<author><name>Matthew Eucaristo</name></author><updated>2026-12-29T21:23:00Z</updated>
+<entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q416.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q416.html"/><updated>2026-12-29T21:23:00Z</updated>
+<title>A join that works forever</title><summary>Answer · Yes, even in both directions. A shortest return or an extra edge of contact would give a simple loop winding at least twice around a cylinder. This proves the assertion attributed to Yann David.</summary></entry>
+<entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q417.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q417.html"/><updated>2026-12-29T21:23:00Z</updated>
+<title>A spiral with room for one more turn</title><summary>Answer · Yes. Eight times the square root of n works even when side contacts are allowed, as long as cells are distinct. A square spiral shows that the square-root order is sharp.</summary></entry>
+<entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q418.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q418.html"/><updated>2026-12-29T21:23:00Z</updated>
+<title>A square that expands into a path</title><summary>Answer · Yes. A finite list defined by a circuit forces whole squares of tiles to behave like single tiles. Contraction repeats at every scale. An eventually periodic path would stay inside a strip of fixed width.</summary></entry>
 <entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q411.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q411.html"/><updated>2026-12-29T20:46:00Z</updated>
 <title>When 19 components beat 18 and then lose again</title><summary>Answer · For stars of sizes four, five and six, the last winning counts are 17, 51 and 144. An integer inequality gives the cutoff at every size. Every optimal host at a positive count is balanced, so a finite coefficient formula also covers every vertex count.</summary></entry>
 <entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q413.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q413.html"/><updated>2026-12-29T20:46:00Z</updated>

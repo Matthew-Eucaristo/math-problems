@@ -1,5 +1,21 @@
 # Proof Index research audit · 29 December 2026
 
+## Q416–Q420 · Snakes, repetition and computation
+
+[Explore the five answers](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q416-Q420) to [Marikov, Section 8](https://arxiv.org/pdf/2612.24925v1#page=9). Five source questions share three proof notes. The results are proposals for review, with no claim of first publication, peer review or proof-assistant verification.
+
+* [Q416](../problems/two-snake-copies/) proves Problem 4, an assertion the source credits to Yann David. The two-copy test also controls side contacts.
+* [Q417](../problems/snake-turns/) answers Problem 5 by adapting the continuous angle in Lemma 6.1 to a finite walk. The spiral shows sharp order, with no claim of a sharp constant.
+* [Q418, Q419 and Q420](../problems/snake-tiles/) address Problems 1, 3 and 2, in that order. The proof gives explicit finite rules, a reduction for existence of a periodic tail and a separate reduction for bounded family size. The numerical bound of 24 applies only to the variable part before symmetry closure. The auxiliary code checks the circuit, geometry, tags and examples. It does not enumerate the forbidden families. Related constructions include [Durand, Romashchenko and Shen](https://arxiv.org/pdf/0910.2415v7#page=5) and [Kari’s space-filling paths as discussed by Barbieri and Bitar](https://arxiv.org/pdf/2611.36593v1#page=40).
+
+| Source | SHA-256 |
+|---|---|
+| 2612.24925v1 | `5bd319d75653ae67fbfd0d54a2c5c03e1b566ad5ebf683ae4aedbd4d2009912e` |
+| 2611.36593v1 | `4d23122959d3594f5d1c2fb4e248a8c5438ea3f6a270deee0f20f33ba8ed0ed1` |
+| 0910.2415v7 | `a641c72039849e0eca20ec2fffac35085d5febbe4c40a8a2111686a8db53e0d7` |
+
+Searches on arXiv included snake tilings, periodic snakes, neighbor avoidance, net turning, plane filling and self-simulating tilings. The searches cannot rule out equivalent earlier arguments. Replay with `python3 -IB scripts/check_research.py two-snake-copies snake-turns snake-tiles` and `python3 -IB independent.py` in each linked folder.
+
 ## Q411–Q415 · Stars, switches and spectra
 
 [Explore five answers from three December papers](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q411-Q415). The questions appear in the closing sections of the cited versions. These are proposed proofs, with no claim of first publication, peer review or formal verification.

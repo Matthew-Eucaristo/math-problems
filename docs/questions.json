@@ -2,6 +2,15 @@
   "date": "2026-12-29",
   "papers": [
     {
+      "id": "2612.24925",
+      "title": "The polyomino inclusion problem is undecidable",
+      "authors": [
+        "Andrey Marikov"
+      ],
+      "date": "2026-12-12",
+      "paperVersion": 1
+    },
+    {
       "id": "2612.43713",
       "title": "Counting disjoint stars in graphs without long paths or large matchings",
       "authors": [
@@ -1182,6 +1191,81 @@
     }
   ],
   "questions": [
+    {
+      "id": "2612.24925",
+      "version": 1,
+      "number": 416,
+      "page": 9,
+      "section": "Section 8, Problem 4",
+      "group": "Lattice walks",
+      "round": 30,
+      "recent": true,
+      "status": "Answer",
+      "slug": "two-snake-copies",
+      "question": "If two copies of a move word form a snake, can we repeat it forever without a collision or a new side contact?",
+      "why": "Even when the join is safe, a much later copy could seem to come close to the first one. Rolling one period into a loop makes the distant copies visible.",
+      "test": "Yes, even in both directions. A shortest return or an extra edge of contact would give a simple loop winding at least twice around a cylinder. This proves the assertion attributed to Yann David."
+    },
+    {
+      "id": "2612.24925",
+      "version": 1,
+      "number": 417,
+      "page": 9,
+      "section": "Section 8, Problem 5",
+      "group": "Lattice walks",
+      "round": 30,
+      "recent": true,
+      "status": "Answer",
+      "slug": "snake-turns",
+      "question": "For a snake of n steps, is the absolute difference between the number of left and right turns bounded by a constant times the square root of n?",
+      "why": "A path can have a corner at nearly every step. Watch it from each endpoint to see how many turns can accumulate without cancellation.",
+      "test": "Yes. Eight times the square root of n works even when side contacts are allowed, as long as cells are distinct. A square spiral shows that the square-root order is sharp."
+    },
+    {
+      "id": "2612.24925",
+      "version": 1,
+      "number": 418,
+      "page": 9,
+      "section": "Section 8, Problem 1",
+      "group": "Lattice walks",
+      "round": 30,
+      "recent": true,
+      "status": "Answer",
+      "slug": "snake-tiles",
+      "question": "Can we specify a finite list of forbidden polyominoes allowing arbitrarily long snakes but no eventually periodic one?",
+      "why": "Long snakes usually have stretches that can be repeated. To prevent that, make every sufficiently long stretch visit all the centers in a large square array.",
+      "test": "Yes. A finite list defined by a circuit forces whole squares of tiles to behave like single tiles. Contraction repeats at every scale. An eventually periodic path would stay inside a strip of fixed width."
+    },
+    {
+      "id": "2612.24925",
+      "version": 1,
+      "number": 419,
+      "page": 9,
+      "section": "Section 8, Problem 3",
+      "group": "Lattice walks",
+      "round": 30,
+      "recent": true,
+      "status": "Answer",
+      "slug": "snake-tiles",
+      "question": "Can an algorithm decide whether a finite family of forbidden polyominoes allows an eventually periodic snake?",
+      "why": "A periodic path must avoid visiting arbitrarily large square arrays. Allow the forced squares to stop growing only when a computation inside one has succeeded.",
+      "test": "No. A finite machine can be encoded so that halting gives a repeatable line of squares. Conversely, a periodic tail forces a stop at some scale, and the square at that stop certifies halting."
+    },
+    {
+      "id": "2612.24925",
+      "version": 1,
+      "number": 420,
+      "page": 9,
+      "section": "Section 8, Problem 2",
+      "group": "Lattice walks",
+      "round": 30,
+      "recent": true,
+      "status": "Answer",
+      "slug": "snake-tiles",
+      "question": "Does deciding finiteness of the avoiding polyominoes remain undecidable with an absolute bound on the number of forbidden shapes?",
+      "why": "The general reduction allows more shapes for larger inputs. To keep the number bounded, place computation outputs at powers of two. A whole interval can then report just one bit.",
+      "test": "Yes. A fixed set of rules forces computations of arbitrarily large sizes. At most 24 extra snake shapes before symmetry closure suffice to test any one input. Their lengths depend on the input."
+    },
     {
       "id": "2612.43713",
       "version": 1,
@@ -7385,6 +7469,18 @@
     }
   ],
   "releases": [
+    {
+      "round": 30,
+      "name": "Can a snake repeat forever?",
+      "range": "Q416-Q420",
+      "link": "Try the five lattice walks",
+      "updated": "2026-12-29T21:23:00Z",
+      "picks": [
+        416,
+        417,
+        418
+      ]
+    },
     {
       "round": 29,
       "name": "Stars, switches and spectra",
