@@ -183,6 +183,42 @@ document.addEventListener('click',event => {
     (first+second)**2+' · Target 4/3';
 });
 
+// Read basic weights on a hexagon and allowed attachments on the three-path graph.
+document.addEventListener('click', event => {
+  const button = event.target.closest('.viz [data-cycle-vertex],.viz [data-attach]');
+  if (!button) return;
+  const fig = button.closest('.viz');
+  const pressed = b => b.getAttribute('aria-pressed') === 'true';
+  button.setAttribute('aria-pressed', String(!pressed(button)));
+  const out = fig.querySelector('output');
+  const picture = fig.querySelector('svg');
+  if (button.hasAttribute('data-cycle-vertex')) {
+    const weights = Array.from(fig.querySelectorAll('[data-cycle-vertex]'), b => 1 + Number(pressed(b)));
+    weights.forEach((w, i) => {
+      fig.querySelector('[data-cycle-dot="'+i+'"]').setAttribute('fill',w === 2 ? '#ffc89f' : '#fff');
+      fig.querySelector('[data-cycle-score="'+i+'"]').textContent = w;
+    });
+    const m = weights.reduce((a,b) => a+b, 0), j = Math.floor((m+1)/3);
+    fig.querySelector('[data-cycle-total]').textContent = m;
+    out.textContent = (m%3 === 0 ? '2 classes' : '1 class') + ' · ' + j + ' marked edges · chain degree ' + (m-j);
+    picture.setAttribute('aria-label','Cycle weights from A to F, '+weights.join(', ')+'. Total '+m+'.');
+  } else {
+    const roots = [];
+    fig.querySelectorAll('[data-attach]').forEach((b,i) => {
+      if (pressed(b)) roots.push(b.textContent);
+      fig.querySelector('[data-attached="'+i+'"]').style.display = pressed(b) ? '' : 'none';
+    });
+    const names = roots.join('');
+    const bad = ['c','ab','au','bv'].find(s => [...s].every(ch => roots.includes(ch)));
+    out.textContent = bad
+      ? 'Fails · '+(bad === 'c' ? 'a leaf at c alone gives edge counts 3 and 4.' :
+        'leaves at '+bad[0]+' and '+bad[1]+' give edge counts 1 and 2.')
+      : 'Passes · '+(names ? 'attached at '+roots.join(' and ') : 'no leaves attached');
+    picture.setAttribute('aria-label','Paths ab, acb and auvb. '+(names ? 'Leaves at '+roots.join(', ')+'.' : 'No leaves.'));
+  }
+  picture.querySelector('title').textContent = picture.getAttribute('aria-label');
+});
+
 // Distances between words and the two dimension bounds.
 (() => {
   const three = new Set([8,10,12,14,16,18,22,26,36,40]);

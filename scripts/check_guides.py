@@ -255,6 +255,33 @@ with sync_playwright() as pw:
                     M,B = (sum(t[j]==b for t in streets) for j in range(2))
                     assert msg.startswith(f'First gap at spot {b.index(0)+1}.')
                     assert msg.endswith(f'{M} list{"s" if M!=1 else ""} under M and {B} under B.')
+        page.goto(test+'explore/q376.html')
+        for d in range(1,7):
+            page.locator(f'[data-panel="{d-1}"]').click()
+            panel = page.locator('.vpanel:visible')
+            assert panel.locator('circle').count()==d+5
+            assert panel.locator('line').count()==d+4
+            assert (panel.locator('output').inner_text().startswith('Passes'))==(d==2)
+        page.goto(test+'explore/q377.html')
+        for k in range(64):
+            mask = k^(k>>1)
+            if k:
+                page.locator(f'[data-cycle-vertex="{(mask^prev).bit_length()-1}"]').click()
+            prev = mask
+            scores = [1+((mask>>i)&1) for i in range(6)]
+            m = sum(scores)
+            assert page.locator('[data-cycle-score]').all_text_contents()==list(map(str,scores))
+            assert page.locator('[data-cycle-total]').text_content()==str(m)
+            assert page.inner_text('.viz output')==('2 classes' if m%3==0 else '1 class')+f' · {(m+1)//3} marked edges · chain degree {m-(m+1)//3}'
+        page.goto(test+'explore/q378.html')
+        for k in range(32):
+            mask = k^(k>>1)
+            if k:
+                page.locator(f'[data-attach="{(mask^prev).bit_length()-1}"]').click()
+            prev = mask
+            roots = {ch for i,ch in enumerate('abcuv') if mask>>i&1}
+            assert page.locator('[data-attached]:visible').count()==len(roots)
+            assert (page.inner_text('.viz output').startswith('Passes'))==any(roots<=set(s) for s in ['av','bu','uv'])
         page.goto(test+'explore/q372.html')
         for n in range(2,7):
             page.locator(f'[data-panel="{n-2}"]').click()

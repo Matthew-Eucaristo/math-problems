@@ -691,7 +691,83 @@ def deck_chart(key):
     return panels(items)
 
 
+def granular_chart(key):
+    base = HERE.parent
+    if (base/'problems').exists():
+        base /= 'problems'
+    source = runpy.run_path(str(base/'granular-graphs'/'verify.py'))
+    classify = runpy.run_path(str(base/'granular-graphs'/'classify.py'))['criterion']
+
+    def text(x, y, label, size=15, extra=''):
+        return f'<text x="{x}" y="{y}" style="font-size:{size}px" {extra}>{e(str(label))}</text>'
+
+    def line(p, q):
+        return f'<line x1="{p[0]}" y1="{p[1]}" x2="{q[0]}" y2="{q[1]}" stroke="#436962" stroke-width="2.6"/>'
+
+    def dot(point, label, color, r=13, attr=''):
+        x, y = point
+        return (f'<circle cx="{x}" cy="{y}" r="{r}" fill="{color}" stroke="#345b5a" {attr}/>'
+                + text(x, y+5, label, 15))
+
+    def controls(tag, letters):
+        return ('<div class="vchoose">'+''.join(
+                f'<button type="button" data-{tag}="{j}" aria-pressed="false" style="min-width:38px">{s}</button>'
+                for j, s in enumerate(letters))+'</div>')
+
+    if key=='376':
+        buttons = ''
+        views = ''
+        for d in range(1, 7):
+            pts = [(66+round(i*188/d), 80) for i in range(d+1)]+[(22,23),(22,137),(298,23),(298,137)]
+            n = d+5
+            edges = source['path'](d)+[(0,n-4),(0,n-3),(d,n-2),(d,n-1)]
+            weights = [1]*n
+            if d!=2:
+                for i in range((1-d)%3):
+                    weights[1+i] = 2
+            [(mu, dims)] = source['fibers'](n,edges,target=weights)
+            assert classify(n,edges)==(d==2)==(len(dims)<=1)
+            art = ''.join(line(pts[i],pts[j]) for i,j in edges)
+            for i,pt in enumerate(pts):
+                art += dot(pt,mu[i],'#fcb78d' if mu[i]==2 else ('#addac1' if i in (0,d) else '#fff'))
+            title = f'Distance {d} between the two green branch vertices. Scores '+', '.join(map(str,mu))
+            out = ('Passes for every score vector.' if d==2 else
+                   'Fails at these scores. The surviving edge counts are '+' and '.join(map(str,sorted(dims)))+'.')
+            buttons += f'<button type="button" data-panel="{d-1}" aria-pressed="{str(d==2).lower()}">{d}</button>'
+            views += f'<div class="vpanel"{"" if d==2 else " hidden"}>{svg(title,art,160)}<output>{out}</output></div>'
+        return f'<div class="vchoose">{buttons}</div><div aria-live="polite">{views}</div>'
+
+    if key=='377':
+        pts = [(160,38),(222,74),(222,146),(160,182),(98,146),(98,74)]
+        labels = [(160,14),(260,72),(260,154),(160,214),(60,154),(60,72)]
+        art = ''.join(line(pts[i],pts[(i+1)%6]) for i in range(6))
+        for i,pt in enumerate(pts):
+            x,y = pt
+            art += (f'<circle cx="{x}" cy="{y}" r="15" fill="#fff" stroke="#345b5a" data-cycle-dot="{i}"/>'
+                    + text(x,y+5,1,16,f'data-cycle-score="{i}"') + text(*labels[i],'ABCDEF'[i],13))
+        art += (text(160,101,'Score sum',14)+text(160,133,6,25,'data-cycle-total=""'))
+        return (svg('Six scores of one around a cycle.',art,222)
+                +controls('cycle-vertex','ABCDEF')
+                +'<output aria-live="polite">2 classes · 2 marked edges · chain degree 4</output>')
+
+    assert key=='378'
+    names = 'abcuv'
+    pts = [(88,92),(232,92),(160,55),(98,161),(222,161)]
+    ends = [(28,92),(292,92),(160,14),(46,201),(274,201)]
+    n, edges = source['core']('T3')
+    art = ''.join(line(pts[i],pts[j]) for i,j in edges)
+    for i,pt in enumerate(pts):
+        art += (f'<g data-attached="{i}" style="display:none">'+line(pt,ends[i])
+                +dot(ends[i],'+','#ffc89f',11)+'</g>')
+    for i,pt in enumerate(pts):
+        art += dot(pt,names[i],'#b6dfcc',15)
+    return (svg('Paths ab, acb and auvb, without leaves.',art,220)+controls('attach',names)
+            +'<output aria-live="polite">Passes · no leaves attached</output>')
+
+
 def chart(kind, data, key):
+    if kind == 'granular':
+        return granular_chart(key)
     if kind == 'graphdeck':
         return deck_chart(key)
     if kind == 'hamming':
@@ -855,7 +931,7 @@ def visual(key, case=None):
             return ''
         kind, data, tip = spec
         body = chart(kind, data, key)
-        heading = {'graphdeck':data, 'hamming':data, 'parking':data, 'kneser':data, 'sensors':data, 'spectral':{'matrix':'Two ways to get the same eigenvalue', 'match':'Select a matching',
+        heading = {'granular':data, 'graphdeck':data, 'hamming':data, 'parking':data, 'kneser':data, 'sensors':data, 'spectral':{'matrix':'Two ways to get the same eigenvalue', 'match':'Select a matching',
                     'word':'Two different starts', 'gap':'Approach the boundary', 'swap':'An exchange on 28 vertices',
                     'cubic':'Compare two triples','pair':'Two graphs on seven vertices', 'edges':'Build a graph from pairs',
                     'width':'Width and multiplicity', 'seidel':'The sharp interval'}.get(data),

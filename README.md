@@ -22,6 +22,8 @@ problems/
 
 ### 29 December 2026
 
+[Explore Q376–Q378](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q376-Q378). Change the [distance between branch vertices](https://matthew-eucaristo.github.io/math-problems/explore/q376.html), [scores on a cycle](https://matthew-eucaristo.github.io/math-problems/explore/q377.html) or [placement of leaves](https://matthew-eucaristo.github.io/math-problems/explore/q378.html). The [proposed classification](problems/granular-graphs/) includes a graph classifier and two exact homology programs.
+
 [Explore Q372–Q375](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q372-Q375). [Recover a missing coefficient from six cards](https://matthew-eucaristo.github.io/math-problems/explore/q375.html) or [try to preserve every symmetry of a square](https://matthew-eucaristo.github.io/math-problems/explore/q374.html). Two other notes cover [averages with only real roots](https://matthew-eucaristo.github.io/math-problems/explore/q373.html) and [the only tricyclic graph with three distance eigenvalues](https://matthew-eucaristo.github.io/math-problems/explore/q372.html). See the [audit](docs/research-audit.md) for prior results, interpretation and checks.
 
 [Explore Q368–Q371](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q368-Q371). [Choose a rook square](https://matthew-eucaristo.github.io/math-problems/explore/q371.html) and see why the five by five board is determined by distance eigenvalues. [Compare lengths](https://matthew-eucaristo.github.io/math-problems/explore/q369.html) for even alphabets or [check a diameter bound](https://matthew-eucaristo.github.io/math-problems/explore/q370.html). The [audit](docs/research-audit.md) separates two partial results, a structural description and small cases.
@@ -40,7 +42,7 @@ problems/
 
 Try making a path longer in [Q323](https://matthew-eucaristo.github.io/math-problems/explore/q323.html), find exactly five bases in [Q325](https://matthew-eucaristo.github.io/math-problems/explore/q325.html), or connect graphs in [Q336](https://matthew-eucaristo.github.io/math-problems/explore/q336.html). Ten notes present **14 proposed answers and one partial result**. The [audit](docs/research-audit.md) records the prior work, remaining questions, source fingerprints and replay commands. Use SymPy 1.14.0 for the two symbolic checks.
 
-The index now contains **715 entries**. Its 373 questions include 253 answers with prior work credited, 47 partial results and 73 open questions here. One shared theorem evaluates 342 other series entries. The 217 paper notes on 140 distinct papers and the 13 companion notes overlap those entries.
+The index now contains **718 entries**. Its 376 questions include 256 answers with prior work credited, 47 partial results and 73 open questions here. One shared theorem evaluates 342 other series entries. The 218 paper notes on 141 distinct papers and the 13 companion notes overlap those entries.
 
 ### 28 December 2026
 
@@ -196,6 +198,7 @@ The [source audit](docs/research-audit.md) records the scope of verification, PD
 | [`flow-reconfiguration-zk-to-k`](problems/flow-reconfiguration-zk-to-k/) | Group-to-Integer Flow Reconfiguration Connectivity for $k \le 5$ and Sharpness of Single-Step Edge Lifting at $k \ge 6$ | [`Matthew-Eucaristo/flow-reconfiguration-zk-to-k`](https://github.com/Matthew-Eucaristo/flow-reconfiguration-zk-to-k) |
 | [`frobenius-joint`](problems/frobenius-joint/) | Frobenius number and genus after adjoining a gap ([arXiv:2612.38981](https://arxiv.org/abs/2612.38981)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#frobenius-joint) |
 | [`good-vertex-edge-ideal-regularity`](problems/good-vertex-edge-ideal-regularity/) | Good-Vertex Regularity Bounds and Higher-Degree Obstruction (`arXiv:2611.40114`) | [`Matthew-Eucaristo/good-vertex-edge-ideal-regularity`](https://github.com/Matthew-Eucaristo/good-vertex-edge-ideal-regularity) |
+| [`granular-graphs`](problems/granular-graphs/) | A classification of granular graphs | [Q376](https://matthew-eucaristo.github.io/math-problems/explore/q376.html), [Q377](https://matthew-eucaristo.github.io/math-problems/explore/q377.html), [Q378](https://matthew-eucaristo.github.io/math-problems/explore/q378.html) |
 | [`hamming-diameter`](problems/hamming-diameter/) | Which graphs reach the Hamming distance-spectrum diameter bound? | [Q370](https://matthew-eucaristo.github.io/math-problems/explore/q370.html) |
 | [`hamming-even`](problems/hamming-even/) | Linear dimension bounds for even alphabets | [Q369](https://matthew-eucaristo.github.io/math-problems/explore/q369.html) |
 | [`hamming-odd`](problems/hamming-odd/) | An odd alphabet forces the Hamming graph under equal transmissions | [Q368](https://matthew-eucaristo.github.io/math-problems/explore/q368.html) |

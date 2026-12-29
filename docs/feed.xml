@@ -2,7 +2,13 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
 <title>Proof Index · Selected guides</title><id>https://matthew-eucaristo.github.io/math-problems/feed.xml</id>
 <link rel="self" href="https://matthew-eucaristo.github.io/math-problems/feed.xml"/><link href="https://matthew-eucaristo.github.io/math-problems/"/>
-<author><name>Matthew Eucaristo</name></author><updated>2026-12-29T15:28:00Z</updated>
+<author><name>Matthew Eucaristo</name></author><updated>2026-12-29T16:00:00Z</updated>
+<entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q376.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q376.html"/><updated>2026-12-29T16:00:00Z</updated>
+<title>Why does the second tree pass?</title><summary>Answer · In each tree allow at most one vertex of degree three or more, or exactly two such vertices at distance two. Every arm can have arbitrary positive length. This also gives the rule for forests.</summary></entry>
+<entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q377.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q377.html"/><updated>2026-12-29T16:00:00Z</updated>
+<title>A cycle always keeps a single degree</title><summary>Answer · Yes. With all scores one or two and sum M, the surviving edge count is the nearest integer to M/3. The rank is two when three divides M and one otherwise. The note also gives a formula for the total dimension over all weights.</summary></entry>
+<entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q378.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q378.html"/><updated>2026-12-29T16:00:00Z</updated>
+<title>Where can a leaf change the answer?</title><summary>Answer · The proposed classification gives the trees, cycles with specified arms, and an explicit list of cores with multiple cycles. For example a triangle can share one edge with any larger cycle. Where additional leaves are allowed depends on the cycle length. A short program accepts a graph as a list of edges.</summary></entry>
 <entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q375.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q375.html"/><updated>2026-12-29T15:28:00Z</updated>
 <title>Find the missing coefficient from six cards</title><summary>Answer · Yes. With two perfect matchings the last coefficient is two plus a correction depending only on the even cycle length. If all cards have integer coefficients in this case, the graph itself is the cycle. The assumption of one connected unicyclic graph matters.</summary></entry>
 <entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q372.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q372.html"/><updated>2026-12-29T15:28:00Z</updated>

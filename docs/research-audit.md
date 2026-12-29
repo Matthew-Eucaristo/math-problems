@@ -1,5 +1,17 @@
 # Proof Index research audit · 29 December 2026
 
+## Q376–Q378 · Granular graphs
+
+[Explore the three questions](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q376-Q378) or [read the shared proof and exact checks](../problems/granular-graphs/). All three come from [Hanlon, Moon and Park, §6, page 15](https://arxiv.org/pdf/2612.37901v1#page=15), 22 December 2026. These are proposed answers over the complex numbers without a claim of priority, external review or formal verification.
+
+* Q376 classifies trees and forests. The paper proves the star and spider cases, gives a lemma on lengthening arms and reports examples with two branch vertices. The new step proposed here handles arbitrary pairs of centers at distance two and excludes all other branch patterns.
+* Q377 addresses the cycle conjecture. The paper reports checks through eight vertices. The note reduces all basic weights to matchings and gives a total Betti number formula via a transfer matrix.
+* Q378 treats arbitrary finite simple graphs and therefore includes both earlier cases. The proposed chain map for inserting three vertices reduces the remaining possibilities to a finite list. The 294 labelled cases, the 1,756,672 basis elements of the positive cases and the optional 71,010 vertex additions describe checks, not additional research problems.
+
+The versioned PDF matched the unversioned download with SHA-256 `b1ae0b3a27efecba61ccf0b7aab4b3df326ee5b671f3e2a276f4cdb75fa5b6d6`. Searches on arXiv for graph Lie algebra homology, granularity, Betti numbers of cycles and nilmanifolds can miss other papers and unpublished work.
+
+Run `python3 -IB scripts/check_research.py granular-graphs` and `python3 -IB problems/granular-graphs/dual.py`. The independent dual calculation uses the same case list. The optional census and the graph classifier have instructions in the note.
+
 ## Q372–Q375 · Three cycles and matching determinants
 
 [Explore four questions from two papers](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q372-Q375). These are proposed answers, including the stated interpretations of “canonical” in Q374. They have no claim of priority, external review or formal verification.

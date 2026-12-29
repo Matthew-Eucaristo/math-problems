@@ -1,5 +1,37 @@
 [
   {
+    "id": "2612.37901",
+    "title": "On the Homology of 2-Step Nilpotent Lie Algebras Indexed by Trees",
+    "authors": [
+      "Philip Hanlon",
+      "Alex Moon",
+      "GaYee Park"
+    ],
+    "date": "2026-12-22",
+    "paperVersion": 1,
+    "slug": "granular-graphs",
+    "name": "A classification of granular graphs",
+    "revision": "5b5619a3e23da90a74a3c1a318eab84129eed08d",
+    "files": [
+      "README.md",
+      "verify.py",
+      "census.py",
+      "classify.py",
+      "dual.py",
+      "witnesses.txt"
+    ],
+    "question": "Which finite simple graphs are granular for the vertex weights of Hanlon, Moon and Park?",
+    "section": "Problem 6.2",
+    "answer": "The proposed classification gives the trees, cycles with specified arms, and an explicit list of cores with multiple cycles. For example a triangle can share one edge with any larger cycle. Where additional leaves are allowed depends on the cycle length. A short program accepts a graph as a list of edges.",
+    "kind": "Proof",
+    "check": "The tree and cycle arguments are analytic. The general proof also uses 294 labelled cases. Two programs check the 258 failing examples and 36 passing ones, using the chain boundary and the dual differential. An optional census tests the structural rule on 71,010 vertex additions through order ten.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.37901"
+    ]
+  },
+  {
     "id": "2612.32925",
     "title": "Graphs with three distinct distance eigenvalues: two classifications and an infinite family",
     "authors": [

@@ -1,5 +1,8 @@
 window.proofGuides = {
   "titles": {
+    "q376": "Why does the second tree pass?",
+    "q377": "A cycle always keeps a single degree",
+    "q378": "Where can a leaf change the answer?",
     "q372": "Three cycles and three distance eigenvalues",
     "q373": "Why does the average keep real roots?",
     "q374": "Can a square keep all its symmetries?",
@@ -375,6 +378,11 @@ window.proofGuides = {
     "q322": "A318039 · n × 2 boards with 0, 2, 3, 4 different neighbors"
   },
   "notes": {
+    "granular-graphs": [
+      "q376",
+      "q377",
+      "q378"
+    ],
     "tricyclic-distance": [
       "q372"
     ],
@@ -1221,6 +1229,27 @@ window.proofGuides = {
     ]
   },
   "daily": [
+    {
+      "key": "q376",
+      "title": "Why does the second tree pass?",
+      "label": "Q376 · Graphs",
+      "status": "Answer",
+      "summary": "In each tree allow at most one vertex of degree three or more, or exactly two such vertices at distance two. Every arm can have arbitrary positive length. This also gives the rule for forests."
+    },
+    {
+      "key": "q377",
+      "title": "A cycle always keeps a single degree",
+      "label": "Q377 · Graphs",
+      "status": "Answer",
+      "summary": "Yes. With all scores one or two and sum M, the surviving edge count is the nearest integer to M/3. The rank is two when three divides M and one otherwise. The note also gives a formula for the total dimension over all weights."
+    },
+    {
+      "key": "q378",
+      "title": "Where can a leaf change the answer?",
+      "label": "Q378 · Graphs",
+      "status": "Answer",
+      "summary": "The proposed classification gives the trees, cycles with specified arms, and an explicit list of cores with multiple cycles. For example a triangle can share one edge with any larger cycle. Where additional leaves are allowed depends on the cycle length. A short program accepts a graph as a list of edges."
+    },
     {
       "key": "q375",
       "title": "Find the missing coefficient from six cards",
