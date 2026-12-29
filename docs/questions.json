@@ -2,6 +2,36 @@
   "date": "2026-12-29",
   "papers": [
     {
+      "id": "2612.43713",
+      "title": "Counting disjoint stars in graphs without long paths or large matchings",
+      "authors": [
+        "Teeradej Kittipassorn",
+        "Puttimet Tulabadee"
+      ],
+      "date": "2026-12-27",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.42550",
+      "title": "Seidel Switching of Connected Antiregular Graphs: Exact Dynamics and Self-Switches",
+      "authors": [
+        "Severino V. Gervacio"
+      ],
+      "date": "2026-12-26",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.41696",
+      "title": "Spectral Determination of Cycles and Small Subgraphs in Complete Truncations",
+      "authors": [
+        "Yueying Meng",
+        "Hong Bian",
+        "Yuqing Lin"
+      ],
+      "date": "2026-12-25",
+      "paperVersion": 1
+    },
+    {
       "id": "2610.14486",
       "title": "Local Antimagic Chromatic Number of Middle Graph and Direct Product of Graphs",
       "authors": [
@@ -1152,6 +1182,81 @@
     }
   ],
   "questions": [
+    {
+      "id": "2612.43713",
+      "version": 1,
+      "number": 411,
+      "page": 19,
+      "section": "Section 6, first question",
+      "group": "Graphs",
+      "round": 29,
+      "recent": true,
+      "status": "Answer",
+      "slug": "star-components",
+      "question": "Without a four-vertex path, how many disjoint stars of a fixed size can we ask for before the balanced host with exactly that many components stops winning eventually?",
+      "why": "Adding a component gives more choices of centers but fewer choices of leaves. The authors compare two consecutive component counts. An uneven split could in principle beat both.",
+      "test": "For stars of sizes four, five and six, the last winning counts are 17, 51 and 144. An integer inequality gives the cutoff at every size. Every optimal host at a positive count is balanced, so a finite coefficient formula also covers every vertex count."
+    },
+    {
+      "id": "2612.43713",
+      "version": 1,
+      "number": 412,
+      "page": 19,
+      "section": "Section 6, last question",
+      "group": "Graphs",
+      "round": 29,
+      "recent": true,
+      "status": "Answer",
+      "slug": "star-centers",
+      "question": "How many copies of two disjoint large stars fit in a graph with no path on k vertices, for fixed k at least seven?",
+      "why": "Use a few high-degree vertices as centers. Giving up one possible leaf for a center might allow extra stars with different centers, so both effects have to be compared at the same scale.",
+      "test": "Take the integer part of (k − 2)/2 as the number of hubs. Join them to each other and everyone else. For sufficiently large stars this maximizes the count at every graph size. The proof includes a sufficient size bound and describes the equality cases."
+    },
+    {
+      "id": "2612.42550",
+      "version": 1,
+      "number": 413,
+      "page": 17,
+      "section": "Section 7, the selector Q",
+      "group": "Graphs",
+      "round": 29,
+      "recent": true,
+      "status": "Answer",
+      "slug": "seidel-repeats",
+      "question": "In a connected antiregular graph, switch across the cut of all vertices whose degree is repeated. How long until the labelled graph repeats, and when is it fixed?",
+      "why": "At each step the degrees change, so we must choose the cut again. The two central vertices start together. Tracking steps of a walk from the center makes the repeated degrees visible.",
+      "test": "Five is the only odd order with a nonconstant cycle. At even orders the possible periods are 1, 2, 4 and 6. The formula gives the exact preperiod and period using the square root of half the order."
+    },
+    {
+      "id": "2612.41696",
+      "version": 1,
+      "number": 414,
+      "page": 29,
+      "section": "Section 8, degree-four neighborhoods",
+      "group": "Graphs",
+      "round": 29,
+      "recent": true,
+      "status": "Answer",
+      "slug": "neighbor-degrees",
+      "question": "Do all weighted spectra of a graph’s complete truncation reveal which four neighbor degrees occur together at each degree-four vertex?",
+      "why": "The paper recovers triples in aggregate. To recover a full neighborhood, tune the weights so that the determinant splits into a product with one factor per vertex of the chosen degree.",
+      "test": "Yes, for every degree. Each factor gives the multiplicities of the other neighbor degrees. The missing entries must have the center’s own degree. A one-variable version encodes the profile as digits of an integer root."
+    },
+    {
+      "id": "2612.41696",
+      "version": 1,
+      "number": 415,
+      "page": 29,
+      "section": "Section 8, one repeated degree",
+      "group": "Graphs",
+      "round": 29,
+      "recent": true,
+      "status": "Answer",
+      "slug": "repeated-cycle",
+      "question": "Can the same spectra recover a cycle count by degree pattern when one degree occurs twice and all other degrees occur once?",
+      "why": "The sequence of degrees is read around a cycle up to rotation and reversal. With two occurrences of one degree, the order on one arc can get reversed without changing the spectral data.",
+      "test": "Recovery is guaranteed when the equal entries are adjacent or two steps apart. At every larger spacing there are connected examples with counts zero and three. The proof treats every choice of weights by eliminating the decorated paths."
+    },
     {
       "id": "2610.14486",
       "version": 1,
@@ -7280,6 +7385,18 @@
     }
   ],
   "releases": [
+    {
+      "round": 29,
+      "name": "Stars, switches and spectra",
+      "range": "Q411-Q415",
+      "link": "Explore the graph examples",
+      "updated": "2026-12-29T20:46:00Z",
+      "picks": [
+        411,
+        413,
+        415
+      ]
+    },
     {
       "round": 28,
       "name": "Balancing labels on graphs",

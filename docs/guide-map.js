@@ -1,5 +1,10 @@
 window.proofGuides = {
   "titles": {
+    "q411": "When 19 components beat 18 and then lose again",
+    "q412": "Two large stars without a long path",
+    "q413": "A switch that returns after two steps",
+    "q414": "How the number 32 describes four neighbors",
+    "q415": "The same spectra can hide three cycles",
     "q406": "One cycle and two paths per pair of hubs",
     "q407": "The same nine hubs can require three or four weights",
     "q408": "Nine pairs balance a star times a triangle",
@@ -410,6 +415,21 @@ window.proofGuides = {
     "q322": "A318039 · n × 2 boards with 0, 2, 3, 4 different neighbors"
   },
   "notes": {
+    "star-components": [
+      "q411"
+    ],
+    "star-centers": [
+      "q412"
+    ],
+    "seidel-repeats": [
+      "q413"
+    ],
+    "neighbor-degrees": [
+      "q414"
+    ],
+    "repeated-cycle": [
+      "q415"
+    ],
     "even-hubs": [
       "q406"
     ],
@@ -1351,6 +1371,27 @@ window.proofGuides = {
     ]
   },
   "daily": [
+    {
+      "key": "q411",
+      "title": "When 19 components beat 18 and then lose again",
+      "label": "Q411 · Graphs",
+      "status": "Answer",
+      "summary": "For stars of sizes four, five and six, the last winning counts are 17, 51 and 144. An integer inequality gives the cutoff at every size. Every optimal host at a positive count is balanced, so a finite coefficient formula also covers every vertex count."
+    },
+    {
+      "key": "q413",
+      "title": "A switch that returns after two steps",
+      "label": "Q413 · Graphs",
+      "status": "Answer",
+      "summary": "Five is the only odd order with a nonconstant cycle. At even orders the possible periods are 1, 2, 4 and 6. The formula gives the exact preperiod and period using the square root of half the order."
+    },
+    {
+      "key": "q415",
+      "title": "The same spectra can hide three cycles",
+      "label": "Q415 · Graphs",
+      "status": "Answer",
+      "summary": "Recovery is guaranteed when the equal entries are adjacent or two steps apart. At every larger spacing there are connected examples with counts zero and three. The proof treats every choice of weights by eliminating the decorated paths."
+    },
     {
       "key": "q406",
       "title": "One cycle and two paths per pair of hubs",

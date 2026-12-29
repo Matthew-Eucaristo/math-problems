@@ -1,5 +1,146 @@
 [
   {
+    "id": "2612.43713",
+    "title": "Counting disjoint stars in graphs without long paths or large matchings",
+    "authors": [
+      "Teeradej Kittipassorn",
+      "Puttimet Tulabadee"
+    ],
+    "date": "2026-12-27",
+    "paperVersion": 1,
+    "slug": "star-components",
+    "name": "When one more star component wins",
+    "revision": "73f111583414dc953fce0c6762463ddd363ae4b1",
+    "files": [
+      "README.md",
+      "verify.py",
+      "independent.py"
+    ],
+    "question": "Without a four-vertex path, how many disjoint stars of a fixed size can we ask for before the balanced host with exactly that many components stops winning eventually?",
+    "section": "Section 6, first question",
+    "answer": "For stars of sizes four, five and six, the last winning counts are 17, 51 and 144. An integer inequality gives the cutoff at every size. Every optimal host at a positive count is balanced, so a finite coefficient formula also covers every vertex count.",
+    "kind": "Proof",
+    "check": "A computer-assisted example uses 9,928 integer comparisons and 342 polynomial certificates. A second enumeration checks 350 extrema through 30 vertices.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.43713"
+    ]
+  },
+  {
+    "id": "2612.43713",
+    "title": "Counting disjoint stars in graphs without long paths or large matchings",
+    "authors": [
+      "Teeradej Kittipassorn",
+      "Puttimet Tulabadee"
+    ],
+    "date": "2026-12-27",
+    "paperVersion": 1,
+    "slug": "star-centers",
+    "name": "Which vertices can be centers of two large stars?",
+    "revision": "73f111583414dc953fce0c6762463ddd363ae4b1",
+    "files": [
+      "README.md",
+      "verify.py",
+      "independent.py"
+    ],
+    "question": "How many copies of two disjoint large stars fit in a graph with no path on k vertices, for fixed k at least seven?",
+    "section": "Section 6, last question",
+    "answer": "Take the integer part of (k − 2)/2 as the number of hubs. Join them to each other and everyone else. For sufficiently large stars this maximizes the count at every graph size. The proof includes a sufficient size bound and describes the equality cases.",
+    "kind": "Proof",
+    "check": "Integer tests cover 144 parameter pairs. A second program searches for paths and counts disjoint leaf assignments in examples and perturbations, including the stated sufficient sizes for k from seven through nine.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.43713"
+    ]
+  },
+  {
+    "id": "2612.42550",
+    "title": "Seidel Switching of Connected Antiregular Graphs: Exact Dynamics and Self-Switches",
+    "authors": [
+      "Severino V. Gervacio"
+    ],
+    "date": "2026-12-26",
+    "paperVersion": 1,
+    "slug": "seidel-repeats",
+    "name": "A six-step ceiling for switching at repeated degrees",
+    "revision": "73f111583414dc953fce0c6762463ddd363ae4b1",
+    "files": [
+      "README.md",
+      "verify.py",
+      "independent.py"
+    ],
+    "question": "In a connected antiregular graph, switch across the cut of all vertices whose degree is repeated. How long until the labelled graph repeats, and when is it fixed?",
+    "section": "Section 7, the selector Q",
+    "answer": "Five is the only odd order with a nonconstant cycle. At even orders the possible periods are 1, 2, 4 and 6. The formula gives the exact preperiod and period using the square root of half the order.",
+    "kind": "Proof",
+    "check": "Actual adjacency updates cover all orders from 2 to 512. The proof uses the small odd cases. A second calculation checks 138 sign evolutions through order 3,527 and 300 reduced walks.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.42550"
+    ]
+  },
+  {
+    "id": "2612.41696",
+    "title": "Spectral Determination of Cycles and Small Subgraphs in Complete Truncations",
+    "authors": [
+      "Yueying Meng",
+      "Hong Bian",
+      "Yuqing Lin"
+    ],
+    "date": "2026-12-25",
+    "paperVersion": 1,
+    "slug": "neighbor-degrees",
+    "name": "Reading all neighbor degrees from a weighted spectrum",
+    "revision": "73f111583414dc953fce0c6762463ddd363ae4b1",
+    "files": [
+      "README.md",
+      "verify.py",
+      "independent.py"
+    ],
+    "question": "Do all weighted spectra of a graph’s complete truncation reveal which four neighbor degrees occur together at each degree-four vertex?",
+    "section": "Section 8, degree-four neighborhoods",
+    "answer": "Yes, for every degree. Each factor gives the multiplicities of the other neighbor degrees. The missing entries must have the center’s own degree. A one-variable version encodes the profile as digits of an integer root.",
+    "kind": "Proof",
+    "check": "Exact interpolation uses determinants of weighted truncations. A second program checks the limiting blocks and digit decoding on 814 labelled graphs without isolates.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.41696"
+    ]
+  },
+  {
+    "id": "2612.41696",
+    "title": "Spectral Determination of Cycles and Small Subgraphs in Complete Truncations",
+    "authors": [
+      "Yueying Meng",
+      "Hong Bian",
+      "Yuqing Lin"
+    ],
+    "date": "2026-12-25",
+    "paperVersion": 1,
+    "slug": "repeated-cycle",
+    "name": "One repeated degree can hide the order around a cycle",
+    "revision": "73f111583414dc953fce0c6762463ddd363ae4b1",
+    "files": [
+      "README.md",
+      "verify.py",
+      "independent.py"
+    ],
+    "question": "Can the same spectra recover a cycle count by degree pattern when one degree occurs twice and all other degrees occur once?",
+    "section": "Section 8, one repeated degree",
+    "answer": "Recovery is guaranteed when the equal entries are adjacent or two steps apart. At every larger spacing there are connected examples with counts zero and three. The proof treats every choice of weights by eliminating the decorated paths.",
+    "kind": "Proof",
+    "check": "Direct counts cover 16 pairs of graphs, with 80 characteristic polynomial evaluations modulo a prime. A separate program counts rooted walks for 72 small-spacing tests.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.41696"
+    ]
+  },
+  {
     "id": "2610.14486",
     "title": "Local Antimagic Chromatic Number of Middle Graph and Direct Product of Graphs",
     "authors": [

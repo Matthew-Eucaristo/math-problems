@@ -294,6 +294,39 @@ with sync_playwright() as pw:
                 if number==410 and i==1:
                     assert labels==['6','16','22','25','6','7','8']
         page.goto(test+'explore/index.html')
+        for number, expected in {
+            411:['18 components win','19 components win','18 components win','19 components win'],
+            412:['5 vertices','7 vertices','9 vertices'],
+            413:['1, 2, 2, 3, 4','3, 1, 1, 1, 2','2, 1, 1, 1, 3'],
+            414:['= 32','= 6','= 0','= 80'],
+            415:['No matching cycle','Three matching cycles']
+        }.items():
+            page.goto(test+f'explore/q{number}.html')
+            for i,word in enumerate(expected):
+                page.locator(f'button[data-panel="{i}"]').click()
+                panel=page.locator('.vpanel:visible')
+                assert panel.count()==1 and word in panel.locator('output').text_content()
+                labels=panel.locator('svg text').all_text_contents()
+                if number in (412,413,414,415):
+                    pts=panel.locator('circle').evaluate_all(
+                        "(nodes)=>nodes.map(n=>['cx','cy','r'].map(k=>Number(n.getAttribute(k))))")
+                    for j,(x,y,r) in enumerate(pts):
+                        assert r<=x<=320-r
+                        for a,b,c in pts[:j]:
+                            assert (x-a)**2+(y-b)**2>(r+c+2)**2,(number,i,x,y,a,b)
+                if number==411:
+                    assert panel.locator('line').count()==17
+                    assert ['-1.74','+10.19','-12.57','+4.31'][i] in panel.locator('output').text_content()
+                if number==412:
+                    assert panel.locator('circle').count()==5+2*i
+                if number==413:
+                    assert panel.locator('line').count()==[6,4,4][i]
+                if number==414:
+                    assert sum(int(v[2:]) for v in labels if v.startswith('+ '))==[32,6,0,80][i]
+                if number==415:
+                    assert labels.count('4')==3 and len(labels)==15
+                    assert panel.locator('line[stroke="#1a7556"]').count()==6
+        page.goto(test+'explore/index.html')
         for start in range(0,len(bodies),40):
             batch = list(bodies.items())[start:start+40]
             failures = page.evaluate("""items => {

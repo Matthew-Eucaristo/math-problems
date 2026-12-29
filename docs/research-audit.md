@@ -1,5 +1,21 @@
 # Proof Index research audit · 29 December 2026
 
+## Q411–Q415 · Stars, switches and spectra
+
+[Explore five answers from three December papers](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q411-Q415). The questions appear in the closing sections of the cited versions. These are proposed proofs, with no claim of first publication, peer review or formal verification.
+
+* [Q411](../problems/star-components/) and [Q412](../problems/star-centers/) answer the two questions at the end of [Kittipassorn and Tulabadee, Section 6](https://arxiv.org/pdf/2612.43713v1#page=19). Q411 uses the adjacent ratio identified by the authors and proves that optimizing over all hosts gives the stated cutoff. The finite reversal table uses a computer-assisted proof. Q412 is for each fixed forbidden path length and sufficiently large stars. The sufficient star sizes are not claimed to be optimal.
+* [Q413](../problems/seidel-repeats/) concerns the repeated-degree selector Q in [Gervacio, Section 7](https://arxiv.org/pdf/2612.42550v1#page=17). The proof includes a direct table for small odd orders. The longer periods in the source concern a different selector.
+* [Q414](../problems/neighbor-degrees/) and [Q415](../problems/repeated-cycle/) address separate questions in [Meng, Bian and Lin, Section 8](https://arxiv.org/pdf/2612.41696v1#page=29). The determinant argument recovers neighbor-degree profiles using the full family of spectra. The second note classifies spacings for which recovery of a cycle pattern with one repeated degree is guaranteed, and gives failures for every other spacing. Particular assignments of the degree values can have additional constraints.
+
+| Source | SHA-256 |
+|---|---|
+| 2612.43713v1 | `73c43f1a9e01d4c050ed555fdc488be4eb4a61456364fd857c740bf5e4d743aa` |
+| 2612.42550v1 | `4623d6c242fd1494054e2a97537640359dd95700bffb1485b308d2632458146f` |
+| 2612.41696v1 | `8bb4adf0427aec28f42cc6040f3c6c38feff46335ebf0582e8248ba4629c93ac` |
+
+Related-work searches on arXiv included disjoint stars, forbidden paths, star forests, antiregular Seidel switching, complete truncations, weighted spectra and cycles. The search can miss equivalent results under other descriptions. Run `python3 -IB scripts/check_research.py star-components star-centers seidel-repeats neighbor-degrees repeated-cycle` and `python3 -IB independent.py` inside each linked folder. The second switching check reads the formula from the first file and computes the orbits separately.
+
 ## Q406–Q410 · Balancing labels on graphs
 
 [Explore the five problems](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q406-Q410) from [Xu, Lau and Zhang, §6](https://arxiv.org/pdf/2610.14486v1#page=13). Four notes give two answers, including a credited earlier result, and three partial results. These are written arguments and finite checks, without a claim of formal verification, review or priority.

@@ -1603,7 +1603,131 @@ def antimagic_chart(key):
     return panels(rows)
 
 
+def star_spectrum_chart(key):
+    def text(x,y,label,size=15):
+        return (f'<text x="{x}" y="{y}" style="font-size:{size}px;font-weight:700">'
+                f'{e(str(label))}</text>')
+
+    def node(pt,label,bg='white',r=16):
+        x,y = pt
+        return (f'<circle cx="{x}" cy="{y}" r="{r}" fill="{bg}" stroke="#385566" stroke-width="1.4"/>'
+                +text(x,y+5,label,14))
+
+    def line(a,b,ink='#648090',sw=2):
+        return (f'<line x1="{a[0]}" y1="{a[1]}" x2="{b[0]}" y2="{b[1]}" '
+                f'stroke="{ink}" stroke-width="{sw}"/>')
+
+    def panels(rows):
+        return ('<div class="vchoose">'+''.join(
+            f'<button type="button" data-panel="{i}" aria-pressed="{str(i==0).lower()}">{label}</button>'
+            for i,(label,_,_) in enumerate(rows))+'</div><div aria-live="polite">'+''.join(
+            f'<div class="vpanel"{" hidden" if i else ""}>{drawing}<output>{note}</output></div>'
+            for i,(_,drawing,note) in enumerate(rows))+'</div>')
+
+    rows = []
+    green,peach,blue,yellow = '#bfe8cd','#ffd2aa','#c8dcfc','#fce887'
+    if key == '411':
+        from math import comb
+        def count(n,m):
+            a,h = divmod(n,m)
+            x,y = comb(a-1,3),comb(a,3)
+            return sum(comb(h,j)*comb(m-h,18-j)*x**(18-j)*y**j for j in range(19))
+        deltas = []
+        for n in range(4385,4401):
+            a,b = count(n,18),count(n,19)
+            deltas.append((b-a)*1000000/a)
+        for n in (4387,4388,4390,4398):
+            art = text(160,17,'Extra copies per million with 19',14)
+            art += line((14,79),(306,79),'#768d95',1)
+            for i,delta in enumerate(deltas):
+                x = 25+18*i
+                y = round(79-1.4*delta,1)
+                color = '#19765c' if delta>0 else '#c86423'
+                art += line((x,79),(x,y),color,11)
+                if n==4385+i:
+                    art += f'<circle cx="{x}" cy="{y}" r="5.2" fill="white" stroke="#182f47" stroke-width="3"/>'
+                if i%5==0:
+                    art += text(x,217,format(4385+i,','),12)
+            delta = deltas[n-4385]
+            win = 19 if delta>0 else 18
+            rows.append((format(n,','),svg('Advantage of 19 components at '+str(n)+' vertices',art,230),
+                         f'<strong>{win} components win</strong><br>Change from 18 to 19 at {n:,} vertices<br>{delta:+.2f} copies per million.'))
+    elif key == '412':
+        for k in (7,8,10):
+            t = (k-2)//2
+            heights = {2:[40,40],3:[68,24,68],4:[69,24,24,69]}[t]
+            pts = [(20+round(140*i/t),heights[i//2] if i%2 else 150) for i in range(2*t+1)]
+            art = ''
+            for i,x in enumerate(pts):
+                for j,y in enumerate(pts[:i]):
+                    if i%2 or j%2:
+                        art += line(x,y,'#bdcacf',1.4)
+            for x,y in zip(pts,pts[1:]):
+                art += line(x,y,'#186953',3.5)
+            for i,x in enumerate(pts):
+                art += node(x,i+1,blue if i%2 else peach,16)
+            art += text(160,195,f'{t} hubs and {t+1} outside vertices',15)
+            rows.append(('k = '+str(k),svg('A longest alternating path',art,210),
+                         f'<strong>{2*t+1} vertices on the path</strong><br>Possible center pairs = {t*(t-1)//2}.'))
+    elif key == '413':
+        pts = [(160+round(105*sin(2*pi*i/5)),130-round(105*cos(2*pi*i/5))) for i in range(5)]
+        edges = {(j,i) for i in range(5) for j in range(i) if i+j>=4}
+        for step,label in enumerate(('Start','Step 1','Step 2')):
+            deg = [sum(i in edge for edge in edges) for i in range(5)]
+            marked = [deg.count(d)>1 for d in deg]
+            art = ''.join(line(pts[i],pts[j],'#456478',2.5) for i,j in sorted(edges))
+            for i,x in enumerate(pts):
+                art += node(x,i+1,green if marked[i] else 'white',19)
+            note = 'Next comes step 1 again.' if step==2 else 'Flip each green–white pair.'
+            rows.append((label,svg('Switching five vertices at step '+str(step),art,245),
+                         '<strong>Degrees '+', '.join(map(str,deg))+'</strong><br>'+note))
+            edges ^= {(j,i) for i in range(5) for j in range(i) if marked[i]!=marked[j]}
+    elif key == '414':
+        for profile in ((2,2,3,5),(2,3,4,4),(4,4,4,4),(3,5,5,5)):
+            code = sum(profile.count(j)*5**i for i,j in enumerate((2,3,5)))
+            center = (160,44)
+            tips = [(40+80*i,144) for i in range(4)]
+            art = ''.join(line(center,pt) for pt in tips)+node(center,4,green,21)
+            for pt,j in zip(tips,profile):
+                art += node(pt,j,blue if j!=4 else 'white',18)
+                art += text(pt[0],194,'+ '+str({2:1,3:5,4:0,5:25}[j]),14)
+            note = 'Neighbors of degree four fill the unused places.'
+            rows.append(('Code '+str(code),svg('Star with profile code '+str(code),art,210),
+                         f'<strong>Sum of contributions = {code}</strong><br>{note}'))
+    else:
+        assert key == '415'
+        hubs = [(160,35),(283,249),(37,249)]
+        for back in (False,True):
+            paths = []
+            for i,(x,y) in enumerate(hubs):
+                j = (i+1)%3
+                u,v = hubs[j]
+                for inner in (True,False):
+                    z = 0.065 if inner else -0.11
+                    dx,dy = (y-v)*z,(u-x)*z
+                    a,b = (round((2*x+u)/3+dx),round((2*y+v)/3+dy)),(round((x+2*u)/3+dx),round((y+2*v)/3+dy))
+                    if not inner and back:
+                        paths.append((j,i,b,a,5,6))
+                    else:
+                        paths.append((i,j,a,b,2 if inner else 5,3 if inner else 6))
+            art = ''
+            for i,j,a,b,c,d in paths:
+                on = (i,c) in ((0,2),(1,5))
+                ink,sw = ('#1a7556',4.5) if on else ('#94a4af',1.8)
+                art += line(hubs[i],a,ink,sw)+line(a,b,ink,sw)+line(b,hubs[j],ink,sw)
+                art += node(a,c,green if on else 'white',13)+node(b,d,green if on else 'white',13)
+            for x in hubs:
+                art += node(x,4,blue,18)
+            count = 'Three matching cycles' if back else 'No matching cycle'
+            note = 'Back at the top hub.' if back else 'The walk ends at the left hub.'
+            rows.append(('Return' if back else 'Continue',svg('Two paths with opposite or equal orientations',art,298),
+                         f'<strong>{count}</strong><br>{note}'))
+    return panels(rows)
+
+
 def chart(kind, data, key):
+    if kind == 'graphcase':
+        return star_spectrum_chart(key)
     if kind == 'antimagic':
         return antimagic_chart(key)
     if kind == 'dilation':
@@ -1785,7 +1909,7 @@ def visual(key, case=None):
             return ''
         kind, data, tip = spec
         body = chart(kind, data, key)
-        heading = {'antimagic':data, 'dilation':data, 'rainbow':data, 'hubs':data, 'paun':data, 'doubles':data, 'clockstory':data, 'monotone':data, 'granular':data, 'graphdeck':data, 'hamming':data, 'parking':data, 'kneser':data, 'sensors':data, 'spectral':{'matrix':'Two ways to get the same eigenvalue', 'match':'Select a matching',
+        heading = {'graphcase':data, 'antimagic':data, 'dilation':data, 'rainbow':data, 'hubs':data, 'paun':data, 'doubles':data, 'clockstory':data, 'monotone':data, 'granular':data, 'graphdeck':data, 'hamming':data, 'parking':data, 'kneser':data, 'sensors':data, 'spectral':{'matrix':'Two ways to get the same eigenvalue', 'match':'Select a matching',
                     'word':'Two different starts', 'gap':'Approach the boundary', 'swap':'An exchange on 28 vertices',
                     'cubic':'Compare two triples','pair':'Two graphs on seven vertices', 'edges':'Build a graph from pairs',
                     'width':'Width and multiplicity', 'seidel':'The sharp interval'}.get(data),

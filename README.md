@@ -22,6 +22,8 @@ problems/
 
 ### 29 December 2026
 
+[Explore Q411–Q415](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q411-Q415). [Find three changes of winner](https://matthew-eucaristo.github.io/math-problems/explore/q411.html), [switch five vertices](https://matthew-eucaristo.github.io/math-problems/explore/q413.html) and [trace two paths with the same spectra](https://matthew-eucaristo.github.io/math-problems/explore/q415.html). Five answers from three December papers, with proofs and reproducible checks.
+
 [Explore Q406–Q410](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q406-Q410). [Change the cycle through nine hubs](https://matthew-eucaristo.github.io/math-problems/explore/q407.html), [pair labels to sum to 19](https://matthew-eucaristo.github.io/math-problems/explore/q408.html) and [count a star’s six weights](https://matthew-eucaristo.github.io/math-problems/explore/q410.html). Two answers including a credited earlier result, and three partial results. [Q363](https://matthew-eucaristo.github.io/math-problems/explore/q363.html) also reaches fifteen cars.
 
 [Explore Q399–Q405](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q399-Q405). [Find the first three-row hit](https://matthew-eucaristo.github.io/math-problems/explore/q399.html), [grow a Latin tableau](https://matthew-eucaristo.github.io/math-problems/explore/q400.html) and [test the odd scales](https://matthew-eucaristo.github.io/math-problems/explore/q405.html) in a six-dimensional example. Six proposed answers and a partial classification.
@@ -56,7 +58,7 @@ problems/
 
 Try making a path longer in [Q323](https://matthew-eucaristo.github.io/math-problems/explore/q323.html), find exactly five bases in [Q325](https://matthew-eucaristo.github.io/math-problems/explore/q325.html), or connect graphs in [Q336](https://matthew-eucaristo.github.io/math-problems/explore/q336.html). Ten notes present **14 proposed answers and one partial result**. The [audit](docs/research-audit.md) records the prior work, remaining questions, source fingerprints and replay commands. Use SymPy 1.14.0 for the two symbolic checks.
 
-The index now contains **750 entries**. Its 408 questions include 281 answers with prior work credited, 54 partial results and 73 open questions here. One shared theorem evaluates 342 other series entries. The 247 paper notes on 153 distinct papers and the 13 companion notes overlap those entries.
+The index now contains **755 entries**. Its 413 questions include 286 answers with prior work credited, 54 partial results and 73 open questions here. One shared theorem evaluates 342 other series entries. The 252 paper notes on 156 distinct papers and the 13 companion notes overlap those entries.
 
 ### 28 December 2026
 
@@ -257,6 +259,7 @@ The [source audit](docs/research-audit.md) records the scope of verification, PD
 | [`monotone-six`](problems/monotone-six/) | Exact saturation for degree-monotone paths on six vertices | [Q380](https://matthew-eucaristo.github.io/math-problems/explore/q380.html) |
 | [`multiplicative-loci`](problems/multiplicative-loci/) | How large is the locus of multiplicative tables? ([arXiv:2612.38449](https://arxiv.org/abs/2612.38449v1)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#multiplicative-loci) |
 | [`narrow-recoloring`](problems/narrow-recoloring/) | Sharp recoloring thresholds for graphs of bounded width | [Q394](https://matthew-eucaristo.github.io/math-problems/explore/q394.html) |
+| [`neighbor-degrees`](problems/neighbor-degrees/) | Reading all neighbor degrees from a weighted spectrum | [Q414](https://matthew-eucaristo.github.io/math-problems/explore/q414.html) |
 | [`non-overlapping-unidomination-thresholds`](problems/non-overlapping-unidomination-thresholds/) | Sharp Complexity Thresholds for Non-Overlapping Uni-Domination | [`Matthew-Eucaristo/non-overlapping-unidomination-thresholds`](https://github.com/Matthew-Eucaristo/non-overlapping-unidomination-thresholds) |
 | [`octal-one-counter`](problems/octal-one-counter/) | One counter decides four partizan octal games ([arXiv:2612.33204](https://arxiv.org/abs/2612.33204)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#octal-one-counter) |
 | [`odd-dilates`](problems/odd-dilates/) | Which dilations preserve effectiveness? | [Q404](https://matthew-eucaristo.github.io/math-problems/explore/q404.html), [Q405](https://matthew-eucaristo.github.io/math-problems/explore/q405.html) |
@@ -286,14 +289,18 @@ The [source audit](docs/research-audit.md) records the scope of verification, PD
 | [`pyranim-isomorphism-collision-limit`](problems/pyranim-isomorphism-collision-limit/) | Collision Probability Limit for Random Pyranim / Dyck-Path Isomorphisms (`arXiv:2611.16153`) | [`Matthew-Eucaristo/pyranim-isomorphism-collision-limit`](https://github.com/Matthew-Eucaristo/pyranim-isomorphism-collision-limit) |
 | [`quantified-roots`](problems/quantified-roots/) | Increasing roots at prime powers with a forbidden pattern ([arXiv:2612.05879](https://arxiv.org/abs/2612.05879v1)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/research.html#quantified-roots) |
 | [`rajchgot-denominator`](problems/rajchgot-denominator/) | A denominator for every pair of Rajchgot defects ([arXiv:2612.29788](https://arxiv.org/abs/2612.29788)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#rajchgot-denominator) |
+| [`repeated-cycle`](problems/repeated-cycle/) | One repeated degree can hide the order around a cycle | [Q415](https://matthew-eucaristo.github.io/math-problems/explore/q415.html) |
 | [`reversible-threshold-conversion-bounds`](problems/reversible-threshold-conversion-bounds/) | Universal Lower Bounds and Tree Characterizations for Minimum Conversion Sets of $f$-Reversible Processes | [`Matthew-Eucaristo/reversible-threshold-conversion-bounds`](https://github.com/Matthew-Eucaristo/reversible-threshold-conversion-bounds) |
 | [`roman-spectral`](problems/roman-spectral/) | Spectral bounds on Roman reinforcement ([arXiv:2612.33352](https://arxiv.org/abs/2612.33352v1)) | [Q82](https://matthew-eucaristo.github.io/math-problems/explore/q82.html) |
 | [`roman-spread`](problems/roman-spread/) | Minimal Roman repairs in the dense range ([arXiv:2612.33352](https://arxiv.org/abs/2612.33352v1)) | [Q81](https://matthew-eucaristo.github.io/math-problems/explore/q81.html) |
 | [`roman-price-threshold`](problems/roman-price-threshold/) | How much price variation can Roman reinforcement tolerate? ([arXiv:2612.33352](https://arxiv.org/abs/2612.33352)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#roman-price-threshold) |
+| [`seidel-repeats`](problems/seidel-repeats/) | A six-step ceiling for switching at repeated degrees | [Q413](https://matthew-eucaristo.github.io/math-problems/explore/q413.html) |
 | [`skew-support`](problems/skew-support/) | Can one skew matrix replace all the vertex orders? | [Q374](https://matthew-eucaristo.github.io/math-problems/explore/q374.html) |
 | [`slope-flexibility`](problems/slope-flexibility/) | The flexibility ideal is radical ([arXiv:2612.29105](https://arxiv.org/abs/2612.29105)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#slope-flexibility) |
 | [`snapper-hankel-test`](problems/snapper-hankel-test/) | Magic positivity from rational samples ([arXiv:2612.20745](https://arxiv.org/abs/2612.20745)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#snapper-hankel-test) |
 | [`spider-arm-transfer`](problems/spider-arm-transfer/) | An exact transfer for spider labelings ([arXiv:2612.16288](https://arxiv.org/abs/2612.16288)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#spider-arm-transfer) |
+| [`star-centers`](problems/star-centers/) | Which vertices can be centers of two large stars? | [Q412](https://matthew-eucaristo.github.io/math-problems/explore/q412.html) |
+| [`star-components`](problems/star-components/) | When one more star component wins | [Q411](https://matthew-eucaristo.github.io/math-problems/explore/q411.html) |
 | [`star-conflict-moments`](problems/star-conflict-moments/) | When disjoint stars preserve the leading moment ([arXiv:2612.13224](https://arxiv.org/abs/2612.13224)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#star-conflict-moments) |
 | [`strict-magma`](problems/strict-magma/) | Embedding and degeneration give opposite answers ([arXiv:2612.38449](https://arxiv.org/abs/2612.38449v1)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#strict-magma) |
 | [`strong-2kernel-split-digraphs`](problems/strong-2kernel-split-digraphs/) | Counterexamples to the Strong 2-Kernel Half-Bound for Split Digraphs | [`Matthew-Eucaristo/strong-2kernel-split-digraphs`](https://github.com/Matthew-Eucaristo/strong-2kernel-split-digraphs) |

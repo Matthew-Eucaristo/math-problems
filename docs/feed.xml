@@ -2,7 +2,13 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
 <title>Proof Index · Selected guides</title><id>https://matthew-eucaristo.github.io/math-problems/feed.xml</id>
 <link rel="self" href="https://matthew-eucaristo.github.io/math-problems/feed.xml"/><link href="https://matthew-eucaristo.github.io/math-problems/"/>
-<author><name>Matthew Eucaristo</name></author><updated>2026-12-29T20:21:00Z</updated>
+<author><name>Matthew Eucaristo</name></author><updated>2026-12-29T20:46:00Z</updated>
+<entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q411.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q411.html"/><updated>2026-12-29T20:46:00Z</updated>
+<title>When 19 components beat 18 and then lose again</title><summary>Answer · For stars of sizes four, five and six, the last winning counts are 17, 51 and 144. An integer inequality gives the cutoff at every size. Every optimal host at a positive count is balanced, so a finite coefficient formula also covers every vertex count.</summary></entry>
+<entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q413.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q413.html"/><updated>2026-12-29T20:46:00Z</updated>
+<title>A switch that returns after two steps</title><summary>Answer · Five is the only odd order with a nonconstant cycle. At even orders the possible periods are 1, 2, 4 and 6. The formula gives the exact preperiod and period using the square root of half the order.</summary></entry>
+<entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q415.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q415.html"/><updated>2026-12-29T20:46:00Z</updated>
+<title>The same spectra can hide three cycles</title><summary>Answer · Recovery is guaranteed when the equal entries are adjacent or two steps apart. At every larger spacing there are connected examples with counts zero and three. The proof treats every choice of weights by eliminating the decorated paths.</summary></entry>
 <entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q406.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q406.html"/><updated>2026-12-29T20:21:00Z</updated>
 <title>One cycle and two paths per pair of hubs</title><summary>Answer · Three sums suffice and are necessary. Three reversals assign the pairs in just the right order to correct the extra weight at the starting hub. The construction works for every permitted alternating cycle.</summary></entry>
 <entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q407.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q407.html"/><updated>2026-12-29T20:21:00Z</updated>
