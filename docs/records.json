@@ -1,5 +1,115 @@
 [
   {
+    "id": "2612.41461",
+    "title": "On the determination of Hamming graphs by their distance spectra",
+    "authors": [
+      "Sakander Hayat",
+      "Murad ul Islam Khan"
+    ],
+    "date": "2026-12-24",
+    "paperVersion": 1,
+    "slug": "hamming-odd",
+    "name": "An odd alphabet forces the Hamming graph under equal transmissions",
+    "revision": "3b37d0ded771328db5113458b271cb6069bc5cc3",
+    "files": [
+      "README.md",
+      "verify.py",
+      "directions.cpp"
+    ],
+    "question": "In a Hamming graph, words are neighbors when they differ in just one letter. With an odd number of letters, does the list of eigenvalues of the distance matrix identify the graph?",
+    "section": "Problem 7.1 · equal distance sums",
+    "answer": "Yes for every odd alphabet of size at least three and every word length, under the additional assumption that the sums agree. Each group of directions must describe one letter. Whether the spectrum alone forces equal sums in general is still open here.",
+    "kind": "Partial",
+    "check": "The proof includes an integer enumeration for a possible six-dimensional exception at three letters. Two programs test it in opposite orders. Only 40 sets of directions can meet the size, sign and parity conditions, and each fails to generate the required connected diagram.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.41461"
+    ]
+  },
+  {
+    "id": "2612.41461",
+    "title": "On the determination of Hamming graphs by their distance spectra",
+    "authors": [
+      "Sakander Hayat",
+      "Murad ul Islam Khan"
+    ],
+    "date": "2026-12-24",
+    "paperVersion": 1,
+    "slug": "hamming-even",
+    "name": "Linear dimension bounds for even alphabets",
+    "revision": "3b37d0ded771328db5113458b271cb6069bc5cc3",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "For an even alphabet of size q, how short can the words be if some graph has the same distance spectrum as the Hamming graph but fails to be distance-regular?",
+    "section": "Problem 7.2 · linear upper bounds",
+    "answer": "For even q ≥ 6, length 2q suffices except at ten alphabet sizes where we use 3q. This improves the paper’s upper bound for every even q ≥ 10. With equal distance sums required, at least q positions are necessary. We do not find the exact minimum.",
+    "kind": "Partial",
+    "check": "The checker tests the formulas through q = 2,000, constructs twelve pattern sets by an exact sweep of the plane and verifies three small graphs directly. The proof handles arbitrarily large alphabets without generating all the vertices.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.41461"
+    ]
+  },
+  {
+    "id": "2612.41461",
+    "title": "On the determination of Hamming graphs by their distance spectra",
+    "authors": [
+      "Sakander Hayat",
+      "Murad ul Islam Khan"
+    ],
+    "date": "2026-12-24",
+    "paperVersion": 1,
+    "slug": "hamming-diameter",
+    "name": "Which graphs reach the Hamming distance-spectrum diameter bound?",
+    "revision": "3b37d0ded771328db5113458b271cb6069bc5cc3",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Which graphs have equal sums of distances from each vertex, the Hamming distance spectrum and the largest diameter allowed by the spectral bound?",
+    "section": "Problem 7.4 · structural parametrization",
+    "answer": "A set of balance, local move and endpoint tests generates exactly these graphs, with possible repetitions. For even q ≥ 6 only lengths qr and qr + 1 can work. Both work for every r ≥ 3 and for most q when r = 2. The description leaves some small existence cases undecided.",
+    "kind": "Proof",
+    "check": "The check covers the parameter choices through q = 2,000, twenty exceptional products, all 240 exceptional vectors and every pair of vertices in the paper’s 1,024-vertex example. This is a structural description, without a list of isomorphism classes.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.41461"
+    ]
+  },
+  {
+    "id": "2612.41461",
+    "title": "On the determination of Hamming graphs by their distance spectra",
+    "authors": [
+      "Sakander Hayat",
+      "Murad ul Islam Khan"
+    ],
+    "date": "2026-12-24",
+    "paperVersion": 1,
+    "slug": "hamming-square",
+    "name": "The distance spectrum recognizes the five by five rook graph",
+    "revision": "3b37d0ded771328db5113458b271cb6069bc5cc3",
+    "files": [
+      "README.md",
+      "verify.py",
+      "replay.cpp"
+    ],
+    "question": "If a graph has the same distance eigenvalues as a five by five rook board, must it be the rook graph? What do the spectra of the smaller boards force?",
+    "section": "Problems 7.1–7.3 · two positions and three to five letters",
+    "answer": "Yes. The five by five board is determined without assuming equal degrees, diameter two or equal distance sums. The four by four spectrum forces a strongly regular graph, so the minimum dimension for a mate that is not distance-regular at q = 4 lies between three and five. Equal distance sums at q = 3 also follow from earlier work by Suil O.",
+    "kind": "Proof",
+    "check": "Two separate enumerations recover the same counts for three, four and five symbols. For five, 248 profiles pass the distance bounds, 28 pass the row tests and just one passes the totals. The last contradiction and graph identification are given in the proof.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.41461"
+    ]
+  },
+  {
     "id": "2611.29890",
     "title": "Parking Functions Inspired by Board Games",
     "authors": [

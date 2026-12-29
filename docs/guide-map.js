@@ -1,5 +1,9 @@
 window.proofGuides = {
   "titles": {
+    "q368": "When do distances recognize words?",
+    "q369": "How short can a Hamming lookalike be?",
+    "q370": "Which lengths can reach the diameter bound?",
+    "q371": "Can distances identify a five by five rook board?",
     "q363": "Which parking order is hardest to reach?",
     "q364": "Count lists for a street that rises then falls",
     "q365": "Which rule gives more lists for two distances?",
@@ -367,6 +371,18 @@ window.proofGuides = {
     "q322": "A318039 · n × 2 boards with 0, 2, 3, 4 different neighbors"
   },
   "notes": {
+    "hamming-odd": [
+      "q368"
+    ],
+    "hamming-even": [
+      "q369"
+    ],
+    "hamming-diameter": [
+      "q370"
+    ],
+    "hamming-square": [
+      "q371"
+    ],
     "parking-minimum": [
       "q363"
     ],
@@ -1189,6 +1205,27 @@ window.proofGuides = {
     ]
   },
   "daily": [
+    {
+      "key": "q371",
+      "title": "Can distances identify a five by five rook board?",
+      "label": "Q371 · Graphs",
+      "status": "Answer",
+      "summary": "Yes. The five by five board is determined without assuming equal degrees, diameter two or equal distance sums. The four by four spectrum forces a strongly regular graph, so the minimum dimension for a mate that is not distance-regular at q = 4 lies between three and five. Equal distance sums at q = 3 also follow from earlier work by Suil O."
+    },
+    {
+      "key": "q369",
+      "title": "How short can a Hamming lookalike be?",
+      "label": "Q369 · Graphs",
+      "status": "Partial",
+      "summary": "For even q ≥ 6, length 2q suffices except at ten alphabet sizes where we use 3q. This improves the paper’s upper bound for every even q ≥ 10. With equal distance sums required, at least q positions are necessary. We do not find the exact minimum."
+    },
+    {
+      "key": "q368",
+      "title": "When do distances recognize words?",
+      "label": "Q368 · Graphs",
+      "status": "Partial",
+      "summary": "Yes for every odd alphabet of size at least three and every word length, under the additional assumption that the sums agree. Each group of directions must describe one letter. Whether the spectrum alone forces equal sums in general is still open here."
+    },
     {
       "key": "q366",
       "title": "When does it matter who moves?",

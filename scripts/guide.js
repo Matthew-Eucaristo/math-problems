@@ -167,6 +167,84 @@
   });
 })();
 
+// Distances between words and the two dimension bounds.
+(() => {
+  const three = new Set([8,10,12,14,16,18,22,26,36,40]);
+
+  document.addEventListener('click',event => {
+    const b = event.target.closest('.viz button[data-ham-digit],.viz button[data-rook]');
+    if (!b) return;
+    const fig = b.closest('.viz'), out = fig.querySelector('output');
+    if (b.hasAttribute('data-ham-digit')) {
+      const k = +b.dataset.hamDigit, v = (+b.textContent+1)%3;
+      b.textContent = v;
+      b.setAttribute('aria-label','Digit '+(k+1)+' is '+v);
+      const word = ['0','0','0'], path = ['000'];
+      fig.querySelectorAll('[data-ham-digit]').forEach((digit,i) => {
+        if (digit.textContent === '0') return;
+        word[i] = digit.textContent;
+        path.push(word.join(''));
+      });
+      const d = path.length-1;
+      fig.querySelectorAll('[data-layer]').forEach((bar,i) => bar.setAttribute('fill',i===d?'#fdc59a':'#bfe1d3'));
+      out.textContent = path.join(' → ')+' · '+d+(d===1?' move':' moves');
+      return;
+    }
+    const selected = +b.dataset.rook, r = Math.floor(selected/5), c = selected%5;
+    fig.querySelectorAll('[data-rook]').forEach((square,i) => {
+      const row = Math.floor(i/5), col = i%5, d = Number(row!==r)+Number(col!==c);
+      square.textContent = d;
+      square.style.background = d===1?'#bfe1d3':'';
+      square.setAttribute('aria-pressed',String(!d));
+      square.setAttribute('aria-label','Row '+(row+1)+', column '+(col+1)+', distance '+d);
+    });
+    out.textContent = 'Row '+(r+1)+', column '+(c+1)+' · Distance sum 8 × 1 + 16 × 2 = 40';
+  });
+
+  function bounds(fig,q) {
+    const old = q*(q-2)/2, mult = three.has(q)?3:2, current = q*mult;
+    [old,current].forEach((n,i) => {
+      fig.querySelector('[data-ham-bar="'+i+'"]').setAttribute('width',300*n/old);
+      fig.querySelector('[data-ham-num="'+i+'"]').textContent = n.toLocaleString('en-US');
+    });
+    const gap = old===current?'Equal bounds':(old-current).toLocaleString('en-US')+' fewer positions';
+    fig.querySelector('output').textContent = gap+' · '+mult+' × '+q+' = '+current;
+  }
+
+  function lengths(fig) {
+    const q = +fig.querySelector('[data-ham="alphabet"]').value, slider = fig.querySelector('[data-ham="length"]');
+    slider.max = 4*q-1;
+    const d = +slider.value, w = 312/q;
+    const status = n => {
+      if (n%q>1) return 0;
+      const r = Math.floor(n/q);
+      return r===1 || (r===2 && three.has(q)) ? 1 : 2;
+    };
+    fig.querySelectorAll('[data-dimension]').forEach(tile => {
+      const n = +tile.dataset.dimension;
+      tile.style.display = n>=4*q?'none':'';
+      tile.setAttribute('transform','translate('+(4+(n%q)*w)+','+(4+36*Math.floor(n/q))+')');
+      const rect = tile.querySelector('rect');
+      rect.setAttribute('stroke',n===d?'#12364f':'none');
+      rect.setAttribute('fill',['#dfe6e9','#ffd4b0','#b4dfc9'][status(n)]);
+      rect.setAttribute('width',w-4);
+      tile.querySelector('text').setAttribute('x',w/2);
+    });
+    const answer = ['Impossible.','Undecided here.','Attained by construction.'][status(d)];
+    fig.querySelector('output').textContent = 'd = '+d+' · Bound '+Math.floor(2*d*(q-1)/q)+' · '+answer;
+  }
+  document.addEventListener('input',event => {
+    const input = event.target.closest('.viz input[data-ham]');
+    if (!input) return;
+    const fig = input.closest('.viz');
+    if (input.dataset.ham==='bound') bounds(fig,+input.value);
+    else lengths(fig);
+    fig.querySelectorAll('[data-ham]').forEach(el => {
+      fig.querySelector('[data-ham-value="'+el.dataset.ham+'"]').textContent = el.value;
+    });
+  });
+})();
+
 // Parking. Keep the visual examples independent of any live service.
 (() => {
   const fmt = n => n.toLocaleString('en-US');

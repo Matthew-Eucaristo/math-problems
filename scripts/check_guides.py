@@ -255,6 +255,45 @@ with sync_playwright() as pw:
                     M,B = (sum(t[j]==b for t in streets) for j in range(2))
                     assert msg.startswith(f'First gap at spot {b.index(0)+1}.')
                     assert msg.endswith(f'{M} list{"s" if M!=1 else ""} under M and {B} under B.')
+        page.goto(test+'explore/q368.html')
+        digits = page.locator('[data-ham-digit]')
+        for word in product('012',repeat=3):
+            path = ['000']
+            for i,c in enumerate(word):
+                if c!='0':
+                    path.append(path[-1][:i]+c+path[-1][i+1:])
+                btn = digits.nth(i)
+                for _ in range((int(c)-int(btn.text_content()))%3):
+                    btn.evaluate('e=>e.click()')
+            d = len(path)-1
+            assert page.inner_text('.viz output') == ' → '.join(path)+f' · {d} move'+('' if d==1 else 's')
+            assert page.locator('[data-layer][fill="#fdc59a"]').get_attribute('data-layer') == str(d)
+        even = runpy.run_path(str(root/'problems/hamming-even/verify.py'))
+        page.goto(test+'explore/q369.html')
+        for q in range(6,101,2):
+            page.locator('[data-ham="bound"]').fill(str(q))
+            a,b = page.locator('[data-ham-num]').all_text_contents()
+            r = even['parameters'](q)[0]
+            assert (a,b)==(f'{q*(q-2)//2:,}',str(q*r))
+        page.goto(test+'explore/q370.html')
+        for q in (12,10,8,6):
+            page.locator('[data-ham="alphabet"]').fill(str(q))
+            assert page.locator('[data-dimension]:visible').count()==4*q-1
+            assert int(page.locator('[data-ham="length"]').input_value())<4*q
+            for d in range(1,4*q):
+                page.locator('[data-ham="length"]').fill(str(d))
+                r,e = divmod(d,q)
+                text = 'Impossible.' if e>1 else ('Attained by construction.'
+                        if r==0 or r>=even['parameters'](q)[0] else 'Undecided here.')
+                assert page.inner_text('.viz output') == f'd = {d} · Bound {2*d*(q-1)//q} · {text}'
+                assert page.locator('[data-dimension] rect[stroke="#12364f"]').evaluate('e=>+e.parentNode.dataset.dimension')==d
+        page.goto(test+'explore/q371.html')
+        for i in range(25):
+            page.locator('[data-rook]').nth(i).click()
+            vals = list(map(int,page.locator('[data-rook]').all_text_contents()))
+            assert vals==[(i//5!=j//5)+(i%5!=j%5) for j in range(25)]
+            assert sum(vals)==40 and page.locator('[data-rook][aria-pressed="true"]').get_attribute('data-rook')==str(i)
+            assert page.inner_text('.viz output').startswith(f'Row {i//5+1}, column {i%5+1} ·')
         page.goto(test+'explore/q361.html')
         for r in range(8,26):
             page.locator('[data-kneser-colors]').fill(str(r))

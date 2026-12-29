@@ -1,5 +1,18 @@
 # Proof Index research audit · 29 December 2026
 
+## Q368–Q371 · Four notes on one Hamming graph paper
+
+[Compare all four](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q368-Q371). The source is [Hayat and Khan, §7, Problems 7.1–7.4](https://arxiv.org/pdf/2612.41461v1#page=15), 24 December 2026. The notes share arguments. Two give partial results. Two answer narrower, explicitly stated questions.
+
+* [Q368](../problems/hamming-odd/) proves a conditional result for Problem 7.1. All distance sums must be equal for this argument to apply. The finite exceptional case uses two enumerations in different orders. Their agreement concerns the finite test only.
+* [Q369](../problems/hamming-even/) gives bounds for Problem 7.2. The signed-label construction is from §3 of the paper. The proposed supply of patterns comes from line arrangements. The lower bound assumes equal sums. The upper bound applies without this assumption and improves the paper’s dimension at every even alphabet size at least ten.
+* [Q370](../problems/hamming-diameter/) addresses the structural part of Problem 7.4. It gives necessary and sufficient vector conditions, a restriction on possible dimensions, and constructions in infinite ranges. The parametrization may repeat graphs. Existence in some dimensions remains unsettled here.
+* [Q371](../problems/hamming-square/) answers the two-position case of Problem 7.3 for three through five symbols, gives the five-symbol identification for Problem 7.1 and bounds the first possible dimension at four symbols in Problem 7.2. The case of three symbols is known by [Suil O, Theorem 1.1(c)](https://arxiv.org/pdf/2611.00126v1#page=2) as noted in the original paper. Counting the three parameters separately would overstate the contribution.
+
+The versioned source PDFs matched the unversioned files. SHA-256 for 2612.41461v1 was `0f7290260a13696886d2813287465124af8892287768ed0f34cfab3ffddf99ba` and for 2611.00126v1 was `02df70584567d280c8b79b3f41dfbfdd6b82f466f5a8db2ebe014c1ec5b1a05d`. Searches on arXiv for Hamming graphs, distance spectra and related constructions may miss prior work. No claim of priority, external review or formal verification is intended.
+
+Run `python3 -IB scripts/check_research.py hamming-odd hamming-even hamming-diameter hamming-square`. Q368 and Q371 include separate C++ programs with build commands in their notes.
+
 ## Q363–Q367 · Five questions from one parking paper
 
 [Compare the five results](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q363-Q367). The questions come from [Clifton, Harris and Khaqan, §5](https://arxiv.org/pdf/2611.29890v1#page=27), 23 November 2026. The two rules always occupy the same spots. They can leave different cars there. M sends the newcomer to the first vacancy. B sends the old occupant there.

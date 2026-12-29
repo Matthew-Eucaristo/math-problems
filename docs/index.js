@@ -130,8 +130,9 @@ function loadEntries({questions,papers},series) {
       b.setAttribute("aria-pressed",b.dataset.status===category);
     el("#summary").textContent=questions.length+" research questions and "+series.length+
       " series evaluations using one theorem. Answers include prior work with attribution. ";
-    el("#summary").append(link("Five parking questions","?view=entries&q=Q363-Q367"),
-      " · ",link("Try parking four cars","explore/q366.html"),". Also explore ",
+    el("#summary").append(link("Four Hamming graph questions","?view=entries&q=Q368-Q371"),
+      " · ",link("Move a rook","explore/q371.html"),". Also explore ",
+      link("parking rules","?view=entries&q=Q363-Q367"),", ",
       link("Kneser families","?view=entries&q=Q361-Q362"),", ",
       link("anonymous sensors","?view=entries&q=Q356-Q360"),", ",
       link("graph spectra","?view=entries&q=Q344-Q355"),", ",

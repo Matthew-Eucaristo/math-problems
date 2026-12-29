@@ -532,7 +532,67 @@ def parking_chart(key):
             +f'<output>{out}</output>')
 
 
+def hamming_chart(key):
+    def label(x,y,text,attr='',size=15):
+        return f'<text x="{x}" y="{y}" style="font-size:{size}px" {attr}>{e(str(text))}</text>'
+
+    def slider(name,title,lo,hi,v,step=1):
+        return (f'<label>{title} <span data-ham-value="{name}">{v}</span>'
+                f'<input type="range" data-ham="{name}" min="{lo}" max="{hi}" step="{step}" value="{v}"></label>')
+
+    if key=='368':
+        bars = ''
+        for i,n in enumerate((1,6,12,8)):
+            x = 40+80*i
+            y = 116-8*n
+            color = '#fdc59a' if i==2 else '#bfe1d3'
+            bars += (f'<rect data-layer="{i}" x="{x-25}" y="{y}" width="50" height="{116-y}" rx="4" '
+                     f'fill="{color}"/>'+label(x,y-5,n)+label(x,136,str(i)+' move'+('' if i==1 else 's')))
+        buttons = ''.join(f'<button type="button" data-ham-digit="{i}" aria-label="Digit {i+1} is {v}">{v}</button>'
+                          for i,v in enumerate((1,0,2)))
+        return (svg('Word counts by number of moves. The highlighted bar includes the target word.',bars,147)
+                +'<div class="vchoose" role="group" aria-label="Target word">'+buttons+'</div>'
+                +'<output>000 → 100 → 102 · 2 moves</output>')
+
+    if key=='369':
+        bars = ''
+        for i,(text,num,color) in enumerate([('Theorem 1.3',180,'#bfe1d3'),('Line construction',40,'#fdc59a')]):
+            y = 18+i*73
+            bars += (label(160,y,text)+f'<rect x="10" y="{y+9}" width="300" height="34" rx="6" fill="#dfe8eb"/>'
+                     +f'<rect x="10" y="{y+9}" width="{300*num/180:.3f}" height="34" rx="6" '
+                     f'fill="{color}" data-ham-bar="{i}"/>'+label(160,y+32,num,f'data-ham-num="{i}"',17))
+        return (svg('Upper bounds for the first length admitting a graph that fails distance regularity.',bars,145)
+                +slider('bound','Alphabet size q =',6,100,20,2)
+                +'<output>140 fewer positions · 2 × 20 = 40</output>')
+
+    if key=='370':
+        board = ''
+        for d in range(1,48):
+            x,y = 4+52*(d%6),4+36*(d//6)
+            color = '#b4dfc9' if d==1 or (d>=12 and d%6<=1) else '#ffd4b0' if d in (6,7) else '#dfe6e9'
+            display = ' style="display:none"' if d>=24 else ''
+            board += (f'<g data-dimension="{d}" transform="translate({x},{y})"{display}>'
+                      f'<rect x="2" y="2" width="48" height="32" rx="5" stroke-width="2" '
+                      f'stroke="{"#12364f" if d==19 else "none"}" fill="{color}"/>'+label(26,23,d,size=14)+'</g>')
+        return (svg('Lengths by residue. The status and the bound for the selected tile appear below.',board,152)
+                +slider('alphabet','Alphabet size q =',6,12,6,2)+slider('length','Word length d =',1,23,19)
+                +'<output>d = 19 · Bound 31 · Attained by construction.</output>')
+
+    assert key=='371'
+    squares = ''
+    for i in range(25):
+        r,c = divmod(i,5)
+        d = (r!=2)+(c!=2)
+        style = ' style="background:#bfe1d3"' if d==1 else ''
+        squares += (f'<button type="button" data-rook="{i}" aria-pressed="{str(not d).lower()}"{style} '
+                    f'aria-label="Row {r+1}, column {c+1}, distance {d}">{d}</button>')
+    return ('<div class="vboard" style="--cols:5" role="group" aria-label="Rook distances">'+squares+'</div>'
+            +'<output>Row 3, column 3 · Distance sum 8 × 1 + 16 × 2 = 40</output>')
+
+
 def chart(kind, data, key):
+    if kind == 'hamming':
+        return hamming_chart(key)
     if kind == 'parking':
         return parking_chart(key)
     if kind == 'kneser':
@@ -692,7 +752,7 @@ def visual(key, case=None):
             return ''
         kind, data, tip = spec
         body = chart(kind, data, key)
-        heading = {'parking':data, 'kneser':data, 'sensors':data, 'spectral':{'matrix':'Two ways to get the same eigenvalue', 'match':'Select a matching',
+        heading = {'hamming':data, 'parking':data, 'kneser':data, 'sensors':data, 'spectral':{'matrix':'Two ways to get the same eigenvalue', 'match':'Select a matching',
                     'word':'Two different starts', 'gap':'Approach the boundary', 'swap':'An exchange on 28 vertices',
                     'cubic':'Compare two triples','pair':'Two graphs on seven vertices', 'edges':'Build a graph from pairs',
                     'width':'Width and multiplicity', 'seidel':'The sharp interval'}.get(data),
