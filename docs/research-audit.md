@@ -1,5 +1,21 @@
 # Proof Index research audit · 29 December 2026
 
+## Q393–Q395 · Recoloring and spectral radii
+
+[Explore the three questions](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q393-Q395). Two proposed answers and a partial result appear in three notes. No claim of priority, peer review or formal verification is made.
+
+* [Q393](../problems/hypergraph-recoloring/) answers [Question 18](https://arxiv.org/pdf/2611.17022v1#page=12) with a finite distance formula, an exact algorithm for the least palette size, a sharp general bound and closed formulas for complete uniform families. The rotations and partition recurrence build on [Q114](../problems/recoloring-threshold/). This is an exact algorithm with exponential enumeration. The later [Theorem 2](https://arxiv.org/pdf/2612.41364v1#page=2) already addresses the separate graph diameter conjecture in §8 of the November paper.
+* [Q394](../problems/narrow-recoloring/) addresses the question about additional graph classes in [§6](https://arxiv.org/pdf/2612.41364v1#page=7) using two width bounds. It adapts the permutation block in §4 and uses the upper bound in Theorem 1. This is a partial result on the class question. The planar target of Q115 stays open here.
+* [Q395](../problems/zagreb-hubs/) answers [Conjecture 6.1](https://arxiv.org/pdf/2611.05057v2#page=15). The same proof applies to every real power of the degree product at least one. The note separately proves a sharp cutoff at order 15 for three independent cycles and exponent one, using finite polynomial certificates. The source reports an enumeration through 12 and compares the two leading families through 200. Its Theorem 1.1 already settles the first three cyclomatic numbers for exponent one.
+
+| Source | SHA-256 |
+|---|---|
+| 2611.17022v1 | `3f70f784b3f840fdaf1b1e18a9139ed58d9c6a46217915487ce8e55ab82c0e48` |
+| 2612.41364v1 | `4bc135a43f5f417b19adfea583d6c0896368d5955948db784838416da9063186` |
+| 2611.05057v2 | `c33d23198bddfce47c79687c013b7e80da63303a5a8a8b58c4e6228cf02136a9` |
+
+Searches on arXiv included hypergraph recoloring, stability thresholds, second Zagreb spectral radius, cyclomatic number and degree-based weighted adjacency. Other terminology or venues can hide related results. Run `python3 -IB scripts/check_research.py hypergraph-recoloring narrow-recoloring zagreb-hubs`. Each folder also has an `independent.py` check. The last uses SymPy, tested with 1.14.
+
 ## Q388–Q392 · Positive submatrices and products
 
 [Explore five questions from Păun, version 3 of 14 December 2026](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q388-Q392). Four notes cover one question posed in prose, three numbered counting problems and a conjecture. Two counting problems share their main argument. These are proposed answers without a claim of priority, formal verification or peer review.

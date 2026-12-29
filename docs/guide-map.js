@@ -1,5 +1,8 @@
 window.proofGuides = {
   "titles": {
+    "q393": "When moving a fixed vertex saves a step",
+    "q394": "Why the hub runs out of colors",
+    "q395": "Two graphs exchange the lead at 15 vertices",
     "q388": "A positive square with no middle partition",
     "q389": "Which submatrices have a positive entry in every row?",
     "q390": "How many submatrices reach a sum threshold?",
@@ -392,6 +395,15 @@ window.proofGuides = {
     "q322": "A318039 · n × 2 boards with 0, 2, 3, 4 different neighbors"
   },
   "notes": {
+    "hypergraph-recoloring": [
+      "q393"
+    ],
+    "narrow-recoloring": [
+      "q394"
+    ],
+    "zagreb-hubs": [
+      "q395"
+    ],
     "partition-products": [
       "q388"
     ],
@@ -1283,6 +1295,27 @@ window.proofGuides = {
     ]
   },
   "daily": [
+    {
+      "key": "q393",
+      "title": "When moving a fixed vertex saves a step",
+      "label": "Q393 · Graphs",
+      "status": "Answer",
+      "summary": "Charge one extra move to set aside a changing vertex or two for a stationary one. The cheapest set leaving a legal direct order gives exact distances above n colors. A finite calculation gives the least palette size. It is at most n unless every pair is an edge, when it is n + 1."
+    },
+    {
+      "key": "q394",
+      "title": "Why the hub runs out of colors",
+      "label": "Q394 · Graphs",
+      "status": "Partial",
+      "summary": "For Δ at least four, the maximum 2Δ − 1 is attained even at treewidth at most 2Δ − 3. A second construction gives a bound on pathwidth as well. These two classes leave the planar question open."
+    },
+    {
+      "key": "q395",
+      "title": "Two graphs exchange the lead at 15 vertices",
+      "label": "Q395 · Graphs",
+      "status": "Answer",
+      "summary": "The balanced book with leaves uniquely maximizes the radius for n ≥ 5000(q + 10). This bound works for all powers of the degree product at least one. For q = 3 and power one the sharp threshold is 15, with the four-clique family winning below it."
+    },
     {
       "key": "q388",
       "title": "A positive square with no middle partition",

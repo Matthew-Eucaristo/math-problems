@@ -2,6 +2,26 @@
   "date": "2026-12-29",
   "papers": [
     {
+      "id": "2611.17022",
+      "title": "Large diameter for (Δ+2)-colouring reconfiguration",
+      "authors": [
+        "Wouter Cames van Batenburg"
+      ],
+      "date": "2026-11-12",
+      "paperVersion": 1
+    },
+    {
+      "id": "2611.05057",
+      "title": "The Maximum Second Zagreb Spectral Radius of Trees, Unicyclic Graphs and Bicyclic Graphs",
+      "authors": [
+        "Juan Wang",
+        "Tony Newton",
+        "Genjie Wang"
+      ],
+      "date": "2026-11-20",
+      "paperVersion": 2
+    },
+    {
       "id": "2611.41266",
       "title": "G⁺ Method and Černý Conjecture",
       "authors": [
@@ -1069,6 +1089,51 @@
     }
   ],
   "questions": [
+    {
+      "id": "2611.17022",
+      "version": 1,
+      "number": 393,
+      "page": 12,
+      "section": "Question 18",
+      "group": "Graphs",
+      "round": 25,
+      "recent": true,
+      "status": "Answer",
+      "slug": "hypergraph-recoloring",
+      "question": "Given a hypergraph, what is the eventual diameter of its recoloring graph and how many colors make that diameter permanent?",
+      "why": "When moving one vertex at a time, it can pay to move even a vertex that has the right color. Moving one anchor twice saves three detours in the example.",
+      "test": "Charge one extra move to set aside a changing vertex or two for a stationary one. The cheapest set leaving a legal direct order gives exact distances above n colors. A finite calculation gives the least palette size. It is at most n unless every pair is an edge, when it is n + 1."
+    },
+    {
+      "id": "2612.41364",
+      "version": 1,
+      "number": 394,
+      "page": 7,
+      "section": "Section 6, other graph classes",
+      "group": "Graphs",
+      "round": 25,
+      "recent": true,
+      "status": "Partial",
+      "slug": "narrow-recoloring",
+      "question": "How large can the stability threshold be in classes of bounded degree with additional restrictions such as forbidden minors?",
+      "why": "At six colors a hub with three path neighbors can be denied every intermediate color. A sequence of local comparisons makes at least one such obstruction unavoidable.",
+      "test": "For Δ at least four, the maximum 2Δ − 1 is attained even at treewidth at most 2Δ − 3. A second construction gives a bound on pathwidth as well. These two classes leave the planar question open."
+    },
+    {
+      "id": "2611.05057",
+      "version": 2,
+      "number": 395,
+      "page": 15,
+      "section": "Conjecture 6.1",
+      "group": "Graphs",
+      "round": 25,
+      "recent": true,
+      "status": "Answer",
+      "slug": "zagreb-hubs",
+      "question": "For a fixed cyclomatic number q of at least three, which connected graph eventually has the largest second Zagreb spectral radius?",
+      "why": "An edge joining two large hubs has a large weight. The hard part is to rule out graphs that lose a little on that edge and gain more elsewhere. With three independent cycles, two competing families exchange the lead at 15 vertices.",
+      "test": "The balanced book with leaves uniquely maximizes the radius for n ≥ 5000(q + 10). This bound works for all powers of the degree product at least one. For q = 3 and power one the sharp threshold is 15, with the four-clique family winning below it."
+    },
     {
       "id": "2611.41266",
       "version": 3,
@@ -6927,6 +6992,18 @@
     }
   ],
   "releases": [
+    {
+      "round": 25,
+      "name": "Recoloring and spectral radii",
+      "range": "Q393-Q395",
+      "link": "Move an anchor and compare two hubs",
+      "updated": "2026-12-29T18:51:00Z",
+      "picks": [
+        393,
+        394,
+        395
+      ]
+    },
     {
       "round": 24,
       "name": "Positive submatrices and products",

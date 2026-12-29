@@ -480,6 +480,85 @@ document.addEventListener('click', event => {
   });
 })();
 
+// Hypergraph paths, width obstructions and the tricyclic change of maximizer.
+(() => {
+  function refresh(root) {
+    const value = Number(root.querySelector('input').value);
+    root.querySelectorAll('button').forEach(b => {
+      b.setAttribute('aria-pressed', String(value === Number(b.dataset.tripletGo ?? b.dataset.radiusGo)));
+    });
+    const out = root.querySelector('output');
+    if (root.hasAttribute('data-triplet')) {
+      const states = root.dataset.triplet.split(',');
+      const colors = root.dataset.tripletColors.split(',');
+      const now = states[value], before = states[value-1] ?? now;
+      const moved = Array.from(now).findIndex((c,i)=>before[i]!==c);
+      root.querySelectorAll('[data-triplet-dot]').forEach((dot,i)=>{
+        dot.setAttribute('fill',colors[Number(now[i])]);
+        dot.setAttribute('stroke-width',moved===i?'4':'1.5');
+      });
+      root.querySelectorAll('[data-triplet-code]').forEach((t,i)=>t.textContent=now[i]);
+      const label = !value?'Start':value===8?'Goal · 8 moves':'Move '+value;
+      root.querySelector('[data-triplet-state]').textContent=label+' · all 18 triples legal';
+      root.querySelector('[data-triplet-detail]').textContent=[
+        'A direct switch in either row would match one anchor and the other row.',
+        'Lend color 2 to the first anchor. No anchor now has color 0.',
+        'The first B vertex can switch to 0. It cannot match both an A vertex and an anchor.',
+        'Another B vertex can now switch to 0.',
+        'Both rows have color 0. The anchors have colors 2 and 1, so every triple is safe.',
+        'Switch the first A vertex to 1. No B vertex has that color.',
+        'The second A vertex follows. Row B stays at 0.',
+        'The last A vertex switches to 1. Now the rows have distinct colors again.',
+        'Restore the anchor to 0. Six row moves and two anchor moves suffice.'
+      ][value];
+      root.querySelector('svg').setAttribute('aria-label',
+        'A '+now.slice(0,3).split('').join(' ')+', B '+now.slice(3,6).split('').join(' ')+
+        ', anchors '+now.slice(6).split('').join(' ')+'.');
+    } else {
+      const data = root.dataset.radii.split(',').map(Number);
+      const pair = data.slice((value-5)*2,(value-5)*2+2);
+      root.querySelectorAll('[data-radius-leaves]').forEach((node,i)=>{
+        const count = value-4-Math.floor(i/2);
+        node.textContent = '+'+Math.floor((count+1-i%2)/2);
+      });
+      root.querySelectorAll('[data-radius-value]').forEach((node,i)=>{
+        node.textContent = (pair[i]/10000).toFixed(4);
+      });
+      root.querySelector('[data-radius-mark]').setAttribute('x',15+(value-5)*11);
+      root.querySelector('[data-radius-result]').textContent =
+        value+' vertices · the '+(pair[1]>pair[0]?'book':'clique')+' wins.';
+      root.querySelector('svg').setAttribute('aria-label',
+        'Clique '+pair[0]/10000+', book '+pair[1]/10000+'.');
+    }
+    root.querySelector('input').setAttribute('aria-valuetext',out.querySelector('strong').textContent);
+  }
+  document.addEventListener('input', e=>{
+    if(e.target.matches('[data-triplet-step],[data-radius-size]')) {
+      refresh(e.target.closest('[data-triplet],[data-radii]'));
+    }
+  });
+  document.addEventListener('click', e=>{
+    const b=e.target.closest('[data-triplet-go],[data-radius-go],[data-hub-try]');
+    if(!b) return;
+    if(!b.hasAttribute('data-hub-try')) {
+      const root = b.closest('[data-triplet],[data-radii]');
+      root.querySelector('input').value = b.dataset.tripletGo ?? b.dataset.radiusGo;
+      refresh(root);
+      return;
+    }
+    const root=b.closest('[data-hub-test]');
+    const c=Number(b.dataset.hubTry), x=c%2?c:c-1;
+    root.querySelectorAll('button').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));
+    root.querySelectorAll('[data-hub-box]').forEach((box,i)=>
+      box.setAttribute('fill',i===x-1?'#ffcf94':'white'));
+    root.querySelectorAll('[data-hub-edge]').forEach((edge,i)=>
+      edge.setAttribute('stroke',2*i+1===x?'#ac5122':'#6b9085'));
+    root.querySelector('[data-hub-code]').textContent = '6 → '+c+' → 1';
+    root.querySelector('[data-hub-result]').textContent =
+      c%2?c+' is already on x'+x+' before it moves.':c+' is needed by x'+x+' for its move.';
+  });
+})();
+
 // Distances between words and the two dimension bounds.
 (() => {
   const three = new Set([8,10,12,14,16,18,22,26,36,40]);

@@ -22,6 +22,8 @@ problems/
 
 ### 29 December 2026
 
+[Explore Q393–Q395](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q393-Q395). [Borrow a third color](https://matthew-eucaristo.github.io/math-problems/explore/q393.html) to swap two rows in eight moves, or [compare two weighted graphs](https://matthew-eucaristo.github.io/math-problems/explore/q395.html) as the winner changes at 15 vertices. A [partial result for bounded width](problems/narrow-recoloring/) leaves planar graphs open.
+
 [Explore Q388–Q392](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q388-Q392). [Trace a product of length 104](https://matthew-eucaristo.github.io/math-problems/explore/q392.html) or [test all five partitions](https://matthew-eucaristo.github.io/math-problems/explore/q388.html). Two [submatrix counts](problems/submatrix-counts/) share one proof. The [partition count](problems/positive-partitions/) distinguishes a greatest partition from one admitting no merge.
 
 [Explore Q382–Q387](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q382-Q387). [Choose two centers](https://matthew-eucaristo.github.io/math-problems/explore/q382.html) to see a proposed threshold for double stars or [shift two words](https://matthew-eucaristo.github.io/math-problems/explore/q386.html) that differ in a single bit. The [audit](docs/research-audit.md) gives the previous results and explains which limit still needs to be evaluated.
@@ -48,7 +50,7 @@ problems/
 
 Try making a path longer in [Q323](https://matthew-eucaristo.github.io/math-problems/explore/q323.html), find exactly five bases in [Q325](https://matthew-eucaristo.github.io/math-problems/explore/q325.html), or connect graphs in [Q336](https://matthew-eucaristo.github.io/math-problems/explore/q336.html). Ten notes present **14 proposed answers and one partial result**. The [audit](docs/research-audit.md) records the prior work, remaining questions, source fingerprints and replay commands. Use SymPy 1.14.0 for the two symbolic checks.
 
-The index now contains **732 entries**. Its 390 questions include 268 answers with prior work credited, 49 partial results and 73 open questions here. One shared theorem evaluates 342 other series entries. The 231 paper notes on 145 distinct papers and the 13 companion notes overlap those entries.
+The index now contains **735 entries**. Its 393 questions include 270 answers with prior work credited, 50 partial results and 73 open questions here. One shared theorem evaluates 342 other series entries. The 234 paper notes on 147 distinct papers and the 13 companion notes overlap those entries.
 
 ### 28 December 2026
 
@@ -216,6 +218,7 @@ The [source audit](docs/research-audit.md) records the scope of verification, PD
 | [`hamming-odd`](problems/hamming-odd/) | An odd alphabet forces the Hamming graph under equal transmissions | [Q368](https://matthew-eucaristo.github.io/math-problems/explore/q368.html) |
 | [`hamming-square`](problems/hamming-square/) | The distance spectrum recognizes the five by five rook graph | [Q371](https://matthew-eucaristo.github.io/math-problems/explore/q371.html) |
 | [`hexagon-three-pieces`](problems/hexagon-three-pieces/) | Three-piece minimum and four-piece Pell classification ([arXiv:2612.12915](https://arxiv.org/abs/2612.12915)) | — |
+| [`hypergraph-recoloring`](problems/hypergraph-recoloring/) | How many moves does a hypergraph need once colors are plentiful? | [Q393](https://matthew-eucaristo.github.io/math-problems/explore/q393.html) |
 | [`infinite-cycle-extensions`](problems/infinite-cycle-extensions/) | Extending infinitely many cycles by parity tests ([arXiv:2612.12044](https://arxiv.org/abs/2612.12044)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#infinite-cycle-extensions) |
 | [`inherent-two-rooted-leaf-deletion-disproof`](problems/inherent-two-rooted-leaf-deletion-disproof/) | Disproof of the Leaf-Root Edge Deletion Conjecture for Non-Induced Inherent Graphs | [`Matthew-Eucaristo/inherent-two-rooted-leaf-deletion-disproof`](https://github.com/Matthew-Eucaristo/inherent-two-rooted-leaf-deletion-disproof) |
 | [`jump-interval`](problems/jump-interval/) | No gaps near zero for discounted domination thresholds | [Q338](https://matthew-eucaristo.github.io/math-problems/explore/q338.html) |
@@ -238,6 +241,7 @@ The [source audit](docs/research-audit.md) records the scope of verification, PD
 | [`monotone-seven`](problems/monotone-seven/) | Seven-vertex degree-monotone paths have limiting density 32/23 | [Q381](https://matthew-eucaristo.github.io/math-problems/explore/q381.html) |
 | [`monotone-six`](problems/monotone-six/) | Exact saturation for degree-monotone paths on six vertices | [Q380](https://matthew-eucaristo.github.io/math-problems/explore/q380.html) |
 | [`multiplicative-loci`](problems/multiplicative-loci/) | How large is the locus of multiplicative tables? ([arXiv:2612.38449](https://arxiv.org/abs/2612.38449v1)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#multiplicative-loci) |
+| [`narrow-recoloring`](problems/narrow-recoloring/) | Sharp recoloring thresholds for graphs of bounded width | [Q394](https://matthew-eucaristo.github.io/math-problems/explore/q394.html) |
 | [`non-overlapping-unidomination-thresholds`](problems/non-overlapping-unidomination-thresholds/) | Sharp Complexity Thresholds for Non-Overlapping Uni-Domination | [`Matthew-Eucaristo/non-overlapping-unidomination-thresholds`](https://github.com/Matthew-Eucaristo/non-overlapping-unidomination-thresholds) |
 | [`octal-one-counter`](problems/octal-one-counter/) | One counter decides four partizan octal games ([arXiv:2612.33204](https://arxiv.org/abs/2612.33204)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#octal-one-counter) |
 | [`one-joined-path-trees-classification`](problems/one-joined-path-trees-classification/) | Complete Classification of Trees Formed by $1$-Joining Labeled Paths (`arXiv:2611.34794`) | [`Matthew-Eucaristo/one-joined-path-trees-classification`](https://github.com/Matthew-Eucaristo/one-joined-path-trees-classification) |
@@ -297,6 +301,7 @@ The [source audit](docs/research-audit.md) records the scope of verification, PD
 | [`weighted-asm-components`](problems/weighted-asm-components/) | When do two boundary events reinforce one another? ([arXiv:2612.38378](https://arxiv.org/abs/2612.38378v1)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#weighted-asm-components) |
 | [`weighted-spinal-tree-fiedler-extrema`](problems/weighted-spinal-tree-fiedler-extrema/) | Negative Resolution of Diametral Fiedler Extrema for Weighted Spinal Trees | [`Matthew-Eucaristo/weighted-spinal-tree-fiedler-extrema`](https://github.com/Matthew-Eucaristo/weighted-spinal-tree-fiedler-extrema) |
 | [`well-ve-covered-girth-eight`](problems/well-ve-covered-girth-eight/) | No well-ve-covered graph with minimum degree ≥ 2 has girth 8 | [`Matthew-Eucaristo/well-ve-covered-girth-eight`](https://github.com/Matthew-Eucaristo/well-ve-covered-girth-eight) |
+| [`zagreb-hubs`](problems/zagreb-hubs/) | Why the largest second Zagreb radius eventually has two balanced hubs | [Q395](https://matthew-eucaristo.github.io/math-problems/explore/q395.html) |
 
 ## Adding or updating a problem
 

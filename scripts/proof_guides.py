@@ -1170,7 +1170,113 @@ def matrix_chart(key):
             +'<span data-mx-done>Every row reaches column 0.</span></output></div>')
 
 
+def hub_chart(key):
+    def text(x, y, t, bold=False, attrs=''):
+        weight = 700 if bold else 500
+        return f'<text x="{x}" y="{y}" style="font-weight:{weight}" {attrs}>{t}</text>'
+
+    def button(key, j, label, active=False):
+        return (f'<button type="button" data-{key}="{j}" '
+                f'aria-pressed="{str(active).lower()}">{label}</button>')
+
+    def line(x, y, xx, yy, color='#486476', extra=''):
+        return (f'<line x1="{x}" y1="{y}" x2="{xx}" y2="{yy}" '
+                f'stroke="{color}" stroke-width="2" {extra}/>')
+
+    def dot(x, y, radius, color, attrs=''):
+        return (f'<circle cx="{x}" cy="{y}" r="{radius}" fill="{color}" '
+                f'stroke="#426777" stroke-width="1.5" {attrs}/>')
+
+    if key == '393':
+        colors = ('#bce1ff', '#ffd39e', '#a1e6c0')
+        moves = ('00011101', '00011121', '00001121', '00000121', '00000021',
+                 '10000021', '11000021', '11100021', '11100001')
+        art = ''
+        for label, row, left, start in [('A', 0, 0, 0), ('B', 1, 0, 3), ('Anchors', 2, 34, 6)]:
+            y = 35+65*row
+            art += text(46, y+5, label, True)
+            for i in range(start, start+(2 if row == 2 else 3)):
+                x = 120+left+(i-start)*73
+                c = moves[0][i]
+                art += dot(x, y, 23, colors[int(c)], 'data-triplet-dot=""')
+                art += text(x, y+5, c, True, 'data-triplet-code=""')
+        controls = ''.join(button('triplet-go', i, t, i == 0)
+                           for i, t in [(0, 'Start'), (1, 'Borrow'), (4, 'Halfway'), (8, 'Goal')])
+        return (f'<div data-triplet="{",".join(moves)}" data-triplet-colors="{",".join(colors)}">'
+                +'<div class="vchoose">'+controls+'</div>'
+                +svg('Rows 000 and 111 with anchors 0 and 1.', art, 200)
+                +'<label>Move number<input type="range" min="0" max="8" value="0" data-triplet-step></label>'
+                +'<output aria-live="polite"><strong data-triplet-state>Start · all 18 triples legal</strong><br>'
+                +'<span data-triplet-detail>A direct switch in either row would match one anchor and the other row.</span>'
+                +'</output></div>')
+
+    if key == '394':
+        controls = ''.join(button('hub-try', c, c, c == 3) for c in range(1, 7))
+        art = line(32, 75, 288, 75)
+        for j, x in enumerate((32, 160, 288)):
+            art += line(160, 188, x, 75, '#6b9085', f'data-hub-edge="{j}"')
+        for i in range(5):
+            x = 32+i*64
+            art += text(x, 29, f'x{i+1}', True)
+            art += (f'<rect x="{x-28}" y="55" width="56" height="40" rx="8" '
+                    f'fill="{"#ffcf94" if i==2 else "white"}" stroke="#527d79" data-hub-box="{i}"/>')
+            art += text(x, 80, f'{i+1}→{i+2}', i%2 == 0)
+        art += (f'<rect x="113" y="164" width="94" height="46" fill="#dbede3" '
+                'stroke="#3f695d" rx="10"/>')
+        art += text(160,192,'6 → 3 → 1',True,'data-hub-code=""')+text(160,235,'Hub',True)
+        return ('<div data-hub-test><p style="text-align:center">Try an intermediate color</p>'
+                +'<div class="vchoose">'+controls+'</div>'+svg('The hub sees pairs 12, 34 and 56.',art,245)
+                +'<output aria-live="polite"><strong data-hub-result>3 is already on x3 before it moves.</strong><br>'
+                +'The path must move from right to left.</output></div>')
+
+    import json
+    base = HERE.parent
+    if (base/'problems').exists():
+        base /= 'problems'
+    rows = json.loads((base/'zagreb-hubs'/'radii.json').read_text())
+    data = ','.join(str(v) for row in rows for v in row[1:])
+    controls = ''.join(button('radius-go', i, str(i), i==15) for i in (5,14,15,30))
+    art = line(160, 8, 160, 193, '#b4c7c1')
+    for j, name in enumerate(('Clique', 'Book')):
+        x = 80+j*160
+        art += text(x,19,name,True)
+        top = [(x-39,65),(x+39,65)]
+        bottom = [(x-33,120),(x+33,120)] if not j else [(x-48,120),(x,120),(x+48,120)]
+        art += line(*top[0],*top[1])
+        for start in top:
+            for end in bottom:
+                art += line(*start,*end)
+        if not j:
+            art += line(*bottom[0],*bottom[1])
+        for i,(cx,cy) in enumerate(top):
+            art += dot(cx,cy,10,'#a1e6c0')
+            art += text(cx,44,'+6' if not j and not i else '+5',True,'data-radius-leaves=""')
+        for cx,cy in bottom:
+            art += dot(cx,cy,8,'white')
+        art += text(x,155,('103.4637','103.6605')[j],True,'data-radius-value=""')
+    art += text(160,185,'+ extra leaves at each hub')
+    art += text(160,217,'Book minus clique',True)
+    diffs = [b-a for n,a,b in rows]
+    for j,delta in enumerate(diffs):
+        x = 22+11*j
+        height = max(2,round(63*abs(delta)/max(map(abs,diffs))))
+        y = 289-height if delta>0 else 289
+        color = '#19755c' if delta>0 else '#ad512a'
+        art += f'<rect x="{x-4}" y="{y}" width="8" height="{height}" rx="1" fill="{color}"/>'
+    art += line(12,289,308,289)
+    art += '<rect x="125" y="221" width="14" height="122" fill="none" data-radius-mark="" stroke="#13283c" stroke-width="2" rx="4"/>'
+    for n in (5,10,15,20,25,30):
+        art += text(22+11*(n-5),363,n)
+    return (f'<div data-radii="{data}"><div class="vchoose">'+controls+'</div>'
+            +svg('The book first beats the four-clique at 15 vertices. Both have additional leaves.',art,374)
+            +'<label>Number of vertices<input type="range" min="5" max="30" value="15" data-radius-size></label>'
+            +'<output aria-live="polite"><strong data-radius-result>15 vertices · the book wins.</strong><br>'
+            +'Both radii are rounded to four decimals.</output></div>')
+
+
 def chart(kind, data, key):
+    if kind == 'hubs':
+        return hub_chart(key)
     if kind == 'paun':
         return matrix_chart(key)
     if kind == 'doubles':
@@ -1344,7 +1450,7 @@ def visual(key, case=None):
             return ''
         kind, data, tip = spec
         body = chart(kind, data, key)
-        heading = {'paun':data, 'doubles':data, 'clockstory':data, 'monotone':data, 'granular':data, 'graphdeck':data, 'hamming':data, 'parking':data, 'kneser':data, 'sensors':data, 'spectral':{'matrix':'Two ways to get the same eigenvalue', 'match':'Select a matching',
+        heading = {'hubs':data, 'paun':data, 'doubles':data, 'clockstory':data, 'monotone':data, 'granular':data, 'graphdeck':data, 'hamming':data, 'parking':data, 'kneser':data, 'sensors':data, 'spectral':{'matrix':'Two ways to get the same eigenvalue', 'match':'Select a matching',
                     'word':'Two different starts', 'gap':'Approach the boundary', 'swap':'An exchange on 28 vertices',
                     'cubic':'Compare two triples','pair':'Two graphs on seven vertices', 'edges':'Build a graph from pairs',
                     'width':'Width and multiplicity', 'seidel':'The sharp interval'}.get(data),

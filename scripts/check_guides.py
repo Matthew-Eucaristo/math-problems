@@ -172,6 +172,51 @@ with sync_playwright() as pw:
             assert sorted(occupied)==live and (len(live)==1)==(k==104)
         assert trace[100][1]==[0,5] and trace[103][1]==[0,1]
         page.goto(test+'explore/index.html')
+        page.goto(test+'explore/q393.html')
+        frames=page.locator('[data-triplet]').evaluate("""root=>{
+          const out=[],slider=root.querySelector('input');
+          for(let i=0;i<=8;i++){
+            slider.value=i;
+            slider.dispatchEvent(new Event('input',{bubbles:true}));
+            out.push(Array.from(root.querySelectorAll('[data-triplet-code]'),el=>el.textContent).join(''));
+          }
+          return out;
+        }""")
+        assert frames[0]=='00011101' and frames[-1]=='11100001'
+        for i,u in enumerate(frames):
+            assert all(len({u[x],u[y],u[z]})>1 for x in range(3) for y in range(3,6) for z in (6,7))
+            if i:
+                assert sum(a!=b for a,b in zip(u,frames[i-1]))==1
+        page.locator('[data-triplet-go="4"]').click()
+        assert page.locator('[data-triplet-step]').input_value()=='4' and 'Both rows' in page.locator('[data-triplet-detail]').text_content()
+        page.goto(test+'explore/q394.html')
+        for i in range(1,7):
+            page.locator(f'[data-hub-try="{i}"]').click()
+            x=i-1+i%2
+            assert page.locator('[data-hub-box][fill="#ffcf94"]').get_attribute('data-hub-box')==str(x-1)
+            assert f'x{x} ' in page.locator('[data-hub-result]').text_content()
+        page.goto(test+'explore/q395.html')
+        vals=page.locator('[data-radii]').evaluate("""root=>{
+          const out=[],slider=root.querySelector('input');
+          for(let n=5;n<=30;n++){
+            slider.value=n;
+            slider.dispatchEvent(new Event('input',{bubbles:true}));
+            const values=Array.from(root.querySelectorAll('[data-radius-value]'),v=>Math.round(Number(v.textContent)*10000));
+            const leaves=Array.from(root.querySelectorAll('[data-radius-leaves]'),v=>Number(v.textContent));
+            out.push([[n,...values],leaves,root.querySelector('[data-radius-result]').textContent]);
+          }
+          return out;
+        }""")
+        import json as hubjson
+        from pathlib import Path as HubPath
+        radii=hubjson.loads((HubPath(__file__).resolve().parents[1]/'problems/zagreb-hubs/radii.json').read_text())
+        assert [v[0] for v in vals]==radii
+        for (n,a,b),leaves,status in vals:
+            assert sum(leaves[:2])+4==n==sum(leaves[2:])+5
+            assert ('book wins' in status)==(a<b)==(n>=15)
+        page.locator('[data-radius-go="14"]').click()
+        assert 'clique wins' in page.locator('[data-radius-result]').text_content()
+        page.goto(test+'explore/index.html')
         for start in range(0,len(bodies),40):
             batch = list(bodies.items())[start:start+40]
             failures = page.evaluate("""items => {

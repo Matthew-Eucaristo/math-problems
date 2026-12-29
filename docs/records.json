@@ -1,5 +1,89 @@
 [
   {
+    "id": "2611.17022",
+    "title": "Large diameter for (Δ+2)-colouring reconfiguration",
+    "authors": [
+      "Wouter Cames van Batenburg"
+    ],
+    "date": "2026-11-12",
+    "paperVersion": 1,
+    "slug": "hypergraph-recoloring",
+    "name": "How many moves does a hypergraph need once colors are plentiful?",
+    "revision": "76295b4d642a8f685d74fb8a574b978c3ac17f7a",
+    "files": [
+      "README.md",
+      "verify.py",
+      "independent.py"
+    ],
+    "question": "Given a hypergraph, what is the eventual diameter of its recoloring graph and how many colors make that diameter permanent?",
+    "section": "Question 18",
+    "answer": "Charge one extra move to set aside a changing vertex or two for a stationary one. The cheapest set leaving a legal direct order gives exact distances above n colors. A finite calculation gives the least palette size. It is at most n unless every pair is an edge, when it is n + 1.",
+    "kind": "Proof",
+    "check": "Breadth-first search agrees for 126 edge families and 614 palette tests through four vertices, with 173,749 shortest walks checked up to renaming. Complete uniform families have a closed formula.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2611.17022"
+    ]
+  },
+  {
+    "id": "2612.41364",
+    "title": "The stability threshold for colouring reconfiguration",
+    "authors": [
+      "Wouter Cames van Batenburg"
+    ],
+    "date": "2026-12-24",
+    "paperVersion": 1,
+    "slug": "narrow-recoloring",
+    "name": "Sharp recoloring thresholds for graphs of bounded width",
+    "revision": "76295b4d642a8f685d74fb8a574b978c3ac17f7a",
+    "files": [
+      "README.md",
+      "verify.py",
+      "independent.py"
+    ],
+    "question": "How large can the stability threshold be in classes of bounded degree with additional restrictions such as forbidden minors?",
+    "section": "Section 6, other graph classes",
+    "answer": "For Δ at least four, the maximum 2Δ − 1 is attained even at treewidth at most 2Δ − 3. A second construction gives a bound on pathwidth as well. These two classes leave the planar question open.",
+    "kind": "Partial",
+    "check": "Two graphs at maximum degree four have certified decompositions of treewidth at most five and pathwidth at most eleven respectively. A separate checker derives the obstruction in all 720 branches of each graph.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.41364"
+    ]
+  },
+  {
+    "id": "2611.05057",
+    "title": "The Maximum Second Zagreb Spectral Radius of Trees, Unicyclic Graphs and Bicyclic Graphs",
+    "authors": [
+      "Juan Wang",
+      "Tony Newton",
+      "Genjie Wang"
+    ],
+    "date": "2026-11-20",
+    "paperVersion": 2,
+    "slug": "zagreb-hubs",
+    "name": "Why the largest second Zagreb radius eventually has two balanced hubs",
+    "revision": "76295b4d642a8f685d74fb8a574b978c3ac17f7a",
+    "files": [
+      "README.md",
+      "verify.py",
+      "independent.py",
+      "radii.json"
+    ],
+    "question": "For a fixed cyclomatic number q of at least three, which connected graph eventually has the largest second Zagreb spectral radius?",
+    "section": "Conjecture 6.1",
+    "answer": "The balanced book with leaves uniquely maximizes the radius for n ≥ 5000(q + 10). This bound works for all powers of the degree product at least one. For q = 3 and power one the sharp threshold is 15, with the four-clique family winning below it.",
+    "kind": "Proof",
+    "check": "The eventual result has a written proof. For the sharp cutoff the program checks 30,180 polynomial coefficients. A second program expands the determinants directly and makes 4,273 full matrix comparisons through order 18.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2611.05057"
+    ]
+  },
+  {
     "id": "2611.41266",
     "title": "G⁺ Method and Černý Conjecture",
     "authors": [
