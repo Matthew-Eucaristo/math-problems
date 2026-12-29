@@ -1,0 +1,51 @@
+27 | 11 13 1 1 1 | ab ae cd ce de df eg fg
+28 | 12 13 1 1 1 | ab ae cd ce de df fg
+29 | 12 13 1 1 1 1 | ab bd be cd ce ch dg ef eg fh gh
+30 | 12 13 1 1 1 1 1 | ab ae af ag bd cd ci df ei fg fi gi
+31 | 13 13 1 1 1 1 1 | ab ad ae af cd cg ch de dg di eg ei fg fi
+32 | 12 13 1 1 1 1 1 1 1 | ac af ag ah ai be bi bj cd ce ch de df dh di ei fg gh
+33 | 13 13 1 1 1 1 1 1 1 | ab ad af ag bf cd ce cg ch de dh di dk eg ei ej fh fi gi gk hi hj hk ij ik
+34 | 12 13 1 1 1 1 1 1 1 1 1 | ab ae ak be bf bg bj bk cd cf cg ch cj de df dh dj dk dm eg eh ej ek fg fi fk gi hj hk hl ij im jl
+35 | 13 13 1 1 1 1 1 1 1 1 1 | ab ac ah be bf bh bi bj cg ck df dh dl dm ef eg eh el fi fj gh gi gm hj il jl kl lm
+36 | 11 11 11 1 1 1 | ab ae af bc bd de
+37 | 11 11 12 1 1 1 | ab ae af bc bd de
+38 | 11 11 13 1 1 1 | ab ae af bc bd de
+39 | 11 12 13 1 1 1 | ab ae af bc bd de
+40 | 11 13 13 1 1 1 | ab ae af bc bd de
+41 | 12 13 13 1 1 1 | ab ae af bc bd de
+42 | 13 13 13 1 1 1 | ab ae af bc bd de
+43 | 13 13 13 1 1 1 1 | ac bc bd bf bg cd ce de df ef eg fg
+44 | 11 13 13 1 1 1 1 1 1 1 | ab ae bf bh bi cd ce cg ch cj df eh fi gj ij
+45 | 11 12 13 1 1 1 1 1 1 1 1 1 | ab ad ae af ag ak al bd cd ce cf cg df dh di dj eg eh ei fg fh fi gh gk hi hl il jl kl
+46 | 13 13 13 1 1 1 1 1 1 1 | ab ae af ag ah ai bi bj cd cg ci dj eg ej gh gi gj hi hj
+47 | 11 11 11 11 1 1 1 | ab ac af bd ce cg fg
+48 | 11 11 12 13 1 | ad ae bc bd
+49 | 11 11 13 13 1 | ac ae bc bd
+50 | 11 12 13 13 1 | ac ae bc bd
+51 | 11 11 13 13 1 1 1 | ad ae af bd bg ce cg dg
+52 | 11 13 13 13 1 1 | ac ad af bc be
+53 | 11 13 13 13 1 1 1 | ab ac af bd ce cg fg
+54 | 12 13 13 13 1 1 1 | ac ae af bd cd df dg
+55 | 13 13 13 13 1 1 1 | ab ac af bd ce cg fg
+56 | 11 11 11 11 11 1 | ad af bc be cd
+57 | 11 11 11 11 13 | ab bc cd de
+58 | 11 11 11 12 13 | ad ae bc bd
+59 | 11 11 11 13 13 | ad ae bc bd
+60 | 11 11 12 13 13 | ad ae bc cd
+61 | 11 11 13 13 13 | ad ae bc cd
+62 | 11 12 13 13 13 | ad bc be cd
+63 | 11 13 13 13 13 | ad bc be cd
+64 | 12 12 13 13 13 1 | ad ae af bc cd
+65 | 12 13 13 13 13 1 | ad af bc be cd
+66 | 13 13 13 13 13 1 | ad af bc be cd
+67 | 11 11 11 11 11 11 1 | ac ad bd cg de ef
+68 | 11 11 11 11 11 13 | ab bc cd de ef
+69 | 11 11 11 11 12 13 | ab af bc be cd
+70 | 11 11 11 11 13 13 | ab ac af be cd
+71 | 11 11 11 12 13 13 | ab ad af be cd
+72 | 11 11 11 13 13 13 | ab ad af be cd
+73 | 11 11 12 13 13 13 | ac ae af be cd
+74 | 11 11 13 13 13 13 | ac ae af be cd
+75 | 11 12 13 13 13 13 | ae bc be bf cd
+76 | 11 13 13 13 13 13 | ae bc be bf cd
+77 | 11 13 13 13 13 13 1 | ac ad bd cg de ef
