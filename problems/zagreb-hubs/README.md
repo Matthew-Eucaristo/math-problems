@@ -33,7 +33,7 @@ In particular $R\le20(q+10)\le s/250$, since $n+s+q-2=2s-2$ and $S\ge s-1$. Thre
 
 ## Step 2. The hubs must be adjacent
 
-Divide $W_a$ by $\lambda$ and write its two-hub block as $A$, its hub-to-outside block as $B$ and the outside block as $C$. Every normalized edge entry is at most $d_i d_j/P$ because $d_i d_j\le P$ and $a\ge1$. With $T=\sum_{\rm outside}d_i^2$ we have
+Divide $W_a$ by $\lambda$ and write its two-hub block as $A$, its hub-to-outside block as $B$ and the outside block as $C$. Every normalized edge entry is at most $d_i d_j/P$ because $d_i d_j\le P$ and $a\ge1$. With $T=\sum_{\text{outside}}d_i^2$ we have
 $$T\le n+2R+R^2,\qquad T/s^2<1/20000.$$
 Indeed $s\ge50000$ and $R\le s/250$. Thus $\|C\|\le T/P$ by domination by a rank-one matrix, and $\|B\|^2\le(x^2+y^2)T/P^2$ by summing squared entries. Norms are Euclidean operator norms.
 
