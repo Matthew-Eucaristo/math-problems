@@ -1,5 +1,113 @@
 [
   {
+    "id": "2611.41266",
+    "title": "G⁺ Method and Černý Conjecture",
+    "authors": [
+      "Udrea Păun"
+    ],
+    "date": "2026-12-14",
+    "paperVersion": 3,
+    "slug": "partition-products",
+    "name": "A positive square with no intermediate partition",
+    "revision": "30176d7e4955563ffb38690f77379dbd1b65d548",
+    "files": [
+      "README.md",
+      "verify.py",
+      "independent.py"
+    ],
+    "question": "When every factor has a positive entry in every row, must a positive product admit the intermediate partitions of Theorems 1.20 and 1.21?",
+    "section": "Remark 1.22",
+    "answer": "No, even for two identical symmetric doubly stochastic factors. Overlapping covers give an exact condition. The note characterizes both kinds of fixed factor for which the converse holds and gives a counting correspondence with colorings.",
+    "kind": "Counterexample",
+    "check": "Direct tests on 117,649 pairs of matrices agree with the partition algorithm. The proof also covers all lengths and the checks include 32,767 hypergraphs.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2611.41266"
+    ]
+  },
+  {
+    "id": "2611.41266",
+    "title": "G⁺ Method and Černý Conjecture",
+    "authors": [
+      "Udrea Păun"
+    ],
+    "date": "2026-12-14",
+    "paperVersion": 3,
+    "slug": "submatrix-counts",
+    "name": "Counting submatrices by the rows that qualify",
+    "revision": "30176d7e4955563ffb38690f77379dbd1b65d548",
+    "files": [
+      "README.md",
+      "verify.py",
+      "independent.py"
+    ],
+    "question": "How many nonempty submatrices have a positive entry in every selected row?",
+    "section": "Problems 1.23 and 1.24",
+    "answer": "Sum 2ʳ − 1 over the nonempty column sets. The note gives a second formula using subsets of rows, a count by shape and a threshold version. On the displayed three-by-four matrix the count is 79, dropping to 34 at threshold two.",
+    "kind": "Proof",
+    "check": "The two questions share one proof. Direct enumeration verifies 7,892 matrix and predicate pairs, plus three rational tests. A separate program recovers vertex-cover counts in 1,307 cases.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2611.41266"
+    ]
+  },
+  {
+    "id": "2611.41266",
+    "title": "G⁺ Method and Černý Conjecture",
+    "authors": [
+      "Udrea Păun"
+    ],
+    "date": "2026-12-14",
+    "paperVersion": 3,
+    "slug": "positive-partitions",
+    "name": "When does a coarsest positive partition exist?",
+    "revision": "30176d7e4955563ffb38690f77379dbd1b65d548",
+    "files": [
+      "README.md",
+      "verify.py",
+      "independent.py"
+    ],
+    "question": "How many pairs of row and column partitions meet the two generalized positivity conditions?",
+    "section": "Problem 1.25",
+    "answer": "Subset recurrences count feasible pairs and those with a greatest feasible row partition. Such a partition can be absent. The example gives 22 feasible pairs, zero greatest, eleven maximal and eight with the fewest blocks.",
+    "kind": "Proof",
+    "check": "Direct tests of the refinement order agree with all four counts on 4,936 binary matrices, including every four-by-three matrix.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2611.41266"
+    ]
+  },
+  {
+    "id": "2611.41266",
+    "title": "G⁺ Method and Černý Conjecture",
+    "authors": [
+      "Udrea Păun"
+    ],
+    "date": "2026-12-14",
+    "paperVersion": 3,
+    "slug": "markov-counter",
+    "name": "Six matrices need 104 factors to get a positive column",
+    "revision": "30176d7e4955563ffb38690f77379dbd1b65d548",
+    "files": [
+      "README.md",
+      "verify.py",
+      "independent.py"
+    ],
+    "question": "If some product of nonnegative n by n matrices from a finite set has a positive column, must some such product have length at most (n − 1)²?",
+    "section": "Conjecture 2.13",
+    "answer": "No. For n = 11 the shortest length in the example is 104, above 100. Earlier exponential bounds for partial automata imply a negative answer. The ordinary Černý conjecture requires complete transitions and is untouched.",
+    "kind": "Counterexample",
+    "check": "Forward images and backward column supports independently give the same minimum. The program multiplies 104 matrices and checks a general length formula on 2,036 ordered block lists.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2611.41266"
+    ]
+  },
+  {
     "id": "2612.18292",
     "title": "On (t−1)-chromatic Ramsey number of double stars",
     "authors": [

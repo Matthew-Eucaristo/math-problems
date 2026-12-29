@@ -357,6 +357,102 @@ document.addEventListener('click', event => {
   });
 })();
 
+// The matrix examples keep a numeric calculation beside the picture.
+(() => {
+  function describe(root, message) {
+    const svg = root.querySelector('svg');
+    svg.setAttribute('aria-label',message);
+    svg.querySelector('title').textContent = message;
+  }
+  function columns(root) {
+    const cells = Array.from(root.querySelectorAll('[data-mx-entry]'));
+    const selected = Array.from(root.querySelectorAll('[data-mx-col]')).reduce((v,b,i) =>
+      b.getAttribute('aria-pressed')==='true' ? v+(1<<i) : v,0);
+    const cutoff = Number(root.querySelector('[data-mx-min]')?.value || 1);
+    if (root.querySelector('[data-mx-cut]')) root.querySelector('[data-mx-cut]').textContent=cutoff;
+    const sums = mask => [0,1,2].map(i => cells.slice(4*i,4*i+4).reduce((s,r,j) =>
+      mask & (1<<j) ? s+Number(r.dataset.mxEntry) : s,0));
+    const values = sums(selected);
+    const count = mask => 2**sums(mask).filter(s=>s>=cutoff).length-1;
+    const r = values.filter(x=>x>=cutoff).length;
+    const ways = count(selected);
+    const label = r+' eligible row'+(r===1?'':'s')+' · '+ways+' choice'+(ways===1?'':'s')+'.';
+    cells.forEach((cell,j)=>cell.setAttribute('fill',selected & (1<<(j%4))?'#cde6fc':'white'));
+    root.querySelectorAll('[data-mx-sum]').forEach((node,i)=>node.textContent=values[i]);
+    root.querySelectorAll('[data-mx-cell]').forEach((node,i)=>
+      node.setAttribute('fill',values[i]>=cutoff?'#a9e4ca':'#ffdcc3'));
+    root.querySelector('[data-mx-out]').textContent=label;
+    root.querySelector('[data-mx-all]').textContent=Array.from({length:15},(_,j)=>count(j+1)).reduce((a,b)=>a+b);
+    describe(root,'Row sums '+values.join(', ')+'. '+label);
+  }
+  function partition(root) {
+    const select = root.querySelector('select');
+    const blocks = select.value.split(',').map(Number);
+    const separate = root.querySelector('[data-mx-mode="2"]').getAttribute('aria-pressed')==='true';
+    const supports = separate ? [3,5] : [7];
+    const palette = ['#b4e7d0','#ffddb5','#bce1f8','#e8d0f2'];
+    const index = i => blocks.findIndex(x=>x&(1<<i));
+    const name = j => 'ABCD'[j];
+    root.querySelectorAll('[data-mx-letter]').forEach((node,i)=>node.textContent=name(index(i)));
+    root.querySelectorAll('[data-mx-group]').forEach((node,i)=>node.setAttribute('fill',palette[index(i)]));
+    const hits = supports.map(s => blocks.flatMap((b,j)=>(b&s)===b ? [name(j)] : []));
+    const essential = new Set(hits.filter(x=>x.length===1).flat());
+    const result = hits.map((list,j)=>(separate?'C'+(j+1):'C1 + C2')+
+      (list.length?' uses '+list.join(' or '):' has no witness')+'.').join(' ');
+    const valid = hits.every(x=>x.length);
+    const status = !valid ? 'Fails' : 'Feasible'+(essential.size>=blocks.length-1?' · maximal':'')+
+      (blocks.length===2?' · fewest blocks':'');
+    root.querySelector('[data-mx-witness]').textContent=result;
+    root.querySelector('[data-mx-status]').textContent=status;
+    describe(root,result+' '+status);
+  }
+  function advance(root) {
+    const k = Number(root.querySelector('[data-mx-time]').value);
+    const mask = Number(root.dataset.mxMasks.split(',')[k]);
+    const live = [];
+    root.querySelectorAll('[data-mx-side="1"]').forEach((dot,i) => {
+      const active = mask & (1<<i);
+      if (active) live.push(i.toString(16).toUpperCase());
+      dot.setAttribute('fill',active?'#9be1c2':'white');
+    });
+    root.querySelector('[data-mx-step]').textContent='Step '+k;
+    const current = root.dataset.mxWord[k-1] || 'start';
+    const line = 'Step '+k+' · '+current+' · '+live.length+' occupied position'+(live.length===1?'':'s')+'.';
+    root.querySelector('[data-mx-run]').textContent=line;
+    root.querySelector('[data-mx-done]').textContent=live.length===1 ? 'Every row reaches column 0.' :
+      current==='T' ? 'Two tokens in the first block still need R.' : 'No column is positive yet.';
+    describe(root,'At 100, positions 0 and 5. '+line+' Occupied at '+live.join(', ')+'.');
+  }
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-mx-col],[data-mx-next],[data-mx-mode],[data-mx-jump]');
+    if (!b) return;
+    if (b.hasAttribute('data-mx-col')) {
+      b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));
+      columns(b.closest('[data-mx-box]'));
+    } else if (b.hasAttribute('data-mx-jump')) {
+      const root=b.closest('[data-mx-counter]');
+      root.querySelector('input').value=b.dataset.mxJump;
+      advance(root);
+    } else {
+      const root=b.closest('[data-mx-part]');
+      if (b.hasAttribute('data-mx-mode')) {
+        root.querySelectorAll('[data-mx-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+      } else {
+        const s=root.querySelector('select');
+        s.selectedIndex=(s.selectedIndex+s.length+Number(b.dataset.mxNext))%s.length;
+      }
+      partition(root);
+    }
+  });
+  document.addEventListener('input',e=>{
+    if (e.target.matches('[data-mx-time]')) advance(e.target.closest('[data-mx-counter]'));
+    if (e.target.matches('[data-mx-min]')) columns(e.target.closest('[data-mx-box]'));
+  });
+  document.addEventListener('change',e=>{
+    if (e.target.matches('[data-mx-parts]')) partition(e.target.closest('[data-mx-part]'));
+  });
+})();
+
 // Distances between words and the two dimension bounds.
 (() => {
   const three = new Set([8,10,12,14,16,18,22,26,36,40]);

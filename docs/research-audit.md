@@ -1,5 +1,25 @@
 # Proof Index research audit · 29 December 2026
 
+## Q388–Q392 · Positive submatrices and products
+
+[Explore five questions from Păun, version 3 of 14 December 2026](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q388-Q392). Four notes cover one question posed in prose, three numbered counting problems and a conjecture. Two counting problems share their main argument. These are proposed answers without a claim of priority, formal verification or peer review.
+
+* [Q388](../problems/partition-products/) addresses the converse in [Remark 1.22](https://arxiv.org/pdf/2611.41266v3#page=13). The source gives a counterexample with a zero row in one factor and asks about factors with no such row. The symmetric example meets that restriction. The note also gives two one-factor criteria and a correspondence with hypergraph colorings.
+* [Q389 and Q390](../problems/submatrix-counts/) answer [Problems 1.23 and 1.24](https://arxiv.org/pdf/2611.41266v3#page=14). Both follow by counting eligible rows after choosing the columns. The support transform for positivity and capped sums for integral thresholds use different computations.
+* [Q391](../problems/positive-partitions/) answers both parts of Problem 1.25. The refinement interpretation is based on Definitions 1.17–1.19 and [the earlier Definitions 2.10–2.12](https://arxiv.org/pdf/2304.05227v1#page=6). The note handles other interpretations separately.
+* [Q392](../problems/markov-counter/) refutes [Conjecture 2.13](https://arxiv.org/pdf/2611.41266v3#page=19) with zero rows permitted. Exponential lower bounds of Martyugin, discussed by [Gerencsér, Gusev and Jungers](https://arxiv.org/pdf/1602.07556v1#page=6) and [Vorel](https://arxiv.org/pdf/1403.3972v4#page=5), already imply this failure. The note supplies a direct example at order eleven. Conjectures 2.6 and 2.10 remain outside the conclusion.
+
+The versioned arXiv downloads matched the unversioned PDFs. The SHA-256 checksums follow.
+
+| Source | SHA-256 |
+|---|---|
+| 2611.41266v3 | `b774e4290eacdde06e1d9d29ab3ad8320eb4fd13598e332cc1b2762c2604c92c` |
+| 2304.05227v1 | `3ea966f936317b7fb4dc76a7678522f79bfad382b2d48d35946c4d51f619acc4` |
+| 1602.07556v1 | `ef299dce760a09a778e73d38bc8aaea6fce51e55af2c951ecc13e3c88c65dffb` |
+| 1403.3972v4 | `c71622e79a6094562cc9374ec5fc01e403e213c7e5099decdd98ff5063bc575a` |
+
+The arXiv searches covered row-allowable matrices, partitions, positive columns and careful synchronization. They can miss work under other names or elsewhere. Run `python3 -IB scripts/check_research.py partition-products submatrix-counts positive-partitions markov-counter`. Each of the four folders also contains an `independent.py` check. These finite checks complement the mathematical arguments.
+
 ## Q382–Q387 · Double stars and Bohr recurrence
 
 [Explore the six questions](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q382-Q387). Five have answers, including two attributed results. The limit question has a partial answer. There is no claim of formal verification, peer review or historical priority.

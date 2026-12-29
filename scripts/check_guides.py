@@ -103,6 +103,75 @@ with sync_playwright() as pw:
         page.set_viewport_size(dict(width=width,height=850))
         page.goto(test+'explore/index.html')
         assert page.evaluate('document.documentElement.scrollWidth') <= width
+        page.goto(test+'explore/q388.html')
+        assert page.locator('[data-panel]').count()==6
+        for i in range(6):
+            page.locator('[data-panel]').nth(i).click()
+            assert (page.locator('.vpanel:visible rect[fill="#ffd3b3"]').count()==0)==(i==5)
+        for number in (389,390):
+            page.goto(test+f'explore/q{number}.html')
+            checks = page.locator('[data-mx-box]').evaluate("""root=>{
+              const rows=[], slider=root.querySelector('input');
+              for (let t=1; t<=(slider?4:1); t++) {
+                if (slider) {
+                  slider.value=t;
+                  slider.dispatchEvent(new Event('input',{bubbles:true}));
+                }
+                for (let s=0; s<16; s++) {
+                  root.querySelectorAll('button').forEach((b,i)=>{
+                    if ((b.getAttribute('aria-pressed')==='true')!==!!(s&(1<<i))) b.click();
+                  });
+                  const sums=Array.from(root.querySelectorAll('[data-mx-sum]'),x=>Number(x.textContent));
+                  const choices=root.querySelector('[data-mx-out]').textContent;
+                  rows.push([t,s,sums,Number(choices.split(' · ')[1].split(' ')[0]),
+                             Number(root.querySelector('[data-mx-all]').textContent)]);
+                }
+              }
+              return rows;
+            }""")
+            assert len(checks)==(16 if number==389 else 64)
+            for t,s,sums,choices,total in checks:
+                assert sums==[sum(x for j,x in enumerate(row) if s & (1<<j)) for row in
+                              ((2,0,1,0),(0,1,1,1),(1,1,0,0))]
+                assert choices==2**sum(v>=t for v in sums)-1
+                assert total==(79,34,7,0)[t-1]
+        page.goto(test+'explore/q391.html')
+        parts = page.locator('[data-mx-parts]')
+        assert parts.input_value()=='1,14'
+        page.locator('[data-mx-next="1"]').click()
+        assert parts.input_value()!='1,14'
+        for k,expected in [(2,[8,4,1]),(1,[14,7,7])]:
+            page.locator(f'[data-mx-mode="{k}"]').click()
+            statuses=page.locator('[data-mx-part]').evaluate("""root=>{
+              const s=root.querySelector('select');
+              return Array.from(s.options, opt=>{
+                s.value=opt.value;
+                s.dispatchEvent(new Event('change',{bubbles:true}));
+                return root.querySelector('[data-mx-status]').textContent;
+              });
+            }""")
+            assert len(statuses)==15
+            assert [sum(word in s for s in statuses) for word in ['Feasible','maximal','fewest']]==expected
+        page.goto(test+'explore/q392.html')
+        page.locator('[data-mx-jump="100"]').click()
+        assert page.locator('[data-mx-time]').input_value()=='100'
+        trace=page.locator('[data-mx-counter]').evaluate("""root=>{
+          const s=root.querySelector('input');
+          return Array.from({length:105},(_,k)=>{
+            s.value=k;
+            s.dispatchEvent(new Event('input',{bubbles:true}));
+            return [root.querySelector('[data-mx-run]').textContent.split(' · ')[1],
+              Array.from(root.querySelectorAll('[data-mx-side="1"][fill="#9be1c2"]'),x=>Number(x.dataset.mxDot))];
+          });
+        }""")
+        table = dict(zip('R1234T',['0003336688A','12-3456789A','--045-6789A','--0--37-89A','--0--3-69-A','--0--1-3-68']))
+        occupied = set(range(11))
+        for k,(move,live) in enumerate(trace):
+            if k:
+                occupied={int(table[move][j],16) for j in occupied}
+            assert sorted(occupied)==live and (len(live)==1)==(k==104)
+        assert trace[100][1]==[0,5] and trace[103][1]==[0,1]
+        page.goto(test+'explore/index.html')
         for start in range(0,len(bodies),40):
             batch = list(bodies.items())[start:start+40]
             failures = page.evaluate("""items => {

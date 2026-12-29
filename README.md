@@ -22,6 +22,8 @@ problems/
 
 ### 29 December 2026
 
+[Explore Q388–Q392](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q388-Q392). [Trace a product of length 104](https://matthew-eucaristo.github.io/math-problems/explore/q392.html) or [test all five partitions](https://matthew-eucaristo.github.io/math-problems/explore/q388.html). Two [submatrix counts](problems/submatrix-counts/) share one proof. The [partition count](problems/positive-partitions/) distinguishes a greatest partition from one admitting no merge.
+
 [Explore Q382–Q387](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q382-Q387). [Choose two centers](https://matthew-eucaristo.github.io/math-problems/explore/q382.html) to see a proposed threshold for double stars or [shift two words](https://matthew-eucaristo.github.io/math-problems/explore/q386.html) that differ in a single bit. The [audit](docs/research-audit.md) gives the previous results and explains which limit still needs to be evaluated.
 
 [Explore Q379–Q381](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q379-Q381). Add any missing edge to see which path appears. Two notes give proposed exact minima for paths on [five](problems/monotone-five/) and [six](problems/monotone-six/) vertices. The [seven-vertex case](problems/monotone-seven/) uses a 20-cycle and three hubs to attain a limiting ratio of 32/23.
@@ -46,7 +48,7 @@ problems/
 
 Try making a path longer in [Q323](https://matthew-eucaristo.github.io/math-problems/explore/q323.html), find exactly five bases in [Q325](https://matthew-eucaristo.github.io/math-problems/explore/q325.html), or connect graphs in [Q336](https://matthew-eucaristo.github.io/math-problems/explore/q336.html). Ten notes present **14 proposed answers and one partial result**. The [audit](docs/research-audit.md) records the prior work, remaining questions, source fingerprints and replay commands. Use SymPy 1.14.0 for the two symbolic checks.
 
-The index now contains **727 entries**. Its 385 questions include 263 answers with prior work credited, 49 partial results and 73 open questions here. One shared theorem evaluates 342 other series entries. The 227 paper notes on 144 distinct papers and the 13 companion notes overlap those entries.
+The index now contains **732 entries**. Its 390 questions include 268 answers with prior work credited, 49 partial results and 73 open questions here. One shared theorem evaluates 342 other series entries. The 231 paper notes on 145 distinct papers and the 13 companion notes overlap those entries.
 
 ### 28 December 2026
 
@@ -226,6 +228,7 @@ The [source audit](docs/research-audit.md) records the scope of verification, PD
 | [`line-graph-randic-two-ninths-bound`](problems/line-graph-randic-two-ninths-bound/) | Simple-Graph Counterexamples and a $2/9$ Upper Bound for the Claw-Free Randic Problem (`arXiv:2612.04870`) | [`Matthew-Eucaristo/line-graph-randic-two-ninths-bound`](https://github.com/Matthew-Eucaristo/line-graph-randic-two-ninths-bound) |
 | [`linkstones-split`](problems/linkstones-split/) | A winning strategy for LinkStones on split graphs ([arXiv:2612.31793](https://arxiv.org/abs/2612.31793)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#linkstones-split) |
 | [`litt-two-reversals`](problems/litt-two-reversals/) | Two changes of lead in Litt’s game ([arXiv:2612.29309](https://arxiv.org/abs/2612.29309)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#litt-two-reversals) |
+| [`markov-counter`](problems/markov-counter/) | Six matrices need 104 factors to get a positive column | [Q392](https://matthew-eucaristo.github.io/math-problems/explore/q392.html) |
 | [`mesh-bond-bijection`](problems/mesh-bond-bijection/) | A direct bijection for right big descents ([arXiv:2612.33903](https://arxiv.org/abs/2612.33903)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#mesh-bond-bijection) |
 | [`mesh-pattern-fibers`](problems/mesh-pattern-fibers/) | Threshold series and occurrence-preserving bijections ([arXiv:2612.02532](https://arxiv.org/abs/2612.02532)) | — |
 | [`mex-color-bijection`](problems/mex-color-bijection/) | A bijection for marked partitions and two colors ([arXiv:2612.09320](https://arxiv.org/abs/2612.09320)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#mex-color-bijection) |
@@ -247,10 +250,12 @@ The [source audit](docs/research-audit.md) records the scope of verification, PD
 | [`parking-motzkin`](problems/parking-motzkin/) | A fixed sum of Motzkin numbers for every initial run | [Q364](https://matthew-eucaristo.github.io/math-problems/explore/q364.html) |
 | [`parking-street`](problems/parking-street/) | What changes when there are extra parking spots? | [Q367](https://matthew-eucaristo.github.io/math-problems/explore/q367.html) |
 | [`partition-offsets`](problems/partition-offsets/) | When the partition graphs stabilize ([arXiv:2612.35794](https://arxiv.org/abs/2612.35794)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#partition-offsets) |
+| [`partition-products`](problems/partition-products/) | A positive square with no intermediate partition | [Q388](https://matthew-eucaristo.github.io/math-problems/explore/q388.html) |
 | [`perfect-code-edge-repair-bounds`](problems/perfect-code-edge-repair-bounds/) | Perfect Code Edge Repair Bounds | [`Matthew-Eucaristo/perfect-code-edge-repair-bounds`](https://github.com/Matthew-Eucaristo/perfect-code-edge-repair-bounds) |
 | [`permutohedron-nmp-failure-thresholds`](problems/permutohedron-nmp-failure-thresholds/) | Failure Thresholds for the Normalized Matching Property on the Permutohedron Face Lattice (`arXiv:2611.34537`) | [`Matthew-Eucaristo/permutohedron-nmp-failure-thresholds`](https://github.com/Matthew-Eucaristo/permutohedron-nmp-failure-thresholds) |
 | [`picf-nondegenerate`](problems/picf-nondegenerate/) | Non-degenerate periodic integer continued fractions of √m exist for every period length | [`Matthew-Eucaristo/picf-nondegenerate`](https://github.com/Matthew-Eucaristo/picf-nondegenerate) |
 | [`pisano-defective-moduli`](problems/pisano-defective-moduli/) | Which moduli miss Fibonacci block differences? ([arXiv:2612.29266](https://arxiv.org/abs/2612.29266)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#pisano-defective-moduli) |
+| [`positive-partitions`](problems/positive-partitions/) | When does a coarsest positive partition exist? | [Q391](https://matthew-eucaristo.github.io/math-problems/explore/q391.html) |
 | [`profile-blocks`](problems/profile-blocks/) | Increasing-root profiles with a shared final block ([arXiv:2612.05879](https://arxiv.org/abs/2612.05879v1)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/research.html#profile-blocks) |
 | [`profile-powers`](problems/profile-powers/) | Increasing-root profiles outside two remaining families ([arXiv:2612.05879](https://arxiv.org/abs/2612.05879v1)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/research.html#profile-powers) |
 | [`profile-cuts`](problems/profile-cuts/) | Which lengths realize every increasing-root profile? ([arXiv:2612.05879](https://arxiv.org/abs/2612.05879v1)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/research.html#profile-cuts) |
@@ -270,6 +275,7 @@ The [source audit](docs/research-audit.md) records the scope of verification, PD
 | [`strict-magma`](problems/strict-magma/) | Embedding and degeneration give opposite answers ([arXiv:2612.38449](https://arxiv.org/abs/2612.38449v1)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#strict-magma) |
 | [`strong-2kernel-split-digraphs`](problems/strong-2kernel-split-digraphs/) | Counterexamples to the Strong 2-Kernel Half-Bound for Split Digraphs | [`Matthew-Eucaristo/strong-2kernel-split-digraphs`](https://github.com/Matthew-Eucaristo/strong-2kernel-split-digraphs) |
 | [`subdivided-complete`](problems/subdivided-complete/) | What can anonymous sensors see after every edge is split? | [Q356](https://matthew-eucaristo.github.io/math-problems/explore/q356.html), [Q357](https://matthew-eucaristo.github.io/math-problems/explore/q357.html) |
+| [`submatrix-counts`](problems/submatrix-counts/) | Counting submatrices by the rows that qualify | [Q389](https://matthew-eucaristo.github.io/math-problems/explore/q389.html), [Q390](https://matthew-eucaristo.github.io/math-problems/explore/q390.html) |
 | [`subtraction-game-minimum-set-disproof`](problems/subtraction-game-minimum-set-disproof/) | Disproof of the Minimum Subtraction-Set Conjecture and Exact Characterization | [`Matthew-Eucaristo/subtraction-game-minimum-set-disproof`](https://github.com/Matthew-Eucaristo/subtraction-game-minimum-set-disproof) |
 | [`subtraction-losing-gaps`](problems/subtraction-losing-gaps/) | Two sharp bounds for losing heaps ([arXiv:2612.36820](https://arxiv.org/abs/2612.36820)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#subtraction-losing-gaps) |
 | [`thin-stacks`](problems/thin-stacks/) | From six symbols to stacks with three or four rows | [Q341](https://matthew-eucaristo.github.io/math-problems/explore/q341.html) |

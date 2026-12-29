@@ -1,5 +1,10 @@
 window.proofGuides = {
   "titles": {
+    "q388": "A positive square with no middle partition",
+    "q389": "Which submatrices have a positive entry in every row?",
+    "q390": "How many submatrices reach a sum threshold?",
+    "q391": "When there is no coarsest partition",
+    "q392": "Why 100 steps fall short",
     "q382": "The first exception occurs at six",
     "q383": "How fast does the double-star threshold grow?",
     "q384": "When the largest star fits but the double star fails",
@@ -387,6 +392,19 @@ window.proofGuides = {
     "q322": "A318039 · n × 2 boards with 0, 2, 3, 4 different neighbors"
   },
   "notes": {
+    "partition-products": [
+      "q388"
+    ],
+    "submatrix-counts": [
+      "q389",
+      "q390"
+    ],
+    "positive-partitions": [
+      "q391"
+    ],
+    "markov-counter": [
+      "q392"
+    ],
     "double-star-threshold": [
       "q382"
     ],
@@ -1265,6 +1283,27 @@ window.proofGuides = {
     ]
   },
   "daily": [
+    {
+      "key": "q388",
+      "title": "A positive square with no middle partition",
+      "label": "Q388 · Algebra",
+      "status": "Answer",
+      "summary": "No, even for two identical symmetric doubly stochastic factors. Overlapping covers give an exact condition. The note characterizes both kinds of fixed factor for which the converse holds and gives a counting correspondence with colorings."
+    },
+    {
+      "key": "q390",
+      "title": "How many submatrices reach a sum threshold?",
+      "label": "Q390 · Algebra",
+      "status": "Answer",
+      "summary": "For each column set count r rows reaching the threshold and add 2ʳ − 1. For nonnegative integral data the alternative calculation uses at most (a + 1)ᵐ states for m rows. The example gives 34 at threshold two and seven at threshold three."
+    },
+    {
+      "key": "q392",
+      "title": "Why 100 steps fall short",
+      "label": "Q392 · Algebra",
+      "status": "Answer",
+      "summary": "No. For n = 11 the shortest length in the example is 104, above 100. Earlier exponential bounds for partial automata imply a negative answer. The ordinary Černý conjecture requires complete transitions and is untouched."
+    },
     {
       "key": "q382",
       "title": "The first exception occurs at six",

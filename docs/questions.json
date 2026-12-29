@@ -2,6 +2,15 @@
   "date": "2026-12-29",
   "papers": [
     {
+      "id": "2611.41266",
+      "title": "G⁺ Method and Černý Conjecture",
+      "authors": [
+        "Udrea Păun"
+      ],
+      "date": "2026-12-14",
+      "paperVersion": 3
+    },
+    {
       "id": "2612.18292",
       "title": "On (t−1)-chromatic Ramsey number of double stars",
       "authors": [
@@ -1060,6 +1069,81 @@
     }
   ],
   "questions": [
+    {
+      "id": "2611.41266",
+      "version": 3,
+      "number": 388,
+      "page": 13,
+      "section": "Remark 1.22",
+      "group": "Algebra",
+      "round": 24,
+      "recent": true,
+      "status": "Answer",
+      "slug": "partition-products",
+      "question": "When every factor has a positive entry in every row, must a positive product admit the intermediate partitions of Theorems 1.20 and 1.21?",
+      "why": "The off-diagonal three-by-three matrix squares to a positive matrix. But its zero in each row forbids a singleton in the middle. This separates the need for a set from the need for disjoint sets.",
+      "test": "No, even for two identical symmetric doubly stochastic factors. Overlapping covers give an exact condition. The note characterizes both kinds of fixed factor for which the converse holds and gives a counting correspondence with colorings."
+    },
+    {
+      "id": "2611.41266",
+      "version": 3,
+      "number": 389,
+      "page": 14,
+      "section": "Problem 1.23",
+      "group": "Algebra",
+      "round": 24,
+      "recent": true,
+      "status": "Answer",
+      "slug": "submatrix-counts",
+      "question": "How many nonempty submatrices have a positive entry in every selected row?",
+      "why": "Choose the columns first. If r rows qualify, any of their nonempty subsets works. There is also a faster way to count on a wide matrix by grouping columns according to where they are positive.",
+      "test": "Sum 2ʳ − 1 over the nonempty column sets. The note gives a second formula using subsets of rows, a count by shape and a threshold version. On the displayed three-by-four matrix the count is 79, dropping to 34 at threshold two."
+    },
+    {
+      "id": "2611.41266",
+      "version": 3,
+      "number": 390,
+      "page": 14,
+      "section": "Problem 1.24",
+      "group": "Algebra",
+      "round": 24,
+      "recent": true,
+      "status": "Answer",
+      "slug": "submatrix-counts",
+      "question": "How many nonempty submatrices have sum at least a in every selected row for a given positive threshold a?",
+      "why": "The same row-choice principle as Q389 applies. When the entries and threshold are integers, a row reaching the threshold can stay capped there throughout the rest of the calculation.",
+      "test": "For each column set count r rows reaching the threshold and add 2ʳ − 1. For nonnegative integral data the alternative calculation uses at most (a + 1)ᵐ states for m rows. The example gives 34 at threshold two and seven at threshold three."
+    },
+    {
+      "id": "2611.41266",
+      "version": 3,
+      "number": 391,
+      "page": 14,
+      "section": "Problem 1.25",
+      "group": "Algebra",
+      "round": 24,
+      "recent": true,
+      "status": "Answer",
+      "slug": "positive-partitions",
+      "question": "How many pairs of row and column partitions meet the two generalized positivity conditions?",
+      "why": "For each column block collect the rows that touch it. A block of rows must fit inside this support. A support of size one forces a singleton, and all remaining rows would have to sit together in a coarsest partition.",
+      "test": "Subset recurrences count feasible pairs and those with a greatest feasible row partition. Such a partition can be absent. The example gives 22 feasible pairs, zero greatest, eleven maximal and eight with the fewest blocks."
+    },
+    {
+      "id": "2611.41266",
+      "version": 3,
+      "number": 392,
+      "page": 19,
+      "section": "Conjecture 2.13",
+      "group": "Algebra",
+      "round": 24,
+      "recent": true,
+      "status": "Answer",
+      "slug": "markov-counter",
+      "question": "If some product of nonnegative n by n matrices from a finite set has a positive column, must some such product have length at most (n − 1)²?",
+      "why": "With zero rows, a token reaching an undefined move can never recover. Six matrices make the tokens count through blocks of sizes 3, 3, 2, 2 and 1 before each reduction.",
+      "test": "No. For n = 11 the shortest length in the example is 104, above 100. Earlier exponential bounds for partial automata imply a negative answer. The ordinary Černý conjecture requires complete transitions and is untouched."
+    },
     {
       "id": "2612.18292",
       "version": 1,
@@ -6843,6 +6927,18 @@
     }
   ],
   "releases": [
+    {
+      "round": 24,
+      "name": "Positive submatrices and products",
+      "range": "Q388-Q392",
+      "link": "Choose columns and follow 104 steps",
+      "updated": "2026-12-29T18:14:00Z",
+      "picks": [
+        388,
+        390,
+        392
+      ]
+    },
     {
       "round": 23,
       "name": "Double stars and Bohr recurrence",

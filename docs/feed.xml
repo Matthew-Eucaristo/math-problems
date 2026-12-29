@@ -2,7 +2,13 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
 <title>Proof Index · Selected guides</title><id>https://matthew-eucaristo.github.io/math-problems/feed.xml</id>
 <link rel="self" href="https://matthew-eucaristo.github.io/math-problems/feed.xml"/><link href="https://matthew-eucaristo.github.io/math-problems/"/>
-<author><name>Matthew Eucaristo</name></author><updated>2026-12-29T17:57:00Z</updated>
+<author><name>Matthew Eucaristo</name></author><updated>2026-12-29T18:14:00Z</updated>
+<entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q388.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q388.html"/><updated>2026-12-29T18:14:00Z</updated>
+<title>A positive square with no middle partition</title><summary>Answer · No, even for two identical symmetric doubly stochastic factors. Overlapping covers give an exact condition. The note characterizes both kinds of fixed factor for which the converse holds and gives a counting correspondence with colorings.</summary></entry>
+<entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q390.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q390.html"/><updated>2026-12-29T18:14:00Z</updated>
+<title>How many submatrices reach a sum threshold?</title><summary>Answer · For each column set count r rows reaching the threshold and add 2ʳ − 1. For nonnegative integral data the alternative calculation uses at most (a + 1)ᵐ states for m rows. The example gives 34 at threshold two and seven at threshold three.</summary></entry>
+<entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q392.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q392.html"/><updated>2026-12-29T18:14:00Z</updated>
+<title>Why 100 steps fall short</title><summary>Answer · No. For n = 11 the shortest length in the example is 104, above 100. Earlier exponential bounds for partial automata imply a negative answer. The ordinary Černý conjecture requires complete transitions and is untouched.</summary></entry>
 <entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q382.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q382.html"/><updated>2026-12-29T17:57:00Z</updated>
 <title>The first exception occurs at six</title><summary>Answer · The proposed first failure is a = 6. Equality holds exactly for 1 through 5. For 6, 7, 8 and 9 leaves per side the proposed thresholds are 15, 18, 20 and 22 vertices.</summary></entry>
 <entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q384.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q384.html"/><updated>2026-12-29T17:57:00Z</updated>

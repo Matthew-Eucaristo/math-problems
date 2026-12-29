@@ -1053,7 +1053,126 @@ def bohr_chart(key):
     return '<div class="vchoose">'+''.join(choices)+'</div><div aria-live="polite">'+''.join(panels)+'</div>'
 
 
+def matrix_chart(key):
+    base = HERE.parent
+    if (base/'problems').exists():
+        base /= 'problems'
+
+    def text(x, y, t, bold=False, attrs=''):
+        weight = 700 if bold else 500
+        return f'<text x="{x}" y="{y}" style="font-weight:{weight}" {attrs}>{t}</text>'
+
+    def cell(x, y, value, fill='white', attrs=''):
+        return (f'<rect x="{x-19}" y="{y-17}" rx="6" width="38" height="34" '
+                f'fill="{fill}" stroke="#719687" {attrs}/>'+text(x,y+5,value,True))
+
+    def button(attr, name, active):
+        return f'<button type="button" aria-pressed="{str(active).lower()}" {attr}>{name}</button>'
+
+    if key=='388':
+        opts = ('123','1|23','2|13','3|12','1|2|3','12|13|23')
+        controls, panels = '', ''
+        for j, opt in enumerate(opts):
+            groups = opt.split('|')
+            single = [v for v in groups if len(v)==1]
+            fail = [i for i in '123' if all(i in v for v in groups)]
+            controls += button(f'data-panel="{j}"','Overlap' if j==5 else opt.replace('|',' · '),j==1)
+            art = text(79,18,'Row test',True)+text(241,18,'Column test',True)
+            for k, v in enumerate(groups):
+                x = 79 + (k-(len(groups)-1)/2)*46
+                art += cell(x,53,v,'#ffd3b3' if len(v)==1 else '#aae5d0')
+            for i in range(3):
+                x = 195+46*i
+                art += cell(x,53,i+1,'#ffd3b3' if str(i+1) in fail else '#aae5d0')
+            art += text(79,99,'Blocks')+text(241,99,'Columns')
+            art += text(160,139,'The same factor twice',True)
+            for i in range(3):
+                for k in range(3):
+                    art += cell(114+46*i,170+40*k,'½' if i!=k else 0,'#e5f6f0' if i!=k else '#ffe2ce')
+            result = ('Block '+single[0]+' misses row '+single[0]+'.' if single else 'Every block meets every row.')
+            result += ' '+('Column '+fail[0]+' has no whole block.' if fail else 'Every column has a witness.')
+            panels += ('<div class="vpanel"'+('' if j==1 else ' hidden')+'>'+svg(result,art,276)
+                       +f'<output>{result}</output></div>')
+        return '<div class="vchoose">'+controls+'</div><div aria-live="polite">'+panels+'</div>'
+
+    if key in ('389','390'):
+        matrix = runpy.run_path(str(base/'submatrix-counts'/'verify.py'))['EXAMPLE']
+        a = 1 if key=='389' else 2
+        active = (0,2)
+        buttons = ''.join(button(f'data-mx-col="{i}"',f'C{i+1}',i in active) for i in range(4))
+        art = text(272,25,'Sum',True)
+        for j in range(4):
+            art += text(52+49*j,25,'C'+str(j+1),True)
+        for i, row in enumerate(matrix):
+            y=57+43*i
+            art += text(12,y+5,i+1)
+            for j, v in enumerate(row):
+                art += cell(52+49*j,y,v,'#cde6fc' if j in active else 'white',
+                            f'data-mx-column="{j}" data-mx-entry="{v}"')
+            s = sum(row[j] for j in active)
+            art += (f'<rect x="247" y="{y-17}" width="50" height="34" rx="8" data-mx-cell '
+                    f'fill="{"#a9e4ca" if s>=a else "#ffdcc3"}" stroke="#649481"/>')
+            art += text(272,y+5,s,True,'data-mx-sum=""')
+        info = '3 eligible rows · 7 choices.' if a==1 else '1 eligible row · 1 choice.'
+        slider = ('' if a==1 else '<label>Minimum row sum <span data-mx-cut>2</span>'
+                  '<input type="range" min="1" max="4" value="2" data-mx-min></label>')
+        return ('<div data-mx-box><div class="vchoose">'+buttons+'</div>'+slider
+                +svg('Columns 1 and 3. Sums 3, 1, 1. '+info,art,179)
+                +'<output aria-live="polite"><strong data-mx-out>'+info+'</strong><br>'
+                +f'All column sets · <span data-mx-all>{79 if a==1 else 34}</span> pairs</output></div>')
+
+    if key=='391':
+        source = runpy.run_path(str(base/'positive-partitions'/'verify.py'))
+        rows = list(source['partitions'](15))
+        rows.sort(key=lambda parts: (parts!=(1,14),len(parts),parts))
+        options = ''
+        for k, blocks in enumerate(rows):
+            caption = ' · '.join(''.join(str(i+1) for i in range(4) if b & (1<<i)) for b in blocks)
+            options += f'<option value="{",".join(map(str,blocks))}">{caption}</option>'
+        buttons = button('data-mx-mode="2"','Separate',True)+button('data-mx-mode="1"','Together',False)
+        controls = ('<div class="vchoose" style="margin:10px auto"><button type="button" data-mx-next="-1" '
+                    'aria-label="Previous partition">←</button><select data-mx-parts aria-label="Row partition" '
+                    'style="background:white;font:inherit;color:#13243a;padding:6px;min-height:44px;'
+                    'border:1px solid #91aea5;border-radius:6px">'+options+'</select>'
+                    '<button type="button" data-mx-next="1" aria-label="Next partition">→</button></div>')
+        art = text(43,21,'Row',True)+text(113,21,'C1',True)+text(164,21,'C2',True)+text(252,21,'Block',True)
+        for i in range(4):
+            y = 51+i*42
+            art += text(43,y+5,i+1)
+            for j,col in enumerate((3,5)):
+                hit = bool(col & (1 << i))
+                art += cell(113+51*j,y,int(hit),'#d9eee5' if hit else 'white')
+            art += f'<circle data-mx-group cx="252" cy="{y}" r="18" fill="{"#b4e7d0" if not i else "#ffddb5"}"/>'
+            art += text(252,y+5,'B' if i else 'A',True,'data-mx-letter=""')
+        out = 'C1 uses A. C2 uses A.'
+        status = 'Feasible · maximal · fewest blocks'
+        return ('<div data-mx-part><div class="vchoose">'+buttons+'</div>'+controls
+                +svg(out+' '+status,art,205)+'<output aria-live="polite"><span data-mx-witness>'+out
+                +'</span><br><strong data-mx-status>'+status+'</strong><br>No greatest partition.</output></div>')
+
+    states, _, word, trace = runpy.run_path(str(base/'markov-counter'/'verify.py'))['matrix_run']()
+    masks = ','.join(str(sum(1<<i for i in row)) for row in [range(len(states))]+trace)
+    art = text(80,23,'Step 100',True)+text(240,23,'Step 104',True,'data-mx-step=""')
+    for side, k in enumerate((100,104)):
+        for i,(group,j) in enumerate(states):
+            x, y = 33+side*160+47*j, 55+45*group
+            active = i in trace[k-1]
+            art += (f'<circle data-mx-dot="{i}" data-mx-side="{side}" cx="{x}" cy="{y}" r="19" '
+                    f'fill="{"#9be1c2" if active else "white"}" stroke="#628577"/>')
+            art += text(x,y+5,format(i,'X'),True)
+    art += '<path d="M160 5V259" stroke="#9ab4ab" stroke-width="1"/>'
+    buttons = ''.join(f'<button data-mx-jump="{k}" type="button">{k}</button>' for k in (0,1,37,100,103,104))
+    info = 'Step 104 · R · 1 occupied position.'
+    return (f'<div data-mx-counter data-mx-masks="{masks}" data-mx-word="{"".join(word)}">'
+            +'<div class="vchoose">'+buttons+'</div>'+svg('At 100, positions 0 and 5. '+info,art,263)
+            +'<label>Step in the shortest product<input type="range" min="0" max="104" value="104" data-mx-time></label>'
+            +'<output aria-live="polite"><strong data-mx-run>'+info+'</strong><br>'
+            +'<span data-mx-done>Every row reaches column 0.</span></output></div>')
+
+
 def chart(kind, data, key):
+    if kind == 'paun':
+        return matrix_chart(key)
     if kind == 'doubles':
         return doubles_chart(key)
     if kind == 'clockstory':
@@ -1225,7 +1344,7 @@ def visual(key, case=None):
             return ''
         kind, data, tip = spec
         body = chart(kind, data, key)
-        heading = {'doubles':data, 'clockstory':data, 'monotone':data, 'granular':data, 'graphdeck':data, 'hamming':data, 'parking':data, 'kneser':data, 'sensors':data, 'spectral':{'matrix':'Two ways to get the same eigenvalue', 'match':'Select a matching',
+        heading = {'paun':data, 'doubles':data, 'clockstory':data, 'monotone':data, 'granular':data, 'graphdeck':data, 'hamming':data, 'parking':data, 'kneser':data, 'sensors':data, 'spectral':{'matrix':'Two ways to get the same eigenvalue', 'match':'Select a matching',
                     'word':'Two different starts', 'gap':'Approach the boundary', 'swap':'An exchange on 28 vertices',
                     'cubic':'Compare two triples','pair':'Two graphs on seven vertices', 'edges':'Build a graph from pairs',
                     'width':'Width and multiplicity', 'seidel':'The sharp interval'}.get(data),
