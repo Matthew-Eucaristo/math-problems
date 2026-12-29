@@ -167,6 +167,131 @@
   });
 })();
 
+// Parking. Keep the visual examples independent of any live service.
+(() => {
+  const fmt = n => n.toLocaleString('en-US');
+  const minima = [0,1,2,4,8,17,36,75,160,351,726,1600,3365,7326,15731];
+  const orders = ['', '1', '12 21', '213 231 321', '3214 3241', '43215 43251 43521',
+    '435216 435261','5463217 5463271','65473218 65473281','654873219 654873291',
+    '765984321A 76598432A1','876A954321B 876A95432B1','876A954B3C21','987BA654C3D21','987BA65DC2E431'];
+  const runs = [15511,26324,39677,55862,74894,96532,120236,145040,169558,191216,208012,208012,208012];
+
+  function showOrder(fig,rare,n) {
+    const list = rare ? orders[n].split(' ').map(w => [...w].map(c => parseInt(c,16))) :
+      [Array.from({length:12},(_,i) => i < n ? i+1 : 12+n-i)];
+    const row = list[0];
+    fig.querySelectorAll('[data-park-bar]').forEach((bar,i) => {
+      const label = fig.querySelector('[data-park-label="'+i+'"]');
+      label.textContent = row[i] || '';
+      bar.style.display = row[i] ? '' : 'none';
+      if (!row[i]) return;
+      const x = (i+.5)*320/row.length, y = 166-10*row[i];
+      bar.setAttribute('x',x-9);
+      bar.setAttribute('y',y);
+      bar.setAttribute('height',166-y);
+      bar.setAttribute('fill', rare || i < n ? '#bfe1d3' : '#ffdbbb');
+      label.setAttribute('x',x);
+      label.setAttribute('y',y-5);
+    });
+    let text = fmt(runs[n] || 0)+' preference lists';
+    if (rare) {
+      text = fmt(minima[n])+(n === 1 ? ' list' : ' lists')+' · ';
+      text += list.length === 1 ? 'one minimizing order' :
+        'also tied · '+list.slice(1).map(r => r.join(' ')).join(' and ');
+    }
+    fig.querySelector('output').textContent = text;
+  }
+
+  function compare(fig) {
+    const get = name => fig.querySelector('[data-parking="'+name+'"]');
+    const n = +get('cars').value;
+    get('first').max = get('second').max = n-1;
+    const x = +get('first').value, y = +get('second').value;
+    let ways = 1, M = 0;
+    for (let k=2;k<=n;++k) ways *= k;
+    // Ordered destinations j < i. A spot used as an earlier origin cannot be i.
+    for (let i=2;i<=n;++i) for (let j=1;j<i;++j) {
+      for (const [s,t] of x === y ? [[x,y]] : [[x,y],[y,x]]) {
+        for (const p of [j+s,j-s]) for (const q of [i+t,i-t]) {
+          if (p < 1 || p > n || q < 1 || q > n || p === i) continue;
+          const extra = new Set([p,q].filter(v => v > i)).size;
+          M += ways / ((j+Number(p>j))*(i+extra));
+        }
+      }
+    }
+    // Clifton, Harris and Khaqan, Theorem 1.16.
+    const a = n-Math.max(x,y), b = n-Math.min(x,y);
+    const B = a === b ? ways*(3*a*a-11*a+4*Math.min(n,2*a))/12
+                       : ways*(3*a*b-8*a-4*b+4*Math.min(n,a+b))/6;
+    [M,B].forEach((v,i) => {
+      fig.querySelector('[data-park-count="'+i+'"]').textContent = fmt(v);
+      fig.querySelector('[data-compare-rule="'+i+'"]').setAttribute('width',300*v/Math.max(1,M,B));
+    });
+    const gap = Math.abs(M-B);
+    fig.querySelector('output').textContent = M === B ?
+      (M ? 'A tie at '+fmt(M)+' lists each.' : 'Neither rule allows this pair.') :
+      (M > B ? 'M' : 'B')+' leads by '+fmt(gap)+(gap === 1 ? ' list.' : ' lists.');
+  }
+
+  document.addEventListener('input',event => {
+    const input = event.target.closest('.viz input[data-parking]');
+    if (!input) return;
+    const fig = input.closest('.viz'), mode = input.dataset.parking;
+    if (mode === 'rare' || mode === 'run') showOrder(fig,mode === 'rare',+input.value);
+    else compare(fig);
+    for (const v of fig.querySelectorAll('[data-parking]')) {
+      fig.querySelector('[data-parking-value="'+v.dataset.parking+'"]').textContent = v.value;
+    }
+  });
+
+  function park(prefs,m,bump) {
+    const slots = Array(m).fill(0);
+    let bad = 0;
+    prefs.forEach((p,i) => {
+      const old = slots[p-1];
+      if (old && !bad && prefs.indexOf(p) === i) bad = i+1;
+      if (old) slots[slots.indexOf(0)] = bump ? old : i+1;
+      if (!old || bump) slots[p-1] = i+1;
+    });
+    const moves = prefs.map((p,i) => Math.abs(slots.indexOf(i+1)+1-p)).filter(v => v).sort((a,b) => a-b);
+    return {slots,moves,bad};
+  }
+  document.addEventListener('click',event => {
+    const button = event.target.closest('.viz [data-street] button[data-request]');
+    if (!button) return;
+    const fig = button.closest('.viz'), m = +button.parentElement.dataset.street;
+    const value = button.querySelector('strong');
+    value.textContent = Number(value.textContent)%m+1;
+    const prefs = [...fig.querySelectorAll('[data-request] strong')].map(s => Number(s.textContent));
+    const rows = [park(prefs,m,false),park(prefs,m,true)];
+    rows.forEach(({slots},i) => slots.forEach((n,j) => {
+      const k = i+'-'+j;
+      fig.querySelector('[data-park-car="'+k+'"]').textContent = n || '–';
+      const color = !n ? '#e3e9eb' : prefs[n-1] === j+1 ? '#bfe1d3' : '#ffdbbb';
+      fig.querySelector('[data-park-slot="'+k+'"]').setAttribute('fill',color);
+    }));
+    const out = fig.querySelector('output');
+    if (m === 4) {
+      const [a,b] = rows;
+      const list = v => v.length ? v.join(', ') : 'none';
+      out.textContent = a.bad ?
+        'Distances differ. M gives '+list(a.moves)+' and B gives '+list(b.moves)+'. Spot '+prefs[a.bad-1]+
+        ' was full before car '+a.bad+' made its first request there.' :
+        'Same distances · '+list(a.moves)+'. Every first request found its spot empty.';
+    } else {
+      const target = rows[1].slots, totals = [0,0];
+      for (let i=1;i<=m;++i) for (let j=1;j<=m;++j) for (let k=1;k<=m;++k) {
+        for (const r of [0,1]) {
+          if (park([i,j,k],m,r).slots.every((x,t) => x === target[t])) totals[r]++;
+        }
+      }
+      out.textContent = 'First gap at spot '+(target.indexOf(0)+1)+
+        '. The bottom row comes from '+totals[0]+(totals[0] === 1 ? ' list' : ' lists')+
+        ' under M and '+totals[1]+' under B.';
+    }
+  });
+})();
+
 // Kneser families. The two constructions in Q361 omit equally many sets.
 document.addEventListener('input', event => {
   const input = event.target.closest('.viz input[data-kneser-colors]');

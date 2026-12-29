@@ -1,5 +1,19 @@
 # Proof Index research audit · 29 December 2026
 
+## Q363–Q367 · Five questions from one parking paper
+
+[Compare the five results](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q363-Q367). The questions come from [Clifton, Harris and Khaqan, §5](https://arxiv.org/pdf/2611.29890v1#page=27), 23 November 2026. The two rules always occupy the same spots. They can leave different cars there. M sends the newcomer to the first vacancy. B sends the old occupant there.
+
+* [Q363](../problems/parking-minimum/) is partial. The authors list minima through ten cars. The proposed extension through fourteen uses a pruned search with two branching orders. The unpruned calculation reaches thirteen. A restricted average improves the exponential upper bound in Remark 4. There is no formula for the general minimum here.
+* [Q364](../problems/parking-motzkin/) expresses the number of lists for a fixed initial run by at most twice its length in consecutive Motzkin numbers. Theorem 1.8 and its corollaries treat the first three cases.
+* [Q365](../problems/parking-displacement/) gives algorithms for arbitrary distance multisets and compares the counts for all pairs and for each fixed nonempty multiset on sufficiently long streets. The proof uses the paper’s Theorem 1.16 for B on pairs. In Theorem 1.14 on [p. 22](https://arxiv.org/pdf/2611.29890v1#page=22) the displayed count for a single distance lacks the factor n! present in the authors’ [proof on p. 23](https://arxiv.org/pdf/2611.29890v1#page=23). We use the latter normalization. The additional comparison question for varying larger multisets remains open here.
+* [Q366](../problems/parking-agreement/) gives a criterion for matching distance multisets, a recurrence by number displaced and an exponential probability bound. It uses the counts of displaced cars in the original §4.
+* [Q367](../problems/parking-street/) treats the extra-space question for counts by outcome, their extremes and their multiplicities, and both distributions by number of cars displaced. The distance results in Q365 and Q366 also allow spare spots. This is a specified extension of the paper, with no claim to exhaust possible variations.
+
+The PDF for 2611.29890v1 matched the unversioned download. SHA-256 was `b451b465916cbd9d767558fb7e1ac42605e7e4cdba366c0bdb7a2403706d4841`. Searches for the title and the parking rules may miss other work. These are proposed results with computational checks. No claim of priority, peer review or formalization is intended.
+
+Run `python3 -IB scripts/check_research.py parking-minimum parking-motzkin parking-displacement parking-agreement parking-street` and `python3 -IB problems/parking-displacement/verify.py --pairs`. The two larger C++ searches have separate instructions in Q363. The 1,021,076 direct simulations through seven spots test several claims on the **same** lists.
+
 ## Q361–Q362 · What a spare point changes in a Kneser coloring
 
 [Compare two questions](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q361-Q362) from two December 2026 preprints. Both results count families of sets, each once regardless of the number of ways to color them.

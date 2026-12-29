@@ -467,7 +467,74 @@ def kneser_chart(key):
             +'<output>6 of the 9 missing triples contain d.</output>')
 
 
+def parking_chart(key):
+    def label(x,y,text,attr='',size=15):
+        return f'<text x="{x}" y="{y}" style="font-size:{size}px" {attr}>{e(str(text))}</text>'
+
+    def slider(attr,title,low,high,value):
+        return (f'<label>{title} <span data-parking-value="{attr}">{value}</span>'
+                f'<input type="range" data-parking="{attr}" min="{low}" max="{high}" value="{value}"></label>')
+
+    if key in ('363','364'):
+        rare = key == '363'
+        cars = [9,8,7,11,10,6,5,13,12,2,14,4,3,1] if rare else [1,2,3]+list(range(12,3,-1))
+        bars = ''
+        for i,num in enumerate(cars):
+            x = (i+0.5)*320/len(cars)
+            y = 166-10*num
+            shade = '#ffdbbb' if not rare and i >= 3 else '#bfe1d3'
+            bars += (f'<rect x="{x-9:.2f}" y="{y}" width="18" height="{166-y}" rx="3" '
+                     f'fill="{shade}" data-park-bar="{i}"/>'+label(f'{x:.2f}',y-5,num,f'data-park-label="{i}"',14))
+        chart = svg('Car labels in order of final parking spot. A higher bar is a later arrival.',bars)
+        if rare:
+            return (chart+slider('rare','Cars',1,14,14)
+                    +'<output>15,731 lists · one minimizing order</output>')
+        return (chart+slider('run','Initial length k =',0,12,3)
+                +'<output>55,862 preference lists</output>')
+
+    if key == '365':
+        bars = ''
+        for i,(caption,color,count) in enumerate([('M · newcomer moves','#bfe1d3',264),
+                                                  ('B · occupant moves','#ffdbbb',240)]):
+            y = 22+i*74
+            bars += label(160,y,caption)
+            bars += f'<rect x="10" y="{y+8}" width="300" height="36" rx="6" fill="#e3e9eb"/>'
+            bars += (f'<rect x="10" y="{y+8}" width="{300*count/264:.3f}" height="36" rx="6" '
+                     f'fill="{color}" data-compare-rule="{i}"/>'+label(160,y+32,count,f'data-park-count="{i}"',17))
+        return (svg('Number of preference lists under each collision rule.',bars,150)
+                +slider('cars','Cars',2,12,6)+slider('first','First distance',1,5,5)
+                +slider('second','Second distance',1,5,4)
+                +'<output>M leads by 24 lists.</output>')
+
+    assert key in ('366','367')
+    agree = key == '366'
+    prefs = (1,1,2,4) if agree else (1,1,4)
+    spots = 4 if agree else 5
+    controls = ''.join(f'<button type="button" data-request="{i}">Car {i+1}<br><strong>{v}</strong></button>'
+                       for i,v in enumerate(prefs))
+    rows = [(1,2,3,4),(2,3,1,4)] if agree else [(1,2,0,3,0),(2,1,0,3,0)]
+    cells = ''
+    for i,row in enumerate(rows):
+        y = 24+i*56
+        cells += label(15,y+28,'MB'[i],size=18)
+        for j,num in enumerate(row):
+            x = 31+(j+0.5)*285/spots
+            if i == 0:
+                cells += label(x,16,f'Spot {j+1}',size=13)
+            shade = '#e3e9eb' if not num else '#bfe1d3' if prefs[num-1]==j+1 else '#ffdbbb'
+            cells += (f'<rect x="{x-26}" y="{y}" width="52" height="44" rx="7" fill="{shade}" '
+                      f'data-park-slot="{i}-{j}"/>'+label(x,y+29,num or '–',f'data-park-car="{i}-{j}"',18))
+    out = ('Distances differ. M gives 1, 1 and B gives 2. Spot 2 was full before car 3 made its first request there.'
+           if agree else 'First gap at spot 3. The bottom row comes from 2 lists under M and 4 under B.')
+    return (f'<div class="vchoose" role="group" aria-label="Preferred spots" data-street="{spots}" '
+            f'style="display:grid;grid-template-columns:repeat({len(prefs)},1fr);margin-bottom:20px">{controls}</div>'
+            +svg('Final car labels. M redirects the newcomer. B redirects the previous occupant.',cells,132)
+            +f'<output>{out}</output>')
+
+
 def chart(kind, data, key):
+    if kind == 'parking':
+        return parking_chart(key)
     if kind == 'kneser':
         return kneser_chart(key)
     if kind == 'sensors':
@@ -625,7 +692,7 @@ def visual(key, case=None):
             return ''
         kind, data, tip = spec
         body = chart(kind, data, key)
-        heading = {'kneser':data, 'sensors':data, 'spectral':{'matrix':'Two ways to get the same eigenvalue', 'match':'Select a matching',
+        heading = {'parking':data, 'kneser':data, 'sensors':data, 'spectral':{'matrix':'Two ways to get the same eigenvalue', 'match':'Select a matching',
                     'word':'Two different starts', 'gap':'Approach the boundary', 'swap':'An exchange on 28 vertices',
                     'cubic':'Compare two triples','pair':'Two graphs on seven vertices', 'edges':'Build a graph from pairs',
                     'width':'Width and multiplicity', 'seidel':'The sharp interval'}.get(data),

@@ -176,6 +176,85 @@ with sync_playwright() as pw:
             assert len(seen) == count*rects
             panel.locator('[data-test-stack]').click()
             assert panel.locator('[data-result]').inner_text() == f'{len(seen)} distinct colored rectangles · 0 repeats'
+        # Compare the diagrams to the source checkers on every setting.
+        import runpy
+        from itertools import combinations, product
+        def parking(note):
+            return runpy.run_path(str(root/'problems'/('parking-'+note)/'verify.py'))
+        page.goto(test+'explore/q363.html')
+        for n,(num,words) in enumerate(parking('minimum')['TABLE'][1:],1):
+            page.locator('[data-parking="rare"]').fill(str(n))
+            row = page.locator('[data-park-label]').all_text_contents()
+            assert [int(x) for x in row if x] == [int(x,16) for x in words[0]]
+            output = page.inner_text('.viz output')
+            assert output.startswith(f'{num:,} list')
+            assert all(' '.join(str(int(c,16)) for c in word) in output for word in words[1:])
+        page.goto(test+'explore/q364.html')
+        mk = parking('motzkin')
+        for k in range(13):
+            page.locator('[data-parking="run"]').fill(str(k))
+            row = tuple(map(int,page.locator('[data-park-label]').all_text_contents()))
+            assert row == mk['target'](12,k)
+            assert page.inner_text('.viz output') == f"{mk['reverse'](12,row):,} preference lists"
+        page.goto(test+'explore/q365.html')
+        counts = page.evaluate("""() => {
+          const change = (key,n) => {
+            const el = document.querySelector('[data-parking="'+key+'"]');
+            el.value = n;
+            el.dispatchEvent(new Event('input',{bubbles:true}));
+          };
+          const rows = [];
+          for(let n=2;n<=12;n++) {
+            change('cars',n);
+            for(let x=1;x<n;x++) for(let y=1;y<=x;y++) {
+              change('first',x); change('second',y);
+              rows.push([n,x,y,...[...document.querySelectorAll('[data-park-count]')].map(t=>t.textContent)]);
+            }
+          }
+          return rows;
+        }""")
+        dist = parking('displacement')
+        assert len(counts)==286
+        for n,x,y,v,w in counts:
+            S = tuple(range(1,n+1))
+            M = sum(dist['mono_weight'](S,t,p) for t in combinations(S,2)
+                    for p in dist['candidates'](S,t,(x,y),()))
+            B = dist['pair_count'](n,n-x,n-y)
+            assert (v,w) == (f'{M:,}',f'{B:,}')
+        for num,m,n in [(366,4,4),(367,5,3)]:
+            page.goto(test+f'explore/q{num}.html')
+            prefs = list(product(range(1,m+1), repeat=n))
+            samples = page.evaluate("""words => {
+              const buttons = [...document.querySelectorAll('[data-request]')];
+              return words.map(word=>{
+                word.forEach((p,i)=>{
+                  for(let t=0;t<5 && +buttons[i].querySelector('strong').textContent!==p;t++) buttons[i].click();
+                });
+                return [[...document.querySelectorAll('[data-park-car]')].map(el=>Number(el.textContent)||0),
+                  document.querySelector('.viz output').textContent];
+              });
+            }""", prefs)
+            assert len(samples) == m**n
+            streets = []
+            for word in prefs:
+                a,b = [0]*m,[0]*m
+                for i,p in enumerate(word,1):
+                    j = p-1
+                    a[j if not a[j] else a.index(0)] = i
+                    if b[j]:
+                        b[b.index(0)] = b[j]
+                    b[j] = i
+                streets.append((a,b))
+            for word,(a,b),(row,msg) in zip(prefs,streets,samples):
+                assert row == a+b
+                if num == 366:
+                    def moves(v):
+                        return sorted(abs(v.index(i)+1-p) for i,p in enumerate(word,1))
+                    assert msg.startswith('Same distances') == (moves(a) == moves(b))
+                else:
+                    M,B = (sum(t[j]==b for t in streets) for j in range(2))
+                    assert msg.startswith(f'First gap at spot {b.index(0)+1}.')
+                    assert msg.endswith(f'{M} list{"s" if M!=1 else ""} under M and {B} under B.')
         page.goto(test+'explore/q361.html')
         for r in range(8,26):
             page.locator('[data-kneser-colors]').fill(str(r))

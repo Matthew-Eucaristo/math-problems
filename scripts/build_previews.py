@@ -42,7 +42,7 @@ with sync_playwright() as pw:
     guides = runpy.run_path(str(ROOT/'scripts/proof_guides.py'))
     batch = [dict(key='q'+str(q['number']),title=guides['examples'][str(q['number'])][0],
                   status=q['status']+' · '+q['group'])
-             for q in json.loads((docs/'questions.json').read_text())['questions'] if q.get('round') in (13, 14, 15, 16, 17)]
+             for q in json.loads((docs/'questions.json').read_text())['questions'] if q.get('round') in (13, 14, 15, 16, 17, 18)]
     if '--papers-only' in sys.argv:
         queue, boards = [], []
     elif '--boards-only' in sys.argv:

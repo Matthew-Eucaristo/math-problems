@@ -1,5 +1,10 @@
 window.proofGuides = {
   "titles": {
+    "q363": "Which parking order is hardest to reach?",
+    "q364": "Count lists for a street that rises then falls",
+    "q365": "Which rule gives more lists for two distances?",
+    "q366": "When does it matter who moves?",
+    "q367": "An empty parking spot can cut a street in two",
     "q361": "One spare point breaks a conjecture",
     "q362": "Why exactly nine triples go missing",
     "q356": "Two edges, one set of readings",
@@ -362,6 +367,21 @@ window.proofGuides = {
     "q322": "A318039 · n × 2 boards with 0, 2, 3, 4 different neighbors"
   },
   "notes": {
+    "parking-minimum": [
+      "q363"
+    ],
+    "parking-motzkin": [
+      "q364"
+    ],
+    "parking-displacement": [
+      "q365"
+    ],
+    "parking-agreement": [
+      "q366"
+    ],
+    "parking-street": [
+      "q367"
+    ],
     "kneser-omissions": [
       "q361"
     ],
@@ -1169,6 +1189,27 @@ window.proofGuides = {
     ]
   },
   "daily": [
+    {
+      "key": "q366",
+      "title": "When does it matter who moves?",
+      "label": "Q366 · Combinatorics",
+      "status": "Answer",
+      "summary": "The distances agree exactly when every first request finds its spot empty. Count the safe choices by keeping just the number of arrivals and the number of distinct requests. For four cars on four spots, 200 of the 256 lists work. The fraction on full streets falls exponentially with the number of cars."
+    },
+    {
+      "key": "q364",
+      "title": "Count lists for a street that rises then falls",
+      "label": "Q364 · Combinatorics",
+      "status": "Answer",
+      "summary": "Yes. At most 2k consecutive Motzkin numbers suffice for every fixed k ≥ 1. The coefficients depend only on k. At k = 3 and n = 12, the six terms give 55,862 preference lists. The original paper covers k = 0, 1 and 2."
+    },
+    {
+      "key": "q363",
+      "title": "Which parking order is hardest to reach?",
+      "label": "Q363 · Combinatorics",
+      "status": "Partial",
+      "summary": "The minima for 11 to 14 cars are 1,600, 3,365, 7,326 and 15,731. There are two minimizing orders at eleven and just one at each of the next three sizes. The minimum is below 2.47ⁿ for every n. For n ≥ 15 it is at least 29,403 times 2 to the power n−15. Finding all minima for arbitrary n remains open here."
+    },
     {
       "key": "q361",
       "title": "One spare point breaks a conjecture",

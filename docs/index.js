@@ -130,17 +130,14 @@ function loadEntries({questions,papers},series) {
       b.setAttribute("aria-pressed",b.dataset.status===category);
     el("#summary").textContent=questions.length+" research questions and "+series.length+
       " series evaluations using one theorem. Answers include prior work with attribution. ";
-    el("#summary").append(link("Two Kneser conjectures", "?view=entries&q=Q361-Q362"),
-      " · ",link("Find the nine missing triples", "explore/q362.html"),". ");
-    el("#summary").append(link("Five questions about anonymous sensors", "?view=entries&q=Q356-Q360"),
-      " · ",link("Try turning off a sensor", "explore/q358.html"),". ");
-    el("#summary").append(link("12 graph spectrum questions", "?view=entries&q=Q344-Q355"),
-      " include a ",link("correction to a printed example", "explore/q350.html"),". ");
-    el("#summary").append(link("Six results on graphs and box colorings", "?view=entries&q=Q338-Q343"),
-      " include a ",link("52-layer counterexample", "explore/q339.html"),". ");
-    el("#summary").append(link("Baca rangkuman dalam bahasa Indonesia", "cerita/desember.html"), " · ");
-    el("#summary").append(link("15 questions from five December papers", "?view=entries&q=Q323-Q337"),
-      " include 14 proposed answers and one partial result. ");
+    el("#summary").append(link("Five parking questions","?view=entries&q=Q363-Q367"),
+      " · ",link("Try parking four cars","explore/q366.html"),". Also explore ",
+      link("Kneser families","?view=entries&q=Q361-Q362"),", ",
+      link("anonymous sensors","?view=entries&q=Q356-Q360"),", ",
+      link("graph spectra","?view=entries&q=Q344-Q355"),", ",
+      link("box colorings and graphs","?view=entries&q=Q338-Q343")," and ",
+      link("five December papers","?view=entries&q=Q323-Q337"),". ",
+      link("Baca rangkuman dalam bahasa Indonesia", "cerita/desember.html"),". ");
     el("#summary").append(link("100 binary board problems", "?view=entries&q=binary+boards"),
       " share a transfer matrix proof. ", link("Download boards and code (ZIP)", "binary-boards.zip"));
     const rows=selected.map(e=>{

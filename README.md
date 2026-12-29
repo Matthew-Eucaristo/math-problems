@@ -22,6 +22,8 @@ problems/
 
 ### 29 December 2026
 
+[Explore Q363–Q367](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q363-Q367). [Park four cars](https://matthew-eucaristo.github.io/math-problems/explore/q366.html) under two collision rules. [Find the only positive tie for two distances](https://matthew-eucaristo.github.io/math-problems/explore/q365.html) or [inspect the rarest orders](https://matthew-eucaristo.github.io/math-problems/explore/q363.html). Four scoped answers and one partial result address the five questions in a November preprint. See the [audit](docs/research-audit.md) for scope and verification.
+
 [Explore Q361–Q362](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q361-Q362). A [spare point](https://matthew-eucaristo.github.io/math-problems/explore/q361.html) gives a proposed counterexample to Zhang’s Conjecture A. At the adjacent threshold we [classify the nine missing triples](https://matthew-eucaristo.github.io/math-problems/explore/q362.html) and count the families one triple below maximum. See the [audit](docs/research-audit.md) for the previous numerical result and limits of both arguments.
 
 [Explore Q356–Q360](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q356-Q360). Three notes give four proposed answers and a partial counting bound. [Try turning off a sensor](https://matthew-eucaristo.github.io/math-problems/explore/q358.html) in a graph that needs all eleven. The construction extends to every larger order. [Compare two edges](https://matthew-eucaristo.github.io/math-problems/explore/q356.html) or [choose nine of 21 vertices](https://matthew-eucaristo.github.io/math-problems/explore/q357.html). See [sources, credit and checks](docs/research-audit.md).
@@ -34,7 +36,7 @@ problems/
 
 Try making a path longer in [Q323](https://matthew-eucaristo.github.io/math-problems/explore/q323.html), find exactly five bases in [Q325](https://matthew-eucaristo.github.io/math-problems/explore/q325.html), or connect graphs in [Q336](https://matthew-eucaristo.github.io/math-problems/explore/q336.html). Ten notes present **14 proposed answers and one partial result**. The [audit](docs/research-audit.md) records the prior work, remaining questions, source fingerprints and replay commands. Use SymPy 1.14.0 for the two symbolic checks.
 
-The index now contains **702 entries**. Its 360 questions include 243 answers with prior work credited, 44 partial results and 73 open questions here. One shared theorem evaluates 342 other series entries. The 204 paper notes on 136 distinct papers and the 13 companion notes overlap those entries.
+The index now contains **707 entries**. Its 365 questions include 247 answers with prior work credited, 45 partial results and 73 open questions here. One shared theorem evaluates 342 other series entries. The 209 paper notes on 137 distinct papers and the 13 companion notes overlap those entries.
 
 ### 28 December 2026
 
@@ -214,6 +216,11 @@ The [source audit](docs/research-audit.md) records the scope of verification, PD
 | [`oriented-weak-coloring-gap`](problems/oriented-weak-coloring-gap/) | Unbounded Gap Between Oriented Weak Coloring Numbers and Complete $k=1$ Resolution (`arXiv:2611.33681`) | [`Matthew-Eucaristo/oriented-weak-coloring-gap`](https://github.com/Matthew-Eucaristo/oriented-weak-coloring-gap) |
 | [`ornamentation-lattice-min-chains`](problems/ornamentation-lattice-min-chains/) | Minimum Number of Maximum-Length Chains in Ornamentation Lattices (`arXiv:2611.39188`) | [`Matthew-Eucaristo/ornamentation-lattice-min-chains`](https://github.com/Matthew-Eucaristo/ornamentation-lattice-min-chains) |
 | [`outerplanar-precursors`](problems/outerplanar-precursors/) | Recognizing outerplanar precursors ([arXiv:2612.05817](https://arxiv.org/abs/2612.05817)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#outerplanar-precursors) |
+| [`parking-agreement`](problems/parking-agreement/) | When the two parking rules agree | [Q366](https://matthew-eucaristo.github.io/math-problems/explore/q366.html) |
+| [`parking-displacement`](problems/parking-displacement/) | Count parking lists with any prescribed distances | [Q365](https://matthew-eucaristo.github.io/math-problems/explore/q365.html) |
+| [`parking-minimum`](problems/parking-minimum/) | The rarest parking orders through fourteen cars | [Q363](https://matthew-eucaristo.github.io/math-problems/explore/q363.html) |
+| [`parking-motzkin`](problems/parking-motzkin/) | A fixed sum of Motzkin numbers for every initial run | [Q364](https://matthew-eucaristo.github.io/math-problems/explore/q364.html) |
+| [`parking-street`](problems/parking-street/) | What changes when there are extra parking spots? | [Q367](https://matthew-eucaristo.github.io/math-problems/explore/q367.html) |
 | [`partition-offsets`](problems/partition-offsets/) | When the partition graphs stabilize ([arXiv:2612.35794](https://arxiv.org/abs/2612.35794)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#partition-offsets) |
 | [`perfect-code-edge-repair-bounds`](problems/perfect-code-edge-repair-bounds/) | Perfect Code Edge Repair Bounds | [`Matthew-Eucaristo/perfect-code-edge-repair-bounds`](https://github.com/Matthew-Eucaristo/perfect-code-edge-repair-bounds) |
 | [`permutohedron-nmp-failure-thresholds`](problems/permutohedron-nmp-failure-thresholds/) | Failure Thresholds for the Normalized Matching Property on the Permutohedron Face Lattice (`arXiv:2611.34537`) | [`Matthew-Eucaristo/permutohedron-nmp-failure-thresholds`](https://github.com/Matthew-Eucaristo/permutohedron-nmp-failure-thresholds) |

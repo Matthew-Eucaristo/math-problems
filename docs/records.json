@@ -1,5 +1,147 @@
 [
   {
+    "id": "2611.29890",
+    "title": "Parking Functions Inspired by Board Games",
+    "authors": [
+      "Alexander Clifton",
+      "Pamela E. Harris",
+      "Maryam Khaqan"
+    ],
+    "date": "2026-11-23",
+    "paperVersion": 1,
+    "slug": "parking-minimum",
+    "name": "The rarest parking orders through fourteen cars",
+    "revision": "27f5d0f094094bbd38a9fc708fc488b338979b7d",
+    "files": [
+      "README.md",
+      "verify.py",
+      "bound.cpp",
+      "dense.cpp"
+    ],
+    "question": "At each collision the incoming car takes the spot and the previous car goes to the first vacancy. Which final orders arise from the fewest preference lists?",
+    "section": "Question 5.1",
+    "answer": "The minima for 11 to 14 cars are 1,600, 3,365, 7,326 and 15,731. There are two minimizing orders at eleven and just one at each of the next three sizes. The minimum is below 2.47ⁿ for every n. For n ≥ 15 it is at least 29,403 times 2 to the power n−15. Finding all minima for arbitrary n remains open here.",
+    "kind": "Partial",
+    "check": "The source table ends at ten. Two branching orders agree through fourteen. A second program visits all 6,227,020,800 permutations of thirteen cars without pruning. Python independently generates and replays every preference list for each displayed winner. These are numerical checks. The exponential bounds use counting arguments.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2611.29890"
+    ]
+  },
+  {
+    "id": "2611.29890",
+    "title": "Parking Functions Inspired by Board Games",
+    "authors": [
+      "Alexander Clifton",
+      "Pamela E. Harris",
+      "Maryam Khaqan"
+    ],
+    "date": "2026-11-23",
+    "paperVersion": 1,
+    "slug": "parking-motzkin",
+    "name": "A fixed sum of Motzkin numbers for every initial run",
+    "revision": "27f5d0f094094bbd38a9fc708fc488b338979b7d",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Car labels first rise from 1 to k, then fall from n to k+1. If the previous occupant moves to the first vacancy at every collision, can we count the preference lists for this order using Motzkin numbers?",
+    "section": "Question 5.2",
+    "answer": "Yes. At most 2k consecutive Motzkin numbers suffice for every fixed k ≥ 1. The coefficients depend only on k. At k = 3 and n = 12, the six terms give 55,862 preference lists. The original paper covers k = 0, 1 and 2.",
+    "kind": "Proof",
+    "check": "Direct parking through seven cars and an independent reverse procedure through seventeen agree with the formula for every allowed initial length.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2611.29890"
+    ]
+  },
+  {
+    "id": "2611.29890",
+    "title": "Parking Functions Inspired by Board Games",
+    "authors": [
+      "Alexander Clifton",
+      "Pamela E. Harris",
+      "Maryam Khaqan"
+    ],
+    "date": "2026-11-23",
+    "paperVersion": 1,
+    "slug": "parking-displacement",
+    "name": "Count parking lists with any prescribed distances",
+    "revision": "27f5d0f094094bbd38a9fc708fc488b338979b7d",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "How many preference lists give prescribed positive distances from desired to final spots? In a collision M moves the newcomer to the first vacancy and B moves the previous occupant there.",
+    "section": "Question 5.3",
+    "answer": "Both counts are computable for every multiset. On a full street B eventually wins for each fixed nonempty multiset. For two distances there are only nine cases where M wins, all at six cars or fewer. The only positive tie is at seven cars with distances 5 and 6. A uniform comparison for longer lists of growing distances remains open here.",
+    "kind": "Proof",
+    "check": "The check compares both methods with direct parking through six spots. It also verifies 65 rational bounds and the finite cases of the pair comparison. A separate run checks all 286 distance pairs through twelve against the paper’s formula for B.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2611.29890"
+    ]
+  },
+  {
+    "id": "2611.29890",
+    "title": "Parking Functions Inspired by Board Games",
+    "authors": [
+      "Alexander Clifton",
+      "Pamela E. Harris",
+      "Maryam Khaqan"
+    ],
+    "date": "2026-11-23",
+    "paperVersion": 1,
+    "slug": "parking-agreement",
+    "name": "When the two parking rules agree",
+    "revision": "27f5d0f094094bbd38a9fc708fc488b338979b7d",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "When two cars want one spot, send the newcomer to the first vacancy under rule M, or the previous occupant under B. Which preference lists give the same collection of positive distances, including repeats?",
+    "section": "Question 5.4",
+    "answer": "The distances agree exactly when every first request finds its spot empty. Count the safe choices by keeping just the number of arrivals and the number of distinct requests. For four cars on four spots, 200 of the 256 lists work. The fraction on full streets falls exponentially with the number of cars.",
+    "kind": "Proof",
+    "check": "Forward simulation checks the two multisets, the criterion and the counts by number of displaced cars on 1,021,076 lists through seven spots.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2611.29890"
+    ]
+  },
+  {
+    "id": "2611.29890",
+    "title": "Parking Functions Inspired by Board Games",
+    "authors": [
+      "Alexander Clifton",
+      "Pamela E. Harris",
+      "Maryam Khaqan"
+    ],
+    "date": "2026-11-23",
+    "paperVersion": 1,
+    "slug": "parking-street",
+    "name": "What changes when there are extra parking spots?",
+    "revision": "27f5d0f094094bbd38a9fc708fc488b338979b7d",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "What if there are more parking spots than cars? Count the lists producing each outcome when a collision moves either the newcomer or the previous occupant to the first vacancy.",
+    "section": "Question 5.5 · outcomes and numbers of displaced cars",
+    "answer": "The initial occupied segment determines the number of lists for any final arrangement. A product counts histories when the newcomer moves, and a recurrence counts them when the previous occupant moves. We also determine both extremes, how many arrangements attain them and the distribution of the number of displaced cars.",
+    "kind": "Proof",
+    "check": "Direct enumeration of 1,021,076 lists checks 16,064 final arrangements per rule through seven spots. Questions 5.3 and 5.4 cover distances and agreement on longer streets.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2611.29890"
+    ]
+  },
+  {
     "id": "2612.43430",
     "title": "On r-Independent Sets in Kₙ:ₖ",
     "authors": [
