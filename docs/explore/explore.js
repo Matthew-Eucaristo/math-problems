@@ -194,6 +194,105 @@
   });
 })();
 
+// Anonymous distance sensors. Keep the same interactions in the stand-alone guides and the reader.
+document.addEventListener('click', event => {
+  const button = event.target.closest('.viz button[data-sensor], .viz button[data-preset], .viz button[data-free]');
+  if (!button) return;
+  const fig = button.closest('.viz');
+  const output = fig.querySelector('output');
+  const pressed = b => b.getAttribute('aria-pressed') === 'true';
+  if (button.dataset.free) {
+    button.setAttribute('aria-pressed', String(!pressed(button)));
+    const edge = fig.querySelector('[data-freeline="'+button.dataset.free+'"]');
+    edge.setAttribute('opacity', pressed(button) ? '1' : '.36');
+    edge.setAttribute('stroke-dasharray', pressed(button) ? 'none' : '4 5');
+    const count = fig.querySelectorAll('[data-free][aria-pressed="true"]').length;
+    output.textContent = count+(count === 1 ? ' edge' : ' edges')+' selected · 6 binary choices · 64 possible graphs';
+    return;
+  }
+  const graph = fig.querySelector('[data-network]');
+  const cells = [...fig.querySelectorAll('button[data-sensor]')];
+  const names = cells.map(b => b.dataset.sensor);
+  const initial = graph.dataset.start.split(' ');
+  const links = names.map(() => []);
+  for (const edge of graph.dataset.network.split(',')) {
+    const [i,j] = edge.split(' ').map(x => names.indexOf(x));
+    links[i].push(j);
+    links[j].push(i);
+  }
+  const selected = [];
+  cells.forEach((b,i) => {
+    const name = names[i];
+    const active = button.dataset.preset ? (button.dataset.preset === 'initial' && initial.includes(name))
+      : b === button ? !pressed(b) : pressed(b);
+    b.setAttribute('aria-pressed', String(active));
+    fig.querySelector('[data-dot="'+name+'"]').setAttribute('fill', active ? '#12624c' : '#fff');
+    fig.querySelector('[data-ink="'+name+'"]').style.fill = active ? 'white' : '#13243a';
+    if (active) selected.push(i);
+  });
+  const seen = new Map();
+  let firstTie;
+  for (let i = 0; i < names.length; i++) {
+    const queue = [i], d = names.map(() => -1);
+    d[i] = 0;
+    for (const v of queue) {
+      for (const w of links[v]) {
+        if (d[w] < 0) {
+          d[w] = d[v]+1;
+          queue.push(w);
+        }
+      }
+    }
+    const code = selected.map(j => d[j]).sort((a,b) => a-b).join(', ');
+    if (seen.has(code) && !firstTie) firstTie = seen.get(code)+' and '+names[i]+' both report ['+code+'].';
+    seen.set(code,names[i]);
+  }
+  output.textContent = selected.length+(selected.length === 1 ? ' sensor' : ' sensors')+' · '+
+    seen.size+' of '+names.length+' distinct reports. '+(firstTie || 'Every vertex is identified.');
+});
+
+document.addEventListener('input', event => {
+  const input = event.target.closest('.viz input[data-sensor-scale]');
+  if (!input) return;
+  const n = Number(input.value), fig = input.closest('.viz'), output = fig.querySelector('output');
+  if (input.dataset.sensorScale === 'chain') {
+    const k = Math.floor((n-1)/11);
+    let extra = n-11*k;
+    const sizes = Array(k).fill(11);
+    for (let i = k-1; extra > 0; i--) {
+      const step = Math.min(extra, 2);
+      sizes[i] += step;
+      extra -= step;
+    }
+    fig.querySelectorAll('[data-block]').forEach((block,i) => {
+      block.style.display = i < k ? '' : 'none';
+      block.querySelector('text').textContent = sizes[i] || '';
+      block.querySelector('rect').setAttribute('fill', sizes[i] === 11 ? '#bfe1d3' : '#ffddc8');
+    });
+    output.textContent = n+' vertices · '+k+' blocks · diameter '+(k+1);
+  } else {
+    const j = n < 5 ? 0 : Math.floor((n-1)/2);
+    // Measure directly from each half-edge to all selected originals and midpoints.
+    const result = [[1,j],[0,j+2]].map(([u,v], i) => {
+      const counts = [0,0,0,0];
+      for (let x = 0; x < n; x++) {
+        if (2*x >= n) counts[x === u ? 0 : x === v ? 1 : 2]++;
+        for (let y = x+1; y < n; y++) {
+          if (x+y < n) continue;
+          const left = x === u || y === u, right = x === v || y === v;
+          counts[left && right ? 0 : left ? 1 : right ? 2 : 3]++;
+        }
+      }
+      fig.querySelector('[data-half="'+i+'"]').textContent = u+' → '+v;
+      counts.forEach((c, k) => fig.querySelector('[data-reading="'+i+'-'+k+'"]').textContent = c);
+      return counts;
+    });
+    const tied = result[0].every((value,k) => value === result[1][k]);
+    output.textContent = 'n = '+n+' · '+result[0].reduce((x,y) => x+y, 0)+' sensors · '+
+      (tied ? 'identical counts' : 'different counts');
+  }
+});
+
 // Spectral graph examples. Slider values illustrate the exact formulas in the notes.
 document.addEventListener('input', event => {
   const input = event.target.closest('.viz input[data-spectral]');

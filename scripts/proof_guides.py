@@ -320,7 +320,113 @@ def spectral_chart(key):
     return svg('Closed interval from minus root two through root two, except for minus one and one.', body, 155)
 
 
+def sensor_chart(key):
+    def text(x, y, label, size=14, attr=''):
+        return f'<text x="{x}" y="{y}" style="font-size:{size}px" {attr}>{e(str(label))}</text>'
+
+    def line(a, b, attr=''):
+        return (f'<path d="M{a[0]} {a[1]}L{b[0]} {b[1]}" stroke="#658b80" '
+                f'stroke-width="2" {attr}/>')
+
+    def button(label, name, on):
+        return (f'<button type="button" data-{name}="{label}" aria-pressed="{str(on).lower()}" '
+                f'style="min-width:42px">{label}</button>')
+
+    def slider(kind, label, low, high, start, output):
+        return (f'<label>{e(label)}<input type="range" data-sensor-scale="{kind}" min="{low}" max="{high}" '
+                f'value="{start}"></label><output>{e(output)}</output>')
+
+    if key == '356':
+        body = text(198, 20, 'Distance from the edge')
+        for col in range(4):
+            body += text(111+58*col, 44, col)
+        for i, edge in enumerate(('1 → 2', '0 → 4')):
+            y = 52+52*i
+            body += text(37, y+27, edge, 16, f'data-half="{i}"')
+            for j, value in enumerate((0,1,5,3)):
+                x = 86+58*j
+                color = '#bfe1d3' if i == 0 else '#ffdfc8'
+                body += f'<rect x="{x}" y="{y}" width="50" height="42" rx="6" fill="{color}"/>'
+                body += text(x+25, y+28, value, 17, f'data-reading="{i}-{j}"')
+        return svg('Two edges in the normalized sensor pattern. Counts are listed by distance.', body, 158) + slider(
+            'edge', 'Original vertices', 3, 25, 6, 'n = 6 · 9 sensors · identical counts')
+
+    if key in ('357', '358'):
+        if key == '357':
+            labels = list('012345')+[f'{i}{j}' for j in range(1,6) for i in range(j)]
+            chosen = '0 1 05 12 14 15 34 35 45'.split()
+            edges = [f'{label} {end}' for label in labels[6:] for end in label]
+            groups = (labels[:6], labels[6:])
+            points = [(32+51*i, 26) for i in range(6)]
+            points.extend((32+51*int(j), 65+32*int(i)) for i,j in labels[6:])
+            body = (text(62, 139, 'Originals ↑') + text(62, 164, 'Pairs →')
+                    +text(62, 190, 'Green = on', 13))
+            title = 'Six originals followed by fifteen middle vertices. Select any sensor below.'
+        else:
+            labels = list('abcdefghijk')
+            chosen = labels
+            groups = [labels]
+            # The same G2 relabelling used in all-landmarks/blocks.txt.
+            edges = [' '.join(pair) for pair in
+                     'ae ag ah ai aj bf bh bi bj bk ch cj ck dh di eg ei ej fh fj fk gh hi hj ij'.split()]
+            points = [(209, 162), (25, 104), (159, 24), (59, 176), (276, 204), (105, 73),
+                      (291, 134), (126, 134), (142, 205), (208, 92), (66, 18)]
+            coords = dict(zip(labels, points))
+            body = ''.join(line(coords[i], coords[j]) for i, j in (edge.split() for edge in edges))
+            title = 'Allikvere’s eleven-vertex graph G₂. Use the letter buttons to select sensors.'
+        for name, (x, y) in zip(labels, points):
+            color = '#12624c' if name in chosen else '#fff'
+            ink = 'white' if name in chosen else '#13243a'
+            body += (f'<circle cx="{x}" cy="{y}" r="14" fill="{color}" stroke="#12624c" '
+                     f'stroke-width="1.5" data-dot="{name}"/>')
+            body += text(x, y+5, name, 14, f'data-ink="{name}"').replace('px"', f'px;fill:{ink}"')
+        controls = ''.join('<div class="vchoose">'+''.join(
+            button(name, 'sensor', name in chosen) for name in group)+'</div>' for group in groups)
+        if key == '357':
+            controls = controls.replace('</div><div', '</div><div style="margin-top:14px"')
+        controls += ('<div class="vchoose" style="margin-top:14px"><button type="button" '
+                     'data-preset="initial">Restore example</button><button type="button" '
+                     'data-preset="clear">Clear</button></div>')
+        return (f'<div data-network="{",".join(edges)}" data-start="{" ".join(chosen)}">'
+                +svg(title, body, 217 if key == '357' else 224)+controls+
+                f'<output>{len(chosen)} sensors · {len(labels)} of {len(labels)} distinct reports. Every vertex is identified.</output></div>')
+
+    if key == '359':
+        body = text(160, 18, 'Block sizes')
+        for i in range(10):
+            x = 25+67*(i if i < 5 else 9-i)
+            y = 39 if i < 5 else 111
+            start = (11,11,11,11,12,13,13)
+            show = '' if i < len(start) else ' style="display:none"'
+            word = start[i] if i < len(start) else ''
+            content = line(prev, (x,y+19)) if i else ''
+            content += (f'<rect x="{x-22}" y="{y}" width="44" height="38" rx="8" '
+                        f'fill="{"#ffddc8" if word != 11 else "#bfe1d3"}"/>')
+            body += f'<g data-block="{i}"{show}>{content}{text(x, y+25, word, 17)}</g>'
+            prev = ((x-22 if i > 4 else x+22), y+19) if i != 4 else (x, y+38)
+        return svg('Follow the path from the upper left, then back from right to left.', body, 167)+slider(
+            'chain', 'Total vertices', 78, 110, 82, '82 vertices · 7 blocks · diameter 8')
+
+    assert key == '360'
+    points = dict(zip('ABCD', [(78,35),(242,35),(78,169),(242,169)]))
+    edges = ('AB', 'AC', 'AD', 'BC', 'BD', 'CD')
+    chosen = ('AB', 'BC', 'CD')
+    body = ''
+    for pair in edges:
+        a, b = pair
+        appearance = 'stroke-dasharray="4 5" opacity=".36"' if pair not in chosen else ''
+        body += line(points[a], points[b], f'data-freeline="{pair}" {appearance}')
+    for i, (key, (x, y)) in enumerate(points.items()):
+        body += f'<circle cx="{x}" cy="{y}" r="18" fill="#bfe1d3"/>'
+        body += text(x, y+5, key, 16) + text(x+(-47 if x < 160 else 47), y+5, ['1,2','1,3','2,3','1,2,3'][i], 13)
+    return (svg('Four fixed marker tags. Solid lines are selected edges.', body, 205)
+            +'<div class="vchoose">'+''.join(button(pair, 'free', pair in chosen) for pair in edges)+'</div>'
+            +'<output>3 edges selected · 6 binary choices · 64 possible graphs</output>')
+
+
 def chart(kind, data, key):
+    if kind == 'sensors':
+        return sensor_chart(key)
     if kind == 'spectral':
         return spectral_chart(key)
     if kind == 'layers':
@@ -474,7 +580,7 @@ def visual(key, case=None):
             return ''
         kind, data, tip = spec
         body = chart(kind, data, key)
-        heading = {'spectral':{'matrix':'Two ways to get the same eigenvalue', 'match':'Select a matching',
+        heading = {'sensors':data, 'spectral':{'matrix':'Two ways to get the same eigenvalue', 'match':'Select a matching',
                     'word':'Two different starts', 'gap':'Approach the boundary', 'swap':'An exchange on 28 vertices',
                     'cubic':'Compare two triples','pair':'Two graphs on seven vertices', 'edges':'Build a graph from pairs',
                     'width':'Width and multiplicity', 'seidel':'The sharp interval'}.get(data),

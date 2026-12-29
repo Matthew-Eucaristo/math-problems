@@ -22,6 +22,8 @@ problems/
 
 ### 29 December 2026
 
+[Explore Q356–Q360](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q356-Q360). Three notes give four proposed answers and a partial counting bound. [Try turning off a sensor](https://matthew-eucaristo.github.io/math-problems/explore/q358.html) in a graph that needs all eleven. The construction extends to every larger order. [Compare two edges](https://matthew-eucaristo.github.io/math-problems/explore/q356.html) or [choose nine of 21 vertices](https://matthew-eucaristo.github.io/math-problems/explore/q357.html). See [sources, credit and checks](docs/research-audit.md).
+
 [Explore Q344–Q355](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q344-Q355). Eight notes address twelve questions and subquestions about graph spectra. [Test a printed example](https://matthew-eucaristo.github.io/math-problems/explore/q350.html), [move a distance eigenvalue toward −2](https://matthew-eucaristo.github.io/math-problems/explore/q347.html), or [compare two graphs on seven vertices](https://matthew-eucaristo.github.io/math-problems/explore/q355.html). The [audit](docs/research-audit.md) lists the scope and prior results.
 
 [Explore Q338–Q343](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q338-Q343). These six results come from two preprints. [Check all 52 layers](https://matthew-eucaristo.github.io/math-problems/explore/q339.html) in a counterexample to the conjectured maximum of 50, [test the first failure of the layer bound](https://matthew-eucaristo.github.io/math-problems/explore/q343.html), or [see how two graph intervals meet](https://matthew-eucaristo.github.io/math-problems/explore/q338.html). The [audit](docs/research-audit.md) distinguishes special cases, previous results, and the scope of the checks.
@@ -30,7 +32,7 @@ problems/
 
 Try making a path longer in [Q323](https://matthew-eucaristo.github.io/math-problems/explore/q323.html), find exactly five bases in [Q325](https://matthew-eucaristo.github.io/math-problems/explore/q325.html), or connect graphs in [Q336](https://matthew-eucaristo.github.io/math-problems/explore/q336.html). Ten notes present **14 proposed answers and one partial result**. The [audit](docs/research-audit.md) records the prior work, remaining questions, source fingerprints and replay commands. Use SymPy 1.14.0 for the two symbolic checks.
 
-The index now contains **695 entries**. Its 353 questions include 237 answers with prior work credited, 43 partial results and 73 open questions here. One shared theorem evaluates 342 other series entries. The 199 paper notes on 132 distinct papers and the 13 companion notes overlap those entries.
+The index now contains **700 entries**. Its 358 questions include 241 answers with prior work credited, 44 partial results and 73 open questions here. One shared theorem evaluates 342 other series entries. The 202 paper notes on 134 distinct papers and the 13 companion notes overlap those entries.
 
 ### 28 December 2026
 
@@ -135,6 +137,7 @@ The [source audit](docs/research-audit.md) records the scope of verification, PD
 | Problem | Title | Original repository or index entry |
 |---|---|---|
 | [`aldous-transition`](problems/aldous-transition/) | The exact Aldous transition ([arXiv:2612.27624](https://arxiv.org/abs/2612.27624)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#aldous-transition) |
+| [`all-landmarks`](problems/all-landmarks/) | Graphs that need every vertex as a landmark | [Q358](https://matthew-eucaristo.github.io/math-problems/explore/q358.html), [Q359](https://matthew-eucaristo.github.io/math-problems/explore/q359.html) |
 | [`almost-symmetric-symmetrization-image`](problems/almost-symmetric-symmetrization-image/) | A finite image test and a universal obstruction for symmetrization (`arXiv:2611.14268`) | [`Matthew-Eucaristo/almost-symmetric-symmetrization-image`](https://github.com/Matthew-Eucaristo/almost-symmetric-symmetrization-image) |
 | [`alon-tarsi-ohba-extremal-and-multigraph-gap`](problems/alon-tarsi-ohba-extremal-and-multigraph-gap/) | Exact Extremal Function and Multigraph Gap for the Alon–Tarsi Ohba Number | [`Matthew-Eucaristo/alon-tarsi-ohba-extremal-and-multigraph-gap`](https://github.com/Matthew-Eucaristo/alon-tarsi-ohba-extremal-and-multigraph-gap) |
 | [`antimagic-two-weight-criterion`](problems/antimagic-two-weight-criterion/) | Two weights in a local antimagic total labeling ([arXiv:2612.15117](https://arxiv.org/abs/2612.15117)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#antimagic-two-weight-criterion) |
@@ -190,6 +193,7 @@ The [source audit](docs/research-audit.md) records the scope of verification, PD
 | [`jump-interval`](problems/jump-interval/) | No gaps near zero for discounted domination thresholds | [Q338](https://matthew-eucaristo.github.io/math-problems/explore/q338.html) |
 | [`k4-six-goods-efx-menu-number`](problems/k4-six-goods-efx-menu-number/) | Exact EFX Menu Number for Four Agents and Six Goods | [`Matthew-Eucaristo/k4-six-goods-efx-menu-number`](https://github.com/Matthew-Eucaristo/k4-six-goods-efx-menu-number) |
 | [`kneser-graph-tameness-classification`](problems/kneser-graph-tameness-classification/) | Complete Classification of Tame and Strongly Tame Kneser Graphs ($2k + 1 \le n \le 3k - 2$) | [`Matthew-Eucaristo/kneser-graph-tameness-classification`](https://github.com/Matthew-Eucaristo/kneser-graph-tameness-classification) |
+| [`landmark-growth`](problems/landmark-growth/) | Counting graphs that need almost every landmark | [Q360](https://matthew-eucaristo.github.io/math-problems/explore/q360.html) |
 | [`laplacian-extensions`](problems/laplacian-extensions/) | A diameter path determines a Laplacian extension ([arXiv:2612.21768](https://arxiv.org/abs/2612.21768)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#laplacian-extensions) |
 | [`line-graph-randic-two-ninths-bound`](problems/line-graph-randic-two-ninths-bound/) | Simple-Graph Counterexamples and a $2/9$ Upper Bound for the Claw-Free Randic Problem (`arXiv:2612.04870`) | [`Matthew-Eucaristo/line-graph-randic-two-ninths-bound`](https://github.com/Matthew-Eucaristo/line-graph-randic-two-ninths-bound) |
 | [`linkstones-split`](problems/linkstones-split/) | A winning strategy for LinkStones on split graphs ([arXiv:2612.31793](https://arxiv.org/abs/2612.31793)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#linkstones-split) |
@@ -228,6 +232,7 @@ The [source audit](docs/research-audit.md) records the scope of verification, PD
 | [`star-conflict-moments`](problems/star-conflict-moments/) | When disjoint stars preserve the leading moment ([arXiv:2612.13224](https://arxiv.org/abs/2612.13224)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#star-conflict-moments) |
 | [`strict-magma`](problems/strict-magma/) | Embedding and degeneration give opposite answers ([arXiv:2612.38449](https://arxiv.org/abs/2612.38449v1)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#strict-magma) |
 | [`strong-2kernel-split-digraphs`](problems/strong-2kernel-split-digraphs/) | Counterexamples to the Strong 2-Kernel Half-Bound for Split Digraphs | [`Matthew-Eucaristo/strong-2kernel-split-digraphs`](https://github.com/Matthew-Eucaristo/strong-2kernel-split-digraphs) |
+| [`subdivided-complete`](problems/subdivided-complete/) | What can anonymous sensors see after every edge is split? | [Q356](https://matthew-eucaristo.github.io/math-problems/explore/q356.html), [Q357](https://matthew-eucaristo.github.io/math-problems/explore/q357.html) |
 | [`subtraction-game-minimum-set-disproof`](problems/subtraction-game-minimum-set-disproof/) | Disproof of the Minimum Subtraction-Set Conjecture and Exact Characterization | [`Matthew-Eucaristo/subtraction-game-minimum-set-disproof`](https://github.com/Matthew-Eucaristo/subtraction-game-minimum-set-disproof) |
 | [`subtraction-losing-gaps`](problems/subtraction-losing-gaps/) | Two sharp bounds for losing heaps ([arXiv:2612.36820](https://arxiv.org/abs/2612.36820)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#subtraction-losing-gaps) |
 | [`thin-stacks`](problems/thin-stacks/) | From six symbols to stacks with three or four rows | [Q341](https://matthew-eucaristo.github.io/math-problems/explore/q341.html) |

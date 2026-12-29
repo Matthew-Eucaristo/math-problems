@@ -176,6 +176,60 @@ with sync_playwright() as pw:
             assert len(seen) == count*rects
             panel.locator('[data-test-stack]').click()
             assert panel.locator('[data-result]').inner_text() == f'{len(seen)} distinct colored rectangles · 0 repeats'
+        page.goto(test+'explore/q356.html')
+        for n in (3, 4, 5, 6, 7, 21, 25):
+            page.locator('[data-sensor-scale="edge"]').fill(str(n))
+            a = [int(2*i >= n) for i in range(n)]
+            b = sum(i+j >= n for i in range(n) for j in range(i))
+            v = 0 if n < 5 else (n-1)//2
+            counts = [0, 1, sum(a)+v, b-v-1]
+            assert list(map(int,page.locator('[data-reading]').all_text_contents())) == counts*2
+            assert page.locator('[data-half]').all_text_contents() == [f'1 → {v}', f'0 → {v+2}']
+            assert page.inner_text('.viz output') == f'n = {n} · {sum(a)+b} sensors · identical counts'
+        for n, total in ((357, 21), (358, 11)):
+            page.goto(test+f'explore/q{n}.html')
+            cells = page.locator('button[data-sensor]')
+            chosen = page.locator('button[data-sensor][aria-pressed=true]')
+            assert cells.count() == total
+            assert chosen.count() == (9 if n == 357 else 11)
+            label = page.inner_text('.viz output')
+            chosen.first.click()
+            assert 'both report' in page.inner_text('.viz output')
+            page.click('[data-preset="clear"]')
+            assert f'1 of {total} distinct' in page.inner_text('.viz output')
+            page.click('[data-preset="initial"]')
+            assert label == page.inner_text('.viz output')
+            if n == 358:
+                edges = page.locator('[data-network]').get_attribute('data-network')
+                seed = (root/'problems/all-landmarks/blocks.txt').read_text().splitlines()[0]
+                assert [e.replace(' ', '') for e in edges.split(',')] == seed.split()[1:]
+                # Visit each subset once in Gray-code order, changing one sensor at a time.
+                successes = page.evaluate("""() => {
+                    const btns = [...document.querySelectorAll('button[data-sensor]')];
+                    const result = document.querySelector('.viz output'), good = [];
+                    document.querySelector('button[data-preset="clear"]').click();
+                    for (let j=0; j<2048; j++) {
+                        if (j) btns[Math.log2(j & -j)].click();
+                        if (result.textContent.includes('Every vertex')) good.push(j^(j>>1));
+                    }
+                    return good;
+                }""")
+                assert successes == [2047]
+            assert page.evaluate('document.documentElement.scrollWidth') <= width
+        page.goto(test+'explore/q359.html')
+        for n in range(78,111):
+            page.locator('[data-sensor-scale="chain"]').fill(str(n))
+            blocks = list(map(int,page.locator('[data-block]:visible text').all_text_contents()))
+            assert sum(blocks) == n and blocks[0] == 11 < blocks[-1] and set(blocks) <= {11,12,13}
+            assert len(blocks) == (n-1)//11
+            assert page.inner_text('.viz output').endswith('diameter '+str(len(blocks)+1))
+        page.goto(test+'explore/q360.html')
+        for edge in ('AB', 'BC', 'CD', 'AD', 'AC', 'BD'):
+            page.click(f'[data-free="{edge}"]')
+            selected = page.locator('button[data-free][aria-pressed=true]').count()
+            assert page.inner_text('.viz output').startswith(f'{selected} edge')
+            assert page.locator('[data-freeline]:not([opacity=".36"])').count() == selected
+        assert page.evaluate('document.documentElement.scrollWidth') <= width
         for q, count in ((344, 2), (345, 5), (349, 2), (350, 2)):
             page.goto(test+f'explore/q{q}.html')
             assert page.locator('.viz button[data-panel]').count() == count

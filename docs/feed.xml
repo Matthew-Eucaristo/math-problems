@@ -2,7 +2,13 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
 <title>Proof Index · Selected guides</title><id>https://matthew-eucaristo.github.io/math-problems/feed.xml</id>
 <link rel="self" href="https://matthew-eucaristo.github.io/math-problems/feed.xml"/><link href="https://matthew-eucaristo.github.io/math-problems/"/>
-<author><name>Matthew Eucaristo</name></author><updated>2026-12-29T12:49:00Z</updated>
+<author><name>Matthew Eucaristo</name></author><updated>2026-12-29T13:30:00Z</updated>
+<entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q358.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q358.html"/><updated>2026-12-29T13:30:00Z</updated>
+<title>Every sensor matters</title><summary>Answer · Yes. The proposed proof covers every n ≥ 11. It starts with Allikvere’s example at 11, gives direct certificates through 26, joins small blocks through 77, then uses a path at every larger order. The script generates an edge list at any of these sizes.</summary></entry>
+<entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q356.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q356.html"/><updated>2026-12-29T13:30:00Z</updated>
+<title>Two edges, one set of readings</title><summary>Answer · No. For every n ≥ 3 the edge multiset dimension is infinite, as conjectured. An edge reports the distance to its nearer endpoint. The argument applies to every placement of sensors.</summary></entry>
+<entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q359.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q359.html"/><updated>2026-12-29T13:30:00Z</updated>
+<title>How far apart can the ends be?</title><summary>Answer · Diameter three is unnecessary. Every integer D ≥ 3 occurs. For D ≥ 8 the construction uses D−1 blocks on 11(D−1)+1 vertices. No smaller diameter than three works in a connected graph with at least two vertices. This gives the requested family.</summary></entry>
 <entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q350.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q350.html"/><updated>2026-12-29T12:49:00Z</updated>
 <title>An integral triple and a printed error</title><summary>Answer · There is an exact cubic criterion and an infinite family for the maximum convention of Theorem 13.5. The printed triple (7, 5, 6) fails even modulo 11. Replacing 6 by 12 gives quotient eigenvalues −12, 6 and 40.</summary></entry>
 <entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q347.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q347.html"/><updated>2026-12-29T12:49:00Z</updated>

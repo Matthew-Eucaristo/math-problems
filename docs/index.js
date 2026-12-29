@@ -130,6 +130,8 @@ function loadEntries({questions,papers},series) {
       b.setAttribute("aria-pressed",b.dataset.status===category);
     el("#summary").textContent=questions.length+" research questions and "+series.length+
       " series evaluations using one theorem. Answers include prior work with attribution. ";
+    el("#summary").append(link("Five questions about anonymous sensors", "?view=entries&q=Q356-Q360"),
+      " · ",link("Try turning off a sensor", "explore/q358.html"),". ");
     el("#summary").append(link("12 graph spectrum questions", "?view=entries&q=Q344-Q355"),
       " include a ",link("correction to a printed example", "explore/q350.html"),". ");
     el("#summary").append(link("Six results on graphs and box colorings", "?view=entries&q=Q338-Q343"),

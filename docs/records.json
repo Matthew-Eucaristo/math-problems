@@ -1,5 +1,90 @@
 [
   {
+    "id": "2607.10311",
+    "title": "Multiset resolvability parameters in graphs: A survey with new results and open problems",
+    "authors": [
+      "Mohammad Farhan",
+      "Sandi Klavžar",
+      "Dorota Kuziak",
+      "Ismael G. Yero"
+    ],
+    "date": "2026-07-11",
+    "paperVersion": 1,
+    "slug": "subdivided-complete",
+    "name": "What can anonymous sensors see after every edge is split?",
+    "revision": "ba99675a104d4d016630b518990fef5cc95b0dcd",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Split each edge of a complete graph on n ≥ 3 vertices into two edges. Can any choice of anonymous distance sensors tell every edge apart?",
+    "section": "Problem 24",
+    "answer": "No. For every n ≥ 3 the edge multiset dimension is infinite, as conjectured. An edge reports the distance to its nearer endpoint. The argument applies to every placement of sensors.",
+    "kind": "Proof",
+    "check": "The edge proof is by hand. For Q357 the finite proof enumerates degree lists and graph realizations, then rechecks distances. A separate exhaustive test compares all sensor sets for both questions through n = 6, including 2,097,152 sets at n = 6.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2607.10311"
+    ]
+  },
+  {
+    "id": "2607.28813",
+    "title": "The Multiset Dimension of Graphs: Extremal Values and King Grids",
+    "authors": [
+      "Jaan Allikvere"
+    ],
+    "date": "2026-07-30",
+    "paperVersion": 1,
+    "slug": "all-landmarks",
+    "name": "Graphs that need every vertex as a landmark",
+    "revision": "ba99675a104d4d016630b518990fef5cc95b0dcd",
+    "files": [
+      "README.md",
+      "verify.py",
+      "blocks.txt",
+      "direct.cpp",
+      "examples.txt",
+      "templates.txt"
+    ],
+    "question": "Can every vertex be indispensable as a distance sensor? Does such a graph exist at every order n ≥ 11?",
+    "section": "Problem 5.1",
+    "answer": "Yes. The proposed proof covers every n ≥ 11. It starts with Allikvere’s example at 11, gives direct certificates through 26, joins small blocks through 77, then uses a path at every larger order. The script generates an edge list at any of these sizes.",
+    "kind": "Proof",
+    "check": "Python and C++ independently checked all 134,215,680 subsets for orders 11 through 26. Python verifies three forcing blocks, all 51 templates and 2,294 remaining choices, then tests paths through order 121. The proof for larger orders is written.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2607.28813"
+    ]
+  },
+  {
+    "id": "2607.28813",
+    "title": "The Multiset Dimension of Graphs: Extremal Values and King Grids",
+    "authors": [
+      "Jaan Allikvere"
+    ],
+    "date": "2026-07-30",
+    "paperVersion": 1,
+    "slug": "landmark-growth",
+    "name": "Counting graphs that need almost every landmark",
+    "revision": "ba99675a104d4d016630b518990fef5cc95b0dcd",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "How fast do the numbers of graphs needing n or n−1 anonymous landmarks grow, when relabellings are counted just once?",
+    "section": "Problem 5.3",
+    "answer": "For each family the base-two logarithm of the count grows on the order of n². The proposed lower bound is n²/242 minus a term of order at most n log² n. The exact asymptotic count is still open here.",
+    "kind": "Partial",
+    "check": "All 64 free graphs on four positions at 11 remainders, plus 15 larger examples, have the predicted distinct and invariant distance counts from radius five on. The general proof uses the forcing blocks of Q358.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2607.28813"
+    ]
+  },
+  {
     "id": "2610.08599",
     "title": "The Distance Laplacian and Distance Signless Laplacian Spectra of C-Graphs",
     "authors": [

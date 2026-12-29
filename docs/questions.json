@@ -2,6 +2,27 @@
   "date": "2026-12-29",
   "papers": [
     {
+      "id": "2607.28813",
+      "title": "The Multiset Dimension of Graphs: Extremal Values and King Grids",
+      "authors": [
+        "Jaan Allikvere"
+      ],
+      "date": "2026-07-30",
+      "paperVersion": 1
+    },
+    {
+      "id": "2607.10311",
+      "title": "Multiset resolvability parameters in graphs: A survey with new results and open problems",
+      "authors": [
+        "Mohammad Farhan",
+        "Sandi Klavžar",
+        "Dorota Kuziak",
+        "Ismael G. Yero"
+      ],
+      "date": "2026-07-11",
+      "paperVersion": 1
+    },
+    {
       "id": "2610.08599",
       "title": "The Distance Laplacian and Distance Signless Laplacian Spectra of C-Graphs",
       "authors": [
@@ -931,6 +952,81 @@
     }
   ],
   "questions": [
+    {
+      "id": "2607.10311",
+      "version": 1,
+      "number": 356,
+      "page": 27,
+      "section": "Problem 24",
+      "group": "Graphs",
+      "round": 16,
+      "recent": true,
+      "status": "Answer",
+      "slug": "subdivided-complete",
+      "question": "Split each edge of a complete graph on n ≥ 3 vertices into two edges. Can any choice of anonymous distance sensors tell every edge apart?",
+      "why": "Count the chosen middle vertices touching each original vertex, adding one if that vertex is itself chosen. To separate the edges these scores must all differ. That forces a single pattern up to two symmetries. Two edges still return exactly the same distances.",
+      "test": "No. For every n ≥ 3 the edge multiset dimension is infinite, as conjectured. An edge reports the distance to its nearer endpoint. The argument applies to every placement of sensors."
+    },
+    {
+      "id": "2607.10311",
+      "version": 1,
+      "number": 357,
+      "page": 27,
+      "section": "After Problem 24 · vertex spectrum for k = 1",
+      "group": "Graphs",
+      "round": 16,
+      "recent": true,
+      "status": "Answer",
+      "slug": "subdivided-complete",
+      "question": "After splitting each edge of a complete graph exactly once, how many sensors can distinguish all the vertices if the readings arrive without names?",
+      "why": "Keep two lists of degrees, one for each selection status of the original vertices. Repeated sums within each pair type have room for only two possibilities. This makes a finite enumeration sufficient and explains why the 21-vertex example is unusual.",
+      "test": "The possible sensor counts are 3 for n = 3, then 3, 5 or 7 for n = 4, and 9 through 12 for n = 6. No count works for n = 5 or n ≥ 7. Here n counts original vertices. This completes the one-subdivision case of the broader question."
+    },
+    {
+      "id": "2607.28813",
+      "version": 1,
+      "number": 358,
+      "page": 7,
+      "section": "Problem 5.1",
+      "group": "Graphs",
+      "round": 16,
+      "recent": true,
+      "status": "Answer",
+      "slug": "all-landmarks",
+      "question": "Can every vertex be indispensable as a distance sensor? Does such a graph exist at every order n ≥ 11?",
+      "why": "In a small block all outside sensors add the same readings to every port. Only the full block separates its ports. Chain these blocks together and give the ends different sizes so the two directions are distinguishable.",
+      "test": "Yes. The proposed proof covers every n ≥ 11. It starts with Allikvere’s example at 11, gives direct certificates through 26, joins small blocks through 77, then uses a path at every larger order. The script generates an edge list at any of these sizes."
+    },
+    {
+      "id": "2607.28813",
+      "version": 1,
+      "number": 359,
+      "page": 7,
+      "section": "Problem 5.2 · infinite family and diameter",
+      "group": "Graphs",
+      "round": 16,
+      "recent": true,
+      "status": "Answer",
+      "slug": "all-landmarks",
+      "question": "Must almost every graph that needs all its vertices as landmarks have diameter three? Can an infinite family have growing diameter?",
+      "why": "On a path of blocks, travel from one private endpoint to the other. There is one step per gap and one additional step at each end. Looking one step short of the maximum also reveals which end has more ports.",
+      "test": "Diameter three is unnecessary. Every integer D ≥ 3 occurs. For D ≥ 8 the construction uses D−1 blocks on 11(D−1)+1 vertices. No smaller diameter than three works in a connected graph with at least two vertices. This gives the requested family."
+    },
+    {
+      "id": "2607.28813",
+      "version": 1,
+      "number": 360,
+      "page": 7,
+      "section": "Problem 5.3",
+      "group": "Graphs",
+      "round": 16,
+      "recent": true,
+      "status": "Partial",
+      "slug": "landmark-growth",
+      "question": "How fast do the numbers of graphs needing n or n−1 anonymous landmarks grow, when relabellings are counted just once?",
+      "why": "Paths of distinct lengths give each free position its own recognizable distance counts far away. All edges between the free positions can then be varied independently. Adding a single vertex also gives the second family.",
+      "test": "For each family the base-two logarithm of the count grows on the order of n². The proposed lower bound is n²/242 minus a term of order at most n log² n. The exact asymptotic count is still open here."
+    },
     {
       "id": "2610.08599",
       "version": 1,

@@ -1,5 +1,24 @@
 # Proof Index research audit · 29 December 2026
 
+## Q356–Q360 · When sensors lose their names
+
+[Five entries](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q356-Q360) cover two July 2026 papers in three notes. There are four proposed answers at the stated scope and a partial result. They share techniques. Counts of graphs, sensor sets and search states measure verification work.
+
+* [Q356 and Q357](../problems/subdivided-complete/) treat [Problem 24 and the question that follows](https://arxiv.org/pdf/2607.10311v1#page=27). The edge argument covers every original order from three up. The vertex spectrum covers the one-subdivision case only. This extends [Tables 1 and 2](https://arxiv.org/pdf/2607.10311v1#page=22) in that column. Exhaustive small checks work directly on distances as well as by degree sequences.
+* [Q358 and Q359](../problems/all-landmarks/) address [Problems 5.1 and 5.2](https://arxiv.org/pdf/2607.28813v1#page=7). Allikvere supplied the original order-11 example in [Table 1](https://arxiv.org/pdf/2607.28813v1#page=4). The note uses it as a forcing block, includes two further blocks and gives certificates at every small order. Python and C++20 separately checked the 134,215,680 subsets across orders 11–26. For 27–77, small-block forcing reduces the rest to 2,294 choices. A path handles every larger order. The diameter conclusion gives an infinite family. A structural classification of all extremizers remains open here.
+* [Q360](../problems/landmark-growth/) gives quadratic order for the logarithm of each count in [Problem 5.3](https://arxiv.org/pdf/2607.28813v1#page=7). This is a lower-bound construction and a trivial upper bound, with no claim of an exact asymptotic equivalent.
+
+We compared the source PDFs to the cited arXiv versions. We searched arXiv for multiset dimension, the edge and vertex variants, subdivisions, the authors and the extremal questions. The later [hypercube paper](https://arxiv.org/abs/2608.09983) treats a different family. Work outside this search may overlap these notes. The arguments are open for independent review. The checks are executable tests and finite certificates. No formal verification or priority is claimed.
+
+The SHA-256 values of the two source PDFs are
+
+| Source | Digest |
+|---|---|
+| 2607.10311v1 | `4f3c25c5364fa3b453687d4968c8dba7d2dd9eeacbc7d74ce25342d55148bdf1` |
+| 2607.28813v1 | `4fd417095c00e982e60b7ebf55f95af95e7a4463a80c3416d6b1964f5912e078` |
+
+Replay with `python3 -IB scripts/check_research.py subdivided-complete all-landmarks landmark-growth`. For the separate C++ test follow the instructions in [the all-landmarks note](../problems/all-landmarks/).
+
 ## Q344–Q355 · Spectra of cographs and threshold graphs
 
 [These twelve entries](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q344-Q355) cover named questions and subquestions from **four source papers, in eight proof notes**. Three papers appeared in October or November 2026. One question came from July 2025. These are proposed mathematical arguments with executable checks. Several entries share a method, and the total is not a count of independent discoveries.

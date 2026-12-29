@@ -1,5 +1,10 @@
 window.proofGuides = {
   "titles": {
+    "q356": "Two edges, one set of readings",
+    "q357": "Nine sensors among 21 vertices",
+    "q358": "Every sensor matters",
+    "q359": "How far apart can the ends be?",
+    "q360": "Six switches make 64 graphs",
     "q344": "Eight vertices break a multiplicity bound",
     "q345": "A determinant from path matchings",
     "q346": "When two binary words sound alike",
@@ -355,6 +360,17 @@ window.proofGuides = {
     "q322": "A318039 · n × 2 boards with 0, 2, 3, 4 different neighbors"
   },
   "notes": {
+    "subdivided-complete": [
+      "q356",
+      "q357"
+    ],
+    "all-landmarks": [
+      "q358",
+      "q359"
+    ],
+    "landmark-growth": [
+      "q360"
+    ],
     "cograph-dq-width": [
       "q344",
       "q345"
@@ -1145,6 +1161,27 @@ window.proofGuides = {
     ]
   },
   "daily": [
+    {
+      "key": "q358",
+      "title": "Every sensor matters",
+      "label": "Q358 · Graphs",
+      "status": "Answer",
+      "summary": "Yes. The proposed proof covers every n ≥ 11. It starts with Allikvere’s example at 11, gives direct certificates through 26, joins small blocks through 77, then uses a path at every larger order. The script generates an edge list at any of these sizes."
+    },
+    {
+      "key": "q356",
+      "title": "Two edges, one set of readings",
+      "label": "Q356 · Graphs",
+      "status": "Answer",
+      "summary": "No. For every n ≥ 3 the edge multiset dimension is infinite, as conjectured. An edge reports the distance to its nearer endpoint. The argument applies to every placement of sensors."
+    },
+    {
+      "key": "q359",
+      "title": "How far apart can the ends be?",
+      "label": "Q359 · Graphs",
+      "status": "Answer",
+      "summary": "Diameter three is unnecessary. Every integer D ≥ 3 occurs. For D ≥ 8 the construction uses D−1 blocks on 11(D−1)+1 vertices. No smaller diameter than three works in a connected graph with at least two vertices. This gives the requested family."
+    },
     {
       "key": "q350",
       "title": "An integral triple and a printed error",
