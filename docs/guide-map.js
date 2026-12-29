@@ -1,5 +1,10 @@
 window.proofGuides = {
   "titles": {
+    "q406": "One cycle and two paths per pair of hubs",
+    "q407": "The same nine hubs can require three or four weights",
+    "q408": "Nine pairs balance a star times a triangle",
+    "q409": "When equal degrees force a third sum",
+    "q410": "Seven vertices can share six weights",
     "q399": "How 29 appears in three different rows",
     "q400": "Swap two pairs to find every extension",
     "q401": "One square and one negative direction",
@@ -405,6 +410,19 @@ window.proofGuides = {
     "q322": "A318039 · n × 2 boards with 0, 2, 3, 4 different neighbors"
   },
   "notes": {
+    "even-hubs": [
+      "q406"
+    ],
+    "odd-hubs": [
+      "q407"
+    ],
+    "cycle-products": [
+      "q408",
+      "q409"
+    ],
+    "middle-graphs": [
+      "q410"
+    ],
     "lucas-first": [
       "q399"
     ],
@@ -1334,6 +1352,27 @@ window.proofGuides = {
   },
   "daily": [
     {
+      "key": "q406",
+      "title": "One cycle and two paths per pair of hubs",
+      "label": "Q406 · Graphs",
+      "status": "Answer",
+      "summary": "Three sums suffice and are necessary. Three reversals assign the pairs in just the right order to correct the extra weight at the starting hub. The construction works for every permitted alternating cycle."
+    },
+    {
+      "key": "q407",
+      "title": "The same nine hubs can require three or four weights",
+      "label": "Q407 · Graphs",
+      "status": "Partial",
+      "summary": "Four weights are exact in base order and whenever each pair has at least two paths. With a single path, the first ambiguity occurs at nine hubs, where three or four can be required. A structural classification for arbitrary orders is still missing."
+    },
+    {
+      "key": "q408",
+      "title": "Nine pairs balance a star times a triangle",
+      "label": "Q408 · Graphs",
+      "status": "Answer",
+      "summary": "Two for stars with at least two leaves and three for one leaf. The odd case follows from Lau, Shiu and Ng. The construction here covers even cycles too and extends to biregular graphs."
+    },
+    {
       "key": "q399",
       "title": "How 29 appears in three different rows",
       "label": "Q399 · OEIS",
@@ -1541,7 +1580,7 @@ window.proofGuides = {
       "title": "Which parking order is hardest to reach?",
       "label": "Q363 · Combinatorics",
       "status": "Partial",
-      "summary": "The minima for 11 to 14 cars are 1,600, 3,365, 7,326 and 15,731. There are two minimizing orders at eleven and just one at each of the next three sizes. The minimum is below 2.47ⁿ for every n. For n ≥ 15 it is at least 29,403 times 2 to the power n−15. Finding all minima for arbitrary n remains open here."
+      "summary": "The minima for 11 to 15 cars are 1,600, 3,365, 7,326, 15,731 and 33,817. There are two minimizing orders at eleven and just one at each of the next four sizes. The minimum is below 2.47ⁿ for every n. For n ≥ 16 it is at least 63,220 times 2 to the power n−16. Finding all minima for arbitrary n remains open here."
     },
     {
       "key": "q361",

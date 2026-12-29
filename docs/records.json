@@ -1,5 +1,121 @@
 [
   {
+    "id": "2610.14486",
+    "title": "Local Antimagic Chromatic Number of Middle Graph and Direct Product of Graphs",
+    "authors": [
+      "Huimin Xu",
+      "Gee-Choon Lau",
+      "Ruixue Zhang"
+    ],
+    "date": "2026-10-10",
+    "paperVersion": 1,
+    "slug": "even-hubs",
+    "name": "Three sums for an even cycle of hubs",
+    "revision": "0a1679242aa0beb1e458912039144dbd0b74d8cf",
+    "files": [
+      "README.md",
+      "verify.py",
+      "independent.py"
+    ],
+    "question": "Join each successive pair of hubs by m paths of length two, then add an alternating cycle through all hubs. For even m and even cycle length, how few vertex sums can distinguish neighbors?",
+    "section": "Problem 6.1",
+    "answer": "Three sums suffice and are necessary. Three reversals assign the pairs in just the right order to correct the extra weight at the starting hub. The construction works for every permitted alternating cycle.",
+    "kind": "Proof",
+    "check": "Direct checks cover 9,249 cycle traversals and sizes. A second calculation recovers the needed displacements for every even length through 2,000.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2610.14486"
+    ]
+  },
+  {
+    "id": "2610.14486",
+    "title": "Local Antimagic Chromatic Number of Middle Graph and Direct Product of Graphs",
+    "authors": [
+      "Huimin Xu",
+      "Gee-Choon Lau",
+      "Ruixue Zhang"
+    ],
+    "date": "2026-10-10",
+    "paperVersion": 1,
+    "slug": "odd-hubs",
+    "name": "Nine hubs and two different answers",
+    "revision": "0a1679242aa0beb1e458912039144dbd0b74d8cf",
+    "files": [
+      "README.md",
+      "verify.py",
+      "independent.py"
+    ],
+    "question": "How many different vertex sums does the same labelling problem require when the number of hubs is odd?",
+    "section": "Problem 6.2",
+    "answer": "Four weights are exact in base order and whenever each pair has at least two paths. With a single path, the first ambiguity occurs at nine hubs, where three or four can be required. A structural classification for arbitrary orders is still missing.",
+    "kind": "Partial",
+    "check": "The example uses all 27 labels. Two checks recover its sums and exclude smaller ambiguities with the proof. A further 3,702 traversals and sizes test the four-weight construction.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2610.14486"
+    ]
+  },
+  {
+    "id": "2610.14486",
+    "title": "Local Antimagic Chromatic Number of Middle Graph and Direct Product of Graphs",
+    "authors": [
+      "Huimin Xu",
+      "Gee-Choon Lau",
+      "Ruixue Zhang"
+    ],
+    "date": "2026-10-10",
+    "paperVersion": 1,
+    "slug": "cycle-products",
+    "name": "Two or three sums on a direct product",
+    "revision": "0a1679242aa0beb1e458912039144dbd0b74d8cf",
+    "files": [
+      "README.md",
+      "verify.py",
+      "independent.py"
+    ],
+    "question": "How many incident sums distinguish neighbors in the direct product of a star and an odd cycle?",
+    "section": "Problem 6.3",
+    "answer": "Two for stars with at least two leaves and three for one leaf. The odd case follows from Lau, Shiu and Ng. The construction here covers even cycles too and extends to biregular graphs.",
+    "kind": "Proof",
+    "check": "Full edge lists are checked against the definition of the direct product in 1,098 cases. A separate program checks the complementary triples through 1,000 groups and the orbits through length 500.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2610.14486"
+    ]
+  },
+  {
+    "id": "2610.14486",
+    "title": "Local Antimagic Chromatic Number of Middle Graph and Direct Product of Graphs",
+    "authors": [
+      "Huimin Xu",
+      "Gee-Choon Lau",
+      "Ruixue Zhang"
+    ],
+    "date": "2026-10-10",
+    "paperVersion": 1,
+    "slug": "middle-graphs",
+    "name": "Middle graphs of stars, paths and cycles",
+    "revision": "0a1679242aa0beb1e458912039144dbd0b74d8cf",
+    "files": [
+      "README.md",
+      "verify.py",
+      "independent.py"
+    ],
+    "question": "How few different sums can distinguish adjacent vertices in a middle graph?",
+    "section": "Problem 6.4",
+    "answer": "For a star with d ≥ 2 leaves the answer is 2d. For paths with at least two edges it is four or five, with four exact through seven edges. The odd-cycle answer is four and the known even-cycle answer is three. The general problem remains open here.",
+    "kind": "Partial",
+    "check": "The programs rebuild the middle graphs of 149 stars and 499 paths and exhaust all labellings in the first two sizes of each family. Written inequalities give the lower bounds.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2610.14486"
+    ]
+  },
+  {
     "id": "2610.05776",
     "title": "On three conjectures of Kimberling concerning the array ⌊kφⁿ⌋",
     "authors": [
@@ -963,8 +1079,8 @@
     "date": "2026-11-23",
     "paperVersion": 1,
     "slug": "parking-minimum",
-    "name": "The rarest parking orders through fourteen cars",
-    "revision": "27f5d0f094094bbd38a9fc708fc488b338979b7d",
+    "name": "The rarest parking orders through fifteen cars",
+    "revision": "0a1679242aa0beb1e458912039144dbd0b74d8cf",
     "files": [
       "README.md",
       "verify.py",
@@ -973,9 +1089,9 @@
     ],
     "question": "At each collision the incoming car takes the spot and the previous car goes to the first vacancy. Which final orders arise from the fewest preference lists?",
     "section": "Question 5.1",
-    "answer": "The minima for 11 to 14 cars are 1,600, 3,365, 7,326 and 15,731. There are two minimizing orders at eleven and just one at each of the next three sizes. The minimum is below 2.47ⁿ for every n. For n ≥ 15 it is at least 29,403 times 2 to the power n−15. Finding all minima for arbitrary n remains open here.",
+    "answer": "The minima for 11 to 15 cars are 1,600, 3,365, 7,326, 15,731 and 33,817. There are two minimizing orders at eleven and just one at each of the next four sizes. The minimum is below 2.47ⁿ for every n. For n ≥ 16 it is at least 63,220 times 2 to the power n−16. Finding all minima for arbitrary n remains open here.",
     "kind": "Partial",
-    "check": "The source table ends at ten. Two branching orders agree through fourteen. A second program visits all 6,227,020,800 permutations of thirteen cars without pruning. Python independently generates and replays every preference list for each displayed winner. These are numerical checks. The exponential bounds use counting arguments.",
+    "check": "The source table ends at ten. Two branching orders agree through fifteen. A second program visits all 6,227,020,800 permutations of thirteen cars without pruning. Python independently generates and replays every preference list for each displayed winner. These are numerical checks. The exponential bounds use counting arguments.",
     "edition": "December 2026",
     "collection": "round4",
     "sources": [

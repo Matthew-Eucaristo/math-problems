@@ -272,6 +272,28 @@ with sync_playwright() as pw:
                 if number==402:
                     assert panel.locator('circle[r="5"]').count()==(2,8,6,16)[i]
         page.goto(test+'explore/index.html')
+        for number, expected in {
+            406:['= 56','= 54','= 56','= 54'],
+            407:['Three sums','One conflict','Four sums'],
+            408:['29 + 28 = 57']*3,
+            409:['2 weights','3 weights','3 weights'],
+            410:['Six weights']*2
+        }.items():
+            page.goto(test+f'explore/q{number}.html')
+            for i,word in enumerate(expected):
+                page.locator(f'button[data-panel="{i}"]').click()
+                panel=page.locator('.vpanel:visible')
+                assert panel.count()==1 and word in panel.locator('output').text_content()
+                labels=panel.locator('svg text').all_text_contents()
+                if number==406:
+                    numbers=[int(k) for k in labels if k.isdigit()]
+                    assert numbers[0]==sum(numbers[1:])
+                if number==407:
+                    assert len(labels)==18 and len(set(labels))==(4 if i==2 else 3)
+                    assert panel.locator('line[stroke="#bd2c11"]').count()==int(i==1)
+                if number==410 and i==1:
+                    assert labels==['6','16','22','25','6','7','8']
+        page.goto(test+'explore/index.html')
         for start in range(0,len(bodies),40):
             batch = list(bodies.items())[start:start+40]
             failures = page.evaluate("""items => {

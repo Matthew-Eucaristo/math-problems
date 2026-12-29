@@ -1,5 +1,22 @@
 # Proof Index research audit · 29 December 2026
 
+## Q406–Q410 · Balancing labels on graphs
+
+[Explore the five problems](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q406-Q410) from [Xu, Lau and Zhang, §6](https://arxiv.org/pdf/2610.14486v1#page=13). Four notes give two answers, including a credited earlier result, and three partial results. These are written arguments and finite checks, without a claim of formal verification, review or priority.
+
+* [Q406](../problems/even-hubs/) treats Problem 6.1 by reversing three intervals. The source’s Theorem 3.1 concerns odd multiplicity. [Q407](../problems/odd-hubs/) uses the two cyclic orders allowed on [page 2](https://arxiv.org/pdf/2610.14486v1#page=2). The labelling with 27 edges shows that the two parameters alone cannot specify the value in Problem 6.2. The base-order case and every case with multiple connectors are settled. The remaining order dependence is only partially classified.
+* [Q408 and Q409](../problems/cycle-products/) share a construction. The star product in Problem 6.3 for odd cycle length is already implied by [Lau, Shiu and Ng, Theorem 3.18 and the discussion above it](https://arxiv.org/pdf/1805.04888v1#page=13). The note also treats even lengths, including cases beyond the sufficient conditions in the source’s §5. For Problem 6.5 the general result concerns a biregular factor, with a separate equal-degree case for cycle products.
+* [Q410](../problems/middle-graphs/) gives exact values for stars, short paths and cycles in Problem 6.4. Even cycles are credited to the paper’s Corollary 4.2. The odd case uses Q407, without counting this application as another independent proof. The bounds for longer paths are one apart.
+
+| Source | SHA-256 |
+|---|---|
+| 2610.14486v1 | `922ad589ee5a2a42666a8c9095d53a5cf01c799144967267bd1012fba0515b29` |
+| 1805.04888v1 | `53bb81120f5869ab88bf0d808c49f172fb5e797c895986f5f2ef34aee013a04d` |
+| 2112.04142v1 | `06abfdfdddda37b13a03f188af1a7edd9a8a8dad01cd06adb1f05a43d2c14a33` |
+| 2612.15117v2 | `40fc249ff2a4f6bed78d7c0256ace9c6efb01bc65a2eb01dff2a8d686cefe278` |
+
+Other comparisons include [cycle-related joins II](https://arxiv.org/pdf/2112.04142v1) and [Lau’s cut-and-merge paper](https://arxiv.org/pdf/2612.15117v2), which studies total labellings. ArXiv searches included local antimagic labelling, direct and tensor products, middle graphs, cycles and bipartite graphs. Index coverage is incomplete. Run `python3 -IB scripts/check_research.py even-hubs odd-hubs cycle-products middle-graphs` and run `python3 -IB independent.py` in each of the four directories.
+
 ## Q399–Q405 · From Lucas numbers to lattice points
 
 [Explore seven questions](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q399-Q405). Six proposed answers and one partial classification in six notes. These written arguments and finite checks have no claim of formal verification, peer review or priority.
@@ -171,7 +188,7 @@ Run `python3 -IB scripts/check_research.py hamming-odd hamming-even hamming-diam
 
 [Compare the five results](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q363-Q367). The questions come from [Clifton, Harris and Khaqan, §5](https://arxiv.org/pdf/2611.29890v1#page=27), 23 November 2026. The two rules always occupy the same spots. They can leave different cars there. M sends the newcomer to the first vacancy. B sends the old occupant there.
 
-* [Q363](../problems/parking-minimum/) is partial. The authors list minima through ten cars. The proposed extension through fourteen uses a pruned search with two branching orders. The unpruned calculation reaches thirteen. A restricted average improves the exponential upper bound in Remark 4. There is no formula for the general minimum here.
+* [Q363](../problems/parking-minimum/) is partial. The authors list minima through ten cars. The proposed extension through fifteen uses a pruned search with two branching orders. The unpruned calculation reaches thirteen. A restricted average improves the exponential upper bound in Remark 4. There is no formula for the general minimum here.
 * [Q364](../problems/parking-motzkin/) expresses the number of lists for a fixed initial run by at most twice its length in consecutive Motzkin numbers. Theorem 1.8 and its corollaries treat the first three cases.
 * [Q365](../problems/parking-displacement/) gives algorithms for arbitrary distance multisets and compares the counts for all pairs and for each fixed nonempty multiset on sufficiently long streets. The proof uses the paper’s Theorem 1.16 for B on pairs. In Theorem 1.14 on [p. 22](https://arxiv.org/pdf/2611.29890v1#page=22) the displayed count for a single distance lacks the factor n! present in the authors’ [proof on p. 23](https://arxiv.org/pdf/2611.29890v1#page=23). We use the latter normalization. The additional comparison question for varying larger multisets remains open here.
 * [Q366](../problems/parking-agreement/) gives a criterion for matching distance multisets, a recurrence by number displaced and an exponential probability bound. It uses the counts of displaced cars in the original §4.

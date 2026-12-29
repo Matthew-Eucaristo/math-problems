@@ -2,6 +2,17 @@
   "date": "2026-12-29",
   "papers": [
     {
+      "id": "2610.14486",
+      "title": "Local Antimagic Chromatic Number of Middle Graph and Direct Product of Graphs",
+      "authors": [
+        "Huimin Xu",
+        "Gee-Choon Lau",
+        "Ruixue Zhang"
+      ],
+      "date": "2026-10-10",
+      "paperVersion": 1
+    },
+    {
       "id": "2610.05776",
       "title": "On three conjectures of Kimberling concerning the array ⌊kφⁿ⌋",
       "authors": [
@@ -1142,6 +1153,81 @@
   ],
   "questions": [
     {
+      "id": "2610.14486",
+      "version": 1,
+      "number": 406,
+      "page": 13,
+      "section": "Problem 6.1",
+      "group": "Graphs",
+      "round": 28,
+      "recent": true,
+      "status": "Answer",
+      "slug": "even-hubs",
+      "question": "Join each successive pair of hubs by m paths of length two, then add an alternating cycle through all hubs. For even m and even cycle length, how few vertex sums can distinguish neighbors?",
+      "why": "Use each integer from one through the edge count once. Paired labels can make every connector sum the same, leaving only the problem of balancing the hubs.",
+      "test": "Three sums suffice and are necessary. Three reversals assign the pairs in just the right order to correct the extra weight at the starting hub. The construction works for every permitted alternating cycle."
+    },
+    {
+      "id": "2610.14486",
+      "version": 1,
+      "number": 407,
+      "page": 13,
+      "section": "Problem 6.2",
+      "group": "Graphs",
+      "round": 28,
+      "recent": true,
+      "status": "Partial",
+      "slug": "odd-hubs",
+      "question": "How many different vertex sums does the same labelling problem require when the number of hubs is odd?",
+      "why": "There are two orders in the definition. One determines the connectors and the other gives the edges of the added cycle. At nine hubs the choice between them matters.",
+      "test": "Four weights are exact in base order and whenever each pair has at least two paths. With a single path, the first ambiguity occurs at nine hubs, where three or four can be required. A structural classification for arbitrary orders is still missing."
+    },
+    {
+      "id": "2610.14486",
+      "version": 1,
+      "number": 408,
+      "page": 13,
+      "section": "Problem 6.3",
+      "group": "Graphs",
+      "round": 28,
+      "recent": true,
+      "status": "Answer",
+      "slug": "cycle-products",
+      "question": "How many incident sums distinguish neighbors in the direct product of a star and an odd cycle?",
+      "why": "The centers are connected through paths of length two. A step across one of these paths advances by two places around the cycle, which visits every index when the length is odd.",
+      "test": "Two for stars with at least two leaves and three for one leaf. The odd case follows from Lau, Shiu and Ng. The construction here covers even cycles too and extends to biregular graphs."
+    },
+    {
+      "id": "2610.14486",
+      "version": 1,
+      "number": 409,
+      "page": 13,
+      "section": "Problem 6.5",
+      "group": "Graphs",
+      "round": 28,
+      "recent": true,
+      "status": "Partial",
+      "slug": "cycle-products",
+      "question": "Which direct products have labellings with just two or three different incident sums?",
+      "why": "Giving each edge a complementary partner can balance an entire side at once. When both sides have equal degrees, using just two sums would make the edge totals inconsistent.",
+      "test": "Two weights suffice for a bipartite graph with two different constant side degrees times any positive even-regular graph. With equal positive degrees times a cycle, exactly three are needed. Other products remain beyond this result."
+    },
+    {
+      "id": "2610.14486",
+      "version": 1,
+      "number": 410,
+      "page": 13,
+      "section": "Problem 6.4",
+      "group": "Graphs",
+      "round": 28,
+      "recent": true,
+      "status": "Partial",
+      "slug": "middle-graphs",
+      "question": "How few different sums can distinguish adjacent vertices in a middle graph?",
+      "why": "Each original edge becomes a hub joined to its endpoints and to the hubs of incident edges. A leaf sees one label. A hub can see enough labels to exceed every leaf sum.",
+      "test": "For a star with d ≥ 2 leaves the answer is 2d. For paths with at least two edges it is four or five, with four exact through seven edges. The odd-cycle answer is four and the known even-cycle answer is three. The general problem remains open here."
+    },
+    {
       "id": "2610.05776",
       "version": 1,
       "number": 399,
@@ -1724,7 +1810,7 @@
       "slug": "parking-minimum",
       "question": "At each collision the incoming car takes the spot and the previous car goes to the first vacancy. Which final orders arise from the fewest preference lists?",
       "why": "Undo the last arrival at each possible vacancy. Keeping only the labels before the first gap gives a short counting rule. Even an unfinished order supplies a lower bound, so whole groups of orders can be discarded at once.",
-      "test": "The minima for 11 to 14 cars are 1,600, 3,365, 7,326 and 15,731. There are two minimizing orders at eleven and just one at each of the next three sizes. The minimum is below 2.47ⁿ for every n. For n ≥ 15 it is at least 29,403 times 2 to the power n−15. Finding all minima for arbitrary n remains open here."
+      "test": "The minima for 11 to 15 cars are 1,600, 3,365, 7,326, 15,731 and 33,817. There are two minimizing orders at eleven and just one at each of the next four sizes. The minimum is below 2.47ⁿ for every n. For n ≥ 16 it is at least 63,220 times 2 to the power n−16. Finding all minima for arbitrary n remains open here."
     },
     {
       "id": "2611.29890",
@@ -7194,6 +7280,18 @@
     }
   ],
   "releases": [
+    {
+      "round": 28,
+      "name": "Balancing labels on graphs",
+      "range": "Q406-Q410",
+      "link": "Find a cycle where the order matters",
+      "updated": "2026-12-29T20:21:00Z",
+      "picks": [
+        406,
+        407,
+        408
+      ]
+    },
     {
       "round": 27,
       "name": "From Lucas numbers to lattice points",

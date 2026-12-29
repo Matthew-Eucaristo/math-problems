@@ -22,6 +22,8 @@ problems/
 
 ### 29 December 2026
 
+[Explore Q406–Q410](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q406-Q410). [Change the cycle through nine hubs](https://matthew-eucaristo.github.io/math-problems/explore/q407.html), [pair labels to sum to 19](https://matthew-eucaristo.github.io/math-problems/explore/q408.html) and [count a star’s six weights](https://matthew-eucaristo.github.io/math-problems/explore/q410.html). Two answers including a credited earlier result, and three partial results. [Q363](https://matthew-eucaristo.github.io/math-problems/explore/q363.html) also reaches fifteen cars.
+
 [Explore Q399–Q405](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q399-Q405). [Find the first three-row hit](https://matthew-eucaristo.github.io/math-problems/explore/q399.html), [grow a Latin tableau](https://matthew-eucaristo.github.io/math-problems/explore/q400.html) and [test the odd scales](https://matthew-eucaristo.github.io/math-problems/explore/q405.html) in a six-dimensional example. Six proposed answers and a partial classification.
 
 [Explore Q396–Q398](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q396-Q398). [Trace seven four-cycles](https://matthew-eucaristo.github.io/math-problems/explore/q396.html) in a smallest example requiring six colors, [test a sharp cutoff of ten](https://matthew-eucaristo.github.io/math-problems/explore/q397.html) on an icosahedron and [match edges to colors](https://matthew-eucaristo.github.io/math-problems/explore/q398.html) in the large-degree argument.
@@ -54,7 +56,7 @@ problems/
 
 Try making a path longer in [Q323](https://matthew-eucaristo.github.io/math-problems/explore/q323.html), find exactly five bases in [Q325](https://matthew-eucaristo.github.io/math-problems/explore/q325.html), or connect graphs in [Q336](https://matthew-eucaristo.github.io/math-problems/explore/q336.html). Ten notes present **14 proposed answers and one partial result**. The [audit](docs/research-audit.md) records the prior work, remaining questions, source fingerprints and replay commands. Use SymPy 1.14.0 for the two symbolic checks.
 
-The index now contains **745 entries**. Its 403 questions include 279 answers with prior work credited, 51 partial results and 73 open questions here. One shared theorem evaluates 342 other series entries. The 243 paper notes on 152 distinct papers and the 13 companion notes overlap those entries.
+The index now contains **750 entries**. Its 408 questions include 281 answers with prior work credited, 54 partial results and 73 open questions here. One shared theorem evaluates 342 other series entries. The 247 paper notes on 153 distinct papers and the 13 companion notes overlap those entries.
 
 ### 28 December 2026
 
@@ -195,6 +197,7 @@ The [source audit](docs/research-audit.md) records the scope of verification, PD
 | [`convex-run-paths`](problems/convex-run-paths/) | How can a longer path fit in a smaller ASM poset? ([arXiv:2612.38378](https://arxiv.org/abs/2612.38378v1)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#convex-run-paths) |
 | [`cotree-mates`](problems/cotree-mates/) | Exponentially many simultaneous spectral mates for typical cographs | [Q349](https://matthew-eucaristo.github.io/math-problems/explore/q349.html) |
 | [`cry-index`](problems/cry-index/) | Arithmetic progressions in the CRY index ([arXiv:2612.15223](https://arxiv.org/abs/2612.15223)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#cry-index) |
+| [`cycle-products`](problems/cycle-products/) | Two or three sums on a direct product | [Q408](https://matthew-eucaristo.github.io/math-problems/explore/q408.html), [Q409](https://matthew-eucaristo.github.io/math-problems/explore/q409.html) |
 | [`degenerate-palettes`](problems/degenerate-palettes/) | The maximum degree suffices for large sparse B-colorings | [Q398](https://matthew-eucaristo.github.io/math-problems/explore/q398.html) |
 | [`degree-eccentricity-extrema`](problems/degree-eccentricity-extrema/) | Optimal tree diameters, positive eccentricity exponents and exact minimization ([arXiv:2612.16448](https://arxiv.org/abs/2612.16448)) | — |
 | [`degree-forcing-abelian-cayley-hosts`](problems/degree-forcing-abelian-cayley-hosts/) | Nontrivially and Strongly Degree-Forcing Graphs for Abelian Cayley Hosts (`arXiv:2611.38617`) | [`Matthew-Eucaristo/degree-forcing-abelian-cayley-hosts`](https://github.com/Matthew-Eucaristo/degree-forcing-abelian-cayley-hosts) |
@@ -208,6 +211,7 @@ The [source audit](docs/research-audit.md) records the scope of verification, PD
 | [`dow-pattern-recurrence-index-two`](problems/dow-pattern-recurrence-index-two/) | Exact Enumeration of Double Occurrence Words with Pattern Recurrence Index Two (`arXiv:2612.00880`) | [`Matthew-Eucaristo/dow-pattern-recurrence-index-two`](https://github.com/Matthew-Eucaristo/dow-pattern-recurrence-index-two) |
 | [`dual-server-classes`](problems/dual-server-classes/) | When two servers always suffice ([arXiv:2612.10822](https://arxiv.org/abs/2612.10822)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#dual-server-classes) |
 | [`esi-set-interval-graphs-poly`](problems/esi-set-interval-graphs-poly/) | Polynomial-Time Algorithm for Externally Supported Independence on Interval Graphs (`arXiv:2611.28073`) | [`Matthew-Eucaristo/esi-set-interval-graphs-poly`](https://github.com/Matthew-Eucaristo/esi-set-interval-graphs-poly) |
+| [`even-hubs`](problems/even-hubs/) | Three sums for an even cycle of hubs | [Q406](https://matthew-eucaristo.github.io/math-problems/explore/q406.html) |
 | [`excedance-order-rigidity`](problems/excedance-order-rigidity/) | Detecting order dependence at Eulerian roots ([arXiv:2612.39302](https://arxiv.org/abs/2612.39302)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#excedance-order-rigidity) |
 | [`f3-forest-edge-indifference`](problems/f3-forest-edge-indifference/) | Forests are edge indifferent over F_3 | [`Matthew-Eucaristo/f3-forest-edge-indifference`](https://github.com/Matthew-Eucaristo/f3-forest-edge-indifference) |
 | [`fano-stack`](problems/fano-stack/) | Forty-two layers from seven triples | [Q340](https://matthew-eucaristo.github.io/math-problems/explore/q340.html) |
@@ -243,6 +247,7 @@ The [source audit](docs/research-audit.md) records the scope of verification, PD
 | [`mesh-bond-bijection`](problems/mesh-bond-bijection/) | A direct bijection for right big descents ([arXiv:2612.33903](https://arxiv.org/abs/2612.33903)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#mesh-bond-bijection) |
 | [`mesh-pattern-fibers`](problems/mesh-pattern-fibers/) | Threshold series and occurrence-preserving bijections ([arXiv:2612.02532](https://arxiv.org/abs/2612.02532)) | — |
 | [`mex-color-bijection`](problems/mex-color-bijection/) | A bijection for marked partitions and two colors ([arXiv:2612.09320](https://arxiv.org/abs/2612.09320)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#mex-color-bijection) |
+| [`middle-graphs`](problems/middle-graphs/) | Middle graphs of stars, paths and cycles | [Q410](https://matthew-eucaristo.github.io/math-problems/explore/q410.html) |
 | [`minimal-join`](problems/minimal-join/) | Minimal counterexamples of unbounded volume | [Q403](https://matthew-eucaristo.github.io/math-problems/explore/q403.html) |
 | [`missing-residues`](problems/missing-residues/) | Missing integers in every residue class ([arXiv:2612.30858](https://arxiv.org/abs/2612.30858)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#missing-residues) |
 | [`mixed-parameters`](problems/mixed-parameters/) | Comparing lattice counts by replacing linear equations with quadratics | [Q401](https://matthew-eucaristo.github.io/math-problems/explore/q401.html) |
@@ -255,6 +260,7 @@ The [source audit](docs/research-audit.md) records the scope of verification, PD
 | [`non-overlapping-unidomination-thresholds`](problems/non-overlapping-unidomination-thresholds/) | Sharp Complexity Thresholds for Non-Overlapping Uni-Domination | [`Matthew-Eucaristo/non-overlapping-unidomination-thresholds`](https://github.com/Matthew-Eucaristo/non-overlapping-unidomination-thresholds) |
 | [`octal-one-counter`](problems/octal-one-counter/) | One counter decides four partizan octal games ([arXiv:2612.33204](https://arxiv.org/abs/2612.33204)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#octal-one-counter) |
 | [`odd-dilates`](problems/odd-dilates/) | Which dilations preserve effectiveness? | [Q404](https://matthew-eucaristo.github.io/math-problems/explore/q404.html), [Q405](https://matthew-eucaristo.github.io/math-problems/explore/q405.html) |
+| [`odd-hubs`](problems/odd-hubs/) | Nine hubs and two different answers | [Q407](https://matthew-eucaristo.github.io/math-problems/explore/q407.html) |
 | [`one-joined-path-trees-classification`](problems/one-joined-path-trees-classification/) | Complete Classification of Trees Formed by $1$-Joining Labeled Paths (`arXiv:2611.34794`) | [`Matthew-Eucaristo/one-joined-path-trees-classification`](https://github.com/Matthew-Eucaristo/one-joined-path-trees-classification) |
 | [`oriented-weak-coloring-gap`](problems/oriented-weak-coloring-gap/) | Unbounded Gap Between Oriented Weak Coloring Numbers and Complete $k=1$ Resolution (`arXiv:2611.33681`) | [`Matthew-Eucaristo/oriented-weak-coloring-gap`](https://github.com/Matthew-Eucaristo/oriented-weak-coloring-gap) |
 | [`ornamentation-lattice-min-chains`](problems/ornamentation-lattice-min-chains/) | Minimum Number of Maximum-Length Chains in Ornamentation Lattices (`arXiv:2611.39188`) | [`Matthew-Eucaristo/ornamentation-lattice-min-chains`](https://github.com/Matthew-Eucaristo/ornamentation-lattice-min-chains) |
@@ -262,7 +268,7 @@ The [source audit](docs/research-audit.md) records the scope of verification, PD
 | [`outerplane-six`](problems/outerplane-six/) | Six is the sharp constant for outerplanar B-coloring | [Q396](https://matthew-eucaristo.github.io/math-problems/explore/q396.html) |
 | [`parking-agreement`](problems/parking-agreement/) | When the two parking rules agree | [Q366](https://matthew-eucaristo.github.io/math-problems/explore/q366.html) |
 | [`parking-displacement`](problems/parking-displacement/) | Count parking lists with any prescribed distances | [Q365](https://matthew-eucaristo.github.io/math-problems/explore/q365.html) |
-| [`parking-minimum`](problems/parking-minimum/) | The rarest parking orders through fourteen cars | [Q363](https://matthew-eucaristo.github.io/math-problems/explore/q363.html) |
+| [`parking-minimum`](problems/parking-minimum/) | The rarest parking orders through fifteen cars | [Q363](https://matthew-eucaristo.github.io/math-problems/explore/q363.html) |
 | [`parking-motzkin`](problems/parking-motzkin/) | A fixed sum of Motzkin numbers for every initial run | [Q364](https://matthew-eucaristo.github.io/math-problems/explore/q364.html) |
 | [`parking-street`](problems/parking-street/) | What changes when there are extra parking spots? | [Q367](https://matthew-eucaristo.github.io/math-problems/explore/q367.html) |
 | [`partition-offsets`](problems/partition-offsets/) | When the partition graphs stabilize ([arXiv:2612.35794](https://arxiv.org/abs/2612.35794)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#partition-offsets) |

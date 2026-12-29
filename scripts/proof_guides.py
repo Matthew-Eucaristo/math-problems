@@ -477,7 +477,7 @@ def parking_chart(key):
 
     if key in ('363','364'):
         rare = key == '363'
-        cars = [9,8,7,11,10,6,5,13,12,2,14,4,3,1] if rare else [1,2,3]+list(range(12,3,-1))
+        cars = [10,9,8,12,11,7,6,5,14,13,2,15,4,3,1] if rare else [1,2,3]+list(range(12,3,-1))
         bars = ''
         for i,num in enumerate(cars):
             x = (i+0.5)*320/len(cars)
@@ -487,8 +487,8 @@ def parking_chart(key):
                      f'fill="{shade}" data-park-bar="{i}"/>'+label(f'{x:.2f}',y-5,num,f'data-park-label="{i}"',14))
         chart = svg('Car labels in order of final parking spot. A higher bar is a later arrival.',bars)
         if rare:
-            return (chart+slider('rare','Cars',1,14,14)
-                    +'<output>15,731 lists · one minimizing order</output>')
+            return (chart+slider('rare','Cars',1,15,15)
+                    +'<output>33,817 lists · one minimizing order</output>')
         return (chart+slider('run','Initial length k =',0,12,3)
                 +'<output>55,862 preference lists</output>')
 
@@ -1490,7 +1490,122 @@ def parity_chart(key):
     return panels(rows)
 
 
+def antimagic_chart(key):
+    def text(x,y,label,size=15):
+        return (f'<text x="{x}" y="{y}" style="font-size:{size}px;font-weight:700">'
+                f'{e(str(label))}</text>')
+
+    def node(pt,label,bg='white',r=16):
+        x,y = pt
+        return (f'<circle cx="{x}" cy="{y}" r="{r}" fill="{bg}" stroke="#385566" stroke-width="1.4"/>'
+                +text(x,y+5,label,14))
+
+    def line(a,b,ink='#648090',sw=2):
+        return (f'<line x1="{a[0]}" y1="{a[1]}" x2="{b[0]}" y2="{b[1]}" '
+                f'stroke="{ink}" stroke-width="{sw}"/>')
+
+    def panels(rows):
+        return ('<div class="vchoose">'+''.join(
+            f'<button type="button" data-panel="{i}" aria-pressed="{str(i==0).lower()}">{label}</button>'
+            for i,(label,_,_) in enumerate(rows))+'</div><div aria-live="polite">'+''.join(
+            f'<div class="vpanel"{" hidden" if i else ""}>{drawing}<output>{note}</output></div>'
+            for i,(_,drawing,note) in enumerate(rows))+'</div>')
+
+    rows = []
+    green,peach,blue,yellow = '#bfe8cd','#ffd2aa','#c8dcfc','#fce887'
+    if key == '406':
+        cycle = [1,4,2,3]
+        groups = [(6,12),(8,9),(7,10),(5,11)]
+        for i in range(4):
+            left = [25-x for x in groups[i-1]]
+            right = list(groups[i])
+            edges = [cycle[i-1],cycle[i]]+left+right
+            center = (160,108)
+            tips = [(87,24),(233,24),(26,86),(46,174),(294,86),(274,174)]
+            art = ''.join(line(center,x) for x in tips)
+            art += text(160,29,'Cycle',14)
+            art += text(160,183,'Four spokes',14)
+            art += node(center,sum(edges),green if i%2==0 else peach,25)
+            for j,(pt,x) in enumerate(zip(tips,edges)):
+                art += node(pt,x,blue if j<2 else 'white',18)
+            eq = ' + '.join(map(str,edges))+' = '+str(sum(edges))
+            rows.append(('Hub '+str(i+1),svg('Incident labels at hub '+str(i+1),art,202),
+                         f'<strong>{eq}</strong><br>Every connector has weight 25.'))
+    elif key == '407':
+        def ring(r,offset):
+            return [(160+round(r*sin((i+offset)*2*pi/9)),158-round(r*cos((i+offset)*2*pi/9))) for i in range(9)]
+        hubs,tips = ring(99,0),ring(139,0.5)
+        for j,label in enumerate(['Reordered','Base order','Repaired']):
+            seq = list(range(9)) if j else [0,3,4,5,6,1,8,7,2]
+            sums = [40,65,32,65,40,65,40,65,40] if j<2 else [51,46,47,46,47,46,47,46,47]
+            outer = ([32,40,40]+[32]*6) if j<2 else [37]*9
+            palette = dict(zip(sorted(set(sums+outer)),(green,blue,peach,yellow)))
+            art = ''
+            bad = 0
+            for i,v in enumerate(seq):
+                u = seq[i-1]
+                same = sums[u]==sums[v]
+                bad += same
+                art += line(hubs[u],hubs[v],'#bd2c11' if same else '#15644c',6 if same else 2.8)
+                art += line(hubs[i],tips[i])+line(tips[i],hubs[(i+1)%9])
+                assert outer[i] not in (sums[i],sums[(i+1)%9])
+            for p,value in zip(hubs+tips,sums+outer):
+                art += node(p,value,palette[value],15)
+            assert bad==int(j==1)
+            note = ['Three sums · no conflict','One conflict · 40 meets 40','Four sums · no conflict'][j]
+            sub = ['The inner cycle closes from hub 3 to hub 1.',
+                   'These three colors fail in base order.',
+                   'The upper-bound construction works here.'][j]
+            rows.append((label,svg(note,art,312),f'<strong>{note}</strong><br>{sub}'))
+    elif key == '408':
+        for i,group in enumerate([(9,6,14),(11,16,2),(7,4,18)]):
+            art = text(70,19,'Chosen')+text(246,19,'Paired')
+            for j,x in enumerate(group):
+                y = 53+51*j
+                art += line((70,y),(246,y))
+                art += node((70,y),x,green,20)+node((246,y),19-x,peach,20)
+                art += node((158,y),19,'white',18)
+            art += text(70,203,'Sum 29')+text(246,203,'Sum 28')
+            rows.append((f'Group {i+1}',svg('Edges in group '+str(i+1),art,216),
+                         '<strong>Each pair adds to 19</strong><br>At a hub, 29 + 28 = 57.'))
+    elif key == '409':
+        for d,f,n in [(3,2,3),(2,2,3),(2,2,4)]:
+            T = 2*d*f*n+1
+            period = 3 if n==3 else 2
+            extras = [0]*n if d!=f else [d*(1-period) if i<(n//period) else d for i in range(n)]
+            left = [d*T+x for x in extras]
+            right = [f*T]*n
+            art = text(62,19,'A side')+text(256,19,'B side')
+            for i in range(n):
+                y = 54+52*i
+                art += text(158,y+5,f'Layer {i}',14)
+                art += node((62,y),left[i],green if extras[i]>=0 else yellow,21)
+                art += node((256,y),right[i],peach,21)
+            label = f'K{f},{d} × C{n}'
+            note = f'{len(set(left+right))} weights · pairs sum to {T}'
+            sub = 'Different degrees separate the sides.' if d!=f else 'The A side uses two different sums.'
+            rows.append((label,svg(note,art,35+52*n),f'<strong>{note}</strong><br>{sub}'))
+    else:
+        assert key=='410'
+        pts = [(160,124),(160,62),(83,172),(237,172),(160,18),(38,221),(282,221)]
+        edges = [(0,1,1),(0,2,2),(0,3,3),(1,4,6),(2,5,7),(3,6,8),(1,2,4),(1,3,5),(2,3,9)]
+        sums = [sum(w for x,y,w in edges if i in (x,y)) for i in range(7)]
+        for k,caption in enumerate(['Edge labels','Vertex sums']):
+            art = ''.join(line(pts[u],pts[v]) for u,v,w in edges)
+            if not k:
+                for u,v,w in edges:
+                    mid = tuple((x+y)//2 for x,y in zip(pts[u],pts[v]))
+                    art += node(mid,w,blue,12)
+            for i,pt in enumerate(pts):
+                art += node(pt,sums[i] if k else '',green if i in (0,4) else 'white',16 if k else 7)
+            rows.append((caption,svg('Middle graph of the three-leaf star. '+caption,art,243),
+                         '<strong>Six weights on seven vertices</strong><br>The center and top leaf can share 6.'))
+    return panels(rows)
+
+
 def chart(kind, data, key):
+    if kind == 'antimagic':
+        return antimagic_chart(key)
     if kind == 'dilation':
         return parity_chart(key)
     if kind == 'rainbow':
@@ -1670,7 +1785,7 @@ def visual(key, case=None):
             return ''
         kind, data, tip = spec
         body = chart(kind, data, key)
-        heading = {'dilation':data, 'rainbow':data, 'hubs':data, 'paun':data, 'doubles':data, 'clockstory':data, 'monotone':data, 'granular':data, 'graphdeck':data, 'hamming':data, 'parking':data, 'kneser':data, 'sensors':data, 'spectral':{'matrix':'Two ways to get the same eigenvalue', 'match':'Select a matching',
+        heading = {'antimagic':data, 'dilation':data, 'rainbow':data, 'hubs':data, 'paun':data, 'doubles':data, 'clockstory':data, 'monotone':data, 'granular':data, 'graphdeck':data, 'hamming':data, 'parking':data, 'kneser':data, 'sensors':data, 'spectral':{'matrix':'Two ways to get the same eigenvalue', 'match':'Select a matching',
                     'word':'Two different starts', 'gap':'Approach the boundary', 'swap':'An exchange on 28 vertices',
                     'cubic':'Compare two triples','pair':'Two graphs on seven vertices', 'edges':'Build a graph from pairs',
                     'width':'Width and multiplicity', 'seidel':'The sharp interval'}.get(data),
