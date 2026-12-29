@@ -4,7 +4,7 @@
 
 ## Q332 · How many singular fixed points survive?
 
-List all primitive integer vectors of sup norm at most $h$ by angle. Delete each independently with fixed probability $0<q<1$, and put $p=1-q$. Count the fraction $\delta_k$ of fixed points with singularity index at least $k$ for a fixed integer $k\ge2$, using [Yang's denominator in `5.2](https://arxiv.org/abs/1605.08739). With probability tending to one each octant contains a retained interior ray, so that each consecutive retained pair gives a fixed point and its determinant gives the index. Set the ratio to zero if there are no points. Values assigned on the exceptional noncomplete fans do not affect the limit.
+List all primitive integer vectors of sup norm at most $h$ by angle. Delete each independently with fixed probability $0<q<1$, and put $p=1-q$. Count the fraction $\delta_k$ of fixed points with singularity index at least $k$ for a fixed integer $k\ge2$, using [Yang's denominator in §5.2](https://arxiv.org/abs/1605.08739). With probability tending to one each octant contains a retained interior ray, so that each consecutive retained pair gives a fixed point and its determinant gives the index. Set the ratio to zero if there are no points. Values assigned on the exceptional noncomplete fans do not affect the limit.
 
 Take the Farey triangle $\Omega=\{0<x,y\le1,\ x+y>1\}$ and use twice ordinary area as probability measure. Put $(x_0,x_1)=(x,y)$ and
 

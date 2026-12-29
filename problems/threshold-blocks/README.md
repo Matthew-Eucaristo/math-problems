@@ -1,6 +1,6 @@
 # A positive counting model for a square root
 
-**Q331.** Tejaswi Gowda, [`9, problem 5](https://arxiv.org/pdf/2612.32806v1#page=10), asks for a counting interpretation of A116986. Write $a_n$ for half the number of Boolean threshold functions on $n$ labelled inputs, allowing inessential variables. We give finite objects counted by $[x^n]\sqrt{\sum a_nx^n}$, with constant term 1. One step uses groups of four in lexicographic order. This is an explicit counting model. A natural local symmetry on those groups would be a further improvement.
+**Q331.** Tejaswi Gowda, [§9, problem 5](https://arxiv.org/pdf/2612.32806v1#page=10), asks for a counting interpretation of A116986. Write $a_n$ for half the number of Boolean threshold functions on $n$ labelled inputs, allowing inessential variables. We give finite objects counted by $[x^n]\sqrt{\sum a_nx^n}$, with constant term 1. One step uses groups of four in lexicographic order. This is an explicit counting model. A natural local symmetry on those groups would be a further improvement.
 
 ## Cut a set of cube vertices into blocks
 

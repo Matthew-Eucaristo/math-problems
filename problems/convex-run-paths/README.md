@@ -15,7 +15,7 @@ So $+++---+++$ needs order eight, but $+++----+++$ fits in order six.
 
 ## A test using just the word
 
-Write the coordinates of [`7.2](https://arxiv.org/pdf/2612.38378v1#page=10) in the order $(a,d,b,c)$. They are nonnegative integers of sum $n-2$. A point is below another when the first two coordinates are weakly larger and the last two weakly smaller. In signed coordinates $(-a,-d,b,c)$ this is ordinary coordinatewise order. Each upward cover transfers one unit from the first pair of bins to the last pair. A downward cover reverses a transfer.
+Write the coordinates of [§7.2](https://arxiv.org/pdf/2612.38378v1#page=10) in the order $(a,d,b,c)$. They are nonnegative integers of sum $n-2$. A point is below another when the first two coordinates are weakly larger and the last two weakly smaller. In signed coordinates $(-a,-d,b,c)$ this is ordinary coordinatewise order. Each upward cover transfers one unit from the first pair of bins to the last pair. A downward cover reverses a transfer.
 
 Split the word into its $r$ maximal constant runs with signed lengths $l_i$. Assign to each run a pair $(u_i,v_i)$ with $u_i$ one of $a,d$ and $v_i$ one of $b,c$. Disallow equal consecutive pairs. Start at displacement $P_0=0$ and put
 

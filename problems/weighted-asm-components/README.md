@@ -1,6 +1,6 @@
 # When do two boundary events reinforce one another?
 
-**Q324.** Proposed answer to Takeyoshi Kogiso, [`9, question (3)](https://arxiv.org/pdf/2612.38378v1#page=14). We obtain a connected-subgraph expansion for the reweighted alternating sign matrix polynomial. For positive real $u,v$ and every fixed $n\ge3$, all its two-site determinants have nonnegative coefficients in the threshold variables **if and only if** $v\ge\max(1,u)$. In particular this includes $u=\lambda,\ v=1+\lambda$ for $\lambda>0$.
+**Q324.** Proposed answer to Takeyoshi Kogiso, [§9, question (3)](https://arxiv.org/pdf/2612.38378v1#page=14). We obtain a connected-subgraph expansion for the reweighted alternating sign matrix polynomial. For positive real $u,v$ and every fixed $n\ge3$, all its two-site determinants have nonnegative coefficients in the threshold variables **if and only if** $v\ge\max(1,u)$. In particular this includes $u=\lambda,\ v=1+\lambda$ for $\lambda>0$.
 
 ## The problem in two copies
 
@@ -43,7 +43,7 @@ Use $a,b,c,d$ from Example 7.11 of the source. The seven ideals give
 
 $$H_3=1+u(a+b)+uvab+u^2ab(c+d)+u^3abcd.$$
 
-The constant coefficient of $K_{ab}$ is $u(v-u)$. The coefficient of $ab$ in $K_{cd}$ is $u^4(v-1)$. Those two terms force both inequalities. In higher orders set to zero the variable thresholds at rows three and below, and all top thresholds above three. The rows from three down are now $1,\ldots,r$ and have unit local weights where applicable. The same two coefficients survive. The expansion proves sufficiency. The sign claim concerns coefficients in $y$ for fixed positive parameters, and makes no claim of positivity as polynomials in $u,v$.
+The constant coefficient of $K_{ab}$ is $u(v-u)$. Since $K_{cd}=u^3ab(1+u(a+b)+uvab)-u^4a^2b^2$, its coefficient of $a^2b^2$ is $u^4(v-1)$. Those two terms force both inequalities. In higher orders set to zero the variable thresholds at rows three and below, and all top thresholds above three. The rows from three down are now $1,\ldots,r$ and have unit local weights where applicable. The same two coefficients survive. The expansion proves sufficiency. The sign claim concerns coefficients in $y$ for fixed positive parameters, and makes no claim of positivity as polynomials in $u,v$.
 
 ## Independent check
 
