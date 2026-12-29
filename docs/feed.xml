@@ -2,7 +2,13 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
 <title>Proof Index · Selected guides</title><id>https://matthew-eucaristo.github.io/math-problems/feed.xml</id>
 <link rel="self" href="https://matthew-eucaristo.github.io/math-problems/feed.xml"/><link href="https://matthew-eucaristo.github.io/math-problems/"/>
-<author><name>Matthew Eucaristo</name></author><updated>2026-12-29T16:00:00Z</updated>
+<author><name>Matthew Eucaristo</name></author><updated>2026-12-29T16:54:00Z</updated>
+<entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q379.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q379.html"/><updated>2026-12-29T16:54:00Z</updated>
+<title>How does a six-cycle force five vertices?</title><summary>Answer · For n ≥ 6 start at n + ⌈n/6⌉. Add one for remainders 2, 3, 4 or 5 modulo six, except at n = 9. For example, the proposed minima at 6, 9 and 15 vertices are 7, 11 and 19 edges. The paper and Davoodi settle remainders 0 and 1.</summary></entry>
+<entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q380.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q380.html"/><updated>2026-12-29T16:54:00Z</updated>
+<title>One nine-vertex block, 24 choices</title><summary>Answer · The proposed minimum is (5n + D)/4 for n ≥ 6. The correction D repeats every twelve vertices except at 6, 7 and 15. The proof gives its full table. On 27 vertices three nine-vertex blocks give 36 edges. The tempting 35-edge combination fails.</summary></entry>
+<entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q381.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q381.html"/><updated>2026-12-29T16:54:00Z</updated>
+<title>See the 32-edge construction</title><summary>Partial · For k = 7 the proposed limit is 32/23, with exactly 32a edges needed on 23a vertices. The lower bound is ⌊32n/23⌋ for n ≥ 7. This gives eventual monotonicity from six to seven. The general fixed-k question remains open here.</summary></entry>
 <entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q376.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q376.html"/><updated>2026-12-29T16:00:00Z</updated>
 <title>Why does the second tree pass?</title><summary>Answer · In each tree allow at most one vertex of degree three or more, or exactly two such vertices at distance two. Every arm can have arbitrary positive length. This also gives the rule for forests.</summary></entry>
 <entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q377.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q377.html"/><updated>2026-12-29T16:00:00Z</updated>

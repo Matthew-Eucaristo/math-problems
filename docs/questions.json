@@ -2,6 +2,24 @@
   "date": "2026-12-29",
   "papers": [
     {
+      "id": "2612.26514",
+      "title": "On the saturation number for degree-monotone paths",
+      "authors": [
+        "Žarko Ranđelović"
+      ],
+      "date": "2026-12-16",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.23384",
+      "title": "Degree-monotone path saturation with bounded average degree",
+      "authors": [
+        "Akbar Davoodi"
+      ],
+      "date": "2026-12-14",
+      "paperVersion": 1
+    },
+    {
       "id": "2612.37901",
       "title": "On the Homology of 2-Step Nilpotent Lie Algebras Indexed by Trees",
       "authors": [
@@ -1022,6 +1040,51 @@
     }
   ],
   "questions": [
+    {
+      "id": "2612.26514",
+      "version": 1,
+      "number": 379,
+      "page": 12,
+      "section": "After Problem 15 · five vertices",
+      "group": "Graphs",
+      "round": 22,
+      "recent": true,
+      "status": "Answer",
+      "slug": "monotone-five",
+      "question": "How few edges force every missing edge to create a five-vertex path with nondecreasing degrees, when no such path exists yet?",
+      "why": "After adding the edge, recompute both degrees. The six-vertex example repeats, yet the best nine-vertex block fails when combined with it. The proof explains the gap at fifteen and rules out cheaper graphs at all larger orders.",
+      "test": "For n ≥ 6 start at n + ⌈n/6⌉. Add one for remainders 2, 3, 4 or 5 modulo six, except at n = 9. For example, the proposed minima at 6, 9 and 15 vertices are 7, 11 and 19 edges. The paper and Davoodi settle remainders 0 and 1."
+    },
+    {
+      "id": "2612.26514",
+      "version": 1,
+      "number": 380,
+      "page": 12,
+      "section": "After Problem 15 · six vertices",
+      "group": "Graphs",
+      "round": 22,
+      "recent": true,
+      "status": "Answer",
+      "slug": "monotone-six",
+      "question": "What is the exact saturation number for six-vertex paths of nondecreasing degree?",
+      "why": "Take out the cubic triangles with one adjacent pair of low vertices per corner. What remains has bounded size at every cost that could beat the proposed examples. This reduces all orders to two small searches.",
+      "test": "The proposed minimum is (5n + D)/4 for n ≥ 6. The correction D repeats every twelve vertices except at 6, 7 and 15. The proof gives its full table. On 27 vertices three nine-vertex blocks give 36 edges. The tempting 35-edge combination fails."
+    },
+    {
+      "id": "2612.26514",
+      "version": 1,
+      "number": 381,
+      "page": 12,
+      "section": "Problem 15 · the case k = 7",
+      "group": "Graphs",
+      "round": 22,
+      "recent": true,
+      "status": "Partial",
+      "slug": "monotone-seven",
+      "question": "For fixed path order k, does the minimum number of edges in a degree-monotone saturated graph divided by its order tend to a limit? What happens at seven?",
+      "why": "Write three letters and two dots four times around a twenty-cycle. Each letter joins a hub. To see why the graph is efficient, count the extra edges needed to support the low-degree vertices of any competing graph.",
+      "test": "For k = 7 the proposed limit is 32/23, with exactly 32a edges needed on 23a vertices. The lower bound is ⌊32n/23⌋ for n ≥ 7. This gives eventual monotonicity from six to seven. The general fixed-k question remains open here."
+    },
     {
       "id": "2612.37901",
       "version": 1,
@@ -6670,6 +6733,18 @@
     }
   ],
   "releases": [
+    {
+      "round": 22,
+      "name": "Degree-monotone paths",
+      "range": "Q379-Q381",
+      "link": "Explore five, six and seven vertices",
+      "updated": "2026-12-29T16:54:00Z",
+      "picks": [
+        379,
+        380,
+        381
+      ]
+    },
     {
       "round": 21,
       "name": "Granular graphs",

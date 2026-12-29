@@ -1,5 +1,25 @@
 # Proof Index research audit · 29 December 2026
 
+## Q379–Q381 · Saturation for degree-monotone paths
+
+[Explore the three questions](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q379-Q381). [Ranđelović, page 12](https://arxiv.org/pdf/2612.26514v1#page=12) asks Problem 15 for general fixed path order and singles out two exact-value questions immediately afterwards. The first two entries address those exact questions. The third is one case of Problem 15. All three are proposed results. The proofs include finite checks and have no claim of peer review, formal verification or priority.
+
+* [Q379](../problems/monotone-five/) proposes all values for five vertices. The six-vertex repeating block predates the two December papers. Ranđelović and [Davoodi](https://arxiv.org/pdf/2612.23384v1#page=2) settle residues zero and one. The note rules out equality in the other residues except at order nine.
+* [Q380](../problems/monotone-six/) proposes an exact residue table for six vertices, including exceptions at orders 6, 7 and 15. Both papers obtain the asymptotic constant. Davoodi also gives the exact multiples of twelve. The residual computation separates the cost-free triangles without assuming they form disconnected blocks. A Python enumeration and an independent C++17 enumeration test the classifications and exclusions.
+* [Q381](../problems/monotone-seven/) uses the cubic-component lemma proved with Q380. The proposed limit for seven vertices is 32/23, attained at every multiple of 23. Its lower bound and Q380 imply eventual monotonicity for the step from six to seven in [Caro, Lauri and Zarb, Problem 4](https://arxiv.org/pdf/1409.5213v1#page=11). This is a corollary. Problem 15 for arbitrary path order is still open here.
+
+The versioned PDFs matched the unversioned downloads. SHA-256 checksums follow.
+
+| Source | SHA-256 |
+|---|---|
+| Ranđelović, 2612.26514v1 | `803b120f29333eb7751e0e8a9cd25a894c9bad2dfe433fb45bc7df7327cdfe97` |
+| Davoodi, 2612.23384v1 | `529f699837e15c56e3ba10e6bec6f4e67b0ae5240cd0e25b18281878fbaa8bfa` |
+| Caro, Lauri and Zarb, 1409.5213v1 | `a79405c9961839431a1299afe5a5dd725fe8e934dc0d1225f3727e31c1741ce1` |
+
+The arXiv searches paired “degree-monotone” and “degree monotone” with “saturation”, “limit” and “saturation number”. They can miss unpublished work and other terminology. Davoodi cites Z. He, DOI 10.5281/zenodo.25122257. We could not independently retrieve that preprint and rely only on Davoodi's own structural lemmas and the statements in the retrieved papers.
+
+Run `python3 -IB scripts/check_research.py monotone-five monotone-six monotone-seven` in the Math Problems repository. Each note gives its independent replay. The counts of constructions, inserted edges and tested inequalities measure verification work only.
+
 ## Q376–Q378 · Granular graphs
 
 [Explore the three questions](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q376-Q378) or [read the shared proof and exact checks](../problems/granular-graphs/). All three come from [Hanlon, Moon and Park, §6, page 15](https://arxiv.org/pdf/2612.37901v1#page=15), 22 December 2026. These are proposed answers over the complex numbers without a claim of priority, external review or formal verification.

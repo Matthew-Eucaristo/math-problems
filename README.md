@@ -22,6 +22,8 @@ problems/
 
 ### 29 December 2026
 
+[Explore Q379–Q381](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q379-Q381). Add any missing edge to see which path appears. Two notes give proposed exact minima for paths on [five](problems/monotone-five/) and [six](problems/monotone-six/) vertices. The [seven-vertex case](problems/monotone-seven/) uses a 20-cycle and three hubs to attain a limiting ratio of 32/23.
+
 [Explore Q376–Q378](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q376-Q378). Change the [distance between branch vertices](https://matthew-eucaristo.github.io/math-problems/explore/q376.html), [scores on a cycle](https://matthew-eucaristo.github.io/math-problems/explore/q377.html) or [placement of leaves](https://matthew-eucaristo.github.io/math-problems/explore/q378.html). The [proposed classification](problems/granular-graphs/) includes a graph classifier and two exact homology programs.
 
 [Explore Q372–Q375](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q372-Q375). [Recover a missing coefficient from six cards](https://matthew-eucaristo.github.io/math-problems/explore/q375.html) or [try to preserve every symmetry of a square](https://matthew-eucaristo.github.io/math-problems/explore/q374.html). Two other notes cover [averages with only real roots](https://matthew-eucaristo.github.io/math-problems/explore/q373.html) and [the only tricyclic graph with three distance eigenvalues](https://matthew-eucaristo.github.io/math-problems/explore/q372.html). See the [audit](docs/research-audit.md) for prior results, interpretation and checks.
@@ -42,7 +44,7 @@ problems/
 
 Try making a path longer in [Q323](https://matthew-eucaristo.github.io/math-problems/explore/q323.html), find exactly five bases in [Q325](https://matthew-eucaristo.github.io/math-problems/explore/q325.html), or connect graphs in [Q336](https://matthew-eucaristo.github.io/math-problems/explore/q336.html). Ten notes present **14 proposed answers and one partial result**. The [audit](docs/research-audit.md) records the prior work, remaining questions, source fingerprints and replay commands. Use SymPy 1.14.0 for the two symbolic checks.
 
-The index now contains **718 entries**. Its 376 questions include 256 answers with prior work credited, 47 partial results and 73 open questions here. One shared theorem evaluates 342 other series entries. The 218 paper notes on 141 distinct papers and the 13 companion notes overlap those entries.
+The index now contains **721 entries**. Its 379 questions include 258 answers with prior work credited, 48 partial results and 73 open questions here. One shared theorem evaluates 342 other series entries. The 221 paper notes on 142 distinct papers and the 13 companion notes overlap those entries.
 
 ### 28 December 2026
 
@@ -221,6 +223,9 @@ The [source audit](docs/research-audit.md) records the scope of verification, PD
 | [`mex-color-bijection`](problems/mex-color-bijection/) | A bijection for marked partitions and two colors ([arXiv:2612.09320](https://arxiv.org/abs/2612.09320)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#mex-color-bijection) |
 | [`missing-residues`](problems/missing-residues/) | Missing integers in every residue class ([arXiv:2612.30858](https://arxiv.org/abs/2612.30858)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#missing-residues) |
 | [`mixed-staircase`](problems/mixed-staircase/) | Equitable increasing partitions can force arbitrarily many mixed classes ([arXiv:2612.05879](https://arxiv.org/abs/2612.05879v1)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/research.html#mixed-staircase) |
+| [`monotone-five`](problems/monotone-five/) | Exact saturation for degree-monotone paths on five vertices | [Q379](https://matthew-eucaristo.github.io/math-problems/explore/q379.html) |
+| [`monotone-seven`](problems/monotone-seven/) | Seven-vertex degree-monotone paths have limiting density 32/23 | [Q381](https://matthew-eucaristo.github.io/math-problems/explore/q381.html) |
+| [`monotone-six`](problems/monotone-six/) | Exact saturation for degree-monotone paths on six vertices | [Q380](https://matthew-eucaristo.github.io/math-problems/explore/q380.html) |
 | [`multiplicative-loci`](problems/multiplicative-loci/) | How large is the locus of multiplicative tables? ([arXiv:2612.38449](https://arxiv.org/abs/2612.38449v1)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#multiplicative-loci) |
 | [`non-overlapping-unidomination-thresholds`](problems/non-overlapping-unidomination-thresholds/) | Sharp Complexity Thresholds for Non-Overlapping Uni-Domination | [`Matthew-Eucaristo/non-overlapping-unidomination-thresholds`](https://github.com/Matthew-Eucaristo/non-overlapping-unidomination-thresholds) |
 | [`octal-one-counter`](problems/octal-one-counter/) | One counter decides four partizan octal games ([arXiv:2612.33204](https://arxiv.org/abs/2612.33204)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#octal-one-counter) |

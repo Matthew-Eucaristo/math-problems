@@ -1,5 +1,93 @@
 [
   {
+    "id": "2612.26514",
+    "title": "On the saturation number for degree-monotone paths",
+    "authors": [
+      "Žarko Ranđelović"
+    ],
+    "date": "2026-12-16",
+    "paperVersion": 1,
+    "slug": "monotone-five",
+    "name": "Exact saturation for degree-monotone paths on five vertices",
+    "revision": "df9f5a516ae7c174f5f73dd617b58a9418a1450f",
+    "files": [
+      "README.md",
+      "verify.py",
+      "blocks.txt",
+      "independent.py"
+    ],
+    "question": "How few edges force every missing edge to create a five-vertex path with nondecreasing degrees, when no such path exists yet?",
+    "section": "After Problem 15 · five vertices",
+    "answer": "For n ≥ 6 start at n + ⌈n/6⌉. Add one for remainders 2, 3, 4 or 5 modulo six, except at n = 9. For example, the proposed minima at 6, 9 and 15 vertices are 7, 11 and 19 edges. The paper and Davoodi settle remainders 0 and 1.",
+    "kind": "Proof",
+    "check": "Two Python programs check the remaining finite exclusion by different enumeration and path algorithms. They also test the building blocks and cross edges at the repeated block.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.26514",
+      "2612.23384"
+    ]
+  },
+  {
+    "id": "2612.26514",
+    "title": "On the saturation number for degree-monotone paths",
+    "authors": [
+      "Žarko Ranđelović"
+    ],
+    "date": "2026-12-16",
+    "paperVersion": 1,
+    "slug": "monotone-six",
+    "name": "Exact saturation for degree-monotone paths on six vertices",
+    "revision": "df9f5a516ae7c174f5f73dd617b58a9418a1450f",
+    "files": [
+      "README.md",
+      "verify.py",
+      "blocks.txt",
+      "components.py",
+      "independent.cpp",
+      "residual.py"
+    ],
+    "question": "What is the exact saturation number for six-vertex paths of nondecreasing degree?",
+    "section": "After Problem 15 · six vertices",
+    "answer": "The proposed minimum is (5n + D)/4 for n ≥ 6. The correction D repeats every twelve vertices except at 6, 7 and 15. The proof gives its full table. On 27 vertices three nine-vertex blocks give 36 edges. The tempting 35-edge combination fails.",
+    "kind": "Proof",
+    "check": "Python and C++ check the cubic components, residual exclusions and explicit blocks. The two programs use different graph generators. One original graph can have several descriptions in either search.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.26514",
+      "2612.23384"
+    ]
+  },
+  {
+    "id": "2612.26514",
+    "title": "On the saturation number for degree-monotone paths",
+    "authors": [
+      "Žarko Ranđelović"
+    ],
+    "date": "2026-12-16",
+    "paperVersion": 1,
+    "slug": "monotone-seven",
+    "name": "Seven-vertex degree-monotone paths have limiting density 32/23",
+    "revision": "df9f5a516ae7c174f5f73dd617b58a9418a1450f",
+    "files": [
+      "README.md",
+      "verify.py",
+      "independent.py"
+    ],
+    "question": "For fixed path order k, does the minimum number of edges in a degree-monotone saturated graph divided by its order tend to a limit? What happens at seven?",
+    "section": "Problem 15 · the case k = 7",
+    "answer": "For k = 7 the proposed limit is 32/23, with exactly 32a edges needed on 23a vertices. The lower bound is ⌊32n/23⌋ for n ≥ 7. This gives eventual monotonicity from six to seven. The general fixed-k question remains open here.",
+    "kind": "Partial",
+    "check": "The counting proof uses the cubic-component lemma in Q380. The new block has 221 missing edges. An independent program checks 19,316 insertions across the block, its double and all remainders.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.26514",
+      "2612.23384"
+    ]
+  },
+  {
     "id": "2612.37901",
     "title": "On the Homology of 2-Step Nilpotent Lie Algebras Indexed by Trees",
     "authors": [

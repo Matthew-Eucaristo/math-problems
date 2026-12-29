@@ -765,7 +765,132 @@ def granular_chart(key):
             +'<output aria-live="polite">Passes · no leaves attached</output>')
 
 
+def monotone_chart(key):
+    from itertools import combinations
+    base = HERE.parent
+    if (base/'problems').exists():
+        base /= 'problems'
+    k = int(key)-374
+    slug = {5:'monotone-five', 6:'monotone-six', 7:'monotone-seven'}[k]
+    code = runpy.run_path(str(base/slug/'verify.py'))
+    if k == 5:
+        n, edges = code['blocks']()['R']
+        order = [0, 2, 3, 1, 5, 4]
+        inner = []
+    elif k == 6:
+        n, edges = code['build'](9)
+        order = [0, 1, 7, 8, 3, 2, 6, 5]
+        inner = [(4, (160, 111))]
+    else:
+        n, edges = code['block']()
+        order = list(range(20))
+        inner = [(20, (226, 115)), (21, (108, 134)), (22, (122, 214))]
+    label = [str(i) for i in range(n)]
+    if k == 7:
+        label[20:] = 'ABC'
+    height = 320 if k == 7 else 222
+    pos = dict(inner)
+    for i, v in enumerate(order):
+        theta = 2*pi*i/len(order)
+        pos[v] = (round(160+136*sin(theta)), round(height/2-(140 if k==7 else 91)*cos(theta)))
+    old = {tuple(sorted(edge)) for edge in edges}
+    missing = [z for z in combinations(range(n),2) if z not in old]
+
+    def find(added, length):
+        g = [set() for _ in range(n)]
+        for a, b in old | added:
+            g[a].add(b)
+            g[b].add(a)
+
+        def extend(seq):
+            if len(seq)==length:
+                return seq
+            i = seq[-1]
+            for j in sorted(g[i]):
+                if len(g[j])>=len(g[i]) and j not in seq:
+                    result = extend(seq+[j])
+                    if result:
+                        return result
+        for i in range(n):
+            result = extend([i])
+            if result:
+                return result
+
+    assert not find(set(), k)
+    before = find(set(), k-1)
+    paths = [find({z}, k) for z in missing]
+    assert before and all(paths)
+    degrees = [sum(i in z for z in old) for i in range(n)]
+    def pack(seq):
+        return ','.join(map(str, seq))
+
+    # Curve the extra edge around vertex labels when a straight chord
+    # would cross them. This has no effect on the path calculation.
+    def chord(a, b):
+        x, y = pos[a]
+        u, v = pos[b]
+        dist = ((x-u)**2+(y-v)**2)**.5
+        best = -1
+        for bend in (0, 32, -32, 58, -58, 92, -92, 130, -130):
+            cx = round((x+u)/2+bend*(v-y)/dist)
+            cy = round((y+v)/2+bend*(x-u)/dist)
+            def point(t):
+                return ((1-t)**2*x+2*t*(1-t)*cx+t*t*u,(1-t)**2*y+2*t*(1-t)*cy+t*t*v)
+            pts = [point(i/32) for i in range(1,32)]
+            if any(not (4<s<316 and 4<t<height-4) for s,t in pts):
+                continue
+            clear = min((s-X)**2+(t-Y)**2 for s,t in pts for i,(X,Y) in pos.items() if i not in (a,b))
+            if clear > best:
+                best, arc = clear, f'M{x} {y}Q{cx} {cy} {u} {v}'
+            if best>20**2:
+                break
+        return arc
+
+    arcs = [chord(*z) for z in missing]
+    # Pick a witness that goes through the inserted edge to start with.
+    def on_path(pair, seq):
+        return any(tuple(sorted(p))==pair for p in zip(seq,seq[1:]))
+    first = next(i for i,z in enumerate(missing) if on_path(z,paths[i]))
+    chosen = missing[first]
+    seq = paths[first]
+    ds = [d+(i in chosen) for i,d in enumerate(degrees)]
+    options = ''
+    for i, (a,b) in enumerate(missing):
+        options += (f'<option value="{i}" data-arc="{arcs[i]}" data-added="{a},{b}" data-route="{pack(paths[i])}"'
+                    +(' selected' if i==first else '')+f'>{label[a]} – {label[b]}</option>')
+    controls = (f'<div class="vchoose" style="align-items:center;margin-bottom:10px">'
+                '<button type="button" data-dm-step="-1" aria-label="Previous missing edge">←</button>'
+                f'<select aria-label="Choose one of {len(missing)} missing edges" data-dm-select '
+                'style="font:inherit;padding:7px;color:#13243a;background:white;border-radius:6px;min-height:44px;border:1px solid #91aea5">'
+                +options+'</select><button type="button" data-dm-step="1" aria-label="Next missing edge">→</button></div>'
+                '<div class="vchoose" style="margin-bottom:10px"><button type="button" data-dm-change="0" aria-pressed="false">Before</button>'
+                '<button type="button" data-dm-change="1" aria-pressed="true">After</button></div>')
+    art = ''
+    for a,b in sorted(old):
+        x,y = pos[a]
+        u,v = pos[b]
+        active = on_path((a,b),seq)
+        color,width = ('#0d6851',5) if active else ('#94aaa3',1.7)
+        art += f'<line data-dm-edge="{a},{b}" x1="{x}" y1="{y}" x2="{u}" y2="{v}" stroke="{color}" stroke-width="{width}"/>'
+    art += f'<path data-dm-chord="" d="{arcs[first]}" stroke="#b33c17" fill="none" stroke-width="5"/>'
+    for i in range(n):
+        x,y = pos[i]
+        fill = '#ffc49f' if i in chosen else ('#9bd9bb' if i in seq else 'white')
+        art += (f'<circle data-dm-node="{i}" cx="{x}" cy="{y}" r="{14 if k==7 else 16}" fill="{fill}" stroke="#285951" stroke-width="1.5"/>'
+                f'<text x="{x}" y="{y+5}" style="font-size:15px;font-weight:650">{label[i]}</text>')
+    route = ' → '.join(label[i] for i in seq)
+    scores = ' ≤ '.join(str(ds[i]) for i in seq)
+    description = f'Edge {label[chosen[0]]} to {label[chosen[1]]} added. Path {route}. Degrees {scores}.'
+    info = (f'<output aria-live="polite"><strong data-dm-route="">{route}</strong><br>'
+            f'<span data-dm-deg="">{scores}</span><br>'
+            f'<span data-dm-note="">The path uses the new edge.</span></output>')
+    return (f'<div data-dm-box="" data-degree="{pack(degrees)}" data-labels="{pack(label)}" data-before="{pack(before)}">'
+            +controls+svg(description,art,height)+info+'</div>')
+
+
 def chart(kind, data, key):
+    if kind == 'monotone':
+        return monotone_chart(key)
     if kind == 'granular':
         return granular_chart(key)
     if kind == 'graphdeck':
@@ -931,7 +1056,7 @@ def visual(key, case=None):
             return ''
         kind, data, tip = spec
         body = chart(kind, data, key)
-        heading = {'granular':data, 'graphdeck':data, 'hamming':data, 'parking':data, 'kneser':data, 'sensors':data, 'spectral':{'matrix':'Two ways to get the same eigenvalue', 'match':'Select a matching',
+        heading = {'monotone':data, 'granular':data, 'graphdeck':data, 'hamming':data, 'parking':data, 'kneser':data, 'sensors':data, 'spectral':{'matrix':'Two ways to get the same eigenvalue', 'match':'Select a matching',
                     'word':'Two different starts', 'gap':'Approach the boundary', 'swap':'An exchange on 28 vertices',
                     'cubic':'Compare two triples','pair':'Two graphs on seven vertices', 'edges':'Build a graph from pairs',
                     'width':'Width and multiplicity', 'seidel':'The sharp interval'}.get(data),

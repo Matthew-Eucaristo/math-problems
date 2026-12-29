@@ -219,6 +219,62 @@ document.addEventListener('click', event => {
   picture.querySelector('title').textContent = picture.getAttribute('aria-label');
 });
 
+// Display a checked path before and after one missing edge is added.
+(() => {
+  function show(box, added) {
+    const select = box.querySelector('[data-dm-select]');
+    const item = select.selectedOptions[0].dataset;
+    const numbers = s => s.split(',').map(Number);
+    const names = box.dataset.labels.split(',');
+    const pair = numbers(item.added);
+    const route = numbers(added ? item.route : box.dataset.before);
+    const degree = numbers(box.dataset.degree).map((d,i) => d + Number(added && pair.includes(i)));
+    const onPath = ([i,j]) => route.includes(i) && route.includes(j)
+      && Math.abs(route.indexOf(i) - route.indexOf(j)) === 1;
+    box.querySelectorAll('[data-dm-change]').forEach(b => {
+      b.setAttribute('aria-pressed', String(Boolean(Number(b.dataset.dmChange)) === added));
+    });
+    box.querySelectorAll('[data-dm-edge]').forEach(edge => {
+      const active = onPath(numbers(edge.dataset.dmEdge));
+      edge.setAttribute('stroke', active ? '#0d6851' : '#94aaa3');
+      edge.setAttribute('stroke-width', active ? '5' : '1.7');
+    });
+    box.querySelectorAll('[data-dm-node]').forEach(dot => {
+      const v = Number(dot.dataset.dmNode);
+      dot.setAttribute('fill', added && pair.includes(v) ? '#ffc49f' : route.includes(v) ? '#9bd9bb' : 'white');
+    });
+    const chord = box.querySelector('[data-dm-chord]');
+    chord.setAttribute('d', item.arc);
+    chord.style.display = added ? '' : 'none';
+    chord.setAttribute('stroke-width',onPath(pair) ? '5' : '2.8');
+    chord.setAttribute('stroke-dasharray',onPath(pair) ? 'none' : '6 5');
+    const sequence = route.map(i => names[i]).join(' → ');
+    const scores = route.map(i => degree[i]).join(' ≤ ');
+    box.querySelector('[data-dm-route]').textContent = sequence;
+    box.querySelector('[data-dm-deg]').textContent = scores;
+    box.querySelector('[data-dm-note]').textContent = !added
+      ? 'A longest path before insertion.'
+      : onPath(pair) ? 'The path uses the new edge.' : 'The new degrees suffice. This path skips the dashed edge.';
+    const action = added ? 'Edge '+pair.map(i => names[i]).join(' to ')+' added.' : 'Original graph.';
+    const svg = box.querySelector('svg');
+    svg.setAttribute('aria-label',action+' Path '+sequence+'. Degrees '+scores+'.');
+    svg.querySelector('title').textContent = svg.getAttribute('aria-label');
+  }
+  document.addEventListener('change', e => {
+    if (e.target.matches('[data-dm-select]')) show(e.target.closest('[data-dm-box]'),true);
+  });
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-dm-step],[data-dm-change]');
+    if (!b) return;
+    const box = b.closest('[data-dm-box]');
+    if (b.hasAttribute('data-dm-step')) {
+      const sel = box.querySelector('[data-dm-select]');
+      sel.selectedIndex = (sel.selectedIndex + Number(b.dataset.dmStep) + sel.length) % sel.length;
+    }
+    show(box, b.dataset.dmChange !== '0');
+  });
+})();
+
 // Distances between words and the two dimension bounds.
 (() => {
   const three = new Set([8,10,12,14,16,18,22,26,36,40]);

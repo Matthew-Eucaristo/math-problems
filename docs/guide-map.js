@@ -1,5 +1,8 @@
 window.proofGuides = {
   "titles": {
+    "q379": "How does a six-cycle force five vertices?",
+    "q380": "One nine-vertex block, 24 choices",
+    "q381": "See the 32-edge construction",
     "q376": "Why does the second tree pass?",
     "q377": "A cycle always keeps a single degree",
     "q378": "Where can a leaf change the answer?",
@@ -378,6 +381,15 @@ window.proofGuides = {
     "q322": "A318039 · n × 2 boards with 0, 2, 3, 4 different neighbors"
   },
   "notes": {
+    "monotone-five": [
+      "q379"
+    ],
+    "monotone-six": [
+      "q380"
+    ],
+    "monotone-seven": [
+      "q381"
+    ],
     "granular-graphs": [
       "q376",
       "q377",
@@ -1229,6 +1241,27 @@ window.proofGuides = {
     ]
   },
   "daily": [
+    {
+      "key": "q379",
+      "title": "How does a six-cycle force five vertices?",
+      "label": "Q379 · Graphs",
+      "status": "Answer",
+      "summary": "For n ≥ 6 start at n + ⌈n/6⌉. Add one for remainders 2, 3, 4 or 5 modulo six, except at n = 9. For example, the proposed minima at 6, 9 and 15 vertices are 7, 11 and 19 edges. The paper and Davoodi settle remainders 0 and 1."
+    },
+    {
+      "key": "q380",
+      "title": "One nine-vertex block, 24 choices",
+      "label": "Q380 · Graphs",
+      "status": "Answer",
+      "summary": "The proposed minimum is (5n + D)/4 for n ≥ 6. The correction D repeats every twelve vertices except at 6, 7 and 15. The proof gives its full table. On 27 vertices three nine-vertex blocks give 36 edges. The tempting 35-edge combination fails."
+    },
+    {
+      "key": "q381",
+      "title": "See the 32-edge construction",
+      "label": "Q381 · Graphs",
+      "status": "Partial",
+      "summary": "For k = 7 the proposed limit is 32/23, with exactly 32a edges needed on 23a vertices. The lower bound is ⌊32n/23⌋ for n ≥ 7. This gives eventual monotonicity from six to seven. The general fixed-k question remains open here."
+    },
     {
       "key": "q376",
       "title": "Why does the second tree pass?",

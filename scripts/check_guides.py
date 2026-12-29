@@ -255,6 +255,46 @@ with sync_playwright() as pw:
                     M,B = (sum(t[j]==b for t in streets) for j in range(2))
                     assert msg.startswith(f'First gap at spot {b.index(0)+1}.')
                     assert msg.endswith(f'{M} list{"s" if M!=1 else ""} under M and {B} under B.')
+        for number, order, n, m in [(379,5,6,7),(380,6,9,12),(381,7,23,32)]:
+            page.goto(test+f'explore/q{number}.html')
+            box = page.locator('[data-dm-box]')
+            assert box.locator('circle').count()==n
+            assert box.locator('line').count()==m
+            choice = box.locator('[data-dm-select]')
+            old = choice.input_value()
+            box.locator('[data-dm-step="1"]').click()
+            assert choice.input_value()!=old
+            box.locator('[data-dm-step="-1"]').click()
+            assert choice.input_value()==old
+            box.locator('[data-dm-change="0"]').click()
+            assert not box.locator('[data-dm-chord]').is_visible()
+            assert len(box.locator('[data-dm-route]').text_content().split(' → '))==order-1
+            # Exercise all choices. Reconstruct the graph from rendered
+            # edges and verify the path and degree row independently.
+            checked = box.evaluate("""box => {
+              const s = box.querySelector('select'), names = box.dataset.labels.split(',');
+              const edges = Array.from(box.querySelectorAll('line'), l => l.dataset.dmEdge.split(',').map(Number));
+              const out = [];
+              for (let i = 0; i<s.length; i++) {
+                s.selectedIndex = i;
+                s.dispatchEvent(new Event('change',{bubbles:true}));
+                const extra = s.selectedOptions[0].dataset.added.split(',').map(Number);
+                const route = box.querySelector('[data-dm-route]').textContent.split(' → ').map(x => names.indexOf(x));
+                const degrees = box.querySelector('[data-dm-deg]').textContent.split(' ≤ ').map(Number);
+                out.push([extra,route,degrees]);
+              }
+              return [edges,out];
+            }""")
+            edges = {tuple(sorted(pair)) for pair in checked[0]}
+            assert len({tuple(row[0]) for row in checked[1]})==n*(n-1)//2-m
+            for new, route, degrees in checked[1]:
+                pair = tuple(new)
+                assert 0 <= pair[0] < pair[1] < n and pair not in edges
+                after = edges | {pair}
+                assert len(route)==len(set(route))==order
+                assert all(tuple(sorted(t)) in after for t in zip(route,route[1:]))
+                assert [sum(i in t for t in after) for i in route]==degrees==sorted(degrees)
+            assert box.locator('[data-dm-chord]').is_visible()
         page.goto(test+'explore/q376.html')
         for d in range(1,7):
             page.locator(f'[data-panel="{d-1}"]').click()
