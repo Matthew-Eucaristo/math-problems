@@ -1,0 +1,17 @@
+16 place 1 bound 73305 count 0 nodes 117400931
+16 place 2 bound 73305 count 0 nodes 140964377
+16 place 3 bound 73305 count 0 nodes 185481392
+16 place 4 bound 73305 count 0 nodes 258011940
+16 place 5 bound 73305 count 0 nodes 351406683
+16 place 6 bound 73305 count 0 nodes 455749366
+16 place 7 bound 73305 count 0 nodes 559683104
+16 place 8 bound 73305 count 0 nodes 658757161
+16 place 9 bound 73305 count 0 nodes 752262349
+16 place 10 bound 73305 count 0 nodes 839610866
+16 place 11 bound 73305 count 0 nodes 915236057
+16 place 12 bound 73305 count 0 nodes 980723044
+16 place 13 bound 73305 count 1 nodes 1026997500
+11 10 9 8 13 12 7 6 5 15 14 2 16 4 3 1
+16 place 14 bound 73305 count 0 nodes 1048637224
+16 place 15 bound 73305 count 0 nodes 1052901841
+16 place 16 bound 73305 count 0 nodes 1052901841

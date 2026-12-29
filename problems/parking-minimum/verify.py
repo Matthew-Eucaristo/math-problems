@@ -4,6 +4,7 @@ from fractions import Fraction
 from functools import lru_cache
 from itertools import permutations, product
 from math import comb, factorial
+from pathlib import Path
 
 
 TABLE = [
@@ -13,7 +14,7 @@ TABLE = [
     (351,['654873219','654873291']), (726,['765984321A','76598432A1']),
     (1600,['876A954321B','876A95432B1']), (3365,['876A954B3C21']),
     (7326,['987BA654C3D21']), (15731,['987BA65DC2E431']),
-    (33817,['A98CB765ED2F431'])]
+    (33817,['A98CB765ED2F431']), (73305,['BA98DC765FE2G431'])]
 
 
 def forward(prefs):
@@ -78,7 +79,7 @@ def exhaustive(n):
             winners.add(p)
     assert total == n**n
     assert restricted == average(n)*factorial(r)*factorial(n-r)
-    assert (best,winners) == (TABLE[n][0],{tuple(int(c,16) for c in w) for w in TABLE[n][1]})
+    assert (best,winners) == (TABLE[n][0],{tuple(int(c,17) for c in w) for w in TABLE[n][1]})
     count.cache_clear()
 
 
@@ -89,22 +90,42 @@ def exp_upper(x):
             + x**15/factorial(15)/(1-x/16))
 
 
+def check_log():
+    """Check the saved partition and witness. Replay the C++ search for pruning."""
+    lines = iter(Path(__file__).with_name('search16.txt').read_text().splitlines())
+    cap, words = TABLE[16]
+    found = []
+    nodes = 0
+    for pos in range(1,17):
+        prefix, size = next(lines).split(' nodes ')
+        head, ties = prefix.split(' count ')
+        assert head == f'16 place {pos} bound {cap}'
+        assert int(size) > 0 and int(ties) >= 0
+        nodes += int(size)
+        for _ in range(int(ties)):
+            labels = list(map(int,next(lines).split()))
+            assert labels[pos-1] == 16
+            found.append(''.join('0123456789ABCDEFG'[i] for i in labels))
+    assert not list(lines) and found == words and nodes == 10_396_725_676
+
+
 def main():
     z = Fraction(2,5)
     assert exp_upper(z+exp_upper(z)-1)/z < Fraction(247,100)**2
-    assert sum(v for v,_ in TABLE) == 63220
+    assert sum(v for v,_ in TABLE) == 136525
+    check_log()
     for n,(v,words) in enumerate(TABLE[1:],1):
         if n<=8:
             exhaustive(n)
         for w in words:
-            p = tuple(int(c,16) for c in w)
+            p = tuple(int(c,17) for c in w)
             assert sorted(p) == list(range(1,n+1))
             histories = set(predecessors(p,n))
             assert len(histories) == count(n,p) == v
             assert all(forward(x)==p for x in histories)
         assert v <= average(n) < Fraction(247,100)**n
         print(n,v,' '.join(words))
-    print('All outcomes to 8, direct simulation to 7, each listed witness to 15. Run C++ for larger lower bounds.')
+    print('All outcomes to 8, direct simulation to 7, each listed witness to 16. Run C++ for larger lower bounds.')
 
 
 if __name__ == '__main__':
