@@ -1,5 +1,26 @@
 # Proof Index research audit · 29 December 2026
 
+## Q399–Q405 · From Lucas numbers to lattice points
+
+[Explore seven questions](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q399-Q405). Six proposed answers and one partial classification in six notes. These written arguments and finite checks have no claim of formal verification, peer review or priority.
+
+* [Q399](../problems/lucas-first/) proves the minimum in [Ashburn, Conjecture 15](https://arxiv.org/pdf/2610.05776v1#page=7) for every number of rows from two on. The source proves that the proposed Lucas number works and checks the minimum through ten. The note generalizes both the hit and minimality arguments to all positive integral parameters.
+* [Q400](../problems/latin-stair/) proves the enumeration in [Daugherty et al., Conjecture 6.3](https://arxiv.org/pdf/2610.29291v1#page=12). The extra criterion covers shapes with repeated shortest row. Compare [Chow and Fan, Proposition 7](https://arxiv.org/pdf/math/0205288v1#page=12) and the source’s Theorem 3.2. The general wide partition conjecture remains open here.
+* [Q401](../problems/mixed-parameters/) treats [Clarke, Conjecture 8.5](https://arxiv.org/pdf/2610.17988v1#page=38) via mixed degrees and the paper’s Lemma 7.3. The consequence for Remark 8.9 is confined to involutions. [Q402](../problems/fixed-polygon/) excludes the obstruction in [Question 6.7](https://arxiv.org/pdf/2610.17988v1#page=27). This improves the dimension bound in Question 6.8 without determining the minimum.
+* [Q403](../problems/minimal-join/) refutes the three conditions of [Question 6.6](https://arxiv.org/pdf/2610.17988v1#page=27) using the construction attributed to Ziegler in [Example 9.2](https://arxiv.org/pdf/2610.17988v1#page=40). The note supplies an inclusion-minimality argument, an explicit simplex and a family. Earlier counterexamples by Chalmers, Clarke and Ziegler are discussed in Clarke §9 and in [the work on rational simplices and cross-polytopes](https://arxiv.org/pdf/2610.41529v2#page=1). The comparison with the independent preprints is through these sources.
+* [Q404 and Q405](../problems/odd-dilates/) share one note. The odd case of [Conjecture 8.7](https://arxiv.org/pdf/2610.17988v1#page=39) follows by coefficient selection. The even result is credited to [Stapledon, Theorems 1.4–1.5](https://arxiv.org/pdf/2311.17273v3#page=3). The answer to Question 8.8 is partial. Clarke’s Example 5.6 gives precisely the odd scales starting at three by exact polynomial interpolation. The general finite cutoff uses Q401.
+
+| Source | SHA-256 |
+|---|---|
+| 2610.05776v1 | `3598f412bf41b5594597356abea3aa92a7154b21cd615f77801e9d7aacf01036` |
+| 2610.29291v1 | `01622265a2d1dc917af966d9b34b6773729148c2d2174485873d3acab148b1e9` |
+| math/0205288v1 | `73870f6ee82ed3b84c66c08eac5e2ab76cbed81287ec81c05c42795e82da46ae` |
+| 2610.17988v1 | `ae0e90ad42ea400711b6a41f5779c473aa493374ce3cc1a500c3713f2cceb8e5` |
+| 2610.41529v2 | `59483d1a7dee4132ebede791b3ce4ac7eb19c21cc09ba819b54bfe3c74e6738b` |
+| 2311.17273v3 | `44f2b4e01cbd43f325a797f856487d7d09c70025538a4ae8eca1d2f57b709aca` |
+
+Searches on arXiv included A358359, Kimberling, Lucas numbers, wide partitions, Latin tableaux, equivariant Ehrhart theory, effectiveness, polynomiality and dilations. Results indexed under other terms or outside arXiv may be missing. Run `python3 -IB scripts/check_research.py lucas-first latin-stair mixed-parameters fixed-polygon minimal-join odd-dilates` and run `python3 -IB independent.py` within each of these six directories.
+
 ## Q396–Q398 · Coloring edges and counting neighbors
 
 [Explore the three questions](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q396-Q398). Three proposed answers, with no claim of priority, peer review or formal verification.

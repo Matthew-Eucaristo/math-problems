@@ -1365,7 +1365,134 @@ def rainbow_chart(key):
              '<span>Edges 1, 2 and 3 all need A or B. At least two would have to share.</span></output></div>')
 
 
+def parity_chart(key):
+    def text(x,y,label):
+        return f'<text x="{x}" y="{y}" style="font-weight:700">{label}</text>'
+
+    def rect(x,y,w,h,bg='#fff'):
+        return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" '
+                f'fill="{bg}" stroke="#537a7c" stroke-width="1.3"/>')
+
+    def panels(rows):
+        return ('<div class="vchoose">'+''.join(
+            f'<button type="button" data-panel="{i}" aria-pressed="{str(i==0).lower()}">{label}</button>'
+            for i,(label,_,_) in enumerate(rows))+'</div><div aria-live="polite">'+''.join(
+            f'<div class="vpanel"{" hidden" if i else ""}>{drawing}<output>{note}</output></div>'
+            for i,(_,drawing,note) in enumerate(rows))+'</div>')
+
+    def characters(u,v,extra):
+        art = text(72,21,'Dimension')+text(246,21,'Trace')
+        for x,value in [(72,u),(246,v)]:
+            art += rect(x-64,31,128,40)+text(x,56,f'{value:,}')
+            art += f'<path d="M{x} 71V90L160 113" fill="none" stroke="#537a7c" stroke-width="2"/>'
+        a = (u-v)//2
+        assert u-v==2*a
+        art += rect(65,106,190,44,'#c3edd7' if a>=0 else '#ffcfb1')
+        art += text(160,133,f'Sign copies  {a:,}')
+        return (svg(f'Dimension {u}, trace {v}, sign multiplicity {a}.',art,155),
+                f'<strong>({u:,} − {v:,}) / 2 = {a:,}</strong><br>'+extra)
+
+    rows = []
+    if key == '399':
+        from math import isqrt
+        for c,count in [(1,3),(1,2),(1,4),(1,5),(2,3),(2,4)]:
+            m = 4*count-5
+            P,L = [0,1],[2,c]
+            for _ in range(m):
+                for seq in [P,L]:
+                    seq.append(c*seq[-1]+seq[-2])
+            def entry(i,k):
+                return (k*L[i]+isqrt((k*P[i])**2*(c*c+4)))//2
+            N = L[m]
+            hits = []
+            for i in range(1,m+1):
+                lo,hi = 0,N+1
+                while hi-lo>1:
+                    k = (lo+hi)//2
+                    if entry(i,k)<=N:
+                        lo = k
+                    else:
+                        hi = k
+                if entry(i,lo)==N:
+                    hits.append((i,lo))
+            assert len(hits)==count and entry(m+1,1)>N
+            art = text(47,18,'Row')+text(158,18,'Multiplier')+text(269,18,'Entry')
+            for j,(i,k) in enumerate(hits):
+                y = 30+j*39
+                art += rect(9,y,76,33,'#d4eee1')+text(47,y+22,i)
+                art += rect(96,y,124,33)+text(158,y+22,f'{k:,}')
+                art += rect(231,y,76,33,'#ffdfbe')+text(269,y+22,f'{N:,}')
+            label = ('Gold' if c==1 else 'Silver')+' · '+str(count)
+            rows.append((label,svg(f'The {count} rows containing {N}',art,31+39*count),
+                         f'<strong>First hit in {count} rows · {N:,}</strong><br>Lucas index {m} for c = {c}'))
+    elif key == '400':
+        for j,label in enumerate(['Start','Left','Right','Both']):
+            top = ([5,6] if j%2 else [6,5])+[4,3]+([1,2] if j>1 else [2,1])
+            grid = [top,[4,1,5,2,3],[2,4,3,1],[1,3,2],[3,2,1]]
+            art = ''
+            for r,row in enumerate(grid):
+                assert sorted(row)==list(range(1,len(row)+1))
+                for k,a in enumerate(row):
+                    assert all(grid[h][k]!=a for h in range(r))
+                    x,y = 14+49*k,5+43*r
+                    bg = 'white' if r else ['#bfe4cd','#bfe4cd','#e4eaf0','#e4eaf0','#ffd9ba','#ffd9ba'][k]
+                    art += rect(x,y,44,38,bg)+text(x+22,y+24,a)
+            art += text(235,151,'144 × 4')+text(235,191,'576 fillings')
+            rows.append((label,svg('Top row '+' '.join(map(str,top)),art,224),
+                         f'<strong>Extension {j+1} of 4</strong><br>The two middle entries stay fixed.'))
+    elif key == '401':
+        for k,(a,b,words) in enumerate([(1,1,'The constant 1 stays fixed.'),
+                                        (2,0,'A changes sign and C stays fixed.'),
+                                        (1,1,'The square of A stays fixed.')]):
+            rows.append((f'Degree {k}',*characters(a,b,words)))
+        rows = [rows[1],rows[0],rows[2]]
+    elif key == '402':
+        for k in [1,2,3,4]:
+            scale = 42
+            x0,y0 = 33,194
+            x1,x2 = x0+k*scale//2,x0+3*k*scale//2
+            yt = y0-scale*k
+            art = f'<rect x="{x1}" y="{yt}" width="{scale*k}" height="{scale*k}" fill="#def0e4"/>'
+            for y in (yt,y0):
+                art += f'<path d="M{x1} {y}H{x2}" stroke="#0e6a53" stroke-width="3"/>'
+            ink = '#a64318' if k%2 else '#0e6a53'
+            dash = '6 4' if k%2 else 'none'
+            for x in (x1,x2):
+                art += (f'<path d="M{x} {yt}V{y0}" stroke="{ink}" stroke-width="3" '
+                        f'stroke-dasharray="{dash}"/>')
+            count = 0
+            for j in range(5):
+                for i in range(7):
+                    x,y = x0+i*scale,y0-j*scale
+                    on = (x in (x1,x2) and yt<=y<=y0) or (y in (yt,y0) and x1<=x<=x2)
+                    count += int(on)
+                    ink = '#123c36' if on else '#98aaa9'
+                    art += f'<circle cx="{x}" cy="{y}" r="{5 if on else 2.3}" fill="{ink}"/>'
+            assert count==(2 if k%2 else 4)*k
+            rows.append((f'×{k}',svg(f'{count} lattice points on the boundary',art,212),
+                         f'<strong>{count} boundary points · {count//k} per unit of scale</strong><br>'
+                         +('Both vertical lines miss the grid.' if k%2 else 'All four sides meet the grid.')))
+    elif key == '403':
+        h = [1,2,6,9,7,8,6,1]
+        trace = [1,0,6,-1,9,0,4,1]
+        for k in [4,2,3,5,6]:
+            extra = 'One negative copy rules out effectiveness.' if k==4 else 'The sign test passes at this degree.'
+            rows.append((f'Degree {k}',*characters(h[k],trace[k],extra)))
+    elif key == '404':
+        for k in [1,3,5,7,9]:
+            a,b = k*k+2*k-2,k
+            rows.append((f'×{k}',*characters(a,b,f'The diagonal has {k+1} fixed lattice points.')))
+    else:
+        assert key=='405'
+        for k,u,v in [(1,0,2),(3,728,26),(5,10725,83),(7,65759,187),(9,262830,352)]:
+            extra = 'Fails in degree two.' if k==1 else 'The other six degrees also pass.'
+            rows.append((f'×{k}',*characters(u,v,extra)))
+    return panels(rows)
+
+
 def chart(kind, data, key):
+    if kind == 'dilation':
+        return parity_chart(key)
     if kind == 'rainbow':
         return rainbow_chart(key)
     if kind == 'hubs':
@@ -1543,7 +1670,7 @@ def visual(key, case=None):
             return ''
         kind, data, tip = spec
         body = chart(kind, data, key)
-        heading = {'rainbow':data, 'hubs':data, 'paun':data, 'doubles':data, 'clockstory':data, 'monotone':data, 'granular':data, 'graphdeck':data, 'hamming':data, 'parking':data, 'kneser':data, 'sensors':data, 'spectral':{'matrix':'Two ways to get the same eigenvalue', 'match':'Select a matching',
+        heading = {'dilation':data, 'rainbow':data, 'hubs':data, 'paun':data, 'doubles':data, 'clockstory':data, 'monotone':data, 'granular':data, 'graphdeck':data, 'hamming':data, 'parking':data, 'kneser':data, 'sensors':data, 'spectral':{'matrix':'Two ways to get the same eigenvalue', 'match':'Select a matching',
                     'word':'Two different starts', 'gap':'Approach the boundary', 'swap':'An exchange on 28 vertices',
                     'cubic':'Compare two triples','pair':'Two graphs on seven vertices', 'edges':'Build a graph from pairs',
                     'width':'Width and multiplicity', 'seidel':'The sharp interval'}.get(data),

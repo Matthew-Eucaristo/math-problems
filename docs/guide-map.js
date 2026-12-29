@@ -1,5 +1,12 @@
 window.proofGuides = {
   "titles": {
+    "q399": "How 29 appears in three different rows",
+    "q400": "Swap two pairs to find every extension",
+    "q401": "One square and one negative direction",
+    "q402": "When two sides miss every lattice point",
+    "q403": "What goes wrong in degree four",
+    "q404": "Scaling a square with a diagonal mirror",
+    "q405": "One exceptional scale in six dimensions",
     "q396": "Why a square and three fans need six colors",
     "q397": "A degree-three point with three neighbors of degree ten",
     "q398": "When three edges compete for two colors",
@@ -398,6 +405,25 @@ window.proofGuides = {
     "q322": "A318039 · n × 2 boards with 0, 2, 3, 4 different neighbors"
   },
   "notes": {
+    "lucas-first": [
+      "q399"
+    ],
+    "latin-stair": [
+      "q400"
+    ],
+    "mixed-parameters": [
+      "q401"
+    ],
+    "fixed-polygon": [
+      "q402"
+    ],
+    "minimal-join": [
+      "q403"
+    ],
+    "odd-dilates": [
+      "q404",
+      "q405"
+    ],
     "outerplane-six": [
       "q396"
     ],
@@ -1307,6 +1333,27 @@ window.proofGuides = {
     ]
   },
   "daily": [
+    {
+      "key": "q399",
+      "title": "How 29 appears in three different rows",
+      "label": "Q399 · OEIS",
+      "status": "Answer",
+      "summary": "For v ≥ 2 it is the Lucas number at index 4v − 5. The answer is unchanged for at least v rows. The same proof gives the corresponding record for every positive integer parameter in x² = cx + 1."
+    },
+    {
+      "key": "q400",
+      "title": "Swap two pairs to find every extension",
+      "label": "Q400 · Combinatorics",
+      "status": "Answer",
+      "summary": "For k ≥ 5 the count is 9 × 4^(k − 3). There are 144 fillings at five and each extension has four choices. A separate construction handles wide shapes where only the shortest length may repeat."
+    },
+    {
+      "key": "q403",
+      "title": "What goes wrong in degree four",
+      "label": "Q403 · Geometry & numbers",
+      "status": "Answer",
+      "summary": "No to all three. A nine-dimensional join has 12 points, volume 40 and quadratic coefficient six. Its sign multiplicity at degree four is −1. In dimension 13 the volume can be arbitrarily large."
+    },
     {
       "key": "q396",
       "title": "Why a square and three fans need six colors",

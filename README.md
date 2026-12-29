@@ -22,6 +22,8 @@ problems/
 
 ### 29 December 2026
 
+[Explore Q399–Q405](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q399-Q405). [Find the first three-row hit](https://matthew-eucaristo.github.io/math-problems/explore/q399.html), [grow a Latin tableau](https://matthew-eucaristo.github.io/math-problems/explore/q400.html) and [test the odd scales](https://matthew-eucaristo.github.io/math-problems/explore/q405.html) in a six-dimensional example. Six proposed answers and a partial classification.
+
 [Explore Q396–Q398](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q396-Q398). [Trace seven four-cycles](https://matthew-eucaristo.github.io/math-problems/explore/q396.html) in a smallest example requiring six colors, [test a sharp cutoff of ten](https://matthew-eucaristo.github.io/math-problems/explore/q397.html) on an icosahedron and [match edges to colors](https://matthew-eucaristo.github.io/math-problems/explore/q398.html) in the large-degree argument.
 
 [Explore Q393–Q395](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q393-Q395). [Borrow a third color](https://matthew-eucaristo.github.io/math-problems/explore/q393.html) to swap two rows in eight moves, or [compare two weighted graphs](https://matthew-eucaristo.github.io/math-problems/explore/q395.html) as the winner changes at 15 vertices. A [partial result for bounded width](problems/narrow-recoloring/) leaves planar graphs open.
@@ -52,7 +54,7 @@ problems/
 
 Try making a path longer in [Q323](https://matthew-eucaristo.github.io/math-problems/explore/q323.html), find exactly five bases in [Q325](https://matthew-eucaristo.github.io/math-problems/explore/q325.html), or connect graphs in [Q336](https://matthew-eucaristo.github.io/math-problems/explore/q336.html). Ten notes present **14 proposed answers and one partial result**. The [audit](docs/research-audit.md) records the prior work, remaining questions, source fingerprints and replay commands. Use SymPy 1.14.0 for the two symbolic checks.
 
-The index now contains **738 entries**. Its 396 questions include 273 answers with prior work credited, 50 partial results and 73 open questions here. One shared theorem evaluates 342 other series entries. The 237 paper notes on 149 distinct papers and the 13 companion notes overlap those entries.
+The index now contains **745 entries**. Its 403 questions include 279 answers with prior work credited, 51 partial results and 73 open questions here. One shared theorem evaluates 342 other series entries. The 243 paper notes on 152 distinct papers and the 13 companion notes overlap those entries.
 
 ### 28 December 2026
 
@@ -212,6 +214,7 @@ The [source audit](docs/research-audit.md) records the scope of verification, PD
 | [`farey-density`](problems/farey-density/) | Counting gaps in a thinned fan and pairing two kinds of rays ([arXiv:2612.35329](https://arxiv.org/abs/2612.35329v1)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#farey-density) |
 | [`fault-tolerant-visibility`](problems/fault-tolerant-visibility/) | Two tests for fault-tolerant visibility ([arXiv:2612.20000](https://arxiv.org/abs/2612.20000)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#fault-tolerant-visibility) |
 | [`first-layer-gap`](problems/first-layer-gap/) | The first failure of the layer bound with three rows | [Q343](https://matthew-eucaristo.github.io/math-problems/explore/q343.html) |
+| [`fixed-polygon`](problems/fixed-polygon/) | A missing line rules out the three-dimensional obstruction | [Q402](https://matthew-eucaristo.github.io/math-problems/explore/q402.html) |
 | [`flow-reconfiguration-zk-to-k`](problems/flow-reconfiguration-zk-to-k/) | Group-to-Integer Flow Reconfiguration Connectivity for $k \le 5$ and Sharpness of Single-Step Edge Lifting at $k \ge 6$ | [`Matthew-Eucaristo/flow-reconfiguration-zk-to-k`](https://github.com/Matthew-Eucaristo/flow-reconfiguration-zk-to-k) |
 | [`frobenius-joint`](problems/frobenius-joint/) | Frobenius number and genus after adjoining a gap ([arXiv:2612.38981](https://arxiv.org/abs/2612.38981)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#frobenius-joint) |
 | [`good-vertex-edge-ideal-regularity`](problems/good-vertex-edge-ideal-regularity/) | Good-Vertex Regularity Bounds and Higher-Degree Obstruction (`arXiv:2611.40114`) | [`Matthew-Eucaristo/good-vertex-edge-ideal-regularity`](https://github.com/Matthew-Eucaristo/good-vertex-edge-ideal-regularity) |
@@ -231,14 +234,18 @@ The [source audit](docs/research-audit.md) records the scope of verification, PD
 | [`kneser-triples`](problems/kneser-triples/) | Nine missing triples and one more | [Q362](https://matthew-eucaristo.github.io/math-problems/explore/q362.html) |
 | [`landmark-growth`](problems/landmark-growth/) | Counting graphs that need almost every landmark | [Q360](https://matthew-eucaristo.github.io/math-problems/explore/q360.html) |
 | [`laplacian-extensions`](problems/laplacian-extensions/) | A diameter path determines a Laplacian extension ([arXiv:2612.21768](https://arxiv.org/abs/2612.21768)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#laplacian-extensions) |
+| [`latin-stair`](problems/latin-stair/) | Four ways to grow a Latin tableau | [Q400](https://matthew-eucaristo.github.io/math-problems/explore/q400.html) |
 | [`line-graph-randic-two-ninths-bound`](problems/line-graph-randic-two-ninths-bound/) | Simple-Graph Counterexamples and a $2/9$ Upper Bound for the Claw-Free Randic Problem (`arXiv:2612.04870`) | [`Matthew-Eucaristo/line-graph-randic-two-ninths-bound`](https://github.com/Matthew-Eucaristo/line-graph-randic-two-ninths-bound) |
 | [`linkstones-split`](problems/linkstones-split/) | A winning strategy for LinkStones on split graphs ([arXiv:2612.31793](https://arxiv.org/abs/2612.31793)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#linkstones-split) |
 | [`litt-two-reversals`](problems/litt-two-reversals/) | Two changes of lead in Litt’s game ([arXiv:2612.29309](https://arxiv.org/abs/2612.29309)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#litt-two-reversals) |
+| [`lucas-first`](problems/lucas-first/) | The first number in v rows of a golden-ratio array | [Q399](https://matthew-eucaristo.github.io/math-problems/explore/q399.html) |
 | [`markov-counter`](problems/markov-counter/) | Six matrices need 104 factors to get a positive column | [Q392](https://matthew-eucaristo.github.io/math-problems/explore/q392.html) |
 | [`mesh-bond-bijection`](problems/mesh-bond-bijection/) | A direct bijection for right big descents ([arXiv:2612.33903](https://arxiv.org/abs/2612.33903)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#mesh-bond-bijection) |
 | [`mesh-pattern-fibers`](problems/mesh-pattern-fibers/) | Threshold series and occurrence-preserving bijections ([arXiv:2612.02532](https://arxiv.org/abs/2612.02532)) | — |
 | [`mex-color-bijection`](problems/mex-color-bijection/) | A bijection for marked partitions and two colors ([arXiv:2612.09320](https://arxiv.org/abs/2612.09320)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#mex-color-bijection) |
+| [`minimal-join`](problems/minimal-join/) | Minimal counterexamples of unbounded volume | [Q403](https://matthew-eucaristo.github.io/math-problems/explore/q403.html) |
 | [`missing-residues`](problems/missing-residues/) | Missing integers in every residue class ([arXiv:2612.30858](https://arxiv.org/abs/2612.30858)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#missing-residues) |
+| [`mixed-parameters`](problems/mixed-parameters/) | Comparing lattice counts by replacing linear equations with quadratics | [Q401](https://matthew-eucaristo.github.io/math-problems/explore/q401.html) |
 | [`mixed-staircase`](problems/mixed-staircase/) | Equitable increasing partitions can force arbitrarily many mixed classes ([arXiv:2612.05879](https://arxiv.org/abs/2612.05879v1)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/research.html#mixed-staircase) |
 | [`monotone-five`](problems/monotone-five/) | Exact saturation for degree-monotone paths on five vertices | [Q379](https://matthew-eucaristo.github.io/math-problems/explore/q379.html) |
 | [`monotone-seven`](problems/monotone-seven/) | Seven-vertex degree-monotone paths have limiting density 32/23 | [Q381](https://matthew-eucaristo.github.io/math-problems/explore/q381.html) |
@@ -247,6 +254,7 @@ The [source audit](docs/research-audit.md) records the scope of verification, PD
 | [`narrow-recoloring`](problems/narrow-recoloring/) | Sharp recoloring thresholds for graphs of bounded width | [Q394](https://matthew-eucaristo.github.io/math-problems/explore/q394.html) |
 | [`non-overlapping-unidomination-thresholds`](problems/non-overlapping-unidomination-thresholds/) | Sharp Complexity Thresholds for Non-Overlapping Uni-Domination | [`Matthew-Eucaristo/non-overlapping-unidomination-thresholds`](https://github.com/Matthew-Eucaristo/non-overlapping-unidomination-thresholds) |
 | [`octal-one-counter`](problems/octal-one-counter/) | One counter decides four partizan octal games ([arXiv:2612.33204](https://arxiv.org/abs/2612.33204)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#octal-one-counter) |
+| [`odd-dilates`](problems/odd-dilates/) | Which dilations preserve effectiveness? | [Q404](https://matthew-eucaristo.github.io/math-problems/explore/q404.html), [Q405](https://matthew-eucaristo.github.io/math-problems/explore/q405.html) |
 | [`one-joined-path-trees-classification`](problems/one-joined-path-trees-classification/) | Complete Classification of Trees Formed by $1$-Joining Labeled Paths (`arXiv:2611.34794`) | [`Matthew-Eucaristo/one-joined-path-trees-classification`](https://github.com/Matthew-Eucaristo/one-joined-path-trees-classification) |
 | [`oriented-weak-coloring-gap`](problems/oriented-weak-coloring-gap/) | Unbounded Gap Between Oriented Weak Coloring Numbers and Complete $k=1$ Resolution (`arXiv:2611.33681`) | [`Matthew-Eucaristo/oriented-weak-coloring-gap`](https://github.com/Matthew-Eucaristo/oriented-weak-coloring-gap) |
 | [`ornamentation-lattice-min-chains`](problems/ornamentation-lattice-min-chains/) | Minimum Number of Maximum-Length Chains in Ornamentation Lattices (`arXiv:2611.39188`) | [`Matthew-Eucaristo/ornamentation-lattice-min-chains`](https://github.com/Matthew-Eucaristo/ornamentation-lattice-min-chains) |

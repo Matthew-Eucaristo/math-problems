@@ -251,6 +251,27 @@ with sync_playwright() as pw:
             else:
                 assert marks.count('●')==8+stage
         page.goto(test+'explore/index.html')
+        for number, expected in {
+            399:['29','4','199','1,364','478','16,238'],
+            400:['1 of 4','2 of 4','3 of 4','4 of 4'],
+            401:['= 1','= 0','= 0'],
+            402:['2 boundary','8 boundary','6 boundary','16 boundary'],
+            403:['= -1','= 0','= 5','= 4','= 1'],
+            404:['= 0','= 5','= 14','= 27','= 44'],
+            405:['= -1','= 351','= 5,321','= 32,786','= 131,239']
+        }.items():
+            page.goto(test+f'explore/q{number}.html')
+            assert page.locator('button[data-panel]').count()==len(expected)
+            for i,hint in enumerate(expected):
+                page.locator(f'button[data-panel="{i}"]').click()
+                panel=page.locator('.vpanel:visible')
+                assert panel.count()==1 and hint in panel.locator('output').text_content()
+                if number==400:
+                    cells=panel.locator('svg text').all_text_contents()[:6]
+                    assert ''.join(cells)==('654321','564321','654312','564312')[i]
+                if number==402:
+                    assert panel.locator('circle[r="5"]').count()==(2,8,6,16)[i]
+        page.goto(test+'explore/index.html')
         for start in range(0,len(bodies),40):
             batch = list(bodies.items())[start:start+40]
             failures = page.evaluate("""items => {

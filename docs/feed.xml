@@ -2,7 +2,13 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
 <title>Proof Index · Selected guides</title><id>https://matthew-eucaristo.github.io/math-problems/feed.xml</id>
 <link rel="self" href="https://matthew-eucaristo.github.io/math-problems/feed.xml"/><link href="https://matthew-eucaristo.github.io/math-problems/"/>
-<author><name>Matthew Eucaristo</name></author><updated>2026-12-29T19:19:00Z</updated>
+<author><name>Matthew Eucaristo</name></author><updated>2026-12-29T19:56:00Z</updated>
+<entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q399.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q399.html"/><updated>2026-12-29T19:56:00Z</updated>
+<title>How 29 appears in three different rows</title><summary>Answer · For v ≥ 2 it is the Lucas number at index 4v − 5. The answer is unchanged for at least v rows. The same proof gives the corresponding record for every positive integer parameter in x² = cx + 1.</summary></entry>
+<entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q400.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q400.html"/><updated>2026-12-29T19:56:00Z</updated>
+<title>Swap two pairs to find every extension</title><summary>Answer · For k ≥ 5 the count is 9 × 4^(k − 3). There are 144 fillings at five and each extension has four choices. A separate construction handles wide shapes where only the shortest length may repeat.</summary></entry>
+<entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q403.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q403.html"/><updated>2026-12-29T19:56:00Z</updated>
+<title>What goes wrong in degree four</title><summary>Answer · No to all three. A nine-dimensional join has 12 points, volume 40 and quadratic coefficient six. Its sign multiplicity at degree four is −1. In dimension 13 the volume can be arbitrarily large.</summary></entry>
 <entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q396.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q396.html"/><updated>2026-12-29T19:19:00Z</updated>
 <title>Why a square and three fans need six colors</title><summary>Answer · The sharp constant is six. A 13-vertex example needs six colors at degree five. A finite induction covers six through eight colors at any graph order, and the paper gives the bound from nine up.</summary></entry>
 <entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q397.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q397.html"/><updated>2026-12-29T19:19:00Z</updated>

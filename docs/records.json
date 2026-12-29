@@ -1,5 +1,172 @@
 [
   {
+    "id": "2610.05776",
+    "title": "On three conjectures of Kimberling concerning the array ⌊kφⁿ⌋",
+    "authors": [
+      "Alex Ashburn"
+    ],
+    "date": "2026-10-05",
+    "paperVersion": 1,
+    "slug": "lucas-first",
+    "name": "The first number in v rows of a golden-ratio array",
+    "revision": "07317e58a859741c8e7c549e63d6ce7774693d30",
+    "files": [
+      "README.md",
+      "verify.py",
+      "independent.py"
+    ],
+    "question": "What is the smallest positive integer that appears in exactly v rows of the array of multiples of powers of the golden ratio, rounded down?",
+    "section": "Conjecture 15",
+    "answer": "For v ≥ 2 it is the Lucas number at index 4v − 5. The answer is unchanged for at least v rows. The same proof gives the corresponding record for every positive integer parameter in x² = cx + 1.",
+    "kind": "Proof",
+    "check": "One program generates all 27 records up to two million for c from 1 to 12. A second checks 128 records and 40,000 complete row sets using exact comparisons.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2610.05776"
+    ]
+  },
+  {
+    "id": "2610.29291",
+    "title": "Counting and constructing Latin tableaux",
+    "authors": [
+      "Spencer Daugherty",
+      "Michaela Fahnestock",
+      "Shawn Huxtable",
+      "Michael Larson",
+      "Nourah Al Munayes",
+      "Storey Peacock"
+    ],
+    "date": "2026-10-21",
+    "paperVersion": 1,
+    "slug": "latin-stair",
+    "name": "Four ways to grow a Latin tableau",
+    "revision": "07317e58a859741c8e7c549e63d6ce7774693d30",
+    "files": [
+      "README.md",
+      "verify.py",
+      "independent.py"
+    ],
+    "question": "How many Latin tableaux have row lengths decreasing from k to three, followed by another row of length three?",
+    "section": "Conjecture 6.3",
+    "answer": "For k ≥ 5 the count is 9 × 4^(k − 3). There are 144 fillings at five and each extension has four choices. A separate construction handles wide shapes where only the shortest length may repeat.",
+    "kind": "Proof",
+    "check": "Direct counting gives 589,824 at eleven. Two programs also compare the construction with dominance for 16,384 shapes and find 10,416 wide ones.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2610.29291"
+    ]
+  },
+  {
+    "id": "2610.17988",
+    "title": "The equivariant Ehrhart theory of polytopes with order-two symmetries: Part II",
+    "authors": [
+      "Oliver Clarke"
+    ],
+    "date": "2026-10-13",
+    "paperVersion": 1,
+    "slug": "mixed-parameters",
+    "name": "Comparing lattice counts by replacing linear equations with quadratics",
+    "revision": "07317e58a859741c8e7c549e63d6ce7774693d30",
+    "files": [
+      "README.md",
+      "verify.py",
+      "independent.py"
+    ],
+    "question": "Do both proposed coefficient bounds hold between the ordinary and fixed-point counting polynomials for a lattice polytope with a symmetry of order two?",
+    "section": "Conjecture 8.5",
+    "answer": "Yes. Mixing linear equations and invariant quadratics gives both inequalities. The excess in each degree is twice a dimension. For a polynomial numerator the equivariant volume is also a permutation character.",
+    "kind": "Proof",
+    "check": "The proof uses the paper’s description of common zero sets. Two tests cover 5,792 invariant boxes and a rational row reduction for the reflected square.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2610.17988"
+    ]
+  },
+  {
+    "id": "2610.17988",
+    "title": "The equivariant Ehrhart theory of polytopes with order-two symmetries: Part II",
+    "authors": [
+      "Oliver Clarke"
+    ],
+    "date": "2026-10-13",
+    "paperVersion": 1,
+    "slug": "fixed-polygon",
+    "name": "A missing line rules out the three-dimensional obstruction",
+    "revision": "07317e58a859741c8e7c549e63d6ce7774693d30",
+    "files": [
+      "README.md",
+      "verify.py",
+      "independent.py"
+    ],
+    "question": "In dimension three and type (2, 0, 1), can the equivariant numerator be polynomial while an obstructing face is present?",
+    "section": "Question 6.7",
+    "answer": "No. At odd scales the boundary loses a positive amount per unit of scale. Reciprocity turns that loss into a linear coefficient gap forbidden by polynomiality. The least possible counterexample dimension for involutions rises to four or higher.",
+    "kind": "Proof",
+    "check": "Direct counts cover 9,546 half-grid polygons. A separate test checks the supporting line argument on 7,260 segments.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2610.17988"
+    ]
+  },
+  {
+    "id": "2610.17988",
+    "title": "The equivariant Ehrhart theory of polytopes with order-two symmetries: Part II",
+    "authors": [
+      "Oliver Clarke"
+    ],
+    "date": "2026-10-13",
+    "paperVersion": 1,
+    "slug": "minimal-join",
+    "name": "Minimal counterexamples of unbounded volume",
+    "revision": "07317e58a859741c8e7c549e63d6ce7774693d30",
+    "files": [
+      "README.md",
+      "verify.py",
+      "independent.py"
+    ],
+    "question": "Must a minimal counterexample to effectiveness have n + 2 lattice points, volume four and a zero quadratic coefficient?",
+    "section": "Question 6.6",
+    "answer": "No to all three. A nine-dimensional join has 12 points, volume 40 and quadratic coefficient six. Its sign multiplicity at degree four is −1. In dimension 13 the volume can be arbitrarily large.",
+    "kind": "Proof",
+    "check": "The construction uses a join credited to Ziegler. Parallelepiped counts and direct lattice slices give the same coefficients. The volume extension is checked for 499 parameters.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2610.17988"
+    ]
+  },
+  {
+    "id": "2610.17988",
+    "title": "The equivariant Ehrhart theory of polytopes with order-two symmetries: Part II",
+    "authors": [
+      "Oliver Clarke"
+    ],
+    "date": "2026-10-13",
+    "paperVersion": 1,
+    "slug": "odd-dilates",
+    "name": "Which dilations preserve effectiveness?",
+    "revision": "07317e58a859741c8e7c549e63d6ce7774693d30",
+    "files": [
+      "README.md",
+      "verify.py",
+      "independent.py"
+    ],
+    "question": "If every coefficient of the equivariant Ehrhart numerator is a genuine representation, does this remain true after every positive integer dilation?",
+    "section": "Conjecture 8.7",
+    "answer": "Yes. Coefficient selection proves the odd case, while the even case follows from Stapledon’s invariant triangulations. The same argument shows that the effective odd scales are closed under odd multiples.",
+    "kind": "Proof",
+    "check": "The odd-scale formula is tested both by subsampling lattice counts and by extracting coefficients of geometric sums. A second calculation starts from the eight vertices in Example 5.6.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2610.17988"
+    ]
+  },
+  {
     "id": "2610.37497",
     "title": "Bounds for B-coloring planar and outerplanar graphs",
     "authors": [

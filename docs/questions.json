@@ -2,6 +2,38 @@
   "date": "2026-12-29",
   "papers": [
     {
+      "id": "2610.05776",
+      "title": "On three conjectures of Kimberling concerning the array ⌊kφⁿ⌋",
+      "authors": [
+        "Alex Ashburn"
+      ],
+      "date": "2026-10-05",
+      "paperVersion": 1
+    },
+    {
+      "id": "2610.29291",
+      "title": "Counting and constructing Latin tableaux",
+      "authors": [
+        "Spencer Daugherty",
+        "Michaela Fahnestock",
+        "Shawn Huxtable",
+        "Michael Larson",
+        "Nourah Al Munayes",
+        "Storey Peacock"
+      ],
+      "date": "2026-10-21",
+      "paperVersion": 1
+    },
+    {
+      "id": "2610.17988",
+      "title": "The equivariant Ehrhart theory of polytopes with order-two symmetries: Part II",
+      "authors": [
+        "Oliver Clarke"
+      ],
+      "date": "2026-10-13",
+      "paperVersion": 1
+    },
+    {
       "id": "2610.37497",
       "title": "Bounds for B-coloring planar and outerplanar graphs",
       "authors": [
@@ -1109,6 +1141,111 @@
     }
   ],
   "questions": [
+    {
+      "id": "2610.05776",
+      "version": 1,
+      "number": 399,
+      "page": 7,
+      "section": "Conjecture 15",
+      "group": "OEIS",
+      "round": 27,
+      "recent": true,
+      "status": "Answer",
+      "slug": "lucas-first",
+      "question": "What is the smallest positive integer that appears in exactly v rows of the array of multiples of powers of the golden ratio, rounded down?",
+      "why": "The number 29 appears in rows 1, 3 and 7. Knowing those three positions leaves a harder question. Why can no smaller number occur three times?",
+      "test": "For v ≥ 2 it is the Lucas number at index 4v − 5. The answer is unchanged for at least v rows. The same proof gives the corresponding record for every positive integer parameter in x² = cx + 1."
+    },
+    {
+      "id": "2610.29291",
+      "version": 1,
+      "number": 400,
+      "page": 12,
+      "section": "Conjecture 6.3",
+      "group": "Combinatorics",
+      "round": 27,
+      "recent": true,
+      "status": "Answer",
+      "slug": "latin-stair",
+      "question": "How many Latin tableaux have row lengths decreasing from k to three, followed by another row of length three?",
+      "why": "Each row must use the first few integers once each and each column must avoid repeats. The next longer row looks harder to fill, yet it always has two independent choices at its ends.",
+      "test": "For k ≥ 5 the count is 9 × 4^(k − 3). There are 144 fillings at five and each extension has four choices. A separate construction handles wide shapes where only the shortest length may repeat."
+    },
+    {
+      "id": "2610.17988",
+      "version": 1,
+      "number": 401,
+      "page": 38,
+      "section": "Conjecture 8.5",
+      "group": "Geometry & numbers",
+      "round": 27,
+      "recent": true,
+      "status": "Answer",
+      "slug": "mixed-parameters",
+      "question": "Do both proposed coefficient bounds hold between the ordinary and fixed-point counting polynomials for a lattice polytope with a symmetry of order two?",
+      "why": "A reflected square can have a rational trace series. Replacing one linear equation with a quadratic turns it into a polynomial and lets us count a genuine space in each degree.",
+      "test": "Yes. Mixing linear equations and invariant quadratics gives both inequalities. The excess in each degree is twice a dimension. For a polynomial numerator the equivariant volume is also a permutation character."
+    },
+    {
+      "id": "2610.17988",
+      "version": 1,
+      "number": 402,
+      "page": 27,
+      "section": "Question 6.7",
+      "group": "Geometry & numbers",
+      "round": 27,
+      "recent": true,
+      "status": "Answer",
+      "slug": "fixed-polygon",
+      "question": "In dimension three and type (2, 0, 1), can the equivariant numerator be polynomial while an obstructing face is present?",
+      "why": "Project onto the plane fixed by the symmetry. An obstruction would leave at least one polygon side empty of lattice points, with consequences for the entire line through that side.",
+      "test": "No. At odd scales the boundary loses a positive amount per unit of scale. Reciprocity turns that loss into a linear coefficient gap forbidden by polynomiality. The least possible counterexample dimension for involutions rises to four or higher."
+    },
+    {
+      "id": "2610.17988",
+      "version": 1,
+      "number": 403,
+      "page": 27,
+      "section": "Question 6.6",
+      "group": "Geometry & numbers",
+      "round": 27,
+      "recent": true,
+      "status": "Answer",
+      "slug": "minimal-join",
+      "question": "Must a minimal counterexample to effectiveness have n + 2 lattice points, volume four and a zero quadratic coefficient?",
+      "why": "Keeping the fixed section forces both endpoints of each of two unit edges, so the reflected square in a join cannot be shrunk. The other factor controls the volume.",
+      "test": "No to all three. A nine-dimensional join has 12 points, volume 40 and quadratic coefficient six. Its sign multiplicity at degree four is −1. In dimension 13 the volume can be arbitrarily large."
+    },
+    {
+      "id": "2610.17988",
+      "version": 1,
+      "number": 404,
+      "page": 39,
+      "section": "Conjecture 8.7",
+      "group": "Geometry & numbers",
+      "round": 27,
+      "recent": true,
+      "status": "Answer",
+      "slug": "odd-dilates",
+      "question": "If every coefficient of the equivariant Ehrhart numerator is a genuine representation, does this remain true after every positive integer dilation?",
+      "why": "Dilation keeps every m-th lattice count. For odd m the same operation can be applied to the numerator after multiplying it by geometric sums of genuine representations.",
+      "test": "Yes. Coefficient selection proves the odd case, while the even case follows from Stapledon’s invariant triangulations. The same argument shows that the effective odd scales are closed under odd multiples."
+    },
+    {
+      "id": "2610.17988",
+      "version": 1,
+      "number": 405,
+      "page": 39,
+      "section": "Question 8.8",
+      "group": "Geometry & numbers",
+      "round": 27,
+      "recent": true,
+      "status": "Partial",
+      "slug": "odd-dilates",
+      "question": "Which sets of odd scales can give effective dilates of an invariant lattice polytope?",
+      "why": "Even scales always work. The proposed dichotomy for odd scales predicts that one failure should force all of them to fail.",
+      "test": "The odd set is empty for a nonpolynomial numerator and cofinite otherwise. Clarke’s Example 5.6 gives exactly the odd scales from three on, disproving the dichotomy. The full list of possible sets is unresolved."
+    },
     {
       "id": "2610.37497",
       "version": 1,
@@ -7057,6 +7194,18 @@
     }
   ],
   "releases": [
+    {
+      "round": 27,
+      "name": "From Lucas numbers to lattice points",
+      "range": "Q399-Q405",
+      "link": "Swap a pair and test a symmetry",
+      "updated": "2026-12-29T19:56:00Z",
+      "picks": [
+        399,
+        400,
+        403
+      ]
+    },
     {
       "round": 26,
       "name": "Coloring edges and counting neighbors",
