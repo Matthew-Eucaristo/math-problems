@@ -1274,7 +1274,100 @@ def hub_chart(key):
             +'Both radii are rounded to four decimals.</output></div>')
 
 
+def rainbow_chart(key):
+    def text(x,y,label,attrs=''):
+        return f'<text x="{x}" y="{y}" style="font-weight:700" {attrs}>{label}</text>'
+
+    def controls(mode,items,active=0):
+        return '<div class="vchoose">'+''.join(
+            f'<button type="button" data-{mode}="{i}" aria-pressed="{str(i==active).lower()}">{t}</button>'
+            for i,t in items)+'</div>'
+
+    def node(x,y,label,bg,attrs='',r=11):
+        return (f'<circle cx="{x}" cy="{y}" r="{r}" fill="{bg}" stroke="#285265" '
+                f'stroke-width="1.5" {attrs}/>'+text(x,y+5,label))
+
+    def edge(a,b,attrs='',c='#587487',sw=2):
+        return (f'<line x1="{a[0]}" y1="{a[1]}" x2="{b[0]}" y2="{b[1]}" '
+                f'stroke="{c}" stroke-width="{sw}" {attrs}/>')
+
+    if key == '396':
+        from itertools import combinations
+        from json import dumps
+        points = [(44,70),(93,30),(159,15),(224,30),(269,70),(295,119),(305,169),
+                  (295,218),(269,269),(224,309),(159,323),(93,309),(44,269)]
+        names = ['A','1','2','3','B','5','6','7','C','9','10','11','D']
+        ends = [(i,i+1) for i in range(12)]+[(0,12),(0,2),(0,3),(0,4),(4,6),(6,8),
+                                             (4,8),(8,12),(9,12),(10,12)]
+        labels = [4,1,5,3,4,3,4,3,4,3,2,4,3,0,2,1,2,1,0,2,0,1]
+        inks = ['#14714f','#2860ac','#9c4800','#933b81','#404445','#a02b27']
+        rings = []
+        for a,b,c,d in combinations(range(13),4):
+            ids = [(a,b),(b,c),(c,d),(a,d)]
+            if all(pair in ends for pair in ids):
+                order = [ends.index(pair) for pair in ids]
+                rings.append([' → '.join(names[i] for i in (a,b,c,d,a)),order])
+        rings.sort(key=lambda rec:rec[0]!='A → B → C → D → A')
+        assert len(rings)==7 and all(len({labels[j] for j in ids})==4 for _,ids in rings)
+        art = ''.join(edge(points[u],points[v],f'data-cycle-color="{c}"',inks[c],4)
+                      for (u,v),c in zip(ends,labels))
+        for i,(x,y) in enumerate(points):
+            art += node(x,y,names[i],'#c6e9d3' if i%4==0 else 'white')
+        art += text(156,146,'22 edges','data-cycle-text=""')
+        art += text(156,176,'6 colors','data-cycle-text=""')
+        art += text(156,206,'7 four-cycles','data-cycle-text=""')
+        return (f'<div data-cycle-rings="{e(dumps(rings,ensure_ascii=False))}">'
+                +controls('cycle-go',[(0,'All'),(1,'Square'),(2,'First fan'),(7,'Last fan')])
+                +svg('The 13 vertices in boundary order. The central square is ABCD.',art,340)
+                +'<label>Trace one four-cycle<input type="range" min="0" max="7" value="0" '
+                 'aria-valuetext="All edges" data-cycle-step></label>'
+                +'<output aria-live="polite"><strong>All edges · six colors</strong><br>'
+                 '<span>Choose a cycle to read its colors in order.</span></output></div>')
+
+    if key == '397':
+        center = (160,150)
+        corners = [(160+round(136*sin(i*2*pi/5)),150-round(131*cos(i*2*pi/5))) for i in range(5)]
+        art = ''
+        inside = ''
+        labels = ''
+        for i,p in enumerate(corners):
+            q = corners[(i+1)%5]
+            art += edge(p,q)+edge(p,center)
+            pos = tuple(round((x+y+z)/3) for x,y,z in zip(center,p,q))
+            inside += ''.join(edge(pos,a,'','#a65528',2.5) for a in (p,q,center))
+            labels += node(*pos,3,'#ffe1ac',r=13)
+        art += '<g data-face-spokes>'+inside+labels+'</g>'
+        for p in [center]+corners:
+            art += node(*p,10,'#e9ebef','data-face-node=""',17)
+        return ('<div data-face-ring>'+controls('face-mode',[(0,'Original'),(9,'Cutoff 9'),(10,'Cutoff 10')],9)
+                +svg('Five centers of degree three, each surrounded by three vertices of degree ten.',art,285)
+                +'<output aria-live="polite"><strong>0 of 3 neighbors qualify.</strong><br>'
+                 '<span>All old vertices have degree ten. There are no vertices of degree four or five.</span>'
+                 '</output></div>')
+
+    assert key=='398'
+    art = ''
+    for j,name in enumerate('ABCDE'):
+        art += text(91+49*j,23,name)
+    for i,row in enumerate(('AB','AB','AB','CD')):
+        y = 55+46*i
+        art += text(33,y+5,'Edge '+str(i+1))
+        for j,c in enumerate('ABCDE'):
+            x = 91+49*j
+            chosen = c in row
+            fill = '#ffedce' if chosen and i<3 else 'white' if j<4 else '#e8ebed'
+            art += (f'<rect x="{x-19}" y="{y-19}" width="38" height="38" rx="5" '
+                    f'fill="{fill}" stroke="#8da0a8" data-hall-square="{i}{j}"/>')
+            art += text(x,y+5,'●' if chosen else '×' if j==4 else '·',f'data-hall-mark="{i}{j}"')
+    return ('<div data-hall-demo>'+controls('hall-stage',[(0,'Blocked'),(1,'Allow C'),(2,'Match')])
+            +svg('The first three edges can only use A and B. Edge four can use C or D. E is taken.',art,219)
+            +'<output aria-live="polite"><strong>3 edges, only 2 colors</strong><br>'
+             '<span>Edges 1, 2 and 3 all need A or B. At least two would have to share.</span></output></div>')
+
+
 def chart(kind, data, key):
+    if kind == 'rainbow':
+        return rainbow_chart(key)
     if kind == 'hubs':
         return hub_chart(key)
     if kind == 'paun':
@@ -1450,7 +1543,7 @@ def visual(key, case=None):
             return ''
         kind, data, tip = spec
         body = chart(kind, data, key)
-        heading = {'hubs':data, 'paun':data, 'doubles':data, 'clockstory':data, 'monotone':data, 'granular':data, 'graphdeck':data, 'hamming':data, 'parking':data, 'kneser':data, 'sensors':data, 'spectral':{'matrix':'Two ways to get the same eigenvalue', 'match':'Select a matching',
+        heading = {'rainbow':data, 'hubs':data, 'paun':data, 'doubles':data, 'clockstory':data, 'monotone':data, 'granular':data, 'graphdeck':data, 'hamming':data, 'parking':data, 'kneser':data, 'sensors':data, 'spectral':{'matrix':'Two ways to get the same eigenvalue', 'match':'Select a matching',
                     'word':'Two different starts', 'gap':'Approach the boundary', 'swap':'An exchange on 28 vertices',
                     'cubic':'Compare two triples','pair':'Two graphs on seven vertices', 'edges':'Build a graph from pairs',
                     'width':'Width and multiplicity', 'seidel':'The sharp interval'}.get(data),

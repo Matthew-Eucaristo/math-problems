@@ -217,6 +217,40 @@ with sync_playwright() as pw:
         page.locator('[data-radius-go="14"]').click()
         assert 'clique wins' in page.locator('[data-radius-result]').text_content()
         page.goto(test+'explore/index.html')
+        page.goto(test+'explore/q396.html')
+        rings=page.locator('[data-cycle-rings]').evaluate("""root=>{
+          const slider=root.querySelector('input');
+          return [1,2,3,4,5,6,7].map(k=>{
+            slider.value=k;
+            slider.dispatchEvent(new Event('input',{bubbles:true}));
+            return [root.querySelector('output strong').textContent,
+              Array.from(root.querySelectorAll('[data-cycle-color][opacity="1"]'),el=>Number(el.dataset.cycleColor)),
+              root.querySelector('output span').textContent];
+          });
+        }""")
+        assert len({r[0] for r in rings})==7 and rings[0][0]=='A → B → C → D → A'
+        for path,colors,detail in rings:
+            assert len(colors)==len(set(colors))==4
+            assert sorted(int(c) for c in detail if c.isdigit())==sorted(colors)
+        page.locator('[data-cycle-go="0"]').click()
+        assert page.locator('[data-cycle-color][opacity="1"]').count()==22
+        page.goto(test+'explore/q397.html')
+        for step in [10,0,9]:
+            page.locator(f'[data-face-mode="{step}"]').click()
+            assert page.locator('[data-face-node]+text').all_text_contents()==[('10' if step else '5')]*6
+            assert page.locator('[data-face-spokes]').get_attribute('visibility')==('visible' if step else 'hidden')
+            assert {0:'12 vertices',9:'0 of 3',10:'3 of 3'}[step] in page.locator('[data-face-ring] output').text_content()
+        page.goto(test+'explore/q398.html')
+        for stage in [1,2,0]:
+            page.locator(f'[data-hall-stage="{stage}"]').click()
+            marks=page.locator('[data-hall-mark]').all_text_contents()
+            assert len(marks)==20 and marks[4::5]==['×']*4
+            assert marks[12]==('·','●','C')[stage]
+            if stage==2:
+                assert marks[::6]==list('ABCD')
+            else:
+                assert marks.count('●')==8+stage
+        page.goto(test+'explore/index.html')
         for start in range(0,len(bodies),40):
             batch = list(bodies.items())[start:start+40]
             failures = page.evaluate("""items => {

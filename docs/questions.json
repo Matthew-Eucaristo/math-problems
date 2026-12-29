@@ -2,6 +2,26 @@
   "date": "2026-12-29",
   "papers": [
     {
+      "id": "2610.37497",
+      "title": "Bounds for B-coloring planar and outerplanar graphs",
+      "authors": [
+        "Ryan R. Martin",
+        "Miklós Ruszinkó",
+        "Gábor N. Sárközy"
+      ],
+      "date": "2026-10-27",
+      "paperVersion": 1
+    },
+    {
+      "id": "2609.12519",
+      "title": "B-coloring of K₂,ₜ-free planar graphs",
+      "authors": [
+        "Zhengxu Jiang"
+      ],
+      "date": "2026-09-11",
+      "paperVersion": 1
+    },
+    {
       "id": "2611.17022",
       "title": "Large diameter for (Δ+2)-colouring reconfiguration",
       "authors": [
@@ -1089,6 +1109,51 @@
     }
   ],
   "questions": [
+    {
+      "id": "2610.37497",
+      "version": 1,
+      "number": 396,
+      "page": 2,
+      "section": "After Theorem 2",
+      "group": "Graphs",
+      "round": 26,
+      "recent": true,
+      "status": "Answer",
+      "slug": "outerplane-six",
+      "question": "If incident edges and opposite edges of a four-cycle must differ, do five colors or the maximum degree, whichever is larger, suffice for outerplanar graphs?",
+      "why": "Two triangles sharing a side already require five colors. Attach three small pieces to a square and the five-color choices become incompatible.",
+      "test": "The sharp constant is six. A 13-vertex example needs six colors at degree five. A finite induction covers six through eight colors at any graph order, and the paper gives the bound from nine up."
+    },
+    {
+      "id": "2610.37497",
+      "version": 1,
+      "number": 397,
+      "page": 20,
+      "section": "Question 21",
+      "group": "Graphs",
+      "round": 26,
+      "recent": true,
+      "status": "Answer",
+      "slug": "planar-neighbors",
+      "question": "What neighbor degree cutoff guarantees one of the three requested local configurations in every planar graph of minimum degree three?",
+      "why": "Add a point inside each face of an icosahedron. Each new point has three neighbors, all of degree ten. In the upper bound the difficult case is a ring of eleven requests that cannot be paired.",
+      "test": "Ten is sharp. Some vertex of degree three, four or five has at least one, two or four neighbors of degree at most ten, respectively. Charging vertex deficits to high neighbors and longer faces proves the result."
+    },
+    {
+      "id": "2609.12519",
+      "version": 1,
+      "number": 398,
+      "page": 12,
+      "section": "End of Section 4",
+      "group": "Graphs",
+      "round": 26,
+      "recent": true,
+      "status": "Answer",
+      "slug": "degenerate-palettes",
+      "question": "For fixed k and t, does a k-degenerate graph with fewer than t common neighbors per pair eventually admit a B-coloring with at most Δ + t − 1 colors?",
+      "why": "A star can run out of colors even when each edge has several choices. Matching edges to distinct colors works if earlier decisions cannot wipe out too many choices at once.",
+      "test": "The maximum degree Δ itself suffices, even with separate lists of that size, once Δ ≥ 2048k(t − 1) log Δ and Δ ≥ 2. Random shortlists, the local lemma and a matching at each star give the bound."
+    },
     {
       "id": "2611.17022",
       "version": 1,
@@ -6992,6 +7057,18 @@
     }
   ],
   "releases": [
+    {
+      "round": 26,
+      "name": "Coloring edges and counting neighbors",
+      "range": "Q396-Q398",
+      "link": "Find a sixth color and count to ten",
+      "updated": "2026-12-29T19:19:00Z",
+      "picks": [
+        396,
+        397,
+        398
+      ]
+    },
     {
       "round": 25,
       "name": "Recoloring and spectral radii",

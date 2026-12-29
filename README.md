@@ -22,6 +22,8 @@ problems/
 
 ### 29 December 2026
 
+[Explore Q396–Q398](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q396-Q398). [Trace seven four-cycles](https://matthew-eucaristo.github.io/math-problems/explore/q396.html) in a smallest example requiring six colors, [test a sharp cutoff of ten](https://matthew-eucaristo.github.io/math-problems/explore/q397.html) on an icosahedron and [match edges to colors](https://matthew-eucaristo.github.io/math-problems/explore/q398.html) in the large-degree argument.
+
 [Explore Q393–Q395](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q393-Q395). [Borrow a third color](https://matthew-eucaristo.github.io/math-problems/explore/q393.html) to swap two rows in eight moves, or [compare two weighted graphs](https://matthew-eucaristo.github.io/math-problems/explore/q395.html) as the winner changes at 15 vertices. A [partial result for bounded width](problems/narrow-recoloring/) leaves planar graphs open.
 
 [Explore Q388–Q392](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q388-Q392). [Trace a product of length 104](https://matthew-eucaristo.github.io/math-problems/explore/q392.html) or [test all five partitions](https://matthew-eucaristo.github.io/math-problems/explore/q388.html). Two [submatrix counts](problems/submatrix-counts/) share one proof. The [partition count](problems/positive-partitions/) distinguishes a greatest partition from one admitting no merge.
@@ -50,7 +52,7 @@ problems/
 
 Try making a path longer in [Q323](https://matthew-eucaristo.github.io/math-problems/explore/q323.html), find exactly five bases in [Q325](https://matthew-eucaristo.github.io/math-problems/explore/q325.html), or connect graphs in [Q336](https://matthew-eucaristo.github.io/math-problems/explore/q336.html). Ten notes present **14 proposed answers and one partial result**. The [audit](docs/research-audit.md) records the prior work, remaining questions, source fingerprints and replay commands. Use SymPy 1.14.0 for the two symbolic checks.
 
-The index now contains **735 entries**. Its 393 questions include 270 answers with prior work credited, 50 partial results and 73 open questions here. One shared theorem evaluates 342 other series entries. The 234 paper notes on 147 distinct papers and the 13 companion notes overlap those entries.
+The index now contains **738 entries**. Its 396 questions include 273 answers with prior work credited, 50 partial results and 73 open questions here. One shared theorem evaluates 342 other series entries. The 237 paper notes on 149 distinct papers and the 13 companion notes overlap those entries.
 
 ### 28 December 2026
 
@@ -191,6 +193,7 @@ The [source audit](docs/research-audit.md) records the scope of verification, PD
 | [`convex-run-paths`](problems/convex-run-paths/) | How can a longer path fit in a smaller ASM poset? ([arXiv:2612.38378](https://arxiv.org/abs/2612.38378v1)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#convex-run-paths) |
 | [`cotree-mates`](problems/cotree-mates/) | Exponentially many simultaneous spectral mates for typical cographs | [Q349](https://matthew-eucaristo.github.io/math-problems/explore/q349.html) |
 | [`cry-index`](problems/cry-index/) | Arithmetic progressions in the CRY index ([arXiv:2612.15223](https://arxiv.org/abs/2612.15223)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#cry-index) |
+| [`degenerate-palettes`](problems/degenerate-palettes/) | The maximum degree suffices for large sparse B-colorings | [Q398](https://matthew-eucaristo.github.io/math-problems/explore/q398.html) |
 | [`degree-eccentricity-extrema`](problems/degree-eccentricity-extrema/) | Optimal tree diameters, positive eccentricity exponents and exact minimization ([arXiv:2612.16448](https://arxiv.org/abs/2612.16448)) | — |
 | [`degree-forcing-abelian-cayley-hosts`](problems/degree-forcing-abelian-cayley-hosts/) | Nontrivially and Strongly Degree-Forcing Graphs for Abelian Cayley Hosts (`arXiv:2611.38617`) | [`Matthew-Eucaristo/degree-forcing-abelian-cayley-hosts`](https://github.com/Matthew-Eucaristo/degree-forcing-abelian-cayley-hosts) |
 | [`directed-weak-coloring-numbers`](problems/directed-weak-coloring-numbers/) | Disproof of the Weak Directed Coloring Number Problems and Resolution of the $k=1$ Case in Li–Nešetřil–Yang (arXiv:2611.33681) | [`Matthew-Eucaristo/directed-weak-coloring-numbers`](https://github.com/Matthew-Eucaristo/directed-weak-coloring-numbers) |
@@ -248,6 +251,7 @@ The [source audit](docs/research-audit.md) records the scope of verification, PD
 | [`oriented-weak-coloring-gap`](problems/oriented-weak-coloring-gap/) | Unbounded Gap Between Oriented Weak Coloring Numbers and Complete $k=1$ Resolution (`arXiv:2611.33681`) | [`Matthew-Eucaristo/oriented-weak-coloring-gap`](https://github.com/Matthew-Eucaristo/oriented-weak-coloring-gap) |
 | [`ornamentation-lattice-min-chains`](problems/ornamentation-lattice-min-chains/) | Minimum Number of Maximum-Length Chains in Ornamentation Lattices (`arXiv:2611.39188`) | [`Matthew-Eucaristo/ornamentation-lattice-min-chains`](https://github.com/Matthew-Eucaristo/ornamentation-lattice-min-chains) |
 | [`outerplanar-precursors`](problems/outerplanar-precursors/) | Recognizing outerplanar precursors ([arXiv:2612.05817](https://arxiv.org/abs/2612.05817)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#outerplanar-precursors) |
+| [`outerplane-six`](problems/outerplane-six/) | Six is the sharp constant for outerplanar B-coloring | [Q396](https://matthew-eucaristo.github.io/math-problems/explore/q396.html) |
 | [`parking-agreement`](problems/parking-agreement/) | When the two parking rules agree | [Q366](https://matthew-eucaristo.github.io/math-problems/explore/q366.html) |
 | [`parking-displacement`](problems/parking-displacement/) | Count parking lists with any prescribed distances | [Q365](https://matthew-eucaristo.github.io/math-problems/explore/q365.html) |
 | [`parking-minimum`](problems/parking-minimum/) | The rarest parking orders through fourteen cars | [Q363](https://matthew-eucaristo.github.io/math-problems/explore/q363.html) |
@@ -259,6 +263,7 @@ The [source audit](docs/research-audit.md) records the scope of verification, PD
 | [`permutohedron-nmp-failure-thresholds`](problems/permutohedron-nmp-failure-thresholds/) | Failure Thresholds for the Normalized Matching Property on the Permutohedron Face Lattice (`arXiv:2611.34537`) | [`Matthew-Eucaristo/permutohedron-nmp-failure-thresholds`](https://github.com/Matthew-Eucaristo/permutohedron-nmp-failure-thresholds) |
 | [`picf-nondegenerate`](problems/picf-nondegenerate/) | Non-degenerate periodic integer continued fractions of √m exist for every period length | [`Matthew-Eucaristo/picf-nondegenerate`](https://github.com/Matthew-Eucaristo/picf-nondegenerate) |
 | [`pisano-defective-moduli`](problems/pisano-defective-moduli/) | Which moduli miss Fibonacci block differences? ([arXiv:2612.29266](https://arxiv.org/abs/2612.29266)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#pisano-defective-moduli) |
+| [`planar-neighbors`](problems/planar-neighbors/) | Ten is the sharp neighbor cutoff for three planar configurations | [Q397](https://matthew-eucaristo.github.io/math-problems/explore/q397.html) |
 | [`positive-partitions`](problems/positive-partitions/) | When does a coarsest positive partition exist? | [Q391](https://matthew-eucaristo.github.io/math-problems/explore/q391.html) |
 | [`profile-blocks`](problems/profile-blocks/) | Increasing-root profiles with a shared final block ([arXiv:2612.05879](https://arxiv.org/abs/2612.05879v1)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/research.html#profile-blocks) |
 | [`profile-powers`](problems/profile-powers/) | Increasing-root profiles outside two remaining families ([arXiv:2612.05879](https://arxiv.org/abs/2612.05879v1)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/research.html#profile-powers) |

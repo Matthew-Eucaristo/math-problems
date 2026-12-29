@@ -2,7 +2,13 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
 <title>Proof Index · Selected guides</title><id>https://matthew-eucaristo.github.io/math-problems/feed.xml</id>
 <link rel="self" href="https://matthew-eucaristo.github.io/math-problems/feed.xml"/><link href="https://matthew-eucaristo.github.io/math-problems/"/>
-<author><name>Matthew Eucaristo</name></author><updated>2026-12-29T18:51:00Z</updated>
+<author><name>Matthew Eucaristo</name></author><updated>2026-12-29T19:19:00Z</updated>
+<entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q396.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q396.html"/><updated>2026-12-29T19:19:00Z</updated>
+<title>Why a square and three fans need six colors</title><summary>Answer · The sharp constant is six. A 13-vertex example needs six colors at degree five. A finite induction covers six through eight colors at any graph order, and the paper gives the bound from nine up.</summary></entry>
+<entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q397.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q397.html"/><updated>2026-12-29T19:19:00Z</updated>
+<title>A degree-three point with three neighbors of degree ten</title><summary>Answer · Ten is sharp. Some vertex of degree three, four or five has at least one, two or four neighbors of degree at most ten, respectively. Charging vertex deficits to high neighbors and longer faces proves the result.</summary></entry>
+<entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q398.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q398.html"/><updated>2026-12-29T19:19:00Z</updated>
+<title>When three edges compete for two colors</title><summary>Answer · The maximum degree Δ itself suffices, even with separate lists of that size, once Δ ≥ 2048k(t − 1) log Δ and Δ ≥ 2. Random shortlists, the local lemma and a matching at each star give the bound.</summary></entry>
 <entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q393.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q393.html"/><updated>2026-12-29T18:51:00Z</updated>
 <title>When moving a fixed vertex saves a step</title><summary>Answer · Charge one extra move to set aside a changing vertex or two for a stationary one. The cheapest set leaving a legal direct order gives exact distances above n colors. A finite calculation gives the least palette size. It is at most n unless every pair is an edge, when it is n + 1.</summary></entry>
 <entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q394.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q394.html"/><updated>2026-12-29T18:51:00Z</updated>

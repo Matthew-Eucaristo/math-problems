@@ -1,5 +1,93 @@
 [
   {
+    "id": "2610.37497",
+    "title": "Bounds for B-coloring planar and outerplanar graphs",
+    "authors": [
+      "Ryan R. Martin",
+      "Miklós Ruszinkó",
+      "Gábor N. Sárközy"
+    ],
+    "date": "2026-10-27",
+    "paperVersion": 1,
+    "slug": "outerplane-six",
+    "name": "Six is the sharp constant for outerplanar B-coloring",
+    "revision": "42c328c98807f639c84d13637734f5b164af20bc",
+    "files": [
+      "README.md",
+      "verify.py",
+      "independent.cpp",
+      "independent.py",
+      "minimal.cpp",
+      "profiles.txt"
+    ],
+    "question": "If incident edges and opposite edges of a four-cycle must differ, do five colors or the maximum degree, whichever is larger, suffice for outerplanar graphs?",
+    "section": "After Theorem 2",
+    "answer": "The sharp constant is six. A 13-vertex example needs six colors at degree five. A finite induction covers six through eight colors at any graph order, and the paper gives the bound from nine up.",
+    "kind": "Proof",
+    "check": "Two checkers verify the induction tables. A separate enumeration of 1,766,810 polygon dissections through order 13 shows that the example is the unique smallest obstruction up to isomorphism.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2610.37497"
+    ]
+  },
+  {
+    "id": "2610.37497",
+    "title": "Bounds for B-coloring planar and outerplanar graphs",
+    "authors": [
+      "Ryan R. Martin",
+      "Miklós Ruszinkó",
+      "Gábor N. Sárközy"
+    ],
+    "date": "2026-10-27",
+    "paperVersion": 1,
+    "slug": "planar-neighbors",
+    "name": "Ten is the sharp neighbor cutoff for three planar configurations",
+    "revision": "42c328c98807f639c84d13637734f5b164af20bc",
+    "files": [
+      "README.md",
+      "verify.py",
+      "independent.py"
+    ],
+    "question": "What neighbor degree cutoff guarantees one of the three requested local configurations in every planar graph of minimum degree three?",
+    "section": "Question 21",
+    "answer": "Ten is sharp. Some vertex of degree three, four or five has at least one, two or four neighbors of degree at most ten, respectively. Charging vertex deficits to high neighbors and longer faces proves the result.",
+    "kind": "Proof",
+    "check": "Two programs check the 32-vertex example, request counts, face capacities and the exceptional odd ring. The proof also gives list B-coloring with at most the larger of 2Δ + 3 and 27 colors.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2610.37497"
+    ]
+  },
+  {
+    "id": "2609.12519",
+    "title": "B-coloring of K₂,ₜ-free planar graphs",
+    "authors": [
+      "Zhengxu Jiang"
+    ],
+    "date": "2026-09-11",
+    "paperVersion": 1,
+    "slug": "degenerate-palettes",
+    "name": "The maximum degree suffices for large sparse B-colorings",
+    "revision": "42c328c98807f639c84d13637734f5b164af20bc",
+    "files": [
+      "README.md",
+      "verify.py",
+      "independent.py"
+    ],
+    "question": "For fixed k and t, does a k-degenerate graph with fewer than t common neighbors per pair eventually admit a B-coloring with at most Δ + t − 1 colors?",
+    "section": "End of Section 4",
+    "answer": "The maximum degree Δ itself suffices, even with separate lists of that size, once Δ ≥ 2048k(t − 1) log Δ and Δ ≥ 2. Random shortlists, the local lemma and a matching at each star give the bound.",
+    "kind": "Proof",
+    "check": "The two conflict counts are checked on 33,867 ordered graphs. Direct matching tests cover 417,792 small list configurations. The large-degree guarantee comes from the proof.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2609.12519"
+    ]
+  },
+  {
     "id": "2611.17022",
     "title": "Large diameter for (Δ+2)-colouring reconfiguration",
     "authors": [

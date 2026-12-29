@@ -532,6 +532,85 @@ document.addEventListener('click', event => {
   });
 })();
 
+// A polygon dissection, a planar neighborhood and the star matching test.
+(() => {
+  function output(root, title, body, alt) {
+    root.querySelector('output strong').textContent = title;
+    root.querySelector('output span').textContent = body;
+    root.querySelector('svg').setAttribute('aria-label', alt);
+  }
+  function trace(input) {
+    const root = input.closest('[data-cycle-rings]');
+    const k = Number(input.value);
+    const [path, indices] = JSON.parse(root.dataset.cycleRings)[k-1] ?? ['', []];
+    const lines = root.querySelectorAll('[data-cycle-color]');
+    const colors = indices.map(j => lines[j].dataset.cycleColor);
+    lines.forEach((line,i) => {
+      line.setAttribute('opacity', !k || indices.includes(i) ? '1' : '0.12');
+      line.setAttribute('stroke-width', indices.includes(i) ? '6' : '4');
+    });
+    const labels = k ? ['Cycle '+k+' of 7', colors.join('   '), 'All distinct'] :
+      ['22 edges','6 colors','7 four-cycles'];
+    root.querySelectorAll('[data-cycle-text]').forEach((t,i)=>t.textContent=labels[i]);
+    root.querySelectorAll('[data-cycle-go]').forEach(b=>
+      b.setAttribute('aria-pressed', String(Number(b.dataset.cycleGo)===k)));
+    const msg = k?'Colors in order · '+colors.join(' → '):'Choose a cycle to read its colors in order.';
+    const title = k?path:'All edges · six colors';
+    output(root,title,msg,k?title+'. '+msg:'The 13 vertices in boundary order. The central square is ABCD.');
+    input.setAttribute('aria-valuetext',k?'Cycle '+k+', '+path:'All edges');
+  }
+  document.addEventListener('input', ev=>{
+    if (ev.target.matches('[data-cycle-step]')) trace(ev.target);
+  });
+  document.addEventListener('click', ev=>{
+    const btn = ev.target.closest('[data-cycle-go],[data-face-mode],[data-hall-stage]');
+    if (!btn) return;
+    if (btn.hasAttribute('data-cycle-go')) {
+      const input = btn.closest('[data-cycle-rings]').querySelector('input');
+      input.value = btn.dataset.cycleGo;
+      trace(input);
+      return;
+    }
+    const root = btn.closest('[data-face-ring],[data-hall-demo]');
+    root.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+    if (btn.hasAttribute('data-face-mode')) {
+      const mode = Number(btn.dataset.faceMode);
+      root.querySelector('[data-face-spokes]').setAttribute('visibility',mode?'visible':'hidden');
+      root.querySelectorAll('[data-face-node]').forEach(circle=>{
+        circle.setAttribute('fill',mode===10?'#a1e6c0':'#e9ebef');
+        circle.nextElementSibling.textContent = mode?'10':'5';
+      });
+      const [title,body] = !mode ? ['12 vertices of degree five.',
+        'The original icosahedron has 20 triangular faces. Five meet at each vertex.'] :
+        mode===9 ? ['0 of 3 neighbors qualify.',
+          'All old vertices have degree ten. There are no vertices of degree four or five.'] :
+        ['3 of 3 neighbors qualify.',
+          'All 20 new vertices now satisfy the first alternative. One qualifying neighbor would suffice.'];
+      output(root,title,body,!mode?'A vertex of degree five with five triangular faces.':
+        'Each new vertex has three neighbors of degree ten. '+title);
+      return;
+    }
+    const stage = Number(btn.dataset.hallStage);
+    const lists = ['AB','AB',stage?'ABC':'AB','CD'];
+    root.querySelectorAll('[data-hall-square]').forEach(square=>{
+      const [i,j] = square.dataset.hallSquare.split('').map(Number);
+      const c = 'ABCDE'[j], allowed = lists[i].includes(c);
+      const chosen = stage===2 && i===j;
+      const accent = !stage && i<3 && allowed;
+      const addition = stage===1 && i===2 && j===2;
+      const mark = square.nextElementSibling;
+      mark.textContent = chosen?c:allowed?'●':j===4?'×':'·';
+      square.setAttribute('fill',chosen || addition?'#a1e6c0':accent?'#ffedce':j===4?'#e8ebed':'white');
+    });
+    const [title,body] = [
+      ['3 edges, only 2 colors','Edges 1, 2 and 3 all need A or B. At least two would have to share.'],
+      ['Edge 3 can now take C','The first three rows have three choices between them. Try the matching.'],
+      ['4 edges, 4 different colors','A, B, C and D work in order. E stays on the old edge.']
+    ][stage];
+    output(root,title,body,'Row choices '+lists.join(', ')+'. '+title+'. '+body);
+  });
+})();
+
 // Distances between words and the two dimension bounds.
 (() => {
   const three = new Set([8,10,12,14,16,18,22,26,36,40]);

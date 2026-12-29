@@ -1,5 +1,8 @@
 window.proofGuides = {
   "titles": {
+    "q396": "Why a square and three fans need six colors",
+    "q397": "A degree-three point with three neighbors of degree ten",
+    "q398": "When three edges compete for two colors",
     "q393": "When moving a fixed vertex saves a step",
     "q394": "Why the hub runs out of colors",
     "q395": "Two graphs exchange the lead at 15 vertices",
@@ -395,6 +398,15 @@ window.proofGuides = {
     "q322": "A318039 · n × 2 boards with 0, 2, 3, 4 different neighbors"
   },
   "notes": {
+    "outerplane-six": [
+      "q396"
+    ],
+    "planar-neighbors": [
+      "q397"
+    ],
+    "degenerate-palettes": [
+      "q398"
+    ],
     "hypergraph-recoloring": [
       "q393"
     ],
@@ -1295,6 +1307,27 @@ window.proofGuides = {
     ]
   },
   "daily": [
+    {
+      "key": "q396",
+      "title": "Why a square and three fans need six colors",
+      "label": "Q396 · Graphs",
+      "status": "Answer",
+      "summary": "The sharp constant is six. A 13-vertex example needs six colors at degree five. A finite induction covers six through eight colors at any graph order, and the paper gives the bound from nine up."
+    },
+    {
+      "key": "q397",
+      "title": "A degree-three point with three neighbors of degree ten",
+      "label": "Q397 · Graphs",
+      "status": "Answer",
+      "summary": "Ten is sharp. Some vertex of degree three, four or five has at least one, two or four neighbors of degree at most ten, respectively. Charging vertex deficits to high neighbors and longer faces proves the result."
+    },
+    {
+      "key": "q398",
+      "title": "When three edges compete for two colors",
+      "label": "Q398 · Graphs",
+      "status": "Answer",
+      "summary": "The maximum degree Δ itself suffices, even with separate lists of that size, once Δ ≥ 2048k(t − 1) log Δ and Δ ≥ 2. Random shortlists, the local lemma and a matching at each star give the bound."
+    },
     {
       "key": "q393",
       "title": "When moving a fixed vertex saves a step",

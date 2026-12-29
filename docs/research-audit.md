@@ -1,5 +1,24 @@
 # Proof Index research audit · 29 December 2026
 
+## Q396–Q398 · Coloring edges and counting neighbors
+
+[Explore the three questions](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q396-Q398). Three proposed answers, with no claim of priority, peer review or formal verification.
+
+* [Q396](../problems/outerplane-six/) answers the question after [Theorem 2](https://arxiv.org/pdf/2610.37497v1#page=2), also stated in [Vuolo §4.2](https://arxiv.org/pdf/2608.09787v1#page=5). Vuolo attributes the upper bound with six colors to Martin, Ruszinkó and Sárközy, whose October version states nine. The lower bound deciding the question uses a 13-vertex counterexample to five. Finite tables give a separate upper check at six, seven and eight. Minimality uses a separate search and is unnecessary for the sharp constant.
+* [Q397](../problems/planar-neighbors/) gives the sharp constant ten in [Question 21](https://arxiv.org/pdf/2610.37497v1#page=20). Compare [Li, Rao and Wang, Theorem 4](https://arxiv.org/pdf/1706.02476v2#page=2) for the earlier minimum-degree-five case, and [Hu, Kong and Xue, Theorem 1](https://arxiv.org/pdf/2612.08750v1#page=2) for the ordinary coloring bound. The structural proof is independent of the computations.
+* [Q398](../problems/degenerate-palettes/) addresses the final question of [Jiang §4](https://arxiv.org/pdf/2609.12519v1#page=12). Theorem A in that paper treats the planar case already. The general bound of [Hu, Kong and Wang, Theorem 1.1](https://arxiv.org/pdf/2609.02845v1#page=2) has an additive term depending on degeneracy and common neighbors. The proposed proof removes it even for lists at a sufficiently large degree. The finite tests check local counts and matching, with no extrapolation from small graphs.
+
+| Source | SHA-256 |
+|---|---|
+| 2610.37497v1 | `cebf9c4f1b22d1add4018687b2e4b278c68d7d7566cca20065fe38d42a9e5f43` |
+| 2608.09787v1 | `82bba69eefa1b73e7d5ab2abcb842137c007bb6fa08fe0960d65dd51e3bf3879` |
+| 1706.02476v2 | `02fe9a34fb11d56978fcd68722c00b52c3c5b9ec6d160958334affdcbd77ab24` |
+| 2612.08750v1 | `f8c15faf29274ea43c99ac87a372cbab6b06f1e450cc8ea8192bc2e37875d1a3` |
+| 2609.12519v1 | `14fa0a6e755df558cb6c0ae4dc1d7340052a97995fab5eb2223a0e56830a9061` |
+| 2609.02845v1 | `a79e4af468034794abd8b58e28796a59563943786368e870b23816ac685d6868` |
+
+Searches on arXiv included outerplanar B-colorings, rainbow four-cycles, light stars, bounded codegree, degeneracy and list coloring. Related results under other names or in other venues may be missed. Run `python3 -IB scripts/check_research.py outerplane-six planar-neighbors degenerate-palettes`. Each directory also includes an `independent.py` check. Q396 documents the two additional C++17 programs.
+
 ## Q393–Q395 · Recoloring and spectral radii
 
 [Explore the three questions](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q393-Q395). Two proposed answers and a partial result appear in three notes. No claim of priority, peer review or formal verification is made.
