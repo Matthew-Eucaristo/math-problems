@@ -1,5 +1,18 @@
 # Proof Index research audit · 29 December 2026
 
+## Q372–Q375 · Three cycles and matching determinants
+
+[Explore four questions from two papers](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q372-Q375). These are proposed answers, including the stated interpretations of “canonical” in Q374. They have no claim of priority, external review or formal verification.
+
+* [Q372](../problems/tricyclic-distance/) addresses [Hayat and Khan, Problem 5.1](https://arxiv.org/pdf/2612.32925v1#page=14), 20 December 2026. The source excludes multiple leaves and attached cycles. A bound on consecutive degree-two vertices leaves 19 multigraphs. Two integer searches give the same survivor, K₂,₄. The 801,298 length assignments and 330,913 representatives describe the same search space.
+* [Q373](../problems/average-roots/) proposes a proof of [Mira-Albanés, Conjecture 6.6](https://arxiv.org/pdf/2612.29742v1#page=24), 17 December 2026. The substitution of independent labels with ties allows the principal submatrix method of [Leake and Ravichandran, Theorem 2.12](https://arxiv.org/pdf/1609.04195v2#page=9). The paper by Mira-Albanés reports tests through seven vertices. The claim for all sizes rests on the argument in the note.
+* [Q374](../problems/skew-support/) addresses Remark 6.7 of the same preprint. Q373 implies that a matrix supported on a matching exists. The paper’s own four-cycle calculation rules out invariance of absolute weights under automorphisms. A canonical isomorphism class is a weaker condition. Full support with repeated roots and no symmetry condition is not asserted.
+* [Q375](../problems/unicyclic-deck/) addresses [Remark 6.10](https://arxiv.org/pdf/2612.29742v1#page=25) for connected unicyclic graphs. The result uses the paper’s cycle expansion and derivative identity. The new step proposed here recovers the remaining coefficient from the minimum on the cards and the first noninteger coefficient. The paper cites a related result in preparation about a polynomial with extra cycle variables. That manuscript was not used.
+
+Versioned PDFs matched the corresponding unversioned downloads. SHA-256 for 2612.32925v1 was `f2c6cdefe83dad42a095d327b1edfc09e48ab239ae448bfdec1b8e661051294a`, for 2612.29742v1 `0cad19f98ae8d62f5a1022b95dea416dfb80d8cf5a37f55011cd2e521bd1cda4` and for 1609.04195v2 `8fc2ad38f129b092e8d85f27d8f7d30c7e255215a526b4a9eea5af5f32cf8b62`. Searches on arXiv for the problem titles, tricyclic distance spectra, graph reconstruction and interlacing for submatrices can miss other results.
+
+Run `python3 -IB scripts/check_research.py tricyclic-distance average-roots skew-support unicyclic-deck`. Q372 gives a separate C++ replay command.
+
 ## Q368–Q371 · Four notes on one Hamming graph paper
 
 [Compare all four](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q368-Q371). The source is [Hayat and Khan, §7, Problems 7.1–7.4](https://arxiv.org/pdf/2612.41461v1#page=15), 24 December 2026. The notes share arguments. Two give partial results. Two answer narrower, explicitly stated questions.

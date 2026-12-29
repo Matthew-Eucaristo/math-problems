@@ -60,34 +60,15 @@ with sync_playwright() as p:
             actual = page.locator('.entry').evaluate_all('xs=>xs.map(x=>x.getAttribute("href"))')
             assert sorted(actual) == sorted('explore/'+key+'.html' for key, s in cards.items()
                                             if status in (s, 'All'))
-        page.click('#summary a[href*="Q368-Q371"]')
-        page.wait_for_selector('.catalog')
-        assert set(page.locator('.entry').evaluate_all('xs=>xs.map(x=>x.getAttribute("href"))')) == {
-            f'explore/q{i}.html' for i in range(368,372)}
-        page.click('#summary a[href*="Q363-Q367"]')
-        page.wait_for_selector('.catalog')
-        assert set(page.locator('.entry').evaluate_all('xs=>xs.map(x=>x.getAttribute("href"))')) == {
-            f'explore/q{i}.html' for i in range(363,368)}
-        page.click('#summary a[href*="Q361-Q362"]')
-        page.wait_for_selector('.catalog')
-        assert set(page.locator('.entry').evaluate_all('xs=>xs.map(x=>x.getAttribute("href"))')) == {
-            f'explore/q{i}.html' for i in (361,362)}
-        page.click('#summary a[href*="Q356-Q360"]')
-        page.wait_for_selector('.catalog')
-        assert set(page.locator('.entry').evaluate_all('xs=>xs.map(x=>x.getAttribute("href"))')) == {
-            f'explore/q{i}.html' for i in range(356, 361)}
-        page.click('#summary a[href*="Q344-Q355"]')
-        page.wait_for_selector('.catalog')
-        assert set(page.locator('.entry').evaluate_all('xs=>xs.map(x=>x.getAttribute("href"))')) == {
-            f'explore/q{i}.html' for i in range(344, 356)}
-        page.click('#summary a[href*="Q338-Q343"]')
-        page.wait_for_selector('.catalog')
-        assert set(page.locator('.entry').evaluate_all('xs=>xs.map(x=>x.getAttribute("href"))')) == {
-            f'explore/q{i}.html' for i in range(338, 344)}
-        page.click('#summary a[href*="Q323-Q337"]')
-        page.wait_for_selector('.catalog')
-        assert set(page.locator('.entry').evaluate_all('xs=>xs.map(x=>x.getAttribute("href"))')) == {
-            f'explore/q{i}.html' for i in range(323,338)}
+        for release in read('questions.json')['releases']:
+            numbers = sorted(q['number'] for q in questions if q.get('round')==release['round'])
+            assert numbers == list(range(numbers[0],numbers[-1]+1))
+            assert release['range'] == f'Q{numbers[0]}-Q{numbers[-1]}'
+            page.click(f'#summary a[href*="{release["range"]}"]')
+            page.wait_for_selector('.catalog')
+            assert set(page.locator('.entry').evaluate_all('xs=>xs.map(x=>x.getAttribute("href"))')) == {
+                f'explore/q{i}.html' for i in numbers}
+        page.fill('#search', 'Q323-Q337')
         page.click('[data-status="Partial"]')
         assert page.locator('.entry').get_attribute('href') == 'explore/q330.html'
         page.click('[data-status="All"]')
@@ -130,7 +111,7 @@ with sync_playwright() as p:
                     assert 'research.html#'+embedded in targets
                 else:
                     rev = record.get('revision') or 'main'
-                    assert f'https://github.com/Matthew-Eucaristo/math-problems/blob/{rev}/problems/{key}/{f}' in targets
+                    assert f'https://github.com/Matthew-Eucaristo/math-problems/blob/{rev}/problems/{key}/{f}' in targets, (key,f,rev,targets)
             assert any(t.startswith('explore/') for t in targets)
             assert all((docs/t).is_file() for t in targets if t.startswith('explore/'))
             assert all(t.split('#')[1] in ids for t in targets if t.startswith('research.html#'))
@@ -146,6 +127,20 @@ with sync_playwright() as p:
         assert 'Appears once' in page.inner_text('#bagVerdict')
         page.click('#freshPair')
         assert 'Appears once' in page.inner_text('#bagVerdict')
+    page.goto(home+'research.html#triangular-stacks', timeout=150000)
+    page.wait_for_selector('#stackSize')
+    board_sizes = read('../problems/triangular-stacks/moves.json')
+    assert page.locator('#stackSize option').evaluate_all('xs=>xs.map(x=>x.value)') == list(board_sizes)
+    for value in board_sizes:
+        page.locator('#stackSize').select_option(value)
+        assert f'Triangle with {value} rows.' in page.locator('#stackBoard').get_attribute('aria-label')
+    page.goto(home+'research.html#index', timeout=150000)
+    page.wait_for_selector('#round')
+    for batch in read('questions.json')['releases']:
+        page.locator('#round').select_option(str(batch['round']))
+        actual = page.locator('#cards > section.card:not([hidden])').evaluate_all("xs=>xs.map(x=>x.id)")
+        assert set(actual) == {'q'+str(q['number']) for q in questions if q.get('round')==batch['round']}
+    print('All board sizes and round filters passed.')
     assert not errors, errors
     print('Both path colorings passed at both sizes.')
     b.close()

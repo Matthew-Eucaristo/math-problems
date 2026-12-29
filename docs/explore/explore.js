@@ -194,6 +194,22 @@
   });
 })();
 
+// The four unit signs are indexed by 01, 12, 23 and 03.
+document.addEventListener('click',event => {
+  const b = event.target.closest('.viz [data-sign-edge]');
+  if (!b) return;
+  const fig = b.closest('.viz');
+  const value = b.querySelector('strong');
+  const sign = value.textContent === '+1' ? '−1' : '+1';
+  value.textContent = sign;
+  b.setAttribute('aria-label','Edge '+b.firstChild.textContent+' is '+(sign==='+1'?'positive':'negative'));
+  fig.querySelector('[data-weight="'+b.dataset.signEdge+'"]').textContent = sign;
+  const [a,c,d,f] = [...fig.querySelectorAll('[data-weight]')].map(el => el.textContent==='+1'?1:-1);
+  const first = a*d, second = c*f;
+  fig.querySelector('output').textContent = '('+(first<0?'−1':'1')+(second<0?' − 1':' + 1')+')² = '+
+    (first+second)**2+' · Target 4/3';
+});
+
 // Distances between words and the two dimension bounds.
 (() => {
   const three = new Set([8,10,12,14,16,18,22,26,36,40]);

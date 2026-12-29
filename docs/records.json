@@ -1,5 +1,111 @@
 [
   {
+    "id": "2612.32925",
+    "title": "Graphs with three distinct distance eigenvalues: two classifications and an infinite family",
+    "authors": [
+      "Sakander Hayat",
+      "Murad ul Islam Khan"
+    ],
+    "date": "2026-12-20",
+    "paperVersion": 1,
+    "slug": "tricyclic-distance",
+    "name": "Three independent cycles and three distance eigenvalues",
+    "revision": "00f15c3806dfce0d388f562f036df0de5cc5a43f",
+    "files": [
+      "README.md",
+      "verify.py",
+      "exhaust.cpp"
+    ],
+    "question": "Which connected graphs with two more edges than vertices have exactly three distinct eigenvalues in their matrix of shortest path distances?",
+    "section": "Problem 5.1",
+    "answer": "Only the complete bipartite graph K₂,₄. Two vertices each connect to the same four others. Its three distance eigenvalues are −2 and 4 ± 2√3. The argument also bounds the order at each fixed number of independent cycles from two onwards.",
+    "kind": "Proof",
+    "check": "One program checks 801,298 assignments of chain lengths. Another uses 330,913 representatives up to symmetry and tests the rank of four matrix powers. Both find just four paths of length two between the same two endpoints.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.32925"
+    ]
+  },
+  {
+    "id": "2612.29742",
+    "title": "On matching polynomials and matching matrices of graphs",
+    "authors": [
+      "Jhon Jader Mira-Albanés"
+    ],
+    "date": "2026-12-17",
+    "paperVersion": 1,
+    "slug": "average-roots",
+    "name": "Averaging over vertex orders preserves real roots",
+    "revision": "00f15c3806dfce0d388f562f036df0de5cc5a43f",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Order the vertices of a graph and orient every edge from earlier to later. Does the average of the resulting characteristic polynomials of the Hermitian matrices iB have only real roots?",
+    "section": "Conjecture 6.6",
+    "answer": "Yes, for every finite simple graph. A stronger polynomial with one variable per vertex is real stable. The conclusion holds with fixed real edge weights as well, and the roots after deleting any vertex interlace the original roots.",
+    "kind": "Proof",
+    "check": "The argument uses the principal submatrix method of Leake and Ravichandran. The checker compares all coefficients for 150 finite choices of graph and list size. It also averages over all orders for 1,099 labelled graphs on up to five vertices. The paper already reports real-root tests through seven.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.29742"
+    ]
+  },
+  {
+    "id": "2612.29742",
+    "title": "On matching polynomials and matching matrices of graphs",
+    "authors": [
+      "Jhon Jader Mira-Albanés"
+    ],
+    "date": "2026-12-17",
+    "paperVersion": 1,
+    "slug": "skew-support",
+    "name": "Can one skew matrix replace all the vertex orders?",
+    "revision": "00f15c3806dfce0d388f562f036df0de5cc5a43f",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Can one skew-symmetric matrix, using only edges of the graph, replace the average determinant over vertex orders? Can it respect all the graph’s symmetries?",
+    "section": "Remark 6.7 · symmetry and support",
+    "answer": "With zero weights allowed on edges, a maximum matching always suffices. A choice is possible up to isomorphism. Even the absolute values cannot always respect all automorphisms. The four-cycle rules this out. The note also gives a sufficient condition for using every edge.",
+    "kind": "Proof",
+    "check": "The check tests a signed coefficient on 33,867 graphs through six vertices. It runs all 24 orders and all 16 unit sign choices on the four-cycle and checks an unequal-weight example exactly.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.29742"
+    ]
+  },
+  {
+    "id": "2612.29742",
+    "title": "On matching polynomials and matching matrices of graphs",
+    "authors": [
+      "Jhon Jader Mira-Albanés"
+    ],
+    "date": "2026-12-17",
+    "paperVersion": 1,
+    "slug": "unicyclic-deck",
+    "name": "Recover a unicyclic graph’s average polynomial from vertex deletions",
+    "revision": "00f15c3806dfce0d388f562f036df0de5cc5a43f",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "A connected graph has exactly one cycle. Delete each vertex in turn and keep only the averaged matching polynomial on each resulting card. Do the cards determine the original polynomial?",
+    "section": "Remark 6.10",
+    "answer": "Yes. With two perfect matchings the last coefficient is two plus a correction depending only on the even cycle length. If all cards have integer coefficients in this case, the graph itself is the cycle. The assumption of one connected unicyclic graph matters.",
+    "kind": "Proof",
+    "check": "The reconstruction gets the unlabelled deck alone. It recovers all coefficients on 7,872 connected unicyclic graphs up to isomorphism through twelve vertices. The test computes the original cycle weights by descents and the recovered ones from a differential equation.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.29742"
+    ]
+  },
+  {
     "id": "2612.41461",
     "title": "On the determination of Hamming graphs by their distance spectra",
     "authors": [

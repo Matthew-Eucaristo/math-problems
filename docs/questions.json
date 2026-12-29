@@ -2,6 +2,25 @@
   "date": "2026-12-29",
   "papers": [
     {
+      "id": "2612.32925",
+      "title": "Graphs with three distinct distance eigenvalues: two classifications and an infinite family",
+      "authors": [
+        "Sakander Hayat",
+        "Murad ul Islam Khan"
+      ],
+      "date": "2026-12-20",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.29742",
+      "title": "On matching polynomials and matching matrices of graphs",
+      "authors": [
+        "Jhon Jader Mira-Albanés"
+      ],
+      "date": "2026-12-17",
+      "paperVersion": 1
+    },
+    {
       "id": "2612.41461",
       "title": "On the determination of Hamming graphs by their distance spectra",
       "authors": [
@@ -992,6 +1011,66 @@
     }
   ],
   "questions": [
+    {
+      "id": "2612.32925",
+      "version": 1,
+      "number": 372,
+      "page": 14,
+      "section": "Problem 5.1",
+      "group": "Graphs",
+      "round": 20,
+      "recent": true,
+      "status": "Answer",
+      "slug": "tricyclic-distance",
+      "question": "Which connected graphs with two more edges than vertices have exactly three distinct eigenvalues in their matrix of shortest path distances?",
+      "why": "A long chain usually makes such a classification infinite. Second differences of distances rule out six consecutive internal vertices of degree two. Only nineteen smaller multigraphs can remain after suppressing chains.",
+      "test": "Only the complete bipartite graph K₂,₄. Two vertices each connect to the same four others. Its three distance eigenvalues are −2 and 4 ± 2√3. The argument also bounds the order at each fixed number of independent cycles from two onwards."
+    },
+    {
+      "id": "2612.29742",
+      "version": 1,
+      "number": 373,
+      "page": 24,
+      "section": "Conjecture 6.6",
+      "group": "Graphs",
+      "round": 20,
+      "recent": true,
+      "status": "Answer",
+      "slug": "average-roots",
+      "question": "Order the vertices of a graph and orient every edge from earlier to later. Does the average of the resulting characteristic polynomials of the Hermitian matrices iB have only real roots?",
+      "why": "First give each vertex an independent random number from a short list. A tie removes an edge temporarily. This turns the average into a choice of one position per block of a single matrix. Then let the list grow.",
+      "test": "Yes, for every finite simple graph. A stronger polynomial with one variable per vertex is real stable. The conclusion holds with fixed real edge weights as well, and the roots after deleting any vertex interlace the original roots."
+    },
+    {
+      "id": "2612.29742",
+      "version": 1,
+      "number": 374,
+      "page": 24,
+      "section": "Remark 6.7 · symmetry and support",
+      "group": "Graphs",
+      "round": 20,
+      "recent": true,
+      "status": "Answer",
+      "slug": "skew-support",
+      "question": "Can one skew-symmetric matrix, using only edges of the graph, replace the average determinant over vertex orders? Can it respect all the graph’s symmetries?",
+      "why": "On a square all edges are equivalent. Equal magnitudes leave two possibilities for the last coefficient. For the existence question, use the real roots to put weights on disjoint edges.",
+      "test": "With zero weights allowed on edges, a maximum matching always suffices. A choice is possible up to isomorphism. Even the absolute values cannot always respect all automorphisms. The four-cycle rules this out. The note also gives a sufficient condition for using every edge."
+    },
+    {
+      "id": "2612.29742",
+      "version": 1,
+      "number": 375,
+      "page": 25,
+      "section": "Remark 6.10",
+      "group": "Graphs",
+      "round": 20,
+      "recent": true,
+      "status": "Answer",
+      "slug": "unicyclic-deck",
+      "question": "A connected graph has exactly one cycle. Delete each vertex in turn and keep only the averaged matching polynomial on each resulting card. Do the cards determine the original polynomial?",
+      "why": "The sum of the cards gives the derivative. For even orders only the last term is missing. The smallest last coefficient on the cards distinguishes zero, one and two perfect matchings. A fractional coefficient can then reveal the cycle length.",
+      "test": "Yes. With two perfect matchings the last coefficient is two plus a correction depending only on the even cycle length. If all cards have integer coefficients in this case, the graph itself is the cycle. The assumption of one connected unicyclic graph matters."
+    },
     {
       "id": "2612.41461",
       "version": 1,
@@ -6531,6 +6610,104 @@
         "A317858",
         "A317890",
         "A318039"
+      ]
+    }
+  ],
+  "releases": [
+    {
+      "round": 20,
+      "name": "Three cycles and matching determinants",
+      "range": "Q372-Q375",
+      "link": "Explore all four graph questions",
+      "updated": "2026-12-29T15:28:00Z",
+      "picks": [
+        375,
+        372,
+        373
+      ]
+    },
+    {
+      "round": 19,
+      "name": "Hamming graphs",
+      "range": "Q368-Q371",
+      "link": "Explore all four Hamming graph notes",
+      "updated": "2026-12-29T15:11:00Z",
+      "picks": [
+        371,
+        369,
+        368
+      ]
+    },
+    {
+      "round": 18,
+      "name": "Parking rules",
+      "range": "Q363-Q367",
+      "link": "Explore all five parking questions",
+      "updated": "2026-12-29T14:28:00Z",
+      "picks": [
+        366,
+        364,
+        363
+      ]
+    },
+    {
+      "round": 17,
+      "name": "Kneser families",
+      "range": "Q361-Q362",
+      "link": "Compare both Kneser questions",
+      "updated": "2026-12-29T13:54:00Z",
+      "picks": [
+        361,
+        362
+      ]
+    },
+    {
+      "round": 16,
+      "name": "Anonymous sensors",
+      "range": "Q356-Q360",
+      "link": "All five questions on anonymous sensors",
+      "updated": "2026-12-29T13:30:00Z",
+      "picks": [
+        360,
+        358,
+        356,
+        359
+      ]
+    },
+    {
+      "round": 15,
+      "name": "Graph spectra",
+      "range": "Q344-Q355",
+      "link": "All 12 questions on graph spectra",
+      "updated": "2026-12-29T12:49:00Z",
+      "picks": [
+        350,
+        347,
+        355
+      ]
+    },
+    {
+      "round": 14,
+      "name": "Graphs and box colorings",
+      "range": "Q338-Q343",
+      "link": "All six results from these two papers",
+      "updated": "2026-12-29T12:07:00Z",
+      "picks": [
+        339,
+        338,
+        343
+      ]
+    },
+    {
+      "round": 13,
+      "name": "Five December papers",
+      "range": "Q323-Q337",
+      "link": "All 15 questions from these five papers",
+      "updated": "2026-12-29T09:00:00Z",
+      "picks": [
+        325,
+        323,
+        336
       ]
     }
   ]

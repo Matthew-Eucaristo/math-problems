@@ -590,7 +590,110 @@ def hamming_chart(key):
             +'<output>Row 3, column 3 · Distance sum 8 × 1 + 16 × 2 = 40</output>')
 
 
+def deck_chart(key):
+    from math import sqrt
+
+    def source(slug):
+        base = HERE.parent
+        if (base/'problems').exists():
+            base /= 'problems'
+        return runpy.run_path(str(base/slug/'verify.py'))
+
+    def text(x,y,s,size=15,extra=''):
+        return f'<text x="{x}" y="{y}" style="font-size:{size}px" {extra}>{e(str(s))}</text>'
+
+    def drawing(pts,edges,marks):
+        lines = ''.join(f'<line x1="{pts[i][0]}" y1="{pts[i][1]}" x2="{pts[j][0]}" y2="{pts[j][1]}" '
+                        'stroke="#547574" stroke-width="2.5"/>' for i,j in edges)
+        for i,(x,y) in enumerate(pts):
+            color = '#fdc59a' if i<2 and key=='372' else '#b5ddcb'
+            lines += (f'<circle cx="{x}" cy="{y}" r="13" fill="{color}" stroke="#345b5a"/>'
+                      +text(x,y+5,marks[i],14))
+        return lines
+
+    def panels(items,chosen=0):
+        buttons = ''.join(f'<button type="button" data-panel="{i}" aria-pressed="{str(i==chosen).lower()}">{title}</button>'
+                          for i,(title,_,_) in enumerate(items))
+        views = ''.join(f'<div class="vpanel"{"" if i==chosen else " hidden"}>{chart}<output>{e(note)}</output></div>'
+                        for i,(_,chart,note) in enumerate(items))
+        return f'<div class="vchoose">{buttons}</div><div aria-live="polite">{views}</div>'
+
+    items = []
+    if key=='372':
+        for r in range(2,7):
+            pts = [(30,95),(290,95)]+[(160,95+(2*j-r+1)*15) for j in range(r)]
+            edges = [(i,j) for i in range(2) for j in range(2,2+r)]
+            chart = svg(f'Two endpoints with {r} shared neighbors.',
+                        drawing(pts,edges,'ABCDEFGH'),190)
+            note = (f'{r+2} vertices · {2*r} edges · {r-1} independent '+('cycle' if r==2 else 'cycles')+
+                    f'. Eigenvalues −2 and {r} ± √{r*r-2*r+4}.')
+            items.append((str(r),chart,note))
+        return panels(items,2)
+
+    if key=='373':
+        code = source('average-roots')
+        def coeff(m):
+            f = code['average'](4,[(0,1),(1,2),(2,3),(3,0)],m)
+            return code['coefficients'](f,4)[1:]
+        def roots(y,a,b,label,color):
+            disc = sqrt(a*a-4*b)
+            positions = [sign*sqrt((float(a)+side*disc)/2) for sign in (-1,1) for side in (1,-1)]
+            chart = (text(160,y-26,label)+f'<line x1="16" y1="{y}" x2="304" y2="{y}" stroke="#789"/>')
+            for x in range(-2,3):
+                u = 160+68*x
+                chart += (f'<path d="M{u} {y-4}v8" stroke="#789"/>'+text(u,y+20,x,12))
+            for x in positions:
+                chart += f'<circle cx="{160+68*x:.4f}" cy="{y}" r="6" fill="{color}"/>'
+            return chart
+        exact = roots(138,*coeff(None),'Distinct labels','#19674e')
+        for m in (2,3,4,5,10):
+            a,b = coeff(m)
+            chart = roots(49,a,b,f'{m} possible labels','#b34b22')+exact
+            items.append((str(m),svg('Four real roots in each row, for the square.',chart,166),f'x⁴ − {a}x² + {b}'))
+        return panels(items)
+
+    if key=='374':
+        pts=[(90,25),(230,25),(230,155),(90,155)]
+        edges=[(0,1),(1,2),(2,3),(0,3)]
+        chart=drawing(pts,edges,'0123')
+        buttons=''
+        for j,(i,k) in enumerate(edges):
+            x,y=[(160,25),(266,90),(160,155),(54,90)][j]
+            chart+=(f'<rect x="{x-18}" y="{y-13}" width="36" height="26" rx="5" fill="#fde2c9"/>'
+                    +text(x,y+6,'+1',16,f'data-weight="{j}"'))
+            buttons+=(f'<button type="button" data-sign-edge="{j}" aria-label="Edge {i}{k} is positive">'
+                      f'{i}{k}<br><strong>+1</strong></button>')
+        return (svg('Square with four signed edge weights.',chart,180)
+                +'<div class="vchoose" style="display:grid;grid-template-columns:repeat(4,1fr)">'+buttons+'</div>'
+                +'<output>(1 + 1)² = 4 · Target 4/3</output>')
+
+    assert key=='375'
+    code = source('unicyclic-deck')
+    square = [(95,33),(201,33),(201,131),(95,131)]
+    for title,extra,ends in [('Adjacent',[(264,33),(264,131)],[(1,4),(2,5)]),
+                             ('Opposite',[(32,33),(264,131)],[(0,4),(2,5)]),
+                             ('Tail',[(255,131),(255,65)],[(2,4),(4,5)]),
+                             ('Hexagon',[],[])]:
+        g = 4 if extra else 6
+        pts = square+extra if extra else [(92,23),(228,23),(267,82),(228,141),(92,141),(53,82)]
+        edges = [(i,(i+1)%g) for i in range(g)]+ends
+        poly,deck = code['polynomials'](6,edges,g)
+        assert poly==code['reconstruct'](deck)
+        chart = drawing(pts,edges,'ABCDEF')
+        small = min(v[-1] for v in deck)
+        for i,card in enumerate(deck):
+            x = 30+52*i
+            color = '#b5ddcb' if card[-1]==small else '#fff'
+            chart += (f'<rect x="{x-23}" y="171" width="46" height="52" rx="5" fill="{color}" stroke="#9ab4af"/>'
+                      +text(x,191,'ABCDEF'[i],13)+text(x,213,card[-1],14,'data-card-term=""'))
+        items.append((title,svg(f'Six vertices and their six card coefficients. {title}.',chart,228),
+                      f'Minimum {small} · Missing coefficient {poly[-1]}'))
+    return panels(items)
+
+
 def chart(kind, data, key):
+    if kind == 'graphdeck':
+        return deck_chart(key)
     if kind == 'hamming':
         return hamming_chart(key)
     if kind == 'parking':
@@ -752,7 +855,7 @@ def visual(key, case=None):
             return ''
         kind, data, tip = spec
         body = chart(kind, data, key)
-        heading = {'hamming':data, 'parking':data, 'kneser':data, 'sensors':data, 'spectral':{'matrix':'Two ways to get the same eigenvalue', 'match':'Select a matching',
+        heading = {'graphdeck':data, 'hamming':data, 'parking':data, 'kneser':data, 'sensors':data, 'spectral':{'matrix':'Two ways to get the same eigenvalue', 'match':'Select a matching',
                     'word':'Two different starts', 'gap':'Approach the boundary', 'swap':'An exchange on 28 vertices',
                     'cubic':'Compare two triples','pair':'Two graphs on seven vertices', 'edges':'Build a graph from pairs',
                     'width':'Width and multiplicity', 'seidel':'The sharp interval'}.get(data),

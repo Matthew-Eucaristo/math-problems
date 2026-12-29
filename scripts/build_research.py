@@ -163,6 +163,8 @@ parts = {
     'CARDS':'\n'.join([card(i,x) for i,x in sorted(numbered,key=lambda pair:(not pair[1].get('recent',False),-pair[1].get('round',2)))]+[identity(r) for r in identities]),
     'ARTICLES':'\n'.join(render(s,r) for s,r in notes.items()),
     'EARLIER':'\n'.join(earlier(r) for r in notes.values() if r['collection']=='26dec2026'),
+    'ROUNDS':''.join(f'<option value="{r["round"]}">{e(r["name"])} · {e(r["range"].replace("-", "–"))}</option>'
+                     for r in items['releases']),
     'GROUPS':''.join(f'<option>{e(name)}</option>' for name in sorted({x['group'] for x in questions+identities})),
     'N':len(questions)+len(identities),'P':len(terms),'M':len(notes),
     'Q':sum('url' not in q for q in questions),'I':len(identities),

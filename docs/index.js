@@ -87,7 +87,7 @@ function showPicks() {
   }
 }
 
-function loadEntries({questions,papers},series) {
+function loadEntries({questions,papers,releases=[]},series) {
   const sources=new Map(papers.map(r=>[r.id,r]));
   const questionID=n=>"Q"+String(n).padStart(3,"0");
   const byNumber=new Map(questions.flatMap(q=>[q.number,...(q.aliases||[])].map(n=>[n,"q"+q.number])));
@@ -130,15 +130,12 @@ function loadEntries({questions,papers},series) {
       b.setAttribute("aria-pressed",b.dataset.status===category);
     el("#summary").textContent=questions.length+" research questions and "+series.length+
       " series evaluations using one theorem. Answers include prior work with attribution. ";
-    el("#summary").append(link("Four Hamming graph questions","?view=entries&q=Q368-Q371"),
-      " · ",link("Move a rook","explore/q371.html"),". Also explore ",
-      link("parking rules","?view=entries&q=Q363-Q367"),", ",
-      link("Kneser families","?view=entries&q=Q361-Q362"),", ",
-      link("anonymous sensors","?view=entries&q=Q356-Q360"),", ",
-      link("graph spectra","?view=entries&q=Q344-Q355"),", ",
-      link("box colorings and graphs","?view=entries&q=Q338-Q343")," and ",
-      link("five December papers","?view=entries&q=Q323-Q337"),". ",
-      link("Baca rangkuman dalam bahasa Indonesia", "cerita/desember.html"),". ");
+    const summary=el("#summary");
+    for (const [i,release] of releases.entries()) {
+      if (i) summary.append(" · ");
+      summary.append(link(release.name,"?view=entries&q="+release.range));
+    }
+    summary.append(". ",link("Baca rangkuman dalam bahasa Indonesia", "cerita/desember.html"),". ");
     el("#summary").append(link("100 binary board problems", "?view=entries&q=binary+boards"),
       " share a transfer matrix proof. ", link("Download boards and code (ZIP)", "binary-boards.zip"));
     const rows=selected.map(e=>{

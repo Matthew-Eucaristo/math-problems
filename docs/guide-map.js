@@ -1,5 +1,9 @@
 window.proofGuides = {
   "titles": {
+    "q372": "Three cycles and three distance eigenvalues",
+    "q373": "Why does the average keep real roots?",
+    "q374": "Can a square keep all its symmetries?",
+    "q375": "Find the missing coefficient from six cards",
     "q368": "When do distances recognize words?",
     "q369": "How short can a Hamming lookalike be?",
     "q370": "Which lengths can reach the diameter bound?",
@@ -371,6 +375,18 @@ window.proofGuides = {
     "q322": "A318039 · n × 2 boards with 0, 2, 3, 4 different neighbors"
   },
   "notes": {
+    "tricyclic-distance": [
+      "q372"
+    ],
+    "average-roots": [
+      "q373"
+    ],
+    "skew-support": [
+      "q374"
+    ],
+    "unicyclic-deck": [
+      "q375"
+    ],
     "hamming-odd": [
       "q368"
     ],
@@ -1205,6 +1221,27 @@ window.proofGuides = {
     ]
   },
   "daily": [
+    {
+      "key": "q375",
+      "title": "Find the missing coefficient from six cards",
+      "label": "Q375 · Graphs",
+      "status": "Answer",
+      "summary": "Yes. With two perfect matchings the last coefficient is two plus a correction depending only on the even cycle length. If all cards have integer coefficients in this case, the graph itself is the cycle. The assumption of one connected unicyclic graph matters."
+    },
+    {
+      "key": "q372",
+      "title": "Three cycles and three distance eigenvalues",
+      "label": "Q372 · Graphs",
+      "status": "Answer",
+      "summary": "Only the complete bipartite graph K₂,₄. Two vertices each connect to the same four others. Its three distance eigenvalues are −2 and 4 ± 2√3. The argument also bounds the order at each fixed number of independent cycles from two onwards."
+    },
+    {
+      "key": "q373",
+      "title": "Why does the average keep real roots?",
+      "label": "Q373 · Graphs",
+      "status": "Answer",
+      "summary": "Yes, for every finite simple graph. A stronger polynomial with one variable per vertex is real stable. The conclusion holds with fixed real edge weights as well, and the roots after deleting any vertex interlace the original roots."
+    },
     {
       "key": "q371",
       "title": "Can distances identify a five by five rook board?",

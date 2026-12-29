@@ -2,7 +2,13 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
 <title>Proof Index · Selected guides</title><id>https://matthew-eucaristo.github.io/math-problems/feed.xml</id>
 <link rel="self" href="https://matthew-eucaristo.github.io/math-problems/feed.xml"/><link href="https://matthew-eucaristo.github.io/math-problems/"/>
-<author><name>Matthew Eucaristo</name></author><updated>2026-12-29T15:11:00Z</updated>
+<author><name>Matthew Eucaristo</name></author><updated>2026-12-29T15:28:00Z</updated>
+<entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q375.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q375.html"/><updated>2026-12-29T15:28:00Z</updated>
+<title>Find the missing coefficient from six cards</title><summary>Answer · Yes. With two perfect matchings the last coefficient is two plus a correction depending only on the even cycle length. If all cards have integer coefficients in this case, the graph itself is the cycle. The assumption of one connected unicyclic graph matters.</summary></entry>
+<entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q372.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q372.html"/><updated>2026-12-29T15:28:00Z</updated>
+<title>Three cycles and three distance eigenvalues</title><summary>Answer · Only the complete bipartite graph K₂,₄. Two vertices each connect to the same four others. Its three distance eigenvalues are −2 and 4 ± 2√3. The argument also bounds the order at each fixed number of independent cycles from two onwards.</summary></entry>
+<entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q373.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q373.html"/><updated>2026-12-29T15:28:00Z</updated>
+<title>Why does the average keep real roots?</title><summary>Answer · Yes, for every finite simple graph. A stronger polynomial with one variable per vertex is real stable. The conclusion holds with fixed real edge weights as well, and the roots after deleting any vertex interlace the original roots.</summary></entry>
 <entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q371.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q371.html"/><updated>2026-12-29T15:11:00Z</updated>
 <title>Can distances identify a five by five rook board?</title><summary>Answer · Yes. The five by five board is determined without assuming equal degrees, diameter two or equal distance sums. The four by four spectrum forces a strongly regular graph, so the minimum dimension for a mate that is not distance-regular at q = 4 lies between three and five. Equal distance sums at q = 3 also follow from earlier work by Suil O.</summary></entry>
 <entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q369.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q369.html"/><updated>2026-12-29T15:11:00Z</updated>

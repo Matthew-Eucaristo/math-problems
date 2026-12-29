@@ -40,15 +40,19 @@ with sync_playwright() as pw:
     if '--boards-only' in sys.argv:
         queue = []
     guides = runpy.run_path(str(ROOT/'scripts/proof_guides.py'))
+    catalog = json.loads((docs/'questions.json').read_text())
+    releases = {item['round'] for item in catalog['releases']}
     batch = [dict(key='q'+str(q['number']),title=guides['examples'][str(q['number'])][0],
                   status=q['status']+' · '+q['group'])
-             for q in json.loads((docs/'questions.json').read_text())['questions'] if q.get('round') in (13, 14, 15, 16, 17, 18, 19)]
+             for q in catalog['questions'] if q.get('round') in releases]
     if '--papers-only' in sys.argv:
         queue, boards = [], []
     elif '--boards-only' in sys.argv:
         batch = []
     seen = set()
     for row in batch+queue+boards:
+        if '--missing-only' in sys.argv and (docs/'explore'/(row['key']+'.png')).is_file():
+            continue
         if row['key'] in seen:
             continue
         seen.add(row['key'])

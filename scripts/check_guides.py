@@ -255,6 +255,39 @@ with sync_playwright() as pw:
                     M,B = (sum(t[j]==b for t in streets) for j in range(2))
                     assert msg.startswith(f'First gap at spot {b.index(0)+1}.')
                     assert msg.endswith(f'{M} list{"s" if M!=1 else ""} under M and {B} under B.')
+        page.goto(test+'explore/q372.html')
+        for n in range(2,7):
+            page.locator(f'[data-panel="{n-2}"]').click()
+            panel = page.locator('.vpanel:visible')
+            assert panel.locator('circle').count()==n+2
+            assert panel.locator('line').count()==2*n
+            assert f'{n-1} independent cycle' in panel.inner_text()
+        page.goto(test+'explore/q373.html')
+        for i,(a,b) in enumerate([(2,'1/4'),('8/3','4/9'),(3,'19/32'),('16/5','88/125'),('18/5','489/500')]):
+            page.locator(f'[data-panel="{i}"]').click()
+            panel = page.locator('.vpanel:visible')
+            assert panel.locator('output').inner_text()==f'x⁴ − {a}x² + {b}'
+            dots = panel.locator('circle').evaluate_all("xs=>xs.map(e=>(+e.getAttribute('cx')-160)/68)")
+            assert len(dots)==8
+            for j,x in enumerate(dots):
+                u,v = (Fraction(a),Fraction(b)) if j<4 else (4,Fraction(4,3))
+                assert abs(x**4-u*x*x+v)<0.00003
+        page.goto(test+'explore/q374.html')
+        for row in product((-1,1),repeat=4):
+            for i,s in enumerate(row):
+                btn = page.locator(f'[data-sign-edge="{i}"]')
+                sign = '−1' if s<0 else '+1'
+                if btn.locator('strong').text_content()!=sign:
+                    btn.click()
+                assert page.locator(f'[data-weight="{i}"]').text_content()==sign
+            assert page.inner_text('.viz output').endswith(f'= {(row[0]*row[2]+row[1]*row[3])**2} · Target 4/3')
+        page.goto(test+'explore/q375.html')
+        for i,(cards,value) in enumerate([('1 1 2 2 10/3 10/3','1'),('0 0 3 3 10/3 10/3','0'),
+                                          ('4/3 2 2 3 3 10/3','4/3'),('3 3 3 3 3 3','34/15')]):
+            page.locator(f'[data-panel="{i}"]').click()
+            panel = page.locator('.vpanel:visible')
+            assert sorted(panel.locator('[data-card-term]').all_text_contents())==sorted(cards.split())
+            assert panel.locator('output').inner_text()==f'Minimum {cards.split()[0]} · Missing coefficient {value}'
         page.goto(test+'explore/q368.html')
         digits = page.locator('[data-ham-digit]')
         for word in product('012',repeat=3):
