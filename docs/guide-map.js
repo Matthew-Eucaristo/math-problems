@@ -1,5 +1,7 @@
 window.proofGuides = {
   "titles": {
+    "q361": "One spare point breaks a conjecture",
+    "q362": "Why exactly nine triples go missing",
     "q356": "Two edges, one set of readings",
     "q357": "Nine sensors among 21 vertices",
     "q358": "Every sensor matters",
@@ -360,6 +362,12 @@ window.proofGuides = {
     "q322": "A318039 · n × 2 boards with 0, 2, 3, 4 different neighbors"
   },
   "notes": {
+    "kneser-omissions": [
+      "q361"
+    ],
+    "kneser-triples": [
+      "q362"
+    ],
     "subdivided-complete": [
       "q356",
       "q357"
@@ -1161,6 +1169,27 @@ window.proofGuides = {
     ]
   },
   "daily": [
+    {
+      "key": "q361",
+      "title": "One spare point breaks a conjecture",
+      "label": "Q361 · Graphs",
+      "status": "Answer",
+      "summary": "No. With k = r and n = 3r+1 this fails for every r ≥ 8. For example, on 25 points both constructions omit 24,057 sets. One has a point in 17,496 omissions. The other allows at most 12,393. This disproves the classification without determining the exact maximum. The broader weighted conjectures of Naserasr and Wang allow unused points."
+    },
+    {
+      "key": "q362",
+      "title": "Why exactly nine triples go missing",
+      "label": "Q362 · Graphs",
+      "status": "Answer",
+      "summary": "There are two patterns up to renaming. Choose a letter from abc and a pair from de, df, ef. Or keep abc and use du, eu, fu. Naserasr and Wang already report the optimum size. The note proves the triple classification for every r and counts both the maximum families and those one triple below maximum. The general higher-uniformity conjecture remains open here."
+    },
+    {
+      "key": "q360",
+      "title": "Six switches make 64 graphs",
+      "label": "Q360 · Graphs",
+      "status": "Partial",
+      "summary": "For each family the base-two logarithm of the count grows on the order of n². The proposed lower bound is n²/242 minus a term of order at most n log² n. The exact asymptotic count is still open here."
+    },
     {
       "key": "q358",
       "title": "Every sensor matters",

@@ -424,7 +424,52 @@ def sensor_chart(key):
             +'<output>3 edges selected · 6 binary choices · 64 possible graphs</output>')
 
 
+def kneser_chart(key):
+    def text(x, y, label, size=14, attr=''):
+        return f'<text x="{x}" y="{y}" style="font-size:{size}px" {attr}>{e(str(label))}</text>'
+
+    def button(kind,label,on):
+        return (f'<button type="button" data-{kind}="{label}" aria-pressed="{str(on).lower()}" '
+                f'style="min-width:26px">{label}</button>')
+
+    if key == '361':
+        # Every bar uses the shared total of omitted sets as its denominator.
+        body = ''
+        for i,(label,n) in enumerate([('Best block list · busiest point',12393),
+                                      ('Spare point · its frequency',17496)]):
+            y = 6+76*i
+            color = '#bfe1d3' if not i else '#ffdbbb'
+            body += text(160,y+15,label)
+            body += f'<rect x="10" y="{y+24}" width="300" height="38" rx="7" fill="#ebeff2"/>'
+            body += (f'<rect x="10" y="{y+24}" width="{300*n/24057:.3f}" height="38" rx="7" '
+                     f'fill="{color}" data-freq-bar="{i}"/>')
+            body += text(160,y+49,f'{n:,} of 24,057',16,f'data-freq-text="{i}"')
+        return (svg('Number of omitted sets containing the indicated point. Both bars use the same scale.',body,154)
+                +'<label>Number of colors<input type="range" data-kneser-colors min="8" max="25" value="8"></label>'
+                +'<output>8 colors · 25 points · a gap of 5,103</output>')
+
+    assert key == '362'
+    body = ''
+    for j, pair in enumerate(('de','df','ef')):
+        body += text(86+90*j,21,pair,15,f'data-omitted-pair="{j}"')
+    for i, letter in enumerate('abc'):
+        y = 30+i*49
+        body += text(18,y+27,letter,16)
+        for j,pair in enumerate(('de','df','ef')):
+            x = 45+j*90
+            body += f'<rect x="{x}" y="{y}" width="82" height="42" rx="8" data-missing="{3*i+j}" fill="{"#bfe1d3" if j != 2 else "#ebeff2"}"/>'
+            body += text(x+41,y+27,letter+pair,18,f'data-triple="{3*i+j}"')
+    return ('<div class="vchoose" role="group" aria-label="Pattern">'
+            +button('triple-rule','Triangle',True)+button('triple-rule','Star',False)+'</div>'
+            +svg('Nine omissions. Each row chooses a point and each column a pair. Green triples contain the selected letter.',body,178)
+            +'<div class="vchoose" role="group" aria-label="Point to highlight" style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px">'
+            +''.join(button('letter',s,s=='d') for s in 'abcdefu')+'</div>'
+            +'<output>6 of the 9 missing triples contain d.</output>')
+
+
 def chart(kind, data, key):
+    if kind == 'kneser':
+        return kneser_chart(key)
     if kind == 'sensors':
         return sensor_chart(key)
     if kind == 'spectral':
@@ -580,7 +625,7 @@ def visual(key, case=None):
             return ''
         kind, data, tip = spec
         body = chart(kind, data, key)
-        heading = {'sensors':data, 'spectral':{'matrix':'Two ways to get the same eigenvalue', 'match':'Select a matching',
+        heading = {'kneser':data, 'sensors':data, 'spectral':{'matrix':'Two ways to get the same eigenvalue', 'match':'Select a matching',
                     'word':'Two different starts', 'gap':'Approach the boundary', 'swap':'An exchange on 28 vertices',
                     'cubic':'Compare two triples','pair':'Two graphs on seven vertices', 'edges':'Build a graph from pairs',
                     'width':'Width and multiplicity', 'seidel':'The sharp interval'}.get(data),

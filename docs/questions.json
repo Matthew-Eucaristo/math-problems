@@ -2,6 +2,25 @@
   "date": "2026-12-29",
   "papers": [
     {
+      "id": "2612.43430",
+      "title": "On r-Independent Sets in Kₙ:ₖ",
+      "authors": [
+        "Huajun Zhang"
+      ],
+      "date": "2026-12-27",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.42004",
+      "title": "A Unified Perspective on the Erdős–Ko–Rado and Kneser–Lovász Theorems",
+      "authors": [
+        "Reza Naserasr",
+        "Lujia Wang"
+      ],
+      "date": "2026-12-25",
+      "paperVersion": 1
+    },
+    {
       "id": "2607.28813",
       "title": "The Multiset Dimension of Graphs: Extremal Values and King Grids",
       "authors": [
@@ -952,6 +971,36 @@
     }
   ],
   "questions": [
+    {
+      "id": "2612.43430",
+      "version": 1,
+      "number": 361,
+      "page": 18,
+      "section": "Conjecture A",
+      "group": "Graphs",
+      "round": 17,
+      "recent": true,
+      "status": "Answer",
+      "slug": "kneser-omissions",
+      "question": "Color k-element sets with r colors. Sets of one color must intersect. At n ≥ 2k+r, must every largest colorable family come from Zhang’s partition into r blocks?",
+      "why": "Leave one point unused and take majorities on disjoint triples. A counting polynomial tests every proposed block list. The best lists miss exactly as many sets as our example, but no point is in as many omissions as the unused point. If every maximum came from the lists, the example would be maximum too.",
+      "test": "No. With k = r and n = 3r+1 this fails for every r ≥ 8. For example, on 25 points both constructions omit 24,057 sets. One has a point in 17,496 omissions. The other allows at most 12,393. This disproves the classification without determining the exact maximum. The broader weighted conjectures of Naserasr and Wang allow unused points."
+    },
+    {
+      "id": "2612.42004",
+      "version": 1,
+      "number": 362,
+      "page": 6,
+      "section": "Conjecture 3 · structure for k = 3",
+      "group": "Graphs",
+      "round": 17,
+      "recent": true,
+      "status": "Answer",
+      "slug": "kneser-triples",
+      "question": "On r+5 points, color as many triples as possible with r ≥ 2 colors so that triples of one color meet. Which triples can be left over at the optimum?",
+      "why": "If a color lies in a star, remove the common point and its color. Sharp size and overlap bounds for intersecting triples force this step down to seven points. All nine omissions at the optimum survive, and a second count handles one extra omission.",
+      "test": "There are two patterns up to renaming. Choose a letter from abc and a pair from de, df, ef. Or keep abc and use du, eu, fu. Naserasr and Wang already report the optimum size. The note proves the triple classification for every r and counts both the maximum families and those one triple below maximum. The general higher-uniformity conjecture remains open here."
+    },
     {
       "id": "2607.10311",
       "version": 1,

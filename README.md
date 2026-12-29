@@ -22,6 +22,8 @@ problems/
 
 ### 29 December 2026
 
+[Explore Q361–Q362](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q361-Q362). A [spare point](https://matthew-eucaristo.github.io/math-problems/explore/q361.html) gives a proposed counterexample to Zhang’s Conjecture A. At the adjacent threshold we [classify the nine missing triples](https://matthew-eucaristo.github.io/math-problems/explore/q362.html) and count the families one triple below maximum. See the [audit](docs/research-audit.md) for the previous numerical result and limits of both arguments.
+
 [Explore Q356–Q360](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q356-Q360). Three notes give four proposed answers and a partial counting bound. [Try turning off a sensor](https://matthew-eucaristo.github.io/math-problems/explore/q358.html) in a graph that needs all eleven. The construction extends to every larger order. [Compare two edges](https://matthew-eucaristo.github.io/math-problems/explore/q356.html) or [choose nine of 21 vertices](https://matthew-eucaristo.github.io/math-problems/explore/q357.html). See [sources, credit and checks](docs/research-audit.md).
 
 [Explore Q344–Q355](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q344-Q355). Eight notes address twelve questions and subquestions about graph spectra. [Test a printed example](https://matthew-eucaristo.github.io/math-problems/explore/q350.html), [move a distance eigenvalue toward −2](https://matthew-eucaristo.github.io/math-problems/explore/q347.html), or [compare two graphs on seven vertices](https://matthew-eucaristo.github.io/math-problems/explore/q355.html). The [audit](docs/research-audit.md) lists the scope and prior results.
@@ -32,7 +34,7 @@ problems/
 
 Try making a path longer in [Q323](https://matthew-eucaristo.github.io/math-problems/explore/q323.html), find exactly five bases in [Q325](https://matthew-eucaristo.github.io/math-problems/explore/q325.html), or connect graphs in [Q336](https://matthew-eucaristo.github.io/math-problems/explore/q336.html). Ten notes present **14 proposed answers and one partial result**. The [audit](docs/research-audit.md) records the prior work, remaining questions, source fingerprints and replay commands. Use SymPy 1.14.0 for the two symbolic checks.
 
-The index now contains **700 entries**. Its 358 questions include 241 answers with prior work credited, 44 partial results and 73 open questions here. One shared theorem evaluates 342 other series entries. The 202 paper notes on 134 distinct papers and the 13 companion notes overlap those entries.
+The index now contains **702 entries**. Its 360 questions include 243 answers with prior work credited, 44 partial results and 73 open questions here. One shared theorem evaluates 342 other series entries. The 204 paper notes on 136 distinct papers and the 13 companion notes overlap those entries.
 
 ### 28 December 2026
 
@@ -193,6 +195,8 @@ The [source audit](docs/research-audit.md) records the scope of verification, PD
 | [`jump-interval`](problems/jump-interval/) | No gaps near zero for discounted domination thresholds | [Q338](https://matthew-eucaristo.github.io/math-problems/explore/q338.html) |
 | [`k4-six-goods-efx-menu-number`](problems/k4-six-goods-efx-menu-number/) | Exact EFX Menu Number for Four Agents and Six Goods | [`Matthew-Eucaristo/k4-six-goods-efx-menu-number`](https://github.com/Matthew-Eucaristo/k4-six-goods-efx-menu-number) |
 | [`kneser-graph-tameness-classification`](problems/kneser-graph-tameness-classification/) | Complete Classification of Tame and Strongly Tame Kneser Graphs ($2k + 1 \le n \le 3k - 2$) | [`Matthew-Eucaristo/kneser-graph-tameness-classification`](https://github.com/Matthew-Eucaristo/kneser-graph-tameness-classification) |
+| [`kneser-omissions`](problems/kneser-omissions/) | One unused point breaks a proposed Kneser classification | [Q361](https://matthew-eucaristo.github.io/math-problems/explore/q361.html) |
+| [`kneser-triples`](problems/kneser-triples/) | Nine missing triples and one more | [Q362](https://matthew-eucaristo.github.io/math-problems/explore/q362.html) |
 | [`landmark-growth`](problems/landmark-growth/) | Counting graphs that need almost every landmark | [Q360](https://matthew-eucaristo.github.io/math-problems/explore/q360.html) |
 | [`laplacian-extensions`](problems/laplacian-extensions/) | A diameter path determines a Laplacian extension ([arXiv:2612.21768](https://arxiv.org/abs/2612.21768)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#laplacian-extensions) |
 | [`line-graph-randic-two-ninths-bound`](problems/line-graph-randic-two-ninths-bound/) | Simple-Graph Counterexamples and a $2/9$ Upper Bound for the Claw-Free Randic Problem (`arXiv:2612.04870`) | [`Matthew-Eucaristo/line-graph-randic-two-ninths-bound`](https://github.com/Matthew-Eucaristo/line-graph-randic-two-ninths-bound) |

@@ -176,6 +176,27 @@ with sync_playwright() as pw:
             assert len(seen) == count*rects
             panel.locator('[data-test-stack]').click()
             assert panel.locator('[data-result]').inner_text() == f'{len(seen)} distinct colored rectangles · 0 repeats'
+        page.goto(test+'explore/q361.html')
+        for r in range(8,26):
+            page.locator('[data-kneser-colors]').fill(str(r))
+            total = 3**r+r*3**(r-1)
+            v = [3**(r-1)+2*(r-1)*3**(r-2),r*3**(r-1)]
+            assert page.locator('[data-freq-text]').all_text_contents() == [f'{x:,} of {total:,}' for x in v]
+            assert all(abs(float(b.get_attribute('width')) - 300*x/total)<.001
+                       for b,x in zip(page.locator('[data-freq-bar]').all(), v))
+            assert f'a gap of {v[1]-v[0]:,}' in page.inner_text('.viz output')
+        assert page.locator('[data-freq-text]').evaluate_all('labels=>labels.every(t=>t.getBBox().width<310)')
+        page.goto(test+'explore/q362.html')
+        for rule,pairs in [('Star',['du','eu','fu']),('Triangle',['de','df','ef'])]:
+            page.click(f'[data-triple-rule="{rule}"]')
+            values = [a+b for a in 'abc' for b in pairs]
+            assert page.locator('[data-triple]').all_text_contents() == values
+            for c in 'abcdefu':
+                page.click(f'[data-letter="{c}"]')
+                actual = page.locator('[data-missing]').evaluate_all('xs=>xs.map(x=>x.getAttribute("fill"))')
+                assert actual == ['#bfe1d3' if c in t else '#ebeff2' for t in values]
+                count = sum(c in t for t in values)
+                assert page.inner_text('.viz output') == f'{count} of the 9 missing triples contain {c}.'
         page.goto(test+'explore/q356.html')
         for n in (3, 4, 5, 6, 7, 21, 25):
             page.locator('[data-sensor-scale="edge"]').fill(str(n))

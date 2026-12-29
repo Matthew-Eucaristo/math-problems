@@ -1,5 +1,22 @@
 # Proof Index research audit · 29 December 2026
 
+## Q361–Q362 · What a spare point changes in a Kneser coloring
+
+[Compare two questions](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q361-Q362) from two December 2026 preprints. Both results count families of sets, each once regardless of the number of ways to color them.
+
+* [Q361](../problems/kneser-omissions/) gives a proposed disproof of the universal classification in [Huajun Zhang, Conjecture A](https://arxiv.org/pdf/2612.43430v1#page=18). The 25-point example suffices. The proof extends it to every $k=r\ge8$, $n=3r+1$, and gives three further examples. The colorable family ties the best partition in the conjecture. Its point frequencies rule out that representation. The unrestricted maximum is undetermined here. [Naserasr and Wang, §2.1](https://arxiv.org/pdf/2612.42004v1#page=6) discuss related constructions with triples and a spare point, including the work of Kiselev and Kupavskii. The counterexample fits their weighted framework, so it does not refute their conjectures.
+* [Q362](../problems/kneser-triples/) proves the proposed structure in [Naserasr and Wang, Conjecture 3](https://arxiv.org/pdf/2612.42004v1#page=6) and [Zhang, Conjecture B](https://arxiv.org/pdf/2612.43430v1#page=18) for triples. This is one question common to the two sources. [Section 7.1](https://arxiv.org/pdf/2612.42004v1#page=25) already announces the optimum size, and both papers establish the case of two colors. Our argument uses [Polcyn and Ruciński, Theorems 2–4](https://arxiv.org/pdf/1608.06114v1#page=3) and also counts labelled families at the largest two sizes. The conjecture for general set sizes remains open here.
+
+The arXiv checks covered the source titles, Kneser graphs and partial colorings, maximum colorable families, unions of intersecting families, deletions and intersecting triple systems. Later work and overlap outside these searches remain possible. No priority or formal verification is claimed. The versioned PDFs matched the downloads by identifier. Their SHA-256 digests are
+
+| Source | Digest |
+|---|---|
+| 2612.43430v1 | `272d2a07ccd1b6e74ba11d2c6ee522ba5349c58f8a54909ff4b1b76e9cf21e92` |
+| 2612.42004v1 | `a2ce33f420674d5eff7d7cadaef1abe1eb4a30c619cb7ccfc7f6192d1da311f0` |
+| 1608.06114v1 | `66d73a18d741a78feb7ce4bde852613149de0d8fd32ecb2fe404947994c43b7c` |
+
+Run `python3 -IB scripts/check_research.py kneser-omissions kneser-triples`. The separate [C++ replay](../problems/kneser-omissions/profiles.cpp) checks 38,230,290 exact polynomial profiles for Q361. These are verification cases.
+
 ## Q356–Q360 · When sensors lose their names
 
 [Five entries](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q356-Q360) cover two July 2026 papers in three notes. There are four proposed answers at the stated scope and a partial result. They share techniques. Counts of graphs, sensor sets and search states measure verification work.

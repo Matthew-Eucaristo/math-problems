@@ -167,6 +167,46 @@
   });
 })();
 
+// Kneser families. The two constructions in Q361 omit equally many sets.
+document.addEventListener('input', event => {
+  const input = event.target.closest('.viz input[data-kneser-colors]');
+  if (!input) return;
+  const r = Number(input.value), fig = input.closest('.viz');
+  const scale = 3**(r-2), total = (r+3)*3*scale;
+  const large = r*3*scale, small = (2*r+1)*scale;
+  const fmt = x => x.toLocaleString('en-US');
+  [small, large].forEach((n, i) => {
+    fig.querySelector('[data-freq-bar="'+i+'"]').setAttribute('width', (300*n/total).toFixed(3));
+    const label = fig.querySelector('[data-freq-text="'+i+'"]');
+    label.style.fontSize = r >= 21 ? '13px' : '16px';
+    label.textContent = fmt(n)+' of '+fmt(total);
+  });
+  fig.querySelector('output').textContent = r+' colors · '+(3*r+1)+' points · a gap of '+fmt(large-small);
+});
+document.addEventListener('click', event => {
+  const button = event.target.closest('.viz button[data-triple-rule],.viz button[data-letter]');
+  if (!button) return;
+  const fig = button.closest('.viz');
+  for (const b of button.parentElement.querySelectorAll('button')) {
+    b.setAttribute('aria-pressed', String(button === b));
+  }
+  const star = fig.querySelector('[data-triple-rule="Star"]').getAttribute('aria-pressed') === 'true';
+  const letter = fig.querySelector('[data-letter][aria-pressed="true"]').dataset.letter;
+  const pairs = star ? ['du','eu','fu'] : ['de','df','ef'];
+  let count = 0;
+  pairs.forEach((pair,j) => {
+    fig.querySelector('[data-omitted-pair="'+j+'"]').textContent = pair;
+    [...'abc'].forEach((a,i) => {
+      const index = 3*i+j;
+      const triple = a+pair, hit = triple.includes(letter);
+      fig.querySelector('[data-triple="'+index+'"]').textContent = triple;
+      fig.querySelector('[data-missing="'+index+'"]').setAttribute('fill',hit ? '#bfe1d3' : '#ebeff2');
+      if (hit) ++count;
+    });
+  });
+  fig.querySelector('output').textContent = count+' of the 9 missing triples contain '+letter+'.';
+});
+
 // Anonymous distance sensors. Keep the same interactions in the stand-alone guides and the reader.
 document.addEventListener('click', event => {
   const button = event.target.closest('.viz button[data-sensor], .viz button[data-preset], .viz button[data-free]');
