@@ -1167,7 +1167,7 @@
       "verify.py"
     ],
     "question": "For some fixed integers 0 < x < y < z, can infinitely many heaps n have both g(n) and g(n−y) at least two? Here g(n) is the least nonnegative integer missing among g(n−s) for legal subtractions s in {x,y,z}, starting at g(0) = 0. Quantitative subquestion. In normal play with legal subtractions 0 < x < y < z, is the excess of the least Grundy preperiod over the least win/loss preperiod O(z) uniformly over triples? The Grundy label is the least nonnegative integer absent from the legal option labels, and losses have label zero.",
-    "section": "`9, middle moves and preperiods",
+    "section": "§9, middle moves and preperiods",
     "answer": "Impossible for purely periodic games and in two period-divisibility regimes. No repeated block contained such an edge in all 2,573,000 triples through z = 250. The unrestricted case remains open. The excess is at most x + y if the period divides x + y or x + z. For arbitrary triples a uniform linear bound with additive slack needs coefficient at least 20501/8220. Existence remains open.",
     "kind": "Partial",
     "check": "Written conditional results and exact finite computations. The C++ search compares whole states. Python checks 9,880 direct cycles and ten larger certificates with packed bit planes. No full formalization.",
@@ -1196,7 +1196,7 @@
     ],
     "version": "4.37.1",
     "question": "At each length n, how much can one three-color probe increase the number of nonsingleton components of a divisor recovery problem with known signs and operators? Vertices are division gaps i. Join i < j if feasible right endpoints u and v respectively can satisfy j < u < v. A probe compares each gap color with its endpoint color and restricts feasibility by the response.",
-    "section": "`21.3, question 3",
+    "section": "§21.3, question 3",
     "answer": "One first probe creates k independent pairs on 3k inputs. The maximal increase through n = 12 is max(0, floor(n/3) minus one). With general prior restrictions the exact increase is max(0, floor((n−2)/2) minus one). Full ternary histories cannot reach that bound at even n ≥ 8.",
     "kind": "Partial",
     "check": "First-probe bounds with an exhaustive C++ check through length 12. The unrestricted prior-set variant is solved in writing. Python tests 1,274 operator and sign classes through seven inputs. Lean checks a ternary implication and two arithmetic facts.",
