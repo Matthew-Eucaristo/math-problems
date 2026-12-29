@@ -22,6 +22,8 @@ problems/
 
 ### 29 December 2026
 
+[Browse 447 research leads](https://matthew-eucaristo.github.io/math-problems/leads.html) from 236 papers. These reading prompts are counted separately from the Proof Index. [Q363](https://matthew-eucaristo.github.io/math-problems/explore/q363.html) now includes sixteen cars, with the search counts and a replay of all 73,305 preference lists for the proposed winner.
+
 [Explore Q416–Q420](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q416-Q420). [Test two copies of a path](https://matthew-eucaristo.github.io/math-problems/explore/q416.html), [count turns in a spiral](https://matthew-eucaristo.github.io/math-problems/explore/q417.html) and [expand a square of tiles](https://matthew-eucaristo.github.io/math-problems/explore/q418.html). Five proposed answers to the closing problems in Marikov’s paper. Three share a construction with finite local rules.
 
 [Explore Q411–Q415](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q411-Q415). [Find three changes of winner](https://matthew-eucaristo.github.io/math-problems/explore/q411.html), [switch five vertices](https://matthew-eucaristo.github.io/math-problems/explore/q413.html) and [trace two paths with the same spectra](https://matthew-eucaristo.github.io/math-problems/explore/q415.html). Five answers from three December papers, with proofs and reproducible checks.
@@ -273,7 +275,7 @@ The [source audit](docs/research-audit.md) records the scope of verification, PD
 | [`outerplane-six`](problems/outerplane-six/) | Six is the sharp constant for outerplanar B-coloring | [Q396](https://matthew-eucaristo.github.io/math-problems/explore/q396.html) |
 | [`parking-agreement`](problems/parking-agreement/) | When the two parking rules agree | [Q366](https://matthew-eucaristo.github.io/math-problems/explore/q366.html) |
 | [`parking-displacement`](problems/parking-displacement/) | Count parking lists with any prescribed distances | [Q365](https://matthew-eucaristo.github.io/math-problems/explore/q365.html) |
-| [`parking-minimum`](problems/parking-minimum/) | The rarest parking orders through fifteen cars | [Q363](https://matthew-eucaristo.github.io/math-problems/explore/q363.html) |
+| [`parking-minimum`](problems/parking-minimum/) | The rarest parking orders through sixteen cars | [Q363](https://matthew-eucaristo.github.io/math-problems/explore/q363.html) |
 | [`parking-motzkin`](problems/parking-motzkin/) | A fixed sum of Motzkin numbers for every initial run | [Q364](https://matthew-eucaristo.github.io/math-problems/explore/q364.html) |
 | [`parking-street`](problems/parking-street/) | What changes when there are extra parking spots? | [Q367](https://matthew-eucaristo.github.io/math-problems/explore/q367.html) |
 | [`partition-offsets`](problems/partition-offsets/) | When the partition graphs stabilize ([arXiv:2612.35794](https://arxiv.org/abs/2612.35794)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#partition-offsets) |

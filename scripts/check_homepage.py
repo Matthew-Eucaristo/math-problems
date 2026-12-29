@@ -50,8 +50,31 @@ with sync_playwright() as p:
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.route('**/*', serve)
     home = 'https://test.invalid/'
+    reading = read('leads.json')
+    leads = reading['leads']
+    expected = [
+        f"https://arxiv.org/pdf/{x['paper']}v{reading['papers'][x['paper']]['version']}#page={x['page']}"
+        for x in leads
+    ]
     for width in (1280, 390):
         page.set_viewport_size({'width': width, 'height': 860})
+        page.goto(home)
+        page.click('a[href="leads.html"]')
+        page.wait_for_selector('article')
+        assert page.evaluate('document.documentElement.scrollWidth') <= width
+        assert page.locator('article .source a').evaluate_all('xs=>xs.map(x=>x.href)') == expected
+        visible = page.locator('article:not([hidden])')
+        assert visible.count() == len(leads)
+        page.select_option('#area', 'G')
+        page.select_option('#method', 'F')
+        assert visible.count() == sum(x['area']=='G' and x['method']=='F' for x in leads)
+        page.fill('input[type=search]', 'no-such-paper')
+        assert visible.count() == 0
+        page.click('.counter button')
+        page.fill('input[type=search]', leads[0]['paper'])
+        assert visible.count() == sum(x['paper']==leads[0]['paper'] for x in leads)
+        page.goto(home+'leads.html#'+leads[-1]['id'])
+        assert page.locator('article:target').is_visible()
         page.goto(home)
         page.wait_for_selector('.catalog')
         assert page.evaluate('document.documentElement.scrollWidth') <= width

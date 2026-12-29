@@ -692,14 +692,14 @@ document.addEventListener('click', event => {
 // Parking. Keep the visual examples independent of any live service.
 (() => {
   const fmt = n => n.toLocaleString('en-US');
-  const minima = [0,1,2,4,8,17,36,75,160,351,726,1600,3365,7326,15731,33817];
+  const minima = [0,1,2,4,8,17,36,75,160,351,726,1600,3365,7326,15731,33817,73305];
   const orders = ['', '1', '12 21', '213 231 321', '3214 3241', '43215 43251 43521',
     '435216 435261','5463217 5463271','65473218 65473281','654873219 654873291',
-    '765984321A 76598432A1','876A954321B 876A95432B1','876A954B3C21','987BA654C3D21','987BA65DC2E431','A98CB765ED2F431'];
+    '765984321A 76598432A1','876A954321B 876A95432B1','876A954B3C21','987BA654C3D21','987BA65DC2E431','A98CB765ED2F431','BA98DC765FE2G431'];
   const runs = [15511,26324,39677,55862,74894,96532,120236,145040,169558,191216,208012,208012,208012];
 
   function showOrder(fig,rare,n) {
-    const list = rare ? orders[n].split(' ').map(w => [...w].map(c => parseInt(c,16))) :
+    const list = rare ? orders[n].split(' ').map(w => [...w].map(c => parseInt(c,17))) :
       [Array.from({length:12},(_,i) => i < n ? i+1 : 12+n-i)];
     const row = list[0];
     fig.querySelectorAll('[data-park-bar]').forEach((bar,i) => {
@@ -707,7 +707,7 @@ document.addEventListener('click', event => {
       label.textContent = row[i] || '';
       bar.style.display = row[i] ? '' : 'none';
       if (!row[i]) return;
-      const x = (i+.5)*320/row.length, y = 166-10*row[i];
+      const x = (i+.5)*320/row.length, y = 166-(rare ? 9 : 10)*row[i];
       bar.setAttribute('x',x-9);
       bar.setAttribute('y',y);
       bar.setAttribute('height',166-y);

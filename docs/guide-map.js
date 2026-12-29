@@ -1658,7 +1658,7 @@ window.proofGuides = {
       "title": "Which parking order is hardest to reach?",
       "label": "Q363 · Combinatorics",
       "status": "Partial",
-      "summary": "The minima for 11 to 15 cars are 1,600, 3,365, 7,326, 15,731 and 33,817. There are two minimizing orders at eleven and just one at each of the next four sizes. The minimum is below 2.47ⁿ for every n. For n ≥ 16 it is at least 63,220 times 2 to the power n−16. Finding all minima for arbitrary n remains open here."
+      "summary": "The proposed minima for 11 to 16 cars are 1,600, 3,365, 7,326, 15,731, 33,817 and 73,305. Two orders tie at eleven. At each size from twelve to sixteen the search finds just one. The minimum is below 2.47ⁿ for every n. Using the table gives a lower bound of 136,525 times 2 to the power n−17 for n ≥ 17. The general minimum remains open here."
     },
     {
       "key": "q361",

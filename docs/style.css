@@ -204,7 +204,7 @@ nav .research {font-weight:650;color:#ffad94}
 #picks span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 #picks a div{padding:10px 14px}
 @media(max-width:720px){
-.pick-heading{font-size:15px;gap:8px}.pick-heading div{gap:12px}.pick-heading a{font-size:13px}
+.pick-heading{font-size:15px;gap:8px}.pick-heading div{gap:12px;flex-wrap:wrap}.pick-heading a{font-size:13px}
 #picks{grid-template-columns:1fr;gap:8px}
 #picks img{display:none}
 #picks span{position:static;clip-path:none;display:block;width:auto;height:auto;font:20px/1.2 Georgia,serif;margin-top:3px}

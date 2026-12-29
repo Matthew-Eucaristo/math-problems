@@ -477,18 +477,18 @@ def parking_chart(key):
 
     if key in ('363','364'):
         rare = key == '363'
-        cars = [10,9,8,12,11,7,6,5,14,13,2,15,4,3,1] if rare else [1,2,3]+list(range(12,3,-1))
+        cars = [11,10,9,8,13,12,7,6,5,15,14,2,16,4,3,1] if rare else [1,2,3]+list(range(12,3,-1))
         bars = ''
         for i,num in enumerate(cars):
             x = (i+0.5)*320/len(cars)
-            y = 166-10*num
+            y = 166-(9 if rare else 10)*num
             shade = '#ffdbbb' if not rare and i >= 3 else '#bfe1d3'
             bars += (f'<rect x="{x-9:.2f}" y="{y}" width="18" height="{166-y}" rx="3" '
                      f'fill="{shade}" data-park-bar="{i}"/>'+label(f'{x:.2f}',y-5,num,f'data-park-label="{i}"',14))
         chart = svg('Car labels in order of final parking spot. A higher bar is a later arrival.',bars)
         if rare:
-            return (chart+slider('rare','Cars',1,15,15)
-                    +'<output>33,817 lists · one minimizing order</output>')
+            return (chart+slider('rare','Cars',1,16,16)
+                    +'<output>73,305 lists · one minimizing order</output>')
         return (chart+slider('run','Initial length k =',0,12,3)
                 +'<output>55,862 preference lists</output>')
 

@@ -195,7 +195,7 @@ for ext in ('css','js'):
 data = dict(titles={k:v['title'] for k,v in pages.items() if k.startswith('q')},
             notes=lookup, daily=[dict(key=k, **pages[k]) for k in picks])
 (DOCS/'guide-map.js').write_text('window.proofGuides = '+json.dumps(data,ensure_ascii=False,indent=2)+';\n')
-urls = [BASE, BASE+'cerita/desember.html', BASE+'research.html', BASE+'explore/index.html']+[BASE+'explore/'+k+'.html' for k in pages]
+urls = [BASE, BASE+'cerita/desember.html', BASE+'research.html', BASE+'leads.html', BASE+'explore/index.html']+[BASE+'explore/'+k+'.html' for k in pages]
 (DOCS/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
     ''.join('<url><loc>'+url+'</loc></url>\n' for url in urls)+'</urlset>\n')
 feed = f"""<?xml version="1.0" encoding="UTF-8"?>
