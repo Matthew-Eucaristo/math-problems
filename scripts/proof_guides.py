@@ -173,7 +173,156 @@ def interval_chart():
             + '<output>λ = 0.80 · the two ranges meet at 0.07692</output>')
 
 
+def spectral_chart(key):
+    def text(x, y, s, size=14, attr=''):
+        return f'<text x="{x}" y="{y}" style="font-size:{size}px" {attr}>{e(str(s))}</text>'
+
+    def line(x1, y1, x2, y2, color='#71978d', weight=2, attr=''):
+        return (f'<path d="M{x1} {y1}L{x2} {y2}" stroke="{color}" '
+                f'stroke-width="{weight}" stroke-linecap="round" {attr}/>')
+
+    def dot(x, y, r=6, color='#14694f', attr=''):
+        return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{color}" stroke="white" stroke-width="1.5" {attr}/>'
+
+    def box(x, y, w, h, fill):
+        return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="{fill}"/>'
+
+    def tabs(panels):
+        buttons = ''.join(f'<button type="button" data-panel="{i}" aria-pressed="{str(i==0).lower()}">{e(name)}</button>'
+                          for i, (name, _) in enumerate(panels))
+        return '<div class="vchoose">'+buttons+'</div>'+''.join(
+            '<div class="vpanel"'+(' hidden' if i else '')+'>'+body+'</div>' for i, (_, body) in enumerate(panels))
+
+    def network(points, edges, orange):
+        return (''.join(line(*points[i], *points[j], weight=1.8) for i, j in edges) +
+                ''.join(dot(x, y, 7, '#bc4519' if i in orange else '#14694f') for i, (x, y) in enumerate(points)))
+
+    def slider(kind, label, low, high, start, result):
+        return (f'<label>{e(label)}<input type="range" data-spectral="{kind}" min="{low}" max="{high}" '
+                f'value="{start}"></label><output>{e(result)}</output>')
+
+    if key == '344':
+        panels = []
+        for name, v in [('Vector A', [-1,-1,1,1,0,0,0,0]), ('Vector B', [2,2,-2,0,-1,1,-1,1])]:
+            body = text(160, 16, 'Eight coordinates')
+            for i, z in enumerate(v):
+                x = 24+39*i
+                body += box(x-17, 32, 34, 32, '#fbdcc5' if z < 0 else '#bfddd0' if z else '#fff')
+                body += text(x, 53, z)+text(x, 144, 8*z)
+                body += box(x-17, 123, 34, 31, 'none')
+            body += line(28, 96, 94, 96)+line(226, 96, 292, 96)+text(160, 101, 'Multiply by DQ')
+            body += text(160, 180, 'Each value is multiplied by 8')
+            panels.append((name, svg('Before and after matrix multiplication. '+name, body, 192)))
+        return tabs(panels)
+    if key == '345':
+        cases = []
+        for used in ([], [0], [1], [2], [0, 2]):
+            body = text(160, 20, 'Four blocks · three possible edges')
+            for i in range(3):
+                body += line(37+82*i, 72, 119+82*i, 72, '#bd471d' if i in used else '#bdd3ca',
+                             7 if i in used else 2)
+            for i in range(4):
+                on = i in used or i-1 in used
+                body += dot(37+82*i, 72, 12, '#bd471d' if on else '#12624c')+text(37+82*i, 107, i+1)
+            factors = ['−e'+'₂₃₄'[i]+'²' for i in used]+['f'+'₁₂₃₄'[i] for i in range(4) if i not in used and i-1 not in used]
+            body += text(160, 150, ' × '.join(factors), 17)
+            cases.append(('No edge' if not used else ' + '.join(str(i+1)+'–'+str(i+2) for i in used),
+                          svg('One path matching. Product '+' times '.join(factors), body, 170)))
+        return tabs(cases)
+    if key == '346':
+        body = ''
+        for j, (word, edges) in enumerate([('0001', [(0,3),(1,3),(2,3)]), ('0110', [(0,1),(1,2),(2,0)])]):
+            x = 82+156*j
+            pts = [(x,38), (x-49,113), (x+49,113), (x,84)]
+            if j:
+                pts[-1] = (x+51, 42)
+            body += network(pts, edges, [3])+text(x, 151, word, 18)
+        return svg('The two four-vertex prefixes. The last vertex is orange.', body, 165)
+    if key in ('347','348'):
+        dist = key == '347'
+        a = 1 if dist else 2
+        body = text(160, 16, 'One apex · opposite branches')
+        for i, x in enumerate((74,246)):
+            body += line(160, 39, x, 72)+box(x-54, 60, 108, 34, '#c7e5d7' if not i else '#ffddc8')
+            body += text(x, 82, '+ branch' if not i else '− branch')
+        m = 3
+        lo, hi = 0, 1/(2*m+1)
+        for _ in range(45):
+            t = (lo+hi)/2
+            if t**3-t*t-(2*m+1)*t+1 > 0:
+                lo = t
+            else:
+                hi = t
+        start = -2-a*t
+        body += dot(160, 39, 9)+line(20, 138, 300, 138)+line(300, 130, 300, 146)
+        body += dot(round(300-280*t/0.35, 3), 138, 8, '#bc4519', 'data-spectral-point=""')
+        body += text(26, 168, '−2.35' if dist else '−2.7')+text(300, 168, '−2')
+        return (svg('Opposite vectors on two branches. The eigenvalue approaches −2 from the left.', body, 178)
+                +slider('distance' if dist else 'ecc', 'Disjoint edges per branch', 1, 50, m,
+                        f'3 edges · 17 vertices · eigenvalue ≈ −{abs(start):.5f}'))
+    if key == '349':
+        panels = []
+        for i in (0, 1):
+            body = ''
+            for j, x in enumerate((79,241)):
+                body += line(x, 49, x, 114)+box(x-67, 17, 134, 39, '#c2e2d2' if j == i else '#fbdcc5')
+                body += text(x, 42, '3 cliques of 4' if j == i else '2 copies of K₃,₃')
+                body += box(x-67, 106, 134, 39, '#fff')+text(x, 130, 'Two isolates' if not j else 'One edge')
+            body += text(160, 85, 'join')
+            panels.append(('After' if i else 'Before', svg('Each vertical line adds every edge between the two groups.', body, 155)))
+        return tabs(panels)
+    if key == '350':
+        panels = []
+        for c, roots in [(6, ['No root mod 11', 'Not integral']), (12, ['−6, 3, 20', 'All integral'])]:
+            body = text(160, 25, 'Sizes of the three retained blocks')
+            for j, z in enumerate((7,5,c)):
+                x = 62+98*j
+                body += box(x-41, 43, 82, 47, '#c2e2d2' if j != 2 else '#ffddc8')+text(x, 74, z, 22)
+            body += text(160, 125, roots[0], 18)+text(160, 151, roots[1])
+            panels.append(('Published' if c == 6 else 'Corrected', svg('Cubic test for 7, 5, '+str(c)+'. '+roots[1], body, 165)))
+        return tabs(panels)
+    if key in ('351', '355'):
+        left = [(52,44),(108,44),(80,88),(30,126),(64,148),(106,148),(136,117)]
+        right = [(189,84),(291,84),(222,35),(257,35),(222,129),(257,129),(241,167)]
+        pairs = [(i,j) for i in range(7) for j in range(i)]
+        body = (text(80, 15, 'Threshold')+text(240, 15, 'Induced C₄*')
+                +network(left, [(i,j) for i,j in pairs if j < 3 or (i,j) == (4,3)], [0,1,2])
+                +network(right, [(i,j) for i,j in pairs if (j < 2 <= i or 2 <= j < i < 6)], [0,1,2,6])
+                +text(160, 199, '* Orange at right is an induced cycle', 13))
+        return svg('Two seven-vertex graphs with the same adjacency spectrum. The four orange vertices at right induce a cycle.', body, 212)
+    if key == '352':
+        body = text(160, 17, 'Start with three independent edges')
+        for x in (62,160,258):
+            body += line(x-22,48,x+22,48)+dot(x-22,48)+dot(x+22,48)
+        body += box(16, 75, 288, 31, '#c2e2d2')+text(160, 96, 'Join a triangle to all six vertices')
+        body += box(16, 115, 288, 31, '#fff')+text(160,136,'Add a single isolated vertex')
+        body += box(16, 155, 288, 31, '#ffddc8')+text(160,176,'Join a final edge to everything')
+        return (svg('Construction at width three. Each original edge contributes a free coordinate.', body, 195)
+                +slider('edges','Change the starting edge count',1,40,3,'Width 3 · 12 vertices · multiplicity 3 at −3'))
+    if key == '353':
+        body = text(160, 18, 'Largest multiplicity at each width')
+        for i, (q, dq) in enumerate(((1,2),(3,3),(4,4),(5,6),(7,7),(8,9),(10,10),(11,12))):
+            x = 31+37*i
+            body += box(x-12,154-10*q,11,10*q,'#12624c')+box(x+1,154-10*dq,11,10*dq,'#bd471d')
+            body += text(x,174,i+1)
+        body += dot(89,202,6)+text(111,207,'Q')+dot(190,202,6,'#bd471d')+text(218,207,'DQ')
+        return (svg('Paired bars at widths one through eight. The orange bar is taller at one and at even widths from four.', body, 218)
+                +slider('width','Compare at a chosen width',1,60,4,'Width 4 · Q has 5 · DQ has 6'))
+    assert key == '354'
+    body = text(160, 26, 'Only ±1 can occur in the shaded band')
+    body += box(61,52,198,64,'#c2e2d2')+line(20,84,300,84)
+    for x, label in [(61,'−√2'),(90,'−1'),(160,'0'),(230,'1'),(259,'√2')]:
+        body += line(x,79,x,89)+text(x,142 if x in (61,259) else 111,label)
+        if x in (90,230):
+            body += dot(x,84,7,'#12624c')
+        elif x != 160:
+            body += line(x,53,x,115,'#b7461e',2,'stroke-dasharray="4 4"')
+    return svg('Closed interval from minus root two through root two, except for minus one and one.', body, 155)
+
+
 def chart(kind, data, key):
+    if kind == 'spectral':
+        return spectral_chart(key)
     if kind == 'layers':
         return layer_chart(data)
     if kind == 'touch':
@@ -325,7 +474,11 @@ def visual(key, case=None):
             return ''
         kind, data, tip = spec
         body = chart(kind, data, key)
-        heading = {'layers':'Move the sliders to inspect the stack',
+        heading = {'spectral':{'matrix':'Two ways to get the same eigenvalue', 'match':'Select a matching',
+                    'word':'Two different starts', 'gap':'Approach the boundary', 'swap':'An exchange on 28 vertices',
+                    'cubic':'Compare two triples','pair':'Two graphs on seven vertices', 'edges':'Build a graph from pairs',
+                    'width':'Width and multiplicity', 'seidel':'The sharp interval'}.get(data),
+                   'layers':'Move the sliders to inspect the stack',
                    'touch':'When the endpoints meet', 'parity':'Can 51 odd counts total 136?', 'strip':'Try the rule · flip a bit', 'repairs':'Two minimal repairs · eight vertices',
                    'visits':'Visits per square · three centers', 'flow':'How the argument works', 'compare':'Cases side by side',
                    'rank':'Read left to right · height gives rank', 'root':'Read left to right · height gives rank',

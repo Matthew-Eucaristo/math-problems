@@ -1,5 +1,229 @@
 [
   {
+    "id": "2610.08599",
+    "title": "The Distance Laplacian and Distance Signless Laplacian Spectra of C-Graphs",
+    "authors": [
+      "Santanu Mandal",
+      "Pallabi Manna"
+    ],
+    "date": "2026-10-06",
+    "paperVersion": 1,
+    "slug": "cograph-dq-width",
+    "name": "Eight vertices break the Dilworth bound, and one extra dimension repairs it",
+    "revision": "6c8d1a577b3af7fee98a4b00ec0616e0a7c48053",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Could the multiplicity of each nonlocal distance signless Laplacian eigenvalue be bounded by the Dilworth number of a connected C-graph?",
+    "section": "Conjecture 5.5",
+    "answer": "No. The width is one, but eigenvalue 8 has multiplicity two. For this class the width plus one always suffices, and the extra unit is necessary. This also answers the restatement in Conjecture 10.10 of the cograph survey.",
+    "kind": "Proof",
+    "check": "Exact rank, determinant and antichain checks for 1,013 block sequences through order ten. The original even-length sample of 511 contains one violation. The extended sample contains three. The universal bound and determinant identity have written proofs.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2610.08599",
+      "2611.06981"
+    ]
+  },
+  {
+    "id": "2610.22838",
+    "title": "The Spectral Theory of Threshold Graphs: A Survey",
+    "authors": [
+      "Pallabi Manna",
+      "Santanu Mandal",
+      "Fernando C. Tura"
+    ],
+    "date": "2026-10-16",
+    "paperVersion": 1,
+    "slug": "threshold-dq-spectrum",
+    "name": "A creation-word formula and cospectral mates for one in four threshold graphs",
+    "revision": "6c8d1a577b3af7fee98a4b00ec0616e0a7c48053",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Can the distance signless Laplacian spectrum of a threshold graph be read from its binary creation word? Can the spectrum recover that word?",
+    "section": "Problem 15.1",
+    "answer": "There is a direct algebraic formula, though an eight-vertex example rules out a general formula by radicals. The negative answer on uniqueness already appears in Theorem 12.1 of the survey. Its two prefixes give mates to at least one quarter of connected unlabelled threshold graphs at each order from five on.",
+    "kind": "Proof",
+    "check": "511 directly computed characteristic polynomials and 511 pairs of words, with integer factorization checks modulo 5 and 29 for the obstruction to radicals.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2610.22838"
+    ]
+  },
+  {
+    "id": "2611.06981",
+    "title": "The Spectral Theory of Cographs: A Survey, Organized by Graph Matrix",
+    "authors": [
+      "Pallabi Manna",
+      "Santanu Mandal",
+      "Fernando C. Tura"
+    ],
+    "date": "2026-11-04",
+    "paperVersion": 1,
+    "slug": "cograph-spectral-edges",
+    "name": "Three spectral edges of cographs",
+    "revision": "6c8d1a577b3af7fee98a4b00ec0616e0a7c48053",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Is there a fixed gap just below −2 containing no distance eigenvalue of any connected cograph?",
+    "section": "Problem 14.2(i)",
+    "answer": "No. With m disjoint edges in each branch, the gap to −2 is positive and less than 1/(2m+1). For the smaller class of C-graphs, the sharp lower edge of the empty interval is −(3+√2)/2.",
+    "kind": "Proof",
+    "check": "Polynomial identities for 32 doubled branches, 32 alternating-vector checks in the quadratic ring and exact root counts on 1,013 connected block sequences through order ten. Limit claims and the full interval exclusions use the written arguments.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2611.06981"
+    ]
+  },
+  {
+    "id": "2611.06981",
+    "title": "The Spectral Theory of Cographs: A Survey, Organized by Graph Matrix",
+    "authors": [
+      "Pallabi Manna",
+      "Santanu Mandal",
+      "Fernando C. Tura"
+    ],
+    "date": "2026-11-04",
+    "paperVersion": 1,
+    "slug": "cotree-mates",
+    "name": "Exponentially many simultaneous spectral mates for typical cographs",
+    "revision": "6c8d1a577b3af7fee98a4b00ec0616e0a7c48053",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Does almost every connected cograph have a different cograph with the same Laplacian spectrum?",
+    "section": "Problem 14.7 · almost all cographs",
+    "answer": "Yes, by a proposed counting proof. With probability tending to one exponentially fast there are exponentially many nonisomorphic mates, simultaneously for the Laplacian and seven other matrices. This holds for uniform labelled graphs and for uniform isomorphism classes.",
+    "kind": "Proof",
+    "check": "30 matrix identities for the switch, its complement and two connected embeddings. The maximum-weight count agrees with enumeration through ten leaves on a smaller substitution. These finite checks do not certify the analytic asymptotics.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2611.06981"
+    ]
+  },
+  {
+    "id": "2610.22838",
+    "title": "The Spectral Theory of Threshold Graphs: A Survey",
+    "authors": [
+      "Pallabi Manna",
+      "Santanu Mandal",
+      "Fernando C. Tura"
+    ],
+    "date": "2026-10-16",
+    "paperVersion": 1,
+    "slug": "threshold-cubic",
+    "name": "An integral cubic with a wrong example and infinitely many right ones",
+    "revision": "6c8d1a577b3af7fee98a4b00ec0616e0a7c48053",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "When does a four-block threshold graph have only integer eccentricity eigenvalues? Are there infinitely many triples of block sizes that work?",
+    "section": "Conjecture 13.6",
+    "answer": "There is an exact cubic criterion and an infinite family for the maximum convention of Theorem 13.5. The printed triple (7, 5, 6) fails even modulo 11. Replacing 6 by 12 gives quotient eigenvalues −12, 6 and 40.",
+    "kind": "Proof",
+    "check": "252 full matrices, comparison with independent integer-root enumeration on 8,000 triples, and 20 steps of the recurrence. The infinite family is proved algebraically.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2610.22838"
+    ]
+  },
+  {
+    "id": "2611.06981",
+    "title": "The Spectral Theory of Cographs: A Survey, Organized by Graph Matrix",
+    "authors": [
+      "Pallabi Manna",
+      "Santanu Mandal",
+      "Fernando C. Tura"
+    ],
+    "date": "2026-11-04",
+    "paperVersion": 1,
+    "slug": "cograph-distance-width",
+    "name": "When the distance multiplicity reaches the width",
+    "revision": "6c8d1a577b3af7fee98a4b00ec0616e0a7c48053",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Which connected cographs have a distance eigenvalue other than −1 or −2 whose multiplicity equals the Dilworth number? Can every positive width occur?",
+    "section": "Problem 14.2(ii)",
+    "answer": "The root must be marked yes and give the fraction 1/2 for some allowed real parameter. A family on 2k+6 vertices achieves width k and multiplicity k at −3 for every k from one up.",
+    "kind": "Proof",
+    "check": "Direct shortest paths and antichains on 405 cotrees, 9,997 integer tests and a polynomial gcd check covering irrational roots of the bound. Independent vector and rank tests for widths 1 through 25.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2611.06981"
+    ]
+  },
+  {
+    "id": "2611.06981",
+    "title": "The Spectral Theory of Cographs: A Survey, Organized by Graph Matrix",
+    "authors": [
+      "Pallabi Manna",
+      "Santanu Mandal",
+      "Fernando C. Tura"
+    ],
+    "date": "2026-11-04",
+    "paperVersion": 1,
+    "slug": "cograph-q-width",
+    "name": "How large can a nonlocal signless Laplacian eigenspace be?",
+    "revision": "6c8d1a577b3af7fee98a4b00ec0616e0a7c48053",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "How large can a signless Laplacian multiplicity be at fixed Dilworth width if eigenvalues from differences of twins are excluded?",
+    "section": "Problem 14.4 · nonlocal multiplicities",
+    "answer": "The sharp maximum is 1 at width one and 3 at width two. From width three on it is (3w−1)/2 for odd w and 3w/2−1 for even w. The same proof gives a companion result for the distance signless Laplacian.",
+    "kind": "Proof",
+    "check": "Exact ranks for witnesses of widths 1 to 8, up to 245 vertices. Direct checks of 808 characteristic polynomials and 11,286 integer tests on all 404 connected cotrees of orders 2 to 8.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2611.06981"
+    ]
+  },
+  {
+    "id": "2507.16730",
+    "title": "Almost all cographs have a cospectral mate",
+    "authors": [
+      "Wei Wang",
+      "Ximei Huang"
+    ],
+    "date": "2025-07-22",
+    "paperVersion": 1,
+    "slug": "threshold-eccentricity",
+    "name": "Spectral twins on different sides of the threshold",
+    "revision": "6c8d1a577b3af7fee98a4b00ec0616e0a7c48053",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Can a threshold graph share its adjacency spectrum with a graph outside the threshold class?",
+    "section": "Section 4 · comparing with threshold graphs",
+    "answer": "Yes. Both graphs are cographs on seven vertices. One contains an induced four-cycle and the other is threshold. A three-block formula gives infinitely many such pairs. This answers a question raised in 2025 and supplies the example for Q351.",
+    "kind": "Proof",
+    "check": "100 pairs of three-block polynomials, direct comparisons of adjacency matrices via characteristic polynomials and ten lifted eccentricity pairs. Recovery checked on all 512 connected threshold words through order ten.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2610.22838",
+      "2507.16730"
+    ]
+  },
+  {
     "id": "2612.43533",
     "title": "Discounted domination and the limit points of its thresholds",
     "authors": [

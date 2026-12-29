@@ -1,5 +1,35 @@
 # Proof Index research audit · 29 December 2026
 
+## Q344–Q355 · Spectra of cographs and threshold graphs
+
+[These twelve entries](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q344-Q355) cover named questions and subquestions from **four source papers, in eight proof notes**. Three papers appeared in October or November 2026. One question came from July 2025. These are proposed mathematical arguments with executable checks. Several entries share a method, and the total is not a count of independent discoveries.
+
+* [Q344 and Q345](../problems/cograph-dq-width/) give a counterexample to [Conjecture 5.5](https://arxiv.org/pdf/2610.08599v1#page=11), a sharp additive correction and a formula for the determinant asked for in [Problem 14.6](https://arxiv.org/pdf/2611.06981v1#page=23). The repeated conjecture numbered 10.10 is counted only once. The question about the second eigenvalue is separate.
+* [Q346](../problems/threshold-dq-spectrum/) gives a creation-word formula and an obstruction to radicals for [Problem 15.1](https://arxiv.org/pdf/2610.22838v1#page=20). The survey itself already records the two-word construction in Theorem 12.1. The note supplies a proof and a count.
+* [Q347, Q348 and Q354](../problems/cograph-spectral-edges/) address the intervals in [14.2(i), 14.3 and 14.5](https://arxiv.org/pdf/2611.06981v1#page=22). The two copies of a branch in the first two arguments build on the survey's example on page 15. The restricted eccentricity bound has precedent in [Ashokan and Chithra](https://arxiv.org/pdf/2509.16657v1#page=12). We address both retention conventions and prove sharpness. Spectral determination is a separate part of those questions.
+* [Q349](../problems/cotree-mates/) treats the almost-all part of 14.7 using [Wang and Huang's cotree approach](https://arxiv.org/pdf/2507.16730v1). A common reflection handles several matrices. A generating function counts interchangeable classes, allowing for automorphisms. The exponential estimate concerns large orders. The constants could be very small.
+* [Q350](../problems/threshold-cubic/) treats [Conjecture 13.6](https://arxiv.org/pdf/2610.22838v1#page=17), including a correction to the sample triple. [Q351 and Q355](../problems/threshold-eccentricity/) separate determination within threshold graphs, deduced using [Lazzarin, Márquez and Tura](https://arxiv.org/pdf/1806.07358v1#page=11), from a negative result among cographs. These threshold eccentricity statements use the maximum convention in Theorem 13.5. Q355 also addresses [Wang and Huang, §4](https://arxiv.org/pdf/2507.16730v1#page=8).
+* [Q352](../problems/cograph-distance-width/) gives a recursive equality criterion and witnesses at every width for 14.2(ii). [Q353](../problems/cograph-q-width/) concerns the multiplicity part of 14.4. Its companion bound for the distance signless Laplacian is kept in the same entry. Bounds throughout use the specific local-value exclusions given in each note.
+
+We compared the cited arXiv versions with the downloaded papers and searched arXiv for work on cograph and threshold graph spectra, cospectrality, the named authors, and the relevant matrix intervals. For example, [the later antiregular switching paper](https://arxiv.org/abs/2612.42550) concerns switching dynamics. A search can miss related work. No priority, peer review or proof-assistant verification is asserted. The Python checks use standard-library integer and rational arithmetic. Finite tests illustrate the general proofs and can catch errors in examples.
+
+### Source checks for the spectrum notes
+
+| arXiv PDF | SHA-256 |
+| --- | --- |
+| [2610.08599v1](https://arxiv.org/pdf/2610.08599v1) | `f1e3f325b62afbda20f74d05dc97b930af6c2a36a52d710b0a19f369ca90de54` |
+| [2611.06981v1](https://arxiv.org/pdf/2611.06981v1) | `2e98484aa3a75a74736df6c5715833dee4e3eba38f944851e1f096938be54009` |
+| [2610.22838v1](https://arxiv.org/pdf/2610.22838v1) | `aa387e5c17aef1db2a47cb595b478dc73f777cf422592defd0e0323219439e47` |
+| [2507.16730v1](https://arxiv.org/pdf/2507.16730v1) | `3f5e5cad6aaf1a15a4069739ea6c87868dbef2719c37eb850454d3d7c2acb1a0` |
+| [2509.16657v1](https://arxiv.org/pdf/2509.16657v1) | `337804036bcdb57a20780996fc7ed889d6db9c1398f91e60de24abe21b91a63e` |
+| [1806.07358v1](https://arxiv.org/pdf/1806.07358v1) | `18afc6c88ea93c7070b8994a56c42a3d9b07a7c77ba150d69a43620518f9f2b5` |
+
+In the Math Problems checkout, replay this group with Python 3.10 or newer.
+
+```sh
+python3 -IB scripts/check_research.py cograph-dq-width threshold-dq-spectrum cograph-spectral-edges cotree-mates threshold-cubic threshold-eccentricity cograph-distance-width cograph-q-width
+```
+
 ## Q338–Q343 · Discounted domination and box colorings
 
 [Six indexed results](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q338-Q343) come from **two source papers**. Several results treat one general problem. They have written arguments and executable checks. No formal verification, exhaustive priority search or peer review is implied.

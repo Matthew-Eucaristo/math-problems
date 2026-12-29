@@ -167,6 +167,31 @@
   });
 })();
 
+// Spectral graph examples. Slider values illustrate the exact formulas in the notes.
+document.addEventListener('input', event => {
+  const input = event.target.closest('.viz input[data-spectral]');
+  if (!input) return;
+  const fig = input.closest('.viz'), output = fig.querySelector('output');
+  const n = Number(input.value), kind = input.dataset.spectral;
+  if (kind === 'edges') {
+    output.textContent = 'Width '+n+' · '+(2*n+6)+' vertices · multiplicity '+n+' at −3';
+  } else if (kind === 'width') {
+    const dq = n === 1 ? 2 : Math.floor(3*n/2);
+    const q = n === 1 ? 1 : dq - Number(n >= 4 && n%2 === 0);
+    output.textContent = 'Width '+n+' · Q has '+q+' · DQ has '+dq;
+  } else if (kind === 'distance' || kind === 'ecc') {
+    let lo = 0, hi = 1/(2*n+1);
+    for (let i = 0; i < 45; i++) {
+      const t = (lo+hi)/2;
+      if (t**3-t**2-(2*n+1)*t+1 > 0) lo = t;
+      else hi = t;
+    }
+    const t = (lo+hi)/2, x = 2+(kind === 'distance' ? t : 2*t);
+    fig.querySelector('[data-spectral-point]').setAttribute('cx', (300-280*t/0.35).toFixed(3));
+    output.textContent = n+(n === 1 ? ' edge' : ' edges')+' · '+(4*n+5)+' vertices · eigenvalue ≈ −'+x.toFixed(5);
+  }
+});
+
 // December paper examples
 (() => {
   document.addEventListener('click', event => {

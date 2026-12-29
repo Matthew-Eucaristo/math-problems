@@ -1,5 +1,17 @@
 window.proofGuides = {
   "titles": {
+    "q344": "Eight vertices break a multiplicity bound",
+    "q345": "A determinant from path matchings",
+    "q346": "When two binary words sound alike",
+    "q347": "How close can a graph get to −2?",
+    "q348": "Two definitions, the same limiting gap",
+    "q349": "A switch that preserves eight spectra",
+    "q350": "An integral triple and a printed error",
+    "q351": "Can a spectrum recover a threshold graph?",
+    "q352": "One free coordinate per edge",
+    "q353": "How many copies of one eigenvalue?",
+    "q354": "A wider Seidel gap for C-graphs",
+    "q355": "The same spectrum on seven vertices",
     "q338": "Do discounted domination thresholds leave gaps near zero?",
     "q339": "52 layers beat a conjectured limit of 50",
     "q340": "Seven triples build a 42-layer stack",
@@ -343,6 +355,34 @@ window.proofGuides = {
     "q322": "A318039 · n × 2 boards with 0, 2, 3, 4 different neighbors"
   },
   "notes": {
+    "cograph-dq-width": [
+      "q344",
+      "q345"
+    ],
+    "threshold-dq-spectrum": [
+      "q346"
+    ],
+    "cograph-spectral-edges": [
+      "q347",
+      "q348",
+      "q354"
+    ],
+    "cotree-mates": [
+      "q349"
+    ],
+    "threshold-cubic": [
+      "q350"
+    ],
+    "threshold-eccentricity": [
+      "q351",
+      "q355"
+    ],
+    "cograph-distance-width": [
+      "q352"
+    ],
+    "cograph-q-width": [
+      "q353"
+    ],
     "jump-interval": [
       "q338"
     ],
@@ -1105,6 +1145,27 @@ window.proofGuides = {
     ]
   },
   "daily": [
+    {
+      "key": "q350",
+      "title": "An integral triple and a printed error",
+      "label": "Q350 · Graphs",
+      "status": "Answer",
+      "summary": "There is an exact cubic criterion and an infinite family for the maximum convention of Theorem 13.5. The printed triple (7, 5, 6) fails even modulo 11. Replacing 6 by 12 gives quotient eigenvalues −12, 6 and 40."
+    },
+    {
+      "key": "q347",
+      "title": "How close can a graph get to −2?",
+      "label": "Q347 · Graphs",
+      "status": "Answer",
+      "summary": "No. With m disjoint edges in each branch, the gap to −2 is positive and less than 1/(2m+1). For the smaller class of C-graphs, the sharp lower edge of the empty interval is −(3+√2)/2."
+    },
+    {
+      "key": "q355",
+      "title": "The same spectrum on seven vertices",
+      "label": "Q355 · Graphs",
+      "status": "Answer",
+      "summary": "Yes. Both graphs are cographs on seven vertices. One contains an induced four-cycle and the other is threshold. A three-block formula gives infinitely many such pairs. This answers a question raised in 2025 and supplies the example for Q351."
+    },
     {
       "key": "q339",
       "title": "52 layers beat a conjectured limit of 50",

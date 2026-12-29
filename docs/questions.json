@@ -2,6 +2,48 @@
   "date": "2026-12-29",
   "papers": [
     {
+      "id": "2610.08599",
+      "title": "The Distance Laplacian and Distance Signless Laplacian Spectra of C-Graphs",
+      "authors": [
+        "Santanu Mandal",
+        "Pallabi Manna"
+      ],
+      "date": "2026-10-06",
+      "paperVersion": 1
+    },
+    {
+      "id": "2611.06981",
+      "title": "The Spectral Theory of Cographs: A Survey, Organized by Graph Matrix",
+      "authors": [
+        "Pallabi Manna",
+        "Santanu Mandal",
+        "Fernando C. Tura"
+      ],
+      "date": "2026-11-04",
+      "paperVersion": 1
+    },
+    {
+      "id": "2610.22838",
+      "title": "The Spectral Theory of Threshold Graphs: A Survey",
+      "authors": [
+        "Pallabi Manna",
+        "Santanu Mandal",
+        "Fernando C. Tura"
+      ],
+      "date": "2026-10-16",
+      "paperVersion": 1
+    },
+    {
+      "id": "2507.16730",
+      "title": "Almost all cographs have a cospectral mate",
+      "authors": [
+        "Wei Wang",
+        "Ximei Huang"
+      ],
+      "date": "2025-07-22",
+      "paperVersion": 1
+    },
+    {
       "id": "2612.43533",
       "title": "Discounted domination and the limit points of its thresholds",
       "authors": [
@@ -889,6 +931,186 @@
     }
   ],
   "questions": [
+    {
+      "id": "2610.08599",
+      "version": 1,
+      "number": 344,
+      "page": 11,
+      "section": "Conjecture 5.5",
+      "group": "Graphs",
+      "round": 15,
+      "recent": true,
+      "status": "Answer",
+      "slug": "cograph-dq-width",
+      "question": "Could the multiplicity of each nonlocal distance signless Laplacian eigenvalue be bounded by the Dilworth number of a connected C-graph?",
+      "why": "List eight vertices in order. Each even vertex joins every earlier vertex and each odd vertex joins none at birth. The neighborhoods form a chain, yet two independent vectors give the same eigenvalue.",
+      "test": "No. The width is one, but eigenvalue 8 has multiplicity two. For this class the width plus one always suffices, and the extra unit is necessary. This also answers the restatement in Conjecture 10.10 of the cograph survey."
+    },
+    {
+      "id": "2611.06981",
+      "version": 1,
+      "number": 345,
+      "page": 23,
+      "section": "Problem 14.6 · quotient determinant",
+      "group": "Graphs",
+      "round": 15,
+      "recent": true,
+      "status": "Answer",
+      "slug": "cograph-dq-width",
+      "question": "Is there a closed expression for the characteristic polynomial of the distance signless Laplacian quotient of a C-graph, even though the quotient is usually asymmetric?",
+      "why": "Scale by block sizes and replace each coordinate by the difference of two consecutive prefix sums. Only adjacent coordinates still interact. In a determinant expansion each interaction consumes its two endpoints.",
+      "test": "Yes. Sum over matchings of a path. Each unused vertex supplies a diagonal factor and each chosen edge supplies a negative square. The formula has no division by a spectral variable and remains valid at repeated roots."
+    },
+    {
+      "id": "2610.22838",
+      "version": 1,
+      "number": 346,
+      "page": 20,
+      "section": "Problem 15.1",
+      "group": "Graphs",
+      "round": 15,
+      "recent": true,
+      "status": "Answer",
+      "slug": "threshold-dq-spectrum",
+      "question": "Can the distance signless Laplacian spectrum of a threshold graph be read from its binary creation word? Can the spectrum recover that word?",
+      "why": "Every distance to an earlier vertex is either one or two, determined by the later bit. This turns the determinant into a two-step recurrence. Changing the first four bits can preserve every eigenvalue.",
+      "test": "There is a direct algebraic formula, though an eight-vertex example rules out a general formula by radicals. The negative answer on uniqueness already appears in Theorem 12.1 of the survey. Its two prefixes give mates to at least one quarter of connected unlabelled threshold graphs at each order from five on."
+    },
+    {
+      "id": "2611.06981",
+      "version": 1,
+      "number": 347,
+      "page": 22,
+      "section": "Problem 14.2(i)",
+      "group": "Graphs",
+      "round": 15,
+      "recent": true,
+      "status": "Answer",
+      "slug": "cograph-spectral-edges",
+      "question": "Is there a fixed gap just below −2 containing no distance eigenvalue of any connected cograph?",
+      "why": "Attach a new vertex to two identical branches. Put opposite values on the branches. The sum cancels, so a tiny positive adjacency eigenvalue becomes a distance eigenvalue just below −2.",
+      "test": "No. With m disjoint edges in each branch, the gap to −2 is positive and less than 1/(2m+1). For the smaller class of C-graphs, the sharp lower edge of the empty interval is −(3+√2)/2."
+    },
+    {
+      "id": "2611.06981",
+      "version": 1,
+      "number": 348,
+      "page": 22,
+      "section": "Problem 14.3 · negative interval",
+      "group": "Graphs",
+      "round": 15,
+      "recent": true,
+      "status": "Answer",
+      "slug": "cograph-spectral-edges",
+      "question": "How close can an eccentricity eigenvalue below −2 come to −2 for connected cographs and for C-graphs?",
+      "why": "For opposite copies of a branch the universal vertex sees a sum of zero. On the remaining vertices the eccentricity matrix doubles complementary adjacency. For the narrower family an alternating vector approaches the edge.",
+      "test": "For cographs the distance to −2 can be arbitrarily small. For C-graphs the sharp gap extends from −1−√2 to −2. Both conclusions hold for the two eccentricity conventions examined in the proof."
+    },
+    {
+      "id": "2611.06981",
+      "version": 1,
+      "number": 349,
+      "page": 23,
+      "section": "Problem 14.7 · almost all cographs",
+      "group": "Graphs",
+      "round": 15,
+      "recent": true,
+      "status": "Answer",
+      "slug": "cotree-mates",
+      "question": "Does almost every connected cograph have a different cograph with the same Laplacian spectrum?",
+      "why": "A 28-vertex subtree can be exchanged while keeping adjacency and degrees compatible with the very same reflection. Grouping trees by their collapsed form controls how many switches remain different after relabelling.",
+      "test": "Yes, by a proposed counting proof. With probability tending to one exponentially fast there are exponentially many nonisomorphic mates, simultaneously for the Laplacian and seven other matrices. This holds for uniform labelled graphs and for uniform isomorphism classes."
+    },
+    {
+      "id": "2610.22838",
+      "version": 1,
+      "number": 350,
+      "page": 17,
+      "section": "Conjecture 13.6",
+      "group": "Graphs",
+      "round": 15,
+      "recent": true,
+      "status": "Answer",
+      "slug": "threshold-cubic",
+      "question": "When does a four-block threshold graph have only integer eccentricity eigenvalues? Are there infinitely many triples of block sizes that work?",
+      "why": "Remove the final universal block. Three coordinates remain after collecting equivalent vertices. A divisor test finds the middle root of their cubic and a square test handles the two others.",
+      "test": "There is an exact cubic criterion and an infinite family for the maximum convention of Theorem 13.5. The printed triple (7, 5, 6) fails even modulo 11. Replacing 6 by 12 gives quotient eigenvalues −12, 6 and 40."
+    },
+    {
+      "id": "2610.22838",
+      "version": 1,
+      "number": 351,
+      "page": 21,
+      "section": "Problem 15.7",
+      "group": "Graphs",
+      "round": 15,
+      "recent": true,
+      "status": "Answer",
+      "slug": "threshold-eccentricity",
+      "question": "Does the eccentricity spectrum identify a connected threshold graph? What if its rival may be any connected cograph?",
+      "why": "Count copies of −1 to recover the universal vertices. Removing their contribution leaves twice the adjacency spectrum of a smaller threshold graph. This brings the comparison class into focus.",
+      "test": "Under the maximum convention of Theorem 13.5, yes within threshold graphs, by a deduction from Lazzarin, Márquez and Tura. Among cographs uniqueness fails at every order from eight on. The minimum convention is outside this answer."
+    },
+    {
+      "id": "2611.06981",
+      "version": 1,
+      "number": 352,
+      "page": 22,
+      "section": "Problem 14.2(ii)",
+      "group": "Graphs",
+      "round": 15,
+      "recent": true,
+      "status": "Answer",
+      "slug": "cograph-distance-width",
+      "question": "Which connected cographs have a distance eigenvalue other than −1 or −2 whose multiplicity equals the Dilworth number? Can every positive width occur?",
+      "why": "Pass a fraction and a yes or no mark up the tree of unions and joins. At a branch, several independent coordinate sums can cancel. One last dimension can have nonzero sum.",
+      "test": "The root must be marked yes and give the fraction 1/2 for some allowed real parameter. A family on 2k+6 vertices achieves width k and multiplicity k at −3 for every k from one up."
+    },
+    {
+      "id": "2611.06981",
+      "version": 1,
+      "number": 353,
+      "page": 22,
+      "section": "Problem 14.4 · nonlocal multiplicities",
+      "group": "Graphs",
+      "round": 15,
+      "recent": true,
+      "status": "Answer",
+      "slug": "cograph-q-width",
+      "question": "How large can a signless Laplacian multiplicity be at fixed Dilworth width if eigenvalues from differences of twins are excluded?",
+      "why": "At each union keep track of the sum of a vector and the common input needed to produce it. A join exchanges their roles after a degree shift. One extra dimension depends on the final fraction.",
+      "test": "The sharp maximum is 1 at width one and 3 at width two. From width three on it is (3w−1)/2 for odd w and 3w/2−1 for even w. The same proof gives a companion result for the distance signless Laplacian."
+    },
+    {
+      "id": "2611.06981",
+      "version": 1,
+      "number": 354,
+      "page": 23,
+      "section": "Problem 14.5 · Seidel interval",
+      "group": "Graphs",
+      "round": 15,
+      "recent": true,
+      "status": "Answer",
+      "slug": "cograph-spectral-edges",
+      "question": "Can the empty Seidel interval from −1 to 1 be widened on C-graphs after setting aside the two trivial eigenvalues?",
+      "why": "One scalar changes by addition when a clique is isolated. Its reciprocal changes by addition when an independent set is joined. Tracking their signs keeps the forbidden values out of reach.",
+      "test": "Yes. Every other eigenvalue has absolute value strictly larger than √2. Alternating vectors on growing graphs approach both boundaries, making the interval sharp."
+    },
+    {
+      "id": "2507.16730",
+      "version": 1,
+      "number": 355,
+      "page": 8,
+      "section": "Section 4 · comparing with threshold graphs",
+      "group": "Graphs",
+      "round": 15,
+      "recent": true,
+      "status": "Answer",
+      "slug": "threshold-eccentricity",
+      "question": "Can a threshold graph share its adjacency spectrum with a graph outside the threshold class?",
+      "why": "Join a triangle to one edge and two isolated vertices. In the other graph, join an independent pair to a four-clique and an isolate. The degree lists change but the characteristic polynomials agree.",
+      "test": "Yes. Both graphs are cographs on seven vertices. One contains an induced four-cycle and the other is threshold. A three-block formula gives infinitely many such pairs. This answers a question raised in 2025 and supplies the example for Q351."
+    },
     {
       "id": "2612.43533",
       "version": 1,

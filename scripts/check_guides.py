@@ -176,6 +176,32 @@ with sync_playwright() as pw:
             assert len(seen) == count*rects
             panel.locator('[data-test-stack]').click()
             assert panel.locator('[data-result]').inner_text() == f'{len(seen)} distinct colored rectangles · 0 repeats'
+        for q, count in ((344, 2), (345, 5), (349, 2), (350, 2)):
+            page.goto(test+f'explore/q{q}.html')
+            assert page.locator('.viz button[data-panel]').count() == count
+            for i in range(count):
+                page.click(f'.viz button[data-panel="{i}"]')
+                assert page.locator('.viz .vpanel:visible').count() == 1
+                assert page.locator('.viz .vpanel').nth(i).is_visible()
+                assert page.evaluate('document.documentElement.scrollWidth') <= width
+        for q, op in ((347, 'distance'), (348, 'ecc')):
+            page.goto(test+f'explore/q{q}.html')
+            for m in (1, 3, 8, 50):
+                page.locator(f'[data-spectral="{op}"]').fill(str(m))
+                label = page.inner_text('.viz output')
+                assert f'{4*m+5} vertices' in label
+                t = (float(label.split('−')[-1])-2)/(1 if q == 347 else 2)
+                assert 0 < t < 1/(2*m+1)
+                assert abs(t**3 - t**2 - (2*m+1)*t + 1) < 0.0006
+                x = float(page.locator('[data-spectral-point]').get_attribute('cx'))
+                assert abs(x-(300-280*t/0.35)) < 0.005
+        page.goto(test+'explore/q352.html')
+        page.locator('[data-spectral="edges"]').fill('40')
+        assert '86 vertices · multiplicity 40 at −3' in page.inner_text('.viz output')
+        page.goto(test+'explore/q353.html')
+        for w, (q, dq) in enumerate(((1, 2), (3, 3), (4, 4), (5, 6), (7, 7), (8, 9)), 1):
+            page.locator('[data-spectral="width"]').fill(str(w))
+            assert page.inner_text('.viz output') == f'Width {w} · Q has {q} · DQ has {dq}'
         page.goto(test+'explore/q338.html')
         for percent in (50,70,80,95):
             page.locator('[data-discount]').fill(str(percent))
