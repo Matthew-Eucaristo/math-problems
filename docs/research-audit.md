@@ -1,5 +1,38 @@
 # Proof Index research audit · 29 December 2026
 
+## Q382–Q387 · Double stars and Bohr recurrence
+
+[Explore the six questions](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q382-Q387). Five have answers, including two attributed results. The limit question has a partial answer. There is no claim of formal verification, peer review or historical priority.
+
+### A tree with two centers
+
+[Khamseh and Safareh, pages 7–8](https://arxiv.org/pdf/2612.18292v1#page=7) give the equality decision at one leaf per side and failures at 10, 15 and every value from 28 on. Their Question 1.2 concerns the maximum of the tree order and the threshold of the largest star.
+
+* [Q382](../problems/double-star-threshold/) proposes six as the first failure in Problem 9.1, plus four exact thresholds. Two independent searches exclude bad colorings on 6, 8, 10 and 12 vertices. For 15, 18, 20 and 22 vertices, the proof combines counting arguments with two checks of the possible neighborhood sizes.
+* [Q383](../problems/double-star-growth/) treats growth in Problem 9.2. It uses the familiar three Clebsch graphs on 16 vertices, proves a linear gap, proposes an upper bound with a polynomial certificate and proves convergence. The limiting constant still needs to be evaluated.
+* [Q384](../problems/double-star-extensions/) treats the separate question about other parameters at the end of Problem 9.2. It proposes counterexamples for every fixed number of colors at least three, including cases in which the star threshold strictly exceeds the tree order.
+
+### A clock and a moving point
+
+[Goswami and Nagar, page 18](https://arxiv.org/pdf/2612.16640v1#page=18) pose three related problems. We take integer return times to neighborhoods of the point as in their proof of Proposition 3.19. Q385 explains the difference from reading the display in Definition 3.18 literally.
+
+* [Q385](../problems/bohr-translates/) answers Problem 3.25 by Theorem 3.21 of the paper. This is a direct consequence.
+* [Q386](../problems/bohr-coding/) answers Problem 3.26 negatively. It uses standard almost automorphic dynamics and gives a specific rotation, the two boundary readings and a classification for the example.
+* [Q387](../problems/bohr-fibers/) answers Problem 3.27 on the orbit closure. In the minimal compact metric setting this follows from Huang, Shao and Ye, [Theorem 6.8](https://arxiv.org/pdf/1110.6599v1#page=30) and [Theorem 8.2.1](https://arxiv.org/pdf/1407.1179v1#page=79) at order one. The note includes a compact Hausdorff argument and a distal skew rotation.
+
+### Sources and checks
+
+Versioned PDFs matched the unversioned copies. The SHA-256 checksums follow.
+
+| Source | SHA-256 |
+|---|---|
+| 2612.18292v1 | `0d8225ac703a2fed6bfd0d990149726d6652a9aff0efb32de5f435a4c658349c` |
+| 2612.16640v1 | `f3a52d603cddea5a9d2aad7c0f359d3b87c04935e129c4ec160f5a71c0118467` |
+| 1110.6599v1 | `abec16160aa445e4c3042cadc6c0a37a5f8aa148f17df725584053cee73ae41d` |
+| 1407.1179v1 | `841fe4965489c99f387d287588f5895edb200eaae375db53e2c54c0ae23013e3` |
+
+Searches on arXiv used double stars, chromatic Ramsey numbers, Bohr recurrence and almost automorphic points. Other terminology and work outside arXiv can be missed. Run `python3 -IB scripts/check_research.py double-star-threshold double-star-growth double-star-extensions bohr-translates bohr-coding bohr-fibers`. Q382 needs a C++20 compiler. Its optional SAT route and the second checks for the other notes are documented in the proof directories. The number of graphs, profiles, computations or return sets does not increase the question count.
+
 ## Q379–Q381 · Saturation for degree-monotone paths
 
 [Explore the three questions](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q379-Q381). [Ranđelović, page 12](https://arxiv.org/pdf/2612.26514v1#page=12) asks Problem 15 for general fixed path order and singles out two exact-value questions immediately afterwards. The first two entries address those exact questions. The third is one case of Problem 15. All three are proposed results. The proofs include finite checks and have no claim of peer review, formal verification or priority.

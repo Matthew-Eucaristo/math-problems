@@ -1,5 +1,11 @@
 window.proofGuides = {
   "titles": {
+    "q382": "The first exception occurs at six",
+    "q383": "How fast does the double-star threshold grow?",
+    "q384": "When the largest star fits but the double star fails",
+    "q385": "Do Bohr returns survive a shift?",
+    "q386": "Two readings of the same boundary",
+    "q387": "Which distal points pass the return test?",
     "q379": "How does a six-cycle force five vertices?",
     "q380": "One nine-vertex block, 24 choices",
     "q381": "See the 32-edge construction",
@@ -381,6 +387,24 @@ window.proofGuides = {
     "q322": "A318039 · n × 2 boards with 0, 2, 3, 4 different neighbors"
   },
   "notes": {
+    "double-star-threshold": [
+      "q382"
+    ],
+    "double-star-growth": [
+      "q383"
+    ],
+    "double-star-extensions": [
+      "q384"
+    ],
+    "bohr-translates": [
+      "q385"
+    ],
+    "bohr-coding": [
+      "q386"
+    ],
+    "bohr-fibers": [
+      "q387"
+    ],
     "monotone-five": [
       "q379"
     ],
@@ -1241,6 +1265,27 @@ window.proofGuides = {
     ]
   },
   "daily": [
+    {
+      "key": "q382",
+      "title": "The first exception occurs at six",
+      "label": "Q382 · Graphs",
+      "status": "Answer",
+      "summary": "The proposed first failure is a = 6. Equality holds exactly for 1 through 5. For 6, 7, 8 and 9 leaves per side the proposed thresholds are 15, 18, 20 and 22 vertices."
+    },
+    {
+      "key": "q384",
+      "title": "When the largest star fits but the double star fails",
+      "label": "Q384 · Graphs",
+      "status": "Answer",
+      "summary": "Yes. For each fixed number of colors t ≥ 3 there are infinitely many balanced examples and infinitely many with strict star dominance. With three colors and 7 and 16 leaves the tree has 25 vertices. Its largest star is forced at 26. The double star needs at least 27."
+    },
+    {
+      "key": "q386",
+      "title": "Two readings of the same boundary",
+      "label": "Q386 · Dynamics",
+      "status": "Answer",
+      "summary": "No. Rotating by √2 − 1 from phase 1/4 gives a dense orbit of such points in a minimal system that fails equicontinuity. The note classifies all phases and connects this construction with earlier work on almost automorphy."
+    },
     {
       "key": "q379",
       "title": "How does a six-cycle force five vertices?",

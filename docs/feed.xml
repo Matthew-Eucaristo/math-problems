@@ -2,7 +2,13 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
 <title>Proof Index · Selected guides</title><id>https://matthew-eucaristo.github.io/math-problems/feed.xml</id>
 <link rel="self" href="https://matthew-eucaristo.github.io/math-problems/feed.xml"/><link href="https://matthew-eucaristo.github.io/math-problems/"/>
-<author><name>Matthew Eucaristo</name></author><updated>2026-12-29T16:54:00Z</updated>
+<author><name>Matthew Eucaristo</name></author><updated>2026-12-29T17:57:00Z</updated>
+<entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q382.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q382.html"/><updated>2026-12-29T17:57:00Z</updated>
+<title>The first exception occurs at six</title><summary>Answer · The proposed first failure is a = 6. Equality holds exactly for 1 through 5. For 6, 7, 8 and 9 leaves per side the proposed thresholds are 15, 18, 20 and 22 vertices.</summary></entry>
+<entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q384.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q384.html"/><updated>2026-12-29T17:57:00Z</updated>
+<title>When the largest star fits but the double star fails</title><summary>Answer · Yes. For each fixed number of colors t ≥ 3 there are infinitely many balanced examples and infinitely many with strict star dominance. With three colors and 7 and 16 leaves the tree has 25 vertices. Its largest star is forced at 26. The double star needs at least 27.</summary></entry>
+<entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q386.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q386.html"/><updated>2026-12-29T17:57:00Z</updated>
+<title>Two readings of the same boundary</title><summary>Answer · No. Rotating by √2 − 1 from phase 1/4 gives a dense orbit of such points in a minimal system that fails equicontinuity. The note classifies all phases and connects this construction with earlier work on almost automorphy.</summary></entry>
 <entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q379.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q379.html"/><updated>2026-12-29T16:54:00Z</updated>
 <title>How does a six-cycle force five vertices?</title><summary>Answer · For n ≥ 6 start at n + ⌈n/6⌉. Add one for remainders 2, 3, 4 or 5 modulo six, except at n = 9. For example, the proposed minima at 6, 9 and 15 vertices are 7, 11 and 19 edges. The paper and Davoodi settle remainders 0 and 1.</summary></entry>
 <entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q380.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q380.html"/><updated>2026-12-29T16:54:00Z</updated>

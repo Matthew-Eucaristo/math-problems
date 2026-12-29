@@ -888,7 +888,176 @@ def monotone_chart(key):
             +controls+svg(description,art,height)+info+'</div>')
 
 
+def doubles_chart(key):
+    from itertools import combinations
+    base = HERE.parent
+    if (base/'problems').exists():
+        base /= 'problems'
+    n, slug = {'382':(13,'threshold'), '383':(16,'growth'), '384':(25,'extensions')}[key]
+    code = runpy.run_path(str(base/('double-star-'+slug)/'verify.py'))
+    if n == 13:
+        color = code['color']
+    elif n == 16:
+        def color(i, j):
+            return next(c for c, part in enumerate(code['CAPS']) if (i ^ j) in part)
+    else:
+        paint = code['coloring'](3, 5, 25)
+        def color(i, j):
+            return paint[i][j]
+    names = ['red','blue','gold']
+    strokes = ['#a93223','#1766a5','#996100']
+    def label(i):
+        return str(i) if n != 25 else f'({i//5},{i%5})'
+    def name(v):
+        return ' and '.join(map(label, v))
+    mat = ''.join(str(color(i, j)) if i != j else '-' for i in range(n) for j in range(n))
+    pairs = list(combinations(range(n),2)) if n != 25 else [(0,j) for j in range(1,25)]
+    selected = {13:(0,3),16:(0,7),25:(0,13)}[n]
+    a, b = selected
+    choices = ''.join(f'<option value="{i},{j}"'+(' selected' if (i,j)==selected else '')
+                      +f'>{label(i)} – {label(j)}</option>' for i,j in pairs)
+    c = next(k for k in range(3) if k != color(a,b))
+    controls = ('<div class="vchoose" style="margin-bottom:10px">'
+                '<button data-ds-step="-1" type="button" aria-label="Previous centers">←</button>'
+                '<select data-ds-select aria-label="Candidate centers" style="font:inherit;padding:6px;color:#13243a;'
+                'background:white;border-radius:6px;min-height:44px;border:1px solid #91aea5">'
+                +choices+'</select><button data-ds-step="1" type="button" aria-label="Next centers">→</button></div>'
+                '<div class="vchoose" role="group" aria-label="Try to omit a color" style="margin-bottom:10px">')
+    for k in range(3):
+        state = ' disabled style="opacity:.65;text-decoration:line-through"' if k==color(a,b) else ''
+        controls += (f'<button type="button" data-ds-color="{k}" aria-pressed="{str(k==c).lower()}"{state}>'
+                     f'{names[k].title()}</button>')
+    controls += '</div>'
+    common = [v for v in range(n) if v not in selected and color(v,a)==color(v,b)==c]
+    assert common and (n==13 or len(common)==2)
+    art = ''
+    def coord(i):
+        t = 2*pi*i/n
+        return round(160+139*sin(t)),round(160-139*cos(t))
+    if n != 25:
+        def arc(i,j):
+            x,y = coord(i)
+            u,v = coord(j)
+            return f'M{x} {y}Q{(x+u)*.36+44.8:.2f} {(y+v)*.36+44.8:.2f} {u} {v}'
+        art += (f'<path data-ds-link="" d="{arc(a,b)}" fill="none" stroke="#5f6c77" stroke-width="2" stroke-dasharray="5 4"/>')
+        for i in range(4):
+            j, side = divmod(i,2)
+            d = arc(selected[side], common[j]) if j<len(common) else ''
+            art += f'<path data-ds-leg="" d="{d}" stroke="{strokes[c]}" stroke-width="4" fill="none"/>'
+    for i in range(n):
+        active = i in selected
+        hit = i in common
+        x,y = coord(i) if n!=25 else (36+62*(i//5), 266-59*(i%5))
+        fill = '#ffd5af' if active else '#b1e8d4' if hit else '#ffffff'
+        border = '#9f410f' if active else '#12634c' if hit else '#92aaa1'
+        width = 2.5 if active or hit else 1
+        if n==25:
+            art += (f'<rect data-ds-id="{i}" x="{x-28}" y="{y-26}" width="56" height="52" rx="9" '
+                    f'fill="{fill}" stroke="{border}" stroke-width="{width}"/>')
+            tag = 'A' if i==a else 'B' if i==b else 'AB' if hit else 'a' if color(a,i)==c else 'b' if color(b,i)==c else ''
+            art += f'<text data-ds-tag="{i}" x="{x}" y="{y+17}" style="font-weight:bold;fill:#12634c">{tag}</text>'
+        else:
+            art += (f'<circle data-ds-id="{i}" cx="{x}" cy="{y}" r="15" fill="{fill}" '
+                    f'stroke="{border}" stroke-width="{width}"/>')
+        art += f'<text x="{x}" y="{y+5 if n!=25 else y-4}" style="font-weight:650">{label(i)}</text>'
+    head = f'Centers {name(selected)}. Their edge is {names[color(a,b)]}.'
+    msg = f'Blocked in {names[c]} by {name(common)}.'
+    slider = ''
+    note = ''
+    if n==16:
+        slider = '<label>Copies per point<input type="range" min="1" max="8" value="2" data-ds-copies></label>'
+        note = f'2 copies each, plus one at 0. At most {27-int(0 in common)} leaves. Need 28.'
+    if n==25:
+        note = 'Add one more copy of A. At most 22 leaves. Need 23.'
+    return (f'<div data-ds-size="{n}" data-ds-matrix="{mat}">'+controls
+            +svg(head+' '+msg, art, 320 if n!=25 else 300)+slider
+            +f'<output aria-live="polite"><span data-ds-head>{head}</span><br><strong data-ds-result>{msg}</strong>'
+            +f'<span data-ds-note style="display:block">{note}</span></output></div>')
+
+
+def bohr_chart(key):
+    from math import gcd, lcm
+    choices, panels = [], []
+
+    def text(x, y, value, weight=500):
+        return f'<text x="{x}" y="{y}" style="font-weight:{weight}">{value}</text>'
+
+    def add(label, description, art, height, output):
+        i = len(choices)
+        choices.append(f'<button data-panel="{i}" type="button" aria-pressed="{str(i==0).lower()}">{label}</button>')
+        panels.append('<div class="vpanel"'+(' hidden' if i else '')+'>'+svg(description,art,height)
+                      +f'<output>{output}</output></div>')
+
+    if key=='385':
+        for m in (2, 0, 1, 3, 4, 5, 6):
+            targets = [m, (m+3)%7]
+            desc = f'From {m} visit {m} and {targets[1]}. From zero visit 0 and 3.'
+            art = text(160,18,f'Start at {m} · target {m} or {targets[1]}',650)
+            art += text(160,105,'Start at 0 · target 0 or 3',650)
+            for i in range(7):
+                x=31+43*i
+                for y, origin in ((51,m),(138,0)):
+                    hit = i in (0,3)
+                    fill = '#9addc1' if hit else '#ffffff'
+                    art += f'<circle cx="{x}" cy="{y}" r="17" fill="{fill}" stroke="#367b62"/>'
+                    art += text(x,y+5,(i+origin)%7,650)
+                if i in (0,3):
+                    art += f'<path d="M{x} 69V79" stroke="#226b53" stroke-width="2"/>'
+                    art += text(x,175,f'+{i}',700)
+            add(f'+{m}',desc,art,188,desc+' Both calendars hit at times 0 and 3 modulo 7.')
+    elif key=='386':
+        root = HERE.parent
+        if (root/'problems').exists():
+            root /= 'problems'
+        source = runpy.run_path(str(root/'bohr-coding'/'verify.py'))
+        for r, shift in [(3,0),(5,0),(7,0),(7,4),(7,8)]:
+            ex = source['example'](r+shift)
+            top = ex['right'][2*shift:]
+            bottom = ex['left'][2*shift:]
+            assert len(top)==len(bottom)==2*r+1
+            assert [i-r for i in range(2*r+1) if top[i]!=bottom[i]]==([-shift] if shift<=r else [])
+            info = (f'Windows {top} and {bottom}. '+(f'Only position {-shift} differs.' if shift<=r
+                                                       else 'The differing position is outside this window.'))
+            step = min(40,304/(2*r+1))
+            art = text(160,18,'Approach from above',650)+text(160,122,'Approach from below',650)
+            for i, (a,b) in enumerate(zip(top,bottom)):
+                x = 160+(i-r)*step
+                for y, value in ((48,a),(153,b)):
+                    fill = '#ffc7a4' if a!=b else ('#c6eadb' if value=='1' else 'white')
+                    art += (f'<rect x="{x-step/2+1:.1f}" y="{y-18}" width="{step-2:.1f}" height="36" '
+                            f'rx="4" stroke="#598374" fill="{fill}"/>')
+                    art += text(round(x,1),y+5,value,650)
+                if i in (0,r,2*r):
+                    art += text(round(x,1),88,i-r)
+            note = f'Only position {-shift} differs.' if shift<=r else 'The differing bit has moved left of the window.'
+            add(f'r = {r}' if not shift else f'Shift {shift}', info, art,178,
+                f'<strong>{note}</strong><br>Read the orbit at times {ex["plus"]+shift} and {ex["minus"]+shift}.')
+    else:
+        for m in (4,6,9,12):
+            rel = {(i%m,i%6) for i in range(lcm(m,6))}
+            zero = [str(i) for i in range(6) if (0,i) in rel]
+            assert len(zero)==6//gcd(6,m)
+            desc = f'Clock length {m}. At zero the positions are '+', '.join(zero)+'.'
+            art = text(173,16,'Orbit position',650)
+            for j in range(6):
+                art += text(64+j*45,42,j)
+            for i in range(m):
+                y = 64+i*23
+                art += text(22,y+5,i,650)
+                for j in range(6):
+                    fill = '#d76b2f' if (i,j) in rel and not i else '#11694f' if (i,j) in rel else '#fff'
+                    art += f'<circle cx="{64+j*45}" cy="{y}" r="8" fill="{fill}" stroke="#628478"/>'
+            add(f'{m} ticks',desc,art,82+23*(m-1),
+                'Positions at clock zero<br><strong>'+', '.join(zero)+'</strong> · '
+                +('single position' if len(zero)==1 else 'several positions'))
+    return '<div class="vchoose">'+''.join(choices)+'</div><div aria-live="polite">'+''.join(panels)+'</div>'
+
+
 def chart(kind, data, key):
+    if kind == 'doubles':
+        return doubles_chart(key)
+    if kind == 'clockstory':
+        return bohr_chart(key)
     if kind == 'monotone':
         return monotone_chart(key)
     if kind == 'granular':
@@ -1056,7 +1225,7 @@ def visual(key, case=None):
             return ''
         kind, data, tip = spec
         body = chart(kind, data, key)
-        heading = {'monotone':data, 'granular':data, 'graphdeck':data, 'hamming':data, 'parking':data, 'kneser':data, 'sensors':data, 'spectral':{'matrix':'Two ways to get the same eigenvalue', 'match':'Select a matching',
+        heading = {'doubles':data, 'clockstory':data, 'monotone':data, 'granular':data, 'graphdeck':data, 'hamming':data, 'parking':data, 'kneser':data, 'sensors':data, 'spectral':{'matrix':'Two ways to get the same eigenvalue', 'match':'Select a matching',
                     'word':'Two different starts', 'gap':'Approach the boundary', 'swap':'An exchange on 28 vertices',
                     'cubic':'Compare two triples','pair':'Two graphs on seven vertices', 'edges':'Build a graph from pairs',
                     'width':'Width and multiplicity', 'seidel':'The sharp interval'}.get(data),

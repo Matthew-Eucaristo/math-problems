@@ -22,6 +22,8 @@ problems/
 
 ### 29 December 2026
 
+[Explore Q382–Q387](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q382-Q387). [Choose two centers](https://matthew-eucaristo.github.io/math-problems/explore/q382.html) to see a proposed threshold for double stars or [shift two words](https://matthew-eucaristo.github.io/math-problems/explore/q386.html) that differ in a single bit. The [audit](docs/research-audit.md) gives the previous results and explains which limit still needs to be evaluated.
+
 [Explore Q379–Q381](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q379-Q381). Add any missing edge to see which path appears. Two notes give proposed exact minima for paths on [five](problems/monotone-five/) and [six](problems/monotone-six/) vertices. The [seven-vertex case](problems/monotone-seven/) uses a 20-cycle and three hubs to attain a limiting ratio of 32/23.
 
 [Explore Q376–Q378](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q376-Q378). Change the [distance between branch vertices](https://matthew-eucaristo.github.io/math-problems/explore/q376.html), [scores on a cycle](https://matthew-eucaristo.github.io/math-problems/explore/q377.html) or [placement of leaves](https://matthew-eucaristo.github.io/math-problems/explore/q378.html). The [proposed classification](problems/granular-graphs/) includes a graph classifier and two exact homology programs.
@@ -44,7 +46,7 @@ problems/
 
 Try making a path longer in [Q323](https://matthew-eucaristo.github.io/math-problems/explore/q323.html), find exactly five bases in [Q325](https://matthew-eucaristo.github.io/math-problems/explore/q325.html), or connect graphs in [Q336](https://matthew-eucaristo.github.io/math-problems/explore/q336.html). Ten notes present **14 proposed answers and one partial result**. The [audit](docs/research-audit.md) records the prior work, remaining questions, source fingerprints and replay commands. Use SymPy 1.14.0 for the two symbolic checks.
 
-The index now contains **721 entries**. Its 379 questions include 258 answers with prior work credited, 48 partial results and 73 open questions here. One shared theorem evaluates 342 other series entries. The 221 paper notes on 142 distinct papers and the 13 companion notes overlap those entries.
+The index now contains **727 entries**. Its 385 questions include 263 answers with prior work credited, 49 partial results and 73 open questions here. One shared theorem evaluates 342 other series entries. The 227 paper notes on 144 distinct papers and the 13 companion notes overlap those entries.
 
 ### 28 December 2026
 
@@ -162,6 +164,9 @@ The [source audit](docs/research-audit.md) records the scope of verification, PD
 | [`binary-neighbor-recurrences`](problems/binary-neighbor-recurrences/) | Sharp starts and minimum orders for 100 binary board recurrences | [Q223–Q322](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=binary+boards) |
 | [`bipartite-even-q-kernels`](problems/bipartite-even-q-kernels/) | Linear-Excess Counterexamples for Even $q$-Kernels in Strongly Connected Bipartite Digraphs | [`Matthew-Eucaristo/bipartite-even-q-kernels`](https://github.com/Matthew-Eucaristo/bipartite-even-q-kernels) |
 | [`black-spectrum-counterexample`](problems/black-spectrum-counterexample/) | The dodecahedron refutes the black-spectrum conjecture for cubic graphs | [`Matthew-Eucaristo/black-spectrum-counterexample`](https://github.com/Matthew-Eucaristo/black-spectrum-counterexample) |
+| [`bohr-coding`](problems/bohr-coding/) | One recurrent point does not force equicontinuity | [Q386](https://matthew-eucaristo.github.io/math-problems/explore/q386.html) |
+| [`bohr-fibers`](problems/bohr-fibers/) | The single-fiber test for Bohr recurrence | [Q387](https://matthew-eucaristo.github.io/math-problems/explore/q387.html) |
+| [`bohr-translates`](problems/bohr-translates/) | Moving the starting point preserves Bohr returns | [Q385](https://matthew-eucaristo.github.io/math-problems/explore/q385.html) |
 | [`bounded-shift-intersections`](problems/bounded-shift-intersections/) | When a common shift controls intersections ([arXiv:2612.27646](https://arxiv.org/abs/2612.27646)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#bounded-shift-intersections) |
 | [`box-52`](problems/box-52/) | A box-free 5 × 7 × 52 grid | [Q339](https://matthew-eucaristo.github.io/math-problems/explore/q339.html) |
 | [`box-asymptotic`](problems/box-asymptotic/) | How far below the random box count can a coloring go? | [Q342](https://matthew-eucaristo.github.io/math-problems/explore/q342.html) |
@@ -188,6 +193,9 @@ The [source audit](docs/research-audit.md) records the scope of verification, PD
 | [`distance-hereditary-odd-chromatic`](problems/distance-hereditary-odd-chromatic/) | Exact Sharp Bound on the Odd Chromatic Number of Distance-Hereditary Graphs | [`Matthew-Eucaristo/distance-hereditary-odd-chromatic`](https://github.com/Matthew-Eucaristo/distance-hereditary-odd-chromatic) |
 | [`divisor-mismatch-125`](problems/divisor-mismatch-125/) | Exactly 125 candidates after finding the mismatches ([arXiv:2612.31624](https://arxiv.org/abs/2612.31624)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#divisor-mismatch-125) |
 | [`double-star-abelian-cayley-hosts`](problems/double-star-abelian-cayley-hosts/) | Exact Abelian Cayley Hosts of Double Stars (`arXiv:2611.38607`) | [`Matthew-Eucaristo/double-star-abelian-cayley-hosts`](https://github.com/Matthew-Eucaristo/double-star-abelian-cayley-hosts) |
+| [`double-star-extensions`](problems/double-star-extensions/) | Double stars can beat even a strictly larger star bound | [Q384](https://matthew-eucaristo.github.io/math-problems/explore/q384.html) |
+| [`double-star-growth`](problems/double-star-growth/) | A limit and a linear excess for balanced double stars | [Q383](https://matthew-eucaristo.github.io/math-problems/explore/q383.html) |
+| [`double-star-threshold`](problems/double-star-threshold/) | The first balanced exception has six leaves on each side | [Q382](https://matthew-eucaristo.github.io/math-problems/explore/q382.html) |
 | [`dow-pattern-recurrence-index-two`](problems/dow-pattern-recurrence-index-two/) | Exact Enumeration of Double Occurrence Words with Pattern Recurrence Index Two (`arXiv:2612.00880`) | [`Matthew-Eucaristo/dow-pattern-recurrence-index-two`](https://github.com/Matthew-Eucaristo/dow-pattern-recurrence-index-two) |
 | [`dual-server-classes`](problems/dual-server-classes/) | When two servers always suffice ([arXiv:2612.10822](https://arxiv.org/abs/2612.10822)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#dual-server-classes) |
 | [`esi-set-interval-graphs-poly`](problems/esi-set-interval-graphs-poly/) | Polynomial-Time Algorithm for Externally Supported Independence on Interval Graphs (`arXiv:2611.28073`) | [`Matthew-Eucaristo/esi-set-interval-graphs-poly`](https://github.com/Matthew-Eucaristo/esi-set-interval-graphs-poly) |

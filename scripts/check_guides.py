@@ -255,6 +255,75 @@ with sync_playwright() as pw:
                     M,B = (sum(t[j]==b for t in streets) for j in range(2))
                     assert msg.startswith(f'First gap at spot {b.index(0)+1}.')
                     assert msg.endswith(f'{M} list{"s" if M!=1 else ""} under M and {B} under B.')
+        for number,n in [(382,13),(383,16),(384,25)]:
+            page.goto(test+f'explore/q{number}.html')
+            box = page.locator('[data-ds-size]')
+            assert box.locator('[data-ds-id]').count()==n
+            select = box.locator('select')
+            old = select.input_value()
+            box.locator('[data-ds-step="1"]').click()
+            assert select.input_value()!=old
+            box.locator('[data-ds-step="-1"]').click()
+            assert select.input_value()==old
+            if n==16:
+                copies=box.locator('[data-ds-copies]')
+                copies.fill('8')
+                assert 'Need 112.' in box.locator('[data-ds-note]').text_content()
+            rows = box.evaluate("""box => {
+              const s = box.querySelector('select'), out = [];
+              for (let i = 0; i<s.length; i++) {
+                s.selectedIndex = i;
+                s.dispatchEvent(new Event('change',{bubbles:true}));
+                for (const b of box.querySelectorAll('[data-ds-color]:enabled')) {
+                  b.click();
+                  const green = Array.from(box.querySelectorAll('[fill="#b1e8d4"]'), v=>Number(v.dataset.dsId));
+                  const tags = Array.from(box.querySelectorAll('[data-ds-tag]'), v=>v.textContent);
+                  const legs = Array.from(box.querySelectorAll('[data-ds-leg]')).filter(p=>p.getAttribute('d')).length;
+                  if (b.getAttribute('aria-pressed')!=='true') throw Error('selection');
+                  out.push([...s.value.split(',').map(Number),Number(b.dataset.dsColor),green,tags,legs,
+                            box.querySelector('[data-ds-note]').textContent]);
+                }
+              }
+              return out;
+            }""")
+            def color(x,y):
+                if x==y:
+                    return -1
+                if n==13:
+                    return [None,0,1,1,2,0,2][min((x-y)%13,(y-x)%13)]
+                if n==16:
+                    return 0 if x^y in (1,2,4,8,15) else 1 if x^y in (3,5,7,10,11) else 2
+                dx,dy = (x//5-y//5)%5,(x-y)%5
+                return (next(t for t in range(5) if dx*t%5==dy) if dx else 5)//2
+            assert len({tuple(row[:3]) for row in rows})==len(rows)==(48 if n==25 else n*(n-1))
+            for a,b,k,green,tags,legs,note in rows:
+                assert 0<=a<b<n and (a==0 or n!=25) and k!=color(a,b) and k in range(3)
+                assert green and green==[i for i in range(n) if color(a,i)==color(b,i)==k]
+                if n==25:
+                    assert len(green)==2 and legs==0
+                    assert tags==['A' if i==a else 'B' if i==b else 'AB' if i in green else
+                                  'a' if color(a,i)==k else 'b' if color(b,i)==k else '' for i in range(n)]
+                else:
+                    assert legs==2*len(green)
+                if n==16:
+                    assert len(green)==2 and f'At most {111-int(0 in green)} leaves.' in note
+        for number, panels in [(385,7),(386,5),(387,4)]:
+            page.goto(test+f'explore/q{number}.html')
+            buttons = page.locator('[data-panel]')
+            assert buttons.count()==panels
+            for j in range(panels):
+                buttons.nth(j).click()
+                assert page.locator('.vpanel:visible').count()==1
+                panel = page.locator('.vpanel').nth(j)
+                assert panel.is_visible()
+                if number==385:
+                    assert panel.locator('circle[fill="#9addc1"]').count()==4
+                if number==386:
+                    assert panel.locator('rect[fill="#ffc7a4"]').count()==(2 if j<4 else 0)
+                if number==387:
+                    zero = sorted({i%6 for i in range(0,72,[4,6,9,12][j])})
+                    assert panel.locator('circle[fill="#d76b2f"]').count()==len(zero)
+                    assert panel.locator('strong').text_content()==', '.join(map(str,zero))
         for number, order, n, m in [(379,5,6,7),(380,6,9,12),(381,7,23,32)]:
             page.goto(test+f'explore/q{number}.html')
             box = page.locator('[data-dm-box]')

@@ -1,5 +1,175 @@
 [
   {
+    "id": "2612.18292",
+    "title": "On (t−1)-chromatic Ramsey number of double stars",
+    "authors": [
+      "Amir Khamseh",
+      "Mohammad Hassan Safareh"
+    ],
+    "date": "2026-12-11",
+    "paperVersion": 1,
+    "slug": "double-star-threshold",
+    "name": "The first balanced exception has six leaves on each side",
+    "revision": "d21efcf4fb38bdabf1bf28c955479429c679f860",
+    "files": [
+      "README.md",
+      "verify.py",
+      "heavy.cpp",
+      "independent.py",
+      "light.cpp",
+      "profiles.cpp",
+      "profiles.py"
+    ],
+    "question": "For which a must every three-coloring on 2a + 2 vertices contain a double star with a leaves on each side using at most two colors?",
+    "section": "Problem 9.1",
+    "answer": "The proposed first failure is a = 6. Equality holds exactly for 1 through 5. For 6, 7, 8 and 9 leaves per side the proposed thresholds are 15, 18, 20 and 22 vertices.",
+    "kind": "Proof",
+    "check": "C++ and a separate SAT formulation exclude smaller failures. For the four exact values, independent C++ and Python counts rule out 1,260 profiles with a heavy vertex. Counting arguments handle the remaining profiles.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.18292"
+    ]
+  },
+  {
+    "id": "2612.18292",
+    "title": "On (t−1)-chromatic Ramsey number of double stars",
+    "authors": [
+      "Amir Khamseh",
+      "Mohammad Hassan Safareh"
+    ],
+    "date": "2026-12-11",
+    "paperVersion": 1,
+    "slug": "double-star-growth",
+    "name": "A limit and a linear excess for balanced double stars",
+    "revision": "d21efcf4fb38bdabf1bf28c955479429c679f860",
+    "files": [
+      "README.md",
+      "verify.py",
+      "independent.py"
+    ],
+    "question": "Does the three-color threshold for a balanced double star grow linearly faster than 2a? What is its limiting ratio to a?",
+    "section": "Problem 9.2 · growth and limit",
+    "answer": "The proposed bounds are 2a + 2 + 2⌊a/7⌋ through ⌈(12a + 6)/5⌉. The ratio tends to a limit at least 16/7 and strictly less than 12/5. The note gives converging finite bounds. Its exact value remains open here.",
+    "kind": "Partial",
+    "check": "Two exact arithmetic checks of the cubic inequality use different polynomial expansions. The first tests 896 coefficients and the second 6,655. The limiting argument uses the finite inequality and a separate triangle count.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.18292"
+    ]
+  },
+  {
+    "id": "2612.18292",
+    "title": "On (t−1)-chromatic Ramsey number of double stars",
+    "authors": [
+      "Amir Khamseh",
+      "Mohammad Hassan Safareh"
+    ],
+    "date": "2026-12-11",
+    "paperVersion": 1,
+    "slug": "double-star-extensions",
+    "name": "Double stars can beat even a strictly larger star bound",
+    "revision": "d21efcf4fb38bdabf1bf28c955479429c679f860",
+    "files": [
+      "README.md",
+      "verify.py",
+      "independent.py"
+    ],
+    "question": "Can the double star require more vertices than both its order and the threshold for its largest star, with four or more colors or when the star bound dominates?",
+    "section": "Problem 9.2 · last question",
+    "answer": "Yes. For each fixed number of colors t ≥ 3 there are infinitely many balanced examples and infinitely many with strict star dominance. With three colors and 7 and 16 leaves the tree has 25 vertices. Its largest star is forced at 26. The double star needs at least 27.",
+    "kind": "Counterexample",
+    "check": "One program checks plane examples in three through seven colors and the circular witnesses. A second generates lines by repeated steps and counts available leaves directly.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.18292"
+    ]
+  },
+  {
+    "id": "2612.16640",
+    "title": "Algebraic and Dynamical Characterization of Bohr Kernel and its Applications",
+    "authors": [
+      "Sayan Goswami",
+      "Anima Nagar"
+    ],
+    "date": "2026-12-10",
+    "paperVersion": 1,
+    "slug": "bohr-translates",
+    "name": "Moving the starting point preserves Bohr returns",
+    "revision": "d21efcf4fb38bdabf1bf28c955479429c679f860",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "If a point returns to every neighborhood at all times in some Bohr neighborhood of zero, do its translates along the orbit do so too?",
+    "section": "Problem 3.25",
+    "answer": "Yes, directly by the source’s Theorem 3.21 or by pulling back each neighborhood. The conclusion applies along the orbit. Passing to its closure can introduce exceptions, as Q386 shows.",
+    "kind": "Prior result",
+    "check": "The argument uses two-sided neighborhood returns. An exact check compares 514,717 return sets in finite models.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.16640"
+    ]
+  },
+  {
+    "id": "2612.16640",
+    "title": "Algebraic and Dynamical Characterization of Bohr Kernel and its Applications",
+    "authors": [
+      "Sayan Goswami",
+      "Anima Nagar"
+    ],
+    "date": "2026-12-10",
+    "paperVersion": 1,
+    "slug": "bohr-coding",
+    "name": "One recurrent point does not force equicontinuity",
+    "revision": "d21efcf4fb38bdabf1bf28c955479429c679f860",
+    "files": [
+      "README.md",
+      "verify.py",
+      "independent.py"
+    ],
+    "question": "In a minimal dynamical system, does even one Bohr-zero recurrent point force equicontinuity?",
+    "section": "Problem 3.26",
+    "answer": "No. Rotating by √2 − 1 from phase 1/4 gives a dense orbit of such points in a minimal system that fails equicontinuity. The note classifies all phases and connects this construction with earlier work on almost automorphy.",
+    "kind": "Counterexample",
+    "check": "Two programs independently compare the orbit windows for 100 radii using exact arithmetic. The density and recurrence assertions use the proof for irrational rotations.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.16640"
+    ]
+  },
+  {
+    "id": "2612.16640",
+    "title": "Algebraic and Dynamical Characterization of Bohr Kernel and its Applications",
+    "authors": [
+      "Sayan Goswami",
+      "Anima Nagar"
+    ],
+    "date": "2026-12-10",
+    "paperVersion": 1,
+    "slug": "bohr-fibers",
+    "name": "The single-fiber test for Bohr recurrence",
+    "revision": "d21efcf4fb38bdabf1bf28c955479429c679f860",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Which distal points are Bohr-zero recurrent?",
+    "section": "Problem 3.27",
+    "answer": "Exactly those whose fiber in the maximal equicontinuous factor of their orbit closure consists of that one point. This is known in the minimal compact metric case. The note gives a compact Hausdorff proof and a distal skew rotation where every point fails.",
+    "kind": "Prior result",
+    "check": "The proof uses compactness and two-sided returns. Python checks 900 pairs of finite cycles and 66,049 instances of the displacement identity.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.16640"
+    ]
+  },
+  {
     "id": "2612.26514",
     "title": "On the saturation number for degree-monotone paths",
     "authors": [

@@ -275,6 +275,88 @@ document.addEventListener('click', event => {
   });
 })();
 
+// Follow the two-step obstruction to a double star.
+(() => {
+  function refresh(root, requested) {
+    const n = Number(root.dataset.dsSize);
+    const [a,b] = root.querySelector('select').value.split(',').map(Number);
+    const color = (x,y) => Number(root.dataset.dsMatrix[x*n+y]);
+    const edge = color(a,b);
+    const names = ['red','blue','gold'];
+    const strokes = ['#a93223','#1766a5','#996100'];
+    const label = i => n===25 ? '('+Math.floor(i/5)+','+i%5+')' : String(i);
+    const selected = root.querySelector('[data-ds-color][aria-pressed=true]');
+    const want = requested ?? Number(selected.dataset.dsColor);
+    const k = want===edge ? (edge+1)%3 : want;
+    root.querySelectorAll('[data-ds-color]').forEach(button => {
+      const v = Number(button.dataset.dsColor);
+      button.disabled = v===edge;
+      button.style.opacity = v===edge ? '.65' : '';
+      button.style.textDecoration = v===edge ? 'line-through' : '';
+      button.setAttribute('aria-pressed', String(v===k));
+    });
+    const vertices = root.querySelectorAll('[data-ds-id]');
+    const common = [];
+    vertices.forEach((node,i) => {
+      const center = i===a || i===b;
+      const left = color(i,a)===k, right = color(i,b)===k;
+      const hit = left && right;
+      if (hit) common.push(i);
+      node.setAttribute('fill', center ? '#ffd5af' : hit ? '#b1e8d4' : '#ffffff');
+      node.setAttribute('stroke', center ? '#9f410f' : hit ? '#12634c' : '#92aaa1');
+      node.setAttribute('stroke-width', center || hit ? '2.5' : '1');
+      if (n===25) {
+        const tag = i===a ? 'A' : i===b ? 'B' : hit ? 'AB' : left ? 'a' : right ? 'b' : '';
+        root.querySelector('[data-ds-tag="'+i+'"]').textContent = tag;
+      }
+    });
+    if (n!==25) {
+      function arc(i,j) {
+        const x = vertices[i].cx.baseVal.value, y = vertices[i].cy.baseVal.value;
+        const u = vertices[j].cx.baseVal.value, v = vertices[j].cy.baseVal.value;
+        return 'M'+x+' '+y+'Q'+((x+u)*.36+44.8)+' '+((y+v)*.36+44.8)+' '+u+' '+v;
+      }
+      root.querySelector('[data-ds-link]').setAttribute('d',arc(a,b));
+      root.querySelectorAll('[data-ds-leg]').forEach((leg,i) => {
+        const target = common[Math.floor(i/2)];
+        leg.setAttribute('d',target===undefined ? '' : arc(i%2===0?a:b,target));
+        leg.setAttribute('stroke',strokes[k]);
+      });
+    }
+    const head = 'Centers '+label(a)+' and '+label(b)+'. Their edge is '+names[edge]+'.';
+    const msg = 'Blocked in '+names[k]+' by '+common.map(label).join(' and ')+'.';
+    root.querySelector('[data-ds-head]').textContent = head;
+    root.querySelector('[data-ds-result]').textContent = msg;
+    if (n===16) {
+      const t = Number(root.querySelector('[data-ds-copies]').value);
+      const available = 14*t - 1 - Number(common.includes(0));
+      root.querySelector('[data-ds-note]').textContent = t+(t===1?' copy':' copies')+
+        ' each, plus one at 0. At most '+available+' leaves. Need '+(14*t)+'.';
+    }
+    const svg = root.querySelector('svg');
+    svg.setAttribute('aria-label',head+' '+msg);
+    svg.querySelector('title').textContent = head+' '+msg;
+  }
+  document.addEventListener('click', e => {
+    const button = e.target.closest('[data-ds-color],[data-ds-step]');
+    if (!button) return;
+    const root = button.closest('[data-ds-size]');
+    if (button.hasAttribute('data-ds-color')) {
+      refresh(root, Number(button.dataset.dsColor));
+    } else {
+      const select = root.querySelector('select');
+      select.selectedIndex = (select.selectedIndex+select.length+Number(button.dataset.dsStep)) % select.length;
+      refresh(root);
+    }
+  });
+  document.addEventListener('change',e => {
+    if (e.target.matches('[data-ds-select]')) refresh(e.target.closest('[data-ds-size]'));
+  });
+  document.addEventListener('input',e => {
+    if (e.target.matches('[data-ds-copies]')) refresh(e.target.closest('[data-ds-size]'));
+  });
+})();
+
 // Distances between words and the two dimension bounds.
 (() => {
   const three = new Set([8,10,12,14,16,18,22,26,36,40]);
