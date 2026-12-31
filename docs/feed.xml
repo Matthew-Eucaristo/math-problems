@@ -2,7 +2,13 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
 <title>Proof Index · Selected guides</title><id>https://matthew-eucaristo.github.io/math-problems/feed.xml</id>
 <link rel="self" href="https://matthew-eucaristo.github.io/math-problems/feed.xml"/><link href="https://matthew-eucaristo.github.io/math-problems/"/>
-<author><name>Matthew Eucaristo</name></author><updated>2026-12-31T14:33:58Z</updated>
+<author><name>Matthew Eucaristo</name></author><updated>2026-12-31T21:34:35Z</updated>
+<entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q445.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q445.html"/><updated>2026-12-31T21:34:35Z</updated>
+<title>When does a three-term rule start working?</title><summary>Answer · Yes. The rule first holds permanently at n = 6. Its order 3 is minimal even if the start is delayed. The first four board counts are 16, 89, 48, 61.</summary></entry>
+<entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q437.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q437.html"/><updated>2026-12-31T21:34:35Z</updated>
+<title>Why do five columns need 82 past counts?</title><summary>Answer · Yes. The rule first holds permanently at n = 87. Its order 82 is minimal even if the start is delayed. The first four board counts are 3, 23, 21, 53.</summary></entry>
+<entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q433.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q433.html"/><updated>2026-12-31T21:34:35Z</updated>
+<title>Can there be eight boards at length two and none at three?</title><summary>Answer · Yes. The rule first holds permanently at n = 22. Its order 12 is minimal even if the start is delayed. The first four board counts are 0, 8, 0, 13.</summary></entry>
 <entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q430.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q430.html"/><updated>2026-12-31T14:33:58Z</updated>
 <title>Is it worth moving one link?</title><summary>Answer · Yes, in the independent pair-shock model. Moreover, for at least nine nodes there is no single winner at every rate from n + 3 links through all but three possible links.</summary></entry>
 <entry><id>https://matthew-eucaristo.github.io/math-problems/explore/q431.html</id><link href="https://matthew-eucaristo.github.io/math-problems/explore/q431.html"/><updated>2026-12-31T14:33:58Z</updated>

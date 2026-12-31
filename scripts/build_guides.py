@@ -140,10 +140,10 @@ for q in questions:
         batch = by_key['q'+key]
         src += '<p class="source">'+a('../?view=entries&q='+batch['range'],batch['link'])+'</p>'
     if 'q'+key in boards:
-        revision = '60567c3605c2f31af858d85360bd6401a7f0112d'
+        revision = '68e507827919acaee9083f6f70bef6baa912ae51'
         record = f"https://raw.githubusercontent.com/oeis/oeisdata/{revision}/seq/{q['id'][:4]}/{q['id']}.seq"
         src += '<p class="source">'+a(record, 'Original definition, examples and formula (text)')+'</p>'
-        src += '<p class="source">'+a('../?view=entries&q=binary+boards','All 100 board problems')+'</p>'
+        src += '<p class="source">'+a('../?view=entries&q=binary+boards','All 150 board problems')+'</p>'
     if q['slug']:
         left = ('<h2>'+('Partial result' if q['status']=='Partial' else 'Answer')+'</h2><p>'+
                 e(q['test'])+'</p>'+references(notes[q['slug']]))

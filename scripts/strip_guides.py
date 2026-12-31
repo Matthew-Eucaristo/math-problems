@@ -10,7 +10,7 @@ folder = (ROOT/'problems' if (ROOT/'problems').exists() else ROOT)/SLUG
 lib = runpy.run_path(str(folder/'verify.py'))
 results = json.loads((folder/'results.json').read_text())
 sources = lib['records'](folder/'sources.txt')
-assert len(sources) == 100 and set(sources) == set(results)
+assert len(sources) == 150 and set(sources) == set(results)
 directions = {
     'HVDA': 'all eight king moves',
     'HVA': 'left, right, up, down, up-right and down-left',
@@ -50,7 +50,10 @@ def card(number, key):
     relation = 'Each cell counts neighbors with '+colors+' in these directions — '+shape+'.'
     title = f'{key} · {dims} boards with {allowed} {side} neighbors'
     title = {263:'Why do two past counts suffice?', 272:'Why does a four-row board need 61 lags?',
-             254:'Can a cell have at most one match?'}.get(number, title)
+             254:'Can a cell have at most one match?',
+             433:'Can there be eight boards at length two and none at three?',
+             437:'Why do five columns need 82 past counts?',
+             445:'When does a three-term rule start working?'}.get(number, title)
     year = next(x[-4:] for x in raw.splitlines() if x.startswith('%A '))
     question = (f'On a binary board of size {dims}, fix the top left bit to 0. {relation} '
                 f'Only counts in {{{allowed}}} are allowed, including at the boundary. '
@@ -62,15 +65,24 @@ def card(number, key):
            f'and passes from {s} through {s-1+4**w}. Cayley–Hamilton then forces it forever. '
            f'The {r} × {r} Hankel determinant starting at n = {s-r} is {item["det"]} modulo 1,000,003. '
            'Its nonzero value rules out every smaller order.')
+    if w == 5:
+        gap = abs(item['numerator'][-1])
+        why += (f' At length {s-1} the proposed rule misses by {gap}. '
+                f'A linear model that starts at the first term needs {s-1} coordinates. '
+                f'The {s-1} by {s-1} Hankel matrix starting at n = 1 has nonzero determinant.')
     q = dict(id=key, slug=SLUG, source=f'R. H. Hardin · OEIS · {year}',
              section='Empirical recurrence', question=question, why=why, test=result, status='Answer',
-             url='https://oeis.org/'+key, group='Binary boards', round=5, number=number, recent=True)
+             url='https://oeis.org/'+key, group='Binary boards', round=33 if w == 5 else 5, number=number, recent=True)
     tip = ('Flip a bit. Each small number counts neighbors with '+colors+'. '
            'The × symbol marks a count outside the allowed set. The top left bit stays zero.')
     return q, (title, ('strip', key, tip))
 
 
-cards = [card(i, key) for i, key in enumerate(sorted(sources), 223)]
+cards = []
+for start, wide in ((223, False), (433, True)):
+    keys = sorted(k for k, src in sources.items() if (lib['parse'](src)['width'] == 5) == wide)
+    assert len(keys) == (50 if wide else 100)
+    cards.extend(card(i, key) for i, key in enumerate(keys, start))
 
 
 def render(key):
@@ -104,6 +116,9 @@ def render(key):
 <label>Count all boards at length n
 <input type="range" min="1" max="100" value="{size}" data-length></label>
 <output class="stripvalue">a({size}) = {rule['prefix'][size-1]}</output>
+<div class="vchoose"><button type="button" data-jump="1000">n = 1,000</button>
+<button type="button" data-jump="1000000000000">n = 1 trillion</button></div>
+<output data-residue aria-live="polite">Choose a large length to see the remainder after division by 1,000,000,007.</output>
 <details><summary>Recurrence and generating function</summary>
 <p>For n ≥ {first},</p><p>a(n) = {polynomial([0]+lag, True)}.</p>
 <p>The count a(n) is the coefficient of x<sup>n</sup> in P(x) / Q(x).</p>

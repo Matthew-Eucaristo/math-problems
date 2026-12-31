@@ -1,5 +1,17 @@
 # Proof Index research audit · 31 December 2026
 
+## Q433–Q482 · Fifty width-five binary boards
+
+The [50 guides](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q433-Q482) address empirical recurrences published by R. H. Hardin in 2018 and 2019. These are OEIS entries. We found none of these identifiers in the formal statements or proof paths at [Left to Solve revision 58b7af2](https://github.com/lefttosolve2/open-math-agents/tree/58b7af2208021611e8632c8ac6195869fd688530). Their appearance here carries no Left to Solve credit or external acceptance.
+
+* All 50 have distinct coefficient lists and distinct vectors of the first 12 terms. They use one shared transfer matrix argument. Together with Q223–Q322 there are 150 distinct sequences and 144 different coefficient lists.
+* The [archived records](../problems/binary-neighbor-recurrences/sources.txt) match the [OEIS snapshot](https://github.com/oeis/oeisdata/tree/68e507827919acaee9083f6f70bef6baa912ae51/seq) byte for byte. The additional records contribute 1,304 published terms and 200 example boards. In 23 of them the S, T and U lines end before the recurrence begins. The board counter uses the neighborhood condition independently of the proposed formula.
+* [Q445](https://matthew-eucaristo.github.io/math-problems/explore/q445.html) needs three previous counts from length six. [Q437](https://matthew-eucaristo.github.io/math-problems/explore/q437.html) needs 82 from length 87. The dimension required to output every term from length one is respectively 5 and 86. The [proof](../problems/binary-neighbor-recurrences/README.md) gives both rank bounds and the finite residual test for every length.
+* On 31 December 2026 a limited arXiv search for A298090, A301794, A297811 and A317761 individually returned no direct matches. Searches for Hardin with binary arrays and recurrences recovered related work cited in the proof. We have not established priority or checked every possible prior publication. These results are computer-assisted, without Lean formalization or peer review.
+
+Reproduce all 150 proofs with `python3 -IB scripts/check_research.py binary-neighbor-recurrences`. Python checks forward transitions and modular determinants. Node.js counts backward using complementation, checks integer determinants and enumerates 28,552,910 small boards across the cases. Run `python3 -IB scripts/check_board_widgets.py` with Chromium and Playwright to compare interactive results, including two ways of computing large indices. The [offline ZIP](https://matthew-eucaristo.github.io/math-problems/binary-boards.zip) includes the examples, source records, CSV, proof, calculator and both checkers.
+
+
 ## Q430–Q432 · Designing networks under link budgets
 
 [Compare the three designs](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q430-Q432). Two targets come from papers and one is an explicit follow-up. Two proposed answers and one partial result are indexed. The papers use different criteria for network quality.
@@ -397,7 +409,7 @@ python3 -IB scripts/check_homepage.py
 
 ## Q223–Q322 · Binary boards
 
-**Scope.** [These 100 questions](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=binary+boards) concern 100 distinct OEIS sequences by R. H. Hardin. Each first-twelve-term vector is different. There are 95 distinct lists of recurrence coefficients and one transfer matrix argument. The index now has 320 questions (205 answers including attributed work, 42 partial results and 73 open here) and 342 separate series evaluations.
+**Scope.** [These 100 questions](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q223-Q322) concern 100 distinct OEIS sequences by R. H. Hardin. Each first-twelve-term vector is different. There are 95 distinct lists of recurrence coefficients and one transfer matrix argument. The index now has 320 questions (205 answers including attributed work, 42 partial results and 73 open here) and 342 separate series evaluations.
 
 **Source.** The 100 records match [OEIS revision 60567c3](https://github.com/oeis/oeisdata/tree/60567c3605c2f31af858d85360bd6401a7f0112d/seq) byte for byte. Each 2018 record labels its formula empirical. Searches for A297810, A301791, A302064 and A302214 on arXiv and a search by board restrictions did not establish priority. Related work on [Hardinian arrays](https://arxiv.org/abs/2309.00487) uses a different rule. We make no claim of a first proof, formal Lean verification or acceptance by OEIS or Left to Solve.
 

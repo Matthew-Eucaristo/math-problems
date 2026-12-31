@@ -136,7 +136,7 @@ function loadEntries({questions,papers,releases=[]},series) {
       summary.append(link(release.name,"?view=entries&q="+release.range));
     }
     summary.append(". ",link("Baca rangkuman dalam bahasa Indonesia", "cerita/desember.html"),". ");
-    el("#summary").append(link("100 binary board problems", "?view=entries&q=binary+boards"),
+    el("#summary").append(link("150 binary board problems", "?view=entries&q=binary+boards"),
       " share a transfer matrix proof. ", link("Download boards and code (ZIP)", "binary-boards.zip"));
     const rows=selected.map(e=>{
       const a=link(null,"explore/"+e.key+".html");

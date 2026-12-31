@@ -66,9 +66,51 @@
 
 // Count relative to the printed row and column axes, including edge cells.
 (() => {
+  // Binary powering modulo the characteristic polynomial of the tail.
+  // This approach is independent of count.py, which halves the series index.
+  function distantCount(strip, n) {
+    const mod = 1000000007n;
+    const lag = strip.dataset.lag.split(',').map(BigInt);
+    const num = strip.dataset.num.split(',').map(BigInt);
+    const r = lag.length;
+    const terms = [0n];
+    for (let i = 1; i < num.length; ++i) {
+      let next = num[i];
+      for (let j = 1; j <= Math.min(i-1, r); ++j) next += lag[j-1]*terms[i-j];
+      terms.push(next % mod);
+    }
+    const start = num.length-r;
+    function product(a, b) {
+      const c = Array(2*r-1).fill(0n);
+      for (let i = 0; i < r; i++) for (let j = 0; j < r; j++) c[i+j] += a[i]*b[j];
+      for (let i = 2*r-2; i >= r; --i) {
+        const t = c[i] % mod;
+        for (let j = 1; j <= r; ++j) c[i-j] += lag[j-1]*t;
+      }
+      return c.slice(0,r).map(x => x % mod);
+    }
+    let answer = Array(r).fill(0n), power = Array(r).fill(0n);
+    answer[0] = 1n;
+    if (r === 1) power[0] = lag[0];
+    else power[1] = 1n;
+    for (let k = n - BigInt(start); k > 0n; k >>= 1n) {
+      if (k & 1n) answer = product(answer, power);
+      power = product(power, power);
+    }
+    const value = answer.reduce((sum, v, i) => sum+v*terms[start+i], 0n);
+    return (value % mod + mod) % mod;
+  }
+  document.addEventListener('click', event => {
+    const button = event.target.closest('.strip button[data-jump]');
+    if (!button) return;
+    const strip = button.closest('.strip');
+    const n = BigInt(button.dataset.jump);
+    strip.querySelector('[data-residue]').textContent =
+        'a('+n.toLocaleString('en-US')+') mod 1,000,000,007 = '+distantCount(strip, n);
+  });
   const steps = {H:[0,1], V:[1,0], D:[1,1], A:[1,-1]};
   document.addEventListener('click', event => {
-    const button = event.target.closest('.strip button');
+    const button = event.target.closest('.strip button[data-bit], .strip button[data-restore]');
     if (!button || button.disabled) return;
     const strip = button.closest('.strip');
     const rule = strip.dataset, width = Number(rule.cols);

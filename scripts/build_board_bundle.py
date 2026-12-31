@@ -1,4 +1,4 @@
-"""Build a standalone edition of Q223–Q322 with Pandoc and Python 3.10+."""
+"""Build a standalone edition of Q223–Q322 and Q433–Q482 with Pandoc and Python 3.10+."""
 import csv
 from html import escape
 from io import StringIO
@@ -12,7 +12,7 @@ guides = runpy.run_path(str(here/'proof_guides.py'))
 boards = guides['strips']
 folder = boards['folder']
 files = {f: (folder/f).read_bytes() for f in
-         ('README.md', 'sources.txt', 'verify.py', 'reverse.mjs', 'results.json')}
+         ('README.md', 'sources.txt', 'count.py', 'verify.py', 'reverse.mjs', 'results.json')}
 proof = subprocess.run(
     ['pandoc', '-f', 'gfm+tex_math_dollars-raw_html', '-t', 'html5', '--mathml', '--wrap=none'],
     input=files['README.md'].decode().split('\n', 1)[1],
@@ -45,13 +45,13 @@ pre,math[display=block]{display:block;overflow:auto;max-width:100%}
 """
 files['index.html'] = f"""<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>100 binary board problems · Proof Index</title>
+<title>150 binary board problems · Proof Index</title>
 <style>{style}{(here/'guide.css').read_text()}</style>
 <main id="start"><b>Proof Index · Matthew Eucaristo</b><h1>How much history does a binary board need?</h1>
 <p>Start with <a href="#q263">Q263</a>. Flip a bit, then choose a length to count all legal boards.
-Try <a href="#q272">Q272</a> to see why four rows can require 61 lags.</p>
+Try <a href="#q272">Q272</a> to see why four rows can require 61 lags. In <a href="#q437">Q437</a>, jump to length one trillion with an 82-lag rule.</p>
 <p><a href="#proof">Shared proof and checks</a> · <a href="index.csv">Results table</a> ·
-<a href="sources.txt">100 OEIS records</a></p>
+<a href="sources.txt">150 OEIS records</a></p>
 <p>Everything needed to read and check the results is included. External links require internet access.
 AI-assisted research by Matthew Eucaristo. No claim of priority or peer review.</p>
 {''.join(cases)}

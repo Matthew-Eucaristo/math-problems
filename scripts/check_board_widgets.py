@@ -1,4 +1,4 @@
-"""Check the 100 illustrated recurrences with local Chromium and Playwright."""
+"""Check the 150 illustrated recurrences with local Chromium and Playwright."""
 import csv
 import json
 from pathlib import Path
@@ -56,7 +56,11 @@ exercise = """strip => {
         input.dispatchEvent(new Event('input',{bubbles:true}));
         return strip.querySelector('.stripvalue').textContent;
     });
-    return {initial, flipped, restored, values, formula:strip.querySelector('details').open};
+    const jumps = [...strip.querySelectorAll('button[data-jump]')].map(b=>{
+        b.click();
+        return strip.querySelector('[data-residue]').textContent;
+    });
+    return {initial, flipped, restored, values, jumps, afterJump:read(), formula:strip.querySelector('details').open};
 }"""
 
 
@@ -93,6 +97,13 @@ with sync_playwright() as pw:
             label = (f'{bad} cells fail.' if bad > 1 else '1 cell fails.' if bad
                      else f'All {len(bits)} cells pass.')
             assert result[state] == [target, marks, label], key
+        assert result['afterJump'] == result['initial']
+        cert = guides['results'][key]
+        residues = []
+        for n in (1000, 10**12):
+            residue = lib['extract'](n, cert['numerator'], [1]+[-v for v in rule['lag']], 10**9+7)
+            residues.append(f'a({n:,}) mod 1,000,000,007 = {residue}')
+        assert result['jumps'] == residues, (key, result['jumps'], residues)
         reference = lib['count'](rule, 100)
         assert result['values'] == [f'a({n}) = {reference[n]}' for n in range(1,101)], key
         for width in (390, 1280):
@@ -100,15 +111,15 @@ with sync_playwright() as pw:
             assert page.evaluate('document.documentElement.scrollWidth') <= width, (width, key)
     with ZipFile(docs/'binary-boards.zip') as z:
         assert z.testzip() is None
-        for f in ('README.md','verify.py','reverse.mjs','sources.txt','results.json'):
+        for f in ('README.md','count.py','verify.py','reverse.mjs','sources.txt','results.json'):
             assert z.read(f) == (guides['folder']/f).read_bytes(), f
         assert [r['OEIS'] for r in csv.DictReader(z.read('index.csv').decode().splitlines())] == [
             q['id'] for q in cards]
         offline = browser.new_page(offline=True, viewport=dict(width=390,height=850))
         offline.on('pageerror', lambda err: errors.append(str(err)))
         offline.set_content(z.read('index.html').decode())
-        assert offline.locator('.case .strip').count() == 100
-        for n in (263, 272):
+        assert offline.locator('.case .strip').count() == 150
+        for n in (263, 272, 437):
             offline.click(f'a[href="#q{n}"]')
             strip = offline.locator(f'#q{n}[open] .strip')
             strip.locator('input').press('End')
@@ -119,4 +130,4 @@ with sync_playwright() as pw:
         offline.close()
     assert not errors, errors
     browser.close()
-print('Verified 100 boards, flips, resets, 10,000 counts, expanded formulas and catalog links.')
+print('Verified 150 boards, flips, resets, 15,000 counts, 300 large-index residues, expanded formulas and catalog links.')
