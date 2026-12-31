@@ -20,7 +20,7 @@ $$
 $$
 We prove that $\|C_d-S\|_2/W=O(n^{-D})$ for every fixed $D$.
 
-A box with an empty side must have all other sides full if closed. Boxes with at most one side of size greater than one occur at most polynomially often, since fixing all but one side determines the remaining side by maximality. The same polynomial bound holds for such rectangles counted in the slice sums. A closed box with exactly two sides of size greater than one occurs exactly once in $S$.
+A box with an empty side must have all other sides full if closed, so these contribute at most $d$. We consider only boxes with positive sides from here through Step 1. Boxes with at most one side of size greater than one occur at most polynomially often, since fixing all but one side determines the remaining side by maximality. The same polynomial bound holds for such rectangles counted in the slice sums. A closed box with exactly two sides of size greater than one occurs exactly once in $S$.
 
 **Extra rectangles in the slices.** A slice rectangle with both sides larger than one that can grow in a frozen direction survives in a second parallel slice. It remains maximal in the entrywise intersection of those slices, since an extension would work in the first slice. For a fixed pair the intersection has independent Bernoulli entries of density $p^2$. By the planar result the $L^2$ norm of its count is at most $\exp(LP/2+O(N\ln N))$. Sum this bound over polynomially many choices using the triangle inequality. Independence between the various intersections is unnecessary.
 

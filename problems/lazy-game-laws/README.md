@@ -4,7 +4,7 @@
 
 Start with $n$ coins worth one each. Write $F_1=1,F_2=2,F_{i+2}=F_{i+1}+F_i$. A pair of adjacent denominations combines into the next one. Two ones make a two. A repeated $F_i$ for $i\ge3$ splits into $F_{i-2}$ and $F_{i+1}$, and two twos split into a one and a three. Lazy play uses only the splits and the move on two ones. A longest game can start with lazy play. Write
 $$
- E=L_{\max}-L_{\rm lazy},\qquad D=\varphi^2 n-L_{\max},\qquad \varphi=(1+\sqrt5)/2 .
+ E=L_{\max}-L_{\mathrm{lazy}},\qquad D=\varphi^2 n-L_{\max},\qquad \varphi=(1+\sqrt5)/2 .
 $$
 
 * For a uniform integer of lazy length $t$, **$E$ has a Gaussian local limit** with center $\mu t$ and scale $\sigma\sqrt t$. The same holds on $1\le n\le X$ with $t$ replaced by $\log_\varphi X$. Here $\mu\approx1.17082$ and $\sigma^2\approx4.59384$.
@@ -82,7 +82,7 @@ $\int_x^{x+k}v/2\,dv-k/2$, since $k\ge2$. The blocks cover $[\epsilon,t+1]$. Thi
 
 For the upper envelope count the losses from the all-ones sum on $1,\ldots,t+1$. Each terminal zero at $y=x+k$ costs $y$, so
 $$
- D=t^2/2-\sum_{\rm blocks}(y+k^2/4)+O(t).
+ D=t^2/2-\sum_{\mathrm{blocks}}(y+k^2/4)+O(t).
 $$
 The loss is at least $k\sqrt y\ge\int_x^y\sqrt v\,dv$ per block. To approach equality start at zero and put block ends at $4,9,16,\ldots$ up to $t+1$, appending the missing terminal endpoint if necessary. Merge a final gap of one into the preceding block. At the square endpoints $y+k^2/4-k\sqrt y=(k/2-\sqrt y)^2=O(1)$, and the one modified or new final block costs $O(t)$. The error of the upper Riemann sum is at most the largest gap times $\sqrt{t+1}$, also $O(t)$. This proves the second envelope.
 
