@@ -143,10 +143,16 @@ for (const src of data) {
   assert.equal(+cert.first, start);
   const H = Array.from({length:r}, (_,i) => v.slice(start-r+i,start+i));
   const det = determinant(H);
+  if (w === 5) {
+    const d = start - 1;
+    assert(end >= 2*d-1);
+    const initial = Array.from({length:d}, (_,i) => v.slice(1+i,1+i+d));
+    assert.notEqual(determinant(initial), 0n, id);
+  }
   assert.notEqual(det, 0n);
   assert.equal((det%1000003n+1000003n)%1000003n, BigInt(cert.det));
 }
-assert.equal(seen.size,100);
-assert.equal(Object.keys(results).length,100);
+assert.equal(seen.size,150);
+assert.equal(Object.keys(results).length,150);
 console.log(seen.size, "reverse certificates and exact determinants verified.");
 console.log(trials, "complete small boards tested for lengths 1 to 4.");

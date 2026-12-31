@@ -7,8 +7,10 @@ from itertools import product
 from math import isqrt
 from pathlib import Path
 import re
+import runpy
 
 HERE = Path(__file__).resolve().parent
+extract = runpy.run_path(str(HERE/'count.py'))['coefficient']
 P = 1000003
 DIRECTIONS = {
     "king-move": "HVDA",
@@ -166,6 +168,11 @@ def prove(key, src):
     degree = max(i for i, v in enumerate(coeff) if v)
     first = max(degree+1, r+1)
     det = hankel(a, first-r, r)
+    assert first == start and coeff[start-1] and det, key
+    if w == 5:
+        assert end >= 2*start-3 and hankel(a, 1, start-1), (key, "initial rank")
+    for n, mod in ((1, 1), (start-1, 8), (start, 97), (end, 10**9+7)):
+        assert extract(n, coeff[:degree+1], [1]+[-v for v in c], mod) == a[n] % mod, key
     return dict(order=r, first=first, det=det, numerator=coeff[:degree+1],
                 last=str(a[end]), end=end, examples=len(boards), terms=len(p))
 
@@ -177,15 +184,16 @@ def main():
     args = parser.parse_args()
     assert all(P % t for t in range(2, isqrt(P)+1))
     digest = hashlib.sha256((HERE/'sources.txt').read_bytes()).hexdigest()
-    assert digest == '161bb8e5dfe39936cdd7b4afced213d44d17031fbf8130652fd86e14e0cc2323'
+    assert digest == '6bba2d847c9c22afe98102018f77775de696181bd979e44fd52b14b9b55add99'
     cases = records()
-    assert len(cases) == len({tuple(parse(v)['prefix'][:12]) for v in cases.values()}) == 100
+    assert len(cases) == len({tuple(parse(v)['prefix'][:12]) for v in cases.values()}) == 150
+    wide = [parse(v) for v in cases.values() if parse(v)['width'] == 5]
+    assert len(wide) == len({tuple(v['lag']) for v in wide}) == 50
     results = {}
     for key, source in cases.items():
         if args.oeis:
             assert (args.oeis/'seq'/key[:4]/(key+'.seq')).read_bytes() == source.encode(), key
         results[key] = prove(key, source)
-        assert results[key]['det'], (key, 'rank not certified')
     if args.print_results:
         print(json.dumps(results, indent=1))
     else:
