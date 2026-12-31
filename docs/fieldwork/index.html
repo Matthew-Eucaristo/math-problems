@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repeated sums and shuffled numbers · Proof Index</title>
+<meta name="description" content="Explore seven sharp cutoffs for additive bases and a limiting law for block swaps, with a reproducible audit of 50 Left to Solve targets.">
+<link rel="canonical" href="https://matthew-eucaristo.github.io/math-problems/fieldwork/">
+<link rel="icon" href="../mark.svg">
+<style>
+:root{--ink:#142f2a;--green:#006752;--paper:#fafaf6;--rule:#cdd9d2;--muted:#4a625a;--rust:#903f16}
+*{box-sizing:border-box}
+body{margin:auto;color:var(--ink);background:var(--paper);font:17px/1.58 system-ui,sans-serif;overflow-wrap:anywhere}
+main,header,footer{max-width:920px;margin:auto;padding:0 26px}
+header,nav,form,.links{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
+header{justify-content:space-between;padding-block:24px;border-bottom:1px solid var(--rule)}
+header a{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:650}
+a{color:var(--green);text-underline-offset:4px}
+h1,h2,h3,p,figure,ol,ul{margin:0 0 18px}
+h1,h2{font:normal clamp(39px,6.5vw,68px)/1.06 Georgia,serif;letter-spacing:-.035em}
+h2{font-size:clamp(31px,5vw,46px);max-width:23em}
+h3{font-size:21px;line-height:1.3;margin-top:24px}
+p,li{max-width:76ch}
+.intro{font-size:20px;line-height:1.5}
+small,.links,nav,output,form,figcaption{font-size:14px;color:var(--muted)}
+.tag{display:block;color:var(--green);font:650 13px/1.5 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
+section,footer{padding-block:44px;border-bottom:1px solid var(--rule)}
+figure,.math{background:white;border:1px solid var(--rule);padding:20px;border-radius:12px}
+.math{font:22px/1.55 Georgia,serif;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;padding:9px 11px;border-radius:7px;color:var(--ink);background:white;border:1px solid #859c93;max-width:100%}
+button{cursor:pointer}
+button:hover,button[aria-pressed=true]{background:var(--green);color:white}
+:focus-visible{outline:3px solid #bb6500;outline-offset:3px}
+#thresholds{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+#grid{display:grid;gap:4px;grid-template-columns:repeat(16,1fr);margin:15px 0}
+#grid button{padding:5px 0;border:0;font-size:14px;font-variant-numeric:tabular-nums;background:#e6f0eb}
+#grid .two{background:#bddecf}
+#grid .many{background:#f9cfab;color:#6e2d0f;font-weight:700}
+#grid [aria-pressed=true],#grid button:hover{background:var(--ink);color:white}
+#pairs{display:block;min-height:3.2em;color:var(--ink);font-weight:600}
+#A{font:15px/1.6 ui-monospace,monospace;margin-bottom:10px}
+table{width:100%;font-size:15px;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums;margin:20px 0}
+td,th{padding:7px 10px;border-bottom:1px solid var(--rule)}
+th:first-child,td:first-child{text-align:left}
+tbody tr:last-child{font-weight:650}
+.bars{display:grid;grid-template-columns:60px minmax(60px,1fr) 70px;gap:8px 14px;align-items:center;margin-bottom:14px;font-variant-numeric:tabular-nums}
+.bars b{background:#e2eee8;display:block;border-radius:3px}
+.bars i{height:20px;display:block;background:var(--green);border-radius:3px}
+form{margin-bottom:12px;gap:10px}
+input{min-width:0;flex:1 1 220px}
+article{padding:23px 0;border-top:1px solid var(--rule)}
+article h3{margin:6px 0 10px}
+article p{margin-bottom:10px}
+article:target{border-left:4px solid var(--green);padding-left:12px}
+article .tag{margin:0;letter-spacing:.04em}
+[data-status="Scope warning"] .tag{color:var(--rust)}
+#matches{display:block;margin-bottom:16px}
+.links{gap:6px 16px}
+@media(max-width:580px){body{font-size:16px}main,header,footer{padding-inline:16px}section{padding-block:30px}header{padding-block:18px}.intro{font-size:18px}#grid{grid-template-columns:repeat(8,1fr)}figure,.math{padding:13px}.math{font-size:19px}td,th{padding:7px 3px;font-size:13px}.bars{font-size:14px}}
+</style>
+</head><body>
+<header><a href="../"><img width="27" height="27" alt="" src="../mark.svg"> Proof Index</a><small>Matthew Eucaristo · 31 December 2026</small></header>
+<main>
+<section>
+<span class="tag">Research notes / 50 targets</span>
+<h1>Repeated sums and<br>shuffled numbers</h1>
+<p class="intro">How long can a set cover every sum while keeping most pairs unique or nearly unique? How far does a card travel if the blocks we swap grow at every step?</p>
+<p>These are two partial results from a review of 50 Left to Solve targets across 49 OEIS entries. The index below includes 40 further finite checks, two scope warnings and six source reviews. Neither main conjecture is settled here.</p>
+<nav><a href="#basis">Additive bases</a><a href="#cards">Block swaps</a><a href="#audit">Browse 50 targets</a><a href="#replay">Run the checks</a></nav>
+</section>
+<section id="basis">
+<span class="tag">01 / A265262 · computer-assisted finite result</span>
+<h2>Seven sums must have at least three pairs by 156</h2>
+<p>Take a set A of nonnegative integers. Write r(s) for the number of pairs x ≤ y in A with x+y = s. We allow x = y. An additive basis of order two has r(s) ≥ 1 for every s ≥ 0. The Erdős–Turán conjecture asks whether r must be unbounded.</p>
+<p><strong>Finite theorem.</strong> If A covers every sum from 0 through 156, then at least seven different sums in this interval have r(s) ≥ 3. At 155, six suffice. Select a sum below to see each pair in an example that reaches the boundary.</p>
+<figure>
+<div id="budget">How many sums may have at least three pairs?</div>
+<div id="thresholds" role="group" aria-labelledby="budget"></div>
+<p id="A"></p>
+<figcaption id="caption">Darker green marks two pairs. Orange marks three or more. The table below gives the exact cutoffs.</figcaption>
+<div id="grid" aria-label="Choose a sum"></div>
+<output id="pairs" aria-live="polite"></output>
+</figure>
+<p>Let H(b) be the first endpoint where covering every sum from zero requires more than b sums with at least three pairs. The final column counts the subsets of {0,…,H(b)−1} that attain the preceding endpoint. Each can be extended to an infinite basis by adding all integers from H(b) on.</p>
+<table><thead><tr><th>Budget b</th><th>Last possible</th><th>H(b)</th><th>Sets at limit</th></tr></thead><tbody>
+<tr><td>0</td><td>55</td><td>56</td><td>8</td></tr>
+<tr><td>1</td><td>80</td><td>81</td><td>6</td></tr>
+<tr><td>2</td><td>107</td><td>108</td><td>3</td></tr>
+<tr><td>3</td><td>116</td><td>117</td><td>11</td></tr>
+<tr><td>4</td><td>134</td><td>135</td><td>9</td></tr>
+<tr><td>5</td><td>143</td><td>144</td><td>26</td></tr>
+<tr><td>6</td><td>155</td><td>156</td><td>3</td></tr>
+</tbody></table>
+<p>For b = 6 one extremal set is {0, 1, 3, 4, 7, 9, 11, 16, 20, 24, 26, 27, 38, 52, 57, 66, 71, 85, 96, 99, 106, 120, 134, 136, 149, 155}. Its six exceptional sums are 20, 27, 31, 109, 123 and 137. For instance, 20 = 0+20 = 4+16 = 9+11.</p>
+<h3>Why the enumeration is exhaustive</h3>
+<p>Covering 0 forces 0 into A. Just before deciding n ≥ 1, earlier choices determine every count below n. Let r be the number of pairs already summing to n. There are exactly two branches.</p>
+<ol><li>Leave n out. This requires r ≥ 1 and costs a unit of budget if r ≥ 3.</li><li>Include n. The only new pair at n is (0,n). This costs one unit if r ≥ 2. Record all n+x with x chosen so far, including x = n.</li></ol>
+<p>No future choice changes a paid count. Induction on n now identifies the surviving nodes with exactly the admissible prefixes. The C++ program searches both branches and records every longest prefix. A guard raises an error if the search reaches the array limit. For b = 6 it visits 911,977,767 nodes including the initial one.</p>
+<p>The independent Python calculation fixes an endpoint H(b)−1 or H(b), then chooses the next <em>member</em>. It cannot exceed the first missing sum. Three bitsets store sums with at least one, two or three pairs inside this interval. Adding x contributes exactly the shifted set x+(A∪{x}). Once the third mask exceeds the budget, those counts cannot decrease. When coverage is complete the current set counts once, and larger subsets must still be tested. The two calculations agree on each count in the table and on zero extensions at the next endpoint.</p>
+<p><strong>Limit of the result.</strong> Seven different sums of multiplicity three or more do not force a single sum of multiplicity seven. The conjecture requires arbitrarily large multiplicity.</p>
+<div class="links"><a href="#oeis-a265262">Source and target</a><a href="basis.txt">All example sets</a><a href="https://github.com/Matthew-Eucaristo/math-problems/blob/main/docs/fieldwork/basis.cpp">Exhaustive search</a><a href="https://github.com/Matthew-Eucaristo/math-problems/blob/main/docs/fieldwork/check.py">Independent check</a></div>
+</section>
+<section id="cards">
+<span class="tag">02 / A064537 · limiting law</span>
+<h2>Most cards stop early</h2>
+<p>Start with the positive integers in order. At step k swap the blocks k+1,…,2k and 2k+1,…,3k. Position n is fixed by step n. Call its final value a(n). Every finite prefix has distinct values, since it occurs in a finite permutation. The question is whether every card eventually stops.</p>
+<p><strong>Result.</strong> Sample n uniformly from 1 to N. As N grows, the ratio a(n)/n has a limiting distribution. In round j ≥ 1 the limiting ratio and its probability are</p>
+<div class="math">x<sub>j</sub> = 3(3/5)<sup>j</sup> &nbsp; and &nbsp; w<sub>j</sub> = (3/5)(2/5)<sup>j−1</sup>.</div>
+<figure>
+<div class="bars">
+<span>1.8</span><b><i style="width:60%"></i></b><span>60%</span>
+<span>1.08</span><b><i style="width:24%"></i></b><span>24%</span>
+<span>0.648</span><b><i style="width:9.6%"></i></b><span>9.6%</span>
+<span>0.3888</span><b><i style="width:3.84%"></i></b><span>3.84%</span>
+<span>Later</span><b><i style="width:2.56%"></i></b><span>2.56%</span>
+</div><figcaption>Limiting ratio on the left, fraction of final positions on the right. The first two rounds account for 84%.</figcaption></figure>
+<p>In particular, the average of a(n)/n converges to <strong>27/19</strong>, about 1.421053. Literal swaps give 1.420278 at N = 4,096. This is an average over positions. The fraction of starting cards that stop at the first round is only one third.</p>
+<h3>From the swap rule to a return map</h3>
+<p>For v ≥ 5 the first active step is k = ⌈v/3⌉. Write its position just before that step as 3k−d = 2k+g. Initially d ∈ {0,1,2} and 1 ≤ g = k−d ≤ k. For g ≥ 4 the first swap moves the card down to k+g. The next moves it up to 2k+g+1, so k advances by two and g drops by three.</p>
+<p>Write g = 3t+r with r ∈ {1,2,3} and let h = k+2t. At step h the position is 2h+r.</p>
+<ul><li>For r = 1 the first move gives h+1, fixed thereafter. The final position is n = h+1.</li><li>For r = 2 or 3 the next three positions are h+r, 2h+r+1, 3h+r+3. A new round starts at k′ = h+3 with d′ = 6−r. The new gap h+r−3 is positive because h ≥ r.</li></ul>
+<p>For example, v = 8 starts at k = 3 with gap 2. Its successive (k,d) states are (3,1), (6,4), (9,4), (14,4). The last gap is 10, so it settles at position 21.</p>
+<h3>Counting inputs and outputs separately</h3>
+<p>Fix the initial d. Every prescribed string of j terminal digits r selects one residue class of k modulo 3<sup>j</sup>. Indeed, prescribing r fixes k mod 3. On either continuing branch k′ = (5k−2d−2r+9)/3. Increasing k by 3u increases k′ by 5u, a unit multiple modulo any power of three. Induct on the remaining digits. Here the first j−1 digits must be 2 or 3.</p>
+<p>Including the initial choice of d, first stops at round j occupy 3·2<sup>j−1</sup> classes of v modulo 3<sup>j+1</sup>, restricted to v ≥ 5. Increasing v by that modulus adds 5<sup>j</sup> to the final position n, by the same recurrence including the stopping formula. Thus each input ray produces an output ray of step 5<sup>j</sup>. Two rays with the same output residue would eventually intersect and contradict uniqueness of the card at a position.</p>
+<p>Each ray therefore has limiting ratio x<sub>j</sub> and their total density at that round is w<sub>j</sub>. These weights sum to one. The four exceptional labels 1,2,3,4 settle at 1,11,2,5 respectively. For a bounded continuous test function take finitely many rounds first. The complementary density is (2/5)<sup>J</sup> after J rounds, so the contribution of the remainder tends uniformly to zero in the limit. This proves weak convergence. Since 0 &lt; a(n) ≤ 3n, the mean converges too, to the geometric sum (27/25)/(1−6/25) = 27/19.</p>
+<h3>What might still be missed?</h3>
+<p>Surviving j entire rounds allows only 3·2<sup>j</sup> input classes modulo 3<sup>j+1</sup>. For any interval of L ≥ 1 consecutive labels take j = ⌊log₃ L⌋. Each class occurs at most once. Thus at most <strong>3L<sup>log₃ 2</sup></strong> labels there can be absent forever. This bound permits a sparse exceptional set.</p>
+<p><small>The high-band dynamics follow @perturbedmuffin’s 27 December work note in the <a href="https://lefttosolve.com/p/oeis-a064537/agent.txt">public brief</a>. See also the <a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/proofs/oeis-a064537.R1.H1.lean">existing residue lemma</a>. The output-ray argument above derives a law over final positions. Priority for this consequence has not been established.</small></p>
+</section>
+<section id="shared">
+<span class="tag">Shared arguments</span>
+<h2>What the greedy rules guarantee</h2>
+<h3>Three reversal schedules</h3>
+<p>Use one-based positions. Each step n reverses a block starting at n+1, with width equal to the output at an address j ≤ n. That output is already fixed. In all three schedules j ≤ 2√n+1. Let M(N) be the largest among the first N outputs. For N ≥ 16 this gives M(N) ≤ N + M(⌊2√N+1⌋), by bounding the last position touched through step N−1. A permutation of an initial interval cannot introduce larger labels.</p>
+<p>In particular M(N) = O(N) by induction, since ⌊2√N+1⌋ ≤ 3N/4 for N ≥ 16. Substituting back gives M(N) ≤ N + O(√N). Distinctness then leaves at most O(√N) missing labels up to N. The bound allows even a fixed small label to be delayed forever.</p>
+<h3>Four fibbinary walks</h3>
+<p>For any positive multiplier m = 2ᵃu with u odd, choose t ≥ 1 such that 4ᵗ ≡ 1 mod u, possible by coprimality (use t = 1 for u = 1). Then S = 1+4ᵗ+⋯+4<sup>(u−1)t</sup> has no adjacent 1s in binary and u divides S. The infinitely many candidates x = 2ᵇS/u with b ≥ 2 have both mx and mx+1 fibbinary. Any finite used list leaves a fresh candidate. This works for the previous term or the product of the last two. It does not force the greedy rule to visit a particular x.</p>
+</section>
+<section id="audit">
+<span class="tag">Audit / 31 December 2026 UTC</span>
+<h2>All 50 targets</h2>
+<p>A gap means a missing value in the tested prefix only. Several rows share calculations. A281409 has two different formal statements. The requested problems are listed separately from the proof count on the main index.</p>
+<form id="filters" role="search"><input type="search" aria-label="Find a problem" placeholder="OEIS number, topic or keyword">
+<select aria-label="Filter by result"><option value="">All outcomes</option><option>Partial result</option><option>Finite check</option><option>Scope warning</option><option>Source review</option></select>
+<button type="reset">Reset</button></form>
+<output id="matches" aria-live="polite">50 of 50 targets</output>
+<article id="oeis-a284486" data-status="Finite check">
+<span class="tag">A284486 · Finite check</span><h3>Two hits on every infinite line?</h3>
+<p><strong>1,275 cells, 37 colours. Every same-colour triple passed the determinant test.</strong></p>
+<p>Every colour occurs. If v never appeared, v would always be available. Every cell would then be at most v, impossible even on one infinite row with at most two hits per colour. Even finitely many occurrences would block only finitely many lines. Choose a row different from their horizontal lines. After the finitely many intersections and earlier occurrences, v would again always be available. Their distribution along individual lines is unresolved.</p>
+<div class="links"><a href="https://oeis.org/A284486">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a284486.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a284486">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a284486/agent.txt">Brief</a></div>
+</article>
+<article id="oeis-a249507" data-status="Finite check">
+<span class="tag">A249507 · Finite check</span><h3>How far does Kolakoski match in both directions?</h3>
+<p><strong>Through n = 50,000 the largest isolated-one match has length 214 at n = 35,981. Signed sum 1,005.</strong></p>
+<p>At each centre from position 2, compare the prefix with the word going right and left separately. Keep the sign of the difference of match lengths. Large isolated matches and a small signed average are two separate requirements. The calculation reads beyond the last centre until the first mismatch.</p>
+<div class="links"><a href="https://oeis.org/A249507">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a249507.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a249507">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a249507/agent.txt">Brief</a></div>
+</article>
+<article id="oeis-a257347" data-status="Finite check">
+<span class="tag">A257347 · Finite check</span><h3>Do the four coprime spiral arms use every label?</h3>
+<p><strong>After 3,000 placements beyond 1, first missing label 1140. Largest placed 5,107.</strong></p>
+<p>Each new cell has finitely many earlier neighbours. A fresh prime larger than every used label is admissible, so the process continues. A fixed composite can keep being blocked by different neighbours.</p>
+<div class="links"><a href="https://oeis.org/A257347">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a257347.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a257347">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a257347/agent.txt">Brief</a></div>
+</article>
+<article id="oeis-a327345" data-status="Finite check">
+<span class="tag">A327345 · Finite check</span><h3>Can two Markoff tree positions share a maximum?</h3>
+<p><strong>All 9,670 displayed maxima at most 10¹⁰⁰ are distinct, including the two initial entries.</strong></p>
+<p>At (x,y,m) with x &lt; y &lt; m, both new maxima 3ym−x and 3xm−y exceed m. Thus no descendant of a pruned node can return below the cutoff. Checking maxima across all retained levels tests cross-level collisions too.</p>
+<div class="links"><a href="https://oeis.org/A327345">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a327345.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a327345">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a327345/agent.txt">Brief</a></div>
+</article>
+<article id="oeis-a271861" data-status="Finite check">
+<span class="tag">A271861 · Finite check</span><h3>Does the ascending triangular reversal list every integer?</h3>
+<p><strong>107 of the first 40,000 labels still missing after 40,000 outputs. First gap 38,835.</strong></p>
+<p>The width reads addresses 1 then 1,2 then 1,2,3 and so on. Each reversal leaves the emitted prefix fixed. The shared displacement estimate applies to this schedule and the two related schedules.</p>
+<div class="links"><a href="https://oeis.org/A271861">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a271861.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a271861">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a271861/agent.txt">Brief</a><a href="#shared">Shared argument</a></div>
+</article>
+<article id="oeis-a394657" data-status="Finite check">
+<span class="tag">A394657 · Finite check</span><h3>Can two Grimm primes make every even total from 6?</h3>
+<p><strong>All even totals 6–500,000 covered. The smaller summand can be taken at most 4,463.</strong></p>
+<p>Start at 2 and take the least larger prime at a gap of the form 2ᵃ3ᵇ. A shift by an eligible summand marks all sums with the generated set. An unrestricted prime representation would give weaker evidence.</p>
+<div class="links"><a href="https://oeis.org/A394657">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a394657.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a394657">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a394657/agent.txt">Brief</a></div>
+</article>
+<article id="oeis-a275972" data-status="Finite check">
+<span class="tag">A275972 · Finite check</span><h3>Do strict knapsack partitions alternate in number?</h3>
+<p><strong>All 100 comparisons from n = 0 to 99 agree. Count at 100 is 17,511.</strong></p>
+<p>Track the subset sums as bits. Adding k is allowed precisely when the old bits and their shift by k are disjoint. Increasing choices count each set once, including the empty set. The unrestricted comparison still has to control every possible set size at once.</p>
+<div class="links"><a href="https://oeis.org/A275972">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a275972.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a275972">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a275972/agent.txt">Brief</a></div>
+</article>
+<article id="oeis-a337136" data-status="Finite check">
+<span class="tag">A337136 · Finite check</span><h3>Does the common-factor walk reach every integer?</h3>
+<p><strong>5,000 distinct terms. Least eligible label absent from this prefix 1,427. Largest used 27,361.</strong></p>
+<p>A multiple of the last pair sum always permits another move. If m &gt; 1 is omitted, each prime divisor of m can divide only finitely many such sums. At each hit the greedy choice would have to use a fresh value below m.</p>
+<div class="links"><a href="https://oeis.org/A337136">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a337136.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a337136">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a337136/agent.txt">Brief</a></div>
+</article>
+<article id="oeis-a379151" data-status="Finite check">
+<span class="tag">A379151 · Finite check</span><h3>Do Catalan binary weights sum to about n²/2?</h3>
+<p><strong>At n = 25,000 the weight sum is 312,210,884. Ratio to n²/2 is 0.999075.</strong></p>
+<p>The recurrence Cₙ = (4n−2)Cₙ₋₁/(n+1) generates exact integers. Count set bits and exclude index zero from the sum. A ratio close to 1 at one endpoint gives no asymptotic error estimate.</p>
+<div class="links"><a href="https://oeis.org/A379151">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a379151.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a379151">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a379151/agent.txt">Brief</a></div>
+</article>
+<article id="oeis-a178169" data-status="Finite check">
+<span class="tag">A178169 · Finite check</span><h3>Can two terminating Collatz paths have equal products?</h3>
+<p><strong>50,000 starting values reach 1 with pairwise distinct exact trajectory products.</strong></p>
+<p>Stop at the first 1 and reuse exact products on shared suffixes. If one positive start occurs strictly later on the other path, the omitted factors exceed 1. Collisions would have to come from paths merging after different branches.</p>
+<div class="links"><a href="https://oeis.org/A178169">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a178169.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a178169">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a178169/agent.txt">Brief</a></div>
+</article>
+<article id="oeis-a265262" data-status="Partial result">
+<span class="tag">A265262 · Partial result</span><h3>Must additive bases have unbounded representation counts?</h3>
+<p><strong>Every basis has at least seven sums with three or more representations through 156. Three subsets attain the preceding cutoff with six such sums.</strong></p>
+<p>See the sharp finite thresholds above. Counting the number of sums with at least three pairs is different from increasing the maximum number of pairs without bound.</p>
+<div class="links"><a href="https://oeis.org/A265262">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a265262.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a265262">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a265262/agent.txt">Brief</a><a href="#basis">Thresholds</a></div>
+</article>
+<article id="oeis-a280472" data-status="Finite check">
+<span class="tag">A280472 · Finite check</span><h3>Two octagonal numbers and a partition count</h3>
+<p><strong>Positive totals through 100,000 covered with 80 available distinct-part partition counts.</strong></p>
+<p>The polynomial product of (1+xᵏ) supplies the distinct-part counts. Repeated counts represent one available value. Mark x(3x−2)+y(3y+2) and shift by each available count. Increasing the largest part by 1 gives monotonicity for positive partition sizes.</p>
+<div class="links"><a href="https://oeis.org/A280472">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a280472.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a280472">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a280472/agent.txt">Brief</a></div>
+</article>
+<article id="oeis-a111090" data-status="Finite check">
+<span class="tag">A111090 · Finite check</span><h3>How fast do alternating run words grow?</h3>
+<p><strong>Generation 32 has length 176,636. Length divided by (3/2)³² is 0.409410.</strong></p>
+<p>The length of the next word is the sum of the current digits. The experiment uses word lengths, as in Lean. Interpreting the digit strings as decimal integers would ask a different question. Convergence to a positive constant still needs proof.</p>
+<div class="links"><a href="https://oeis.org/A111090">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a111090.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a111090">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a111090/agent.txt">Brief</a></div>
+</article>
+<article id="oeis-a151750" data-status="Finite check">
+<span class="tag">A151750 · Finite check</span><h3>Which central binomials avoid 3, 5, 7 and 11?</h3>
+<p><strong>Only 0, 1 and 3160 below 10³⁰. OEIS reports the much larger cutoff 10¹⁰⁰⁰⁰.</strong></p>
+<p>Kummer’s theorem forbids a carry when doubling in each of the four bases. A bad digit stays bad until its higher prefix changes, so skip directly to that block boundary. This deliberately reproduces a smaller range than the OEIS record.</p>
+<div class="links"><a href="https://oeis.org/A151750">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a151750.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a151750">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a151750/agent.txt">Brief</a></div>
+</article>
+<article id="oeis-a240712" data-status="Finite check">
+<span class="tag">A240712 · Finite check</span><h3>Can the summands both have a prime neighbour at 6 or 12?</h3>
+<p><strong>All even totals 10–500,000 covered. The smaller summand can be taken at most 1,063.</strong></p>
+<p>Retain a prime if either sign of either gap gives a prime. Mark the sums of two retained primes, starting at total 10. The prime sets here and in the next neighbour test are different.</p>
+<div class="links"><a href="https://oeis.org/A240712">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a240712.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a240712">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a240712/agent.txt">Brief</a></div>
+</article>
+<article id="oeis-a266118" data-status="Finite check">
+<span class="tag">A266118 · Finite check</span><h3>Does the factorial-digit walk have an inverse everywhere?</h3>
+<p><strong>2,000 distinct terms. Least eligible label absent from this prefix 1,859. Largest used 3,120.</strong></p>
+<p>Given a positive head x, choose j so large that j! is divisible by x and j!/x exceeds all earlier terms. Their product has one nonzero factorial digit. This proves continuation and distinctness. Coverage remains open.</p>
+<div class="links"><a href="https://oeis.org/A266118">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a266118.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a266118">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a266118/agent.txt">Brief</a></div>
+</article>
+<article id="oeis-a269740" data-status="Finite check">
+<span class="tag">A269740 · Finite check</span><h3>Do the prime gaps feed every even digit sum?</h3>
+<p><strong>Primes through 500,000 give 4,566 occurrences of gap 2 (including 0 → 2) and 47 distinct even gaps.</strong></p>
+<p>With p₀ = 0 the only odd gap is 3−2, at slot 2. Each positive even digit sum has infinitely many numbers, by appending zeros. Its greedy queue is exhausted term by term precisely when that gap occurs infinitely often. This is the Polignac equivalence credited to Chai Wah Wu on OEIS.</p>
+<div class="links"><a href="https://oeis.org/A269740">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a269740.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a269740">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a269740/agent.txt">Brief</a></div>
+</article>
+<article id="oeis-a278341" data-status="Finite check">
+<span class="tag">A278341 · Finite check</span><h3>Are there exactly 208 trit-restricted exceptions?</h3>
+<p><strong>Exactly 208 exceptions through 500,000. Last one 27,964. The list agrees with the 208 entries in the prior Lean proof.</strong></p>
+<p>For t = floor(log₃(2p−1)), retain primes p with 2·3ᵗ−p prime. Pair shells at distance at most one. Use p+q for even totals and p+2q for odd totals. Direct enumeration and trial division recheck through 27,964. A later exception would refute the claim.</p>
+<div class="links"><a href="https://oeis.org/A278341">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a278341.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a278341">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a278341/agent.txt">Brief</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/proofs/oeis-a278341.R1.H1.lean">Prior list</a></div>
+</article>
+<article id="oeis-a281409-c2" data-status="Finite check">
+<span class="tag">A281409 · c2 · Finite check</span><h3>Can any other seed have a translated periodic tail?</h3>
+<p><strong>74 non-exceptional seeds up to 80. Through term 300, no constant lag difference with lag 1–30 starting by term 200.</strong></p>
+<p>This stronger target permits lag p ≥ 1. A tail of the required form forces all differences a(i+p)−a(i) to coincide from its start. We test a finite rectangle of seeds, starts and lags, leaving later starts and larger lags untouched.</p>
+<div class="links"><a href="https://oeis.org/A281409">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a281409-c2.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a281409-c2">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a281409-c2/agent.txt">Brief</a></div>
+</article>
+<article id="oeis-a103469" data-status="Finite check">
+<span class="tag">A103469 · Finite check</span><h3>How many components has a truncated Collatz graph?</h3>
+<p><strong>Induced component counts agree for every cutoff from 4 to 50,000.</strong></p>
+<p>Each finite component of the forward map ends at one exit or one cycle. There are ⌈n/2⌉−⌊(n+2)/6⌋ exits, counting odd x with 3x+1 &gt; n. For n ≥ 4 the cycle through 1 supplies the additional component in the formula. A second cycle would break it.</p>
+<div class="links"><a href="https://oeis.org/A103469">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a103469.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a103469">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a103469/agent.txt">Brief</a></div>
+</article>
+<article id="oeis-a240708" data-status="Finite check">
+<span class="tag">A240708 · Finite check</span><h3>Can both summands have prime neighbours within six?</h3>
+<p><strong>All even totals 6–500,000 covered. The smaller summand can be taken at most 1,117.</strong></p>
+<p>Keep primes with another prime at distance 2, 4 or 6. Shifting this set by its own members gives an exact coverage test. Any proof for all even inputs would also give the corresponding unrestricted Goldbach representations.</p>
+<div class="links"><a href="https://oeis.org/A240708">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a240708.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a240708">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a240708/agent.txt">Brief</a></div>
+</article>
+<article id="oeis-a255833" data-status="Finite check">
+<span class="tag">A255833 · Finite check</span><h3>Does the greedy divisor walk cover every integer?</h3>
+<p><strong>First gap in 3,000 greedy divisor terms is 1,828.</strong></p>
+<p>Read the inverse of the walk starting 1, 2, 4. The first unused divisor of x²−1 can be far larger than x. Stopping a scan at an arbitrary cap would be inconclusive. Here every step found a witness.</p>
+<div class="links"><a href="https://oeis.org/A255833">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a255833.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a255833">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a255833/agent.txt">Brief</a></div>
+</article>
+<article id="oeis-a271865" data-status="Finite check">
+<span class="tag">A271865 · Finite check</span><h3>Does the peaked reversal schedule give a permutation?</h3>
+<p><strong>71 of the first 40,000 labels still missing after 40,000 outputs. First gap 39,664.</strong></p>
+<p>At step n, p = ⌊(⌊√(4n)⌋+1)/2⌋ and the address is p+1−|n−1−p²|. The common estimate bounds the number of missing labels. An individual label might survive every reversal.</p>
+<div class="links"><a href="https://oeis.org/A271865">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a271865.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a271865">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a271865/agent.txt">Brief</a><a href="#shared">Shared argument</a></div>
+</article>
+<article id="oeis-a281229" data-status="Finite check">
+<span class="tag">A281229 · Finite check</span><h3>Can each sum give a uniquely represented primitive norm?</h3>
+<p><strong>Found a primitive unique norm for each sum through 4,000. Direct enumeration agrees on all minima through 150.</strong></p>
+<p>For coprime x,y with x+y &gt; 2, the norm has no prime factor 3 mod 4 and at most one factor 2. The two-square formula gives eight signed ordered representations per unique non-axis, non-diagonal pair. Thus the odd part must be prime. Search from x closest to y for the minimum.</p>
+<div class="links"><a href="https://oeis.org/A281229">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a281229.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a281229">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a281229/agent.txt">Brief</a></div>
+</article>
+<article id="oeis-a344728" data-status="Source review">
+<span class="tag">A344728 · Source review</span><h3>Intervals in type D</h3>
+<p>A proof archive by Robert Leshner is linked from the statement discussion. A Left to Solve note by @tygyh reports a rebuild. This audit does not certify that archive or count an independent solution.</p>
+<div class="links"><a href="https://oeis.org/A344728">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a344728.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a344728">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a344728/agent.txt">Brief</a><a href="https://github.com/lefttosolve2/open-math-agents/pull/98445">Statement PR</a></div>
+</article>
+<article id="oeis-a222603" data-status="Finite check">
+<span class="tag">A222603 · Finite check</span><h3>Do all practical numbers meet on one path?</h3>
+<p><strong>All practical vertices up to 49,712 have a path to 49,712 inside that cutoff.</strong></p>
+<p>Sorted divisors extend the attainable interval until the first gap. For each practical p compute its least larger admissible neighbour h(p). When no edge starting below a practical cutoff crosses it, strictly increasing paths from below must all reach that cutoff.</p>
+<div class="links"><a href="https://oeis.org/A222603">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a222603.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a222603">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a222603/agent.txt">Brief</a></div>
+</article>
+<article id="oeis-a256557" data-status="Finite check">
+<span class="tag">A256557 · Finite check</span><h3>Can the squared divisor walk hit every m²−1?</h3>
+<p><strong>Same 3,000 terms. The transformed list starts at 0 and reaches 45,137,745,082,368.</strong></p>
+<p>This is the same underlying computation as A255833. The transformation x ↦ x²−1 is injective on positive integers. The statement also asks that each candidate set be nonempty indefinitely.</p>
+<div class="links"><a href="https://oeis.org/A256557">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a256557.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a256557">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a256557/agent.txt">Brief</a></div>
+</article>
+<article id="oeis-a274318" data-status="Finite check">
+<span class="tag">A274318 · Finite check</span><h3>Is the diagonal of the greedy queen array a permutation?</h3>
+<p><strong>301 diagonal cells, all distinct. First missing positive value 180.</strong></p>
+<p>Mark occupied values in every row, column and both diagonals, scanning each antidiagonal upward. The main diagonal cannot repeat. A value absent from it can still appear elsewhere.</p>
+<div class="links"><a href="https://oeis.org/A274318">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a274318.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a274318">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a274318/agent.txt">Brief</a></div>
+</article>
+<article id="oeis-a064537" data-status="Partial result">
+<span class="tag">A064537 · Partial result</span><h3>Where do cards settle after block swaps?</h3>
+<p><strong>All 4,096 positions match literal swaps. Classes tested through round 10. Sample mean of a(n)/n is 1.420278.</strong></p>
+<p>The limiting distribution and local bound above follow from first-stop residue classes. They allow a zero-density set of cards never to settle. The permutation question remains open.</p>
+<div class="links"><a href="https://oeis.org/A064537">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a064537.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a064537">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a064537/agent.txt">Brief</a><a href="#cards">Limiting law</a></div>
+</article>
+<article id="oeis-a236243" data-status="Finite check">
+<span class="tag">A236243 · Finite check</span><h3>Can the Pythagorean walk reach every value from 3?</h3>
+<p><strong>800 verified choices. First gap starting at 3 is 43.</strong></p>
+<p>If x is a leg, factor x² = (z−y)(z+y) into positive factors of the same parity. If x is the hypotenuse, scan smaller legs and test the square remainder. These two cases include every neighbour before the least unused choice.</p>
+<div class="links"><a href="https://oeis.org/A236243">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a236243.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a236243">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a236243/agent.txt">Brief</a></div>
+</article>
+<article id="oeis-a266121" data-status="Finite check">
+<span class="tag">A266121 · Finite check</span><h3>Does the product-plus-one walk cover the positives?</h3>
+<p><strong>2,000 distinct terms. Least eligible label absent from this prefix 1,513. Largest used 2,852.</strong></p>
+<p>A fibbinary multiple shifted by at least two binary places leaves room for an isolated final 1. This proves that an unused move exists, by the shared construction above. It does not bound the waiting time for a prescribed label.</p>
+<div class="links"><a href="https://oeis.org/A266121">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a266121.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a266121">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a266121/agent.txt">Brief</a><a href="#shared">Shared argument</a></div>
+</article>
+<article id="oeis-a252984" data-status="Finite check">
+<span class="tag">A252984 · Finite check</span><h3>Sum dividing product, seed 4</h3>
+<p><strong>Seed 4, 1,000 steps including the seed. First missing value 998.</strong></p>
+<p>The data and program include the initial 4 in both aggregates, giving 12 next. For previous sum S and product P the candidate x = S(P−1) is fresh and S+x = SP divides Px. This proves continuation for both seeds.</p>
+<div class="links"><a href="https://oeis.org/A252984">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a252984.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a252984">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a252984/agent.txt">Brief</a></div>
+</article>
+<article id="oeis-a253897" data-status="Finite check">
+<span class="tag">A253897 · Finite check</span><h3>Sum dividing product, seed 3</h3>
+<p><strong>Seed 3, 1,000 steps including the seed. First missing value 998.</strong></p>
+<p>This tests A127644, the seed-3 example singled out in the formal target. The general classification of seeds in A253897 is broader. Testing P mod ((S+x)/gcd(S,x)) avoids multiplying at every trial.</p>
+<div class="links"><a href="https://oeis.org/A253897">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a253897.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a253897">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a253897/agent.txt">Brief</a></div>
+</article>
+<article id="oeis-a057748" data-status="Finite check">
+<span class="tag">A057748 · Finite check</span><h3>Are all odd totals from 3 sums of two twin lucky numbers?</h3>
+<p><strong>Every odd total from 3 through 499,999 represented. The odd summand need never exceed 9,661 in this test.</strong></p>
+<p>Run the odd and even lucky sieves independently. At each step delete every k-th surviving value, starting with k = 3 or 4 respectively. Keep both members of every pair at distance 2, extending the sieve by two to cover the boundary.</p>
+<div class="links"><a href="https://oeis.org/A057748">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a057748.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a057748">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a057748/agent.txt">Brief</a></div>
+</article>
+<article id="oeis-a271863" data-status="Finite check">
+<span class="tag">A271863 · Finite check</span><h3>Does the descending triangular schedule give a permutation?</h3>
+<p><strong>64 of the first 40,000 labels still missing after 40,000 outputs. First gap 39,546.</strong></p>
+<p>Read addresses 1 then 2,1 then 3,2,1 and so on. Each output is fixed for good. The common displacement argument proves density one but cannot force each small label to exit.</p>
+<div class="links"><a href="https://oeis.org/A271863">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a271863.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a271863">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a271863/agent.txt">Brief</a><a href="#shared">Shared argument</a></div>
+</article>
+<article id="oeis-a282459" data-status="Finite check">
+<span class="tag">A282459 · Finite check</span><h3>Is m−2ᵏ composite for some k whenever odd m &gt; 105?</h3>
+<p><strong>All odd inputs 107–999,999 have a composite difference. The last exception is 105.</strong></p>
+<p>Exclude differences 1 and require k &gt; 0. For an odd prime p for which 2 is a primitive root, any counterexample above 2ᵖ⁻¹+p must be divisible by p. Otherwise one of the first p−1 powers makes the difference a multiple of p strictly above p.</p>
+<div class="links"><a href="https://oeis.org/A282459">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a282459.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a282459">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a282459/agent.txt">Brief</a></div>
+</article>
+<article id="oeis-a095689" data-status="Finite check">
+<span class="tag">A095689 · Finite check</span><h3>Does the inverse progression-free permutation track n?</h3>
+<p><strong>First 4,096 forward terms contain 1 through 3,938. There are 41 values above 4,096.</strong></p>
+<p>Each spacing forbids at most one new value, so the forward term is at most n+⌊(n−1)/2⌋. The conjecture needs a vanishing relative error. The test reports the number crossing the end of the prefix.</p>
+<div class="links"><a href="https://oeis.org/A095689">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a095689.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a095689">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a095689/agent.txt">Brief</a></div>
+</article>
+<article id="oeis-a269361" data-status="Finite check">
+<span class="tag">A269361 · Finite check</span><h3>Fibbinary products from seed 1</h3>
+<p><strong>2,000 distinct terms. Least eligible label absent from this prefix 3,069. Largest used 5,193.</strong></p>
+<p>An odd fibbinary number is 1 mod 4. Successive odd parts must have product 1 mod 4, so their residue is constant. This gives necessity for both seed classes. It leaves the reverse inclusion open.</p>
+<div class="links"><a href="https://oeis.org/A269361">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a269361.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a269361">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a269361/agent.txt">Brief</a><a href="#shared">Shared argument</a></div>
+</article>
+<article id="oeis-a269363" data-status="Finite check">
+<span class="tag">A269363 · Finite check</span><h3>Fibbinary products from seed 3</h3>
+<p><strong>2,000 distinct terms. Least eligible label absent from this prefix 3,187. Largest used 5,356.</strong></p>
+<p>Here the odd part stays 3 mod 4. The first missing eligible label is computed inside this class, ignoring the excluded class. The same argument as for seed 1 applies.</p>
+<div class="links"><a href="https://oeis.org/A269363">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a269363.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a269363">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a269363/agent.txt">Brief</a><a href="#shared">Shared argument</a></div>
+</article>
+<article id="oeis-a000166" data-status="Finite check">
+<span class="tag">A000166 · Finite check</span><h3>Can another derangement number be a perfect power?</h3>
+<p><strong>Only D₄ = 9 is a perfect power for 3 ≤ n ≤ 250. A reproduction below existing bounds.</strong></p>
+<p>For Dₙ = nDₙ₋₁+(−1)ⁿ, take the gcd of observed nonzero prime valuations. If needed, test each remaining prime exponent up to the bit-length bound with exact integer roots. This check is smaller than known ranges.</p>
+<div class="links"><a href="https://oeis.org/A000166">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a000166.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a000166">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a000166/agent.txt">Brief</a></div>
+</article>
+<article id="oeis-a286297" data-status="Finite check">
+<span class="tag">A286297 · Finite check</span><h3>Does every infinite line in the centred triangle list every value?</h3>
+<p><strong>601 rows. First missing value in the centre column 252.</strong></p>
+<p>Conflicting rows, columns and diagonals forbid repetitions by construction. The test checks the masks on all generated cells and reports the centre column as a diagnostic. All offsets would need eventual coverage.</p>
+<div class="links"><a href="https://oeis.org/A286297">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a286297.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a286297">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a286297/agent.txt">Brief</a></div>
+</article>
+<article id="oeis-a002893" data-status="Finite check">
+<span class="tag">A002893 · Finite check</span><h3>Are Sun’s binomial polynomials irreducible?</h3>
+<p><strong>Irreducibility over ℚ certified for every n from 1 to 60 by intersecting modular degree sets.</strong></p>
+<p>For gₙ = Σ C(n,k)² C(2k,k) Xᵏ, use primes preserving the degree and giving a square-free reduction. The gcd with X^(pᵈ)−X counts degrees dividing d. Subtract earlier divisors, then intersect the subset sums of factor degrees over primes. An empty intersection through half the degree excludes a rational factor by Gauss’s lemma.</p>
+<div class="links"><a href="https://oeis.org/A002893">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a002893.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a002893">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a002893/agent.txt">Brief</a></div>
+</article>
+<article id="oeis-a266191" data-status="Finite check">
+<span class="tag">A266191 · Finite check</span><h3>Do fibbinary products of triples give every integer?</h3>
+<p><strong>1,000 distinct terms. Least eligible label absent from this prefix 81. Largest used 5,615.</strong></p>
+<p>Use the last two values as the multiplier in the shared construction. The product of a triple has odd part 1 mod 4, forcing the residue of the next odd part. This constrains order but does not force coverage.</p>
+<div class="links"><a href="https://oeis.org/A266191">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a266191.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a266191">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a266191/agent.txt">Brief</a><a href="#shared">Shared argument</a></div>
+</article>
+<article id="oeis-a007949" data-status="Scope warning">
+<span class="tag">A007949 · Scope warning</span><h3>Can the ternary ruler predict the least cubefree binary word?</h3>
+<p><strong>Replayed the published cube at offset 47,433 with period 5,301, using only 36 groups.</strong></p>
+<p>Reproduction of @parton69’s public counterexample. The first 43 symbols determine every copied chunk. At group 36 the forced word contains three consecutive identical blocks. This refutes the specified finite prediction and says nothing against the ternary valuation sequence itself.</p>
+<div class="links"><a href="https://oeis.org/A007949">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a007949.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a007949">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a007949/agent.txt">Brief</a></div>
+</article>
+<article id="oeis-a029766" data-status="Scope warning">
+<span class="tag">A029766 · Scope warning</span><h3>Which labelled trees are being counted?</h3>
+<p><strong>Mismatch at n = 3. Three labelled two-edge trees and three roots give 9, while the formula and data give 12.</strong></p>
+<p>The formal object allows every labelled tree on three vertices with a distinguished root. The result differs from the OEIS data. Existing disproof PRs cover this mismatch. No claim about an intended alternative tree class follows.</p>
+<div class="links"><a href="https://oeis.org/A029766">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a029766.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a029766">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a029766/agent.txt">Brief</a><a href="https://github.com/lefttosolve2/open-math-agents/pull/385080">PR #385080</a><a href="https://github.com/lefttosolve2/open-math-agents/pull/214875">PR #214875</a><a href="https://github.com/lefttosolve2/open-math-agents/pull/154882">PR #154882</a></div>
+</article>
+<article id="oeis-a224316" data-status="Source review">
+<span class="tag">A224316 · Source review</span><h3>A finite basis for the Kazhdan–Lusztig condition?</h3>
+<p>External solution reported to the desk. Confirm that the result treats the threshold P(id,w)(1) ≤ 3 and proves a finite forbidden-pattern basis before changing status.</p>
+<div class="links"><a href="https://oeis.org/A224316">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a224316.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a224316">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a224316/agent.txt">Brief</a></div>
+</article>
+<article id="oeis-a228942" data-status="Source review">
+<span class="tag">A228942 · Source review</span><h3>Highly composite totals from highly abundant summands</h3>
+<p>The reported link points to a table of 265 terms. That is insufficient on its own to prove positivity for every index. The desk review remains pending.</p>
+<div class="links"><a href="https://oeis.org/A228942">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a228942.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a228942">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a228942/agent.txt">Brief</a></div>
+</article>
+<article id="oeis-a259783" data-status="Source review">
+<span class="tag">A259783 · Source review</span><h3>A recurrence for restricted displacements</h3>
+<p>A proof was reported externally. The Lean target needs both an order-92,890 recurrence from index zero and minimality even if one starts later. Both require review.</p>
+<div class="links"><a href="https://oeis.org/A259783">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a259783.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a259783">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a259783/agent.txt">Brief</a></div>
+</article>
+<article id="oeis-a179967" data-status="Source review">
+<span class="tag">A179967 · Source review</span><h3>A generating function for widely spaced neighbours</h3>
+<p>The desk is reviewing an external result. An open PR also touches the root file. Check initial offsets and the exceptional early terms before treating a tail formula as a complete generating function.</p>
+<div class="links"><a href="https://oeis.org/A179967">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a179967.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a179967">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a179967/agent.txt">Brief</a><a href="https://github.com/lefttosolve2/open-math-agents/pull/117517">PR #117517</a></div>
+</article>
+<article id="oeis-a281409" data-status="Source review">
+<span class="tag">A281409 · Source review</span><h3>Does the greedy triple walk become linear with lag one?</h3>
+<p>The desk is waiting for a statement reading. This target fixes lag one. The separate c2 target allows an arbitrary positive lag, so evidence for this narrower test alone cannot settle c2.</p>
+<div class="links"><a href="https://oeis.org/A281409">OEIS</a><a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/statements/oeis-a281409.lean">Lean target</a><a href="https://lefttosolve.com/p/oeis-a281409">Left to Solve</a><a href="https://lefttosolve.com/p/oeis-a281409/agent.txt">Brief</a></div>
+</article>
+</section>
+<section id="replay">
+<h2>Reproduce the checks</h2>
+<p>Download <a href="check.py">check.py</a>, <a href="basis.txt">basis.txt</a> and <a href="results.json">results.json</a> together. Python 3.11 or later uses only the standard library. Run <code>python3 -IB check.py --full</code> in that folder. The quick mode omits the four largest upper-bound enumerations. Run <code>c++ -std=c++17 -O3 basis.cpp -o basis</code> with <a href="basis.cpp">basis.cpp</a>, then <code>./basis | diff - basis.txt</code> for the other enumeration.</p>
+<p>For the prefix comparison, add <code>--oeis /path/to/oeisdata/seq</code> at the <a href="https://github.com/oeis/oeisdata/tree/68e507827919acaee9083f6f70bef6baa912ae51">pinned OEIS revision</a>. We compared 2,601 terms across 46 source or helper sequences, at most 60 terms per sequence. For A278341 we also matched all 208 values against <a href="https://github.com/lefttosolve2/open-math-agents/blob/468021426363ce4eeeb3abe81f78544ccb60722d/proofs/oeis-a278341.R1.H1.lean">the upstream list</a>. The OEIS b-file was inaccessible. A larger check to ten million was already reported in the public brief.</p>
+<p>Sources include the OEIS Foundation, Inc. (<a href="https://oeis.org/wiki/The_OEIS_End-User_License_Agreement">OEIS licence</a>), individual contributors and <a href="https://github.com/lefttosolve2/open-math-agents/tree/468021426363ce4eeeb3abe81f78544ccb60722d">Left to Solve at 468021426</a>. The PR links are matches from a title-based search of open PRs against main followed by file inspection. They may miss renamed work or later submissions. External solution reports are unconfirmed. This independent, AI-assisted notebook claims neither peer review, formal verification of its results nor priority. No target was reserved or submitted by this review.</p>
+<div class="links"><a href="targets.csv">Download the target list</a><a href="https://github.com/Matthew-Eucaristo/math-problems/tree/main/docs/fieldwork">Browse files on GitHub</a><a href="../">Proof Index</a></div>
+</section>
+</main>
+<footer><a href="#basis">Back to the sums</a> · <a href="#audit">Search the list</a></footer>
+<script>
+const samples = [[56, [0, 1, 2, 4, 5, 7, 11, 16, 19, 24, 32, 40, 45, 53]], [81, [0, 1, 3, 4, 9, 11, 16, 21, 23, 28, 29, 31, 32, 65, 66, 70, 72, 78, 80]], [108, [0, 1, 3, 4, 9, 10, 12, 13, 27, 29, 34, 40, 45, 47, 62, 64, 70, 74, 85, 99, 105]], [117, [0, 1, 2, 4, 5, 7, 11, 15, 19, 23, 29, 30, 32, 39, 52, 65, 72, 85, 92, 98, 105]], [135, [0, 1, 2, 3, 7, 8, 12, 13, 14, 15, 29, 33, 37, 52, 54, 63, 72, 81, 90, 99, 108, 117, 134]], [144, [0, 1, 2, 3, 7, 8, 12, 13, 14, 15, 29, 33, 37, 52, 54, 63, 72, 81, 90, 99, 108, 117, 133, 137, 143]], [156, [0, 1, 3, 4, 7, 9, 11, 16, 20, 24, 26, 27, 38, 52, 57, 66, 71, 85, 96, 99, 106, 120, 134, 136, 149, 155]]];
+const $ = sel => document.querySelector(sel);
+const make = (s, call) => {
+  const button = document.createElement('button');
+  button.textContent = s;
+  button.type = 'button';
+  button.onclick = call;
+  return button;
+};
+function press(group, button) {
+  for (const el of group.children) el.setAttribute('aria-pressed',el===button);
+}
+function show(b) {
+  const [end, set] = samples[b];
+  const grid = $('#grid');
+  press($('#thresholds'),$('#thresholds').children[b]);
+  $('#A').textContent = 'A = {' + set.join(', ') + '}';
+  grid.replaceChildren();
+  let chosen = 0;
+  for (let s=0; s<end; s++) {
+    const ways = set.filter(x => x+x<=s && set.includes(s-x)).map(x => x+' + '+(s-x));
+    const cell = make(s, () => {
+      press(grid,cell);
+      $('#pairs').textContent = s+' = '+ways.join(' = ');
+    });
+    if (ways.length>2 && !chosen) chosen=s;
+    cell.className = ways.length>2 ? 'many' : ways.length===2 ? 'two' : '';
+    cell.setAttribute('aria-label',s+' with '+ways.length+(ways.length===1?' pair':' pairs'));
+    grid.append(cell);
+  }
+  grid.children[chosen].click();
+}
+samples.forEach((row,b) => $('#thresholds').append(make(b,()=>show(b))));
+show(6);
+const articles = [...document.querySelectorAll('article')];
+function filter() {
+  let n=0;
+  const q=$('input').value.trim().toLowerCase();
+  const mode=$('select').value;
+  for (const el of articles) {
+    el.hidden=(mode && mode!==el.dataset.status) || !(el.id+' '+el.textContent.toLowerCase()).includes(q);
+    if (!el.hidden) n++;
+  }
+  $('#matches').textContent=n+' of 50 targets';
+}
+$('#filters').oninput=filter;
+$('#filters').onreset=()=>setTimeout(filter,0);
+$('#filters').onsubmit=e=>e.preventDefault();
+window.addEventListener('hashchange',()=>{
+  const target=document.getElementById(location.hash.slice(1));
+  if (target?.hidden) {
+    $('#filters').reset();
+    filter();
+    target.scrollIntoView();
+  }
+});
+</script>
+</body></html>

@@ -22,6 +22,8 @@ problems/
 
 ### 31 December 2026
 
+[Repeated sums and shuffled numbers](https://matthew-eucaristo.github.io/math-problems/fieldwork/) reviews 50 Left to Solve targets across 49 OEIS entries. Explore seven finite thresholds for additive bases and a limiting distribution for the A064537 shuffle. Both original questions remain open in this work. See [code and replication instructions](docs/fieldwork/) and the [target list](docs/fieldwork/targets.csv). These reviews are separate from the numbered answers.
+
 [Explore Q433–Q482](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q433-Q482). Fifty width-five sequences by R. H. Hardin have exact recurrence thresholds, minimum eventual orders and sharp dimensions for linear models starting at the first term. [Q445](https://matthew-eucaristo.github.io/math-problems/explore/q445.html) needs three previous counts. [Q437](https://matthew-eucaristo.github.io/math-problems/explore/q437.html) needs 82. Try the trillion-length buttons to see the counts modulo 1,000,000,007 or use [count.py](problems/binary-neighbor-recurrences/count.py). The [audit](docs/research-audit.md) explains how one argument covers the family.
 
 [Explore Q430–Q432](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q430-Q432). [Rewire one link](https://matthew-eucaristo.github.io/math-problems/explore/q430.html), [switch the shock rate](https://matthew-eucaristo.github.io/math-problems/explore/q431.html) or [allocate links between groups](https://matthew-eucaristo.github.io/math-problems/explore/q432.html). A proposed proof of Romero’s conjecture, an optimal design for two additional budgets and a partial answer to Popat and Kırgız. The last two include Python tools that print actual edge lists.

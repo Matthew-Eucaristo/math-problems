@@ -1,5 +1,14 @@
 # Proof Index research audit · 31 December 2026
 
+## [Field notes on 50 Left to Solve targets](fieldwork/)
+
+The [table](fieldwork/targets.csv) covers 49 distinct OEIS IDs. A281409 has two different quantifiers on the lag. A255833 and A256557 use one walk. No row adds a solved question to the numbered index.
+
+* [A265262](fieldwork/#basis) has seven sharp finite thresholds. Independent searches in C++ and Python agree on the extremal counts and on failure at the next endpoint. The thresholds concern the number of sums with at least three representations. A search for the first failure with multiplicity bounded by three ran out of time, so there is no result here on that harder threshold.
+* [A064537](fieldwork/#cards) has a limit law over output positions. It builds on the high-band return map described in the public work notes. A zero-density exceptional set of input labels would be consistent with this result.
+* 40 further finite checks and two scope warnings are reproducible. A007949 replays an existing counterexample. A029766 has a mismatch at three vertices and existing disproof PRs. The other six records are reviews only.
+* The [source comparison](fieldwork/#replay) used pinned statement files and OEIS data. The 208 exceptions for A278341 matched the upstream Lean list. Direct OEIS b-file access and three external proof reports were unavailable, so those reports remain unverified here. PR title search and file matching are a snapshot, not clearance to submit.
+
 ## Q433–Q482 · Fifty width-five binary boards
 
 The [50 guides](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q433-Q482) address empirical recurrences published by R. H. Hardin in 2018 and 2019. These are OEIS entries. We found none of these identifiers in the formal statements or proof paths at [Left to Solve revision 58b7af2](https://github.com/lefttosolve2/open-math-agents/tree/58b7af2208021611e8632c8ac6195869fd688530). Their appearance here carries no Left to Solve credit or external acceptance.

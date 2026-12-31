@@ -30,8 +30,8 @@ index = (folder/'index.html').read_text()
 assert {p.stem for p in folder.glob('*.html')} == set(names)|{'index'}
 assert set(re.findall('href="([Aqn][^"]+)\\.html"', index)) == set(names)
 sitemap = [x.text for x in ET.parse(docs/'sitemap.xml').iterfind('.//{*}loc')]
-assert len(sitemap) == len(names)+5 == len(set(sitemap))
-assert set(sitemap) == {base,base+'research.html',base+'leads.html',base+'cerita/desember.html'} | {base+'explore/'+k+'.html' for k in set(names)|{'index'}}
+assert len(sitemap) == len(names)+6 == len(set(sitemap))
+assert set(sitemap) == {base,base+'research.html',base+'leads.html',base+'fieldwork/',base+'cerita/desember.html'} | {base+'explore/'+k+'.html' for k in set(names)|{'index'}}
 feed = ET.parse(docs/'feed.xml')
 picks = json.loads((docs/'guide-map.js').read_text().split(' = ',1)[1].strip()[:-1])['daily']
 assert [x.text for x in feed.iterfind('.//{*}entry/{*}id')] == [base+'explore/'+p['key']+'.html' for p in picks]
