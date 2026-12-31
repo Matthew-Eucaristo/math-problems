@@ -354,6 +354,28 @@ with sync_playwright() as pw:
                 else:
                     assert panel.locator('rect[stroke-width="3"]').count()==2**(i+1)
         page.goto(test+'explore/index.html')
+        for number, expected in {
+            421:['3 extra moves','0 extra moves','6 extra moves'],
+            422:['20 and 31 moves','117 and 184 moves','936 and 1482 moves'],
+            423:['orange edge','share a vertex','no common vertex'],
+            424:['12% for','50% for','88% for'],
+            425:['4 × 3 and 3 × 4','3 × 2 and 2 × 3','4 × 4.'],
+            426:['Columns 1, 2.','Columns 2, 3.','Columns 2, 3, 4.'],
+            427:['3 + 2 = 5','3 + 2 = 5','2 + 3 = 5'],
+            428:['skips 1275','skips 718','skips 295'],
+            429:['16.63% outside','0.48% outside','73.72% outside']
+        }.items():
+            page.goto(test+f'explore/q{number}.html')
+            for i,word in enumerate(expected):
+                page.locator(f'button[data-panel="{i}"]').click()
+                panel=page.locator('.vpanel:visible')
+                assert panel.count()==1 and word in panel.locator('output').text_content(), (number,i)
+                if number==426:
+                    marked=panel.locator('rect[stroke="#12624e"]').count()
+                    assert marked==[4,4,3][i]
+                if number==427:
+                    assert panel.locator('svg text').all_text_contents().count('1')==5
+        page.goto(test+'explore/index.html')
         for start in range(0,len(bodies),40):
             batch = list(bodies.items())[start:start+40]
             failures = page.evaluate("""items => {

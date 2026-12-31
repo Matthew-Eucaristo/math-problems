@@ -1,4 +1,26 @@
-# Proof Index research audit · 29 December 2026
+# Proof Index research audit · 31 December 2026
+
+## Q421–Q429 · Fibonacci games, cliques and closed boxes
+
+[Nine questions](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q421-Q429) from three December preprints, in eight proof notes. Eight are proposed answers for review. Q428 is partial. Several use the same idea of accounting for fluctuations with a single sum of independent indicators. These labels describe the scope of the arguments. The notes have no Lean certification or claim of priority.
+
+* [Q421 and Q422](../problems/lazy-game-laws/) take the block rule from Theorem 1.8 of [Alberti et al., p. 16 for the questions](https://arxiv.org/pdf/2612.21935v1#page=16). The first studies a uniform starting integer, with a local normal limit for the extra moves. The second bounds the two extremes of the error in longest game length. Random play at one fixed start is a separate distribution.
+* [Q423](../problems/clique-fluctuations/) addresses the full variance and limit law in [Bodini, §8](https://arxiv.org/pdf/2612.12778v2#page=15), at fixed density and fixed uniformity. [Q424](../problems/clique-transition/) refines the log mean for uniformity at least three. The paper already gives the leading two-size reduction and a log ratio. The note bounds the error through the transition and extracts the limiting shares.
+* [Q429](../problems/clique-tail/) addresses a separate question from the same section for ordinary graphs. It gives an explicit accuracy threshold and a sharp upper envelope for the fraction outside the pair from Corollary 5.1. A small example at density 0.9 shows why one should check the threshold.
+* [Q425](../problems/rectangle-rounding/) uses the continuous location and bounded-distance result in [Bodini, §7 for the questions](https://arxiv.org/pdf/2612.13217v2#page=22). It distinguishes a four-corner search from rounding each coordinate to the nearest integer. [Q426](../problems/rectangle-fluctuations/) treats fluctuations in two dimensions. [Q427](../problems/tensor-fluctuations/) uses that argument to handle the dependence between different slice directions in higher dimensions. Both keep the density fixed and sides polynomially related.
+* [Q428](../problems/thick-boxes/) treats the growing minimum side suggested on the same page. It reduces the integer search and gives the leading log count. Locating the continuous maximum with the precision of Theorem 4.1 remains open here.
+
+### Source and verification scope
+
+On 31 December 2026 the three versioned PDFs matched their unversioned downloads byte for byte. The earlier index contained none of these three identifiers. Limited arXiv searches paired “Zeckendorf game” with “longest”, “Zeckendorf” with “lazy” and “limit”, “maximal cliques” with “random graphs” or “random hypergraphs”, “formal concepts” with “random binary”, and “closed boxes” with “random”. No resolution of the precise targets was identified in this check. Terminology differs across fields and follow-up work may be missing.
+
+Run from a checkout of the main repository.
+
+```sh
+python3 -IB scripts/check_research.py lazy-game-laws clique-fluctuations clique-transition rectangle-rounding rectangle-fluctuations tensor-fluctuations thick-boxes clique-tail
+```
+
+Each directory also has its own `python3 -IB verify.py`. Checks include exhaustive small games, inclusion–exclusion against direct counting, 4,352 binary tensors and 15 exact comparisons with the full size search. The transition test uses floating-point comparisons. Its approximation can still have visible error at moderate sizes. Small examples can even show negative covariance where a limiting covariance is positive. The asymptotic claims rest on the written proofs.
 
 ## Q416–Q420 · Snakes, repetition and computation
 

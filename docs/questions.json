@@ -1,6 +1,40 @@
 {
-  "date": "2026-12-29",
+  "date": "2026-12-31",
   "papers": [
+    {
+      "id": "2612.21935",
+      "title": "The Longest Game in the Zeckendorf Game",
+      "authors": [
+        "Nico Alberti",
+        "Liwen Cao",
+        "Naida Gavranović",
+        "Azmera Gebre",
+        "Steven J. Miller",
+        "Mateo Palomares",
+        "Devayani Pradhan",
+        "Emily Upton"
+      ],
+      "date": "2026-12-14",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.12778",
+      "title": "Maximal cliques in random graphs and hypergraphs: asymptotic enumeration, oscillations, localisation, and concentration",
+      "authors": [
+        "Olivier Bodini"
+      ],
+      "date": "2026-12-11",
+      "paperVersion": 2
+    },
+    {
+      "id": "2612.13217",
+      "title": "Formal concepts in random binary contexts: asymptotic enumeration, concentration, and higher-dimensional extensions",
+      "authors": [
+        "Olivier Bodini"
+      ],
+      "date": "2026-12-11",
+      "paperVersion": 2
+    },
     {
       "id": "2612.24925",
       "title": "The polyomino inclusion problem is undecidable",
@@ -1191,6 +1225,141 @@
     }
   ],
   "questions": [
+    {
+      "id": "2612.21935",
+      "version": 1,
+      "number": 421,
+      "page": 16,
+      "section": "Conclusion, distribution of extra moves",
+      "group": "Combinatorics",
+      "round": 31,
+      "recent": true,
+      "status": "Answer",
+      "slug": "lazy-game-laws",
+      "question": "How many moves does a longest Zeckendorf game take after its lazy phase, for a uniformly chosen starting integer?",
+      "why": "The game begins with identical coins. Splitting pairs of equal coins leaves a binary pattern. Its runs tell us how much play remains.",
+      "test": "The extra moves satisfy a Gaussian local limit. For lazy words of length t the center is about 1.171t and the variance parameter is about 4.594t. For starts from 1 to X, replace t by the logarithm of X to the golden-ratio base."
+    },
+    {
+      "id": "2612.21935",
+      "version": 1,
+      "number": 422,
+      "page": 16,
+      "section": "Conclusion, bounds for longest games",
+      "group": "Combinatorics",
+      "round": 31,
+      "recent": true,
+      "status": "Answer",
+      "slug": "lazy-game-laws",
+      "question": "How far below the golden ratio squared times the initial value can the length of a longest game fall?",
+      "why": "Most starting integers tell us little about the two extremes. Placing the zeros in the lazy word at successive squares produces a large gap.",
+      "test": "For lazy words of length t the smallest gap is t²/4 up to a linear error. The largest is t²/2 minus two thirds of t to the power 3/2, also up to a linear error."
+    },
+    {
+      "id": "2612.12778",
+      "version": 2,
+      "number": 423,
+      "page": 15,
+      "section": "Section 8, full variance and fluctuations",
+      "group": "Probability",
+      "round": 31,
+      "recent": true,
+      "status": "Answer",
+      "slug": "clique-fluctuations",
+      "question": "How much does the total number of maximal cliques vary in a random graph or uniform hypergraph?",
+      "why": "Every maximal clique must pass a test against every outside vertex. Even cliques with no shared edge can have dependent tests.",
+      "test": "For fixed edge probability p and fixed edge size, the standardized full count approaches a normal law. Its relative variance is asymptotic to (1−p)/p times the squared typical number of edges in a clique divided by the number of possible edges."
+    },
+    {
+      "id": "2612.12778",
+      "version": 2,
+      "number": 424,
+      "page": 15,
+      "section": "Section 8, expansion through transitions",
+      "group": "Probability",
+      "round": 31,
+      "recent": true,
+      "status": "Answer",
+      "slug": "clique-transition",
+      "question": "Can we approximate the log of the expected maximal clique count uniformly as the dominant size switches?",
+      "why": "Two adjacent sizes can contribute almost equally. Following only the larger contribution would miss a term of constant order.",
+      "test": "For fixed uniformity at least three and fixed density, adding three explicit weights gives log error of order at most the inverse square of the real size threshold. The two leading shares follow a logistic curve in the rescaled transition window."
+    },
+    {
+      "id": "2612.13217",
+      "version": 2,
+      "number": 425,
+      "page": 22,
+      "section": "Section 7, integer maximizer",
+      "group": "Probability",
+      "round": 31,
+      "recent": true,
+      "status": "Answer",
+      "slug": "rectangle-rounding",
+      "question": "Which integer dimensions maximize the expected number of maximal all-one rectangles in a random binary table?",
+      "why": "A smooth maximum can lie between grid points. A nearly tied pair of values can make the nearest grid point a misleading choice.",
+      "test": "For fixed density and polynomially related side lengths, every maximizing integer pair is eventually among the four enclosing corners. Rounding both coordinates to the nearest integer can fail for arbitrarily large square tables."
+    },
+    {
+      "id": "2612.13217",
+      "version": 2,
+      "number": 426,
+      "page": 22,
+      "section": "Section 7, fluctuations of formal concepts",
+      "group": "Probability",
+      "round": 31,
+      "recent": true,
+      "status": "Answer",
+      "slug": "rectangle-fluctuations",
+      "question": "What is the variance of the full count of maximal all-one rectangles, including unusual sizes?",
+      "why": "A rare rectangle with many entries may interact with many other rectangles. Controlling such pairs lets us pass from typical sizes to the whole count.",
+      "test": "For fixed density p and polynomially related sides, the standardized count is asymptotically normal. Relative variance is asymptotic to (1−p)/p times the square of the product of the two base 1/p logarithms of the side lengths, divided by table area."
+    },
+    {
+      "id": "2612.13217",
+      "version": 2,
+      "number": 427,
+      "page": 22,
+      "section": "Section 7, higher-dimensional fluctuations",
+      "group": "Probability",
+      "round": 31,
+      "recent": true,
+      "status": "Answer",
+      "slug": "tensor-fluctuations",
+      "question": "Do maximal all-one boxes in a random multidimensional table have a limiting fluctuation law?",
+      "why": "Large families of boxes belong to different planes. Adding their variances separately can miss that the same entries drive each family.",
+      "test": "For fixed dimension, density p and polynomial side growth, the standardized count approaches a normal law. Relative variance is asymptotic to (1−p)/p times the squared product of the two largest base 1/p logarithms of the sides, divided by volume."
+    },
+    {
+      "id": "2612.13217",
+      "version": 2,
+      "number": 428,
+      "page": 22,
+      "section": "Section 7, growing minimum side",
+      "group": "Probability",
+      "round": 31,
+      "recent": true,
+      "status": "Partial",
+      "slug": "thick-boxes",
+      "question": "Which box sizes contribute most when every side must grow with the table?",
+      "why": "A minimum side length rules out the thin boxes that usually dominate. Fixing all but one side exposes a binomial distribution.",
+      "test": "At the proposed growth scale, a list of logarithmic size contains every integer maximizer for sufficiently large tables. The note gives the leading log count and a uniqueness regime. Precise continuous location remains open."
+    },
+    {
+      "id": "2612.12778",
+      "version": 2,
+      "number": 429,
+      "page": 15,
+      "section": "Section 8, quantitative two-size localization",
+      "group": "Probability",
+      "round": 31,
+      "recent": true,
+      "status": "Answer",
+      "slug": "clique-tail",
+      "question": "How much of the expected maximal clique count can we miss by keeping just two sizes in an ordinary random graph?",
+      "why": "At 64 vertices the prescribed pair misses less than 1% of the mean at one density and more than 70% at another. A bound that can be checked at the actual graph size makes the approximation useful.",
+      "test": "Four expected counts can certify the error for a given graph size. For every fixed density and target accuracy the note gives a sufficient threshold for all larger graphs and proves a sharp asymptotic upper envelope."
+    },
     {
       "id": "2612.24925",
       "version": 1,
@@ -7469,6 +7638,18 @@
     }
   ],
   "releases": [
+    {
+      "round": 31,
+      "name": "How much can a count vary?",
+      "range": "Q421-Q429",
+      "link": "Explore nine questions",
+      "updated": "2026-12-31T12:47:58Z",
+      "picks": [
+        421,
+        425,
+        428
+      ]
+    },
     {
       "round": 30,
       "name": "Can a snake repeat forever?",

@@ -1,5 +1,14 @@
 window.proofGuides = {
   "titles": {
+    "q421": "What happens after the coins split?",
+    "q422": "Two extremes in the same game",
+    "q423": "When do two cliques depend on each other?",
+    "q424": "The handover between clique sizes",
+    "q425": "Two winners on a square table",
+    "q426": "How zeros keep a rectangle maximal",
+    "q427": "The same five ones in three directions",
+    "q428": "How many sizes can we skip?",
+    "q429": "When two sizes miss most cliques",
     "q416": "A join that works forever",
     "q417": "A spiral with room for one more turn",
     "q418": "A square that expands into a path",
@@ -420,6 +429,31 @@ window.proofGuides = {
     "q322": "A318039 · n × 2 boards with 0, 2, 3, 4 different neighbors"
   },
   "notes": {
+    "lazy-game-laws": [
+      "q421",
+      "q422"
+    ],
+    "clique-fluctuations": [
+      "q423"
+    ],
+    "clique-transition": [
+      "q424"
+    ],
+    "rectangle-rounding": [
+      "q425"
+    ],
+    "rectangle-fluctuations": [
+      "q426"
+    ],
+    "tensor-fluctuations": [
+      "q427"
+    ],
+    "thick-boxes": [
+      "q428"
+    ],
+    "clique-tail": [
+      "q429"
+    ],
     "two-snake-copies": [
       "q416"
     ],
@@ -1387,6 +1421,27 @@ window.proofGuides = {
     ]
   },
   "daily": [
+    {
+      "key": "q421",
+      "title": "What happens after the coins split?",
+      "label": "Q421 · Combinatorics",
+      "status": "Answer",
+      "summary": "The extra moves satisfy a Gaussian local limit. For lazy words of length t the center is about 1.171t and the variance parameter is about 4.594t. For starts from 1 to X, replace t by the logarithm of X to the golden-ratio base."
+    },
+    {
+      "key": "q425",
+      "title": "Two winners on a square table",
+      "label": "Q425 · Probability",
+      "status": "Answer",
+      "summary": "For fixed density and polynomially related side lengths, every maximizing integer pair is eventually among the four enclosing corners. Rounding both coordinates to the nearest integer can fail for arbitrarily large square tables."
+    },
+    {
+      "key": "q428",
+      "title": "How many sizes can we skip?",
+      "label": "Q428 · Probability",
+      "status": "Partial",
+      "summary": "At the proposed growth scale, a list of logarithmic size contains every integer maximizer for sufficiently large tables. The note gives the leading log count and a uniqueness regime. Precise continuous location remains open."
+    },
     {
       "key": "q416",
       "title": "A join that works forever",

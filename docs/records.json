@@ -1,5 +1,220 @@
 [
   {
+    "id": "2612.21935",
+    "title": "The Longest Game in the Zeckendorf Game",
+    "authors": [
+      "Nico Alberti",
+      "Liwen Cao",
+      "Naida Gavranović",
+      "Azmera Gebre",
+      "Steven J. Miller",
+      "Mateo Palomares",
+      "Devayani Pradhan",
+      "Emily Upton"
+    ],
+    "date": "2026-12-14",
+    "paperVersion": 1,
+    "slug": "lazy-game-laws",
+    "name": "How many moves are left after lazy play?",
+    "revision": "e50961aa23637ec6420db0f54e617828259d2082",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "How many moves does a longest Zeckendorf game take after its lazy phase, for a uniformly chosen starting integer?",
+    "section": "Conclusion, distribution of extra moves",
+    "answer": "The extra moves satisfy a Gaussian local limit. For lazy words of length t the center is about 1.171t and the variance parameter is about 4.594t. For starts from 1 to X, replace t by the logarithm of X to the golden-ratio base.",
+    "kind": "Proof",
+    "check": "Compare actual game trees up to 32 with the length formulas. Check the histogram and both extremes on all lazy words through length 18.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.21935"
+    ]
+  },
+  {
+    "id": "2612.12778",
+    "title": "Maximal cliques in random graphs and hypergraphs: asymptotic enumeration, oscillations, localisation, and concentration",
+    "authors": [
+      "Olivier Bodini"
+    ],
+    "date": "2026-12-11",
+    "paperVersion": 2,
+    "slug": "clique-fluctuations",
+    "name": "The edge count predicts the fluctuations of maximal cliques",
+    "revision": "e50961aa23637ec6420db0f54e617828259d2082",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "How much does the total number of maximal cliques vary in a random graph or uniform hypergraph?",
+    "section": "Section 8, full variance and fluctuations",
+    "answer": "For fixed edge probability p and fixed edge size, the standardized full count approaches a normal law. Its relative variance is asymptotic to (1−p)/p times the squared typical number of edges in a clique divided by the number of possible edges.",
+    "kind": "Proof",
+    "check": "Compare full enumeration with inclusion–exclusion for five graph and hypergraph sizes at two densities. Check first and second moments and covariance with edge count.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.12778"
+    ]
+  },
+  {
+    "id": "2612.12778",
+    "title": "Maximal cliques in random graphs and hypergraphs: asymptotic enumeration, oscillations, localisation, and concentration",
+    "authors": [
+      "Olivier Bodini"
+    ],
+    "date": "2026-12-11",
+    "paperVersion": 2,
+    "slug": "clique-transition",
+    "name": "Resolving the switch between two clique sizes",
+    "revision": "e50961aa23637ec6420db0f54e617828259d2082",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Can we approximate the log of the expected maximal clique count uniformly as the dominant size switches?",
+    "section": "Section 8, expansion through transitions",
+    "answer": "For fixed uniformity at least three and fixed density, adding three explicit weights gives log error of order at most the inverse square of the real size threshold. The two leading shares follow a logistic curve in the rescaled transition window.",
+    "kind": "Proof",
+    "check": "Numerically compare the expansion to sums over all sizes for nine parameter pairs, check a tail bound and sample three crossover shifts.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.12778"
+    ]
+  },
+  {
+    "id": "2612.13217",
+    "title": "Formal concepts in random binary contexts: asymptotic enumeration, concentration, and higher-dimensional extensions",
+    "authors": [
+      "Olivier Bodini"
+    ],
+    "date": "2026-12-11",
+    "paperVersion": 2,
+    "slug": "rectangle-rounding",
+    "name": "Four corners suffice, but nearest rounding can lose",
+    "revision": "e50961aa23637ec6420db0f54e617828259d2082",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Which integer dimensions maximize the expected number of maximal all-one rectangles in a random binary table?",
+    "section": "Section 7, integer maximizer",
+    "answer": "For fixed density and polynomially related side lengths, every maximizing integer pair is eventually among the four enclosing corners. Rounding both coordinates to the nearest integer can fail for arbitrarily large square tables.",
+    "kind": "Proof",
+    "check": "Count maximal rectangles by exhaustive enumeration through 3 by 4 and compare with exact expected counts. Find all maximizing sizes in selected square tables.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.13217"
+    ]
+  },
+  {
+    "id": "2612.13217",
+    "title": "Formal concepts in random binary contexts: asymptotic enumeration, concentration, and higher-dimensional extensions",
+    "authors": [
+      "Olivier Bodini"
+    ],
+    "date": "2026-12-11",
+    "paperVersion": 2,
+    "slug": "rectangle-fluctuations",
+    "name": "The full variance of the number of formal concepts",
+    "revision": "e50961aa23637ec6420db0f54e617828259d2082",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "What is the variance of the full count of maximal all-one rectangles, including unusual sizes?",
+    "section": "Section 7, fluctuations of formal concepts",
+    "answer": "For fixed density p and polynomially related sides, the standardized count is asymptotically normal. Relative variance is asymptotic to (1−p)/p times the square of the product of the two base 1/p logarithms of the side lengths, divided by table area.",
+    "kind": "Proof",
+    "check": "Compare direct enumeration with inclusion–exclusion on ordered pairs for five shapes through 3 by 4 at two densities. Include maximal rectangles with an empty side.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.13217"
+    ]
+  },
+  {
+    "id": "2612.13217",
+    "title": "Formal concepts in random binary contexts: asymptotic enumeration, concentration, and higher-dimensional extensions",
+    "authors": [
+      "Olivier Bodini"
+    ],
+    "date": "2026-12-11",
+    "paperVersion": 2,
+    "slug": "tensor-fluctuations",
+    "name": "Why the slices fluctuate together",
+    "revision": "e50961aa23637ec6420db0f54e617828259d2082",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Do maximal all-one boxes in a random multidimensional table have a limiting fluctuation law?",
+    "section": "Section 7, higher-dimensional fluctuations",
+    "answer": "For fixed dimension, density p and polynomial side growth, the standardized count approaches a normal law. Relative variance is asymptotic to (1−p)/p times the squared product of the two largest base 1/p logarithms of the sides, divided by volume.",
+    "kind": "Proof",
+    "check": "Check every binary table of shapes 2 by 2 by 2 and 2 by 2 by 3, comparing maximality tests with independent counting formulas.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.13217"
+    ]
+  },
+  {
+    "id": "2612.13217",
+    "title": "Formal concepts in random binary contexts: asymptotic enumeration, concentration, and higher-dimensional extensions",
+    "authors": [
+      "Olivier Bodini"
+    ],
+    "date": "2026-12-11",
+    "paperVersion": 2,
+    "slug": "thick-boxes",
+    "name": "A short list of candidate sizes for thick closed boxes",
+    "revision": "e50961aa23637ec6420db0f54e617828259d2082",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "Which box sizes contribute most when every side must grow with the table?",
+    "section": "Section 7, growing minimum side",
+    "answer": "At the proposed growth scale, a list of logarithmic size contains every integer maximizer for sufficiently large tables. The note gives the leading log count and a uniqueness regime. Precise continuous location remains open.",
+    "kind": "Partial",
+    "check": "Compare with an exact exhaustive search for five shapes and three minimum sizes each at density one half.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.13217"
+    ]
+  },
+  {
+    "id": "2612.12778",
+    "title": "Maximal cliques in random graphs and hypergraphs: asymptotic enumeration, oscillations, localisation, and concentration",
+    "authors": [
+      "Olivier Bodini"
+    ],
+    "date": "2026-12-11",
+    "paperVersion": 2,
+    "slug": "clique-tail",
+    "name": "When can we count just two clique sizes?",
+    "revision": "0c2e5c53998932dba6b497435f27ccef0666dc68",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "How much of the expected maximal clique count can we miss by keeping just two sizes in an ordinary random graph?",
+    "section": "Section 8, quantitative two-size localization",
+    "answer": "Four expected counts can certify the error for a given graph size. For every fixed density and target accuracy the note gives a sufficient threshold for all larger graphs and proves a sharp asymptotic upper envelope.",
+    "kind": "Proof",
+    "check": "Compare integer sums at twelve parameter pairs and certify the predicted sizes by rational logarithm bounds. Check the threshold estimates numerically at 120 larger sizes.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.12778"
+    ]
+  },
+  {
     "id": "2612.24925",
     "title": "The polyomino inclusion problem is undecidable",
     "authors": [

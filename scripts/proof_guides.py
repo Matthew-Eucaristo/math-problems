@@ -1863,7 +1863,174 @@ def snake_grid_chart(key):
     return panels(rows)
 
 
+def yearend_chart(key):
+    teal,navy,orange = '#12624e','#2b5896','#bb471a'
+
+    def text(x,y,label,size=15):
+        return (f'<text x="{x}" y="{y}" style="font-size:{size}px;font-weight:700">'
+                f'{e(str(label))}</text>')
+
+    def line(a,b,ink,sw):
+        return (f'<line x1="{a[0]}" y1="{a[1]}" x2="{b[0]}" y2="{b[1]}" '
+                f'stroke="{ink}" stroke-width="{sw}" stroke-linecap="round"/>')
+
+    def dot(pt,bg,r):
+        return (f'<circle cx="{pt[0]}" cy="{pt[1]}" r="{r}" fill="{bg}" '
+                'stroke="#19304a" stroke-width="1"/>')
+
+    def rect(x,y,w,h,fill,stroke='#9fbdba',sw=1):
+        return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{fill}" '
+                f'stroke="{stroke}" stroke-width="{sw}"/>')
+
+    def panels(rows):
+        return ('<div class="vchoose">'+''.join(
+            f'<button type="button" data-panel="{i}" aria-pressed="{str(i==0).lower()}">{label}</button>'
+            for i,(label,_,_) in enumerate(rows))+'</div><div aria-live="polite">'+''.join(
+            f'<div class="vpanel"{" hidden" if i else ""}>{drawing}<output>{note}</output></div>'
+            for i,(_,drawing,note) in enumerate(rows))+'</div>')
+
+    from math import comb, exp, sqrt
+
+    rows=[]
+    def add(button,title,art,note):
+        rows.append((button,svg(title,art),note))
+
+    pale,sky,sand = '#b7ebd8','#dbeafa','#ffdfbb'
+    if key=='421':
+        for word in ('11011','10101','11111'):
+            coins=(1,2,3,5,8)
+            n=sum(v for bit,v in zip(word,coins) if bit=='1')
+            blocks=[part+'0' for part in word.split('0')]
+            earnings=[]
+            started=False
+            for block in blocks:
+                k=len(block)
+                earnings.append(k*k//4 if started else (k-1)**2//4)
+                started |= k>2
+            art=text(160,23,f'Starting value {n}')
+            for j,(v,bit) in enumerate(zip(coins,word)):
+                x=50+55*j
+                art+=dot((x,59),pale if bit=='1' else '#f5f5f5',19)+text(x,65,v)
+                if bit=='0':
+                    art+=line((x-14,74),(x+14,44),orange,3)
+            art+=text(160,106,'  |  '.join(blocks),18)+text(160,146,' + '.join(map(str,earnings))+' extra moves')
+            add(f'n = {n}',f'Lazy word {word} with a final zero appended',art,
+                f'<strong>{sum(earnings)} extra moves.</strong> Block sizes · '+', '.join(str(len(b)) for b in blocks)+'.')
+    elif key=='422':
+        for t,lo,hi in [(5,(13,20),(19,31)),(8,(55,117),(85,184)),(12,(377,936),(595,1482))]:
+            art=text(160,20,f'Word length {t}')
+            for j,(n,length) in enumerate((lo,hi)):
+                gap=n*(3+sqrt(5))/2-length
+                y=53+j*66
+                art+=text(160,y,f'n = {n}      gap ≈ {gap:.2f}')
+                art+=rect(18,y+10,284,20,'#f2f5f6')+rect(18,y+10,284*gap/76,20,[pale,sky][j],[teal,navy][j],2)
+            add(f'{t} digits',f'Smallest and largest gaps for {t} digits',art,
+                f'<strong>{lo[1]} and {hi[1]} moves.</strong> These are the longest games for the two displayed starts, in order.')
+    elif key=='423':
+        for label,left,right,note in [
+            ('One edge',[(53,88),(160,26),(160,150)],[(267,88),(160,26),(160,150)],
+             'Both triangles need the orange edge. For large random graphs the shared-edge term gives the leading variance.'),
+            ('One vertex',[(46,35),(46,141),(160,88)],[(274,35),(274,141),(160,88)],
+             'The triangles share a vertex. Their internal edges are independent, but a test against a third vertex can reuse an edge.'),
+            ('Disjoint',[(30,140),(137,140),(83,37)],[(183,140),(290,140),(237,37)],
+             'The triangles have no common vertex. A link between them still enters maximality tests in both directions.')]:
+            art=''
+            for pts,ink in [(left,navy),(right,teal)]:
+                for i,pt in enumerate(pts):
+                    art+=line(pt,pts[i-1],ink,5)
+            if len(set(left)&set(right))==2:
+                art+=line(left[1],left[2],orange,7)
+            for pt in sorted(set(left+right)):
+                art+=dot(pt,sand if pt in left and pt in right else 'white',8)
+            add(label,'Two triangles. '+label,art,note)
+    elif key=='424':
+        for u in (-2,0,2):
+            larger=round(100/(1+exp(-u)))
+            width=2.8*(100-larger)
+            art=text(160,29,f'Scaled shift u = {u}')
+            art+=rect(20,55,width,50,sky,navy,2)+rect(20+width,55,280-width,50,pale,teal,2)
+            art+=text(82,138,f'Smaller  {100-larger}%',14)+text(238,138,f'Larger  {larger}%',14)
+            add(f'u = {u}',f'Larger size contributes about {larger} percent',art,
+                f'<strong>{larger}% for the larger size.</strong> Its limiting share is 1 / (1 + exp(−u)).')
+    elif key=='425':
+        for n,start in [(16,3),(8,2),(24,4)]:
+            def weight(x,y):
+                return (comb(n,x)*comb(n,y)*(2**x-1)**(n-y)
+                        *(2**y-1)**(n-x)*2**((n-x)*(n-y)))
+            best=max(weight(x,y) for x in range(n+1) for y in range(n+1))
+            art=text(160,20,'Expected count relative to best',14)
+            winners=[]
+            for i,y in enumerate((start,start+1)):
+                art+=text(56,87+i*51,f'{y} rows',14)
+                for j,x in enumerate((start,start+1)):
+                    a,b=101+j*102,58+i*51
+                    if not i:
+                        art+=text(a+45,46,f'{x} cols',14)
+                    score=weight(x,y)
+                    win=score==best
+                    if win:
+                        winners.append(f'{x} × {y}')
+                    art+=rect(a,b,90,45,pale if win else '#f2f5f6',teal if win else '#c4cbd1',3 if win else 1)
+                    art+=text(a+45,b+29,f'{100*score/best:.1f}%')
+            names=' and '.join(winners)
+            add(f'{n} × {n}',f'Best sizes for side {n} are {names}',art,
+                f'<strong>{names}.</strong> '+('Two shapes tie exactly.' if len(winners)==2 else 'A single shape wins.'))
+    elif key=='426':
+        grid=('1100','1110','0111')
+        for rs,cs in [((0,1),(0,1)),((1,2),(1,2)),((2,),(1,2,3))]:
+            art=''
+            for i,row in enumerate(grid):
+                for j,v in enumerate(row):
+                    x,y=57+j*52,15+i*50
+                    hit=i in rs and j in cs
+                    art+=rect(x,y,48,46,pale if hit else '#f2f5f6',teal if hit else '#c4cbd1',2 if hit else 1)
+                    art+=text(x+24,y+29,v,17)
+            name=('Row ' if len(rs)==1 else 'Rows ')+', '.join(str(i+1) for i in rs)
+            cols=', '.join(str(i+1) for i in cs)
+            add(name,name+' and columns '+cols,art,
+                f'<strong>Columns {cols}.</strong> The selected rectangle contains {len(rs)*len(cs)} of the eight ones. No new row or column fits.')
+    elif key=='427':
+        bits=(1,1,1,0,0,1,0,1)
+        for axis,name in enumerate('XYZ'):
+            art=text(160,22,f'Fix the {name} coordinate')
+            totals=[]
+            for side in (0,1):
+                slab=[v for j,v in enumerate(bits) if (j>>(2-axis))&1==side]
+                totals.append(sum(slab))
+                for j,v in enumerate(slab):
+                    x,y=36+side*156+47*(j%2),36+47*(j//2)
+                    art+=rect(x,y,43,43,pale if v else '#f2f5f6')+text(x+21,y+27,v,17)
+                art+=text(81+156*side,153,f'{name} = {side}')
+            add(f'Along {name}',f'Slicing along {name} preserves the sum',art,
+                f'<strong>{totals[0]} + {totals[1]} = 5.</strong> Every cell belongs to exactly one plane in this view.')
+    elif key=='429':
+        for density,h,loss,note in [
+            (50,5,1663,'The quick bound is at most 17.54%.'),
+            (10,2,48,'The quick bound is at most 0.49%.'),
+            (90,16,7372,'Size 18 alone beats either selected size. The quick test fails.')]:
+            width=280*(1-loss/10000)
+            art=text(160,27,f'Keep sizes {h} and {h+1}')
+            art+=rect(20,52,width,47,pale,teal,1)+rect(20+width,52,280-width,47,sand,orange,1)
+            art+=text(160,133,f'Captured {(10000-loss)/100:.2f}%')
+            add(f'p = {density/100:.1f}',f'At {density}% density the pair misses {loss/100:.2f} percent',
+                art,f'<strong>{loss/100:.2f}% outside.</strong> '+note)
+    elif key=='428':
+        for minimum,total,kept,mode in [(2,1323,48,'2 × 3 × 2'),(3,744,26,'3 × 3 × 3'),(4,305,10,'4 × 4 × 4')]:
+            art=text(160,24,'Candidate size triples')
+            for i,(label,count) in enumerate([('All sizes',total),('Short list',kept)]):
+                y=54+61*i
+                art+=text(160,y,f'{label}    {count}')
+                art+=rect(20,y+10,280,22,'#f2f5f6')+rect(20,y+10,280*count/total,22,[sky,pale][i],[navy,teal][i],2)
+            add(f'Minimum {minimum}',f'Keep {kept} of {total} triples',art,
+                f'<strong>{mode} wins.</strong> Both searches find this size. The shorter one skips {total-kept} triples.')
+    else:
+        raise ValueError(key)
+    return panels(rows)
+
+
 def chart(kind, data, key):
+    if kind == 'yearend':
+        return yearend_chart(key)
     if kind == 'snakegrid':
         return snake_grid_chart(key)
     if kind == 'graphcase':
@@ -2049,7 +2216,7 @@ def visual(key, case=None):
             return ''
         kind, data, tip = spec
         body = chart(kind, data, key)
-        heading = {'snakegrid':data, 'graphcase':data, 'antimagic':data, 'dilation':data, 'rainbow':data, 'hubs':data, 'paun':data, 'doubles':data, 'clockstory':data, 'monotone':data, 'granular':data, 'graphdeck':data, 'hamming':data, 'parking':data, 'kneser':data, 'sensors':data, 'spectral':{'matrix':'Two ways to get the same eigenvalue', 'match':'Select a matching',
+        heading = {'yearend':data, 'snakegrid':data, 'graphcase':data, 'antimagic':data, 'dilation':data, 'rainbow':data, 'hubs':data, 'paun':data, 'doubles':data, 'clockstory':data, 'monotone':data, 'granular':data, 'graphdeck':data, 'hamming':data, 'parking':data, 'kneser':data, 'sensors':data, 'spectral':{'matrix':'Two ways to get the same eigenvalue', 'match':'Select a matching',
                     'word':'Two different starts', 'gap':'Approach the boundary', 'swap':'An exchange on 28 vertices',
                     'cubic':'Compare two triples','pair':'Two graphs on seven vertices', 'edges':'Build a graph from pairs',
                     'width':'Width and multiplicity', 'seidel':'The sharp interval'}.get(data),

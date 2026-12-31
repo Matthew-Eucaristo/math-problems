@@ -20,6 +20,10 @@ problems/
 
 [Search the Proof Index](https://matthew-eucaristo.github.io/math-problems/) by DOI, arXiv ID, question or author. Browse [all Lean-verified answers](https://matthew-eucaristo.github.io/math-problems/?filter=Verified) or [newly covered papers](https://matthew-eucaristo.github.io/math-problems/?filter=New) since [the first ten verified answers](https://github.com/Matthew-Eucaristo/math-problems/tree/744cb786c4ef1737a83de08edc32fd53ec4afca8). Each verified entry identifies the question, theorem and checked source revision. Related questions have their own verification scope.
 
+### 31 December 2026
+
+[Explore Q421–Q429](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q421-Q429). [Play with Fibonacci coins](https://matthew-eucaristo.github.io/math-problems/explore/q421.html), [compare competing rectangle sizes](https://matthew-eucaristo.github.io/math-problems/explore/q425.html) and [narrow the search for thick boxes](https://matthew-eucaristo.github.io/math-problems/explore/q428.html). Eight proposed answers and one partial result on questions from Alberti et al. and Bodini.
+
 ### 29 December 2026
 
 [Browse 447 research leads](https://matthew-eucaristo.github.io/math-problems/leads.html) from 236 papers. These reading prompts are counted separately from the Proof Index. [Q363](https://matthew-eucaristo.github.io/math-problems/explore/q363.html) now includes sixteen cars, with the search counts and a replay of all 73,305 preference lists for the proposed winner.
@@ -62,7 +66,7 @@ problems/
 
 Try making a path longer in [Q323](https://matthew-eucaristo.github.io/math-problems/explore/q323.html), find exactly five bases in [Q325](https://matthew-eucaristo.github.io/math-problems/explore/q325.html), or connect graphs in [Q336](https://matthew-eucaristo.github.io/math-problems/explore/q336.html). Ten notes present **14 proposed answers and one partial result**. The [audit](docs/research-audit.md) records the prior work, remaining questions, source fingerprints and replay commands. Use SymPy 1.14.0 for the two symbolic checks.
 
-The index now contains **760 entries**. Its 418 questions include 291 answers with prior work credited, 54 partial results and 73 open questions here. One shared theorem evaluates 342 other series entries. The 255 paper notes on 157 distinct papers and the 13 companion notes overlap those entries.
+The index now contains **769 entries**. Its 427 questions include 299 answers with prior work credited, 55 partial results and 73 open questions here. One shared theorem evaluates 342 other series entries. The 263 paper notes on 160 distinct papers and the 13 companion notes overlap those entries.
 
 ### 28 December 2026
 
@@ -192,6 +196,9 @@ The [source audit](docs/research-audit.md) records the scope of verification, PD
 | [`chain-counts`](problems/chain-counts/) | Counting equal increasing classes by their free slots ([arXiv:2612.05879](https://arxiv.org/abs/2612.05879v1)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/research.html#chain-counts) |
 | [`chromatic-real-logconcavity-classes`](problems/chromatic-real-logconcavity-classes/) | Real Log-Concavity of Chromatic Polynomials Beyond Chordal Graphs (`arXiv:2611.32465`) | [`Matthew-Eucaristo/chromatic-real-logconcavity-classes`](https://github.com/Matthew-Eucaristo/chromatic-real-logconcavity-classes) |
 | [`chung-conj-odd-counterexample`](problems/chung-conj-odd-counterexample/) | A counterexample to Conjecture 5.2 of arXiv:2612.11603 | [`Matthew-Eucaristo/chung-conj-odd-counterexample`](https://github.com/Matthew-Eucaristo/chung-conj-odd-counterexample) |
+| [`clique-fluctuations`](problems/clique-fluctuations/) | The edge count predicts the fluctuations of maximal cliques | [Q423](https://matthew-eucaristo.github.io/math-problems/explore/q423.html) |
+| [`clique-tail`](problems/clique-tail/) | When can we count just two clique sizes? | [Q429](https://matthew-eucaristo.github.io/math-problems/explore/q429.html) |
+| [`clique-transition`](problems/clique-transition/) | Resolving the switch between two clique sizes | [Q424](https://matthew-eucaristo.github.io/math-problems/explore/q424.html) |
 | [`cograph-distance-width`](problems/cograph-distance-width/) | When the distance multiplicity reaches the width | [Q352](https://matthew-eucaristo.github.io/math-problems/explore/q352.html) |
 | [`cograph-dq-width`](problems/cograph-dq-width/) | Eight vertices break the Dilworth bound, and one extra dimension repairs it | [Q344](https://matthew-eucaristo.github.io/math-problems/explore/q344.html), [Q345](https://matthew-eucaristo.github.io/math-problems/explore/q345.html) |
 | [`cograph-q-width`](problems/cograph-q-width/) | How large can a nonlocal signless Laplacian eigenspace be? | [Q353](https://matthew-eucaristo.github.io/math-problems/explore/q353.html) |
@@ -245,6 +252,7 @@ The [source audit](docs/research-audit.md) records the scope of verification, PD
 | [`landmark-growth`](problems/landmark-growth/) | Counting graphs that need almost every landmark | [Q360](https://matthew-eucaristo.github.io/math-problems/explore/q360.html) |
 | [`laplacian-extensions`](problems/laplacian-extensions/) | A diameter path determines a Laplacian extension ([arXiv:2612.21768](https://arxiv.org/abs/2612.21768)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#laplacian-extensions) |
 | [`latin-stair`](problems/latin-stair/) | Four ways to grow a Latin tableau | [Q400](https://matthew-eucaristo.github.io/math-problems/explore/q400.html) |
+| [`lazy-game-laws`](problems/lazy-game-laws/) | How many moves are left after lazy play? | [Q421](https://matthew-eucaristo.github.io/math-problems/explore/q421.html), [Q422](https://matthew-eucaristo.github.io/math-problems/explore/q422.html) |
 | [`line-graph-randic-two-ninths-bound`](problems/line-graph-randic-two-ninths-bound/) | Simple-Graph Counterexamples and a $2/9$ Upper Bound for the Claw-Free Randic Problem (`arXiv:2612.04870`) | [`Matthew-Eucaristo/line-graph-randic-two-ninths-bound`](https://github.com/Matthew-Eucaristo/line-graph-randic-two-ninths-bound) |
 | [`linkstones-split`](problems/linkstones-split/) | A winning strategy for LinkStones on split graphs ([arXiv:2612.31793](https://arxiv.org/abs/2612.31793)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#linkstones-split) |
 | [`litt-two-reversals`](problems/litt-two-reversals/) | Two changes of lead in Litt’s game ([arXiv:2612.29309](https://arxiv.org/abs/2612.29309)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#litt-two-reversals) |
@@ -293,6 +301,8 @@ The [source audit](docs/research-audit.md) records the scope of verification, PD
 | [`pyranim-isomorphism-collision-limit`](problems/pyranim-isomorphism-collision-limit/) | Collision Probability Limit for Random Pyranim / Dyck-Path Isomorphisms (`arXiv:2611.16153`) | [`Matthew-Eucaristo/pyranim-isomorphism-collision-limit`](https://github.com/Matthew-Eucaristo/pyranim-isomorphism-collision-limit) |
 | [`quantified-roots`](problems/quantified-roots/) | Increasing roots at prime powers with a forbidden pattern ([arXiv:2612.05879](https://arxiv.org/abs/2612.05879v1)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/research.html#quantified-roots) |
 | [`rajchgot-denominator`](problems/rajchgot-denominator/) | A denominator for every pair of Rajchgot defects ([arXiv:2612.29788](https://arxiv.org/abs/2612.29788)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#rajchgot-denominator) |
+| [`rectangle-fluctuations`](problems/rectangle-fluctuations/) | The full variance of the number of formal concepts | [Q426](https://matthew-eucaristo.github.io/math-problems/explore/q426.html) |
+| [`rectangle-rounding`](problems/rectangle-rounding/) | Four corners suffice, but nearest rounding can lose | [Q425](https://matthew-eucaristo.github.io/math-problems/explore/q425.html) |
 | [`repeated-cycle`](problems/repeated-cycle/) | One repeated degree can hide the order around a cycle | [Q415](https://matthew-eucaristo.github.io/math-problems/explore/q415.html) |
 | [`reversible-threshold-conversion-bounds`](problems/reversible-threshold-conversion-bounds/) | Universal Lower Bounds and Tree Characterizations for Minimum Conversion Sets of $f$-Reversible Processes | [`Matthew-Eucaristo/reversible-threshold-conversion-bounds`](https://github.com/Matthew-Eucaristo/reversible-threshold-conversion-bounds) |
 | [`roman-spectral`](problems/roman-spectral/) | Spectral bounds on Roman reinforcement ([arXiv:2612.33352](https://arxiv.org/abs/2612.33352v1)) | [Q82](https://matthew-eucaristo.github.io/math-problems/explore/q82.html) |
@@ -314,6 +324,8 @@ The [source audit](docs/research-audit.md) records the scope of verification, PD
 | [`submatrix-counts`](problems/submatrix-counts/) | Counting submatrices by the rows that qualify | [Q389](https://matthew-eucaristo.github.io/math-problems/explore/q389.html), [Q390](https://matthew-eucaristo.github.io/math-problems/explore/q390.html) |
 | [`subtraction-game-minimum-set-disproof`](problems/subtraction-game-minimum-set-disproof/) | Disproof of the Minimum Subtraction-Set Conjecture and Exact Characterization | [`Matthew-Eucaristo/subtraction-game-minimum-set-disproof`](https://github.com/Matthew-Eucaristo/subtraction-game-minimum-set-disproof) |
 | [`subtraction-losing-gaps`](problems/subtraction-losing-gaps/) | Two sharp bounds for losing heaps ([arXiv:2612.36820](https://arxiv.org/abs/2612.36820)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#subtraction-losing-gaps) |
+| [`tensor-fluctuations`](problems/tensor-fluctuations/) | Why the slices fluctuate together | [Q427](https://matthew-eucaristo.github.io/math-problems/explore/q427.html) |
+| [`thick-boxes`](problems/thick-boxes/) | A short list of candidate sizes for thick closed boxes | [Q428](https://matthew-eucaristo.github.io/math-problems/explore/q428.html) |
 | [`thin-stacks`](problems/thin-stacks/) | From six symbols to stacks with three or four rows | [Q341](https://matthew-eucaristo.github.io/math-problems/explore/q341.html) |
 | [`threshold-blocks`](problems/threshold-blocks/) | A positive counting model for a square root ([arXiv:2612.32806](https://arxiv.org/abs/2612.32806v1)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#threshold-blocks) |
 | [`threshold-cubic`](problems/threshold-cubic/) | An integral cubic with a wrong example and infinitely many right ones | [Q350](https://matthew-eucaristo.github.io/math-problems/explore/q350.html) |
