@@ -376,6 +376,24 @@ with sync_playwright() as pw:
                 if number==427:
                     assert panel.locator('svg text').all_text_contents().count('1')==5
         page.goto(test+'explore/index.html')
+        for number, expected in {
+            430:['60 pairs of shocks','51 pairs of shocks'],
+            431:['Design A wins','Design A wins','Design A wins','Design B wins'],
+            432:['14 links kept','16 links kept','4 links kept']
+        }.items():
+            page.goto(test+f'explore/q{number}.html')
+            for i,word in enumerate(expected):
+                page.locator(f'button[data-panel="{i}"]').click()
+                panel=page.locator('.vpanel:visible')
+                assert panel.count()==1 and word in panel.locator('output').text_content()
+                if number==430:
+                    assert panel.locator('circle').count()==6 and panel.locator('line').count()==10
+                    assert sum(map(int,panel.locator('svg text').all_text_contents()[:6]))==20
+                if number==431:
+                    assert panel.locator('circle').count()==14 and panel.locator('line').count()==20
+                if number==432:
+                    assert panel.locator('circle').count()==[14,16,4][i]
+        page.goto(test+'explore/index.html')
         for start in range(0,len(bodies),40):
             batch = list(bodies.items())[start:start+40]
             failures = page.evaluate("""items => {

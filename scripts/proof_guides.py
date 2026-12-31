@@ -2028,7 +2028,111 @@ def yearend_chart(key):
     return panels(rows)
 
 
+def network_design_chart(key):
+    teal,navy,orange = '#12624e','#2b5896','#bb471a'
+
+    def text(x,y,label,size=15):
+        return (f'<text x="{x}" y="{y}" style="font-size:{size}px;font-weight:700">'
+                f'{e(str(label))}</text>')
+
+    def line(a,b,ink,sw):
+        return (f'<line x1="{a[0]}" y1="{a[1]}" x2="{b[0]}" y2="{b[1]}" '
+                f'stroke="{ink}" stroke-width="{sw}" stroke-linecap="round"/>')
+
+    def dot(pt,bg,r):
+        return (f'<circle cx="{pt[0]}" cy="{pt[1]}" r="{r}" fill="{bg}" '
+                'stroke="#19304a" stroke-width="1"/>')
+
+    def rect(x,y,w,h,fill,stroke='#9fbdba',sw=1):
+        return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{fill}" '
+                f'stroke="{stroke}" stroke-width="{sw}"/>')
+
+    def panels(rows):
+        return ('<div class="vchoose">'+''.join(
+            f'<button type="button" data-panel="{i}" aria-pressed="{str(i==0).lower()}">{label}</button>'
+            for i,(label,_,_) in enumerate(rows))+'</div><div aria-live="polite">'+''.join(
+            f'<div class="vpanel"{" hidden" if i else ""}>{drawing}<output>{note}</output></div>'
+            for i,(_,drawing,note) in enumerate(rows))+'</div>')
+
+    rows=[]
+    mint,peach,sky='#b7ebd8','#ffdfbb','#dbeafa'
+
+    def ring(cx,cy,r,n,angle):
+        return [(round(cx+r*cos(angle+j*2*pi/n),2), round(cy+r*sin(angle+j*2*pi/n),2))
+                for j in range(n)]
+
+    if key=='430':
+        pts=[(144,91)]+ring(144,91,73,5,-pi/2)
+        for label,new,bad in [('Wheel',(0,5),60),('Move one link',(2,5),51)]:
+            edges=[(0,j) for j in range(1,5)]+[(j,j+1) for j in range(1,5)]+[(1,5),new]
+            art=''.join(line(pts[a],pts[b],orange if (a,b)==new else navy,
+                             5 if (a,b)==new else 2.5) for a,b in edges)
+            for i,(x,y) in enumerate(pts):
+                degree=sum(i in edge for edge in edges)
+                art+=dot((x,y),peach if degree>4 else sky if degree==4 else mint,13)
+                art+=text(x,y+5,degree)
+            art+=text(274,78,bad,23)+text(274,100,'fatal pairs',12)
+            output=(f'<strong>{bad} pairs of shocks</strong> break the network. '+
+                    ('The hub has five links. Move the orange one to another node.' if bad==60 else
+                     'Now every node has three or four links. Nine fewer pairs cause failure.'))
+            rows.append((label,svg(f'{label}. Six vertices, ten links and {bad} fatal pairs',art,186),output))
+    elif key=='431':
+        from fractions import Fraction
+        ring_a=ring(78,92,53,6,-2*pi/3)+[(78,32)]
+        links_a=[(i,(i+1)%6) for i in range(1,6)]+[(0,3),(1,4),(2,5),(0,6),(6,1)]
+        # Wheel rim 0, 1, 2, 3, 4, 5. Vertices 1 and 2 subdivide its top edge.
+        ring_b=ring(242,92,53,6,-pi)+[(242,92)]
+        links_b=[(i,(i+1)%6) for i in range(6)]+[(6,i) for i in (0,3,4,5)]
+        for percent in [95,10,6,5]:
+            p=Fraction(percent,100)
+            y=(1-p)/p
+            ra=p**19*sum(c*y**i for i,c in enumerate((1,18,86,56,5)))
+            rb=p**20*sum(c*y**i for i,c in enumerate((1,18,102,119,44,6)))
+            winner='A' if ra>rb else 'B'
+            art=''
+            for label,pts,edges,value,cx in [('A',ring_a,links_a,ra,78),('B',ring_b,links_b,rb,242)]:
+                win=winner==label
+                art+=rect(cx-74,3,148,180,'#effaf5' if win else '#f8fafb',teal if win else '#d1dadf',2 if win else 1)
+                art+=text(cx,18,label+(' wins' if win else ''),13)
+                art+=''.join(line(pts[i],pts[j],teal if win else navy,2.3) for i,j in edges)
+                for i,pt in enumerate(pts):
+                    art+=dot(pt,peach if sum(i in edge for edge in edges)==2 else 'white',6)
+                art+=text(cx,169,format(float(value),'.5g'),14)
+            note=f'<strong>Design {winner} wins.</strong> '
+            note+=('The two probabilities are both below one in a trillion.' if percent<=10
+                   else 'About 82.8% of A networks and 80.6% of B networks stay connected.')
+            rows.append((f'{percent}%',svg(f'{percent}% chance of each shock staying silent. '+note.split('</strong> ')[1],art,188),note))
+    elif key=='432':
+        root=HERE.parent
+        plan=runpy.run_path(str((root/'problems' if (root/'problems').is_dir() else root)/'missing-links/plan.py'))
+        for r in (14,12,24):
+            D=plan['assignment'](4,7,r)
+            low,high=plan['enclosure'](4,7,r,D)
+            art=text(160,19,'Second network',14)
+            for j in range(7):
+                art+=text(64+j*35,43,j,13)
+            for i in range(4):
+                art+=text(25,71+i*32,i,13)
+                for j in range(7):
+                    x,y=64+j*35,66+i*32
+                    keep=(i,j) not in D
+                    art+=rect(x-15,y-14,30,28,mint if keep else '#eff2f3',teal if keep else '#d4dddf')
+                    if keep:
+                        art+=dot((x,y),teal,4)
+            from math import floor,ceil
+            a,b=floor(100*low)/100,ceil(100*high)/100
+            result=(f'The best possible value is between {a:g} and {b:g}.' if a!=b else
+                    f'This reaches the optimum of {a:g}.')
+            note=f'<strong>{28-r} links kept.</strong> '+result
+            rows.append((f'Keep {28-r}',svg(f'Rows and columns joined by {28-r} links. '+result,art,184),note))
+    else:
+        raise ValueError(key)
+    return panels(rows)
+
+
 def chart(kind, data, key):
+    if kind == 'wiring':
+        return network_design_chart(key)
     if kind == 'yearend':
         return yearend_chart(key)
     if kind == 'snakegrid':
@@ -2216,7 +2320,7 @@ def visual(key, case=None):
             return ''
         kind, data, tip = spec
         body = chart(kind, data, key)
-        heading = {'yearend':data, 'snakegrid':data, 'graphcase':data, 'antimagic':data, 'dilation':data, 'rainbow':data, 'hubs':data, 'paun':data, 'doubles':data, 'clockstory':data, 'monotone':data, 'granular':data, 'graphdeck':data, 'hamming':data, 'parking':data, 'kneser':data, 'sensors':data, 'spectral':{'matrix':'Two ways to get the same eigenvalue', 'match':'Select a matching',
+        heading = {'wiring':data, 'yearend':data, 'snakegrid':data, 'graphcase':data, 'antimagic':data, 'dilation':data, 'rainbow':data, 'hubs':data, 'paun':data, 'doubles':data, 'clockstory':data, 'monotone':data, 'granular':data, 'graphdeck':data, 'hamming':data, 'parking':data, 'kneser':data, 'sensors':data, 'spectral':{'matrix':'Two ways to get the same eigenvalue', 'match':'Select a matching',
                     'word':'Two different starts', 'gap':'Approach the boundary', 'swap':'An exchange on 28 vertices',
                     'cubic':'Compare two triples','pair':'Two graphs on seven vertices', 'edges':'Build a graph from pairs',
                     'width':'Width and multiplicity', 'seidel':'The sharp interval'}.get(data),

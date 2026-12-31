@@ -22,6 +22,8 @@ problems/
 
 ### 31 December 2026
 
+[Explore Q430–Q432](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q430-Q432). [Rewire one link](https://matthew-eucaristo.github.io/math-problems/explore/q430.html), [switch the shock rate](https://matthew-eucaristo.github.io/math-problems/explore/q431.html) or [allocate links between groups](https://matthew-eucaristo.github.io/math-problems/explore/q432.html). A proposed proof of Romero’s conjecture, an optimal design for two additional budgets and a partial answer to Popat and Kırgız. The last two include Python tools that print actual edge lists.
+
 [Explore Q421–Q429](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q421-Q429). [Play with Fibonacci coins](https://matthew-eucaristo.github.io/math-problems/explore/q421.html), [compare competing rectangle sizes](https://matthew-eucaristo.github.io/math-problems/explore/q425.html) and [narrow the search for thick boxes](https://matthew-eucaristo.github.io/math-problems/explore/q428.html). Eight proposed answers and one partial result on questions from Alberti et al. and Bodini.
 
 ### 29 December 2026
@@ -66,7 +68,7 @@ problems/
 
 Try making a path longer in [Q323](https://matthew-eucaristo.github.io/math-problems/explore/q323.html), find exactly five bases in [Q325](https://matthew-eucaristo.github.io/math-problems/explore/q325.html), or connect graphs in [Q336](https://matthew-eucaristo.github.io/math-problems/explore/q336.html). Ten notes present **14 proposed answers and one partial result**. The [audit](docs/research-audit.md) records the prior work, remaining questions, source fingerprints and replay commands. Use SymPy 1.14.0 for the two symbolic checks.
 
-The index now contains **769 entries**. Its 427 questions include 299 answers with prior work credited, 55 partial results and 73 open questions here. One shared theorem evaluates 342 other series entries. The 263 paper notes on 160 distinct papers and the 13 companion notes overlap those entries.
+The index now contains **772 entries**. Its 430 questions include 301 answers with prior work credited, 56 partial results and 73 open questions here. One shared theorem evaluates 342 other series entries. The 266 paper notes on 162 distinct papers and the 13 companion notes overlap those entries.
 
 ### 28 December 2026
 
@@ -263,6 +265,7 @@ The [source audit](docs/research-audit.md) records the scope of verification, PD
 | [`mex-color-bijection`](problems/mex-color-bijection/) | A bijection for marked partitions and two colors ([arXiv:2612.09320](https://arxiv.org/abs/2612.09320)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#mex-color-bijection) |
 | [`middle-graphs`](problems/middle-graphs/) | Middle graphs of stars, paths and cycles | [Q410](https://matthew-eucaristo.github.io/math-problems/explore/q410.html) |
 | [`minimal-join`](problems/minimal-join/) | Minimal counterexamples of unbounded volume | [Q403](https://matthew-eucaristo.github.io/math-problems/explore/q403.html) |
+| [`missing-links`](problems/missing-links/) | A wiring rule within one unit of optimal algebraic connectivity | [Q432](https://matthew-eucaristo.github.io/math-problems/explore/q432.html) |
 | [`missing-residues`](problems/missing-residues/) | Missing integers in every residue class ([arXiv:2612.30858](https://arxiv.org/abs/2612.30858)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#missing-residues) |
 | [`mixed-parameters`](problems/mixed-parameters/) | Comparing lattice counts by replacing linear equations with quadratics | [Q401](https://matthew-eucaristo.github.io/math-problems/explore/q401.html) |
 | [`mixed-staircase`](problems/mixed-staircase/) | Equitable increasing partitions can force arbitrarily many mixed classes ([arXiv:2612.05879](https://arxiv.org/abs/2612.05879v1)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/research.html#mixed-staircase) |
@@ -309,6 +312,8 @@ The [source audit](docs/research-audit.md) records the scope of verification, PD
 | [`roman-spread`](problems/roman-spread/) | Minimal Roman repairs in the dense range ([arXiv:2612.33352](https://arxiv.org/abs/2612.33352v1)) | [Q81](https://matthew-eucaristo.github.io/math-problems/explore/q81.html) |
 | [`roman-price-threshold`](problems/roman-price-threshold/) | How much price variation can Roman reinforcement tolerate? ([arXiv:2612.33352](https://arxiv.org/abs/2612.33352)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#roman-price-threshold) |
 | [`seidel-repeats`](problems/seidel-repeats/) | A six-step ceiling for switching at repeated degrees | [Q413](https://matthew-eucaristo.github.io/math-problems/explore/q413.html) |
+| [`shock-balance`](problems/shock-balance/) | A network that wins at every shock rate must be almost regular | [Q430](https://matthew-eucaristo.github.io/math-problems/explore/q430.html) |
+| [`shock-crossover`](problems/shock-crossover/) | The best wiring changes with the shock rate | [Q431](https://matthew-eucaristo.github.io/math-problems/explore/q431.html) |
 | [`skew-support`](problems/skew-support/) | Can one skew matrix replace all the vertex orders? | [Q374](https://matthew-eucaristo.github.io/math-problems/explore/q374.html) |
 | [`slope-flexibility`](problems/slope-flexibility/) | The flexibility ideal is radical ([arXiv:2612.29105](https://arxiv.org/abs/2612.29105)) | [Proof Index](https://matthew-eucaristo.github.io/math-problems/#slope-flexibility) |
 | [`snake-tiles`](problems/snake-tiles/) | A snake that has to fill larger and larger squares | [Q418](https://matthew-eucaristo.github.io/math-problems/explore/q418.html), [Q419](https://matthew-eucaristo.github.io/math-problems/explore/q419.html), [Q420](https://matthew-eucaristo.github.io/math-problems/explore/q420.html) |

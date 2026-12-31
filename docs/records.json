@@ -1,5 +1,87 @@
 [
   {
+    "id": "2612.20479",
+    "title": "Uniform reliability under dependent failures",
+    "authors": [
+      "Pablo Romero"
+    ],
+    "date": "2026-12-13",
+    "paperVersion": 1,
+    "slug": "shock-balance",
+    "name": "A network that wins at every shock rate must be almost regular",
+    "revision": "e26ae5e5cb0e97e4ec81074350a472fcc8da3f62",
+    "files": [
+      "README.md",
+      "verify.py"
+    ],
+    "question": "If a network stays connected as often as possible at every rate of paired link failures, must its node degrees differ by at most one?",
+    "section": "Section 5, degree conjecture",
+    "answer": "Yes, in the independent pair-shock model. Moreover, for at least nine nodes there is no single winner at every rate from n + 3 links through all but three possible links.",
+    "kind": "Proof",
+    "check": "Count six small witnesses by cuts and by reachability. Check spanning-tree exponents, comparison cuts through 12 vertices and capacity inequalities through 500.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.20479"
+    ]
+  },
+  {
+    "id": "2612.20479",
+    "title": "Uniform reliability under dependent failures",
+    "authors": [
+      "Pablo Romero"
+    ],
+    "date": "2026-12-13",
+    "paperVersion": 1,
+    "slug": "shock-crossover",
+    "name": "The best wiring changes with the shock rate",
+    "revision": "e26ae5e5cb0e97e4ec81074350a472fcc8da3f62",
+    "files": [
+      "README.md",
+      "verify.py",
+      "design.py",
+      "small.py"
+    ],
+    "question": "How should we wire n nodes with n + 2 or n + 3 links to maximize the probability of staying connected after paired failures?",
+    "section": "Follow-up to Section 4, cycle ranks three and four",
+    "answer": "With n + 2 links, extend one edge of a complete four-node network. With n + 3 links and at least seven nodes, the optimum switches between an extended complete bipartite graph and an extended wheel at about 5.19% silence probability per shock.",
+    "kind": "Proof",
+    "check": "Compare exact polynomials for 154 reduced cases using two counting procedures. Independently check all 288 simple connected graph shapes at these budgets through seven nodes. Run design.py to obtain an edge list.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.20479"
+    ]
+  },
+  {
+    "id": "2612.25508",
+    "title": "Optimal Bipartite Interconnections for Algebraic Connectivity",
+    "authors": [
+      "Kalpesh M. Popat",
+      "Havva Kırgız"
+    ],
+    "date": "2026-12-03",
+    "paperVersion": 1,
+    "slug": "missing-links",
+    "name": "A wiring rule within one unit of optimal algebraic connectivity",
+    "revision": "e26ae5e5cb0e97e4ec81074350a472fcc8da3f62",
+    "files": [
+      "README.md",
+      "verify.py",
+      "plan.py"
+    ],
+    "question": "How should two fully connected groups be joined with a fixed number of cross-links to maximize algebraic connectivity?",
+    "section": "Remark 3.2, unequal cliques",
+    "answer": "When at least m + n cross-links are absent, the construction comes within one eigenvalue unit of optimal. It is exact when the smaller side has size two or two divisibility checks hold. The full exact optimum for unequal groups remains unresolved here.",
+    "kind": "Partial",
+    "check": "Test the gap on 28,336 placements and check 61,791 small graphs by exact matrix comparisons. Run plan.py to print the links to keep and bounds on the optimum.",
+    "edition": "December 2026",
+    "collection": "round4",
+    "sources": [
+      "2612.25508"
+    ]
+  },
+  {
     "id": "2612.21935",
     "title": "The Longest Game in the Zeckendorf Game",
     "authors": [

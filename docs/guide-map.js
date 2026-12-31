@@ -1,5 +1,8 @@
 window.proofGuides = {
   "titles": {
+    "q430": "Is it worth moving one link?",
+    "q431": "When the wheel beats the other design",
+    "q432": "Where to put the links between two groups",
     "q421": "What happens after the coins split?",
     "q422": "Two extremes in the same game",
     "q423": "When do two cliques depend on each other?",
@@ -429,6 +432,15 @@ window.proofGuides = {
     "q322": "A318039 · n × 2 boards with 0, 2, 3, 4 different neighbors"
   },
   "notes": {
+    "shock-balance": [
+      "q430"
+    ],
+    "shock-crossover": [
+      "q431"
+    ],
+    "missing-links": [
+      "q432"
+    ],
     "lazy-game-laws": [
       "q421",
       "q422"
@@ -1421,6 +1433,27 @@ window.proofGuides = {
     ]
   },
   "daily": [
+    {
+      "key": "q430",
+      "title": "Is it worth moving one link?",
+      "label": "Q430 · Graphs",
+      "status": "Answer",
+      "summary": "Yes, in the independent pair-shock model. Moreover, for at least nine nodes there is no single winner at every rate from n + 3 links through all but three possible links."
+    },
+    {
+      "key": "q431",
+      "title": "When the wheel beats the other design",
+      "label": "Q431 · Graphs",
+      "status": "Answer",
+      "summary": "With n + 2 links, extend one edge of a complete four-node network. With n + 3 links and at least seven nodes, the optimum switches between an extended complete bipartite graph and an extended wheel at about 5.19% silence probability per shock."
+    },
+    {
+      "key": "q432",
+      "title": "Where to put the links between two groups",
+      "label": "Q432 · Graphs",
+      "status": "Partial",
+      "summary": "When at least m + n cross-links are absent, the construction comes within one eigenvalue unit of optimal. It is exact when the smaller side has size two or two divisibility checks hold. The full exact optimum for unequal groups remains unresolved here."
+    },
     {
       "key": "q421",
       "title": "What happens after the coins split?",

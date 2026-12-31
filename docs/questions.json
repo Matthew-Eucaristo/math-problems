@@ -2,6 +2,25 @@
   "date": "2026-12-31",
   "papers": [
     {
+      "id": "2612.20479",
+      "title": "Uniform reliability under dependent failures",
+      "authors": [
+        "Pablo Romero"
+      ],
+      "date": "2026-12-13",
+      "paperVersion": 1
+    },
+    {
+      "id": "2612.25508",
+      "title": "Optimal Bipartite Interconnections for Algebraic Connectivity",
+      "authors": [
+        "Kalpesh M. Popat",
+        "Havva Kırgız"
+      ],
+      "date": "2026-12-03",
+      "paperVersion": 1
+    },
+    {
       "id": "2612.21935",
       "title": "The Longest Game in the Zeckendorf Game",
       "authors": [
@@ -1225,6 +1244,51 @@
     }
   ],
   "questions": [
+    {
+      "id": "2612.20479",
+      "version": 1,
+      "number": 430,
+      "page": 5,
+      "section": "Section 5, degree conjecture",
+      "group": "Graphs",
+      "round": 32,
+      "recent": true,
+      "status": "Answer",
+      "slug": "shock-balance",
+      "question": "If a network stays connected as often as possible at every rate of paired link failures, must its node degrees differ by at most one?",
+      "why": "Links meeting at a busy node can fail together. Moving even one link changes how often the network faces those joint failures.",
+      "test": "Yes, in the independent pair-shock model. Moreover, for at least nine nodes there is no single winner at every rate from n + 3 links through all but three possible links."
+    },
+    {
+      "id": "2612.20479",
+      "version": 1,
+      "number": 431,
+      "page": 3,
+      "section": "Follow-up to Section 4, cycle ranks three and four",
+      "group": "Graphs",
+      "round": 32,
+      "recent": true,
+      "status": "Answer",
+      "slug": "shock-crossover",
+      "question": "How should we wire n nodes with n + 2 or n + 3 links to maximize the probability of staying connected after paired failures?",
+      "why": "This follow-up goes beyond the budgets solved in the paper. Giving a network one more link can turn a single best design into two designs that trade places as risk rises.",
+      "test": "With n + 2 links, extend one edge of a complete four-node network. With n + 3 links and at least seven nodes, the optimum switches between an extended complete bipartite graph and an extended wheel at about 5.19% silence probability per shock."
+    },
+    {
+      "id": "2612.25508",
+      "version": 1,
+      "number": 432,
+      "page": 8,
+      "section": "Remark 3.2, unequal cliques",
+      "group": "Graphs",
+      "round": 32,
+      "recent": true,
+      "status": "Partial",
+      "slug": "missing-links",
+      "question": "How should two fully connected groups be joined with a fixed number of cross-links to maximize algebraic connectivity?",
+      "why": "For this problem the second-smallest Laplacian eigenvalue measures how well the combined graph is connected. Even a small instance admits many different ways of spending the same budget.",
+      "test": "When at least m + n cross-links are absent, the construction comes within one eigenvalue unit of optimal. It is exact when the smaller side has size two or two divisibility checks hold. The full exact optimum for unequal groups remains unresolved here."
+    },
     {
       "id": "2612.21935",
       "version": 1,
@@ -7638,6 +7702,18 @@
     }
   ],
   "releases": [
+    {
+      "round": 32,
+      "name": "Which wiring survives?",
+      "range": "Q430-Q432",
+      "link": "Compare network designs",
+      "updated": "2026-12-31T14:33:58Z",
+      "picks": [
+        430,
+        431,
+        432
+      ]
+    },
     {
       "round": 31,
       "name": "How much can a count vary?",

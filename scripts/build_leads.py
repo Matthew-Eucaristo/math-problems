@@ -17,7 +17,7 @@ AREAS = {
 METHODS = {'B': 'Construct', 'C': 'Compute', 'F': 'Test small cases', 'P': 'Prove'}
 
 
-def render(item, ref):
+def render(item, ref, questions):
     key = item['id']
     s = item['paper'] + 'v' + str(ref['version'])
     page = item['page']
@@ -26,10 +26,18 @@ def render(item, ref):
         section = escape(item['section'])
     area, method = item['area'], item['method']
     authors = escape(', '.join(ref['authors']))
+    progress = ''
+    if 'progress' in item:
+        number = item['progress']
+        q = questions[number]
+        assert q['id'] == item['paper'] and q['version'] == ref['version']
+        label = {'Partial': 'Partial result', 'Answer': 'Answer'}[q['status']]
+        href = f'https://matthew-eucaristo.github.io/math-problems/explore/q{number}.html'
+        progress = f'\n<p><a href="{href}">{label} · Q{number}</a> &nbsp;{escape(q["test"])}</p>'
     return f"""<article id="{key}" data-area="{area}" data-method="{method}">
 <div class="tags"><a href="#{key}" aria-label="Link to {key}">{key}</a> · {escape(AREAS[area])} · {METHODS[method]}</div>
 <h2>{escape(item['question'])}</h2>
-<p><b>First step</b> &nbsp;{escape(item['start'])}</p>
+<p><b>First step</b> &nbsp;{escape(item['start'])}</p>{progress}
 <div class="source"><a href="https://arxiv.org/pdf/{s}#page={page}">{section} · PDF p. {page}</a> &nbsp; arXiv {s} · {escape(ref['date'])}
 <div>{escape(ref['title'])}</div>{authors}</div>
 </article>"""
@@ -49,6 +57,7 @@ def main():
         parser.error('Keep assertions enabled.')
     data = json.loads((DOCS/'leads.json').read_text())
     items, refs = data['leads'], data['papers']
+    questions = {q['number']:q for q in json.loads((DOCS/'questions.json').read_text())['questions']}
     assert len(items) == len({x['id'] for x in items}) == len({x['question'] for x in items})
     assert set(refs) == {x['paper'] for x in items}
     for sid, ref in refs.items():
@@ -68,7 +77,7 @@ def main():
     parts = dict(TOTAL=len(items), PAPERS=len(refs), NAMED=named, DISCUSSION=len(items)-named,
                  AREAS=choices(AREAS, Counter(x['area'] for x in items)),
                  METHODS=choices(METHODS, Counter(x['method'] for x in items)),
-                 LIST='\n'.join(render(x, refs[x['paper']]) for x in items))
+                 LIST='\n'.join(render(x, refs[x['paper']], questions) for x in items))
     for key, value in parts.items():
         output = output.replace('@@'+key+'@@', str(value))
     assert '@@' not in output

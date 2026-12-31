@@ -1,5 +1,19 @@
 # Proof Index research audit · 31 December 2026
 
+## Q430–Q432 · Designing networks under link budgets
+
+[Compare the three designs](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q430-Q432). Two targets come from papers and one is an explicit follow-up. Two proposed answers and one partial result are indexed. The papers use different criteria for network quality.
+
+* [Q430](../problems/shock-balance/) is [Romero's degree conjecture on p. 5](https://arxiv.org/pdf/2612.20479v1#page=5). The paper treats cycle ranks up to two. The proof compares the leading failure count at one end with a spanning-tree exponent at the other. Six small witnesses are checked by cuts and by reachability. The nonexistence interval also uses Q431 at its lower endpoint.
+* [Q431](../problems/shock-crossover/) extends [Romero's §4](https://arxiv.org/pdf/2612.20479v1#page=3) to cycle ranks three and four. This is our follow-up, not a second conjecture attributed to Romero. A finite kernel reduction and exact polynomial comparisons give optimal designs for all shock probabilities at these two budgets. Run `python3 -IB design.py 7 10 0.95` or change the last argument to `0.05`. The switch occurs where absolute reliability is extremely low. The results concern independent pair shocks with a common rate.
+* [Q432](../problems/missing-links/) is [lead L225](https://matthew-eucaristo.github.io/math-problems/leads.html#L225), [Popat and Kırgız, Remark 3.2, p. 8](https://arxiv.org/pdf/2612.25508v1#page=8). The source supplies the complement reduction. Our construction gives a certified additive gap below one and exact answers in two regimes. The general exact question remains open here. Run `python3 -IB plan.py 4 7 14`. Edge placement is unweighted and both existing groups are cliques.
+
+### Source and reproducibility checks
+
+On 31 December 2026 the pinned PDFs matched the unversioned downloads byte for byte. Neither paper appeared in the earlier answer index. Limited arXiv searches paired “uniform reliability” with “dependent failures”, “uniformly most” with “2-reliable”, “adjacent edges” with “reliability” and “graph”, and checked “bipartite interconnections”, “algebraic connectivity”, and “Laplacian spectral radius” with related terms. [Weighted interlink allocation](https://arxiv.org/abs/2008.13036) uses different constraints. These checks did not identify a prior solution of the exact targets. They do not establish priority, peer review or formal certification.
+
+From the main repository run `python3 -IB scripts/check_research.py shock-balance shock-crossover missing-links`. For Q431 the marked cases number 20 and 134. A separate catalog checks all 288 connected simple representatives at the two budgets through seven vertices. The two counts of configurations are verification work, not additional problems. For Q432 the checker covers 28,336 placements and 61,791 small full-matrix comparisons with integer arithmetic.
+
 ## Q421–Q429 · Fibonacci games, cliques and closed boxes
 
 [Nine questions](https://matthew-eucaristo.github.io/math-problems/?view=entries&q=Q421-Q429) from three December preprints, in eight proof notes. Eight are proposed answers for review. Q428 is partial. Several use the same idea of accounting for fluctuations with a single sum of independent indicators. These labels describe the scope of the arguments. The notes have no Lean certification or claim of priority.
